@@ -10,6 +10,13 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 
 Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
 
+## Combos
+
+Type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole loop is scored: all damage divided by all time, with cooldowns. Passives are then picked for the combo and not for one skill.
+
+- Impale counts here. Skills that Impale put them in, other attacks take them out. A stored Impale is 30% of the physical hit before armour, times magnitude. Path of Building does not have this yet, so it is our own estimate.
+- Not counted: buffs one skill gives the next (switch them on in the build's Configuration tab), Spectral Impales, Impales from items or passives, and the limit on Impales per enemy.
+
 ## Overlay for playing
 
 Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
@@ -40,6 +47,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--refund N` | most points to refund | 10 |
 | `--weight 0..1` | 0 = all defence, 1 = all damage | 0.5 |
 | `--skill "Name"` | skill to optimize | the one selected in the build |
+| `--combo "A, B x4"` | score a loop of skills, see Combos | off |
 | `--secs N`, `--seeds N` | search time and number of searches | 5, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 

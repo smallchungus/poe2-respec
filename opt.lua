@@ -37,9 +37,8 @@ local function score(set,fast) evals=evals+1
   for n in pairs(set) do if not ORIG[n] then add[n]=true if n.isAttribute then flex=flex+1 end end end
   for n in pairs(ORIG) do if not set[n] then rem[n]=true end end
   local ov,r={addNodes=add,removeNodes=rem},{dmg={}}
-  for i,s in ipairs(SKILLS) do local rate local fast=fast and not s.slow
-    if s.thr then rate=num(calc(s.g,s.thr,ov,true,fast).Speed) end
-    local o=calc(s.g,s.a,ov,i>1,fast) r.dmg[i]=sustained(o,rate)
+  for i,s in ipairs(SKILLS) do local fast=fast and not s.slow
+    local d,o=skilldmg(s,function(g,a,skip) return calc(g,a,ov,skip,fast) end,i>1,ov) r.dmg[i]=d
     if i==1 then r.ehp=num(o.TotalEHP) r.hit=math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken))
       r.need=0 for _,a in ipairs{"Str","Dex","Int"} do r.need=r.need+math.max(0,num(o["Req"..a])-num(o[a])) end r.need=math.max(0,r.need-5*flex)
       r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end end
@@ -58,9 +57,10 @@ local function short(r) local d,s=parts(r) local t=0 local function need(v,floor
 local function legal(r) return short(r)==0 end
 local function val0(r) local d,s=parts(r) return W*d+(1-W)*s end
 local function obj(r) return val0(r)-3*short(r) end -- the search may pass through a plan that breaks a floor, but never keeps one
-local function extra(n) return n.extra or n.unknown end -- text Path of Building could not read
+local function unread(n) for _,l in ipairs(n.sd or {}) do local m,e=modLib.parseMod(l) if (not m or e) and not (IMPALE and impline(l)) then return true end end end
+local function extra(n) return (n.extra or n.unknown) and (not IMPALE or unread(n)) end -- text Path of Building could not read
 -- it sometimes drops a line without saying so: such a node is worth more than its score, so never refund it
-local function dropped(n) for _,l in ipairs(n.sd or {}) do local m,e=modLib.parseMod(l) if not m or e then return true end end end
+local dropped=unread
 -- standalone value of each node, and locks
 assert(N0>=size(all)*.5,"could not find where this tree starts")
 local val,why={},{}
@@ -124,6 +124,6 @@ local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id en
 local keep,T,Rf,lk={},{},{},{} for n in pairs(ORIG) do keep[#keep+1]=info(n) end for _,n in ipairs(take) do T[#T+1]=info(sp.nodes[n.id]) end for _,n in ipairs(ref) do Rf[#Rf+1]=info(n) end
 for n,k in pairs(why) do if k=="unreadable" or k=="no effect seen" then lk[#lk+1]={name=n.dn,why=k,text=table.concat(n.sd or {}," / ")} end end
 local sk={} for i,x in ipairs(SKILLS) do sk[i]={name=x.name,weight=x.w,before=B.dmg[i],after=q.dmg[i],limited=x.thr~=nil} end
-f=assert(io.open(OUT..".json","wb")) f:write(js{final=fin,lost=lost,level=build.characterLevel,class=sp.curClassName,ascendancy=sp.curAscendClassName,impale=(function() for _,k in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do if (k.activeEffect.grantedEffect.description or ""):find("Impal") then return true end end return false end)(),starts=(function() local t={} for i,n in ipairs(ROOTS) do t[i]=n.id end return t end)(),orig=keep,take=T,refund=Rf,locked=lk,skills=sk,score=val0(q),legal=legal(q),search=bs,evals=evals,points=PTS,
+f=assert(io.open(OUT..".json","wb")) f:write(js{final=fin,lost=lost,level=build.characterLevel,class=sp.curClassName,ascendancy=sp.curAscendClassName,loop=SKILLS[1].info and {time=SKILLS[1].info.time,busy=SKILLS[1].info.busy,imp=SKILLS[1].info.imp,put=SKILLS[1].info.put,want=SKILLS[1].info.want,parts=(function() local t={} for i,p in ipairs(SKILLS[1].parts) do t[i]={name=p.name,n=p.n,share=p.use/math.max(SKILLS[1].info.dmg,1),time=p.t} end return t end)()} or false,impale=not IMPALE and (function() for _,k in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do if (k.activeEffect.grantedEffect.description or ""):find("Impal") then return true end end return false end)(),starts=(function() local t={} for i,n in ipairs(ROOTS) do t[i]=n.id end return t end)(),orig=keep,take=T,refund=Rf,locked=lk,skills=sk,score=val0(q),legal=legal(q),search=bs,evals=evals,points=PTS,
   dmg=math.exp(d)-1,before={ehp=B.ehp,hit=B.hit,life=B.life,es=B.es,mana=B.mana,ms=B.ms,rec=B.rec,need=B.need,spirit=B.spirit},after={ehp=q.ehp,hit=q.hit,life=q.life,es=q.es,mana=q.mana,ms=q.ms,rec=q.rec,need=q.need,spirit=q.spirit}}) f:close()
 print(string.format("RES lost=%d %s %s dmg%+.1f%% ehp%+.1f%% hit%+.1f%% search=%.4f real=%.4f legal=%s evals=%d take=%d refund=%d",lost,sp.curAscendClassName,SKILLS[1].name,(math.exp(d)-1)*100,(q.ehp/B.ehp-1)*100,(q.hit/B.hit-1)*100,bs,val0(q),tostring(legal(q)),evals,#take,#ref))
