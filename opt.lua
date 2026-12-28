@@ -59,11 +59,13 @@ local function legal(r) return short(r)==0 end
 local function val0(r) local d,s=parts(r) return W*d+(1-W)*s end
 local function obj(r) return val0(r)-3*short(r) end -- the search may pass through a plan that breaks a floor, but never keeps one
 local function extra(n) return n.extra or n.unknown end -- text Path of Building could not read
+-- it sometimes drops a line without saying so: such a node is worth more than its score, so never refund it
+local function dropped(n) for _,l in ipairs(n.sd or {}) do local m,e=modLib.parseMod(l) if not m or e then return true end end end
 -- standalone value of each node, and locks
 assert(N0>=size(all)*.5,"could not find where this tree starts")
 local val,why={},{}
 for n in pairs(ORIG) do local s=copy(ORIG) s[n]=nil local r=score(s,true) val[n]=math.max(0,-val0(r))
-  local k=not free(n) and "fixed" or (n.allocMode or 0)~=0 and "weapon set" or extra(n) and "unreadable" or (os.getenv("FREE")==nil and not n.isAttribute and val[n]<5e-4) and "no effect seen" or nil
+  local k=not free(n) and "fixed" or (n.allocMode or 0)~=0 and "weapon set" or (extra(n) or dropped(n)) and "unreadable" or (os.getenv("FREE")==nil and not n.isAttribute and val[n]<5e-4) and "no effect seen" or nil
   val[n]=math.max(0,-obj(r)) -- losing a node that breaks a floor costs more than its damage and defence
   if k then LOCK[n]=true why[n]=k end end
 local function ok(n) return free(n) and not extra(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
@@ -122,6 +124,6 @@ local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id en
 local keep,T,Rf,lk={},{},{},{} for n in pairs(ORIG) do keep[#keep+1]=info(n) end for _,n in ipairs(take) do T[#T+1]=info(sp.nodes[n.id]) end for _,n in ipairs(ref) do Rf[#Rf+1]=info(n) end
 for n,k in pairs(why) do if k=="unreadable" or k=="no effect seen" then lk[#lk+1]={name=n.dn,why=k,text=table.concat(n.sd or {}," / ")} end end
 local sk={} for i,x in ipairs(SKILLS) do sk[i]={name=x.name,weight=x.w,before=B.dmg[i],after=q.dmg[i],limited=x.thr~=nil} end
-f=assert(io.open(OUT..".json","wb")) f:write(js{final=fin,lost=lost,level=build.characterLevel,class=sp.curClassName,ascendancy=sp.curAscendClassName,starts=(function() local t={} for i,n in ipairs(ROOTS) do t[i]=n.id end return t end)(),orig=keep,take=T,refund=Rf,locked=lk,skills=sk,score=val0(q),legal=legal(q),search=bs,evals=evals,points=PTS,
+f=assert(io.open(OUT..".json","wb")) f:write(js{final=fin,lost=lost,level=build.characterLevel,class=sp.curClassName,ascendancy=sp.curAscendClassName,impale=(function() for _,k in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do if (k.activeEffect.grantedEffect.description or ""):find("Impal") then return true end end return false end)(),starts=(function() local t={} for i,n in ipairs(ROOTS) do t[i]=n.id end return t end)(),orig=keep,take=T,refund=Rf,locked=lk,skills=sk,score=val0(q),legal=legal(q),search=bs,evals=evals,points=PTS,
   dmg=math.exp(d)-1,before={ehp=B.ehp,hit=B.hit,life=B.life,es=B.es,mana=B.mana,ms=B.ms,rec=B.rec,need=B.need,spirit=B.spirit},after={ehp=q.ehp,hit=q.hit,life=q.life,es=q.es,mana=q.mana,ms=q.ms,rec=q.rec,need=q.need,spirit=q.spirit}}) f:close()
 print(string.format("RES lost=%d %s %s dmg%+.1f%% ehp%+.1f%% hit%+.1f%% search=%.4f real=%.4f legal=%s evals=%d take=%d refund=%d",lost,sp.curAscendClassName,SKILLS[1].name,(math.exp(d)-1)*100,(q.ehp/B.ehp-1)*100,(q.hit/B.hit-1)*100,bs,val0(q),tostring(legal(q)),evals,#take,#ref))

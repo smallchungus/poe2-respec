@@ -139,6 +139,7 @@ def main():
         with ThreadPoolExecutor(3) as ex: b0,n0,n1=ex.map(lambda t:sc(*t),((IN,0),(O+'/plan.xml',0),(O+'/plan.xml',None)))
         got=p['skills'][0]['after']; assert abs(n1[0]/got-1)<.02,('saved file scores differently',n1[0],got); p['dmg0']=n0[0]/max(b0[0],1)-1
         if p['dmg']>.05 and p['dmg0']<p['dmg']*.6: w.append('Most of the damage gain is resistance penetration. If curses or exposure already lower enemy resistance, expect about %+.0f%%, not %+.0f%%.'%(p['dmg0']*100,p['dmg']*100))
+    if p.get('impale'): w.append('This build uses Impale. Path of Building does not count Impale damage yet, so the real damage is higher, and Impale passives and items look worse here than they are.')
     pc=lambda k:(p['after'][k]/p['before'][k]-1)*100 if p['before'][k] else 0
     for s in p['skills']: s['name']=s['name'].strip() or 'main skill in the build'
     L=['# %s, level %d'%(p['ascendancy'] or p['class'],p['level']),'','Scored skill: '+', '.join('%s (%d%%)'%(s['name'],s['weight']*100) for s in p['skills']),'','| | Change |','|---|---|','| Damage | %+.1f%% |'%(p['dmg']*100),'| Effective life | %+.1f%% |'%pc('ehp'),'| Biggest hit survived | %+.1f%% |'%pc('hit'),'','## Steps','']
