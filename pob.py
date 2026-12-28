@@ -6,6 +6,6 @@ L=ctypes.CDLL(rt+'/lua51.dll'); L.luaL_newstate.restype=ctypes.c_void_p; L.lua_t
 v=ctypes.c_void_p; st=v(L.luaL_newstate()); L.luaL_openlibs(st); os.chdir(repo+'/src')
 def run(p):
   if L.luaL_loadfile(st,p.encode()) or L.lua_pcall(st,0,0,0):
-    print('LUA ERROR',L.lua_tolstring(st,-1,None).decode()); sys.exit(1)
+    print('LUA ERROR',L.lua_tolstring(st,-1,None).decode('utf8','replace')); sys.exit(1)
 L.luaL_loadstring(st,('arg={};LIB=[['+os.path.dirname(script).replace('\\','/')+'/lib.lua]]').encode()); L.lua_pcall(st,0,0,0)
 run('HeadlessWrapper.lua'); run(script)

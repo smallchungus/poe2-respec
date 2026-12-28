@@ -2,14 +2,21 @@
 
 Give it any Path of Exile 2 build. It finds points worth refunding, where to put them, and a click order that keeps the tree connected at every step. Every score comes from Path of Building's real calculator, run without its window.
 
-## Setup
+## Windows app
+
+1. Download `PoE2-Respec-Windows.zip` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and unzip the whole folder.
+2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". It takes about half a minute.
+3. The picture and steps open in your browser. "Add to in-game Build Planner" saves the plan where the game looks for it.
+
+Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
+
+## Setup without the app
 
 Needs Windows, Git and Python 3.9 or newer. No Python packages. Run in this folder:
 
-    git clone --filter=blob:none https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob
-    git -C pob checkout 4ca8cb203a5220c38c9be970bf7124c62391b790
+    git clone --depth 1 --branch v0.28.0 https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob
 
-That is the version this was tested with.
+That is the version this was tested with. `python app.py` opens the window, `python build_app.py` builds the app.
 
 ## Use
 
@@ -26,7 +33,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--secs N`, `--seeds N` | search time and number of searches | 5, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
-Output: `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).
+Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).
 
 ## What it will not do
 
@@ -45,6 +52,6 @@ Check: `python test_optimize.py`
 
 ## Credits
 
-All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT), which you download separately.
+All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT). The app includes the parts of it that do the calculations, and a copy of Python (PSF license).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

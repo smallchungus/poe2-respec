@@ -1,7 +1,7 @@
 """Optimize the passive tree of any PoE2 build.
 python optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--secs N] [--seeds N] [--free] [--out DIR]
 BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all defence."""
-import argparse,base64,html,json,math,os,re,subprocess,sys,urllib.request,zlib
+import argparse,base64,html,json,math,os,re,subprocess,sys,urllib.error,urllib.request,zlib
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__))
 def load(src,out):
@@ -17,6 +17,14 @@ def load(src,out):
     d=zlib.decompressobj(); x=d.decompress(base64.urlsafe_b64decode(src+'='*(-len(src)%4)),20_000_000).decode('utf8')
     assert '<PathOfBuilding2' in x[:300],'not a PoE2 Path of Building code'
     p=os.path.join(out,'input.xml'); open(p,'w',encoding='utf8').write(x); return p
+def read(src,out):
+    try: p=load(src,out)
+    except urllib.error.URLError as e: raise SystemExit('Could not download that build (%s). Check the link and your internet.'%getattr(e,'reason',e))
+    except Exception: raise SystemExit('Could not read that build. Use a pobb.in or poe.ninja/poe2/pob link, or a Path of Building code for PoE 2.')
+    if p.endswith('.xml'):
+        x=open(p,encoding='utf8').read(); v=re.findall(r'<Spec\b[^>]*?treeVersion="(\w+)"',x); a=re.search(r'<Tree\b[^>]*?activeSpec="(\d+)"',x)
+        if v and v[min(int(a[1]) if a else 1,len(v))-1]!='1_0': raise SystemExit('That build uses an old passive tree. Open it in Path of Building, convert it to the current tree, and use the new code.')
+    return p
 def lua(script,**env):
     r=subprocess.run([sys.executable,'-I',H+'/pob.py',H+'/pob',H+'/'+script],stdin=subprocess.DEVNULL,capture_output=True,env={**os.environ,**{k:str(v) for k,v in env.items() if v is not None}},timeout=600)
     t=r.stdout.decode('utf8','replace')
@@ -83,22 +91,37 @@ def picture(p,steps,T,path):
             if z!=i: continue
             c,t=(K,22) if i and w else (A,22) if i else (R,14) if w else ('#2b303b',7)
             o.append('<path d="M%d %dL%d %d" stroke="%s" stroke-width="%d"%s/>'%(*P[a],*P[b],c,t*k,' stroke-dasharray="40 25"' if w and not i else ''))
-    for i in used:
+    for i in sorted(used,key=lambda i:i in num):
         x,y=P[i]
         if not(x0<x<x1 and y0<y<y1): continue
         c=K if i in own and i in want else A if i in want else R if i in own else '#3a404d'
         o.append('<circle cx="%d" cy="%d" r="%d" fill="%s"/>'%(x,y,(52 if i in num else 36 if c==K else 20)*k,c))
         if i in num: o.append('<text x="%d" y="%d" font-size="%d" fill="#0b0c10">%d</text>'%(x,y+18*k,52*k,num[i]))
+    far=lambda n:P[n['id']][0]>x1-(x1-x0)*.25
     for a,n in steps:
-        if n['notable'] and n['id'] in P: o.append('<text x="%d" y="%d" font-size="%d" fill="%s" stroke="#12141a" stroke-width="%d" paint-order="stroke">%s</text>'%(P[n['id']][0],P[n['id']][1]-70*k,80*k,A if a=='take' else R,24*k,html.escape(n['name'])))
+        if n['notable'] and n['id'] in P: o.append('<text x="%d" y="%d" font-size="%d" fill="%s" stroke="#12141a" stroke-width="%d" paint-order="stroke" text-anchor="%s">%s</text>'%(P[n['id']][0]+(-70 if far(n) else 70)*k,P[n['id']][1]+28*k,80*k,A if a=='take' else R,24*k,'end' if far(n) else 'start',html.escape(n['name'])))
     for j,(c,t) in enumerate(((A,'Take'),(R,'Refund'),(K,'Keep'))): o.append('<text x="%d" y="%d" font-size="%d" fill="%s" text-anchor="start">%s</text>'%(x0+60*k,y0+(j+1)*110*k,90*k,c,t))
     open(path,'w',encoding='utf8').write('\n'.join(o)+'</svg>'); return True
+def page(L,svg,path):
+    """The same plan as one web page: picture on top, then the text of plan.md."""
+    o=[];end=''
+    for l in L:
+        t=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',html.escape(l)); k=re.match(r'\d+\. |- |\| |#+ ',l); k=k[0] if k else ''
+        want='ol' if k[:1].isdigit() else {'- ':'ul','| ':'table'}.get(k,'')
+        if l.startswith('|--') or (not l and end!='table'): continue
+        if want!=end: o+=['</%s>'%end]*bool(end)+['<%s>'%want]*bool(want); end=want
+        if want=='table': o.append('<tr>'+''.join('<td>%s</td>'%c.strip() for c in t.strip('|').split('|'))+'</tr>')
+        elif want: o.append('<li>'+t[len(k):]+'</li>')
+        elif k: o.append('<h%d>%s</h%d>'%(len(k)-1,t[len(k):],len(k)-1))
+        elif l: o.append('<p>'+t+'</p>')
+    if end: o.append('</%s>'%end)
+    open(path,'w',encoding='utf8').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>PoE2 Respec plan</title><style>body{background:#12141a;color:#e8e6e0;font:17px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px}svg{width:100%;height:auto;max-height:85vh}td{padding:4px 24px 4px 0}h1,h2{color:#d8b45a}li{margin:6px 0}</style>'+(open(svg,encoding='utf8').read() if svg else '')+'\n'.join(o)+'<p><small>Scores come from Path of Building Community. This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.</small></p></html>')
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
     for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('secs',int,5),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
-    os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=load(a.build,O)
+    os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=read(a.build,O)
     pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
     with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))) as ex: list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,FREE=1 if a.free else None),range(a.seeds)))
     ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
@@ -125,6 +148,6 @@ def main():
     gone=[t for _,n in steps if _=='refund' and '(borrowed' not in n['name'] for t in n['text'].split(' / ') if re.search(r'on you|Threshold|Area of Effect|Duration|Flask|Curse|Regeneration|Charge|Buildup|Magnitude|past \d+ seconds|Speed of|Cooldown',t)]
     if gone: L+=['','## You give up (little or none of this is in the score)','']+['- '+t for t in gone]
     if p['locked']: L+=['','## Kept, because the calculator cannot value it','']+['- %s: %s'%(l['name'],l['text']) for l in sorted(p['locked'],key=lambda l:l['name'])]
-    open(O+'/plan.md','w',encoding='utf8').write('\n'.join(L)+'\n')
+    open(O+'/plan.md','w',encoding='utf8').write('\n'.join(L)+'\n'); page(L,O+'/plan.svg' if pic else None,O+'/plan.html')
     print('OK %s | %s | dmg %+.1f%% (vs 0 res %s) | ehp %+.1f%% | hit %+.1f%% | %d take %d refund | kept %d | %s'%(p['ascendancy'],p['skills'][0]['name'],p['dmg']*100,'%+.1f%%'%(p['dmg0']*100) if 'dmg0' in p else 'not run',pc('ehp'),pc('hit'),len(p['take']),len(p['refund']),len(p['locked']),'picture' if pic else 'no picture'))
 if __name__=='__main__': main()
