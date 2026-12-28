@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+<Build level="40" targetVersion="0_1" className="Shadow" ascendClassName="None" mainSocketGroup="1" viewMode="TREE"/>
+<Skills activeSkillSet="1"><SkillSet id="1">
+<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Dagger Stab" gemId="Metadata/Items/Gems/SkillGemPlayerDefaultDagger" level="9" quality="0" enabled="true"/></Skill>
+<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Fire Trap" gemId="Metadata/Items/Gems/SkillGemFireTrap" level="8" quality="0" enabled="true"/></Skill>
+<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Concussive Trap" gemId="Metadata/Items/Gems/SkillGemConcussiveTrap" level="8" quality="0" enabled="true"/></Skill>
+<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Freezing Trap" gemId="Metadata/Items/Gems/SkillGemFreezingTrap" level="8" quality="0" enabled="true"/></Skill>
+<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Freezing Mark" gemId="Metadata/Items/Gems/SkillGemFreezingMark" level="8" quality="0" enabled="true"/></Skill>
+</SkillSet></Skills>
+<Items activeItemSet="1">
+<Item id="1">Rarity: RARE
+Test Knife
+Engraved Knife
+Implicits: 0
+80% increased Physical Damage</Item>
+<Item id="2">Rarity: RARE
+Test Trap
+Bladed Trap
+Implicits: 0
+80% increased Physical Damage</Item>
+<ItemSet id="1" useSecondWeaponSet="false"><Slot name="Weapon 1" itemId="1"/><Slot name="Weapon 1 Swap" itemId="2"/></ItemSet>
+</Items>
+<Config activeConfigSet="1"><ConfigSet id="1" title="Default"><Input name="enemyIsBoss" string="Boss"/></ConfigSet></Config>
+</PathOfBuilding2>
