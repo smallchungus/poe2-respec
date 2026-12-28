@@ -131,7 +131,7 @@ def main():
     for x in pre:
         for e in('.xml','.json'):
             if os.path.exists(x+e): os.remove(x+e)
-    json.dump(p,open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+    json.dump({**p,'steps':[[k,n['name'],n['text']] for k,n in steps]},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
     sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill else None
     sc=lambda f,r=None:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=sk,RES=r))[1].split('|')]
     w=[]

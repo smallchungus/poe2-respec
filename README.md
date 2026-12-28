@@ -10,6 +10,16 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 
 Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
 
+## Overlay for playing
+
+Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
+
+- It shows the next respec step. "Copy name" copies the passive's name, so you can paste it into the search box of the passive tree.
+- Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
+- "I put it on" compares new items with that one until you close the overlay.
+
+It sends nothing to the game. It looks at the clipboard once after you copy something, only while Path of Exile 2 is the front window. It knows the gear from when you made the plan, so make a new plan after big changes.
+
 ## Setup without the app
 
 Needs Windows, Git and Python 3.9 or newer. No Python packages. Run in this folder:

@@ -1,7 +1,8 @@
 """PoE2 Respec window: paste a build, get the picture and steps. All the work happens in optimize.py."""
-import ctypes,json,os,re,shutil,subprocess,sys,tempfile,threading,tkinter as tk
+import ctypes,json,os,re,shutil,subprocess,sys,threading,time,tkinter as tk
 from tkinter import messagebox,ttk
-H=os.path.dirname(os.path.abspath(__file__)); PY=os.path.join(os.path.dirname(sys.executable),'python.exe')
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay
+DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe')
 class App:
     def __init__(s,r):
         s.r,s.proc,s.out=r,None,None; r.title('PoE2 Respec'); r.resizable(False,False); r.protocol('WM_DELETE_WINDOW',s.close)
@@ -16,9 +17,15 @@ class App:
         g(ttk.Checkbutton(f,text='May also refund passives the calculator sees no value in (check these yourself)',variable=s.free),5,columnspan=3)
         s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),6); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),6,1,columnspan=2)
         s.msg=g(ttk.Label(f,wraplength=560,justify='left'),7,columnspan=3); b=g(ttk.Frame(f),8,columnspan=3)
-        s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Show picture and steps',lambda:os.startfile(s.out+'/plan.html')),('Add to in-game Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
+        s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Play with overlay',s.play),('Show picture and steps',lambda:os.startfile(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
         for x in s.after: x.pack(side='left',padx=(0,8))
         r.bind('<Return>',lambda e:s.start())
+        try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.out=s.state['out']; s.ready('Your last plan. ')
+        except (OSError,ValueError,KeyError): s.state={}
+    def save(s): json.dump(s.state,open(DATA+'/state.json','w',encoding='utf8'))
+    def play(s):
+        p=json.load(open(s.out+'/plan.json',encoding='utf8')); b=next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))
+        s.r.withdraw(); Overlay(s.r,b,p['steps'],s.state,s.save,s.r.deiconify,s.state.get('w',.5))
     def paste(s):
         try: t=s.r.clipboard_get().strip()
         except tk.TclError: return
@@ -28,7 +35,9 @@ class App:
         if s.proc or not t: return
         if not(s.pts.get().isdigit() and s.ref.get().isdigit()): return messagebox.showerror('PoE2 Respec','Points must be whole numbers.')
         if re.match(r'(www\.)?(pobb\.in|poe\.ninja)/',t): t='https://'+t
-        s.out=tempfile.mkdtemp(prefix='poe2-respec-'); f=s.out+'/build.txt'; open(f,'w',encoding='utf8').write(t)
+        s.out=os.path.join(DATA,time.strftime('%Y%m%d-%H%M%S')); os.makedirs(s.out,exist_ok=True); f=s.out+'/build.txt'; t=t.strip('"')
+        if os.path.isfile(t) and t.lower().endswith(('.xml','.json')): f=s.out+'/input'+t[t.rindex('.'):].lower(); shutil.copyfile(t,f) # a saved Path of Building build or character file
+        else: open(f,'w',encoding='utf8').write(t)
         s.proc=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--out',s.out,'--weight','%.2f'%(s.w.get()/100),'--points',s.pts.get(),'--refund',s.ref.get()]+['--free']*s.free.get(),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
         s.go['state']='disabled'; s.bar.start(12); s.msg['text']='Testing thousands of trees. This takes about half a minute.'
         for x in s.after: x['state']='disabled'
@@ -38,10 +47,11 @@ class App:
         code,s.proc=s.proc.returncode,None; s.go['state']='normal'; s.bar.stop()
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=res[0][1].decode('utf8','replace').strip().splitlines() if res else []; s.msg['text']='That did not work. '+(e[-1][:400] if e else 'No reason was given.'); return
+        s.state.update(out=s.out,step=0,w=s.w.get()/100); s.save(); s.ready(''); os.startfile(s.out+'/plan.html')
+    def ready(s,pre):
         p=json.load(open(s.out+'/plan.json',encoding='utf8')); b,a=p['before']['ehp'],p['after']['ehp']; n=len(p['take'])
-        s.msg['text']='%s: damage %+.1f%%, effective life %+.1f%%. %d to take, %d to refund.'%(p['ascendancy'] or p['class'],p['dmg']*100,(a/b-1)*100 if b else 0,n,len(p['refund'])) if n else 'No change found that beats this tree.'
+        s.msg['text']=pre+'%s: damage %+.1f%%, effective life %+.1f%%. %d to take, %d to refund.'%(p['ascendancy'] or p['class'],p['dmg']*100,(a/b-1)*100 if b else 0,n,len(p['refund'])) if n else 'No change found that beats this tree.'
         for x in s.after: x['state']='normal'
-        os.startfile(s.out+'/plan.html')
     def planner(s):
         b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); g=b.value+'/My Games/Path of Exile 2'
         if not os.path.isdir(g): return messagebox.showinfo('PoE2 Respec','Path of Exile 2 was not found in your Documents. The file is plan.build in the folder that opens with "Open folder".')

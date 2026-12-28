@@ -1,0 +1,36 @@
+-- Item check for the overlay. env: IN build, W damage weight. One line in = item text with "\1" for line breaks, or WEAR. One line out = "ITEM ..."
+dofile((LIB:gsub('lib.lua','core.lua')))
+local W,IT=tonumber(os.getenv("W") or "") or .5,build.itemsTab
+local function say(...) io.stdout:write("ITEM ",table.concat({...},"|"),"\n") io.stdout:flush() end
+local RES={{"FireResist","fire"},{"ColdResist","cold"},{"LightningResist","lightning"}}
+local function measure(ov) local r={d={}}
+  for i,s in ipairs(SKILLS) do local rate if s.thr then pickskill(s.g,s.thr) rate=num(CF(ov,false,nil,true).Speed) end
+    pickskill(s.g,s.a) local o=CF(ov,false,nil,i>1) r.d[i]=sustained(o,rate) if i==1 then r.o=o end end
+  local o=r.o r.ehp=num(o.TotalEHP) r.hit=math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken)) return r end
+local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
+local B=measure({}) local last
+local function check(raw)
+  local item=new("Item"):Item(raw) if not item.base then return say("none","That is not gear I can check.") end
+  if raw:find("\nUnidentified") then return say("none","Identify it first.") end
+  if item.rarity=="RARE" then for _,s in pairs(IT.slots) do local c=IT.items[s.selItemId] if c and c.name==item.name then return say("none","You are already wearing this.") end end end
+  item:BuildModList() IT:UpdateSockets() local best
+  local ws=build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or IT.activeItemSet.weaponSet
+  for name,slot in pairs(IT.slots) do
+    if IT:IsItemValidForSlot(item,name) and not slot.inactive and (not slot.weaponSet or slot.weaponSet==ws) and (slot.weaponSet or slot.shown()) then
+      local r=measure({repSlotName=name,repItem=item}) local d=0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.d[i],B.d[i]) end
+      local e,h=ln(r.ehp,B.ehp),ln(r.hit,B.hit) local v=W*d+(1-W)*(e+h)/2
+      if not best or v>best.v or (v==best.v and name<best.name) then best={v=v,d=d,e=e,h=h,o=r.o,name=name,slot=slot} end end end
+  if not best then return say("none","Your build has no slot for this.") end
+  local w,o,b={},best.o,B.o
+  for _,x in ipairs(RES) do local now,was=num(o[x[1]]),num(b[x[1]]) if now<was and now<75 then w[#w+1]=string.format("%s res %d to %d",x[2],was,now) end end
+  local lv=num(item.requirements and item.requirements.level) if lv>build.characterLevel then w[#w+1]="needs level "..lv end
+  for _,a in ipairs{"Str","Dex","Int"} do local m=num(o["Req"..a])-num(o[a]) if m>0 and m>num(b["Req"..a])-num(b[a]) then w[#w+1]=string.format("short %d %s",math.ceil(m),a) end end
+  local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do if l.extra then skip=skip+1 end end end
+  if skip>0 then w[#w+1]=skip.." line"..(skip>1 and "s" or "").." not counted" end
+  local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}
+  say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", ")) end
+say("ready",SKILLS[1].name,build.characterLevel)
+for line in io.stdin:lines() do local ok,e=true
+  if line=="WEAR" then if last then ok,e=pcall(function() IT:AddItem(last.item,true) last.slot:SetSelItemId(last.item.id) IT:PopulateSlots() out() CF=build.calcsTab:GetMiscCalculator() B=measure({}) last=nil say("worn") end) end
+  else ok,e=pcall(check,(line:gsub("\r",""):gsub("\1","\n"))) end
+  if not ok then io.stdout:write("LUA "..tostring(e).."\n") say("none","Could not check that item.") end end
