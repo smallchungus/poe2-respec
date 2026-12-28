@@ -95,12 +95,12 @@ def picture(p,steps,T,path):
     open(path,'w',encoding='utf8').write('\n'.join(o)+'</svg>'); return True
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('secs',int,25),('seeds',int,3),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('secs',int,5),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
     os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=load(a.build,O)
     pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
-    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,FREE=1 if a.free else None),range(a.seeds)))
+    with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))) as ex: list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,FREE=1 if a.free else None),range(a.seeds)))
     ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
     assert good,'no plan survived being applied'
     i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; steps=order(p); T=tree()

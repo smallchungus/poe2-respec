@@ -26,53 +26,79 @@ local function copy(s) local c={} for k in pairs(s) do c[k]=true end return c en
 local BUDGET=N0+PTS
 local function regen(o) return num(o.LifeRegenRecovery)+num(o.LifeLeechGainRate)+num(o.LifeOnHitRate) end
 local ALL evals=0
-local function score(set) evals=evals+1
+-- PoB's fast mode reuses items and gems, which a passive change leaves alone. One calculator per skill, since each keeps its own state.
+-- It is only used to search: every new best plan is scored again by the full calculator.
+local FAST={requirementsItems=true,requirementsGems=true,skills=true} local fcf={}
+local function calc(g,a,ov,skip,fast) pickskill(g,a) if not fast then return CF(ov,false,nil,skip) end
+  local k=g.."/"..a fcf[k]=fcf[k] or build.calcsTab:GetMiscCalculator() FAST.skipEHP=skip return fcf[k](ov,false,FAST) end
+local B,BF -- the starting build, scored in full and in fast mode
+local function score(set,fast) evals=evals+1
   local add,rem,flex={},{},0
   for n in pairs(set) do if not ORIG[n] then add[n]=true if n.isAttribute then flex=flex+1 end end end
   for n in pairs(ORIG) do if not set[n] then rem[n]=true end end
   local ov,r={addNodes=add,removeNodes=rem},{dmg={}}
-  for i,s in ipairs(SKILLS) do local rate
-    if s.thr then pickskill(s.g,s.thr) rate=num(CF(ov,false,nil,true).Speed) end
-    pickskill(s.g,s.a) local o=CF(ov,false,nil,i>1) r.dmg[i]=sustained(o,rate)
+  for i,s in ipairs(SKILLS) do local rate local fast=fast and not s.slow
+    if s.thr then rate=num(calc(s.g,s.thr,ov,true,fast).Speed) end
+    local o=calc(s.g,s.a,ov,i>1,fast) r.dmg[i]=sustained(o,rate)
     if i==1 then r.ehp=num(o.TotalEHP) r.hit=math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken))
       r.need=0 for _,a in ipairs{"Str","Dex","Int"} do r.need=r.need+math.max(0,num(o["Req"..a])-num(o[a])) end r.need=math.max(0,r.need-5*flex)
       r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end end
+  -- fast mode can be off by a fixed amount (it may count Spirit from granted skills twice), so measure from its own start
+  if fast and BF then for k,v in pairs(r) do if k=="dmg" then for i,d in ipairs(v) do if BF.dmg[i]>0 then v[i]=d*B.dmg[i]/BF.dmg[i] end end
+    elseif (k=="ehp" or k=="hit") and BF[k]>0 then r[k]=v*B[k]/BF[k] else r[k]=v+B[k]-BF[k] end end end
   return r end
-local B=score(ORIG)
+B=score(ORIG) score(ORIG,true) BF=score(ORIG,true) -- the first fast call builds its state in full, only the second shows the offset
+for i,d in ipairs(B.dmg) do if math.abs(BF.dmg[i]-d)>d*.001 then SKILLS[i].slow=true end end BF=nil BF=score(ORIG,true) -- fast mode cannot do some triggered skills
 local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
 local function parts(r) local d=0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.dmg[i],B.dmg[i]) end return d,.5*ln(r.ehp,B.ehp)+.5*ln(r.hit,B.hit) end
 -- Floors: things the score ignores must not quietly get worse.
-local function legal(r) local d,s=parts(r) return d>-.03 and s>-.03 and r.stun>=B.stun*.9 and r.ail>=B.ail*.9 and r.need<=B.need and r.spirit>=math.min(0,B.spirit) and r.mana>=B.mana*.9 and r.manafree>=math.min(B.manafree,B.manafree*.85) and r.ms>=B.ms-.001 and r.rec>=B.rec-math.abs(B.rec)*.1 end
+local function short(r) local d,s=parts(r) local t=0 local function need(v,floor,scale) if v<floor-1e-9 then t=t+(floor-v)/math.max(math.abs(scale or floor),1) end end
+  if d<-.03 then t=t-.03-d end if s<-.03 then t=t-.03-s end
+  need(r.stun,B.stun*.9) need(r.ail,B.ail*.9) need(-r.need,-B.need,50) need(r.spirit,math.min(0,B.spirit),50) need(r.mana,B.mana*.9) need(r.manafree,math.min(B.manafree,B.manafree*.85),B.mana) need(r.ms,B.ms-.001) need(r.rec,B.rec-math.abs(B.rec)*.1) return t end
+local function legal(r) return short(r)==0 end
 local function val0(r) local d,s=parts(r) return W*d+(1-W)*s end
-local function obj(r) return legal(r) and val0(r) or -9 end
+local function obj(r) return val0(r)-3*short(r) end -- the search may pass through a plan that breaks a floor, but never keeps one
 local function extra(n) return n.extra or n.unknown end -- text Path of Building could not read
 -- standalone value of each node, and locks
 assert(N0>=size(all)*.5,"could not find where this tree starts")
 local val,why={},{}
-for n in pairs(ORIG) do local s=copy(ORIG) s[n]=nil val[n]=math.max(0,-val0(score(s)))
+for n in pairs(ORIG) do local s=copy(ORIG) s[n]=nil local r=score(s,true) val[n]=math.max(0,-val0(r))
   local k=not free(n) and "fixed" or (n.allocMode or 0)~=0 and "weapon set" or extra(n) and "unreadable" or (os.getenv("FREE")==nil and not n.isAttribute and val[n]<5e-4) and "no effect seen" or nil
+  val[n]=math.max(0,-obj(r)) -- losing a node that breaks a floor costs more than its damage and defence
   if k then LOCK[n]=true why[n]=k end end
 local function ok(n) return free(n) and not extra(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
 local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) do d[n]=0 q[#q+1]=n end for n in pairs(set) do if (n.allocMode or 0)==0 then d[n]=0 q[#q+1]=n end end
   while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
-for n,d in pairs((bfs(ORIG,8))) do if d>0 and #(n.sd or {})>0 then local s=copy(ORIG) s[n]=true val[n]=math.max(0,val0(score(s))) end end
-local function leaves(set) local t={} for n in pairs(set) do if not LOCK[n] then local s=copy(set) s[n]=nil if conn(s) then t[#t+1]=n end end end return t end
+for n,d in pairs((bfs(ORIG,7))) do if d>0 and #(n.sd or {})>0 then local s=copy(ORIG) s[n]=true val[n]=math.max(0,val0(score(s,true))) end end
 local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c+1 end end return c end
-local best,bs,cs,cv=copy(ORIG),0,copy(ORIG),0
-local t0=os.clock()
-while os.clock()-t0<SECS do
-  local f=(os.clock()-t0)/SECS local temp=.002*(1-f)^2+.0003 local s=copy(cs)
-  local d,p=bfs(s,7) local c,tot={},0
-  for n,dd in pairs(d) do if dd>0 then local v,m=0,n while m and not s[m] and not ISROOT[m] do v=v+(val[m] or 0) m=p[m] end local w=(v/dd+1e-5)^1.4 tot=tot+w c[#c+1]={n,w} end end
-  local x,m=math.random()*tot,nil for _,e in ipairs(c) do x=x-e[2] if x<=0 then m=e[1] break end end
-  local new={} while m and not s[m] and not ISROOT[m] do s[m]=true new[m]=true m=p[m] end
-  local good=true
-  while good and size(s)>BUDGET do local full,bn,bv=refunds(s)>=R,nil,1e9
-    for _,n in ipairs(leaves(s)) do if not new[n] and not (full and ORIG[n]) then local v=(val[n] or 0)*(.6+.8*math.random())+1e-5*math.random() if v<bv then bv=v bn=n end end end
-    if bn then s[bn]=nil else good=false end end
-  if good and refunds(s)<=R and conn(s) then local o=obj(score(s))
-    if o>cv or math.random()<math.exp((o-cv)/temp) then cs,cv=s,o if o>bs+1e-9 then best,bs=copy(s),o end end end
-  if math.random()<.01 then cs,cv=copy(best),bs end
+local best,bs=copy(ORIG),0
+local t0,memo=os.clock(),{}
+local function try(s) local k={} for n in pairs(s) do if not ORIG[n] then k[#k+1]=n.id end end for n in pairs(ORIG) do if not s[n] then k[#k+1]=-n.id end end table.sort(k) k=table.concat(k,",")
+  if memo[k] then return memo[k] end local r=score(s,true) local o=obj(r)
+  if o>bs+1e-9 and legal(r) then r=score(s) o=obj(r) if o>bs+1e-9 and legal(r) then best,bs=copy(s),o end end memo[k]=o return o end
+-- drop the cheapest nodes that can go without cutting others off, until the tree fits
+local function trim(s,new) while size(s)>BUDGET do local full,t,done=refunds(s)>=R,{},false
+    for n in pairs(s) do if not LOCK[n] and not new[n] and not (full and ORIG[n]) then t[#t+1]={n,(val[n] or 0)*(.8+.4*math.random())+1e-5*math.random()} end end
+    table.sort(t,function(a,b) return a[2]<b[2] end)
+    for _,e in ipairs(t) do s[e[1]]=nil if conn(s) then done=true break end s[e[1]]=true end if not done then return false end end return refunds(s)<=R end
+-- keep taking the best of the most promising paths until none helps
+local function fill(s,o,kick) local miss=0 -- kick: first take one path even if it makes the plan worse
+  while miss<2 and os.clock()-t0<SECS do local d,p=bfs(s,7) local c={}
+    for n,dd in pairs(d) do if dd>0 then local v,m=0,n while m and not s[m] and not ISROOT[m] do v=v+(val[m] or 0) m=p[m] end if v>0 then c[#c+1]={n,v/dd*(.6+.8*math.random())} end end end
+    table.sort(c,function(a,b) return a[2]>b[2] end) if kick and c[1] then c[1]=c[math.random(math.min(#c,40))] end for i=7,math.min(14,#c) do local j=math.random(i,math.max(i,math.min(#c,60))) c[i],c[j]=c[j],c[i] end -- plus 8 long shots: some nodes only pay off together
+    local bt,bo=nil,kick and -9 or o+1e-6
+    for i=1,kick and 1 or math.min(14,#c) do local t,new,m=copy(s),{},c[i][1] while m and not s[m] and not ISROOT[m] do t[m]=true new[m]=true m=p[m] end
+      if trim(t,new) then local v=try(t) if v>bo then bt,bo=t,v end end end
+    kick=false if bt then s,o,miss=bt,bo,0 else miss=miss+1 end end
+  return s,o end
+local cs,cv=fill(copy(ORIG),0)
+while os.clock()-t0<SECS do local s,add=copy(cs),{} for n in pairs(cs) do if not ORIG[n] then add[#add+1]=n end end
+  -- undo a random part of the plan, give back refunded nodes, then rebuild
+  for _=1,math.random(1,math.max(1,#add)) do local i=math.random(math.max(1,#add)) local n=add[i] if n and s[n] then s[n]=nil if not conn(s) then s[n]=true end end end
+  local back={} for n in pairs(ORIG) do if not s[n] then back[#back+1]={n,(val[n] or 0)*(.5+math.random())} end end table.sort(back,function(a,b) return a[2]>b[2] end)
+  local go=true while go and size(s)<BUDGET do go=false for _,e in ipairs(back) do if not s[e[1]] then s[e[1]]=true if conn(s) then go=true break end s[e[1]]=nil end end end
+  local o s,o=fill(s,try(s),math.random()<.5) if o>cv or math.random()<math.exp((o-cv)/.004) then cs,cv=s,o end
+  if math.random()<.1 then cs,cv=copy(best),bs end
 end
 -- drop swaps that do not earn their refund: try undoing each added leaf for a refunded node
 local r=score(best) local take,ref={},{}

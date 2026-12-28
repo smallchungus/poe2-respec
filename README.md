@@ -23,7 +23,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--refund N` | most points to refund | 10 |
 | `--weight 0..1` | 0 = all defence, 1 = all damage | 0.5 |
 | `--skill "Name"` | skill to optimize | the one selected in the build |
-| `--secs N`, `--seeds N` | search time and number of searches | 25, 3 |
+| `--secs N`, `--seeds N` | search time and number of searches | 5, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
 Output: `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).
