@@ -1,0 +1,8 @@
+pob/
+out/
+__pycache__/
+*.xml
+*.json
+*.build
+*.svg
+plan.md

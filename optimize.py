@@ -1,0 +1,129 @@
+"""Optimize the passive tree of any PoE2 build.
+python optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--secs N] [--seeds N] [--free] [--out DIR]
+BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all defence."""
+import argparse,base64,html,json,math,os,re,subprocess,sys,urllib.request,zlib
+from concurrent.futures import ThreadPoolExecutor
+H=os.path.dirname(os.path.abspath(__file__))
+def load(src,out):
+    if os.path.isfile(src):
+        if src.endswith('.json'): return os.path.abspath(src)
+        x=open(src,encoding='utf8').read()
+        if x.lstrip().startswith('<'): return os.path.abspath(src)
+        src=x.strip()
+    m=re.fullmatch(r'https://(pobb\.in|poe\.ninja/poe2/pob)/([\w-]+)',src)
+    if m:
+        u='https://pobb.in/pob/'+m[2] if m[1]=='pobb.in' else 'https://poe.ninja/poe2/pob/raw/'+m[2]
+        src=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20).read(2_000_000).decode().strip()
+    d=zlib.decompressobj(); x=d.decompress(base64.urlsafe_b64decode(src+'='*(-len(src)%4)),20_000_000).decode('utf8')
+    assert '<PathOfBuilding2' in x[:300],'not a PoE2 Path of Building code'
+    p=os.path.join(out,'input.xml'); open(p,'w',encoding='utf8').write(x); return p
+def lua(script,**env):
+    r=subprocess.run([sys.executable,'-I',H+'/pob.py',H+'/pob',H+'/'+script],stdin=subprocess.DEVNULL,capture_output=True,env={**os.environ,**{k:str(v) for k,v in env.items() if v is not None}},timeout=600)
+    t=r.stdout.decode('utf8','replace')
+    if r.returncode or 'LUA ERROR' in t: raise SystemExit('calculator failed: '+(t+r.stderr.decode('utf8','replace'))[-600:])
+    return t
+def order(p):
+    """Click order where the tree stays connected and points never run out."""
+    L={n['id']:n['links'] for k in('orig','take') for n in p[k]}; mode={n['id']:n['mode'] for n in p['final']}; S=set(p['starts'])
+    cur={n['id'] for n in p['orig']}; take={n['id']:n for n in p['take']}; ref={n['id']:n for n in p['refund']}
+    adj={}
+    for a,l in L.items():
+        for b in l: adj.setdefault(a,set()).add(b); adj.setdefault(b,set()).add(a)
+    def seen(s):
+        v=set(S);q=list(S)
+        while q:
+            a=q.pop()
+            for b in adj.get(a,()):
+                if b in s and b not in v and (not mode.get(a) or mode.get(a)==mode.get(b)): v.add(b);q.append(b)
+        return v-S
+    assert seen(cur)==cur,'start tree not connected'
+    pts,steps,lent,kept=p['points'],[],{},{n['id']:n for n in p['orig'] if n['id'] not in ref and not mode.get(n['id'])}
+    while take or ref or lent:
+        if not take and not ref: take,lent=lent,{}
+        c=[i for i in take if i in seen(cur|{i})] if pts>0 else []
+        if c: i=max(c,key=lambda i:take[i]['val']); steps.append(('take',take.pop(i))); cur.add(i); pts-=1; continue
+        c=[i for i in ref if seen(cur-{i})==cur-{i}]
+        if not c: # swaps that depend on each other: borrow a point from a kept branch tip, retake it at the end
+            c=[i for i in kept if i in cur and seen(cur-{i})==cur-{i} and not any(i in L[t] or t in L[i] for t in take)]
+            assert c,'no legal click order'
+            i=min(c,key=lambda i:kept[i]['val']); lent[i]=kept[i]; steps.append(('refund',{**kept[i],'name':kept[i]['name']+' (borrowed, you retake it at the end)'})); cur.discard(i); pts+=1; continue
+        i=min(c,key=lambda i:ref[i]['val']); steps.append(('refund',ref.pop(i))); cur.discard(i); pts+=1
+    want={f['id'] for f in p['final']}; assert seen(cur)==cur and cur<=want and all(n['id'] in cur for n in p['take']) and not any(n['id'] in cur for n in p['refund']),'plan does not reach its target'; return steps
+def tree(): return json.load(open(H+'/pob/src/TreeData/1_0/tree.json',encoding='utf8'))
+def buildfile(p,steps,T,path):
+    N=T['nodes']; note={n['id']:'<green>{Step %d of %d}'%(k,len(steps))+('\nPick '+n['name'] if n['name'] in('Strength','Dexterity','Intelligence') else '') for k,(a,n) in enumerate(steps,1) if a=='take'}
+    asc=next((a.get('internalId') or a['id'] for c in T['classes'] for a in c['ascendancies'] if a['name']==p['ascendancy']),None)
+    ps=[]
+    for f in p['final']:
+        sid=N.get(str(f['id']),{}).get('stringId')
+        if not sid: continue
+        o={'id':sid}
+        if f['mode']: o['weapon_set']=f['mode']
+        if f['id'] in note: o['additional_text']=note[f['id']]
+        ps.append(o if len(o)>1 else sid)
+    b={'name':'Optimized '+(p['ascendancy'] or p['class']),'description':'Refund in order: '+', '.join(n['name'] for a,n in steps if a=='refund'),'passives':ps}
+    if asc: b['ascendancy']=asc
+    json.dump(b,open(path,'w',encoding='utf8'),indent=1)
+def picture(p,steps,T,path):
+    N,G,C=T['nodes'],T['groups'],T['constants']; P={}
+    for k,n in N.items():
+        if 'group' not in n or n.get('ascendancyName') or n.get('ascendancyId') or not G[n['group']-1]: continue
+        g=G[n['group']-1]; a=C['orbitAnglesByOrbit'][n['orbit']][n['orbitIndex']]; r=C['orbitRadii'][n['orbit']]; P[int(k)]=(g['x']+math.sin(a)*r,g['y']-math.cos(a)*r)
+    E={tuple(sorted((int(k),c['id']))) for k,n in N.items() for c in n.get('connections',[]) if int(k) in P and c['id'] in P}; used={i for e in E for i in e}
+    own={n['id'] for n in p['orig']}|set(p['starts']); want={f['id'] for f in p['final']}|set(p['starts'])
+    ch=[n['id'] for _,n in steps if n['id'] in P]
+    if not ch: return False
+    m=900; X=[P[i][0] for i in ch];Y=[P[i][1] for i in ch]; x0,x1,y0,y1=min(X)-m,max(X)+m,min(Y)-m,max(Y)+m
+    K,A,R='#d8b45a','#3ddc84','#ff5c5c'; k=max(1,(x1-x0)/6000); num={n['id']:j for j,(_,n) in enumerate(steps,1)}
+    o=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="%d %d %d %d" width="1600" font-family="sans-serif" font-weight="bold" text-anchor="middle"><rect x="%d" y="%d" width="100%%" height="100%%" fill="#12141a"/>'%(x0,y0,x1-x0,y1-y0,x0,y0)]
+    for z in(0,1):
+        for a,b in E:
+            i,w=a in want and b in want,a in own and b in own
+            if z!=i: continue
+            c,t=(K,22) if i and w else (A,22) if i else (R,14) if w else ('#2b303b',7)
+            o.append('<path d="M%d %dL%d %d" stroke="%s" stroke-width="%d"%s/>'%(*P[a],*P[b],c,t*k,' stroke-dasharray="40 25"' if w and not i else ''))
+    for i in used:
+        x,y=P[i]
+        if not(x0<x<x1 and y0<y<y1): continue
+        c=K if i in own and i in want else A if i in want else R if i in own else '#3a404d'
+        o.append('<circle cx="%d" cy="%d" r="%d" fill="%s"/>'%(x,y,(52 if i in num else 36 if c==K else 20)*k,c))
+        if i in num: o.append('<text x="%d" y="%d" font-size="%d" fill="#0b0c10">%d</text>'%(x,y+18*k,52*k,num[i]))
+    for a,n in steps:
+        if n['notable'] and n['id'] in P: o.append('<text x="%d" y="%d" font-size="%d" fill="%s" stroke="#12141a" stroke-width="%d" paint-order="stroke">%s</text>'%(P[n['id']][0],P[n['id']][1]-70*k,80*k,A if a=='take' else R,24*k,html.escape(n['name'])))
+    for j,(c,t) in enumerate(((A,'Take'),(R,'Refund'),(K,'Keep'))): o.append('<text x="%d" y="%d" font-size="%d" fill="%s" text-anchor="start">%s</text>'%(x0+60*k,y0+(j+1)*110*k,90*k,c,t))
+    open(path,'w',encoding='utf8').write('\n'.join(o)+'</svg>'); return True
+def main():
+    a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
+    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('secs',int,25),('seeds',int,3),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
+    if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
+    os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=load(a.build,O)
+    pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
+    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,FREE=1 if a.free else None),range(a.seeds)))
+    ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
+    assert good,'no plan survived being applied'
+    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; steps=order(p); T=tree()
+    os.replace(pre[i]+'.xml',O+'/plan.xml')
+    for x in pre:
+        for e in('.xml','.json'):
+            if os.path.exists(x+e): os.remove(x+e)
+    json.dump(p,open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+    sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill else None
+    sc=lambda f,r=None:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=sk,RES=r))[1].split('|')]
+    w=[]
+    if sk:
+        with ThreadPoolExecutor(3) as ex: b0,n0,n1=ex.map(lambda t:sc(*t),((IN,0),(O+'/plan.xml',0),(O+'/plan.xml',None)))
+        got=p['skills'][0]['after']; assert abs(n1[0]/got-1)<.02,('saved file scores differently',n1[0],got); p['dmg0']=n0[0]/max(b0[0],1)-1
+        if p['dmg']>.05 and p['dmg0']<p['dmg']*.6: w.append('Most of the damage gain is resistance penetration. If curses or exposure already lower enemy resistance, expect about %+.0f%%, not %+.0f%%.'%(p['dmg0']*100,p['dmg']*100))
+    pc=lambda k:(p['after'][k]/p['before'][k]-1)*100 if p['before'][k] else 0
+    for s in p['skills']: s['name']=s['name'].strip() or 'main skill in the build'
+    L=['# %s, level %d'%(p['ascendancy'] or p['class'],p['level']),'','Scored skill: '+', '.join('%s (%d%%)'%(s['name'],s['weight']*100) for s in p['skills']),'','| | Change |','|---|---|','| Damage | %+.1f%% |'%(p['dmg']*100),'| Effective life | %+.1f%% |'%pc('ehp'),'| Biggest hit survived | %+.1f%% |'%pc('hit'),'','## Steps','']
+    L+=['%d. **%s %s**: %s'%(k,s.title(),n['name'],n['text']) for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
+    if w: L+=['','## Watch out','']+['- '+x for x in w]
+    # ponytail: keyword list, not a real model of what the score misses; extend when a plan drops something useful
+    gone=[t for _,n in steps if _=='refund' and '(borrowed' not in n['name'] for t in n['text'].split(' / ') if re.search(r'on you|Threshold|Area of Effect|Duration|Flask|Curse|Regeneration|Charge|Buildup|Magnitude|past \d+ seconds|Speed of|Cooldown',t)]
+    if gone: L+=['','## You give up (little or none of this is in the score)','']+['- '+t for t in gone]
+    if p['locked']: L+=['','## Kept, because the calculator cannot value it','']+['- %s: %s'%(l['name'],l['text']) for l in sorted(p['locked'],key=lambda l:l['name'])]
+    open(O+'/plan.md','w',encoding='utf8').write('\n'.join(L)+'\n')
+    print('OK %s | %s | dmg %+.1f%% (vs 0 res %s) | ehp %+.1f%% | hit %+.1f%% | %d take %d refund | kept %d | %s'%(p['ascendancy'],p['skills'][0]['name'],p['dmg']*100,'%+.1f%%'%(p['dmg0']*100) if 'dmg0' in p else 'not run',pc('ehp'),pc('hit'),len(p['take']),len(p['refund']),len(p['locked']),'picture' if pic else 'no picture'))
+if __name__=='__main__': main()

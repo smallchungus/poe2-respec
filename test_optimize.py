@@ -1,0 +1,9 @@
+"""python test_optimize.py : click order logic, no calculator needed."""
+from optimize import order
+n=lambda i,l:{'id':i,'name':str(i),'links':l,'val':i}
+# start 0 - 1 - 2 - 3, new route 0 - 9 - 3 replaces 1 and 2; 4 and 5 hang off 3 and 4
+o=[n(1,[0,2]),n(2,[1,3]),n(3,[2,9,4]),n(4,[3,5]),n(5,[4]),n(6,[0])]
+p=lambda pts:dict(starts=[0],points=pts,orig=o,take=[n(9,[0,3])],refund=[o[1]],final=[{'id':i,'mode':0} for i in(1,3,4,5,6,9)])
+s=order(p(1)); assert [(a,x['id']) for a,x in s]==[('take',9),('refund',2)],s
+s=order(p(0)); assert [a for a,_ in s]==['refund','take','refund','take'] and s[0][1]['id']==s[3][1]['id']!=3,s
+print('ok')
