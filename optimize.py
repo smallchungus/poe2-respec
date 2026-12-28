@@ -26,15 +26,16 @@ def order(p):
     """Click order where the tree stays connected and points never run out."""
     L={n['id']:n['links'] for k in('orig','take') for n in p[k]}; mode={n['id']:n['mode'] for n in p['final']}; S=set(p['starts'])
     cur={n['id'] for n in p['orig']}; take={n['id']:n for n in p['take']}; ref={n['id']:n for n in p['refund']}
-    adj={}
+    need={n['id']:n.get('needs') or [] for k in('orig','take') for n in p[k]}; adj={}
     for a,l in L.items():
         for b in l: adj.setdefault(a,set()).add(b); adj.setdefault(b,set()).add(a)
     def seen(s):
-        v=set(S);q=list(S)
+        v=set(S);q=list(S);wait=set()
         while q:
             a=q.pop()
             for b in adj.get(a,()):
-                if b in s and b not in v and (not mode.get(a) or mode.get(a)==mode.get(b)): v.add(b);q.append(b)
+                if b in s and b not in v and (not mode.get(a) or mode.get(a)==mode.get(b)): wait.add(b)
+            for b in [b for b in wait if all(x in v for x in need.get(b,()))]: wait.discard(b); v.add(b); q.append(b)
         return v-S
     assert seen(cur)==cur,'start tree not connected'
     pts,steps,lent,kept=p['points'],[],{},{n['id']:n for n in p['orig'] if n['id'] not in ref and not mode.get(n['id'])}

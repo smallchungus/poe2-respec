@@ -11,8 +11,14 @@ local ISROOT={} for _,n in ipairs(ROOTS) do ISROOT[n]=true end
 local function free(n) return not n.ascendancyName and (n.type=="Normal" or n.type=="Notable") and #n.linked>0 and not n.isMultipleChoiceOption and not n.containJewelSocket end
 local all,ORIG,LOCK,N0={},{},{},0
 for _,n in pairs(sp.allocNodes) do if n~=START and not n.ascendancyName and #n.linked>0 then all[n]=true end end
+-- some nodes need several others first (Aspect of the Sisters needs three)
+local function unlocked(m,seen) for _,id in ipairs(m.unlockConstraint and m.unlockConstraint.nodes or {}) do local x=sp.nodes[id] if x and not seen[x] and not (x.ascendancyName and x.alloc) and (all[x] or not all[m]) then return false end end return true end
 -- normal points cannot path through weapon set points
-local function reach(set) local seen,q,c={},{},0 for _,n in ipairs(ROOTS) do seen[n]=true q[#q+1]=n end while #q>0 do local n=table.remove(q) for _,m in ipairs(n.linked) do if set[m] and not seen[m] and ((n.allocMode or 0)==0 or n.allocMode==m.allocMode) then seen[m]=true c=c+1 q[#q+1]=m end end end return seen,c end
+local function reach(set) local seen,q,c,wait={},{},0,{} for _,n in ipairs(ROOTS) do seen[n]=true q[#q+1]=n end
+  while #q>0 do while #q>0 do local n=table.remove(q) for _,m in ipairs(n.linked) do if set[m] and not seen[m] and ((n.allocMode or 0)==0 or n.allocMode==m.allocMode) then
+      if unlocked(m,seen) then seen[m]=true c=c+1 q[#q+1]=m else wait[m]=true end end end end
+    for m in pairs(wait) do if seen[m] then wait[m]=nil elseif unlocked(m,seen) then wait[m]=nil seen[m]=true c=c+1 q[#q+1]=m end end end
+  return seen,c end
 local r0=reach(all) for n in pairs(all) do if r0[n] then ORIG[n]=true N0=N0+1 end end
 local function size(s) local c=0 for _ in pairs(s) do c=c+1 end return c end
 local function conn(s) local _,c=reach(s) return c==size(s) end
@@ -55,7 +61,7 @@ local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c
 local best,bs,cs,cv=copy(ORIG),0,copy(ORIG),0
 local t0=os.clock()
 while os.clock()-t0<SECS do
-  local f=(os.clock()-t0)/SECS local temp=.02*(1-f)^2+.0003 local s=copy(cs)
+  local f=(os.clock()-t0)/SECS local temp=.002*(1-f)^2+.0003 local s=copy(cs)
   local d,p=bfs(s,7) local c,tot={},0
   for n,dd in pairs(d) do if dd>0 then local v,m=0,n while m and not s[m] and not ISROOT[m] do v=v+(val[m] or 0) m=p[m] end local w=(v/dd+1e-5)^1.4 tot=tot+w c[#c+1]={n,w} end end
   local x,m=math.random()*tot,nil for _,e in ipairs(c) do x=x-e[2] if x<=0 then m=e[1] break end end
@@ -86,7 +92,7 @@ local fin={} for id,n in pairs(sp.allocNodes) do if not ISROOT[n] and #n.linked>
 local OUT=os.getenv("OUT") local f=assert(io.open(OUT..".xml","wb")) f:write((build:SaveDB("b"))) f:close()
 -- plan file
 local function js(v) if type(v)=="table" then if v[1]~=nil or next(v)==nil then local t={} for _,x in ipairs(v) do t[#t+1]=js(x) end return "["..table.concat(t,",").."]" end local t={} for k,x in pairs(v) do t[#t+1]=js(tostring(k))..":"..js(x) end return "{"..table.concat(t,",").."}" elseif type(v)=="number" then return string.format("%.6g",v) elseif type(v)=="boolean" then return tostring(v) end return '"'..tostring(v):gsub('[%c"\\]',function(c) return string.format("\\u%04x",c:byte()) end)..'"' end
-local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id end return {id=n.id,name=attr[n.id] or n.dn,notable=n.type=="Notable",text=table.concat(n.sd or {}," / "),links=L,val=val[n] or 0} end
+local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id end return {id=n.id,name=attr[n.id] or n.dn,notable=n.type=="Notable",text=table.concat(n.sd or {}," / "),links=L,val=val[n] or 0,needs=(function() local t={} for _,id in ipairs(n.unlockConstraint and n.unlockConstraint.nodes or {}) do local x=sp.nodes[id] if x and not x.ascendancyName and (all[x] or not all[n]) then t[#t+1]=id end end return t end)()} end
 local keep,T,Rf,lk={},{},{},{} for n in pairs(ORIG) do keep[#keep+1]=info(n) end for _,n in ipairs(take) do T[#T+1]=info(sp.nodes[n.id]) end for _,n in ipairs(ref) do Rf[#Rf+1]=info(n) end
 for n,k in pairs(why) do if k=="unreadable" or k=="no effect seen" then lk[#lk+1]={name=n.dn,why=k,text=table.concat(n.sd or {}," / ")} end end
 local sk={} for i,x in ipairs(SKILLS) do sk[i]={name=x.name,weight=x.w,before=B.dmg[i],after=q.dmg[i],limited=x.thr~=nil} end
