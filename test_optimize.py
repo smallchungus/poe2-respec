@@ -12,4 +12,8 @@ try: order(dict(starts=[0],points=0,orig=o,take=[],refund=[o[0]],final=[{'id':2,
 except AssertionError: pass
 from overlay import verdict
 for v,w in(((5,2,2,''),'Better'),((-3,-1,-1,''),'Worse'),((0,.1,0,''),'No real change'),((5,-4,-6,''),'More damage, less defence'),((9,9,9,'short 5 Str'),"Can't wear it yet")): assert verdict(*v)[0]==w,(v,w)
+from optimize import layout,tree,where
+T=dict(nodes={'1':dict(isNotable=True,name='Big'),'2':{},'3':dict(isNotable=True,name='Mine')}); P={1:(0,0),2:(100,10),3:(100,300)}
+assert where(2,{3},T,P)=='right of Big' and where(2,{1},T,P)=='right of Big, which you have' and where(9,{1},T,P)=='',where(2,{3},T,P)
+T=tree(); P,E=layout(T); assert len(P)>3000 and len(E)>3000
 print('ok')

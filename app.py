@@ -1,7 +1,7 @@
 """PoE2 Respec window: paste a build, get the picture and steps. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,threading,time,tkinter as tk
 from tkinter import messagebox,ttk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay; from optimize import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe')
 class App:
     def __init__(s,r):
@@ -28,7 +28,8 @@ class App:
     def save(s): json.dump(s.state,open(DATA+'/state.json','w',encoding='utf8'))
     def play(s):
         p=json.load(open(s.out+'/plan.json',encoding='utf8')); b=next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))
-        s.r.withdraw(); Overlay(s.r,b,p['steps'],s.state,s.save,s.r.deiconify,s.state.get('w',.5),s.state.get('combo',''),s.state.get('clear',''))
+        if p['steps'] and len(p['steps'][0])<4: p['steps']=placed(p,tree())[1] # a plan from before the map
+        s.r.withdraw(); Overlay(s.r,b,p['steps'],s.state,s.save,s.r.deiconify,s.state.get('w',.5),s.state.get('combo',''),s.state.get('clear',''),p)
     def paste(s):
         try: t=s.r.clipboard_get().strip()
         except tk.TclError: return

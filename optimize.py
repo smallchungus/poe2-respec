@@ -89,12 +89,27 @@ def buildfile(p,steps,T,path):
     b={'name':'Optimized '+(p['ascendancy'] or p['class']),'description':'Refund in order: '+', '.join(n['name'] for a,n in steps if a=='refund'),'passives':ps}
     if asc: b['ascendancy']=asc
     json.dump(b,open(path,'w',encoding='utf8'),indent=1)
-def picture(p,steps,T,path):
+def layout(T):
+    """Where every passive sits, and which ones are joined."""
     N,G,C=T['nodes'],T['groups'],T['constants']; P={}
     for k,n in N.items():
         if 'group' not in n or n.get('ascendancyName') or n.get('ascendancyId') or not G[n['group']-1]: continue
         g=G[n['group']-1]; a=C['orbitAnglesByOrbit'][n['orbit']][n['orbitIndex']]; r=C['orbitRadii'][n['orbit']]; P[int(k)]=(g['x']+math.sin(a)*r,g['y']-math.cos(a)*r)
-    E={tuple(sorted((int(k),c['id']))) for k,n in N.items() for c in n.get('connections',[]) if int(k) in P and c['id'] in P}; used={i for e in E for i in e}
+    return P,{tuple(sorted((int(k),c['id']))) for k,n in N.items() for c in n.get('connections',[]) if int(k) in P and c['id'] in P}
+def where(i,own,T,P):
+    """Many passives share a name, so say which big one it is next to. One you already have is easier to spot."""
+    if i not in P: return ''
+    x,y=P[i]; far=lambda k:math.dist(P[k],(x,y))*(1 if k in own else 1.5); near=min((int(k) for k,n in T['nodes'].items() if n.get('isNotable') and int(k) in P and int(k)!=i),key=far,default=None)
+    if near is None: return ''
+    dx,dy=x-P[near][0],y-P[near][1]; a=(['','right','left'][(dx>0)-(dx<0)] if abs(dx)>abs(dy)*.4 else ''); b=(['','below','above'][(dy>0)-(dy<0)] if abs(dy)>abs(dx)*.4 else '')
+    return '%s %s%s'%(' and '.join(filter(None,(b,a)))+(' of' if a else ''),T['nodes'][str(near)]['name'],', which you have' if near in own else '')
+def placed(p,T):
+    """The steps in click order, each with its passive and a hint where that is."""
+    steps=order(p); P=layout(T)[0]; own={n['id'] for n in p['orig']}
+    for k,n in steps: n['where']=where(n['id'],own,T,P); own.add(n['id']) if k=='take' else own.discard(n['id'])
+    return steps,[[k,n['name'],n['text'],n['id'],n['where']] for k,n in steps]
+def picture(p,steps,T,path):
+    N=T['nodes']; P,E=layout(T); used={i for e in E for i in e}
     own={n['id'] for n in p['orig']}|set(p['starts']); want={f['id'] for f in p['final']}|set(p['starts'])
     ch=[n['id'] for _,n in steps if n['id'] in P]
     if not ch: return False
@@ -145,12 +160,12 @@ def main():
         find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result()
     ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
     assert good,'no plan survived being applied'
-    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; steps=order(p); T=tree()
+    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(); steps,clicks=placed(p,T)
     os.replace(pre[i]+'.xml',O+'/plan.xml')
     for x in pre:
         for e in('.xml','.json'):
             if os.path.exists(x+e): os.remove(x+e)
-    json.dump({**p,'better':find,'better_clear':walk,'missing':gaps,'steps':[[k,n['name'],n['text']] for k,n in steps]},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+    json.dump({**p,'better':find,'better_clear':walk,'missing':gaps,'steps':clicks},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
     sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill or a.combo or a.clear else None
     sc=lambda f,r=None,clear=not a.combo:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=None if a.combo or a.clear else sk,COMBO=None if clear else a.combo,CLEAR=a.clear if clear else None,RES=r))[1].split('|')]
     w=[]
@@ -185,7 +200,7 @@ def main():
     if find:
         i=L.index('## Steps'); f=find
         L[i:i]=['## A stronger combo from skills you have','','**%s**'%f['text'],'','%s damage per second on your current tree%s. One loop takes %.1f seconds and you stand still for %.0f%% of it%s.'%(format(round(f['best']),','),', yours does %s (%+.0f%%)'%(format(round(f['now']),','),(f['best']/f['now']-1)*100) if f['now'] else '',f['time'],f['still']*100,' (yours: %.0f%%)'%(f['mine']*100) if f['now'] else '. Type what you press, with your dodge time, to get one that fits how you play'),'']+['- Without %s you lose %.0f%%, even with the rest rearranged'%(n,v*100) for n,v in f['adds'] if v<1]+['','The steps below are for '+('the combo you typed' if a.combo else 'one skill')+'. Make a new plan with this combo if you want to play it.','']
-    L+=['%d. **%s %s**: %s'%(k,s.title(),n['name'],n['text']) for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
+    L+=['%d. **%s %s**: %s%s'%(k,s.title(),n['name'],n['text'],' (%s)'%n['where'] if n['where'] else '') for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
     if gaps is None: w.append('The check for things the score leaves out did not run.')
     if w: L+=['','## Watch out','']+['- '+x for x in w]
     # ponytail: keyword list, not a real model of what the score misses; extend when a plan drops something useful
