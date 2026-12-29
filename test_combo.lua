@@ -26,6 +26,8 @@ assert(RULE.burst==.2 and RULE.impale==.3 and RULE.arm==.4,"a rule was read wron
 if F then local a=hit("Fire Trap") build.configTab.input.customMods="50% increased Hazard Damage" build.configTab:BuildModList() local b=hit("Fire Trap") assert(b>a*1.05,"Hazard bonuses must reach the blast of a trap: "..a.." and "..b) build.configTab.input.customMods=nil build.configTab:BuildModList() near(hit("Fire Trap"),a,"put back")
   -- packs: more life takes longer, walking faster is faster, and it always gives the same answer
   local p=setcombo("Fire Trap, Dagger Stab","pack") local n=packs(p,get,{}) local k=p.pack.kill assert(n>0 and n==packs(p,get,{}),"packs must not roll dice") local L=data.monsterLifeTable local i=math.min(100,build.characterLevel) local was=L[i] L[i]=was/20 local easy=packs(p,get,{}) assert(easy>n and p.pack.kill<k,"weaker packs must be faster") L[i]=was
+  -- one projectile, one pierce at 20% less, then chains at half: full, pierced, both
+  local x={shots=1,pierce=1,p={pierced=.8,chained=.5}} assert(share(1,x)==.8 and share(2,x)==.4 and share(1,{shots=2,pierce=0,p=x.p})==1 and share(2,{shots=2,pierce=0,p=x.p})==.5,"pierced and chained hits lose damage")
   PACK.gap=PACK.gap*2 assert(packs(p,get,{})<n,"more walking must take longer") PACK.gap=PACK.gap/2 end
 unmute() for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do assert(x.enableGlobal1~=false,"left a buff switched off") end end
 print("RES ok "..s.name.." "..math.floor(d))
