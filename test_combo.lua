@@ -5,7 +5,7 @@ local d=skilldmg(s,get,true,{}) local P={} for _,p in ipairs(s.parts) do P[p.nam
 local function hit(n,part) local o=get(P[n].g,P[n].a+100*(part or 0)) return num(o.AverageDamage),o end
 for n,p in pairs(P) do if n:find("Trap") then pickskill(p.g,p.a) out() assert(build.calcsTab.mainEnv.weaponSet==2,n.." must use the trap weapon") end end
 local C,F,Z=P["Concussive Trap"],P["Fire Trap"],P["Freezing Trap"]
-if C and F then local a,b=hit("Concussive Trap"),hit("Concussive Trap",3) assert(b~=a,"parts look the same") assert(C.pops==1,"one burn, two traps: pops "..C.pops) near(C.use,2*a+b,"Concussive damage") end
+if C and F then local a,b=hit("Concussive Trap"),hit("Concussive Trap",3) assert(b~=a,"parts look the same") assert(C.pops>F.fire-.001 and C.pops<F.fire*(1+C.refire)+.001,"one burn, two traps: the second can only pop what the first lit again") near(C.use,2*a+C.pops*b,"Concussive damage") end
 if C and Z then local a,b,x,o=hit("Concussive Trap"),hit("Concussive Trap",2) x,o=hit("Freezing Trap") local y,q=hit("Freezing Trap",2) near(Z.use,Z.n*(x+6*y),"Freezing damage")
   assert(P["Freezing Mark"].use==0,"a mark deals no damage") local ice=Z.n*(num(o.FreezeBuildupAvg)+6*num(q.FreezeBuildupAvg))*(1+P["Freezing Mark"].mark/100)/s.info.time
   near(s.info.thaw,70/ice+14,"time per freeze") assert(C.shatters>0 and C.shatters<=C.n,"shatters") near(C.use,C.n*a+C.shatters*b,"shatter damage") end
@@ -19,5 +19,13 @@ local D,H=P["Dagger Stab"],P["Shroud"] if D then local a,o=hit("Dagger Stab") lo
   else assert((D.amb or 0)==0) near(D.use,D.n*a,"no Stealth, no Ambush") end end
 for _,x in ipairs{{"30% increased Damage with Ambushing Skills","Ambushing",30},{"16% increased Damage if you've inflicted a Damaging Ailment in the past 8 seconds","Ailment",16},{"Damage of Ambushing Hits with this weapon is Lucky","Ambushing",100}} do local l,v=condline(x[1]) assert(l and l[4]==x[2] and v==x[3],x[1]) end
 assert(not condline("30% increased Damage") and counted("30% increased Damage")==nil and counted("+10 to maximum Darkness")==(H~=nil))
+-- the formula and the play with real dice must agree
+local two=replay(s,get,{}) assert(math.abs(two/d-1)<.08,"formula "..d.." and replay "..two.." disagree")
+-- taking an Impale out of a poisoned enemy deals 20% of it again, not all of it
+assert(RULE.burst==.2 and RULE.impale==.3 and RULE.arm==.4,"a rule was read wrong")
+if F then local a=hit("Fire Trap") build.configTab.input.customMods="50% increased Hazard Damage" build.configTab:BuildModList() local b=hit("Fire Trap") assert(b>a*1.05,"Hazard bonuses must reach the blast of a trap: "..a.." and "..b) build.configTab.input.customMods=nil build.configTab:BuildModList() near(hit("Fire Trap"),a,"put back")
+  -- packs: more life takes longer, walking faster is faster, and it always gives the same answer
+  local p=setcombo("Fire Trap, Dagger Stab","pack") local n=packs(p,get,{}) local k=p.pack.kill assert(n>0 and n==packs(p,get,{}),"packs must not roll dice") local L=data.monsterLifeTable local i=math.min(100,build.characterLevel) local was=L[i] L[i]=was/20 local easy=packs(p,get,{}) assert(easy>n and p.pack.kill<k,"weaker packs must be faster") L[i]=was
+  PACK.gap=PACK.gap*2 assert(packs(p,get,{})<n,"more walking must take longer") PACK.gap=PACK.gap/2 end
 unmute() for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do assert(x.enableGlobal1~=false,"left a buff switched off") end end
 print("RES ok "..s.name.." "..math.floor(d))

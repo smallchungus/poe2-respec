@@ -14,7 +14,7 @@ def verdict(d,life,hit,warn):
 def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay:
-    def __init__(s,root,build,steps,state,save,done,weight=.5,combo='',game='Path of Exile 2'):
+    def __init__(s,root,build,steps,state,save,done,weight=.5,combo='',clear='',game='Path of Exile 2'):
         s.root,s.steps,s.state,s.save,s.done,s.game=root,steps,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0
         w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True,'-alpha',.92); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160)))
         L=lambda p,**k:tk.Label(p,bg=BG,fg=k.pop('fg',FG),justify='left',anchor='w',wraplength=330,**k)
@@ -27,7 +27,7 @@ class Overlay:
             for b in s.nav: b.pack(side='left',padx=(0,6))
         s.item=L(f,font=('Segoe UI',12,'bold'),fg=DIM,text='Loading your build...'); s.item.pack(fill='x'); s.more=L(f,font=('Segoe UI',9)); s.more.pack(fill='x'); s.wear=B(f,'I put it on',lambda:s.ask('WEAR'))
         s.show(); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)|0x08000080) # never takes focus from the game
-        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',H+'/pob',H+'/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':build,'W':str(weight),'COMBO':combo},creationflags=subprocess.CREATE_NO_WINDOW)
+        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',H+'/pob',H+'/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':build,'W':str(weight),'COMBO':combo,'CLEAR':clear},creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=s.listen,daemon=True).start(); s.tick()
     def listen(s):
         for l in s.p.stdout:
