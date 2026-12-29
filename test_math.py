@@ -9,7 +9,7 @@ def agree(seed): # the formula against the same fight played with dice
 def audit(_):
     t=lua('audit.lua',IN=IN,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); n,m=re.search(r'AUDIT\|(\d+)\|(\d+)',t).groups(); return '%s lines taken off, %s not in the math'%(n,m)
 def finder(_): b,p=pick(H+'/test_build.xml',None,None); assert b and p; return 'best combos: %s / %s'%(b,p)
-C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4']
+C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4',"Viper Strike, Viper's Bite, Dagger Stab"]
 if __name__=='__main__':
     bad=0
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:

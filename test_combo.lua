@@ -21,10 +21,15 @@ for _,x in ipairs{{"30% increased Damage with Ambushing Skills","Ambushing",30},
 assert(not condline("30% increased Damage") and counted("30% increased Damage")==nil and counted("+10 to maximum Darkness")==(H~=nil))
 -- Pestilent Volley: a cloud needs a Poisoned enemy, and a Detonator pressed after it
 local V=P["Pestilent Volley"] if V then local I,C=build.configTab.input,build.configTab
-  local function with(text,m) I.customMods=m C:BuildModList() out() CF=build.calcsTab:GetMiscCalculator() local c=setcombo(text) local v=skilldmg(c,get,true,{}) return v,c end
-  local m="100% chance to Poison on Hit" local a,x=with("Pestilent Volley, Fire Trap, Dagger Stab x4",m) near(x.booms,RULE.clouds,"one cloud per loop") assert(x.blast>0,"the cloud must deal damage")
+  local function with(text,m) I.customMods=m C:BuildModList() for k in pairs(FOES) do FOES[k]=nil end CUR=nil out() CF=build.calcsTab:GetMiscCalculator() local c=setcombo(text) local v=skilldmg(c,get,true,{}) return v,c end
+  local m="100% chance to Poison on Hit" local a,x=with("Pestilent Volley, Fire Trap, Dagger Stab x4",m) assert(x.booms>.9*RULE.clouds and x.booms<=RULE.clouds,"one cloud per loop: "..x.booms) assert(x.blast>0,"the cloud must deal damage")
   local r=replay(x,get,{}) assert(math.abs(r/a-1)<.08,"clouds: formula "..a.." and replay "..r.." disagree")
   local _,y=with("Pestilent Volley, Dagger Stab x4",m) assert(y.booms==0,"nothing sets the cloud off") with(os.getenv("COMBO"),nil) end
+-- Poison: Viper Strike leaves one with each knife, Viper's Bite makes them Necrotic, and an Impale that is taken out makes the hit and its Poison bigger
+if P["Viper Strike"] then local function play(text) local c=setcombo(text) local v=skilldmg(c,get,true,{}) local r=replay(c,get,{}) assert(math.abs(r/v-1)<.08,text..": formula "..v.." and replay "..r.." disagree") return c.info.poison*v,c end
+  local one,a=play("Viper Strike") local p=a.parts[1] assert(p.hands==2 and a.most==2,"two knives, two Poisons") assert(one>0 and one<=2*p.vd*1.001,"two regular Poisons at most") assert(play("Viper Strike x4")<one*1.02,"more of them do not stack")
+  assert(play("Viper Strike, Viper's Bite")>one*2,"Necrotic Poison has no limit") local x,c=play("Whirling Blades, Viper Strike x2") assert(c.info.imp>0 and c.info.wound>0,"Viper Strike takes Impales out")
+  local v={} infect(v,2,1,10,0,4) infect(v,2,1,30,0,4) infect(v,2,1,20,0,4) near(bane(v,0,1,true),50,"the two strongest count") near(turn(v,1,1),200,"four seconds of both again") infect(v,2,1,10,1,4) near(bane(v,1,1,true),60,"room for regular ones again") near(ill(v,1),1,"Poisoned") near(bane(v,1,9),240,"until they run out") assert(#v==0) end
 -- the formula and the play with real dice must agree
 local two=replay(s,get,{}) assert(math.abs(two/d-1)<.08,"formula "..d.." and replay "..two.." disagree")
 -- taking an Impale out of a poisoned enemy deals 20% of it again, not all of it
