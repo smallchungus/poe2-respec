@@ -14,7 +14,7 @@ class App:
         s.pts,s.ref,s.free=tk.StringVar(value='0'),tk.StringVar(value='10'),tk.BooleanVar()
         g(ttk.Label(f,text='Unspent passive points'),3); g(ttk.Spinbox(f,from_=0,to=130,textvariable=s.pts,width=6),3,1)
         g(ttk.Label(f,text='Most points to refund'),4); g(ttk.Spinbox(f,from_=0,to=60,textvariable=s.ref,width=6),4,1)
-        g(ttk.Label(f,text='What you press on a boss (optional)'),6); g(ttk.Entry(f,width=44,textvariable=s.combo),6,1,columnspan=2); g(ttk.Label(f,text='Like: Shrapnel Trap, Dagger Stab x4',foreground='#666'),7,1,columnspan=2)
+        g(ttk.Label(f,text='What you press on a boss (optional)'),6); g(ttk.Entry(f,width=44,textvariable=s.combo),6,1,columnspan=2); g(ttk.Label(f,text='Like: Shrapnel Trap, Dagger Stab x4, Dodge 2s. Count the hits you really land before you have to move.',foreground='#666'),7,1,columnspan=2)
         g(ttk.Checkbutton(f,text='May also refund passives the calculator sees no value in (check these yourself)',variable=s.free),5,columnspan=3)
         s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),8); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),8,1,columnspan=2)
         s.msg=g(ttk.Label(f,wraplength=560,justify='left'),9,columnspan=3); b=g(ttk.Frame(f),10,columnspan=3)

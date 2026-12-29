@@ -14,6 +14,8 @@ Nothing to install. It only goes online to fetch the link you paste. The app is 
 
 Type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole loop is scored: all damage divided by all time, with cooldowns. Passives are then picked for the combo and not for one skill.
 
+- Add the time you spend moving, like `Dagger Stab x4, Dodge 2s`. You deal no hits then, but burns keep ticking and cooldowns keep running. If you were waiting for a cooldown anyway, dodging costs nothing. Poison is cut by the share of time you dodge.
+- Some skills can be used while walking, like Cobra Lash or traps. Type those in place of the dodge, for example `Dagger Stab x4, Cobra Lash x4`.
 - Impale counts here. Skills that Impale put them in, other attacks take them out. A stored Impale is 30% of the physical hit before armour, times magnitude. Path of Building does not have this yet, so it is our own estimate.
 - Burns and freezes get popped. Concussive Trap uses up an Ignite for a fire projectile (one of the three is assumed to hit) and a Freeze for an Icy Blast. The order you type matters: put it after the skill that ignites. A popped burn stops burning, so popping is not always better.
 - Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
@@ -70,7 +72,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding.
 - The `.build` file has not been tested in game yet.
 
-Check: `python test_optimize.py`. For the combo rules, set `IN` to the full path of `test_build.xml` and `COMBO` to `Fire Trap, Concussive Trap x2, Dagger Stab x4`, then run `python -I pob.py pob test_combo.lua`.
+Check: `python test_optimize.py`. For the combo rules, set `IN` to the full path of `test_build.xml` and `COMBO` to `Fire Trap, Concussive Trap x2, Dagger Stab x4`, then run `python -I pob.py pob test_combo.lua`. Run it again with `Dagger Stab x4, Dodge 2s`.
 
 ## Credits
 

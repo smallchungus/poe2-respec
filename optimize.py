@@ -152,8 +152,8 @@ def main():
         T+=['- %s pops a burn %d of %d times'%(x['name'],x['pops'],x['n']) for x in q['parts'] if x.get('pops')]+(['- %s pops a freeze, about one freeze every %.0f seconds'%(x['name'],p['thaw']) for x in q['parts'] if x.get('shatters',0)>=.05])
         if q['dot']>.005: T.append('- Burn, poison and other damage over time: %.0f%% of the damage'%(q['dot']*100))
         if q['imp']>0: T.append('- Impales taken out: %.0f%% of the damage. You put in %.1f and can take out %.1f per loop'%(q['imp']*100,q['put'],q['want']))
-        T.append('- One loop takes %.1f seconds'%q['time']+(', and %.1f of that is waiting for a cooldown. Add something to press'%(q['time']-q['busy']) if q['time']-q['busy']>.05 else ''))
-        L[i:i]=T+['']; w.append('The combo score is an estimate: nothing is dodged, buffs, curses and exposure only count from skills you typed or that are always on, one of the three fire projectiles of Concussive Trap is assumed to hit, and Impale follows the published rules, not a game test.')
+        T.append('- One loop takes %.1f seconds'%q['time']+(', and you dodge for %.1f of that'%q['gap'] if q['gap'] else '')+(', and %.1f of that is waiting for a cooldown. Add something to press'%(q['time']-q['busy']) if q['time']-q['busy']>.05 else ''))
+        L[i:i]=T+['']; w.append('The combo score is an estimate: every hit lands'+(' outside your dodge time' if q['gap'] else '')+', buffs, curses and exposure only count from skills you typed or that are always on, one of the three fire projectiles of Concussive Trap is assumed to hit, and Impale follows the published rules, not a game test.'+('' if q['gap'] else ' If you have to move away, add that time, like Dodge 2s.'))
     L+=['%d. **%s %s**: %s'%(k,s.title(),n['name'],n['text']) for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
     if w: L+=['','## Watch out','']+['- '+x for x in w]
     # ponytail: keyword list, not a real model of what the score misses; extend when a plan drops something useful
