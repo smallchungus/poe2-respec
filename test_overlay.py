@@ -1,6 +1,7 @@
 """python test_overlay.py PLANFOLDER : opens the overlay off screen on a finished plan, tries every tab and button, checks an item, and with --press presses Optimize too."""
 import ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
-import overlay
+import connect,overlay
+connect.client=lambda:None # no login and no download in a test
 src=os.path.abspath(sys.argv[1]); D=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
 r=tk.Tk(); r.withdraw(); back=[]; st=dict(x=5000,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1)); seen=[]; browse=overlay.browse; overlay.browse=seen.append
 def words(w): return [x.cget('text') for x in w.winfo_children() if isinstance(x,tk.Label)]+[t for x in w.winfo_children() for t in words(x)]

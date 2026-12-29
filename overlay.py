@@ -2,7 +2,8 @@
 It sends nothing to the game, and reads the clipboard once per copy, only while the game is the front window."""
 import ctypes,json,os,queue,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
 from tkinter import font as fonts
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from optimize import landmark,layout,names,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from optimize import fits,landmark,layout,names,tree
+import connect
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
 BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#101217','#1d212b','#2e3440','#f2f0ea','#9196a4','#e6bd62','#4ade80','#ff7b7b'; MIX=GOLD
 WIDE=372; MW,MH,ZOOM=WIDE,250,.16 # map size, and pixels per tree unit. A click on the map doubles it
@@ -21,10 +22,10 @@ def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay:
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=s.clock=None; s.note=''; s.tab='Combo'; s.all=s.small=False
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=False
         w=s.w=tk.Toplevel(root,bg=LINE); w.overrideredirect(True); w.attributes('-topmost',True,'-alpha',.97); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.font=fonts.Font(root,font=('Segoe UI',10))
         f=tk.Frame(w,bg=BG,padx=14,pady=10); f.pack(padx=1,pady=1); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
-        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
+        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize now',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
         s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(8,0)); tk.Frame(s.body,bg=LINE,height=1).pack(fill='x'); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(12,0))
         tk.Frame(foot,bg=LINE,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
@@ -54,7 +55,7 @@ class Overlay:
     # what is on screen
     def load(s,out):
         p=s.plan=json.load(open(out+'/plan.json',encoding='utf8')); s.out=out; s.at=s.state.get('step',0) if out==s.state.get('out') else 0; s.steps=p.get('steps') or []; c=p.get('coach'); s.coach=c if isinstance(c,dict) and 'gems' in c else {}
-        q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); s.state.setdefault('gem',(p.get('ask') or {}).get('gem'))
+        q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); s.state.setdefault('gem',(p.get('ask') or {}).get('gem')); s.spare=(p.get('ask') or {}).get('points',p.get('points',0)); s.note=p.get('note') or s.note
         if s.steps: s.T=tree(p['class'],p.get('ascendancy')); s.P,s.E=layout(s.T)
         s.show()
     def show(s):
@@ -62,30 +63,36 @@ class Overlay:
         for x in s.tabs.winfo_children()+s.view.winfo_children(): x.destroy()
         for t in have:
             f=tk.Frame(s.tabs,bg=BG); f.pack(side='left',padx=(0,18)); l=s.say(f,t,10,FG if t==s.tab else DIM,t==s.tab,(0,5)); l.config(cursor='hand2'); l.bind('<Button-1>',lambda e,t=t:s.open(t)); tk.Frame(f,bg=GOLD if t==s.tab else BG,height=2).pack(fill='x')
-        s.clock=None; getattr(s,s.tab.lower())()
-        if not s.small: s.title.config(text='PoE2 Respec',fg=DIM)
+        getattr(s,s.tab.lower())()
+        if s.job: s.go_.pack_forget()
+        else: s.go_.pack(side='right',padx=(0,6))
+        if not s.small and not s.job: s.title.config(text='PoE2 Respec',fg=DIM)
+        if s.note and not s.job: s.say(s.view,s.note,9,BAD,pady=(10,0))
     def open(s,t): s.tab=t; s.show()
     def combo(s):
-        p=s.plan; g=(s.coach.get('gems') or {}).get('list') or []; need={d['skill'] for d in g if d['new']}; done=[x.get('after') for x in p.get('skills') or [] if isinstance(x,dict)]; worth=done if len(done)==2 else p.get('worth') or [0,0]
+        p=s.plan; g=(s.coach.get('gems') or {}).get('list') or []; need={d['skill'] for d in g if d['new']}; keys=p.get('keys') or []; done=[x.get('after') for x in p.get('skills') or [] if isinstance(x,dict)]; worth=done if len(done)==2 else p.get('worth') or [0,0]
         for k,t,n,u in(('boss','BOSS',worth[0],'%s damage a second'),('pack','PACKS',worth[1],'%s packs a minute')):
             if not s.press[k]: continue
             s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else '',k=='boss'); L=[x.strip() for x in s.press[k].split(',')]
             s.flow([(x.replace(' x',' \u00d7') if x.rsplit(' x',1)[-1].isdigit() else x,GOOD if names(x)[:1] and names(x)[0] in need else FG,CARD,(lambda u=wiki(names(x)[0]):browse(u)) if names(x) else None) for x in L])
         if need: s.say(s.view,'Green: a gem you still need.',9,DIM)
         if any('Shroud' in x and 'Trap' in x for x in s.press.values()): s.say(s.view,'Shroud hides you. Your traps wait until your next hit.',9,DIM)
+        if keys: s.head('KEYS'); s.flow([(k.replace(' mouse',' click')+'   '+n,FG,CARD) for k,n in keys])
         # which skills to build around
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; used=[n for n in names(*s.press.values()) if n in rest]
         if want or rest:
             s.head('BUILD AROUND'); flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
             s.flow([(n+(' (level %d)'%wait[n] if n in wait else ''),BG,GOLD,lambda n=n:flip(n)) for n in want]+[(n,FG,CARD,lambda n=n:flip(n)) for n in (used+[n for n in rest if n not in used] if s.all else used)]+[('Fewer' if s.all else 'More',DIM,BG,lambda:(setattr(s,'all',not s.all),s.show()))]*(len(rest)>len(used)))
-        r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(8,0)); lv=s.state['gem']
         def gem(d): s.state['gem']=max(1,min(20,(s.state['gem'] or 20)+d)); s.save(); s.show()
-        if s.job: s.clock=s.say(r,'',10,GOLD)
-        else:
-            s.chip(r,'Optimize',BG,GOLD,s.optimize).pack(side='right'); s.say(r,'Best uncut skill gem',9,DIM,side='left',padx=(0,8)).pack_configure(fill='none')
-            s.chip(r,'\u2212',FG,CARD,lambda:gem(-1)).pack(side='left'); s.chip(r,str(lv or 'any'),FG,BG).pack(side='left'); s.chip(r,'+',FG,CARD,lambda:gem(1)).pack(side='left')
-        if s.note: s.say(s.view,s.note,9,BAD,pady=(6,0))
+        def spare(d): s.spare=max(0,s.spare+d); s.show()
+        s.head('YOU HAVE')
+        for t,v,f in(('Best uncut skill gem',s.state['gem'] or 'any',gem),('Free passive points',s.spare,spare)):
+            r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,4)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
     def tree(s):
+        s.steptree(); asc=s.coach.get('asc') or []
+        if asc: s.head('ASCENDANCY, IN THIS ORDER')
+        for k,d in enumerate(asc): s.line('%d. %s'%(k+1,d['name'].replace('Target: ','')),d['gain'],rfg=GOOD,link=None,pady=(0,1)); s.say(s.view,d['take'].replace('Target: ',''),9,DIM,pady=(0,4))
+    def steptree(s):
         n=len(s.steps)
         if not n: return s.say(s.view,s.plan.get('busy') and 'Still working on your tree.' or 'Your tree is already good. Nothing to change.',10,DIM)
         i=s.at=max(0,min(s.at,n)); r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,10)); now=sum(len(x)<6 for x in s.steps)
@@ -98,10 +105,14 @@ class Overlay:
     def gems(s):
         g=s.coach['gems']; ok=[]; lv=(s.plan.get('ask') or {}).get('gem'); first=True
         for d in g['list']:
-            todo=[x for x in d['sup'] if x[1]]
-            if not d['new'] and not todo: ok.append(d['skill']); continue
-            s.line(d['skill'],('cut it with your level %d gem'%lv if lv else 'cut it') if d['new'] else '',bold=True,rfg=GOOD,url=d['url'],link=d['skill'],pady=(0 if first else 10,2)); first=False
-            for n,why in d['sup']: s.line('    '+n,why or 'has it',DIM if not why else FG,GOOD if why=='new' else GOLD if why else DIM,pady=(0,1),size=9)
+            todo=[x for x in d['sup'] if x[1] and x[1]!='idle']; up=d.get('up')
+            if not d['new'] and not todo and not up and not d.get('free'): ok.append(d['skill']); continue
+            s.line(d['skill'],('cut it with your level %d gem'%lv if lv else 'cut it') if d['new'] else 'raise it: %d to %d'%tuple(up) if up else '',bold=True,rfg=GOOD,url=d['url'],link=d['skill'],pady=(0 if first else 10,2)); first=False
+            for n,why in d['sup']: s.line('    '+n,{'':'has it','idle':'does nothing here'}.get(why,why),DIM if why in('','idle') else FG,GOOD if why=='new' else GOLD if why not in('','idle') else DIM,pady=(0,1),size=9)
+            if d.get('free'): s.line('    Second socket','any you like, it adds nothing',DIM,pady=(0,1),size=9)
+        if g.get('buffs'):
+            s.head('KEEP THIS ON')
+            for d in g['buffs']: s.line(d['skill'],d['gain'],bold=True,rfg=GOOD,url=d['url'],link=d['skill'],pady=0); s.say(s.view,'Uncut spirit gem, level %d or higher. Takes %d of your Spirit.'%(d['level'],d['spirit']),9,DIM)
         for t,l in(('READY',ok),('NOT NEEDED NOW',g['unused'])):
             if l: s.head(t); s.say(s.view,', '.join(l),9,FG if t=='READY' else DIM)
         if s.coach.get('buy'):
@@ -109,12 +120,13 @@ class Overlay:
             for d in s.coach['buy']: s.line(d['skill'],bold=True,url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
     def gear(s):
         g=s.coach['gear']
-        for k,d in enumerate(g['lines'][:5]):
+        for k,d in enumerate(g['lines'][:4]):
             s.head(d['slot'].upper(),first=not k)
             for t,v in d['want']: s.line(t,v,rfg=GOOD,size=9,pady=(0,1))
-        if g['uniques']:
-            s.head('UNIQUES YOU CAN WEAR')
-            for d in g['uniques']: s.line(d['name'],d['slot'],'#e0915a',bold=True,url=d['url'],link=d['name'],pady=(2,0)); s.say(s.view,d['gain'] or d['why'],9,GOOD if d['gain'] else DIM,pady=(0,4))
+        if g.get('runes'): s.head('RUNES')
+        for d in g.get('runes') or []: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
+        if g['uniques']: s.head('UNIQUES YOU CAN WEAR')
+        for d in g['uniques'][:4]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e0915a',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
     def later(s):
         for k,(n,t) in enumerate(s.coach['later']): s.line(n,bold=True,link=n if n in (s.plan.get('wait') or {}) else None,pady=(10 if k else 0,2)); s.say(s.view,t,9,DIM)
         if os.path.isfile(s.out+'/plan.html'): b=s.say(s.view,'Open the full plan',9,GOLD,pady=(12,0)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:os.startfile(s.out+'/plan.html'))
@@ -123,9 +135,9 @@ class Overlay:
         if s.job: return
         src=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),None); q=s.plan.get('ask') or {}; new=os.path.join(os.path.dirname(s.out),time.strftime('%Y%m%d-%H%M%S'))
         if not src: s.note='The character file of this plan is gone. Make a new plan in the app.'; return s.show()
-        os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); shutil.copy2(src,f); s.note=''
-        k=dict(out=new,weight=s.state.get('w',.5),points=q.get('points',s.plan.get('points',0)),refund=q.get('refund',10),want=', '.join(s.state['want']),gem=s.state['gem'])
-        s.job=dict(out=new,old=s.out,seen=0,t=time.time(),log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto']+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW)); s.show()
+        os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); shutil.copy2(src,f); s.note=''; fresh=f.endswith('.json') and connect.client(); quest=q.get('quest')
+        k=dict(out=new,weight=s.state.get('w',.5),points=s.spare,quest=None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('refund',10),want=', '.join(s.state['want']),gem=s.state['gem'])
+        s.job=dict(out=new,old=s.out,seen=0,t=time.time(),say='Allow it in your browser' if fresh and not connect.saved() else 'Trying every set of skills',log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto']+['--fresh']*bool(fresh)+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW)); s.show()
     def watch(s):
         j=s.job; end=j['p'].poll() is not None; f=j['out']+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
         if t!=j['seen']: j['seen']=t; s.load(j['out'])
@@ -134,7 +146,7 @@ class Overlay:
             if j['p'].returncode or not t:
                 e=open(j['log'],encoding='utf8',errors='replace').read().strip().splitlines(); s.note='That did not work. '+(e[-1][:200] if e else ''); return s.load(j['old'])
             s.state.update(out=j['out'],step=s.at,combo=s.press['boss'],clear=s.press['pack']); s.save(); s.check(); s.show()
-        elif s.clock: s.clock.config(text='%s... %d s'%(s.plan.get('busy') or 'Trying every set of skills' if j['seen'] else 'Trying every set of skills',time.time()-j['t']))
+        else: s.title.config(text='%s... %d s'%(s.plan.get('busy') or j['say'] if j['seen'] else j['say'],time.time()-j['t']),fg=GOLD)
     # the item check
     def check(s):
         b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget() # next.xml has the gems the plan told you to get
