@@ -41,7 +41,7 @@ class Overlay:
         """Chips next to each other, on as many lines as they need."""
         left=0
         for t,*k in chips:
-            n=s.font.measure(t)+26
+            n=s.font.measure(t)+30
             if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE+6
             s.chip(row,t,*k).pack(side='left',padx=(0,6)); left-=n
     def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10):
