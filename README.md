@@ -18,10 +18,15 @@ Type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole l
 - Some skills can be used while walking, like Cobra Lash or traps. Type those in place of the dodge, for example `Dagger Stab x4, Cobra Lash x4`.
 - Impale counts here. Skills that Impale put them in, other attacks take them out. A stored Impale is 30% of the physical hit before armour, times magnitude. Path of Building does not have this yet, so it is our own estimate.
 - Burns and freezes get popped. Concussive Trap uses up an Ignite for a fire projectile (one of the three is assumed to hit) and a Freeze for an Icy Blast. The order you type matters: put it after the skill that ignites. A popped burn stops burning, so popping is not always better.
+- Stealth counts. Type `Shroud, Dagger Stab x4` and the first stab is an Ambush: 2% more damage per Darkness, lucky with an Engraved Knife, both weapons hit if the skill says so, and a Shade repeats it for half. Traps and Marks keep you hidden, anything else ends it. Cooldowns stand still while hidden, but every trap gets one use back.
+- Impales taken out of a poisoned enemy explode for the same damage again, for the share of time it is poisoned. Freezing Trap's Ice Fragments count, one per trap that takes an Impale.
+- "Increased Damage if your Hits have Extracted Impale" or "if you've inflicted a Damaging Ailment" count when your combo does that. The bonuses that start with a Freeze (Freezing Mark, Ice Bite, Intimidate) count for the share of time they last.
 - Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
 - Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Traps are always thrown with a trap weapon, as in the game.
-- Not counted: pops from other skills, the cold damage Freezing Mark gives after a Freeze, Spectral Impales, Impales from items or passives, and the limit on Impales per enemy.
+- Not counted: pops from other skills, Spectral Impales, Impales from items or passives, the limit on Impales per enemy, Blind, and anything that only helps against groups, like Herald explosions, chains and skills that reset on a kill.
+
+The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it assumes you can stand still all the time, so type a combo with your dodge time for honest advice. "Make a plan for this combo" in the app picks passives for it.
 
 ## Overlay for playing
 
@@ -72,7 +77,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding.
 - The `.build` file has not been tested in game yet.
 
-Check: `python test_optimize.py`. For the combo rules, set `IN` to the full path of `test_build.xml` and `COMBO` to `Fire Trap, Concussive Trap x2, Dagger Stab x4`, then run `python -I pob.py pob test_combo.lua`. Run it again with `Dagger Stab x4, Dodge 2s`.
+Check: `python test_optimize.py`. For the combo rules, set `IN` to the full path of `test_build.xml` and `COMBO` to `Fire Trap, Concussive Trap x2, Dagger Stab x4`, then run `python -I pob.py pob test_combo.lua`. Run it again with `Dagger Stab x4, Dodge 2s` and `Shroud, Fire Trap x2, Dagger Stab x4`.
 
 ## Credits
 

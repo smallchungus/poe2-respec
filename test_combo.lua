@@ -11,6 +11,13 @@ if C and Z then local a,b,x,o=hit("Concussive Trap"),hit("Concussive Trap",2) x,
   near(s.info.thaw,70/ice+14,"time per freeze") assert(C.shatters>0 and C.shatters<=C.n,"shatters") near(C.use,C.n*a+C.shatters*b,"shatter damage") end
 if (s.gap or 0)>0 then local seq,gap,i,D=s.seq,s.gap,s.info,P["Dagger Stab"] local t=gap for _,p in ipairs(s.parts) do t=t+p.t end near(i.busy,t,"loop time with dodging")
   s.seq={} for _,x in ipairs(seq) do if x>0 then s.seq[#s.seq+1]=x end end s.gap=0 local still=skilldmg(s,get,true,{}) local j=s.info s.seq,s.gap=seq,gap s.info=i
-  print(string.format("RES dodge %.2fs loop %.3f damage %.1f, without %.3f damage %.1f",gap,i.time,d,j.time,still)) assert(d<=still+1e-6 and (i.time<=j.time+1e-6 or d<still),"dodging longer than the cooldowns must cost damage") near(i.dmg,j.dmg,"dodging adds no hits") assert(d>still*j.time/i.time or j.dot==0 or i.time<=j.time+1e-6,"burns must keep ticking while you dodge") end
+  print(string.format("RES dodge %.2fs loop %.3f damage %.1f, without %.3f damage %.1f",gap,i.time,d,j.time,still)) assert(d<=still+1e-6 and (i.time<=j.time+1e-6 or d<still),"dodging longer than the cooldowns must cost damage") near(i.dmg,j.dmg,"dodging adds no hits") assert(d>=still*j.time/i.time-1e-6 or j.dot==0 or i.time<=j.time+1e-6,"burns must keep ticking while you dodge") end
+local D,H=P["Dagger Stab"],P["Shroud"] if D then local a,o=hit("Dagger Stab") local q=get(D.g,D.a+1e4) local m=q.MainHand -- a strike out of Stealth: lucky damage, both knives for 30% less, 2% more per Darkness, and a Shade repeats it for half
+  near(m.PhysicalHitAverage,(m.PhysicalMin+2*m.PhysicalMax)/3,"lucky") near(o.MainHand.PhysicalHitAverage,(o.MainHand.PhysicalMin+o.MainHand.PhysicalMax)/2,"not lucky")
+  if H then assert(H.dark==10,"Conceal gives 10 Darkness") assert(D.amb==1,"one Shroud, one strike out of Stealth: "..D.amb) near(D.use,(D.n-1)*a+num(q.AverageDamage)*1.4*1.2*1.5,"Ambush damage") local t=0 if F then t=F.t end near(s.info.hidden,t,"only the trap is thrown while hidden")
+    assert(s.info.time>=H.cool+t-.01,"the cooldown stands still while hidden") if F and F.n==2 then assert(s.info.time<F.cool*2,"Stealth gives a trap one use back") end
+  else assert((D.amb or 0)==0) near(D.use,D.n*a,"no Stealth, no Ambush") end end
+for _,x in ipairs{{"30% increased Damage with Ambushing Skills","Ambushing",30},{"16% increased Damage if you've inflicted a Damaging Ailment in the past 8 seconds","Ailment",16},{"Damage of Ambushing Hits with this weapon is Lucky","Ambushing",100}} do local l,v=condline(x[1]) assert(l and l[4]==x[2] and v==x[3],x[1]) end
+assert(not condline("30% increased Damage") and counted("30% increased Damage")==nil and counted("+10 to maximum Darkness")==(H~=nil))
 unmute() for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do assert(x.enableGlobal1~=false,"left a buff switched off") end end
 print("RES ok "..s.name.." "..math.floor(d))

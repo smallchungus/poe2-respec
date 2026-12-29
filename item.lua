@@ -24,7 +24,7 @@ local function check(raw)
   for _,x in ipairs(RES) do local now,was=num(o[x[1]]),num(b[x[1]]) if now<was and now<75 then w[#w+1]=string.format("%s res %d to %d",x[2],was,now) end end
   local lv=num(item.requirements and item.requirements.level) if lv>build.characterLevel then w[#w+1]="needs level "..lv end
   for _,a in ipairs{"Str","Dex","Int"} do local m=num(o["Req"..a])-num(o[a]) if m>0 and m>num(b["Req"..a])-num(b[a]) then w[#w+1]=string.format("short %d %s",math.ceil(m),a) end end
-  local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do if l.extra then skip=skip+1 end end end
+  local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do local c=counted(l.line) if c==false or c==nil and l.extra then skip=skip+1 end end end
   if skip>0 then w[#w+1]=skip.." line"..(skip>1 and "s" or "").." not counted" end
   local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}
   say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", ")) end
