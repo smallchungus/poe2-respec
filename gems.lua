@@ -2,13 +2,15 @@
 -- GEMS names split by "|", or "all" for share PART of OF of every skill you press. ONLY the supports worth a look per skill, like "Skill=Support,Support|Skill=Support", which saves most of the time.
 -- With COMBO and CLEAR a skill is judged inside those combos. Without them it is judged alone: that is how combos.lua gets to see every skill at its best before it compares them.
 local ask4,B,P=os.getenv("GEMS") or "",os.getenv("COMBO") or "",os.getenv("CLEAR") or "" local alone=B=="" and P==""
-dofile((LIB:gsub('lib.lua','core.lua'))) MEMO={}
+dofile((LIB:gsub('lib.lua','core.lua'))) MEMO={} FREEMANA=alone -- alone, a skill is pressed far more often than in any combo
 local W=tonumber(os.getenv("W") or "") or .5
 local TIER=build.characterLevel<45 and 2 or 3 -- typed by hand: stronger support gems do not drop yet at that level
 local get=function(g,a) return ask(g,a) end local function family(n) return (n:gsub(" [IVX]+$","")) end
+-- Ambrosia empties your mana flask, one drink for every use, and you need that flask for your mana. So it is never picked, and it goes when you have it
+local function drinks(n) return n:find("^Ambrosia") end
 local function best(skill)
   local g,at for i,x in ipairs(G) do if x.gemList[1] and x.enabled~=false and x.gemList[1].nameSpec==skill then g,at=x,i end end if not g then return end
-  local L=g.gemList local had={} for i=2,#L do had[i-1]=L[i] end
+  local L=g.gemList local had,keep={},{} for i=2,#L do had[i-1]=L[i] if not drinks(L[i].nameSpec) then keep[#keep+1]=L[i] end end
   local text=alone and {{skill.." x4","boss"},{skill,"pack"}} or {} if not alone then if B~="" then text[#text+1]={B,"boss"} end if P~="" then text[#text+1]={P,"pack"} end end
   local list={} for _,x in ipairs(text) do local ok,s=pcall(setcombo,x[1],x[2]) if ok then local uses for _,p in ipairs(s.parts) do uses=uses or p.g==at end if not(alone and x[2]=="pack" and s.parts[1].still) then list[#list+1]={x[1],x[2],uses} end end end if #list==0 then return end
   -- a combo without this skill keeps its score, so only the others are played again
@@ -16,14 +18,14 @@ local function best(skill)
     local v,d=0,{} for _,x in ipairs(list) do if x[3] then local ok,s=pcall(setcombo,x[1],x[2]) if not ok then return end local ok,y=pcall(skilldmg,s,get,true,{}) if not ok then return end d[x[2]]=y v=v+(#list>1 and .5 or 1)*math.log(math.max(y,1e-9)) end end return v,d end
   local v0,d0=rate(had) if not v0 then return end local act pickskill(at,1) look() for _,a in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do if a.socketGroup==g then act=a break end end if not act then return end
   local only for n,l in (os.getenv("ONLY") or ""):gmatch("([^=|]+)=([^|]*)") do if n==skill then only=","..l..","  for _,x in ipairs(had) do only=only..x.nameSpec.."," end end end
-  local top={} for id,d in pairs(data.gems) do local e=d.grantedEffect if e and e.support and (not only or only:find(","..d.name..",",1,true)) and (d.Tier or 0)>=1 and d.Tier<=TIER and calcLib.canGrantedEffectSupportActiveSkill(e,act) then local f=family(d.name) if not top[f] or d.Tier>top[f][1] then top[f]={d.Tier,d,id} end end end
+  local top={} for id,d in pairs(data.gems) do local e=d.grantedEffect if e and e.support and not drinks(d.name) and (not only or only:find(","..d.name..",",1,true)) and (d.Tier or 0)>=1 and d.Tier<=TIER and calcLib.canGrantedEffectSupportActiveSkill(e,act) then local f=family(d.name) if not top[f] or d.Tier>top[f][1] then top[f]={d.Tier,d,id} end end end
   local C={} for _,x in pairs(top) do local d=x[2] C[#C+1]={nameSpec=d.name,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1,gemId=x[3],skillId=d.grantedEffectId,variantId=d.variantId} end table.sort(C,function(a,b) return a.nameSpec<b.nameSpec end)
   -- ponytail: one socket after the other, the second one from the 15 that did best in the first, so a pair that only works together can be missed
   local function fill(from) local now={} for i,x in ipairs(from) do now[i]=x end local v,d=rate(now) local C,first=C
     while v and #now<2 do local good={} for _,c in ipairs(C) do local dup for _,x in ipairs(now) do dup=dup or family(x.nameSpec)==family(c.nameSpec) end if not dup then now[#now+1]=c local x,y=rate(now) now[#now]=nil if x and x>v+.001 then good[#good+1]={x,y,c} end end end
       if #good==0 then break end table.sort(good,function(a,b) return a[1]>b[1] end) if not first then first={} for i=1,math.min(16,#good) do first[i]=good[i][3].nameSpec end end v,d,now[#now+1]=good[1][1],good[1][2],good[1][3] C={} for i=2,math.min(16,#good) do C[i-1]=good[i][3] end end
     return now,v or -1e9,d,first end
-  local SWAP=.03 local now,v,d,first=fill(had) if #had>0 then local n2,v2,d2,f2=fill({}) if v2>v+SWAP then now,v,d=n2,v2,d2 end first=f2 or first end
+  local SWAP=.03 local now,v,d,first=fill(keep) if #had>0 then local n2,v2,d2,f2=fill({}) if v2>v+SWAP then now,v,d=n2,v2,d2 end first=f2 or first end
   -- a support that does nothing here can move to another skill
   if not alone then for i,x in ipairs(had) do local less={} for k,y in ipairs(had) do if k~=i then less[#less+1]=y end end local v=rate(less) if v and v0-v<.001 then print("IDLE|"..skill.."|"..x.nameSpec) end end end
   local own={} for _,x in ipairs(had) do own[x.nameSpec]=true end local t,new={},{} for i,x in ipairs(now) do t[i]=x.nameSpec if not own[x.nameSpec] then new[#new+1]=x.nameSpec end end rate(alone and had or now)

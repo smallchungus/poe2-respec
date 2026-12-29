@@ -30,7 +30,10 @@ if ISJSON then I.enemyLevel=build.characterLevel I.enemyIsBoss="Boss" I.conditio
 if (look().CritChance or 0)>=10 then I.conditionCritRecently=true end -- stops "no recent crit" bonuses counting as always on
 build.configTab:BuildModList()
 sp=build.spec G=build.skillsTab.socketGroupList
-if env("NEW") or env("SUP") or env("LEVEL") then dofile(HERE.."/dress.lua") end
+-- the best level you can get a skill gem to now: with your best uncut one, your level and your attributes. "later" leaves out the attributes, since those grow
+function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local function ok(l) for _,k in ipairs{"Str","Dex","Int"} do if calcLib.getGemStatRequirement(l,d["req"..k] or 0,false)>num(o[k]) then return false end end return true end
+  for l=1,math.min(20,math.max(1,max)) do local x=d.grantedEffect.levels[l] if x and num(x.levelRequirement)<=L and (later or ok(num(x.levelRequirement))) then b=l end end return b end
+if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then dofile(HERE.."/dress.lua") end
 for _,n in pairs(sp.nodes) do for _,l in ipairs(n.sd or {}) do local x,v=condline(l) if x then n.modList:NewMod(x[2],x[3],v,"Combo",when(x[4])) end end end
 do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=function(self) local f,base=make(self)
     return function(ov,...) local c={NOW} for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end return f(ov,...) end,base end end
@@ -200,12 +203,19 @@ local function loop(s,get,ov) local B=s.B or impbonus(ov) local gap=s.gap or 0 l
   -- Taking an Impale out of a Poisoned enemy also sets off a small explosion, and leaves a wound that makes Poison stronger.
   local sick=got>0 and W.pop/got or 0 local imp=W.imp dmg=dmg+imp+s.booms*(s.blast or 0)
   local wound=(SHOT and math.min(RULE.wounds,W.pop)/2 or math.min(RULE.wounds,W.pop/T*RULE.woundtime))*RULE.wound local poison=W.venom/T*(1+wound) dot=dot+poison+lit/T
-  s.info={time=T,busy=time,got=got,gap=gap,imp=imp/math.max(dmg,1),dmg=dmg,put=put,want=want,dot=dot/math.max(dot+dmg/T,1),thaw=thaw,after=after,sick=sick,poison=poison/math.max(dot+dmg/T,1),wound=wound,shards=shards/math.max(dmg,1),hidden=hidden} if SHOT then return (dmg+dot*T)*math.min(1,SHOT/T),main end return dmg/T+dot,main end
+  -- Mana: a combo that costs more than you get back is only as good as what you can pay for
+  local cost,back=0,num(main.ManaRegenRecovery)*T local pool=num(main.ManaUnreserved) for i,p in ipairs(s.parts) do local o=O[i] cost=cost+p.n*(p.cost or num(o.ManaCost)) back=back+p.t*num(o.ManaLeechGainRate)+p.hits*num(o.ManaOnHit) end
+  local pay=(FREEMANA or cost<=0) and 1 or math.min(1,(back+pool*(SHOT and 1 or T/RULE.fight))/cost) s.pay=pay
+  s.info={cost=cost,back=back,lasts=not FREEMANA and cost>back and pool/(cost-back)*T or nil,time=T,busy=time,got=got,gap=gap,imp=imp/math.max(dmg,1),dmg=dmg,put=put,want=want,dot=dot/math.max(dot+dmg/T,1),thaw=thaw,after=after,sick=sick,poison=poison/math.max(dot+dmg/T,1),wound=wound,shards=shards/math.max(dmg,1),hidden=hidden} if SHOT then return (dmg+dot*T)*math.min(1,SHOT/T)*pay,main end return (dmg/T+dot)*pay,main end
 -- Jagged Edge: every Impale you take out leaves a shard on your weapons for 8 seconds, and shards add physical damage to melee hits. SHARDS is how many the combo keeps up.
 -- How many Impales come out does not depend on the shards, so the first round with all of them gives the number. ponytail: packs get none, they die before shards add up.
-local JAG,JAGTIME=0,8 function edge() look() local db=build.calcsTab.mainEnv.player.modDB local first=JAG JAG=db:Sum("BASE",nil,"Multiplier:JaggedEdgeShardsLimit")
+-- Two buffs grow while you fight, and the calculator wants to be told how far they are. ponytail: a boss that stays close for the whole fight, and nothing on packs
+local GROW={WitheringPresencePlayer={"Multiplier:WitheredStack",function(ss,lv) return ss.constantStats[1][2]/ss.levels[lv][1] end},AttritionPlayer={"Multiplier:EnemyPresenceSeconds",function() return RULE.fight/2 end}}
+local function growing() local now={} for _,k in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do local e=k.activeEffect now[e.grantedEffect.id]=e end
+  for id,x in pairs(GROW) do if not x[3] then x[3]=modLib.createMod(x[1],"BASE",0,"Combo") local L=FOES.boss and FOES.boss[3] or build.configTab.enemyModList L:AddMod(x[3]) end local e=now[id] x[3].value=e and math.floor(x[2](e.grantedEffect.statSets[1],e.level)+.5) or 0 end end
+local JAG,JAGTIME,ready=0,8,false function edge() look() growing() local db=build.calcsTab.mainEnv.player.modDB JAG=db:Sum("BASE",nil,"Multiplier:JaggedEdgeShardsLimit")
   if JAG>0 then for _,c in ipairs(data.skills.JaggedEdgePlayer.statSets[1].constantStats) do if c[1]=="skill_buff_grants_jagged_edge_base_buff_duration_ms" then JAGTIME=c[2]/1000 end end
-    CF=build.calcsTab:GetMiscCalculator() if first==0 then for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then for i=1,40 do n.modList:AddMod(modLib.createMod("Multiplier:JaggedEdgeShards","BASE",1,"Combo",when("Shard"..i))) end break end end end end end
+    CF=build.calcsTab:GetMiscCalculator() if not ready then ready=true for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then for i=1,40 do n.modList:AddMod(modLib.createMod("Multiplier:JaggedEdgeShards","BASE",1,"Combo",when("Shard"..i))) end break end end end end end
 edge()
 function loopdmg(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end SHARDS=JAG local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
   if s.shards<JAG then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
@@ -243,7 +253,9 @@ KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) look() local
   v=stat"support_ice_bite_buff_grant_%_added_cold_attack_damage" if v~=0 then buff("IceBite","Attacks Gain "..v.."% of Damage as Extra Cold Damage") table.insert(p.after,{3,stat"support_ice_bite_base_buff_duration"/1000*(build.configTab.input.enemyIsBoss=="None" and 1 or 1+stat"support_ice_bite_vs_unique_buff_duration_+%_final"/100)}) end
   -- what matters for packs: charges, how fast you still walk, and how many enemies one use reaches
   p.chains=stat"number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target" p.proj=is"Projectile" and not p.trap p.chained=1+stat"support_chain_hit_damage_+%_final_after_chaining"/100 p.pierced=1+stat"support_pierce_projectile_damage_+%_final_if_pierced_enemy"/100 p.later=is"DetonatesAfterTime" p.wide=stat"pestilent_volley_explosion_radius_+_if_target_poisoned"/10 p.dash=p.stealth and stat"shadow_smoke_bomb_travel_distance"/10 or 0 p.resets=stat"skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill"~=0
-  p.rearm=0 for _,f in ipairs(ALL) do if p.trap and f.g==g and f.a~=a%100 then pickskill(g,f.a+(a>=1e5 and 1e5 or 0)) look() local h=build.calcsTab.mainEnv.player.mainSkill if h.skillTypes[SkillType.ThrowsTrap] then k=h p.rearm=h.skillModList:Sum("BASE",h.skillCfg,"HazardRearmChance") end end end
+  p.cost=p.mark and num(env.player.output.ManaCost) or nil p.rearm=0 for _,f in ipairs(ALL) do if p.trap and f.g==g and f.a~=a%100 then pickskill(g,f.a+(a>=1e5 and 1e5 or 0)) look() local h=build.calcsTab.mainEnv.player.mainSkill if h.skillTypes[SkillType.ThrowsTrap] then k=h p.rearm=h.skillModList:Sum("BASE",h.skillCfg,"HazardRearmChance")
+      -- you pay for the throw. The calculator leaves out what the supports of the trap itself add to that. ponytail: passives that make traps cheaper are not seen when they are tried one by one
+      local on={} for _,x in ipairs(h.effectList) do on[x.grantedEffect]=true end p.cost=num(build.calcsTab.mainEnv.player.output.ManaCostRaw) for _,x in ipairs(G[g].gemList) do local y=x.gemData and x.gemData.grantedEffect if y and y.support and not on[y] then p.cost=p.cost*(1+num(y.levels[1] and y.levels[1].manaMultiplier)/100) end end p.cost=math.floor(p.cost) end end end
   local o=build.calcsTab.mainEnv.player.output p.uses=math.max(1,num(o.StoredUses)) p.move=k.skillTypes[SkillType.UsableWhileMoving] and num(o.MovementSpeedWhileUsingSkill)/math.max(num(o.EffectiveMovementSpeedMod),.01) or 0
   if p.cloud then p.move=0 end return p end -- you jump back, so it does not get you further
 function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind) setflags(FIRST) ON={} local PACK=kind=="pack" and 1e5 or 0 local parts,names,seq,gap={},{},{},0 for _,f in ipairs(ALL) do if not names[f.name] then names[f.name]=true names[#names+1]=f.name end end

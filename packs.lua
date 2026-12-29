@@ -19,7 +19,7 @@ local function read(s,get,B) local X,main={},nil
     x.cool=cooltime(o,p,B) x.uses=x.cool>0 and p.uses+(p.trap and B.trapuse or 0)+(B.use or 0) or 1
     x.store=num(o.PhysicalStoredCombinedAvg)*RULE.impale*(1+(p.inc+(B.mag or 0)+(p.spell and B.spell or 0))/100)*p.more x.takes=p.takes>0 and p.takes+(B.more or 0)/100 or 0
     x.reach=1+(p.proj and num(o.ChainMax)+num(o.PierceCount) or 0) x.shots=math.max(1,p.proj and num(o.ProjectileCount) or 1) x.pierce=num(o.PierceCount) x.reach=x.reach*x.shots x.again=p.trap and ((B.rearm or 0)+p.rearm)/100 or 0
-    x.delay=p.trap and RULE.arm+.2 or p.later and math.max(num(o.Duration),num(o.DetonationTime)) or 0 -- .2: the flight of a trap
+    x.cost=p.cost or num(o.ManaCost) x.delay=p.trap and RULE.arm+.2 or p.later and math.max(num(o.Duration),num(o.DetonationTime)) or 0 -- .2: the flight of a trap
     if p.cloud then x.blast=hit(p,p.a+100*p.cloud) x.knives=num(o.ProjectileCount) end
     if p.extra then x.small=hit(p,p.a+100*p.extra.part) end if p.pop then x.ice2,x.fire2=hit(p,p.a+100*p.pop.freeze),hit(p,p.a+100*p.pop.ignite) end if p.frag then x.frag=hit(p,p.frag) end
     if s.stealth and p.attack and not p.trap and not p.stealth then local y=hit(p,p.a+1e4) local two=p.both and num(o.OffHand and o.OffHand.AverageDamage)>0 x.amb=y.d/p.hands/math.max(x.d,1)*(two and p.both or 1) x.two=two end end
@@ -77,7 +77,7 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
     if not hid then for i,x in ipairs(X) do if x.cool>0 then charge[i]=math.min(x.uses,charge[i]+dt/x.cool) end end end now=now+dt end
   -- time passes, and traps go off on the way
   local function pass(dt) local till=now+dt while true do local k for i,q in ipairs(wait) do if not hid and q[1]<=till and (not k or q[1]<wait[k][1]) then k=i end end if not k then break end local q=table.remove(wait,k) tick(math.max(0,q[1]-now)) land(q[2],q[3]) local k=q[3]==1 and odds(X[q[2]].again) or 0 if k>0 then wait[#wait+1]={now+RULE.rearm,q[2],k,true} end end tick(math.max(0,till-now)) end
-  local function press(i) local x=X[i] local p=x.p if x.cool>0 then charge[i]=charge[i]-1 end local quiet=hid and p.quiet local out=hid and not (p.stealth or p.trap or p.mark or p.ismark or p.quiet) if out then hid=false end pass(x.t)
+  local spent=0 local function press(i) local x=X[i] local p=x.p spent=spent+x.cost if x.cool>0 then charge[i]=charge[i]-1 end local quiet=hid and p.quiet local out=hid and not (p.stealth or p.trap or p.mark or p.ismark or p.quiet) if out then hid=false end pass(x.t)
     if p.stealth then local first=not hid hid=true dark=math.min(RULE.darkmax+(B.dark or 0),dark+(first and p.dark or 0)) shades[#shades+1]=now+RULE.shadetime if #shades>RULE.shades then table.remove(shades,1) end for j,y in ipairs(X) do if y.p.trap and first then charge[j]=math.min(y.uses,charge[j]+1) end end if boss then strike(mob[1],x,1) end say("%s: hidden, %d Darkness",p.name,dark) return end
     if x.delay>0 then if out then dark=0 shades={} end wait[#wait+1]={now+x.delay,i,1} say(p.trap and "%s thrown" or "%s placed",p.name) return end if p.mark or p.ismark then return end
     if p.emp then power=p.emp say("%s: %d stronger attacks",p.name,power) return end
@@ -98,14 +98,15 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
   local function fresh(life,k) mob={} local n,far=boss and 1 or PACK.n[math.floor(k/3)%3+1],PACK.spread[k%3+1] for i=1,n do local r,a=far*math.sqrt((i-.5)/n),i*2.4 mob[i]={x=r*math.cos(a),y=r*math.sin(a),life=life*(boss and 1 or (.7+.8*((i*.618+k*.37)%1))),imp=0,store=0,ghost=0,gstore=0,v={},ig=0,igd=0,igt=0,ice=0,ice_until=-1,rest=0,pops=1,weak=-1,wound=0} end end
   if boss then fresh(1e18,0) local laps,t1,d1=400,0,0 for lap=1,laps*2 do if lap==laps+1 then t1,d1=now,total end for at,i in ipairs(s.seq) do if i<0 then pass(-i) else local tries,need=0,1 if X[i].p.stealth and not hid then for j=at+1,#s.seq do local y=s.seq[j]>0 and X[s.seq[j]].p if y and y.stealth then need=need+1 elseif y and not y.trap and not y.ismark then break end end need=math.min(need,X[i].uses) end
         while X[i].cool>0 and charge[i]<need-1e-9 and tries<4e3 do pass(.01) tries=tries+1 end press(i) end end end return (total-d1)/(now-t1) end
-  local speed=WALK*math.max(.3,num(X.main.EffectiveMovementSpeedMod)) local sum,kill,cnt=0,0,0 local fill for _,i in ipairs(s.seq) do if i>0 and X[i].cool==0 then fill=i end end
+  local speed=WALK*math.max(.3,num(X.main.EffectiveMovementSpeedMod)) local sum,kill,cnt,paid,dead=0,0,0,0,0 local fill for _,i in ipairs(s.seq) do if i>0 and X[i].cool==0 then fill=i end end
   local LIFE=data.monsterLifeTable[math.min(100,build.characterLevel)]
-  for k=1,PACK.packs do fought=false fresh(LIFE,k) wait,gas={},{} local start,walked,step,seen=now,0,0,k==PACK.packs-1 and log local keep=log log=seen begin=now
+  for k=1,PACK.packs do fought=false fresh(LIFE,k) wait,gas={},{} local start,had,walked,step,seen=now,spent,0,0,k==PACK.packs-1 and log local keep=log log=seen begin=now
     local function over() for _,m in ipairs(mob) do if m.life>0 and bane(m.v,now,PACK.leave,true)+m.ig*m.igd*math.min(PACK.leave,math.max(0,m.igt-now))<m.life then return false end end return true end
     while not over() and now-start<30 do step=step+1 local i=s.seq[step] if step>#s.seq then i=fill if not i then i=s.seq[(step-1)%#s.seq+1] end end local t0,f=now,1
       if i<0 then pass(-i) elseif X[i].cool==0 or charge[i]>=1-1e-9 then f=X[i].p.move press(i) walked=walked+X[i].p.dash elseif step>#s.seq then pass(.1) end walked=walked+(now-t0)*f*speed end
-    local fight=now-start hid=false if alive()>0 then say("walk on, the last %d burn to death",alive()) end local rest=(PACK.gap-math.min(walked,PACK.reach))/speed pass(rest) log=keep if k>2 then sum,kill,cnt=sum+fight+rest,kill+fight,cnt+1 end end
-  return 60*cnt/sum,kill/cnt,fill and X[fill].p.name end
-function packs(s,get,ov,log) local B=s.B or impbonus(ov) local X=s.X or read(s,get,B) local n,kill,fill=play(s,X,B,false,log) s.pack={perminute=n,kill=kill,fill=fill} return n,X.main end
-function replay(s,get,ov,log) local B=s.B or impbonus(ov) if not s.shards then loopdmg(s,get,ov) end SHARDS=s.shards local X=read(s,get,B) SHARDS=0 return play(s,X,B,true,log) end
+    local fight=now-start hid=false if alive()>0 then say("walk on, the last %d burn to death",alive()) end local rest=(PACK.gap-math.min(walked,PACK.reach))/speed pass(rest) log=keep if k>2 then sum,kill,cnt,paid,dead=sum+fight+rest,kill+fight,cnt+1,paid+spent-had,dead+#mob end end
+  -- with no mana left you walk until you can pay for the next pack
+  local o=X.main local need=paid-dead*num(o.ManaOnKill) local wait=FREEMANA and 0 or need/math.max(.1,num(o.ManaRegenRecovery)) return 60*cnt/math.max(sum,wait),kill/cnt,fill and X[fill].p.name,paid/cnt,wait>sum and (wait-sum)/cnt or nil end
+function packs(s,get,ov,log) local B=s.B or impbonus(ov) local X=s.X or read(s,get,B) local n,kill,fill,cost,wait=play(s,X,B,false,log) s.pack={perminute=n,kill=kill,fill=fill,cost=cost,wait=wait} return n,X.main end
+function replay(s,get,ov,log) local B=s.B or impbonus(ov) if not s.shards then loopdmg(s,get,ov) end SHARDS=s.shards local X=read(s,get,B) SHARDS=0 return play(s,X,B,true,log)*s.pay end
 function packread(s,get) s.X=nil s.X=read(s,get,s.B or impbonus({})) end
