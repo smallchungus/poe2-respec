@@ -32,6 +32,15 @@ def lua(script,**env):
     if m: raise SystemExit(m[1].strip())
     if r.returncode or 'LUA ERROR' in t: raise SystemExit('calculator failed: '+(t+r.stderr.decode('utf8','replace'))[-600:])
     return t
+def better(IN,combo):
+    """A stronger combo from skills the build already has, or None. The plan does not depend on it."""
+    try: t=lua('combos.lua',IN=IN,COMBO=combo)
+    except (SystemExit,subprocess.TimeoutExpired): return None
+    m=re.search(r'^COMBO\|(.*)',t,re.M)
+    if not m: return None
+    c,now,best,time,still,mine=m[1].split('|'); now,best=float(now),float(best)
+    if best<now*1.02 or not now and ',' not in c: return None
+    return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
 def order(p):
     """Click order where the tree stays connected and points never run out."""
     L={n['id']:n['links'] for k in('orig','take') for n in p[k]}; mode={n['id']:n['mode'] for n in p['final']}; S=set(p['starts'])
@@ -125,7 +134,10 @@ def main():
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
     os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=read(a.build,O)
     pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
-    with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))) as ex: list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,FREE=1 if a.free else None),range(a.seeds)))
+    with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))+1) as ex:
+        find=ex.submit(better,IN,a.combo) if a.combo or not a.skill else None
+        list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,FREE=1 if a.free else None),range(a.seeds)))
+        find=find and find.result()
     ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
     assert good,'no plan survived being applied'
     i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; steps=order(p); T=tree()
@@ -133,7 +145,7 @@ def main():
     for x in pre:
         for e in('.xml','.json'):
             if os.path.exists(x+e): os.remove(x+e)
-    json.dump({**p,'steps':[[k,n['name'],n['text']] for k,n in steps]},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+    json.dump({**p,'better':find,'steps':[[k,n['name'],n['text']] for k,n in steps]},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
     sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill or a.combo else None
     sc=lambda f,r=None:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=None if a.combo else sk,COMBO=a.combo,RES=r))[1].split('|')]
     w=[]
@@ -150,10 +162,16 @@ def main():
         i=L.index('## Steps'); per=p['skills'][0]
         T=['## Your combo','','%s: %s to %s damage per second.'%(per['name'],format(round(per['before']),','),format(round(per['after']),',')),'']+['- %s: %.0f%% of the damage, %.1f seconds'%(x['name']+(' x%d'%x['n'] if x['n']>1 else ''),x['share']*100,x['time']) for x in q['parts']]
         T+=['- %s pops a burn %d of %d times'%(x['name'],x['pops'],x['n']) for x in q['parts'] if x.get('pops')]+(['- %s pops a freeze, about one freeze every %.0f seconds'%(x['name'],p['thaw']) for x in q['parts'] if x.get('shatters',0)>=.05])
+        T+=['- %s out of Stealth: %d per loop, worth %.1f normal ones each'%(x['name'],x['amb'],x['boost']) for x in q['parts'] if x.get('amb')]+['- %s makes %.1f Ice Fragments that hit'%(x['name'],x['frags']) for x in q['parts'] if x.get('frags',0)>=.05]
+        if q['after']>.005: T.append('- Buffs that start with a freeze: %.0f%% more hit damage on average'%(q['after']*100))
+        if q['sick']>.005: T.append('- The enemy is poisoned %.0f%% of the time, so that share of the Impales also explodes'%(q['sick']*100))
         if q['dot']>.005: T.append('- Burn, poison and other damage over time: %.0f%% of the damage'%(q['dot']*100))
         if q['imp']>0: T.append('- Impales taken out: %.0f%% of the damage. You put in %.1f and can take out %.1f per loop'%(q['imp']*100,q['put'],q['want']))
         T.append('- One loop takes %.1f seconds'%q['time']+(', and you dodge for %.1f of that'%q['gap'] if q['gap'] else '')+(', and %.1f of that is waiting for a cooldown. Add something to press'%(q['time']-q['busy']) if q['time']-q['busy']>.05 else ''))
-        L[i:i]=T+['']; w.append('The combo score is an estimate: every hit lands'+(' outside your dodge time' if q['gap'] else '')+', buffs, curses and exposure only count from skills you typed or that are always on, one of the three fire projectiles of Concussive Trap is assumed to hit, and Impale follows the published rules, not a game test.'+('' if q['gap'] else ' If you have to move away, add that time, like Dodge 2s.'))
+        L[i:i]=T+['']; w.append('The combo score is an estimate: every hit lands'+(' outside your dodge time' if q['gap'] else '')+', buffs, curses and exposure only count from skills you typed or that are always on, one of the three fire projectiles of Concussive Trap is assumed to hit, and Impale and Stealth follow the published rules, not a game test.'+('' if q['gap'] else ' If you have to move away, add that time, like Dodge 2s.'))
+    if find:
+        i=L.index('## Steps'); f=find
+        L[i:i]=['## A stronger combo from skills you have','','**%s**'%f['text'],'','%s damage per second on your current tree%s. One loop takes %.1f seconds and you stand still for %.0f%% of it%s.'%(format(round(f['best']),','),', yours does %s (%+.0f%%)'%(format(round(f['now']),','),(f['best']/f['now']-1)*100) if f['now'] else '',f['time'],f['still']*100,' (yours: %.0f%%)'%(f['mine']*100) if f['now'] else '. Type what you press, with your dodge time, to get one that fits how you play'),'']+['- Without %s you lose %.0f%%, even with the rest rearranged'%(n,v*100) for n,v in f['adds'] if v<1]+['','The steps below are for '+('the combo you typed' if a.combo else 'one skill')+'. Make a new plan with this combo if you want to play it.','']
     L+=['%d. **%s %s**: %s'%(k,s.title(),n['name'],n['text']) for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
     if w: L+=['','## Watch out','']+['- '+x for x in w]
     # ponytail: keyword list, not a real model of what the score misses; extend when a plan drops something useful

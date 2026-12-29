@@ -14,12 +14,13 @@ class App:
         s.pts,s.ref,s.free=tk.StringVar(value='0'),tk.StringVar(value='10'),tk.BooleanVar()
         g(ttk.Label(f,text='Unspent passive points'),3); g(ttk.Spinbox(f,from_=0,to=130,textvariable=s.pts,width=6),3,1)
         g(ttk.Label(f,text='Most points to refund'),4); g(ttk.Spinbox(f,from_=0,to=60,textvariable=s.ref,width=6),4,1)
-        g(ttk.Label(f,text='What you press on a boss (optional)'),6); g(ttk.Entry(f,width=44,textvariable=s.combo),6,1,columnspan=2); g(ttk.Label(f,text='Like: Shrapnel Trap, Dagger Stab x4, Dodge 2s. Count the hits you really land before you have to move.',foreground='#666'),7,1,columnspan=2)
+        g(ttk.Label(f,text='What you press on a boss (optional)'),6); g(ttk.Entry(f,width=44,textvariable=s.combo),6,1,columnspan=2); g(ttk.Label(f,text='Like: Shroud, Dagger Stab x4, Dodge 2s. Count the hits you really land before you have to move.',foreground='#666'),7,1,columnspan=2)
         g(ttk.Checkbutton(f,text='May also refund passives the calculator sees no value in (check these yourself)',variable=s.free),5,columnspan=3)
         s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),8); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),8,1,columnspan=2)
         s.msg=g(ttk.Label(f,wraplength=560,justify='left'),9,columnspan=3); b=g(ttk.Frame(f),10,columnspan=3)
         s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Play with overlay',s.play),('Show picture and steps',lambda:os.startfile(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
         for x in s.after: x.pack(side='left',padx=(0,8))
+        s.tip=g(ttk.Label(f,wraplength=560,justify='left'),11,columnspan=3); s.use=g(ttk.Button(f,text='Make a plan for this combo',command=s.switch),12,columnspan=3); s.use.grid_remove()
         r.bind('<Return>',lambda e:s.start())
         try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.out=s.state['out']; s.combo.set(s.state.get('combo','')); s.ready('Your last plan. ')
         except (OSError,ValueError,KeyError): s.state={}
@@ -41,11 +42,11 @@ class App:
         else: open(f,'w',encoding='utf8').write(t)
         s.proc=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--out',s.out,'--weight','%.2f'%(s.w.get()/100),'--points',s.pts.get(),'--refund',s.ref.get()]+['--free']*s.free.get()+(['--combo='+s.combo.get().strip()] if s.combo.get().strip() else []),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
         s.used=s.combo.get().strip(); s.go['state']='disabled'; s.bar.start(12); s.msg['text']='Testing thousands of trees. This takes about half a minute.'
-        for x in s.after: x['state']='disabled'
+        for x in s.after+[s.use]: x['state']='disabled'
         res=[]; th=threading.Thread(target=lambda:res.append(s.proc.communicate()),daemon=True); th.start(); s.wait(th,res)
     def wait(s,th,res):
         if th.is_alive(): return s.r.after(200,s.wait,th,res)
-        code,s.proc=s.proc.returncode,None; s.go['state']='normal'; s.bar.stop()
+        code,s.proc=s.proc.returncode,None; s.go['state']=s.use['state']='normal'; s.bar.stop()
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=res[0][1].decode('utf8','replace').strip().splitlines() if res else []; s.msg['text']='That did not work. '+(e[-1][:400] if e else 'No reason was given.'); return
         s.state.update(out=s.out,step=0,combo=s.used,w=s.w.get()/100); s.save(); s.ready(''); os.startfile(s.out+'/plan.html')
@@ -53,6 +54,9 @@ class App:
         p=json.load(open(s.out+'/plan.json',encoding='utf8')); b,a=p['before']['ehp'],p['after']['ehp']; n=len(p['take'])
         s.msg['text']=pre+'%s: damage %+.1f%%, effective life %+.1f%%. %d to take, %d to refund.'%(p['ascendancy'] or p['class'],p['dmg']*100,(a/b-1)*100 if b else 0,n,len(p['refund'])) if n else 'No change found that beats this tree.'
         for x in s.after: x['state']='normal'
+        s.better=f=p.get('better'); s.tip['text']='Stronger combo from skills you have%s:\n%s'%(' (%+.0f%% damage)'%((f['best']/f['now']-1)*100) if f['now'] else '',f['text']) if f else ''; s.use.grid() if f else s.use.grid_remove()
+    def switch(s):
+        s.combo.set(s.better['text']); s.src.delete(0,'end'); s.src.insert(0,next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))); s.start()
     def planner(s):
         b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); g=b.value+'/My Games/Path of Exile 2'
         if not os.path.isdir(g): return messagebox.showinfo('PoE2 Respec','Path of Exile 2 was not found in your Documents. The file is plan.build in the folder that opens with "Open folder".')
