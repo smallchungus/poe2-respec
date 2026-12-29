@@ -5,14 +5,24 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 ## Windows app
 
 1. Download `PoE2-Respec-Windows.zip` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and unzip the whole folder.
-2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". It takes two to three minutes.
+2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". The first plan takes about four minutes, later ones about a minute and a half.
 3. The picture and steps open in your browser. "Add to in-game Build Planner" saves the plan where the game looks for it.
 
 Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
 
 ## Combos
 
-The app works out what to press by itself, one combo for bosses and one for packs, and then plans the tree for those. It picks the combos, plans the tree, and checks if the new tree wants other combos. Anything you type is kept unless it finds something stronger. Untick the box, or leave out `--auto`, to have your own combos scored as they are.
+The app works out what to press by itself, one combo for bosses and one for packs, and then plans the tree for those:
+
+1. It lists every skill your level, weapons and uncut gems allow, not only the ones you have. Nothing you cannot get yet is shown.
+2. Each of those skills gets its best support gems first. A good skill is not passed over for coming without them.
+3. Every set of two and three skills gets a quick score, and the best ones are worked out in full. A skill you do not have yet must be worth at least 5%.
+4. It plans the same character at level 80, for a boss kill in about 4 seconds. The passives you take today are only ones that this later tree also has.
+5. It lists the gems to get or move, the lines and uniques to look for with links to the trade site, and the points of your next levels.
+
+Name the skills you want to play with, like `Shroud, Blade Vortex`, and the combos are built around those. One you are too low for becomes a goal for later. Channelling skills like Blade Vortex, totems and most Glory skills are not in the math yet, so they are never suggested.
+
+Untick the box, or leave out `--auto`, to have your own combos scored as they are.
 
 To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole loop is scored: all damage divided by all time, with cooldowns. Passives are then picked for the combo and not for one skill.
 
@@ -56,10 +66,13 @@ After a change, run `python test_math.py`. It runs all of this side by side. Wha
 
 Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
 
-- It shows the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Map" hides the map.
-- "Copy name" copies the passive's name, so you can paste it into the search box of the passive tree.
+- **Combo**: what to press on a boss and on packs, in order. Green is a gem you still need. Pick the skills to build around and the level of your best uncut skill gem, and press Optimize. New combos show up in about 15 seconds and the rest follows while you play. It uses the character from when you made the plan.
+- **Tree**: the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Copy name" copies that name for the search box of the passive tree. After the respec come the points of your next levels.
+- **Gems**, **Gear** and **Later**: what to cut, move, buy and look for, and where the build is going.
+- A click on a skill opens its page on the [PoE2 wiki](https://www.poe2wiki.net). "Buy" opens the search on the official trade site, for things your level can use.
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
 - "I put it on" compares new items with that one until you close the overlay.
+- "Hide" leaves only the title bar. An item you check still shows up there.
 
 It sends nothing to the game. It looks at the clipboard once after you copy something, only while Path of Exile 2 is the front window. It knows the gear from when you made the plan, so make a new plan after big changes.
 
@@ -86,6 +99,8 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--combo "A, B x4"` | what you press on a boss, see Combos | off |
 | `--clear "A, B"` | what you press on packs, see Packs while you walk | off |
 | `--auto` | works out what to press, on a boss and on packs, and plans the tree for that | off, on in the app |
+| `--want "A, B"` | with `--auto`: skills the combos must use | none |
+| `--gem N` | with `--auto`: level of your best uncut skill gem | any your level allows |
 | `--secs N`, `--seeds N` | search time and number of searches | 20, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
@@ -93,7 +108,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 
 ## What it will not do
 
-- Change gear, gems, jewels, keystones, ascendancy or weapon set points.
+- Change your gear, gems, jewels, keystones, ascendancy or weapon set points by itself. It only tells you which gems and items to look for.
 - Refund a node whose text the calculator cannot read, or that it sees no value in. Those are listed instead.
 - Accept a plan that loses more than 3% overall damage or defence, more than 10% mana, recovery, stun or ailment threshold, any movement speed, or a gear requirement.
 
@@ -104,7 +119,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding.
 - The `.build` file has not been tested in game yet.
 
-Check: `python test_optimize.py` and `python test_math.py`.
+Check: `python test_optimize.py`, `python test_math.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
 
 ## Credits
 

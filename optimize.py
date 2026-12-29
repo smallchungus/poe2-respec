@@ -1,8 +1,8 @@
 """Optimize the passive tree of any PoE2 build.
-python optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--combo "Skill A, Skill B x4"] [--clear "Skill A, Skill B"] [--auto] [--secs N] [--seeds N] [--free] [--out DIR]
+python optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--combo "Skill A, Skill B x4"] [--clear "Skill A, Skill B"] [--auto] [--want "Skill A, Skill B"] [--gem N] [--secs N] [--seeds N] [--free] [--out DIR]
 BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all defence.
---combo is what you press on a boss, --clear what you press on packs while you walk."""
-import argparse,base64,html,json,math,os,re,subprocess,sys,urllib.error,urllib.request,zlib
+--combo is what you press on a boss, --clear what you press on packs while you walk. --auto works those out, with the skills in --want in them, and the gems, items and later levels too."""
+import argparse,atexit,base64,gzip,hashlib,html,json,math,os,re,subprocess,sys,urllib.error,urllib.parse,urllib.request,zlib
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__))
 def load(src,out):
@@ -26,8 +26,17 @@ def read(src,out):
         x=open(p,encoding='utf8').read(); v=re.findall(r'<Spec\b[^>]*?treeVersion="(\w+)"',x); a=re.search(r'<Tree\b[^>]*?activeSpec="(\d+)"',x)
         if v and v[min(int(a[1]) if a else 1,len(v))-1]!='1_0': raise SystemExit('That build uses an old passive tree. Open it in Path of Building, convert it to the current tree, and use the new code.')
     return p
+IDLE=[]
+def warm(n):
+    """Starts calculators ahead of time. Loading Path of Building takes one about two seconds, and it can do that while others work."""
+    while len(IDLE)<n: IDLE.append(subprocess.Popen([sys.executable,'-I',H+'/pob.py',H+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x4000))
+atexit.register(lambda:[p.kill() for p in IDLE])
 def lua(script,**env):
-    r=subprocess.run([sys.executable,'-I',H+'/pob.py',H+'/pob',H+'/'+script],stdin=subprocess.DEVNULL,capture_output=True,env={**{k:v for k,v in os.environ.items() if k not in env},**{k:str(v) for k,v in env.items() if v is not None}},timeout=600)
+    if not IDLE: warm(1)
+    p=IDLE.pop(0)
+    try: out,err=p.communicate(json.dumps([H+'/'+script,{k:str(v) for k,v in env.items() if v is not None}]).encode()+b'\n',timeout=600)
+    except subprocess.TimeoutExpired: p.kill(); raise
+    r=argparse.Namespace(stdout=out,stderr=err,returncode=p.returncode)
     t=r.stdout.decode('utf8','replace')
     m=re.search(r'USERMSG (.*)',t)
     if m: raise SystemExit(m[1].strip())
@@ -42,11 +51,99 @@ def better(IN,text,kind='boss'):
     c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
-def pick(IN,combo,clear):
-    """The combo for a boss and the one for packs that this build should press. A typed one is only replaced by a stronger one."""
-    def one(text,kind):
-        t=lua('combos.lua',IN=IN,KIND=kind,**{'CLEAR' if kind=='pack' else 'COMBO':text}); m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); return text if not m or text and float(m[3])<float(m[2])*1.02 else m[1]
-    with ThreadPoolExecutor(2) as ex: return tuple(ex.map(one,(combo,clear),('boss','pack')))
+def pick(IN,combo,clear,shot=None,want=(),parts=3,**k):
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look."""
+    def one(x):
+        text,kind,i=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=parts,CAP=8 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
+        m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M)
+        return (text or '',float(m[2]) if m else 0,0) if not m or text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]))
+    jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]
+    with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
+    return tuple(max((g for j,g in got if j[1]==kind),key=lambda g:g[2])[:2] for kind in('boss','pack'))
+def grow(IN,OUT,**k):
+    """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
+    t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
+    return dict(level=level,used=used,new={n:(int(t),int(v)) for n,t,v in re.findall(r'^NEW\|(.*?)\|\d+\|(\d+)\|(\d+)',t,re.M)},have={n:([x for x in s.split(',') if x],k=='on') for n,s,k in re.findall(r'^HAVE\|(.*?)\|\d+\|(.*?)\|(\w+)',t,re.M)},want={n:(int(v),d) for n,v,d in re.findall(r'^WANT\|(.*?)\|\d+\|(\d+)\|(.*?)\s*$',t,re.M)},who=re.search(r'^WHO\|(.*?)\s*$',t,re.M)[1])
+def names(*combos): return list(dict.fromkeys(re.sub(r'\s+x\d+$','',x.strip()) for c in combos for x in (c or '').split(',') if x.strip() and not x.strip().lower().startswith('dodge')))
+def supports(IN,w,n=7,**k):
+    """The best support gems for empty sockets: {skill: (all of them, the new ones, gain on a boss, gain on packs)}, and which ones came close."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('gems.lua',IN=IN,W=w,PART=i,OF=n,**{'GEMS':'all',**k}),range(n)))
+    return {m[0]:(m[1],m[2],float(m[3]),float(m[4])) for m in re.findall(r'^SUP\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)},dict(re.findall(r'^TOP\|(.*?)\|(.*?)\s*$',t,re.M))
+def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list)) else x) for n,x in d.items())
+def shopping(IN,combo,clear,w,n=4):
+    """Lines and uniques to look for, best first, per piece of gear."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n),range(n)))
+    L=[x.strip().split('|') for x in t.splitlines()]; return dict(lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
+def trade(league,level,**what):
+    """A link to the official trade site for things you can use at this level. The last part of such a link is the search itself, zipped."""
+    q={'status':{'option':'securable'},**what,'filters':{'req_filters':{'filters':{'lvl':{'max':level}}}}}
+    return 'https://www.pathofexile.com/trade2/search/poe2/%s/%s'%(urllib.parse.quote(league),base64.urlsafe_b64encode(b'\x1f\x8b\x08'+bytes(6)+b'\3'+gzip.compress(json.dumps(q,separators=(',',':')).encode())[10:]).decode().rstrip('='))
+def gemlist(R,level,league):
+    """One entry for each skill you press: what goes in it, and what of that you still have to get."""
+    use=names(R['boss'],R['pack']); spare=[(s,n) for n,(ss,on) in R['have'].items() if n not in use and not on for s in ss]; out=[]
+    for n in use:
+        every,add,b,p=R['sup'].get(n) or (','.join(R['have'].get(n,([],))[0]),'',0,0); t=[]
+        for x in filter(None,every.split(',')): src=next((k for k in spare if k[0]==x),None) if x in add.split(',') else None; src and spare.remove(src); t.append([x,'from '+src[1] if src else 'new' if x in add.split(',') else ''])
+        out.append(dict(skill=n,new=R['new'][n][0] if n in R['new'] else None,url=trade(league,level,type=n) if league and n in R['new'] else None,sup=t,boss=b,pack=p))
+    return dict(list=out,unused=[n for n,(_,on) in R['have'].items() if n not in use and not on])
+def gearlist(shop,level,league):
+    """What to look for on each piece of gear, and uniques you can wear now."""
+    pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called={'Weapon 1':'Main hand','Weapon 2':'Off hand','Weapon 1 Swap':'Second weapon set'}
+    same={} # boots, helmet and body armour often want the same lines
+    for s in dict.fromkeys(d['slot'] for d in shop['lines']): same.setdefault(tuple((d['text'],pct(d)) for d in [d for d in shop['lines'] if d['slot']==s][:2]),[]).append(called.get(s,s))
+    q=[d for d in shop['uniques'] if d['v']>.02][:3]; q+=sorted((d for d in shop['uniques'] if d['line'] and d not in q),key=lambda d:-d['many'])[:3]
+    return dict(lines=[dict(slot=', '.join(v),want=k) for k,v in same.items()],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d) if d['v']>.02 else '',why='' if d['v']>.02 else d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+def told(C):
+    """The same lists as text, for the written plan."""
+    g,i=C.get('gems'),C.get('gear'); L={}
+    if g: L['Gems to get and move']=['%s%s: %s%s'%(d['skill'],' (new, uncut skill gem level %d or higher)'%d['new'] if d['new'] else '',', '.join(x+(' (%s)'%s if s else '') for x,s in d['sup']) or 'no support gems','' if not(d['boss'] or d['pack']) else '  [boss %+.0f%%, packs %+.0f%%]'%(d['boss']*100,d['pack']*100)) for d in g['list']]+(['Not pressed any more: '+', '.join(g['unused'])] if g['unused'] else [])
+    if C.get('buy'): L['Worth getting']=['%s: %s'%(d['skill'],d['why']) for d in C['buy']]
+    if i: L['Items to look for']=['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain'] or d['why']+' (not fully in the math)') for d in i['uniques']]
+    if C.get('later'): L['Late game']=['%s: %s'%tuple(x) for x in C['later']]
+    return L
+LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
+def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,hashlib.sha1(json.dumps(key).encode()).hexdigest()[:12]))
+def kept(O,name,key,make):
+    """An answer that is still right for the next plan, so that the next click is quicker. Kept next to the plans."""
+    f=keep(O,name,key)
+    if not os.path.isfile(f): q=make(); json.dump(q,open(f+'.tmp','w',encoding='utf8')); os.replace(f+'.tmp',f)
+    return json.load(open(f,encoding='utf8'))
+def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),2]
+def late(IN,O,want,w,L):
+    """The same character at level 80: its strongest burst, what it needs for that, and the tree. The tree of today then only takes passives that are in it."""
+    A=grow(IN,O+'/late0.xml',LEVEL=L,NEW='any'); alone,_=supports(O+'/late0.xml',w); have=[n for n in want if n in A['new'] or n in A['have']]
+    boss,pack=pick(O+'/late0.xml',None,None,BURST,have,SUP=packed(alone)); use=names(boss[0],pack[0])
+    new=[n for n in A['new'] if n in use]; B=grow(IN,O+'/late.xml',LEVEL=L,NEW='|'.join(new),SUP=packed({n:x for n,x in alone.items() if n in use})); pts=max(1,L-1+24-B['used'])
+    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda i:lua('opt.lua',IN=O+'/late.xml',OUT=O+'/late%d'%i,SEED=i,SECS=45,POINTS=pts,R=20,W=w,COMBO=boss[0],CLEAR=pack[0],SHOT=BURST),(1,2,3)))
+    ps=[json.load(open(O+'/late%d.json'%i,encoding='utf8')) for i in(1,2,3)]; p=max((p for p in ps if p['legal'] and not p['lost']),key=lambda p:p['score'],default=None)
+    return dict(level=L,boss=boss[0],pack=pack[0],new={n:A['new'][n] for n in new},goal=','.join(str(f['id']) for f in p['final']) if p else None,big=list(dict.fromkeys(n['name'] for n in p['take'] if n['notable'])) if p else [])
+def road(IN,a,O,show=lambda **k:None):
+    """What to press and which gems to put in: the best combos out of every skill this character could make now. Each skill gets its best supports first, so a good one is not missed for coming without."""
+    want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; warm(8); k=dict(NEW='any',GEM=a.gem)
+    with ThreadPoolExecutor(2) as ex: A=ex.submit(grow,IN,O+'/could.xml',WANT='|'.join(want),**k); alone,close=kept(O,'supports',[open(IN,encoding='utf8').read(),a.gem,a.weight,1],lambda:supports(IN,a.weight,**k)); warm(7); A=A.result()
+    have=[n for n in want if n in A['new'] or n in A['have']]; new='|'.join(A['new'])
+    boss,pack=pick(IN,None,None,None,have,EXTRA=new,SUP=packed(alone),**k)
+    could=sorted(set(A['new'])|{n for n,(_,on) in A['have'].items() if not on}); wait={n:v for n,v in A['want'].items() if n not in have}
+    show(level=A['level'],press=dict(boss=boss[0],pack=pack[0]),worth=[boss[1],pack[1]],want=want,wait={n:v for n,(v,_) in wait.items()},could=could,ask=dict(points=a.points,refund=a.refund,gem=a.gem),steps=[],busy='Next: support gems')
+    use=names(boss[0],pack[0]); first=[boss[1],pack[1]]; new={n:v for n,v in A['new'].items() if n in use}; k=dict(NEW='|'.join(new),GEM=a.gem); warm(3)
+    # the same sockets again, now inside the combos: a support that is good alone may add nothing there
+    sup,_=supports(IN,a.weight,1,GEMS='|'.join(use),ONLY=packed({n:x for n,x in close.items() if n in use}),COMBO=boss[0],CLEAR=pack[0],**k)
+    with ThreadPoolExecutor(2) as ex: B=ex.submit(grow,IN,O+'/next.xml',SUP=packed(sup),**k); boss,pack=pick(IN,boss[0],pack[0],None,have,SUP=packed(sup),**k); B=B.result()
+    return dict(boss=boss[0],pack=pack[0],first=first,alone=alone,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,have=B['have'],could=could,want=want,wait=wait,level=A['level'])
+def upgrade(IN,a,R,league):
+    """Skills your level allows but your uncut gems do not, when one of them would make a clearly better combo."""
+    if not a.gem: return []
+    A=grow(IN,os.path.join(os.path.abspath(a.out),'could.xml'),NEW='any'); more=[n for n in A['new'] if n not in R['could']]
+    if not more: return []
+    alone,_=supports(IN,a.weight,3,GEMS='|'.join(more),NEW='any'); got=pick(IN,None,None,None,[n for n in R['want'] if n in R['could']],2,NEW='any',EXTRA='|'.join(A['new']),SUP=packed({**R['alone'],**alone}))
+    return [dict(skill=n,why='needs a level %d uncut gem. %s damage %+.0f%%'%(A['new'][n][0],k,(g[1]/w-1)*100),url=trade(league,A['level'],type=n) if league else None) for g,w,k in zip(got,R['first'],('Boss','Pack')) for n in more if n in names(g[0]) and g[1]>w*1.15]
+def ahead(R,O,w,T,n=10):
+    """The next points, in the order to spend them while you level."""
+    f=lambda i:lua('opt.lua',IN=O+'/plan.xml',OUT=O+'/ahead%d'%i,SEED=i,SECS=15,POINTS=n,R=0,GOAL=R['goal'],W=w,COMBO=R['boss'],CLEAR=R['pack'])
+    with ThreadPoolExecutor(2) as ex: list(ex.map(f,(1,2)))
+    ps=[p for p in(json.load(open(O+'/ahead%d.json'%i,encoding='utf8')) for i in(1,2)) if p['legal'] and not p['lost'] and not p['refund']]
+    if not ps: return []
+    p=max(ps,key=lambda p:p['score']); return [x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,x in enumerate(placed(p,T)[1],1)]
 def missing(IN,combo,clear):
     """What this character has that the score leaves out: [where, line, why]."""
     try: return [m.split('|') for m in re.findall(r'^MISS\|(.*?)\s*$',lua('audit.lua',IN=IN,COMBO=combo,CLEAR=clear),re.M)]
@@ -79,7 +176,12 @@ def order(p):
             i=min(c,key=lambda i:kept[i]['val']); lent[i]=kept[i]; steps.append(('refund',{**kept[i],'name':kept[i]['name']+' (borrowed, you retake it at the end)'})); cur.discard(i); pts+=1; continue
         i=min(c,key=lambda i:ref[i]['val']); steps.append(('refund',ref.pop(i))); cur.discard(i); pts+=1
     want={f['id'] for f in p['final']}; assert seen(cur)==cur and cur<=want and all(n['id'] in cur for n in p['take']) and not any(n['id'] in cur for n in p['refund']),'plan does not reach its target'; return steps
-def tree(): return json.load(open(H+'/pob/src/TreeData/1_0/tree.json',encoding='utf8'))
+def tree(*who):
+    """The passive tree as one character sees it. Classes that share a start have other passives in the same spots, so name the class and ascendancy."""
+    T=json.load(open(H+'/pob/src/TreeData/1_0/tree.json',encoding='utf8'))
+    for n in T['nodes'].values():
+        for w in who if n.get('isSwitchable') else (): n.update({k:v for k,v in n['options'].get(w,{}).items() if k!='id'})
+    return T
 def buildfile(p,steps,T,path):
     N=T['nodes']; note={n['id']:'<green>{Step %d of %d}'%(k,len(steps))+('\nPick '+n['name'] if n['name'] in('Strength','Dexterity','Intelligence') else '') for k,(a,n) in enumerate(steps,1) if a=='take'}
     asc=next((a.get('internalId') or a['id'] for c in T['classes'] for a in c['ascendancies'] if a['name']==p['ascendancy']),None)
@@ -101,12 +203,14 @@ def layout(T):
         if 'group' not in n or n.get('ascendancyName') or n.get('ascendancyId') or not G[n['group']-1]: continue
         g=G[n['group']-1]; a=C['orbitAnglesByOrbit'][n['orbit']][n['orbitIndex']]; r=C['orbitRadii'][n['orbit']]; P[int(k)]=(g['x']+math.sin(a)*r,g['y']-math.cos(a)*r)
     return P,{tuple(sorted((int(k),c['id']))) for k,n in N.items() for c in n.get('connections',[]) if int(k) in P and c['id'] in P}
+def landmark(i,own,T,P):
+    """The big passive to look for: searching the game's tree for its name lights up one spot. One you already have is easier to see."""
+    x,y=P[i]; far=lambda k:math.dist(P[k],(x,y))*(1 if k in own else 1.5); return min((int(k) for k,n in T['nodes'].items() if n.get('isNotable') and int(k) in P and int(k)!=i),key=far,default=None)
 def where(i,own,T,P):
-    """Many passives share a name, so say which big one it is next to. One you already have is easier to spot."""
-    if i not in P: return ''
-    x,y=P[i]; far=lambda k:math.dist(P[k],(x,y))*(1 if k in own else 1.5); near=min((int(k) for k,n in T['nodes'].items() if n.get('isNotable') and int(k) in P and int(k)!=i),key=far,default=None)
+    """Many passives share a name, so say which big one it is next to."""
+    near=landmark(i,own,T,P) if i in P else None
     if near is None: return ''
-    dx,dy=x-P[near][0],y-P[near][1]; a=(['','right','left'][(dx>0)-(dx<0)] if abs(dx)>abs(dy)*.4 else ''); b=(['','below','above'][(dy>0)-(dy<0)] if abs(dy)>abs(dx)*.4 else '')
+    (x,y)=P[i]; dx,dy=x-P[near][0],y-P[near][1]; a=(['','right','left'][(dx>0)-(dx<0)] if abs(dx)>abs(dy)*.4 else ''); b=(['','below','above'][(dy>0)-(dy<0)] if abs(dy)>abs(dx)*.4 else '')
     return '%s %s%s'%(' and '.join(filter(None,(b,a)))+(' of' if a else ''),T['nodes'][str(near)]['name'],', which you have' if near in own else '')
 def placed(p,T):
     """The steps in click order, each with its passive and a hint where that is."""
@@ -154,30 +258,42 @@ def page(L,svg,path):
     open(path,'w',encoding='utf8').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>PoE2 Respec plan</title><style>body{background:#12141a;color:#e8e6e0;font:17px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px}svg{width:100%;height:auto;max-height:85vh}td{padding:4px 24px 4px 0}h1,h2{color:#d8b45a}li{margin:6px 0}</style>'+(open(svg,encoding='utf8').read() if svg else '')+'\n'.join(o)+'<p><small>Scores come from Path of Building Community. This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.</small></p></html>')
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('secs',int,20),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('secs',int,20),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--auto',action='store_true',help='also work out what to press, on a boss and on packs, and plan the tree for that')
     a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
     os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=read(a.build,O)
-    pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
-    for turn in range(3 if a.auto else 1): # with --auto: pick the combo, then the tree for it, then look if that tree wants another combo. Two trees at most
-        if a.auto:
-            was=(a.combo,a.clear)
-            with ThreadPoolExecutor(2) as ex: new=ex.submit(pick,O+'/plan.xml' if turn else IN,*was) if turn<2 else None; gaps=ex.submit(missing,IN,*was) if turn else None
-            if turn and (not new or new.result()==was): gaps=gaps.result(); break
-            a.combo,a.clear=new.result()
-        with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))+3) as ex:
-            find=ex.submit(better,IN,a.combo) if not a.auto and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not a.auto and (a.clear or not a.skill) else None; gaps=ex.submit(missing,IN,a.combo,a.clear) if not a.auto else None
-            list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if a.free else None),range(a.seeds)))
-            find=find and find.result(); walk=walk and walk.result(); gaps=gaps and gaps.result()
-        ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
-        assert good,'no plan survived being applied'
-        i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(); steps,clicks=placed(p,T)
-        os.replace(pre[i]+'.xml',O+'/plan.xml')
-        for x in pre:
-            for e in('.xml','.json'):
-                if os.path.exists(x+e): os.remove(x+e)
-    json.dump({**p,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'steps':clicks},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+    pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]; R=C=None; nxt=[]
+    def put(**k):
+        """plan.json grows while the rest is still being worked out, so that the overlay can already show what is there."""
+        shown.update(k); json.dump(shown,open(O+'/plan.tmp','w',encoding='utf8')); os.replace(O+'/plan.tmp',O+'/plan.json')
+    shown={}
+    if a.auto:
+        league=json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; src=IN; R=road(IN,a,O,put); IN,a.combo,a.clear=O+'/next.xml',R['boss'],R['pack']; C=dict(gems=gemlist(R,R['level'],league))
+        aim=goal(R['want'],R); soon=os.path.isfile(keep(O,'late',aim)) # once the late goal is known the tree comes first, and shopping goes with your next levels
+        put(press=dict(boss=a.combo,pack=a.clear),worth=R['score'],coach=C,busy='Next: your passive tree' if soon else 'Next: items')
+        def goods():
+            with ThreadPoolExecutor(2) as ex: shop,up=ex.submit(shopping,IN,a.combo,a.clear,a.weight),ex.submit(upgrade,src,a,R,league); return dict(gear=gearlist(shop.result(),R['level'],league),buy=up.result())
+        with ThreadPoolExecutor(1) as ex:
+            q=ex.submit(kept,O,'late',aim,lambda:late(src,O,R['want'],a.weight,aim[1]))
+            if not soon: C.update(goods()); put(busy='Next: your passive tree (the first time is slow)')
+            q=q.result(); R['goal']=q['goal']
+        C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put()
+    with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))+3) as ex:
+        find=ex.submit(better,IN,a.combo) if not R and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not R and (a.clear or not a.skill) else None; gaps=ex.submit(missing,IN,a.combo,a.clear)
+        list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,GOAL=R and R['goal'],FREE=1 if a.free else None),range(a.seeds)))
+        find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result()
+    ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
+    assert good,'no plan survived being applied'
+    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
+    os.replace(pre[i]+'.xml',O+'/plan.xml')
+    for x in pre:
+        for e in('.xml','.json'):
+            if os.path.exists(x+e): os.remove(x+e)
+    if R:
+        put(**p,steps=clicks,busy='Next: your next levels'+(' and items' if soon else ''))
+        with ThreadPoolExecutor(1) as ex: g=ex.submit(goods if soon else dict); nxt=ahead(R,O,a.weight,T); clicks+=nxt; C.update(g.result())
+    put(**{**p,'coach':C,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'steps':clicks,'busy':''}); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
     sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill or a.combo or a.clear else None
     sc=lambda f,r=None,clear=not a.combo:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=None if a.combo or a.clear else sk,COMBO=None if clear else a.combo,CLEAR=a.clear if clear else None,RES=r))[1].split('|')]
     w=[]
@@ -213,6 +329,9 @@ def main():
         i=L.index('## Steps'); f=find
         L[i:i]=['## A stronger combo from skills you have','','**%s**'%f['text'],'','%s damage per second on your current tree%s. One loop takes %.1f seconds and you stand still for %.0f%% of it%s.'%(format(round(f['best']),','),', yours does %s (%+.0f%%)'%(format(round(f['now']),','),(f['best']/f['now']-1)*100) if f['now'] else '',f['time'],f['still']*100,' (yours: %.0f%%)'%(f['mine']*100) if f['now'] else '. Type what you press, with your dodge time, to get one that fits how you play'),'']+['- Without %s you lose %.0f%%, even with the rest rearranged'%(n,v*100) for n,v in f['adds'] if v<1]+['','The steps below are for '+('the combo you typed' if a.combo else 'one skill')+'. Make a new plan with this combo if you want to play it.','']
     L+=['%d. **%s %s**: %s%s'%(k,s.title(),n['name'],n['text'],' (%s)'%n['where'] if n['where'] else '') for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
+    if C:
+        for t,x in told(C).items(): L+=['','## '+t,'']+['- '+y for y in x]
+        if nxt: L+=['','## Your next levels','']+['- **%s**: %s%s'%(x[1],x[2],' (%s)'%x[4] if x[4] else '') for x in nxt]
     if gaps is None: w.append('The check for things the score leaves out did not run.')
     if w: L+=['','## Watch out','']+['- '+x for x in w]
     # ponytail: keyword list, not a real model of what the score misses; extend when a plan drops something useful

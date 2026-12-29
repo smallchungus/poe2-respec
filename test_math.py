@@ -1,7 +1,7 @@
 """python test_math.py [BUILD.xml] : every check of the combo math, side by side. About a minute. Run it after any change to rules.lua, core.lua or packs.lua, and after a new Path of Building."""
-import os,re,sys
+import os,re,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
-from optimize import H,lua,pick
+from optimize import H,grow,lua,names,pick,supports
 IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else H+'/test_build.xml'
 def rules(combo): lua('test_combo.lua',IN=H+'/test_build.xml',COMBO=combo); return 'rules hold for '+combo
 def agree(seed): # the formula against the same fight played with dice
@@ -9,11 +9,16 @@ def agree(seed): # the formula against the same fight played with dice
 def audit(_):
     t=lua('audit.lua',IN=IN,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); n,m=re.search(r'AUDIT\|(\d+)\|(\d+)',t).groups(); return '%s lines taken off, %s not in the math'%(n,m)
 def finder(_): b,p=pick(H+'/test_build.xml',None,None); assert b and p; return 'best combos: %s / %s'%(b,p)
+def gems(_): # nothing you cannot get yet, and supports that really help
+    IN=H+'/test_build.xml'; t=tempfile.mkdtemp(); a,b=(grow(IN,t+'/%s.xml'%g,NEW='any',GEM=g) for g in(None,5)); assert a['new'] and all(v<=a['level'] for _,v in a['new'].values()) and all(n<=5 for n,_ in b['new'].values()) and set(b['new'])<set(a['new']),(a['new'],b['new'])
+    s,_=supports(IN,.5,1,GEMS='Pestilent Volley',NEW='Pestilent Volley'); assert max(s['Pestilent Volley'][2:])>.05,s; return '%d new skills at level %d, %d with a level 5 gem'%(len(a['new']),a['level'],len(b['new']))
+def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
+    b,p=pick(H+'/test_build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4',"Viper Strike, Viper's Bite, Dagger Stab"]
 if __name__=='__main__':
-    bad=0
+    bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(audit,0)]+[(agree,i) for i in(1,2,3,4)]+[(rules,c) for c in C]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(audit,0)]+[(agree,i) for i in(1,2,3,4)]+[(rules,c) for c in C]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

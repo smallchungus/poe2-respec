@@ -1,7 +1,9 @@
 -- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, R max refunds, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs, SEED, SECS
+-- GOAL: passives of a later tree, numbers split by commas. Then only those may be taken, and none of them refunded, so that no point is wasted on the way there.
 dofile((LIB:gsub('lib.lua','core.lua')))
 local E=function(k,d) return tonumber(os.getenv(k) or "") or d end
 local PTS,R,W,SEED,SECS=E("POINTS",0),E("R",10),E("W",.5),E("SEED",1),E("SECS",40) math.randomseed(SEED)
+local GOAL if os.getenv("GOAL") then GOAL={} for id in os.getenv("GOAL"):gmatch("%d+") do GOAL[tonumber(id)]=true end end
 local START for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then START=n end end
 -- jewels such as Split Personality let the tree also start at another class
 local ROOTS={START} for _,sl in pairs(build.itemsTab.sockets or {}) do local it=build.itemsTab.items[sl.selItemId] local c=it and it.jewelData and it.jewelData.alternateClassStart
@@ -66,9 +68,10 @@ assert(N0>=size(all)*.5,"could not find where this tree starts")
 local val,why={},{}
 for n in pairs(ORIG) do local s=copy(ORIG) s[n]=nil local r=score(s,true) val[n]=math.max(0,-val0(r))
   local k=not free(n) and "fixed" or (n.allocMode or 0)~=0 and "weapon set" or (extra(n) or dropped(n)) and "unreadable" or (os.getenv("FREE")==nil and not n.isAttribute and val[n]<5e-4) and "no effect seen" or nil
+  if GOAL and GOAL[n.id] then k="later tree" elseif GOAL and k=="no effect seen" then k=nil end -- the later tree already judged those
   val[n]=math.max(0,-obj(r)) -- losing a node that breaks a floor costs more than its damage and defence
   if k then LOCK[n]=true why[n]=k end end
-local function ok(n) return free(n) and not extra(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
+local function ok(n) return (not GOAL or GOAL[n.id]) and free(n) and not extra(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
 local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) do d[n]=0 q[#q+1]=n end for n in pairs(set) do if (n.allocMode or 0)==0 then d[n]=0 q[#q+1]=n end end
   while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
 for n,d in pairs((bfs(ORIG,7))) do if d>0 and #(n.sd or {})>0 then local s=copy(ORIG) s[n]=true val[n]=math.max(0,val0(score(s,true))) end end

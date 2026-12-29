@@ -15,5 +15,10 @@ for v,w in(((5,2,2,''),'Better'),((-3,-1,-1,''),'Worse'),((0,.1,0,''),'No real c
 from optimize import layout,tree,where
 T=dict(nodes={'1':dict(isNotable=True,name='Big'),'2':{},'3':dict(isNotable=True,name='Mine')}); P={1:(0,0),2:(100,10),3:(100,300)}
 assert where(2,{3},T,P)=='right of Big' and where(2,{1},T,P)=='right of Big, which you have' and where(9,{1},T,P)=='',where(2,{3},T,P)
-T=tree(); P,E=layout(T); assert len(P)>3000 and len(E)>3000
+T=tree('Shadow'); assert T['nodes']['34168']['name']=='Assassinate' and tree()['nodes']['34168']['name']=='Crashing Wave'; P,E=layout(T); assert len(P)>3000 and len(E)>3000
+from optimize import told,trade
+# byte for byte what the trade site itself made for this search
+assert trade('Conquerors of Wraeclast',32,type="Viper's Bite").endswith('/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYqFZRakFqkXKzhllqQq6SilZeaUpBaBtRWlFsYjcZGYOWU5ICo3sULJytioFgQAV9enR3AAAAA')
+C=dict(gems=dict(list=[dict(skill='Cobra Lash',new=5,url=None,sup=[['Ambrosia I','new'],['Pierce I','from Fire Trap']],boss=0,pack=.02)],unused=['Frost Bomb']),later=[['Blade Vortex','From level 41.']])
+assert told(C)=={'Gems to get and move':['Cobra Lash (new, uncut skill gem level 5 or higher): Ambrosia I (new), Pierce I (from Fire Trap)  [boss +0%, packs +2%]','Not pressed any more: Frost Bomb'],'Late game':['Blade Vortex: From level 41.']},told(C)
 print('ok')

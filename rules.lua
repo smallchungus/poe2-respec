@@ -21,6 +21,7 @@ RULE={
   echo=.5, -- a Shade repeats a melee Ambush for 50% less damage
   knives=4, clouds=1, cloudtime=8, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife), seconds a cloud stays
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less
+  eclipse=5, -- seconds in which Eclipse has hardly drained your Darkness: the drain starts after 3 and speeds up
   rearm=4, -- seconds until a rearmed trap can go off again
   marked=70, -- Freezing Mark: freeze buildup a boss needs, in percent
   frozenrest=14, -- seconds in which a boss that was frozen hardly builds up again
