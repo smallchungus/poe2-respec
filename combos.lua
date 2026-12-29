@@ -1,6 +1,6 @@
 -- Looks for a stronger combo made of skills this build already has. env: IN build, COMBO what you press now (may be empty)
 -- With KIND=pack it looks for the one that clears packs fastest instead, out of skills you can use while walking. CLEAR is what you press now.
--- It never asks for more standing still, longer runs of it, or less dodging than the combo you typed. With nothing typed there is no such limit.
+-- It never asks for more standing still, longer runs of it, or less dodging than the combo you typed. With nothing typed the limit is 4 hits in a row before you can move.
 -- It also stays playable: no more different skills than you typed, or 4 on a boss and 3 on packs if that is more.
 dofile((LIB:gsub('lib.lua','core.lua')))
 local kind=os.getenv("KIND")=="pack" and "pack" or "boss" local PACK=kind=="pack" local text=os.getenv(PACK and "CLEAR" or "COMBO") if text=="" then text=nil end local typed=text~=nil
@@ -15,9 +15,9 @@ local function blocks(s) local b={} for _,i in ipairs(s.seq) do local n,k=0,1 if
 local START,DODGE=blocks(base),typed and not PACK
 local function getter() local m={} return function(g,a) local k=g*1e6+a if not m[k] then pickskill(g,a) m[k]=CF({},false,nil,true) end return m[k] end end
 local function limits(s) local still,run,most=0,0,0 for _,p in ipairs(s.parts) do if p.still then still=still+p.t end end
-  for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) else run=0 end end end return still/s.info.time,most,s.gap/s.info.time end
+  for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) else run=0 end end end if not typed and run>=2*#s.seq then most=99 end return still/s.info.time,most,s.gap/s.info.time end
 local function rate(s,get) if PACK then if not s.X then packread(s,get) end return (packs(s,get,{})) end return (loopdmg(s,get,{})) end
-base.B=impbonus({}) local now=rate(base,getter()) local STILL,RUN,GAP=1,99,0 if typed and not PACK then STILL,RUN,GAP=limits(base) end
+base.B=impbonus({}) local now=rate(base,getter()) local STILL,RUN,GAP=1,4,0 if typed and not PACK then STILL,RUN,GAP=limits(base) end
 local MANY=math.max(PACK and 3 or 4,#base.parts) local WIDE,LONG=math.max(PACK and 4 or 6,#START+2),PACK and 10 or 24 local evals,memo=0,{}
 local function key(set) local t={} for n in pairs(set) do t[#t+1]=n end table.sort(t) return table.concat(t,", ") end
 -- best order and counts for one set of skills
@@ -33,7 +33,7 @@ local function climb(set,from) local k=key(set) if memo[k] and not from then ret
   local function tidy(b) local t={} for _,x in ipairs(b) do if x[2]>0 then if t[#t] and t[#t][1]==x[1] then t[#t]={x[1],t[#t][2]+x[2]} else t[#t+1]=x end end end return t end
   local first={} for _,x in ipairs(START) do if x[1]==0 or set[x[1]] then first[#first+1]=x end end for n in pairs(set) do local has for _,x in ipairs(first) do has=has or x[1]==n end if not has then table.insert(first,1,{n,1}) end end
   local kinds={} for n in pairs(set) do kinds[#kinds+1]=n end table.sort(kinds) if DODGE then kinds[#kinds+1]=0 end local flat={} for i,n in ipairs(kinds) do flat[i]={n,1} end
-  local starts={tidy(first),flat} if from then local t={} for _,x in ipairs(from) do if x[1]==0 or set[x[1]] then t[#t+1]={x[1],x[2]} end end starts={tidy(t)} end
+  local more={} for i,n in ipairs(kinds) do more[i]={n,2} end local starts={tidy(first),flat,more} if from then local t={} for _,x in ipairs(from) do if x[1]==0 or set[x[1]] then t[#t+1]={x[1],x[2]} end end starts={tidy(t)} end
   for _,b in ipairs(starts) do local o,d,good=try(b)
     while true do local bb,bo,bd,bg=nil,o+1e-6 local function see(c) c=tidy(c) local o,d,g=try(c) if o>bo then bb,bo,bd,bg=c,o,d,g end end
       local function with(f) local c={} for i,x in ipairs(b) do c[i]=x end f(c) see(c) end

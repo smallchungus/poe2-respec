@@ -4,6 +4,7 @@
 <Skills activeSkillSet="1"><SkillSet id="1">
 <Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Dagger Stab" gemId="Metadata/Items/Gems/SkillGemPlayerDefaultDagger" level="9" quality="0" enabled="true"/></Skill>
 <Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Shroud" gemId="Metadata/Items/Gems/SkillGemShroud" level="4" quality="0" enabled="true"/><Gem nameSpec="Conceal" gemId="Metadata/Items/Gem/SupportGemConceal" level="1" quality="0" enabled="true"/></Skill>
+<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Pestilent Volley" gemId="Metadata/Items/Gems/SkillGemPestilentVolley" level="8" quality="0" enabled="true"/></Skill>
 <Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Fire Trap" gemId="Metadata/Items/Gems/SkillGemFireTrap" level="8" quality="0" enabled="true"/></Skill>
 <Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Concussive Trap" gemId="Metadata/Items/Gems/SkillGemConcussiveTrap" level="8" quality="0" enabled="true"/></Skill>
 <Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Freezing Trap" gemId="Metadata/Items/Gems/SkillGemFreezingTrap" level="8" quality="0" enabled="true"/></Skill>

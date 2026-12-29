@@ -1,5 +1,5 @@
 """Optimize the passive tree of any PoE2 build.
-python optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--combo "Skill A, Skill B x4"] [--clear "Skill A, Skill B"] [--secs N] [--seeds N] [--free] [--out DIR]
+python optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--combo "Skill A, Skill B x4"] [--clear "Skill A, Skill B"] [--auto] [--secs N] [--seeds N] [--free] [--out DIR]
 BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all defence.
 --combo is what you press on a boss, --clear what you press on packs while you walk."""
 import argparse,base64,html,json,math,os,re,subprocess,sys,urllib.error,urllib.request,zlib
@@ -27,7 +27,7 @@ def read(src,out):
         if v and v[min(int(a[1]) if a else 1,len(v))-1]!='1_0': raise SystemExit('That build uses an old passive tree. Open it in Path of Building, convert it to the current tree, and use the new code.')
     return p
 def lua(script,**env):
-    r=subprocess.run([sys.executable,'-I',H+'/pob.py',H+'/pob',H+'/'+script],stdin=subprocess.DEVNULL,capture_output=True,env={**os.environ,**{k:str(v) for k,v in env.items() if v is not None}},timeout=600)
+    r=subprocess.run([sys.executable,'-I',H+'/pob.py',H+'/pob',H+'/'+script],stdin=subprocess.DEVNULL,capture_output=True,env={**{k:v for k,v in os.environ.items() if k not in env},**{k:str(v) for k,v in env.items() if v is not None}},timeout=600)
     t=r.stdout.decode('utf8','replace')
     m=re.search(r'USERMSG (.*)',t)
     if m: raise SystemExit(m[1].strip())
@@ -42,6 +42,11 @@ def better(IN,text,kind='boss'):
     c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
+def pick(IN,combo,clear):
+    """The combo for a boss and the one for packs that this build should press. A typed one is only replaced by a stronger one."""
+    def one(text,kind):
+        t=lua('combos.lua',IN=IN,KIND=kind,**{'CLEAR' if kind=='pack' else 'COMBO':text}); m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); return text if not m or text and float(m[3])<float(m[2])*1.02 else m[1]
+    with ThreadPoolExecutor(2) as ex: return tuple(ex.map(one,(combo,clear),('boss','pack')))
 def missing(IN,combo,clear):
     """What this character has that the score leaves out: [where, line, why]."""
     try: return [m.split('|') for m in re.findall(r'^MISS\|(.*?)\s*$',lua('audit.lua',IN=IN,COMBO=combo,CLEAR=clear),re.M)]
@@ -149,23 +154,30 @@ def page(L,svg,path):
     open(path,'w',encoding='utf8').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>PoE2 Respec plan</title><style>body{background:#12141a;color:#e8e6e0;font:17px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px}svg{width:100%;height:auto;max-height:85vh}td{padding:4px 24px 4px 0}h1,h2{color:#d8b45a}li{margin:6px 0}</style>'+(open(svg,encoding='utf8').read() if svg else '')+'\n'.join(o)+'<p><small>Scores come from Path of Building Community. This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.</small></p></html>')
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('secs',int,5),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('secs',int,20),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    a.add_argument('--auto',action='store_true',help='also work out what to press, on a boss and on packs, and plan the tree for that')
     a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
     os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); IN=read(a.build,O)
     pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
-    with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))+3) as ex:
-        find=ex.submit(better,IN,a.combo) if a.combo or not (a.skill or a.clear) else None; walk=ex.submit(better,IN,a.clear,'pack') if a.clear or not a.skill else None; gaps=ex.submit(missing,IN,a.combo,a.clear)
-        list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if a.free else None),range(a.seeds)))
-        find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result()
-    ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
-    assert good,'no plan survived being applied'
-    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(); steps,clicks=placed(p,T)
-    os.replace(pre[i]+'.xml',O+'/plan.xml')
-    for x in pre:
-        for e in('.xml','.json'):
-            if os.path.exists(x+e): os.remove(x+e)
-    json.dump({**p,'better':find,'better_clear':walk,'missing':gaps,'steps':clicks},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+    for turn in range(3 if a.auto else 1): # with --auto: pick the combo, then the tree for it, then look if that tree wants another combo. Two trees at most
+        if a.auto:
+            was=(a.combo,a.clear)
+            with ThreadPoolExecutor(2) as ex: new=ex.submit(pick,O+'/plan.xml' if turn else IN,*was) if turn<2 else None; gaps=ex.submit(missing,IN,*was) if turn else None
+            if turn and (not new or new.result()==was): gaps=gaps.result(); break
+            a.combo,a.clear=new.result()
+        with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))+3) as ex:
+            find=ex.submit(better,IN,a.combo) if not a.auto and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not a.auto and (a.clear or not a.skill) else None; gaps=ex.submit(missing,IN,a.combo,a.clear) if not a.auto else None
+            list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if a.free else None),range(a.seeds)))
+            find=find and find.result(); walk=walk and walk.result(); gaps=gaps and gaps.result()
+        ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
+        assert good,'no plan survived being applied'
+        i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(); steps,clicks=placed(p,T)
+        os.replace(pre[i]+'.xml',O+'/plan.xml')
+        for x in pre:
+            for e in('.xml','.json'):
+                if os.path.exists(x+e): os.remove(x+e)
+    json.dump({**p,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'steps':clicks},open(O+'/plan.json','w',encoding='utf8')); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
     sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill or a.combo or a.clear else None
     sc=lambda f,r=None,clear=not a.combo:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=None if a.combo or a.clear else sk,COMBO=None if clear else a.combo,CLEAR=a.clear if clear else None,RES=r))[1].split('|')]
     w=[]
@@ -176,7 +188,7 @@ def main():
     if p.get('impale'): w.append('This build uses Impale. Path of Building does not count Impale damage yet, so the real damage is higher, and Impale passives and items look worse here than they are. Fill in the combo you use, and Impale gets counted.')
     pc=lambda k:(p['after'][k]/p['before'][k]-1)*100 if p['before'][k] else 0
     for s in p['skills']: s['name']=s['name'].strip() or 'main skill in the build'
-    L=['# %s, level %d'%(p['ascendancy'] or p['class'],p['level']),'','Scored skill: '+', '.join('%s (%d%%)'%(s['name'],s['weight']*100) for s in p['skills']),'','| | Change |','|---|---|',*(['| %s | %+.1f%% |'%('Packs per minute' if s['kind']=='pack' else 'Damage on a boss',(s['after']/max(s['before'],1e-9)-1)*100) for s in p['skills']] if a.clear else ['| Damage | %+.1f%% |'%(p['dmg']*100)]),'| Effective life | %+.1f%% |'%pc('ehp'),'| Biggest hit survived | %+.1f%% |'%pc('hit'),'','## Steps','']
+    L=['# %s, level %d'%(p['ascendancy'] or p['class'],p['level']),'',*(['## What to press','','- On a boss: **%s**'%a.combo,'- On packs, while you walk: **%s**'%a.clear+(', then keep using %s'%p['clear']['fill'] if p.get('clear') and p['clear'].get('fill') else ''),''] if a.auto and a.combo and a.clear else []),'Scored skill: '+', '.join('%s (%d%%)'%(s['name'],s['weight']*100) for s in p['skills']),'','| | Change |','|---|---|',*(['| %s | %+.1f%% |'%('Packs per minute' if s['kind']=='pack' else 'Damage on a boss',(s['after']/max(s['before'],1e-9)-1)*100) for s in p['skills']] if a.clear else ['| Damage | %+.1f%% |'%(p['dmg']*100)]),'| Effective life | %+.1f%% |'%pc('ehp'),'| Biggest hit survived | %+.1f%% |'%pc('hit'),'','## Steps','']
     q=p.get('loop')
     if q:
         i=L.index('## Steps'); per=p['skills'][0]

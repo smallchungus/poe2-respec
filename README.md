@@ -5,14 +5,16 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 ## Windows app
 
 1. Download `PoE2-Respec-Windows.zip` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and unzip the whole folder.
-2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". It takes about a minute.
+2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". It takes two to three minutes.
 3. The picture and steps open in your browser. "Add to in-game Build Planner" saves the plan where the game looks for it.
 
 Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
 
 ## Combos
 
-Type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole loop is scored: all damage divided by all time, with cooldowns. Passives are then picked for the combo and not for one skill.
+The app works out what to press by itself, one combo for bosses and one for packs, and then plans the tree for those. It picks the combos, plans the tree, and checks if the new tree wants other combos. Anything you type is kept unless it finds something stronger. Untick the box, or leave out `--auto`, to have your own combos scored as they are.
+
+To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole loop is scored: all damage divided by all time, with cooldowns. Passives are then picked for the combo and not for one skill.
 
 - Add the time you spend moving, like `Dagger Stab x4, Dodge 2s`. You deal no hits then, but burns keep ticking and cooldowns keep running. If you were waiting for a cooldown anyway, dodging costs nothing. Poison is cut by the share of time you dodge.
 - Some skills can be used while walking, like Cobra Lash or traps. Type those in place of the dodge, for example `Dagger Stab x4, Cobra Lash x4`.
@@ -22,12 +24,13 @@ Type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole l
 - Impales taken out of a poisoned enemy explode for 20% of their damage again, for the share of time it is poisoned, and leave a wound that makes Poison stronger. Freezing Trap's Ice Fragments count, one per trap that takes an Impale.
 - "Increased Damage if your Hits have Extracted Impale" or "if you've inflicted a Damaging Ailment" count when your combo does that. The bonuses that start with a Freeze (Freezing Mark, Ice Bite, Intimidate) count for the share of time they last.
 - Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
+- Pestilent Volley leaves a gas cloud if the enemy is Poisoned, and a Detonator such as Fire Trap sets it off. On a boss, 4 of the 6 knives are assumed to hit and leave one cloud, which is a guess: the game does not say.
 - Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Traps are always thrown with a trap weapon, as in the game.
 - Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
 - Not counted: pops from other skills, Spectral Impales, Impales from items or passives, and Blind. Things that need a group, like chains and Herald explosions, count for packs, see below.
 
-The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it assumes you can stand still all the time, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
+The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it allows 4 hits in a row before you must be able to move, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
 
 ## Packs while you walk
 
@@ -80,7 +83,8 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--skill "Name"` | skill to optimize | the one selected in the build |
 | `--combo "A, B x4"` | what you press on a boss, see Combos | off |
 | `--clear "A, B"` | what you press on packs, see Packs while you walk | off |
-| `--secs N`, `--seeds N` | search time and number of searches | 5, half your CPU threads (2 to 6) |
+| `--auto` | works out what to press, on a boss and on packs, and plans the tree for that | off, on in the app |
+| `--secs N`, `--seeds N` | search time and number of searches | 20, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
 Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).

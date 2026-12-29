@@ -23,6 +23,8 @@ class Overlay:
         f=tk.Frame(w,bg=BG,padx=10,pady=8); f.pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x'); t=L(bar,text='PoE2 Respec  (drag here)',fg=DIM,font=('Segoe UI',8)); t.pack(side='left',fill='x',expand=True); B(bar,'X',s.close).pack(side='right')
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
         s.head=L(f,font=('Segoe UI',12,'bold')); s.text=L(f,font=('Segoe UI',9))
+        press=s.press='\n'.join(t+x for t,x in(('Boss: ',combo),('Packs: ',clear)) if x)
+        if press: L(f,text=press,font=('Segoe UI',9),fg=MIX).pack(fill='x',pady=(0,4))
         if steps:
             s.head.pack(fill='x'); s.text.pack(fill='x'); r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(4,6)); s.nav=[B(r,'Back',lambda:s.go(-1)),B(r,'Copy name',s.copy),B(r,'Map',s.fold),B(r,'Done, next',lambda:s.go(1))]
             for b in s.nav: b.pack(side='left',padx=(0,6))
@@ -53,7 +55,7 @@ class Overlay:
         s.w.after(150,s.tick)
     def result(s,r):
         s.wear.pack_forget()
-        if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',FG,'Compared for %s. Uses the gear from when you made the plan.'%r[1]
+        if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',FG,'Compared for %s. Uses the gear from when you made the plan.'%('the combos above' if s.press else r[1])
         elif r[0]=='worn': h,c,m='Saved',GOOD,'New items are now compared with this one, until you close the overlay.'
         elif r[0]=='ok':
             d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='%s, now %s\nDamage %+.1f%%   Life %+.1f%%   Biggest hit %+.1f%%'%(r[1],r[2],d,l,b)+('\nWatch out: '+r[6] if r[6] else ''); s.wear.pack(anchor='w',pady=(4,0))

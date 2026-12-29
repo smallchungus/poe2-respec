@@ -15,6 +15,7 @@ local function read(s,get,B) local X,main={},nil
     local h=o.MainHand or o x.keep=num(h.PhysicalStoredHitAvg)>0 and math.min(1,num(h.PhysicalHitAverage)/num(h.PhysicalStoredHitAvg)) or 1
     x.reach=1+(p.proj and num(o.ChainMax)+num(o.PierceCount) or 0) x.shots=math.max(1,p.proj and num(o.ProjectileCount) or 1) x.pierce=num(o.PierceCount) x.reach=x.reach*x.shots x.again=p.trap and ((B.rearm or 0)+p.rearm)/100 or 0
     x.delay=p.trap and RULE.arm+.2 or p.later and math.max(num(o.Duration),num(o.DetonationTime)) or 0 -- .2: the flight of a trap
+    if p.cloud then x.blast=hit(p,p.a+100*p.cloud) x.knives=num(o.ProjectileCount) end
     if p.extra then x.small=hit(p,p.a+100*p.extra.part) end if p.pop then x.ice2,x.fire2=hit(p,p.a+100*p.pop.freeze),hit(p,p.a+100*p.pop.ignite) end if p.frag then x.frag=hit(p,p.frag) end
     if s.stealth and p.attack and not p.trap and not p.stealth then local y=hit(p,p.a+1e4) local two=p.both and num(o.OffHand and o.OffHand.AverageDamage)>0 x.amb=y.d/math.max(x.d,1)*(two and p.both or 1) x.two=two end end
   X.main=main X.buff={} for _,y in ipairs(s.after or {}) do for _,p in ipairs(s.parts) do if p.main then X.buff[#X.buff+1]={y[2],one(get(p.g,p.a+1e4*y[1],false))/math.max(one(main),1)-1,0} end end end
@@ -23,14 +24,15 @@ local function read(s,get,B) local X,main={},nil
 -- damage left for the k-th further enemy: first a direct hit of each projectile, then pierced ones, then chained ones. Support gems can make the last two weaker.
 function share(k,x) if k<x.shots then return 1 end return (x.pierce>0 and x.p.pierced or 1)*(k<x.shots*(1+x.pierce) and 1 or x.p.chained) end
 local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
-  local now,mobs,later,main={},0 now=0 local mob,hid,dark,shades,entered,total={},false,0,{},false,0 local charge,mark={},nil for i,x in ipairs(X) do charge[i]=x.uses if x.p.mark then mark=x.p.mark end end local wait={} -- wait: traps on the ground
+  local now,mobs,later,main={},0 now=0 local mob,hid,dark,shades,entered,total={},false,0,{},false,0 local charge,mark={},nil for i,x in ipairs(X) do charge[i]=x.uses if x.p.mark then mark=x.p.mark end end local wait,gas={},{} -- traps and gas clouds on the ground
+  for _,b in ipairs(X.buff) do b[3]=0 end -- X is used again for the next combo
   local begin=0 local function say(...) if log then log(now-begin,string.format(...)) end end
   local function dist(a,b) return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2) end local function near(c,r) local t={} for _,m in ipairs(mob) do if m.life>0 and dist(m,c)<=r+1e-9 then t[#t+1]=m end end return t end
   local function alive() local n=0 for _,m in ipairs(mob) do if m.life>0 then n=n+1 end end return n end
   -- packs count a 30% chance as 0.3 of a hit, so that two passives always compare the same way. A boss fight is long enough to roll it.
   local seed=1 local function odds(k) if not boss or k<=0 or k>=1 then return math.min(1,k) end seed=seed*16807%2147483647 return seed/2147483647<k and 1 or 0 end
   local hurt
-  local function die(m,byhit,herald) if boss then return end local ail=m.po+m.ig+(now<m.ice_until and 1 or 0) if B.catalyst then local low for i,x in ipairs(X) do if x.p.trap and (not low or charge[i]/x.uses<charge[low]/X[low].uses) then low=i end end if low then charge[low]=math.min(X[low].uses,charge[low]+B.catalyst/100*ail) end end
+  local function die(m,byhit,herald) if boss then return end local ail=m.po+m.ig+(now<m.ice_until and 1 or 0) if B.catalyst then local low for i,x in ipairs(X) do if x.p.trap then local d=low and charge[i]/x.uses-charge[low]/X[low].uses or -1 if d<-1e-9 or d<1e-9 and x.p.name<X[low].p.name then low=i end end end if low then charge[low]=math.min(X[low].uses,charge[low]+B.catalyst/100*ail) end end
     if not hid then for i,x in ipairs(X) do if x.p.resets and charge[i]<1 then charge[i]=1 end end end
     if X.herald and byhit and not herald and now<m.ice_until then for _,y in ipairs(near(m,X.herald.r)) do hurt(y,X.herald.d,true,true) end end end -- a frozen enemy killed by a hit shatters
   function hurt(m,d,byhit,herald) if m.life<=0 then return end total=total+math.min(d,m.life) if from then from[who]=(from[who] or 0)+math.min(d,m.life) end m.life=m.life-d if m.life<=0 then die(m,byhit,herald) end end
@@ -49,7 +51,16 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
       if x.ice2 and frozen then m.pops=m.pops-w if m.pops<=0 then m.ice_until=0 end for _,y in ipairs(near(m,x.ice2.r)) do strike(y,x.ice2,w,1,{}) end end
       if x.fire2 and lit>0 and not (x.ice2 and frozen) then m.ig=lit*(1-w) for _,y in ipairs(boss and {m} or near(m,x.fire2.r)) do strike(y,x.fire2,w*lit,1,{}) end end end
     if x.frag and taken>0 then local y=middle(x.frag.r) if y then for _,z in ipairs(near(y,x.frag.r)) do strike(z,x.frag,math.min(boss and w or 99,taken),1,{}) end end end end
-  local function land(i,w) local x=X[i] local c=middle(math.max(x.r,.1)) if c then local n=alive() area(x,c,w) say("%s goes off: %d of %d dead",x.p.name,#mob-alive(),#mob) end end
+  -- Pestilent Volley: a knife for each of the enemies closest to the thick of the pack. One in a Poisoned enemy makes a bigger blast and leaves a cloud, which spreads the Poison.
+  -- ponytail: the cloud poisons who stands in it when it appears, and an enemy holds one cloud at a time
+  local function volley(x) local c=middle(2) if not c then return end local t=near(c,99) table.sort(t,function(a,b) return dist(a,c)<dist(b,c) end)
+    for k=1,boss and RULE.knives or math.min(#t,x.knives) do local m=t[boss and 1 or k] local sick,dps,till,at=m.po,m.pod,m.pot,{x=m.x,y=m.y}
+      for _,y in ipairs(near(at,x.r+x.p.wide)) do strike(y,x,dist(y,at)<=x.r and 1 or sick,1) end
+      if sick>0 and k<=(boss and RULE.clouds or 99) then for _,y in ipairs(near(at,x.r+x.p.wide)) do y.po=1-(1-y.po)*(1-sick) y.pod=math.max(y.pod,dps) y.pot=math.max(y.pot,till) end
+        for j=#gas,1,-1 do if gas[j].m==m then table.remove(gas,j) end end gas[#gas+1]={x=at.x,y=at.y,m=boss and k or m,sick=sick,r=x.r+x.p.wide,born=now,b=x.blast} end end end
+  -- a Detonator sets off the clouds it touches. They grow by 20% a second, up to 80%.
+  local function boom(c,r) for j=#gas,1,-1 do local q=gas[j] local big=q.r*(1+math.min(.8,.2*(now-q.born))) if now-q.born>RULE.cloudtime then table.remove(gas,j) elseif dist(q,c)<=r+big then table.remove(gas,j) for _,y in ipairs(near(q,big)) do strike(y,{d=q.b.d,ig=q.b.ig,igd=q.b.igd,igt=q.b.igt,po=0,ice=0,chance=q.b.chance,name="gas blast"},q.sick,1,{}) end end end end
+  local function land(i,w) local x=X[i] if x.p.cloud then local n=alive() volley(x) say("%s goes off: %d of %d dead, %d clouds",x.p.name,#mob-alive(),#mob,#gas) return end local c=middle(math.max(x.r,.1)) if c then if x.p.boom then boom(c,x.r) end local n=alive() area(x,c,w) say("%s goes off: %d of %d dead",x.p.name,#mob-alive(),#mob) end end
   local function tick(dt) for _,m in ipairs(mob) do if m.life>0 then local d=0 if m.po>0 then d=d+m.po*m.pod*(1+m.wound*RULE.wound)*math.max(0,math.min(dt,m.pot-now)) end if m.ig>0 then d=d+m.ig*m.igd*math.max(0,math.min(dt,m.igt-now)) end
         now=now+dt if m.pot<=now then m.po,m.pod=0,0 end if m.igt<=now then m.ig,m.igd=0,0 end m.wound=math.max(0,m.wound*(1-dt/RULE.woundtime)) if d>0 then who="burn and poison" hurt(m,d) end now=now-dt end end
     if not hid then for i,x in ipairs(X) do if x.cool>0 then charge[i]=math.min(x.uses,charge[i]+dt/x.cool) end end end now=now+dt end
@@ -57,7 +68,7 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
   local function pass(dt) local till=now+dt while true do local k for i,q in ipairs(wait) do if not hid and q[1]<=till and (not k or q[1]<wait[k][1]) then k=i end end if not k then break end local q=table.remove(wait,k) tick(math.max(0,q[1]-now)) land(q[2],q[3]) local k=q[3]==1 and odds(X[q[2]].again) or 0 if k>0 then wait[#wait+1]={now+RULE.rearm,q[2],k,true} end end tick(math.max(0,till-now)) end
   local function press(i) local x=X[i] local p=x.p if x.cool>0 then charge[i]=charge[i]-1 end local out=hid and not (p.stealth or p.trap or p.mark or p.ismark) if out then hid=false end pass(x.t)
     if p.stealth then hid=true dark=math.min(RULE.darkmax+(B.dark or 0),dark+p.dark) shades[#shades+1]=now+RULE.shadetime if #shades>RULE.shades then table.remove(shades,1) end for j,y in ipairs(X) do if y.p.trap then charge[j]=math.min(y.uses,charge[j]+1) end end if boss then strike(mob[1],x,1) end say("%s: hidden, %d Darkness",p.name,dark) return end
-    if x.delay>0 then wait[#wait+1]={now+x.delay,i,1} say(p.trap and "%s thrown" or "%s placed",p.name) return end if p.mark or p.ismark then return end
+    if x.delay>0 then if out then dark=0 shades={} end wait[#wait+1]={now+x.delay,i,1} say(p.trap and "%s thrown" or "%s placed",p.name) return end if p.mark or p.ismark then return end
     local times=1 if out then if p.attack then times=x.amb*(1+dark*RULE.darkness) if p.melee then local n=0 for _,e in ipairs(shades) do if boss or e>now then n=n+1 end end times=times*(1+n*RULE.echo) end say("%s out of Stealth: %.1f times the damage",p.name,times) dark=0 end shades={} end
     if x.r>0 then area(x,middle(x.r) or mob[1],1,times) elseif alive()>0 then local m for _,y in ipairs(mob) do if y.life>0 and (not m or y.po>m.po+1e-9) then m=y end end
       local left={} for _,y in ipairs(near(m,RULE.chain)) do if y~=m then left[#left+1]=y end end table.sort(left,function(a,b) return dist(a,m)<dist(b,m) end)
@@ -71,7 +82,7 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
         while X[i].cool>0 and charge[i]<need-1e-9 and tries<4e3 do pass(.01) tries=tries+1 end press(i) end end end return (total-d1)/(now-t1) end
   local speed=WALK*math.max(.3,num(X.main.EffectiveMovementSpeedMod)) local sum,kill,cnt=0,0,0 local fill for _,i in ipairs(s.seq) do if i>0 and X[i].cool==0 then fill=i end end
   local LIFE=data.monsterLifeTable[math.min(100,build.characterLevel)]
-  for k=1,PACK.packs do fresh(LIFE,k) wait={} local start,walked,step,seen=now,0,0,k==PACK.packs-1 and log local keep=log log=seen begin=now
+  for k=1,PACK.packs do fresh(LIFE,k) wait,gas={},{} local start,walked,step,seen=now,0,0,k==PACK.packs-1 and log local keep=log log=seen begin=now
     local function over() for _,m in ipairs(mob) do if m.life>0 and m.po*m.pod*math.min(PACK.leave,math.max(0,m.pot-now))+m.ig*m.igd*math.min(PACK.leave,math.max(0,m.igt-now))<m.life then return false end end return true end
     while not over() and now-start<30 do step=step+1 local i=s.seq[step] if step>#s.seq then i=fill if not i then i=s.seq[(step-1)%#s.seq+1] end end local t0,f=now,1
       if i<0 then pass(-i) elseif X[i].cool==0 or charge[i]>=1-1e-9 then f=X[i].p.move press(i) walked=walked+X[i].p.dash elseif step>#s.seq then pass(.1) end walked=walked+(now-t0)*f*speed end
