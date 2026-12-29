@@ -5,7 +5,7 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 ## Windows app
 
 1. Download `PoE2-Respec-Windows.zip` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and unzip the whole folder.
-2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". It takes about half a minute.
+2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". It takes about a minute.
 3. The picture and steps open in your browser. "Add to in-game Build Planner" saves the plan where the game looks for it.
 
 Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
@@ -19,14 +19,33 @@ Type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole l
 - Impale counts here. Skills that Impale put them in, other attacks take them out. A stored Impale is 30% of the physical hit before armour, times magnitude. Path of Building does not have this yet, so it is our own estimate.
 - Burns and freezes get popped. Concussive Trap uses up an Ignite for a fire projectile (one of the three is assumed to hit) and a Freeze for an Icy Blast. The order you type matters: put it after the skill that ignites. A popped burn stops burning, so popping is not always better.
 - Stealth counts. Type `Shroud, Dagger Stab x4` and the first stab is an Ambush: 2% more damage per Darkness, lucky with an Engraved Knife, both weapons hit if the skill says so, and a Shade repeats it for half. Traps and Marks keep you hidden, anything else ends it. Cooldowns stand still while hidden, but every trap gets one use back.
-- Impales taken out of a poisoned enemy explode for the same damage again, for the share of time it is poisoned. Freezing Trap's Ice Fragments count, one per trap that takes an Impale.
+- Impales taken out of a poisoned enemy explode for 20% of their damage again, for the share of time it is poisoned, and leave a wound that makes Poison stronger. Freezing Trap's Ice Fragments count, one per trap that takes an Impale.
 - "Increased Damage if your Hits have Extracted Impale" or "if you've inflicted a Damaging Ailment" count when your combo does that. The bonuses that start with a Freeze (Freezing Mark, Ice Bite, Intimidate) count for the share of time they last.
 - Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
 - Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Traps are always thrown with a trap weapon, as in the game.
-- Not counted: pops from other skills, Spectral Impales, Impales from items or passives, the limit on Impales per enemy, Blind, and anything that only helps against groups, like Herald explosions, chains and skills that reset on a kill.
+- Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
+- Not counted: pops from other skills, Spectral Impales, Impales from items or passives, and Blind. Things that need a group, like chains and Herald explosions, count for packs, see below.
 
-The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it assumes you can stand still all the time, so type a combo with your dodge time for honest advice. "Make a plan for this combo" in the app picks passives for it.
+The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it assumes you can stand still all the time, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
+
+## Packs while you walk
+
+Type what you press on packs in the second box, like `Fire Trap, Cobra Lash`. Passives are then picked for the boss combo and for packs, half and half, and neither may get more than 3% worse. The score is packs per minute, walking included.
+
+It is played press by press: 6, 10 or 16 monsters of your level, tight or spread out, 15 metres to the next pack. You press the combo once, then repeat its last skill without a cooldown until they are dead. Skills that let you walk keep you moving. Area, chains, burns, poison, freezes, Herald of Ice, Shroud's dash and charges all count, and the plan shows one fight as a list. It also suggests a faster combo made only of skills you can use while walking.
+
+The monsters stand still, and curses and exposure you press are left out. Use the number to compare combos, not as a promise.
+
+## How the math is checked
+
+There are many ways skills work together, so nothing here relies on one person remembering them all.
+
+- **One rulebook.** `rules.lua` holds every number about how skills work together. Most are read from the game's own text, and the program stops with a message if a patch changes that text. The few that are typed in by hand say where they come from.
+- **Two ways to the same answer.** `core.lua` scores a boss combo with a formula. `packs.lua` plays the same fight press by press with real dice. If they differ by more than 10%, the plan says so. `check_combos.lua` compares them on random combos, and that is how most mistakes were found.
+- **A list of what is missing.** `audit.lua` takes every line of your passives and gear, and every support gem, off once. If no number moves, the line goes on the "Not in the math" list in your plan. So does every gem effect that nobody reads.
+
+After a change, run `python test_math.py`. It runs all of this side by side. What none of it can find is a rule that the game's text gets wrong: for that, compare a number with the game.
 
 ## Overlay for playing
 
@@ -58,7 +77,8 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--refund N` | most points to refund | 10 |
 | `--weight 0..1` | 0 = all defence, 1 = all damage | 0.5 |
 | `--skill "Name"` | skill to optimize | the one selected in the build |
-| `--combo "A, B x4"` | score a loop of skills, see Combos | off |
+| `--combo "A, B x4"` | what you press on a boss, see Combos | off |
+| `--clear "A, B"` | what you press on packs, see Packs while you walk | off |
 | `--secs N`, `--seeds N` | search time and number of searches | 5, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
@@ -77,7 +97,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding.
 - The `.build` file has not been tested in game yet.
 
-Check: `python test_optimize.py`. For the combo rules, set `IN` to the full path of `test_build.xml` and `COMBO` to `Fire Trap, Concussive Trap x2, Dagger Stab x4`, then run `python -I pob.py pob test_combo.lua`. Run it again with `Dagger Stab x4, Dodge 2s` and `Shroud, Fire Trap x2, Dagger Stab x4`.
+Check: `python test_optimize.py` and `python test_math.py`.
 
 ## Credits
 

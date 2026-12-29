@@ -4,7 +4,7 @@ H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); D='dist/PoE2 Respec';
 def cp(src,dst,*skip):
     if os.path.isdir(src): shutil.copytree(src,dst,ignore=shutil.ignore_patterns('__pycache__',*skip))
     else: os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copy2(src,dst)
-for f in('optimize.py','app.py','overlay.py','item.lua','pob.py','core.lua','opt.lua','combos.lua','rescore.lua','LICENSE'): cp(f,A+'/'+f)
+for f in('optimize.py','app.py','overlay.py','item.lua','pob.py','core.lua','rules.lua','packs.lua','audit.lua','opt.lua','combos.lua','rescore.lua','LICENSE'): cp(f,A+'/'+f)
 for f in glob.glob('pob/src/*.lua')+glob.glob('pob/src/TreeData/*/tree*.lua')+['pob/src/TreeData/1_0/tree.json','pob/LICENSE.md','pob/runtime/lua51.dll','pob/runtime/lua-utf8.dll']: cp(f,A+'/'+f.replace('\\','/'))
 for f in('src/Modules','src/Classes','src/Data','runtime/lua'): cp('pob/'+f,A+'/pob/'+f)
 for f in['python.exe','pythonw.exe','LICENSE.txt']+[os.path.basename(x) for x in glob.glob(B+'/*.dll')]: cp(B+'/'+f,A+'/py/'+f)

@@ -9,25 +9,26 @@ class App:
         f=ttk.Frame(r,padding=16); f.grid(); g=lambda w,row,col=0,**k:(w.grid(row=row,column=col,sticky=k.pop('sticky','w'),pady=5,**k),w)[1]
         g(ttk.Label(f,text='Paste a pobb.in or poe.ninja build link, or a Path of Building code'),0,columnspan=3)
         s.src=g(ttk.Entry(f,width=62),1,columnspan=2); s.src.focus(); g(ttk.Button(f,text='Paste',command=s.paste),1,2)
-        g(ttk.Label(f,text='What matters more'),2); b=g(ttk.Frame(f),2,1,columnspan=2); s.w=tk.DoubleVar(value=50); s.combo=tk.StringVar()
+        g(ttk.Label(f,text='What matters more'),2); b=g(ttk.Frame(f),2,1,columnspan=2); s.w=tk.DoubleVar(value=50); s.combo,s.clear=tk.StringVar(),tk.StringVar()
         ttk.Label(b,text='Defence').pack(side='left'); ttk.Scale(b,from_=0,to=100,variable=s.w,length=240).pack(side='left',padx=8); ttk.Label(b,text='Damage').pack(side='left')
         s.pts,s.ref,s.free=tk.StringVar(value='0'),tk.StringVar(value='10'),tk.BooleanVar()
         g(ttk.Label(f,text='Unspent passive points'),3); g(ttk.Spinbox(f,from_=0,to=130,textvariable=s.pts,width=6),3,1)
         g(ttk.Label(f,text='Most points to refund'),4); g(ttk.Spinbox(f,from_=0,to=60,textvariable=s.ref,width=6),4,1)
         g(ttk.Label(f,text='What you press on a boss (optional)'),6); g(ttk.Entry(f,width=44,textvariable=s.combo),6,1,columnspan=2); g(ttk.Label(f,text='Like: Shroud, Dagger Stab x4, Dodge 2s. Count the hits you really land before you have to move.',foreground='#666'),7,1,columnspan=2)
+        g(ttk.Label(f,text='What you press on packs (optional)'),8); g(ttk.Entry(f,width=44,textvariable=s.clear),8,1,columnspan=2); g(ttk.Label(f,text='Like: Fire Trap x2, Cobra Lash. The last one without a cooldown is repeated until they are dead.',foreground='#666'),9,1,columnspan=2)
         g(ttk.Checkbutton(f,text='May also refund passives the calculator sees no value in (check these yourself)',variable=s.free),5,columnspan=3)
-        s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),8); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),8,1,columnspan=2)
-        s.msg=g(ttk.Label(f,wraplength=560,justify='left'),9,columnspan=3); b=g(ttk.Frame(f),10,columnspan=3)
+        s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),10); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),10,1,columnspan=2)
+        s.msg=g(ttk.Label(f,wraplength=560,justify='left'),11,columnspan=3); b=g(ttk.Frame(f),12,columnspan=3)
         s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Play with overlay',s.play),('Show picture and steps',lambda:os.startfile(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
         for x in s.after: x.pack(side='left',padx=(0,8))
-        s.tip=g(ttk.Label(f,wraplength=560,justify='left'),11,columnspan=3); s.use=g(ttk.Button(f,text='Make a plan for this combo',command=s.switch),12,columnspan=3); s.use.grid_remove()
+        s.tip=g(ttk.Label(f,wraplength=560,justify='left'),13,columnspan=3); s.use=g(ttk.Button(f,text='Make a plan with this',command=s.switch),14,columnspan=3); s.use.grid_remove()
         r.bind('<Return>',lambda e:s.start())
-        try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.out=s.state['out']; s.combo.set(s.state.get('combo','')); s.ready('Your last plan. ')
+        try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.out=s.state['out']; s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.ready('Your last plan. ')
         except (OSError,ValueError,KeyError): s.state={}
     def save(s): json.dump(s.state,open(DATA+'/state.json','w',encoding='utf8'))
     def play(s):
         p=json.load(open(s.out+'/plan.json',encoding='utf8')); b=next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))
-        s.r.withdraw(); Overlay(s.r,b,p['steps'],s.state,s.save,s.r.deiconify,s.state.get('w',.5),s.state.get('combo',''))
+        s.r.withdraw(); Overlay(s.r,b,p['steps'],s.state,s.save,s.r.deiconify,s.state.get('w',.5),s.state.get('combo',''),s.state.get('clear',''))
     def paste(s):
         try: t=s.r.clipboard_get().strip()
         except tk.TclError: return
@@ -40,8 +41,8 @@ class App:
         s.out=os.path.join(DATA,time.strftime('%Y%m%d-%H%M%S')); os.makedirs(s.out,exist_ok=True); f=s.out+'/build.txt'; t=t.strip('"')
         if os.path.isfile(t) and t.lower().endswith(('.xml','.json')): f=s.out+'/input'+t[t.rindex('.'):].lower(); shutil.copyfile(t,f) # a saved Path of Building build or character file
         else: open(f,'w',encoding='utf8').write(t)
-        s.proc=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--out',s.out,'--weight','%.2f'%(s.w.get()/100),'--points',s.pts.get(),'--refund',s.ref.get()]+['--free']*s.free.get()+(['--combo='+s.combo.get().strip()] if s.combo.get().strip() else []),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
-        s.used=s.combo.get().strip(); s.go['state']='disabled'; s.bar.start(12); s.msg['text']='Testing thousands of trees. This takes about half a minute.'
+        s.proc=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--out',s.out,'--weight','%.2f'%(s.w.get()/100),'--points',s.pts.get(),'--refund',s.ref.get()]+['--free']*s.free.get()+['--%s=%s'%(k,v.get().strip()) for k,v in(('combo',s.combo),('clear',s.clear)) if v.get().strip()],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
+        s.used=dict(combo=s.combo.get().strip(),clear=s.clear.get().strip()); s.go['state']='disabled'; s.bar.start(12); s.msg['text']='Testing thousands of trees. This takes about a minute.'
         for x in s.after+[s.use]: x['state']='disabled'
         res=[]; th=threading.Thread(target=lambda:res.append(s.proc.communicate()),daemon=True); th.start(); s.wait(th,res)
     def wait(s,th,res):
@@ -49,14 +50,15 @@ class App:
         code,s.proc=s.proc.returncode,None; s.go['state']=s.use['state']='normal'; s.bar.stop()
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=res[0][1].decode('utf8','replace').strip().splitlines() if res else []; s.msg['text']='That did not work. '+(e[-1][:400] if e else 'No reason was given.'); return
-        s.state.update(out=s.out,step=0,combo=s.used,w=s.w.get()/100); s.save(); s.ready(''); os.startfile(s.out+'/plan.html')
+        s.state.update(out=s.out,step=0,**s.used,w=s.w.get()/100); s.save(); s.ready(''); os.startfile(s.out+'/plan.html')
     def ready(s,pre):
         p=json.load(open(s.out+'/plan.json',encoding='utf8')); b,a=p['before']['ehp'],p['after']['ehp']; n=len(p['take'])
         s.msg['text']=pre+'%s: damage %+.1f%%, effective life %+.1f%%. %d to take, %d to refund.'%(p['ascendancy'] or p['class'],p['dmg']*100,(a/b-1)*100 if b else 0,n,len(p['refund'])) if n else 'No change found that beats this tree.'
         for x in s.after: x['state']='normal'
-        s.better=f=p.get('better'); s.tip['text']='Stronger combo from skills you have%s:\n%s'%(' (%+.0f%% damage)'%((f['best']/f['now']-1)*100) if f['now'] else '',f['text']) if f else ''; s.use.grid() if f else s.use.grid_remove()
+        s.better=[(v,f,t) for v,f,t in((s.combo,p.get('better'),'Stronger on a boss'),(s.clear,p.get('better_clear'),'Clears faster while you walk')) if f]
+        s.tip['text']='\n'.join('%s, from skills you have%s:\n%s'%(t,' (%+.0f%%)'%((f['best']/f['now']-1)*100) if f['now'] else '',f['text']) for v,f,t in s.better); s.use.grid() if s.better else s.use.grid_remove()
     def switch(s):
-        s.combo.set(s.better['text']); s.src.delete(0,'end'); s.src.insert(0,next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))); s.start()
+        [v.set(f['text']) for v,f,t in s.better]; s.src.delete(0,'end'); s.src.insert(0,next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))); s.start()
     def planner(s):
         b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); g=b.value+'/My Games/Path of Exile 2'
         if not os.path.isdir(g): return messagebox.showinfo('PoE2 Respec','Path of Exile 2 was not found in your Documents. The file is plan.build in the folder that opens with "Open folder".')
