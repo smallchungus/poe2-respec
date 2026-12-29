@@ -1,0 +1,21 @@
+"""python test_overlay.py PLANFOLDER : opens the overlay off screen on a finished plan, tries every tab and button, checks an item, and with --press presses Optimize too."""
+import ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
+import overlay
+src=os.path.abspath(sys.argv[1]); D=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
+r=tk.Tk(); r.withdraw(); back=[]; st=dict(x=5000,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1)); seen=[]; browse=overlay.browse; overlay.browse=seen.append
+def words(w): return [x.cget('text') for x in w.winfo_children() if isinstance(x,tk.Label)]+[t for x in w.winfo_children() for t in words(x)]
+def run(n,done):
+    t=time.time()
+    while not done(): assert time.time()-t<n,'nothing happened for %d seconds'%n; r.update(); time.sleep(.02)
+p=json.load(open(O+'/plan.json',encoding='utf8')); size=[]
+for t in('Combo','Tree','Gems','Gear','Later'): o.open(t); r.update(); size.append((o.w.winfo_width(),o.w.winfo_height())); assert o.tab==t and size[-1][1]<760,(t,size)
+assert len({w for w,_ in size})==1,size # it does not change width when you switch
+o.open('Tree'); n=len(p['steps']); [o.go(1) for _ in range(n+3)]; assert o.at==n and 'All done.' in words(o.view); [o.go(-1) for _ in range(n+3)]; assert o.at==0==st['step']
+o.open('Combo'); r.update(); tall=o.w.winfo_height(); o.hide(); r.update(); assert o.w.winfo_height()<60; o.result(['ok','Ring 2','Old Ring','5','2','2','']); assert 'Better' in o.title.cget('text'); o.hide(); r.update(); assert o.w.winfo_height()>=tall
+n=o.plan['could'][0]; before=list(st['want']); o.all=True; o.show(); r.update(); chip=next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==n) if n not in before else None
+if chip: chip.event_generate('<Button-1>'); r.update(); assert n in st['want']; st['want'].remove(n); o.show()
+overlay.browse=browse; opened=[]; os.startfile=opened.append; browse('file:///C:/Windows/notepad.exe'); browse('https://www.poe2wiki.net/wiki/Shroud'); assert opened==['https://www.poe2wiki.net/wiki/Shroud'] and overlay.wiki("Viper's Bite").endswith('/Viper%27s_Bite')
+run(60,lambda:o.item.cget('text').startswith('Hover')); o.ask('Item Class: Rings\nRarity: Rare\nTest Loop\nIron Ring\n--------\nItem Level: 30\n--------\n+60 to maximum Life\n+30% to Fire Resistance'); run(30,lambda:o.wear.winfo_manager()); print('item check:',o.item.cget('text'),'|',o.more.cget('text').replace('\n',' | '))
+if '--press' in sys.argv:
+    t=time.time(); o.optimize(); assert o.job; run(60,lambda:o.out!=O); print('combos after %.0f s: %s | %s'%(time.time()-t,o.press['boss'],o.press['pack'])); run(400,lambda:not o.job); assert not o.note and st['out']==o.out!=O and o.steps and o.coach.get('gear'),o.note; print('all after %.0f s'%(time.time()-t))
+o.close(); assert back; r.destroy(); shutil.rmtree(D,ignore_errors=True); print('ok')
