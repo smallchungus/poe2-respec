@@ -18,6 +18,7 @@ RULE={
   read("Ambushing","(causes you to break Stealth)"), read("Impale","(Each Extracting Hit Extracts a single Impale)"), read("Impale","(that can inflict Impale cannot Extract Impale)"), read("Shatter","(Shatter when killed)"),
   -- typed by hand, because no popup has them. Source: the poe2db.tw pages for Shade and Traps, and player reports for the last one
   echo=.5, -- a Shade repeats a melee Ambush for 50% less damage
+  knives=4, clouds=1, cloudtime=8, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife), seconds a cloud stays
   rearm=4, -- seconds until a rearmed trap can go off again
   marked=70, -- Freezing Mark: freeze buildup a boss needs, in percent
   frozenrest=14, -- seconds in which a boss that was frozen hardly builds up again

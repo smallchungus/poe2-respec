@@ -93,8 +93,10 @@ local function fill(s,o,kick) local miss=0 -- kick: first take one path even if 
       if trim(t,new) then local v=try(t) if v>bo then bt,bo=t,v end end end
     kick=false if bt then s,o,miss=bt,bo,0 else miss=miss+1 end end
   return s,o end
+-- What a passive is worth depends on the rest of the plan: attack speed is worth little once cooldowns are the limit. So value the tree again on the best plan so far.
+local valued=0 local function revalue() valued=bs for n in pairs(val) do if (best[n] or ORIG[n]) and not LOCK[n] then local s,had=copy(best),best[n] s[n]=not had or nil local o=obj(score(s,true)) val[n]=math.max(0,had and bs-o or o-bs) end end end
 local cs,cv=fill(copy(ORIG),0)
-while os.clock()-t0<SECS do local s,add=copy(cs),{} for n in pairs(cs) do if not ORIG[n] then add[#add+1]=n end end
+while os.clock()-t0<SECS do if bs>valued then revalue() end local s,add=copy(cs),{} for n in pairs(cs) do if not ORIG[n] then add[#add+1]=n end end
   -- undo a random part of the plan, give back refunded nodes, then rebuild
   for _=1,math.random(1,math.max(1,#add)) do local i=math.random(math.max(1,#add)) local n=add[i] if n and s[n] then s[n]=nil if not conn(s) then s[n]=true end end end
   local back={} for n in pairs(ORIG) do if not s[n] then back[#back+1]={n,(val[n] or 0)*(.5+math.random())} end end table.sort(back,function(a,b) return a[2]>b[2] end)

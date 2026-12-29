@@ -19,6 +19,12 @@ local D,H=P["Dagger Stab"],P["Shroud"] if D then local a,o=hit("Dagger Stab") lo
   else assert((D.amb or 0)==0) near(D.use,D.n*a,"no Stealth, no Ambush") end end
 for _,x in ipairs{{"30% increased Damage with Ambushing Skills","Ambushing",30},{"16% increased Damage if you've inflicted a Damaging Ailment in the past 8 seconds","Ailment",16},{"Damage of Ambushing Hits with this weapon is Lucky","Ambushing",100}} do local l,v=condline(x[1]) assert(l and l[4]==x[2] and v==x[3],x[1]) end
 assert(not condline("30% increased Damage") and counted("30% increased Damage")==nil and counted("+10 to maximum Darkness")==(H~=nil))
+-- Pestilent Volley: a cloud needs a Poisoned enemy, and a Detonator pressed after it
+local V=P["Pestilent Volley"] if V then local I,C=build.configTab.input,build.configTab
+  local function with(text,m) I.customMods=m C:BuildModList() out() CF=build.calcsTab:GetMiscCalculator() local c=setcombo(text) local v=skilldmg(c,get,true,{}) return v,c end
+  local m="100% chance to Poison on Hit" local a,x=with("Pestilent Volley, Fire Trap, Dagger Stab x4",m) near(x.booms,RULE.clouds,"one cloud per loop") assert(x.blast>0,"the cloud must deal damage")
+  local r=replay(x,get,{}) assert(math.abs(r/a-1)<.08,"clouds: formula "..a.." and replay "..r.." disagree")
+  local _,y=with("Pestilent Volley, Dagger Stab x4",m) assert(y.booms==0,"nothing sets the cloud off") with(os.getenv("COMBO"),nil) end
 -- the formula and the play with real dice must agree
 local two=replay(s,get,{}) assert(math.abs(two/d-1)<.08,"formula "..d.." and replay "..two.." disagree")
 -- taking an Impale out of a poisoned enemy deals 20% of it again, not all of it
