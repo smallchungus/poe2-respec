@@ -30,6 +30,8 @@ if P["Viper Strike"] then local function play(text) local c=setcombo(text) local
   local one,a=play("Viper Strike") local p=a.parts[1] assert(p.hands==2 and a.most==2,"two knives, two Poisons") assert(one>0 and one<=2*p.vd*1.001,"two regular Poisons at most") assert(play("Viper Strike x4")<one*1.02,"more of them do not stack")
   assert(play("Viper Strike, Viper's Bite")>one*2,"Necrotic Poison has no limit") local x,c=play("Whirling Blades, Viper Strike x2") assert(c.info.imp>0 and c.info.wound>0,"Viper Strike takes Impales out")
   local v={} infect(v,2,1,10,0,4) infect(v,2,1,30,0,4) infect(v,2,1,20,0,4) near(bane(v,0,1,true),50,"the two strongest count") near(turn(v,1,1),200,"four seconds of both again") infect(v,2,1,10,1,4) near(bane(v,1,1,true),60,"room for regular ones again") near(ill(v,1),1,"Poisoned") near(bane(v,1,9),240,"until they run out") assert(#v==0) end
+-- Mana: what you cannot pay for does not count
+do FREEMANA=true local free=skilldmg(s,get,true,{}) FREEMANA=nil local paid=skilldmg(s,get,true,{}) local i=s.info local own=math.min(1,(i.back+num(CF({},false,nil,true).ManaUnreserved)*i.time/RULE.fight)/math.max(i.cost,1e-9)) near(paid,free*own,"damage you can pay for") local was=RULE.fight RULE.fight=1e9 local long=skilldmg(s,get,true,{}) RULE.fight=was assert(long<=paid+1e-6 and (i.lasts~=nil)==(long<free-1e-6),"a longer fight needs more mana") skilldmg(s,get,true,{}) end
 -- the formula and the play with real dice must agree
 local two=replay(s,get,{}) assert(math.abs(two/d-1)<.08,"formula "..d.." and replay "..two.." disagree")
 -- taking an Impale out of a poisoned enemy deals 20% of it again, not all of it

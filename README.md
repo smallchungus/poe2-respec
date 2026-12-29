@@ -19,8 +19,9 @@ The app works out what to press by itself, one combo for bosses and one for pack
 3. Every set of two and three skills gets a quick score, and the best ones are worked out in full. A skill you do not have yet must be worth at least 5%.
 4. It plans the same character at level 80, for a boss kill in about 4 seconds. The passives you take today are only ones that this later tree also has.
 5. It checks the support gems you already use too. One that adds nothing is marked as free to move, and a gem below your level is listed to be raised.
-6. It tries every buff that fits your free Spirit, every rune you can use, and every ascendancy passive, and says how many percent each one adds. An ascendancy line that the math cannot read is named.
-7. It lists the gems to get or move, the lines and uniques to look for with links to the trade site, and the points of your next levels.
+6. It switches your own buffs off and tries every one your Spirit, level and attributes allow, yours included. The best ones are listed, with the level to raise them to. It also tries every rune you can use, and every ascendancy passive, and says how many percent each one adds. An ascendancy line that the math cannot read is named.
+7. It puts all gem changes in order, the best next one first, each counted on top of the ones before it. One that costs more mana than it is worth is left out.
+8. It lists the lines and uniques to look for with links to the trade site, and the points of your next levels.
 
 Name the skills you want to play with, like `Shroud, Blade Vortex`, and the combos are built around those. One you are too low for becomes a goal for later. Channelling skills like Blade Vortex, totems and most Glory skills are not in the math yet, so they are never suggested.
 
@@ -42,6 +43,8 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Traps are always thrown with a trap weapon, as in the game.
 - Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
+- Mana counts, without a flask. A boss combo has to last a fight of 60 seconds on your mana and what you regenerate or leech, and one that costs more loses damage for the share you cannot pay. On packs you wait until you can pay for the next one. Ambrosia is never suggested, since it empties the mana flask you need.
+- Withering Presence and Attrition count on bosses, as if the boss stays close to you for the whole fight.
 - Jagged Edge counts: every Impale you take out leaves a shard for 8 seconds. The combo is played once to see how many shards it keeps up, up to the limit of the gem.
 - Two Infiltrator passives that Path of Building does not have yet count: Maligaro's Workshop makes every Impale a Spectral one, and the Lord's Labyrinth fires Dart Traps with each trap (one dart is taken to hit).
 - Not counted: pops from other skills, Impales from items, Neurotoxin, and Blind. Things that need a group, like chains and Herald explosions, count for packs, see below.

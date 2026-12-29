@@ -76,6 +76,10 @@ class Overlay:
             s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else '',k=='boss'); L=[x.strip() for x in s.press[k].split(',')]
             s.flow([(x.replace(' x',' \u00d7') if x.rsplit(' x',1)[-1].isdigit() else x,GOOD if names(x)[:1] and names(x)[0] in need else FG,CARD,(lambda u=wiki(names(x)[0]):browse(u)) if names(x) else None) for x in L])
         if need: s.say(s.view,'Green: a gem you still need.',9,DIM)
+        dry,wait=(p.get('mana') or [None,None])[:2]; todo=(s.coach.get('gems') or {}).get('todo') or []
+        if any(d['gain']=='mana' or 'not mana' in d['note'] for d in todo): s.say(s.view,'Your mana runs out like this. The first steps in Gems fix that.',9,MIX)
+        if dry and dry<60: s.say(s.view,'Boss: your mana lasts about %d seconds. Then drink your mana flask.'%dry,9,MIX)
+        if wait and wait>=.5: s.say(s.view,'Packs: short on mana by about %.0f second%s a pack. Drink your flask as you go.'%(wait,'' if round(wait)==1 else 's'),9,MIX)
         if any('Shroud' in x and 'Trap' in x for x in s.press.values()): s.say(s.view,'Shroud hides you. Your traps wait until your next hit.',9,DIM)
         if keys: s.head('KEYS'); s.flow([(k.replace(' mouse',' click')+'   '+n,FG,CARD) for k,n in keys])
         # which skills to build around
@@ -103,18 +107,16 @@ class Overlay:
         s.say(s.view,'Search "%s"%s'%(q,', then look %sit'%w[0].split(q)[0] if w and w[0] and q!=name else ''),10,pady=(0,8))
         s.map=tk.Canvas(s.view,bg='#0b0c10',highlightthickness=0,cursor='hand2'); s.map.pack(); s.map.bind('<Button-1>',lambda e:(s.state.update(big=not s.state.get('big')),s.save(),s.show())); s.draw(i)
     def gems(s):
-        g=s.coach['gems']; ok=[]; lv=(s.plan.get('ask') or {}).get('gem'); first=True
-        for d in g['list']:
-            todo=[x for x in d['sup'] if x[1] and x[1]!='idle']; up=d.get('up')
-            if not d['new'] and not todo and not up and not d.get('free'): ok.append(d['skill']); continue
-            s.line(d['skill'],('cut it with your level %d gem'%lv if lv else 'cut it') if d['new'] else 'raise it: %d to %d'%tuple(up) if up else '',bold=True,rfg=GOOD,url=d['url'],link=d['skill'],pady=(0 if first else 10,2)); first=False
-            for n,why in d['sup']: s.line('    '+n,{'':'has it','idle':'does nothing here'}.get(why,why),DIM if why in('','idle') else FG,GOOD if why=='new' else GOLD if why not in('','idle') else DIM,pady=(0,1),size=9)
-            if d.get('free'): s.line('    Second socket','any you like, it adds nothing',DIM,pady=(0,1),size=9)
+        g=s.coach['gems']; every=g.get('todo') or []; todo=[d for d in every if d['gain']!='small']; small=[d['text'] for d in every if d['gain']=='small']; s.head('DO THESE IN ORDER' if todo else 'SUPPORTS: ALL GOOD',first=True)
+        for k,d in enumerate(todo[:7],1): s.line('%d.  %s'%(k,d['text']),d['gain'],bold=k==1,rfg=GOOD,url=d['url'],pady=(0,1 if d['note'] else 5)); d['note'] and s.say(s.view,'      '+d['note'],9,DIM,pady=(0,5))
+        if len(todo)>7: s.say(s.view,'%d more after these.'%(len(todo)-7),9,DIM)
+        if small: s.say(s.view,'Hardly matters: '+'. '.join(small)+'.',9,DIM)
         if g.get('buffs'):
-            s.head('KEEP THIS ON')
-            for d in g['buffs']: s.line(d['skill'],d['gain'],bold=True,rfg=GOOD,url=d['url'],link=d['skill'],pady=0); s.say(s.view,'Uncut spirit gem, level %d or higher. Takes %d of your Spirit.'%(d['level'],d['spirit']),9,DIM)
-        for t,l in(('READY',ok),('NOT NEEDED NOW',g['unused'])):
-            if l: s.head(t); s.say(s.view,', '.join(l),9,FG if t=='READY' else DIM)
+            s.head('KEEP THIS BUFF ON')
+            for d in g['buffs']: s.line(d['skill'],d['gain'],bold=True,rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'Uses %d of your %d Spirit. If the game shows free Spirit, it is off: turn it on in the Skills Panel.'%(d['spirit'],d.get('free',d['spirit'])),9,DIM)
+        s.head('SUPPORTS WHEN DONE')
+        for d in g['list']: s.line(d['skill'],', '.join(n for n,why in d['sup'] if why!='idle') or 'any',link=d['skill'],pady=(0,2),size=9)
+        if g['unused']: s.head('NOT NEEDED NOW'); s.say(s.view,', '.join(g['unused']),9,DIM)
         if s.coach.get('buy'):
             s.head('WORTH GETTING')
             for d in s.coach['buy']: s.line(d['skill'],bold=True,url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
@@ -124,7 +126,7 @@ class Overlay:
             s.head(d['slot'].upper(),first=not k)
             for t,v in d['want']: s.line(t,v,rfg=GOOD,size=9,pady=(0,1))
         if g.get('runes'): s.head('RUNES')
-        for d in g.get('runes') or []: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
+        for d in (g.get('runes') or [])[:5]: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
         if g['uniques']: s.head('UNIQUES YOU CAN WEAR')
         for d in g['uniques'][:4]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e0915a',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
     def later(s):

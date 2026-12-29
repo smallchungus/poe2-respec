@@ -68,6 +68,8 @@ local function show(b) local t={} for _,x in ipairs(b) do if x[1]==0 then t[#t+1
 if not best.b then print("RES none") return end
 KNOWN={} local out1=show(best.b) local s=setcombo(out1,kind) s.B=impbonus({}) local again=rate(s,getter()) assert(math.abs(again/best.d-1)<1e-3,"the combo does not score the same when typed: "..again.." and "..best.d) local st=PACK and 0 or limits(s)
 print(string.format("COMBO|%s|%.6g|%.6g|%.3g|%.3g|%.3g|%.6g|%.6g",out1,typed and now or 0,best.d,PACK and s.pack.kill or s.info.time,st,STILL,PACK and best.d or replay(s,getter(),{}),PACK and now or replay(setcombo(text or can[1],kind),getter(),{})))
+-- seconds until your mana is gone on a boss, or that you wait for it after each pack: what you press now, and this one. Nothing if it never runs out
+do local function low(x) return PACK and x.pack.wait or not PACK and x.info.lasts or "" end print("MANA|"..low(base).."|"..low(s)) end
 print(string.format("RANK|%.6g",best.o)) if PACK and s.pack.fill then print("FILL|"..s.pack.fill) end
 if not PART then for n in pairs(best.set) do local t={} for k in pairs(best.set) do if k~=n then t[k]=true end end local r=next(t) and climb(t) and climb(t,best.b) or {d=0} local d=r.d if d<best.d*.7 then for m in pairs(t) do local u={} for k in pairs(t) do if k~=m then u[k]=true end end if next(u) then d=math.max(d,climb(u).d) end end end print(string.format("ADDS|%s|%.3g",n,1-d/best.d)) end end
 print("TRIED|"..evals.."|"..table.concat(can,", "))
