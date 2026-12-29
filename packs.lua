@@ -51,7 +51,7 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
       if x.vk>0 then infect(m.v,s.most,odds(x.vk*w),much,now,x.vt,x.kind) end
     elseif x.snake then local left=turn(m.v,now,math.min(1,w)) if left>=.1*s.tough*(boss and 1 or .1) then for _=1,2*x.hands do for _,y in ipairs(boss and {m} or near(m,x.snake.r)) do strike(y,x.snake,1,1,{takes=src.takes,keep=src.keep}) end end end end
     if x.ig>0 then m.ig,m.igd,m.igt=kindle(m.ig,m.igd,m.igt,now,odds(x.ig*w),x.igd,x.igt) end
-    if src.p and src.p.puts>0 then local k=src.p.puts*w m.store=(m.store*m.imp+src.store*k)/(m.imp+k) m.imp=math.min(RULE.impales,m.imp+k) end
+    if src.p and src.p.puts>0 then local k=src.p.puts*w if B.ghost then m.gstore=(m.gstore*m.ghost+src.store*k)/(m.ghost+k) m.ghost=math.min(RULE.impales,m.ghost+k) else m.store=(m.store*m.imp+src.store*k)/(m.imp+k) m.imp=math.min(RULE.impales,m.imp+k) end end
     if now>=m.ice_until and now>=m.rest then m.ice=m.ice+x.ice*w*(1+(mark or 0)/100) if m.ice>=(boss and mark and RULE.marked or 100) then m.ice=0 m.ice_until=now+RULE.freeze m.rest=now+(boss and RULE.frozenrest or 0) m.pops=boss and RULE.bosspops or 1 say("frozen")
       for _,b in ipairs(X.buff) do b[3]=now+b[1] end if B.intim then m.weak=now+B.intim end end end
     hurt(m,d,true) if n>0 and sick>0 then for _,y in ipairs(near(m,RULE.burstradius)) do hurt(y,n*m.store*sick*RULE.burst*src.keep) y.wound=math.min(RULE.wounds,y.wound+n*sick) end end return n end
@@ -78,7 +78,7 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
   -- time passes, and traps go off on the way
   local function pass(dt) local till=now+dt while true do local k for i,q in ipairs(wait) do if not hid and q[1]<=till and (not k or q[1]<wait[k][1]) then k=i end end if not k then break end local q=table.remove(wait,k) tick(math.max(0,q[1]-now)) land(q[2],q[3]) local k=q[3]==1 and odds(X[q[2]].again) or 0 if k>0 then wait[#wait+1]={now+RULE.rearm,q[2],k,true} end end tick(math.max(0,till-now)) end
   local function press(i) local x=X[i] local p=x.p if x.cool>0 then charge[i]=charge[i]-1 end local quiet=hid and p.quiet local out=hid and not (p.stealth or p.trap or p.mark or p.ismark or p.quiet) if out then hid=false end pass(x.t)
-    if p.stealth then hid=true dark=math.min(RULE.darkmax+(B.dark or 0),dark+p.dark) shades[#shades+1]=now+RULE.shadetime if #shades>RULE.shades then table.remove(shades,1) end for j,y in ipairs(X) do if y.p.trap then charge[j]=math.min(y.uses,charge[j]+1) end end if boss then strike(mob[1],x,1) end say("%s: hidden, %d Darkness",p.name,dark) return end
+    if p.stealth then local first=not hid hid=true dark=math.min(RULE.darkmax+(B.dark or 0),dark+(first and p.dark or 0)) shades[#shades+1]=now+RULE.shadetime if #shades>RULE.shades then table.remove(shades,1) end for j,y in ipairs(X) do if y.p.trap and first then charge[j]=math.min(y.uses,charge[j]+1) end end if boss then strike(mob[1],x,1) end say("%s: hidden, %d Darkness",p.name,dark) return end
     if x.delay>0 then if out then dark=0 shades={} end wait[#wait+1]={now+x.delay,i,1} say(p.trap and "%s thrown" or "%s placed",p.name) return end if p.mark or p.ismark then return end
     if p.emp then power=p.emp say("%s: %d stronger attacks",p.name,power) return end
     if quiet then if p.puts>0 then local t=near(mob[1],99) for k=1,math.min(#t,boss and 1 or x.shots) do local m,n=t[k],(boss and RULE.fanhidden or 1)*p.puts m.gstore=(m.gstore*m.ghost+x.store/p.more*n)/(m.ghost+n) m.ghost=math.min(RULE.impales,m.ghost+n) end end say("%s from Stealth",p.name) return end
@@ -107,5 +107,5 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
     local fight=now-start hid=false if alive()>0 then say("walk on, the last %d burn to death",alive()) end local rest=(PACK.gap-math.min(walked,PACK.reach))/speed pass(rest) log=keep if k>2 then sum,kill,cnt=sum+fight+rest,kill+fight,cnt+1 end end
   return 60*cnt/sum,kill/cnt,fill and X[fill].p.name end
 function packs(s,get,ov,log) local B=s.B or impbonus(ov) local X=s.X or read(s,get,B) local n,kill,fill=play(s,X,B,false,log) s.pack={perminute=n,kill=kill,fill=fill} return n,X.main end
-function replay(s,get,ov,log) local B=s.B or impbonus(ov) return play(s,read(s,get,B),B,true,log) end
+function replay(s,get,ov,log) local B=s.B or impbonus(ov) if not s.shards then loopdmg(s,get,ov) end SHARDS=s.shards local X=read(s,get,B) SHARDS=0 return play(s,X,B,true,log) end
 function packread(s,get) s.X=nil s.X=read(s,get,s.B or impbonus({})) end

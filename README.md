@@ -18,7 +18,9 @@ The app works out what to press by itself, one combo for bosses and one for pack
 2. Each of those skills gets its best support gems first. A good skill is not passed over for coming without them.
 3. Every set of two and three skills gets a quick score, and the best ones are worked out in full. A skill you do not have yet must be worth at least 5%.
 4. It plans the same character at level 80, for a boss kill in about 4 seconds. The passives you take today are only ones that this later tree also has.
-5. It lists the gems to get or move, the lines and uniques to look for with links to the trade site, and the points of your next levels.
+5. It checks the support gems you already use too. One that adds nothing is marked as free to move, and a gem below your level is listed to be raised.
+6. It tries every buff that fits your free Spirit, every rune you can use, and every ascendancy passive, and says how many percent each one adds. An ascendancy line that the math cannot read is named.
+7. It lists the gems to get or move, the lines and uniques to look for with links to the trade site, and the points of your next levels.
 
 Name the skills you want to play with, like `Shroud, Blade Vortex`, and the combos are built around those. One you are too low for becomes a goal for later. Channelling skills like Blade Vortex, totems and most Glory skills are not in the math yet, so they are never suggested.
 
@@ -40,7 +42,9 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Traps are always thrown with a trap weapon, as in the game.
 - Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
-- Not counted: pops from other skills, Impales from items or passives, and Blind. Things that need a group, like chains and Herald explosions, count for packs, see below.
+- Jagged Edge counts: every Impale you take out leaves a shard for 8 seconds. The combo is played once to see how many shards it keeps up, up to the limit of the gem.
+- Two Infiltrator passives that Path of Building does not have yet count: Maligaro's Workshop makes every Impale a Spectral one, and the Lord's Labyrinth fires Dart Traps with each trap (one dart is taken to hit).
+- Not counted: pops from other skills, Impales from items, Neurotoxin, and Blind. Things that need a group, like chains and Herald explosions, count for packs, see below.
 
 The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it allows 4 hits in a row before you must be able to move, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
 
@@ -66,8 +70,9 @@ After a change, run `python test_math.py`. It runs all of this side by side. Wha
 
 Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
 
-- **Combo**: what to press on a boss and on packs, in order. Green is a gem you still need. Pick the skills to build around and the level of your best uncut skill gem, and press Optimize. New combos show up in about 15 seconds and the rest follows while you play. It uses the character from when you made the plan.
-- **Tree**: the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Copy name" copies that name for the search box of the passive tree. After the respec come the points of your next levels.
+- **Combo**: what to press on a boss and on packs, in order. Green is a gem you still need. Below that is a key for each skill, the skills to build around, the level of your best uncut skill gem and your free passive points.
+- **Optimize now** is always at the top. New combos show up in about 15 seconds after the first time, and the rest follows while you play. It uses the character from when you made the plan, unless you connected your account, see below.
+- **Tree**: the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Copy name" copies that name for the search box of the passive tree. After the respec come the points of your next levels. Below the map is the order for your ascendancy points.
 - **Gems**, **Gear** and **Later**: what to cut, move, buy and look for, and where the build is going.
 - A click on a skill opens its page on the [PoE2 wiki](https://www.poe2wiki.net). "Buy" opens the search on the official trade site, for things your level can use.
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
@@ -75,6 +80,14 @@ Press "Play with overlay" after you have a plan. A small panel stays on top of t
 - "Hide" leaves only the title bar. An item you check still shows up there.
 
 It sends nothing to the game. It looks at the clipboard once after you copy something, only while Path of Exile 2 is the front window. It knows the gear from when you made the plan, so make a new plan after big changes.
+
+## Connect your account
+
+With this, every press on "Optimize now" first gets your character from pathofexile.com. You log in once in your browser. The site ends such a login after 7 days, then it asks again.
+
+Grinding Gear Games wants every program to have its own client id for this, and this project does not have one yet. So it is off in the download. If you have an id, put it in `client.txt` in `%LOCALAPPDATA%\PoE2Respec`. Its return address must be `http://localhost` on port 49082, 49083 or 49084.
+
+The login can only read characters. It is stored on your PC, locked to your Windows account, and is only ever sent to pathofexile.com.
 
 ## Setup without the app
 
@@ -101,6 +114,8 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--auto` | works out what to press, on a boss and on packs, and plans the tree for that | off, on in the app |
 | `--want "A, B"` | with `--auto`: skills the combos must use | none |
 | `--gem N` | with `--auto`: level of your best uncut skill gem | any your level allows |
+| `--fresh` | with a character file: gets that character from pathofexile.com first, see Connect your account | off |
+| `--quest N` | passive points from quests. With this the unspent points follow from your level | not used |
 | `--secs N`, `--seeds N` | search time and number of searches | 20, half your CPU threads (2 to 6) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
@@ -108,7 +123,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 
 ## What it will not do
 
-- Change your gear, gems, jewels, keystones, ascendancy or weapon set points by itself. It only tells you which gems and items to look for.
+- Change your gear, gems, jewels, keystones, ascendancy or weapon set points by itself. It only tells you which gems, buffs, runes and items to look for, and which ascendancy passives add the most.
 - Refund a node whose text the calculator cannot read, or that it sees no value in. Those are listed instead.
 - Accept a plan that loses more than 3% overall damage or defence, more than 10% mana, recovery, stun or ailment threshold, any movement speed, or a gear requirement.
 

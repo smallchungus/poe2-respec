@@ -76,11 +76,12 @@ local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) d
   while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
 for n,d in pairs((bfs(ORIG,7))) do if d>0 and #(n.sd or {})>0 then local s=copy(ORIG) s[n]=true val[n]=math.max(0,val0(score(s,true))) end end
 local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c+1 end end return c end
+local function pay(s) return .003*refunds(s) end -- a refund costs gold and clicks, so it has to earn something
 local best,bs=copy(ORIG),0
 local t0,memo=os.clock(),{}
 local function try(s) local k={} for n in pairs(s) do if not ORIG[n] then k[#k+1]=n.id end end for n in pairs(ORIG) do if not s[n] then k[#k+1]=-n.id end end table.sort(k) k=table.concat(k,",")
-  if memo[k] then return memo[k] end local r=score(s,true) local o=obj(r)
-  if o>bs+1e-9 and legal(r) then r=score(s) o=obj(r) if o>bs+1e-9 and legal(r) then best,bs=copy(s),o end end memo[k]=o return o end
+  if memo[k] then return memo[k] end local r=score(s,true) local o=obj(r)-pay(s)
+  if o>bs+1e-9 and legal(r) then r=score(s) o=obj(r)-pay(s) if o>bs+1e-9 and legal(r) then best,bs=copy(s),o end end memo[k]=o return o end
 -- drop the cheapest nodes that can go without cutting others off, until the tree fits
 local function trim(s,new) while size(s)>BUDGET do local full,t,done=refunds(s)>=R,{},false
     for n in pairs(s) do if not LOCK[n] and not new[n] and not (full and ORIG[n]) then t[#t+1]={n,(val[n] or 0)*(.8+.4*math.random())+1e-5*math.random()} end end
@@ -97,7 +98,7 @@ local function fill(s,o,kick) local miss=0 -- kick: first take one path even if 
     kick=false if bt then s,o,miss=bt,bo,0 else miss=miss+1 end end
   return s,o end
 -- What a passive is worth depends on the rest of the plan: attack speed is worth little once cooldowns are the limit. So value the tree again on the best plan so far.
-local valued=0 local function revalue() valued=bs for n in pairs(val) do if (best[n] or ORIG[n]) and not LOCK[n] then local s,had=copy(best),best[n] s[n]=not had or nil local o=obj(score(s,true)) val[n]=math.max(0,had and bs-o or o-bs) end end end
+local valued=0 local function revalue() valued=bs for n in pairs(val) do if (best[n] or ORIG[n]) and not LOCK[n] then local s,had=copy(best),best[n] s[n]=not had or nil local o,b=obj(score(s,true)),bs+pay(best) val[n]=math.max(0,had and b-o or o-b) end end end
 local cs,cv=fill(copy(ORIG),0)
 while os.clock()-t0<SECS do if bs>valued then revalue() end local s,add=copy(cs),{} for n in pairs(cs) do if not ORIG[n] then add[#add+1]=n end end
   -- undo a random part of the plan, give back refunded nodes, then rebuild
@@ -131,6 +132,6 @@ local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id en
 local keep,T,Rf,lk={},{},{},{} for n in pairs(ORIG) do keep[#keep+1]=info(n) end for _,n in ipairs(take) do T[#T+1]=info(sp.nodes[n.id]) end for _,n in ipairs(ref) do Rf[#Rf+1]=info(n) end
 for n,k in pairs(why) do if k=="unreadable" or k=="no effect seen" then lk[#lk+1]={name=n.dn,why=k,text=table.concat(n.sd or {}," / ")} end end
 local sk={} for i,x in ipairs(SKILLS) do sk[i]={name=x.name,weight=x.w,before=B.dmg[i],after=q.dmg[i],limited=x.thr~=nil,kind=x.kind or ""} end
-f=assert(io.open(OUT..".json","wb")) f:write(js{final=fin,lost=lost,level=build.characterLevel,class=sp.curClassName,ascendancy=sp.curAscendClassName,clear=PK or false,loop=A and {check=TWO,time=A.info.time,busy=A.info.busy,gap=A.info.gap,imp=A.info.imp*(1-A.info.dot),dot=A.info.dot,put=A.info.put,want=A.info.want,after=A.info.after,sick=A.info.sick,parts=(function() local t={} for i,p in ipairs(A.parts) do t[i]={name=p.name,n=p.n,pops=p.pops,shatters=p.shatters or 0,amb=p.amb or 0,boost=p.boost or 0,frags=p.frags or 0,share=p.use/math.max(A.info.dmg,1)*(1-A.info.dot),time=p.t} end return t end)()} or false,thaw=A and A.info.thaw or 0,impale=not IMPALE and (function() for _,k in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do if (k.activeEffect.grantedEffect.description or ""):find("Impal") then return true end end return false end)(),starts=(function() local t={} for i,n in ipairs(ROOTS) do t[i]=n.id end return t end)(),orig=keep,take=T,refund=Rf,locked=lk,skills=sk,score=val0(q),legal=legal(q),search=bs,evals=evals,points=PTS,
+f=assert(io.open(OUT..".json","wb")) f:write(js{final=fin,lost=lost,level=build.characterLevel,class=sp.curClassName,ascendancy=sp.curAscendClassName,clear=PK or false,loop=A and {check=TWO,time=A.info.time,busy=A.info.busy,gap=A.info.gap,imp=A.info.imp*(1-A.info.dot),dot=A.info.dot,put=A.info.put,want=A.info.want,after=A.info.after,sick=A.info.sick,parts=(function() local t={} for i,p in ipairs(A.parts) do t[i]={name=p.name,n=p.n,pops=p.pops,shatters=p.shatters or 0,amb=p.amb or 0,boost=p.boost or 0,frags=p.frags or 0,share=p.use/math.max(A.info.dmg,1)*(1-A.info.dot),time=p.t} end return t end)()} or false,thaw=A and A.info.thaw or 0,impale=not IMPALE and (function() for _,k in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do if (k.activeEffect.grantedEffect.description or ""):find("Impal") then return true end end return false end)(),starts=(function() local t={} for i,n in ipairs(ROOTS) do t[i]=n.id end return t end)(),orig=keep,take=T,refund=Rf,locked=lk,skills=sk,score=val0(q),legal=legal(q),search=bs+pay(best),evals=evals,points=PTS,
   dmg=math.exp(d)-1,before={ehp=B.ehp,hit=B.hit,life=B.life,es=B.es,mana=B.mana,ms=B.ms,rec=B.rec,need=B.need,spirit=B.spirit},after={ehp=q.ehp,hit=q.hit,life=q.life,es=q.es,mana=q.mana,ms=q.ms,rec=q.rec,need=q.need,spirit=q.spirit}}) f:close()
-print(string.format("RES lost=%d %s %s dmg%+.1f%% ehp%+.1f%% hit%+.1f%% search=%.4f real=%.4f legal=%s evals=%d take=%d refund=%d",lost,sp.curAscendClassName,SKILLS[1].name,(math.exp(d)-1)*100,(q.ehp/B.ehp-1)*100,(q.hit/B.hit-1)*100,bs,val0(q),tostring(legal(q)),evals,#take,#ref))
+print(string.format("RES lost=%d %s %s dmg%+.1f%% ehp%+.1f%% hit%+.1f%% search=%.4f real=%.4f legal=%s evals=%d take=%d refund=%d",lost,sp.curAscendClassName,SKILLS[1].name,(math.exp(d)-1)*100,(q.ehp/B.ehp-1)*100,(q.hit/B.hit-1)*100,bs+pay(best),val0(q),tostring(legal(q)),evals,#take,#ref))

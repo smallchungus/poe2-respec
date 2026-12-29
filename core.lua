@@ -5,7 +5,7 @@ function readfile(p) local f=assert(io.open(p,"rb"),p) local t=f:read("*a") f:cl
 dofile(HERE.."/rules.lua")
 -- Lines that only count at certain moments of a combo. Path of Building does not read them, so hand it the bonus with a condition. ON holds the
 -- conditions the combo meets all the time. The ones in CONDS hold for single uses: "a" + 10000 x index switches one on for one calculation.
-CONDS={"Ambushing","MarkBuff","IceBite","Venom","Whispers"} ON={}
+CONDS={"Ambushing","MarkBuff","IceBite","Venom","Whispers"} ON={} SHARDS=0
 function num(x) x=tonumber(x) or 0 if x~=x then return 0 end return math.min(x,1e12) end
 local LINES={{"(%d+)%% increased damage with ambushing skills$","Damage","INC","Ambushing"},{"(%d+)%% increased critical hit chance with ambushing skills$","CritChance","INC","Ambushing"},{"(%d+)%% increased critical damage bonus with ambushing skills$","CritMultiplier","INC","Ambushing"},
   {"(%d+)%% increased damage if your hits have extracted impale in the past 8 seconds$","Damage","INC","Extracted"},{"(%d+)%% increased damage if you've inflicted a damaging ailment in the past 8 seconds$","Damage","INC","Ailment"},{"(damage) of ambushing hits with this weapon is lucky$","LuckyHitsChance","BASE","Ambushing",true}}
@@ -33,7 +33,7 @@ sp=build.spec G=build.skillsTab.socketGroupList
 if env("NEW") or env("SUP") or env("LEVEL") then dofile(HERE.."/dress.lua") end
 for _,n in pairs(sp.nodes) do for _,l in ipairs(n.sd or {}) do local x,v=condline(l) if x then n.modList:NewMod(x[2],x[3],v,"Combo",when(x[4])) end end end
 do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=function(self) local f,base=make(self)
-    return function(ov,...) local c={NOW} for k in pairs(ON) do c[#c+1]=k end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end return f(ov,...) end,base end end
+    return function(ov,...) local c={NOW} for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end return f(ov,...) end,base end end
 local AG=not ISJSON and build.mainSocketGroup or nil local AS=AG and G[AG] and G[AG].mainActiveSkill -- the skill the build's author picked
 -- Traps can only be thrown with a trap weapon. Path of Building does not know, and would throw them with the other weapon set.
 do local has={} for _,s in pairs(build.itemsTab.slots) do local it=s.weaponSet and build.itemsTab.items[s.selItemId] if it and it.type=="Trap" then has[s.weaponSet]=true end end
@@ -88,10 +88,10 @@ do local found,all={},{}
 end
 -- Impale: Path of Building has no PoE 2 version yet, so the combo score adds it from the game's own text.
 -- A hit stores a share of its physical damage before armour, times magnitude. An attack that cannot Impale takes one out and adds it to its hit.
-local PAT={{"(%d+)%% increased impale magnitude$","mag"},{"(%d+)%% increased magnitude of impales inflicted with spells$","spell"},{"(%d+)%% surpassing chance to extract an additional impale$","more"},{"(%d+) to maximum darkness$","dark"},{"enemies are intimidated for (%d+) seconds when you immobilise them$","intim"},{"traps have (%d+)%% surpassing chance to rearm$","rearm"},
+local PAT={{"(%d+)%% increased impale magnitude$","mag"},{"(%d+)%% increased magnitude of impales inflicted with spells$","spell"},{"(%d+)%% surpassing chance to extract an additional impale$","more"},{"(%d+) to maximum darkness$","dark"},{"impales inflicted are (spectral)$","ghost"},{"enemies are intimidated for (%d+) seconds when you immobilise them$","intim"},{"traps have (%d+)%% surpassing chance to rearm$","rearm"},
   {"skills which throw traps have %+(%d+) cooldown uses?$","trapuse"},{"non%-instant skills with cooldowns have %+(%d+) cooldown uses?$","use"},{"(%d+)%% chance per ailment on enemies you kill to gain a cooldown use of your traps$","catalyst"},
   {"(%d+)%% increased cooldown recovery rate$","cdr"},{"(%d+)%% increased cooldown recovery rate for throwing traps$","trapcdr"}} -- these two are for the cooldown of traps, which the calculator does not report
-function impline(l) l=clean(l) for _,p in ipairs(PAT) do local v=l:match("^"..p[1]) if v then return p[2],tonumber(v) end end end
+function impline(l) l=clean(l) for _,p in ipairs(PAT) do local v=l:match("^"..p[1]) if v then return p[2],tonumber(v) or 1 end end end
 -- Is this line in the score of the current combo? nil: an ordinary line, ask Path of Building
 function counted(l) local x=condline(l) if x then for _,s in pairs(SET) do if s.on[x[4]] then return true end end return x[4]=="Ambushing" and STEALTH or false end
   local k=impline(l) if not k or k=="cdr" or k=="trapcdr" then return nil end
@@ -143,11 +143,12 @@ local function walk(s,B) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on
         if c[i]<need-1e-9 then if need>p.max or hid and count then return 1e6,0,0,W end if hid then c[i]=need else pass((need-c[i])*p.cool) end end c[i]=c[i]-1 end
       if p.eclipse and SHOT then eclipse,dark=now+p.t+RULE.eclipse,cap end local dim=now+p.t/p.n<=eclipse -- during Eclipse every attack counts as used from Stealth, and keeps Darkness and Shades
       local up,hits,quiet=1,p.h,(hid or dim) and p.quiet local out=(hid or dim) and not (p.stealth or p.trap or p.ismark or p.quiet) if out then hid=false end pass(p.t/p.n) -- Stealth ends when you start the skill
-      if p.stealth then hid,shade,dark=true,math.min(RULE.shades,shade+1),math.min(cap,dark+p.dark) for k,q in ipairs(P) do if q.trap then c[k]=math.min(q.max,c[k]+1) end end
+      -- the game says a trap gets a use back when you enter Stealth. ponytail: Shroud again while hidden only leaves another Shade, no use and no Darkness, since the text does not say
+      if p.stealth then local first=not hid hid,shade,dark=true,math.min(RULE.shades,shade+1),math.min(cap,dark+(first and p.dark or 0)) for k,q in ipairs(P) do if q.trap and first then c[k]=math.min(q.max,c[k]+1) end end
       elseif out then if p.attack and not p.later then local x=(1+dark*RULE.darkness)*(1+(p.melee and shade*RULE.echo or 0)) up=(p.ambr or 1)*x if count then p.amb=p.amb+1 p.ambx=p.ambx+x end if p.less~=1 then hits=hits*2 up=up*p.less/2 end if not dim then dark=0 end end if not dim then shade=0 end end
       if p.emp then emp=p.emp elseif emp>0 and p.empr then emp=emp-1 up=up*p.empr end
       if count then p.sum=p.sum+(quiet and 0 or up*hits/math.max(p.h,1e-9)) end
-      if quiet and p.puts>0 then put(Z,p.h/p.fan*RULE.fanhidden*p.puts,p.store/p.more) elseif p.h>0 then land(p,p,hits,up) put(A,p.h*p.puts,p.store)
+      if quiet and p.puts>0 then put(Z,p.h/p.fan*RULE.fanhidden*p.puts,p.store/p.more) elseif p.h>0 then land(p,p,hits,up) put(B.ghost and Z or A,p.h*p.puts,p.store)
         -- Viper Strike out of Stealth: the next melee attacks also set off a Virulent Burst
         if near>0 and p.melee and p.attack then near=near-1 land(p,nova,nova.h,1) if count then p.novad=p.novad+nova.d end end if out and p.burst then nova,near=p.burst,p.novas end end
       if p.cloud then gas,gone=RULE.clouds*ill(v,now),now+RULE.cloudtime local x for _,y in ipairs(v) do if not x or y[2]>x[2] then x=y end end if x then infect(v,s.most,gas,x[2],now,x[4],"gas") end elseif p.boom and gas>0 then if count and now<gone then s.booms=s.booms+gas/LAPS end gas=0 end
@@ -165,7 +166,7 @@ function venom(p,o) local h=o.MainHand or o p.keep=num(h.PhysicalStoredHitAvg)>0
 function usetime(o,p,main) if p.mark or p.ismark then return p.time end return num(o.CastRate)>0 and 1/num(o.CastRate) or num(o.Speed)>0 and (num(o.Cooldown)>0 and num(o.Speed)<=1.01/num(o.Cooldown) and num(main.Speed)>0 and 1/num(main.Speed) or 1/num(o.Speed)) or p.time end
 function cooltime(o,p,B) return num(o.TrapCooldown)>0 and num(o.TrapCooldown) or num(o.Cooldown)>0 and num(o.Cooldown) or p.cd/(1+(p.cdinc+(B.cdr or 0)+(p.trap and B.trapcdr or 0))/100) end
 local function cdr(B,p) return (B.cdr or 0)+(p.trap and B.trapcdr or 0) end
-function loopdmg(s,get,ov) local B=s.B or impbonus(ov) local gap=s.gap or 0 local dmg,time,dot,put,stored,want,main=0,gap,0,0,0,0,nil local O,cold,mark={},0,nil local mp s.most=1
+local function loop(s,get,ov) local B=s.B or impbonus(ov) local gap=s.gap or 0 local dmg,time,dot,put,stored,want,main=0,gap,0,0,0,0,nil local O,cold,mark={},0,nil local mp s.most=1
   for i,p in ipairs(s.parts) do local o=p.mark and {} or get(p.g,p.a,p.main) O[i]=o if p.main then main,mp=o,p end end
   for i,p in ipairs(s.parts) do local o=O[i] p.cool=cooltime(o,p,B)
     -- ponytail: a rearmed trap is taken to go off again and hit. Its second rearm is left out.
@@ -199,12 +200,20 @@ function loopdmg(s,get,ov) local B=s.B or impbonus(ov) local gap=s.gap or 0 loca
   -- Taking an Impale out of a Poisoned enemy also sets off a small explosion, and leaves a wound that makes Poison stronger.
   local sick=got>0 and W.pop/got or 0 local imp=W.imp dmg=dmg+imp+s.booms*(s.blast or 0)
   local wound=(SHOT and math.min(RULE.wounds,W.pop)/2 or math.min(RULE.wounds,W.pop/T*RULE.woundtime))*RULE.wound local poison=W.venom/T*(1+wound) dot=dot+poison+lit/T
-  s.info={time=T,busy=time,gap=gap,imp=imp/math.max(dmg,1),dmg=dmg,put=put,want=want,dot=dot/math.max(dot+dmg/T,1),thaw=thaw,after=after,sick=sick,poison=poison/math.max(dot+dmg/T,1),wound=wound,shards=shards/math.max(dmg,1),hidden=hidden} if SHOT then return (dmg+dot*T)*math.min(1,SHOT/T),main end return dmg/T+dot,main end
+  s.info={time=T,busy=time,got=got,gap=gap,imp=imp/math.max(dmg,1),dmg=dmg,put=put,want=want,dot=dot/math.max(dot+dmg/T,1),thaw=thaw,after=after,sick=sick,poison=poison/math.max(dot+dmg/T,1),wound=wound,shards=shards/math.max(dmg,1),hidden=hidden} if SHOT then return (dmg+dot*T)*math.min(1,SHOT/T),main end return dmg/T+dot,main end
+-- Jagged Edge: every Impale you take out leaves a shard on your weapons for 8 seconds, and shards add physical damage to melee hits. SHARDS is how many the combo keeps up.
+-- How many Impales come out does not depend on the shards, so the first round with all of them gives the number. ponytail: packs get none, they die before shards add up.
+local JAG,JAGTIME=0,8 function edge() look() local db=build.calcsTab.mainEnv.player.modDB local first=JAG JAG=db:Sum("BASE",nil,"Multiplier:JaggedEdgeShardsLimit")
+  if JAG>0 then for _,c in ipairs(data.skills.JaggedEdgePlayer.statSets[1].constantStats) do if c[1]=="skill_buff_grants_jagged_edge_base_buff_duration_ms" then JAGTIME=c[2]/1000 end end
+    CF=build.calcsTab:GetMiscCalculator() if first==0 then for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then for i=1,40 do n.modList:AddMod(modLib.createMod("Multiplier:JaggedEdgeShards","BASE",1,"Combo",when("Shard"..i))) end break end end end end end
+edge()
+function loopdmg(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end SHARDS=JAG local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
+  if s.shards<JAG then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
 -- The calculator's answer for one skill. combos.lua tries thousands of sets of the same skills, so with MEMO on an answer is kept for as long as
 -- the conditions, and the gems that change other skills, are switched the same way. Only for scripts that change nothing else.
 WIDEG={} local WIDE={} for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then WIDE[#WIDE+1]=x WIDEG[g]=true break end end end end
 function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end
-  local t={} for k in pairs(ON) do t[#t+1]=k end table.sort(t) for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
+  local t={} for k in pairs(ON) do t[#t+1]=k end table.sort(t) t[#t+1]=SHARDS for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
   t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or CF({},false,nil,true) return MEMO[k] end
 -- "Shrapnel Trap, Dagger Stab x4" -> one scored entry. May be called again with another combo.
 local FIRST=flags() function unmute() use("boss") setflags(FIRST) end
