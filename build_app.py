@@ -1,6 +1,6 @@
-"""python build_app.py : makes dist/PoE2 Respec (double-click app) and a zip of it. Needs only this Python, ./pob and the C# compiler that ships with Windows."""
+"""python build_app.py [FOLDER] : makes dist/PoE2 Respec (double-click app) and a zip of it. Give another folder than dist while the app in dist is open. Needs only this Python, ./pob and the C# compiler that ships with Windows."""
 import glob,os,shutil,subprocess,sys
-H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); D='dist/PoE2 Respec'; A=D+'/app'; B=sys.base_prefix; shutil.rmtree('dist',ignore_errors=True)
+H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); O=(sys.argv[1:] or ['dist'])[0]; D=O+'/PoE2 Respec'; A=D+'/app'; B=sys.base_prefix; shutil.rmtree(D,ignore_errors=True)
 def cp(src,dst,*skip):
     if os.path.isdir(src): shutil.copytree(src,dst,ignore=shutil.ignore_patterns('__pycache__',*skip))
     else: os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copy2(src,dst)
@@ -12,4 +12,4 @@ cp(B+'/DLLs',A+'/py/DLLs','_test*','*.ico','*.cat','sqlite3.dll','_sqlite3.pyd')
 cp(B+'/Lib',A+'/py/Lib','site-packages','test','tests','idlelib','lib2to3','ensurepip','distutils','turtledemo','unittest','pydoc_data','venv','sqlite3')
 cp(B+'/tcl',A+'/py/tcl','demos','tzdata','*.lib','*.sh','dde*','reg*','tix*','nmake')
 subprocess.run([os.environ['WINDIR']+'/Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/out:'+D+'/PoE2 Respec.exe','launcher.cs'],check=True)
-print(shutil.make_archive('dist/PoE2-Respec-Windows','zip','dist','PoE2 Respec'),os.path.getsize('dist/PoE2-Respec-Windows.zip')//10**6,'MB')
+print(shutil.make_archive(O+'/PoE2-Respec-Windows','zip',O,'PoE2 Respec'),os.path.getsize(O+'/PoE2-Respec-Windows.zip')//10**6,'MB')

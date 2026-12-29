@@ -51,7 +51,8 @@ After a change, run `python test_math.py`. It runs all of this side by side. Wha
 
 Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
 
-- It shows the next respec step. "Copy name" copies the passive's name, so you can paste it into the search box of the passive tree.
+- It shows the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Map" hides the map.
+- "Copy name" copies the passive's name, so you can paste it into the search box of the passive tree.
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
 - "I put it on" compares new items with that one until you close the overlay.
 
