@@ -13,13 +13,15 @@ local function read(s,get,B) local X,main={},nil
     x.cool=cooltime(o,p,B) x.uses=x.cool>0 and p.uses+(p.trap and B.trapuse or 0)+(B.use or 0) or 1
     x.store=num(o.PhysicalStoredCombinedAvg)*RULE.impale*(1+(p.inc+(B.mag or 0)+(p.spell and B.spell or 0))/100)*p.more x.takes=p.takes>0 and p.takes+(B.more or 0)/100 or 0
     local h=o.MainHand or o x.keep=num(h.PhysicalStoredHitAvg)>0 and math.min(1,num(h.PhysicalHitAverage)/num(h.PhysicalStoredHitAvg)) or 1
-    x.reach=1+(p.proj and num(o.ChainMax)+num(o.PierceCount) or 0) x.reach=x.reach*math.max(1,p.proj and num(o.ProjectileCount) or 1) x.again=p.trap and ((B.rearm or 0)+p.rearm)/100 or 0
+    x.reach=1+(p.proj and num(o.ChainMax)+num(o.PierceCount) or 0) x.shots=math.max(1,p.proj and num(o.ProjectileCount) or 1) x.pierce=num(o.PierceCount) x.reach=x.reach*x.shots x.again=p.trap and ((B.rearm or 0)+p.rearm)/100 or 0
     x.delay=p.trap and RULE.arm+.2 or p.later and math.max(num(o.Duration),num(o.DetonationTime)) or 0 -- .2: the flight of a trap
     if p.extra then x.small=hit(p,p.a+100*p.extra.part) end if p.pop then x.ice2,x.fire2=hit(p,p.a+100*p.pop.freeze),hit(p,p.a+100*p.pop.ignite) end if p.frag then x.frag=hit(p,p.frag) end
     if s.stealth and p.attack and not p.trap and not p.stealth then local y=hit(p,p.a+1e4) local two=p.both and num(o.OffHand and o.OffHand.AverageDamage)>0 x.amb=y.d/math.max(x.d,1)*(two and p.both or 1) x.two=two end end
   X.main=main X.buff={} for _,y in ipairs(s.after or {}) do for _,p in ipairs(s.parts) do if p.main then X.buff[#X.buff+1]={y[2],one(get(p.g,p.a+1e4*y[1],false))/math.max(one(main),1)-1,0} end end end
   if s.kind=="pack" and HERALD then local h=hit({g=HERALD.g},HERALD.a+1e5+200) if h.d>0 then X.herald=h end end
   return X end
+-- damage left for the k-th further enemy: first a direct hit of each projectile, then pierced ones, then chained ones. Support gems can make the last two weaker.
+function share(k,x) if k<x.shots then return 1 end return (x.pierce>0 and x.p.pierced or 1)*(k<x.shots*(1+x.pierce) and 1 or x.p.chained) end
 local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
   local now,mobs,later,main={},0 now=0 local mob,hid,dark,shades,entered,total={},false,0,{},false,0 local charge,mark={},nil for i,x in ipairs(X) do charge[i]=x.uses if x.p.mark then mark=x.p.mark end end local wait={} -- wait: traps on the ground
   local begin=0 local function say(...) if log then log(now-begin,string.format(...)) end end
@@ -60,8 +62,9 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
     if x.r>0 then area(x,middle(x.r) or mob[1],1,times) elseif alive()>0 then local m for _,y in ipairs(mob) do if y.life>0 and (not m or y.po>m.po+1e-9) then m=y end end
       local left={} for _,y in ipairs(near(m,RULE.chain)) do if y~=m then left[#left+1]=y end end table.sort(left,function(a,b) return dist(a,m)<dist(b,m) end)
       local sick,dps,till=m.po,m.pod,m.pot strike(m,x,1,times) if x.two and times>1 and x.takes>0 and m.imp>0 then local n=math.min(m.imp,x.takes) hurt(m,n*m.store*x.keep*(1+RULE.burst*sick),true) m.imp=m.imp-n end
-      for k=1,math.min(#left,x.reach-1) do strike(left[k],x,1,times) end
-      for k=x.reach,math.min(#left,x.reach-1+p.chains) do local y=left[k] if y.life>0 and sick>0 then strike(y,x,sick,times) y.po=1-(1-y.po)*(1-sick) y.pod=math.max(y.pod,dps) y.pot=math.max(y.pot,till) end end end
+      local function part(k) return times*share(k,x) end
+      for k=1,math.min(#left,x.reach-1) do strike(left[k],x,1,part(k)) end
+      for k=x.reach,math.min(#left,x.reach-1+p.chains) do local y=left[k] if y.life>0 and sick>0 then strike(y,x,sick,part(k)) y.po=1-(1-y.po)*(1-sick) y.pod=math.max(y.pod,dps) y.pot=math.max(y.pot,till) end end end
     say("%s: %d of %d dead",p.name,#mob-alive(),#mob) end
   local function fresh(life,k) mob={} local n,far=boss and 1 or PACK.n[math.floor(k/3)%3+1],PACK.spread[k%3+1] for i=1,n do local r,a=far*math.sqrt((i-.5)/n),i*2.4 mob[i]={x=r*math.cos(a),y=r*math.sin(a),life=life*(boss and 1 or (.7+.8*((i*.618+k*.37)%1))),imp=0,store=0,po=0,pod=0,pot=0,ig=0,igd=0,igt=0,ice=0,ice_until=-1,rest=0,pops=1,weak=-1,wound=0} end end
   if boss then fresh(1e18,0) local laps,t1,d1=400,0,0 for lap=1,laps*2 do if lap==laps+1 then t1,d1=now,total end for at,i in ipairs(s.seq) do if i<0 then pass(-i) else local tries,need=0,1 if X[i].p.stealth and not hid then for j=at+1,#s.seq do local y=s.seq[j]>0 and X[s.seq[j]].p if y and y.stealth then need=need+1 elseif y and not y.trap and not y.ismark then break end end need=math.min(need,X[i].uses) end
