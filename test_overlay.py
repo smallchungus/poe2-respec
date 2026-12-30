@@ -11,7 +11,7 @@ def run(n,done):
 p=json.load(open(O+'/plan.json',encoding='utf8')); size=[]; run(60,lambda:o.item.cget('text').startswith('Hover')) # the item check is ready, so nothing below gets overwritten
 for t in('Combo','Tree','Gems','Gear','Quests','Later'): o.open(t); r.update(); size.append((o.w.winfo_width(),o.w.winfo_height())); assert o.tab==t and size[-1][1]<760,(t,size)
 assert len({w for w,_ in size})==1,size # it does not change width when you switch
-V=p['coach'].get('gear',{}).get('search') or []; got=[]; copy,o.copy=o.copy,got.append; o.open('Gear') # not the real clipboard, somebody may be using it
+V=p['coach'].get('gear',{}).get('search') or []; got=[]; copy,o.copy=o.copy,got.append; o.open('Gear'); r.update() # not the real clipboard, somebody may be using it
 for w,t in V: next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==w).event_generate('<Button-1>'); r.update(); assert got[-1]==t and w+': copied' in words(o.view),(w,got)
 o.copy=copy
 o.open('Tree'); n=len(p['steps']); [o.go(1) for _ in range(n+3)]; assert o.at==n and 'All done.' in words(o.view); [o.go(-1) for _ in range(n+3)]; assert o.at==0==st['step']
