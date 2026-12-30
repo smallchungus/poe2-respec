@@ -16,6 +16,7 @@ RULE={
   wither=read("Withered","applies (%d+)%% increased Damage Over Time Taken")/100, withers=read("Withered","up to (%d+) times"), haunted=read("Haunted","deal (%d+)%% more damage over time")/100,
   echo=1-read("Echo","deals (%d+)%% less damage")/100, -- a Shade repeats a melee Ambush
   marked=read("PrimedFreeze","and Unique at (%d+)%%"), -- Freezing Mark: freeze buildup a boss needs
+  sight=read("StolenSight","(%d+)%% increased Critical Hit Chance"),
   arm=read("Trap","arm ([%d.]+) seconds after landing"), chain=read("Chain","chaining distance of (%d+) metres"),
   -- rules without a number: the sentence has to be there
   read("Stealth","(Cooldowns do not recover while in Stealth)"), read("Stealth","(regain one cooldown use upon entering Stealth)"), read("Stealth","(exceptions which do not break Stealth)"), read("Stealth","(will not be Triggered by enemies while you are in Stealth)"),
@@ -23,6 +24,7 @@ RULE={
   -- out of the game's tables, which come with Path of Building too
   frozenrest=data.gameConstants.FreezeModifierDuration, -- seconds in which a boss that was frozen hardly builds up again
   rearm=4, -- seconds until a rearmed trap can go off again. The game's tables: TrapImplicitRearmAfterTime1
+  relapse=data.gameConstants.AssasinNecroticPoisonDurationOverrideMs/1000, -- Lethal Venom: seconds that a Poison lasts when it comes back as a Necrotic one
   -- typed by hand, because the game's files do not say. Only a recording of a fight can prove these
   knives=4, clouds=1, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife)
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less

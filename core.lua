@@ -5,6 +5,7 @@ function readfile(p) local f=assert(io.open(p,"rb"),p) local t=f:read("*a") f:cl
 dofile(HERE.."/rules.lua")
 -- Lines that only count at certain moments of a combo. Path of Building does not read them, so hand it the bonus with a condition. ON holds the
 -- conditions the combo meets all the time. The ones in CONDS hold for single uses: "a" + 10000 x index switches one on for one calculation.
+-- Sees: Shroud Blinds a boss from far away, so with a Shroud in the combo that is taken to hold all the time
 CONDS={"Ambushing","MarkBuff","IceBite","Venom","Whispers","Shade","Fester","Trap1","Lucky"} ON={} SHARDS=0
 -- how many traps went off in the past 8 seconds and how many Poisons you left in the past 4, for passives that count those
 local NONE={0,0} TALLY=NONE
@@ -12,10 +13,11 @@ function num(x) x=tonumber(x) or 0 if x~=x then return 0 end return math.min(x,1
 local LINES={{"(%d+)%% increased damage with ambushing skills$","Damage","INC","Ambushing"},{"(%d+)%% increased critical hit chance with ambushing skills$","CritChance","INC","Ambushing"},{"(%d+)%% increased critical damage bonus with ambushing skills$","CritMultiplier","INC","Ambushing"},
   {"(%d+)%% increased damage if your hits have extracted impale in the past 8 seconds$","Damage","INC","Extracted"},{"(%d+)%% increased damage if you've inflicted a damaging ailment in the past 8 seconds$","Damage","INC","Ailment"},{"(damage) of ambushing hits with this weapon is lucky$","LuckyHitsChance","BASE","Ambushing",true},
   {"(%d+)%% increased damage with shades$","Damage","INC","Shade"},{"first trap: (%d+)%% increased damage$","Damage","INC","Trap1"},{"(%d+)%% increased magnitude of poison you inflict per impale on target$","AilmentMagnitude","INC","Fester",as="%d%% increased Magnitude of Poison you inflict"},
-  {"(%d+)%% increased damage with hits against enemies affected by ailments$","Damage","INC","Ailing",as="%d%% increased Damage with Hits"}}
+  {"(%d+)%% increased damage with hits against enemies affected by ailments$","Damage","INC","Ailing",as="%d%% increased Damage with Hits"},
+  {"you have (stolen sight) while a blinded enemy is in your presence$","CritChance","INC","Sees",is=RULE.sight}}
 local function clean(l) return (l:lower():gsub("%b{}",""):gsub("^%s*%+?","")) end
 local function when(c) return {type="Condition",var=c} end
-function condline(l) l=clean(l) for _,x in ipairs(LINES) do local v=l:match("^"..x[1]) if v then return x,tonumber(v) or 100 end end end
+function condline(l) l=clean(l) for _,x in ipairs(LINES) do local v=l:match("^"..x[1]) if v then return x,tonumber(v) or x.is or 100 end end end
 do local parse=modLib.parseMod modLib.parseMod=function(l,...) local x,v=condline(l) if not x then return parse(l,...) end
     if x.as then local m=parse(x.as:format(v)) for _,y in ipairs(m) do y[#y+1]=when(x[4]) end return m end
     -- the calculator does not know which hand strikes when it asks for luck, so each of two weapons gives half
@@ -98,7 +100,8 @@ end
 -- A hit stores a share of its physical damage before armour, times magnitude. An attack that cannot Impale takes one out and adds it to its hit.
 local PAT={{"(%d+)%% increased impale magnitude$","mag"},{"^impaling hits with this weapon impale %+(%d+) time","puts"},{"(%d+)%% increased magnitude of impales inflicted with spells$","spell"},{"(%d+)%% surpassing chance to extract an additional impale$","more"},{"(%d+) to maximum darkness$","dark"},{"impales inflicted are (spectral)$","ghost"},{"enemies are intimidated for (%d+) seconds when you immobilise them$","intim"},{"traps have (%d+)%% surpassing chance to rearm$","rearm"},{"hazards have (%d+)%% surpassing chance to rearm$","rearm"},
   {"(%d+)%% increased damage with shades$","shade"},{"(%d+) to shade limit$","shades"},{"(%d+)%% increased shade duration$","shadetime"},{"you can apply %+(%d+) maximum impales on targets$","impales"},{"(%d+)%% increased magnitude of poison you inflict per impale on target$","fester"},
-  {"(%d+)%% chance to wither on hit for 4 seconds per necrotic poison on targets$","rotwither"},{"(%d+)%% chance to wither on hit for 4 seconds with ambushing dagger skills$","ambwither"},{"(%d+)%% increased withered magnitude$","withermag"},{"enemies within 2 metres of your shades are (haunted)$","haunted"},
+  {"(%d+)%% chance to wither on hit for 4 seconds per necrotic poison on targets$","rotwither"},{"(%d+)%% chance to wither on hit for 4 seconds with ambushing dagger skills$","ambwither"},{"(%d+)%% increased withered magnitude$","withermag"},{"cannot inflict (non%-necrotic poison) on targets already inflicted with non%-necrotic poison$","onepoison"},{"non%-necrotic poison you inflict has (%d+)%% chance to be re%-inflicted as necrotic poison after expiring, with an unscalable duration of 16 seconds$","relapse"},
+  {"regenerate (%d+) darkness per second$","darkregen"},{"skills that consume darkness count as consuming (%d+)%% increased amount of darkness$","darkeff"},{"enemies within 2 metres of your shades are (haunted)$","haunted"},
   {"(%d+)%% increased impale magnitude per necrotic poison on target, up to a maximum of 45%%$","perrot"},{"(%d+)%% increased impale magnitude per impale you have extracted in the past 8 seconds, up to 40%%$","perpull"},
   -- traps that wait until Stealth breaks go off in the order you threw them
   {"(traps triggered by breaking stealth) [%a ]+:$","order"},{"first trap: %+(%d+)%% surpassing chance to rearm$","re1"},{"second trap: %+(%d+)%% surpassing chance to rearm$","re2"},{"third trap: %+(%d+)%% surpassing chance to rearm$","re3"},{"first trap: (%d+)%% increased damage$","dm1"},
@@ -109,7 +112,7 @@ function impline(l) l=clean(l) for _,p in ipairs(PAT) do local v=l:match("^"..p[
 -- Is this line in the score of the current combo? nil: an ordinary line, ask Path of Building
 function counted(l) local x=condline(l) if x then for _,s in pairs(SET) do if s.on[x[4]] then return true end end if x[4]=="Fester" then return IMPALE or false elseif x[4]=="Trap1" then return STEALTH and TRAPS end return (x[4]=="Ambushing" or x[4]=="Shade") and STEALTH or false end
   local k=impline(l) if not k or k=="cdr" or k=="trapcdr" or k=="withermag" then return nil end
-  local on={rotwither=POISON,ambwither=POISON and STEALTH,haunted=POISON and STEALTH,dark=STEALTH,shades=STEALTH,shadetime=STEALTH and PACKS,intim=FREEZE,rearm=TRAPS,trapuse=PACKS and TRAPS,use=PACKS,catalyst=PACKS and TRAPS} if k=="order" or k:find("^%a%a[123]$") then return STEALTH and TRAPS or false end if on[k]~=nil or k:find"wither$" or k=="haunted" or k=="shadetime" or k=="trapuse" or k=="use" or k=="catalyst" then return on[k] or false end return IMPALE or false end
+  local on={onepoison=POISON,relapse=POISON,darkregen=STEALTH,darkeff=STEALTH,rotwither=POISON,ambwither=POISON and STEALTH,haunted=POISON and STEALTH,dark=STEALTH,shades=STEALTH,shadetime=STEALTH and PACKS,intim=FREEZE,rearm=TRAPS,trapuse=PACKS and TRAPS,use=PACKS,catalyst=PACKS and TRAPS} if k=="order" or k:find("^%a%a[123]$") then return STEALTH and TRAPS or false end if on[k]~=nil or k:find"wither$" or k:find"^dark" or k:find"poison$" or k=="relapse" or k=="haunted" or k=="shadetime" or k=="trapuse" or k=="use" or k=="catalyst" then return on[k] or false end return IMPALE or false end
 local function impsum(t,lines,sign) for _,l in ipairs(lines or {}) do local k,v=impline(type(l)=="table" and (l.range and itemLib.applyRange(l.line,l.range,l.valueScalar,l.corruptedRange) or l.line or "") or l) if k then t[k]=(t[k] or 0)+sign*v end end return t end
 local function itemlines(t,item,sign) if item then for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do impsum(t,item[k],sign) end end return t end
 -- total bonuses of the kinds in PAT with some passives or one item changed
@@ -129,11 +132,16 @@ function kindle(on,dps,till,now,k,d,t) if on<=0 or till<=now then return k,d,now
 -- ponytail: a Shade is taken to be in range and alive (6 seconds) when you strike.
 -- Poison on one enemy: a list of {how many, damage per second, until, seconds it lasts, "necrotic" or "gas"}. A 30% chance is 0.3 of a Poison.
 -- Only the strongest few regular ones count. Necrotic ones have no limit, but gas clouds keep only one on an enemy.
+-- With Lethal Venom the list has one=true, no regular one gets in while another lasts, and re, the chance that one that runs out comes back as a Necrotic one.
+-- ponytail: that one is taken to be as strong as before, 30% faster damage included. The game's files only give its 16 seconds
 local function stronger(a,b) if a[2]~=b[2] then return a[2]>b[2] end return a[3]>b[3] end
 function infect(v,most,k,d,now,dur,kind) if k<=1e-9 or d<=0 then return end if kind=="gas" then for i=#v,1,-1 do if v[i][5]=="gas" then table.remove(v,i) end end end
+  if v.one and not kind then local had=0 for _,x in ipairs(v) do if not x[5] and x[3]>now then had=had+x[1] end end k=math.min(1,k)*(1-math.min(1,had)) if k<=1e-9 then return end end
   v[#v+1]={k,d,now+dur,dur,kind} if kind then return end table.sort(v,stronger) for i=1,#v do local x=v[i] if x and not x[5] then x[1]=math.min(x[1],most) most=most-x[1] end end for i=#v,1,-1 do if v[i][1]<=1e-9 then table.remove(v,i) end end end
 function ill(v,now) local q=1 for _,x in ipairs(v) do if x[3]>now then q=q*(1-math.min(1,x[1])) end end return 1-q end -- chance that it is Poisoned
-function bane(v,now,dt,look) local d=0 for i=#v,1,-1 do local x=v[i] d=d+x[1]*x[2]*math.max(0,math.min(dt,x[3]-now)) if not look and x[3]<=now+dt then table.remove(v,i) end end return d end -- its damage in the next dt seconds
+function bane(v,now,dt,look) local d,back=0,{} for i=#v,1,-1 do local x=v[i] d=d+x[1]*x[2]*math.max(0,math.min(dt,x[3]-now)) if x[3]<=now+dt then
+    if v.re and not x[5] then local y={x[1]*v.re,x[2],x[3]+RULE.relapse,RULE.relapse,"necrotic"} d=d+y[1]*y[2]*(math.min(now+dt,y[3])-math.max(now,x[3])) if y[3]>now+dt then back[#back+1]=y end end
+    if not look then table.remove(v,i) end end end if not look then for _,y in ipairs(back) do v[#v+1]=y end end return d end -- its damage in the next dt seconds
 -- regular Poison becomes Necrotic with chance k and starts again, as strong as before or with a new strength. Returns the damage still to come from it.
 function turn(v,now,k,d,dur) local sum,t=0,{} for i=#v,1,-1 do local x=v[i] if not x[5] and x[3]>now then t[#t+1]={x[1]*k,d or x[2],now+(dur or x[4]),dur or x[4],"necrotic"} sum=sum+x[1]*k*(d or x[2])*(dur or x[4]) x[1]=x[1]*(1-k) if x[1]<=1e-9 then table.remove(v,i) end end end for _,x in ipairs(t) do v[#v+1]=x end return sum end
 -- Withered on one enemy: a list of {how many, until}. wither() adds what h hits leave, wilt() says how much stronger damage over time is in the next dt seconds.
@@ -144,12 +152,14 @@ function wilt(w,now,dt,B) if #w==0 or dt<=0 then return 1 end local n,one,had=0,
 -- With SHOT set, a combo is scored by what it does once, from a full start, within that many seconds: burst instead of damage per second.
 SHOT=tonumber(env("SHOT"))
 -- Impales wait on the enemy, at most 20, and an Attack that takes one out adds its stored damage to the hit. Poison is a share of the hit, so it grows with it.
-local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,shade,dark,lit,hidden=s.parts,{},0,-1,0,false,0,0,0,0 local cap=RULE.darkmax+(B.dark or 0) local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0
+local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,shade,dark,lit,hidden=s.parts,{},0,-1,0,false,0,0,0,0 local cap=RULE.darkmax+(B.dark or 0) if B.darkregen then dark=cap end local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0
+  local deep=RULE.darkness*(1+(B.darkeff or 0)/100) -- what one Darkness adds to an Ambush
   local v,emp,nova,near,A,Z,W={},0,nil,0,{0,0},{0,0},{got=0,pop=0,imp=0,venom=0,sick=0,haz=0} local pulls,nth,full={},0,RULE.impales+(B.impales or 0) -- A: Impales on the enemy and what one stores, Z: Spectral ones
   for i,p in ipairs(P) do p.amb,p.ambx,p.pops,p.got,p.sum,p.snakes,p.novad=0,0,0,0,0,0,0 p.max=p.uses+(p.trap and B.trapuse or 0)+(B.use or 0) c[i]=p.cool>0 and p.max or 1 end local eclipse=-1
   local wet,spook={},-1 -- Withered on the enemy, and until when a Shade haunts it
-  local function pass(dt) local more=wilt(wet,now,dt,B) lit=lit+on*pow*math.max(0,math.min(now+dt,til)-now)*more if hid then hidden=hidden+dt end local d=bane(v,now,dt)*more W.venom=W.venom+d now=now+dt if til<=now then on=0 pow=0 end
+  local function pass(dt) local more=wilt(wet,now,dt,B) lit=lit+on*pow*math.max(0,math.min(now+dt,til)-now)*more if hid then hidden=hidden+dt end local d=bane(v,now,dt)*more W.venom=W.venom+d dark=math.min(cap,dark+(B.darkregen or 0)*dt) now=now+dt if til<=now then on=0 pow=0 end
     if not hid then tc=tc+dt for i,p in ipairs(P) do if p.cool>0 then c[i]=math.min(p.max,c[i]+dt/p.cool) end end end end
+  v.one,v.re=B.onepoison,B.relapse and B.relapse/100
   local function put(S,n,x) if n>0 then S[2]=(S[1]*S[2]+n*x)/(S[1]+n) S[1]=math.min(full,S[1]+n) end end
   -- h hits land, each "up" times as strong as the calculator says. x holds the Poison of these hits.
   -- ponytail: a Shade stands next to the boss for as long as it lasts
@@ -166,7 +176,7 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
       -- the game says a trap gets a use back when you enter Stealth. ponytail: Shroud again while hidden only leaves another Shade, no use and no Darkness, since the text does not say
       if p.stealth then local first=not hid if first then nth=0 end spook=now+RULE.shadetime*(1+(B.shadetime or 0)/100) hid,shade,dark=true,math.min(RULE.shades+(B.shades or 0),shade+1),math.min(cap,dark+(first and p.dark or 0)) for k,q in ipairs(P) do if q.trap and first then c[k]=math.min(q.max,c[k]+1) end end
       elseif out and slip and not dim then out,dark,shade=false,0,0 -- the opener did not come off: a normal hit
-      elseif out then if p.attack and not p.later then local x=(1+dark*RULE.darkness)*(1+(p.melee and shade*RULE.echo*p.shader or 0)) up=(p.ambr or 1)*x p.amb=p.amb+1 p.ambx=p.ambx+x if p.less~=1 then hits=hits*2 up=up*p.less/2 end if not dim then dark=0 end end if not dim then shade=0 end end
+      elseif out then if p.attack and not p.later then local x=(1+dark*deep)*(1+(p.melee and shade*RULE.echo*p.shader or 0)) up=(p.ambr or 1)*x p.amb=p.amb+1 p.ambx=p.ambx+x if p.less~=1 then hits=hits*2 up=up*p.less/2 end if not dim then dark=0 end end if not dim then shade=0 end end
       if p.emp then emp=p.emp elseif emp>0 and p.empr then emp=emp-1 up=up*p.empr end
       -- Release Toxins, a skill some Trap weapons come with: a gas cloud just before a Trap goes off, so a Fire Trap sets off its own
       if tox and p.trap and tc>=tox.cool-1e-9 then tc=0 tg=now+tox.time infect(v,s.most,tox.vk,tox.vd,now,tox.vt,"gas") end if tox and p.boom and now<=tg then s.toxes=s.toxes+1 tg=-1 end
@@ -331,7 +341,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   for _,p in ipairs(parts) do if p.mark then mute(G[p.g]) end end
   best[2].main=true local t,puts,takes={},false,false for i,p in ipairs(parts) do t[i]=p.name..(p.n>1 and " x"..p.n or "") puts=puts or p.puts>0 takes=takes or p.takes>0 end IMPALE=puts and takes if gap>0 then t[#t+1]=string.format("Dodge %gs",gap) end
   -- ponytail: on a boss with an ailment every hit counts as one on an enemy with ailments, the first of the fight too. On packs none does
-  ON.Extracted=IMPALE or nil ON.Ailment=ail or nil ON.StealthBrokenRecently=STEALTH or nil ON.Ailing=ail and PACK==0 or nil ON.KilledRecently=PACK>0 or nil for _,p in ipairs(parts) do if p.attack and p.hits0 and not(p.stealth and PACK>0) then if p.melee then ON.HitMeleeRecently=true elseif p.proj then ON.HitProjectileRecently=true end end end if redo then fresh() end
+  ON.Extracted=IMPALE or nil ON.Ailment=ail or nil ON.StealthBrokenRecently=STEALTH or nil ON.Sees=STEALTH or nil ON.Ailing=ail and PACK==0 or nil ON.KilledRecently=PACK>0 or nil for _,p in ipairs(parts) do if p.attack and p.hits0 and not(p.stealth and PACK>0) then if p.melee then ON.HitMeleeRecently=true elseif p.proj then ON.HitProjectileRecently=true end end end if redo then fresh() end
   if HERALD==nil then HERALD=false for _,f in ipairs(ALL) do if f.name=="Herald of Ice" then HERALD=f end end end
   local s={name=table.concat(t," + "),g=best[2].g,a=best[2].a,w=1,parts=parts,seq=seq,gap=gap,stealth=STEALTH,emp=emp,after=after,kind=kind,flags=flags(),on=ON} SET[kind]=s
   if TRAPS then for i,g in ipairs(G) do for j,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do if k.activeEffect.grantedEffect.id=="ReleaseToxinsPlayer" then s.tox={g=i,a=j+PACK} end end end end return s end

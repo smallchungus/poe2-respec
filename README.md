@@ -46,6 +46,7 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
 - Mana counts, without a flask. A boss combo has to last a fight of 60 seconds on your mana and what you regenerate or leech, and one that costs more loses damage for the share you cannot pay. On packs you wait until you can pay for the next one. Ambrosia is never suggested, since it empties the mana flask you need.
 - Withered counts on bosses and packs when a passive gives your hits a chance for it, up to 10 times. Haunted, from standing Shades, counts on bosses. For Withering Touch, which needs Chaos damage, nothing is added.
+- Lethal Venom (Assassin): one regular Poison at a time, and half of those that run out come back as Necrotic Poison for 16 seconds, taken to be as strong as before. Darkness that comes back every second and Darkness that counts for more are in the math too. Stolen Sight (Infiltrator) counts all the time once Shroud is in the combo, because Shroud Blinds a boss from far away. Prospero's Coins and Soul Contracts are not in the math.
 - Withering Presence and Attrition count on bosses, as if the boss stays close to you for the whole fight.
 - Jagged Edge counts: every Impale you take out leaves a shard for 8 seconds. The combo is played once to see how many shards it keeps up, up to the limit of the gem.
 - Two Infiltrator passives that Path of Building does not have yet count: Maligaro's Workshop makes every Impale a Spectral one, and the Lord's Labyrinth fires Dart Traps with each trap (one dart is taken to hit).
@@ -81,6 +82,8 @@ python damage.py recording.mp4
 ```
 
 The first reads the files of the game on this computer and compares every number of every gem, the game's constants and the rule texts with the ones used here. Run it after a patch. It needs [Node](https://nodejs.org) and takes a few seconds. The files hold the numbers, conditions and texts, but not the code that plays a fight out, because that runs on the game's servers. So whether two effects really work together takes the second way, a recording.
+
+To look something up in those files, run `python check_game.py --ask "necrotic poison"`. It lists every passive, skill, rule text and constant about that, by name or by what it does, with the numbers. It also says who reads each one: Path of Building, this tool, or nobody. The names of the numbers often tell more than the text in the game does.
 
 The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. `--out hits.json` writes every single hit. It needs ffmpeg, and it has only been tried on recordings of 1920 by 1080. It cannot tell which skill a hit came from. `python test_damage.py` checks it.
 
