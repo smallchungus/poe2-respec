@@ -444,7 +444,7 @@ def main():
     you=lambda d:'' if not d else '. For you: '+'; '.join(['%s %s (%+.1f%%)'%tuple(x) for x in changes(d)] or ['nothing by itself'+(', it is on the way to '+d['to'] if d['to'] else '')])
     L+=['%d. **%s %s**: %s%s%s'%(k,s.title(),n['name'],n['text'],' (%s)'%n['where'] if n['where'] else '',you(each[k-1] if each else None)) for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
     if C:
-        for t,x in told(C).items(): L+=['','## '+t,'']+['- '+y for y in x]
+        for t,x in told(C).items(): L+=['','## '+t,'']+[y if re.match(r'\d+\. ',y) else '- '+y for y in x]
         if nxt: L+=['','## Your next levels','']+['- **%s**: %s%s%s'%(x[1],x[2],' (%s)'%x[4] if x[4] else '',you(each[len(steps)+k] if each else None)) for k,x in enumerate(nxt)]
     if gaps is None: w.append('The check for things the score leaves out did not run.')
     if w: L+=['','## Watch out','']+['- '+x for x in w]

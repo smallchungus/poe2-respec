@@ -1,6 +1,6 @@
 """Small always-on-top panel for playing: what to press, the next respec step, gems, gear, and an item check after your own Ctrl+C in the game.
 It sends nothing to the game. It reads the area, your level and your quest points from the game's log file (see quests.py), and reads the clipboard once per copy, only while the game is the front window."""
-import ctypes,json,os,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
+import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
 from tkinter import font as fonts
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from optimize import changes,fits,landmark,layout,lines,names,tree
 import connect,quests as Q
@@ -9,9 +9,13 @@ PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.u
 BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95a5','#ecc56c','#5fdc92','#ff8080'; MIX=GOLD
 WIDE=372; MW,MH,ZOOM=WIDE,270,.21 # map size, and pixels per tree unit. A click on the map doubles it
 KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
-WIKI,TRADE='https://www.poe2wiki.net/wiki/','https://www.pathofexile.com/'
-def wiki(n): return WIKI+urllib.parse.quote(n.replace(' ','_'))
+WIKI,TRADE='https://www.poe2wiki.net/index.php?search=','https://www.pathofexile.com/'
+def wiki(n): return WIKI+urllib.parse.quote_plus(n) # the wiki's search goes straight to a page with that name, and lists others if there is none
 def browse(u): u.startswith((WIKI,TRADE)) and os.startfile(u) # a plan is a file, so never open just anything it names
+def page(f):
+    """Opens a page in the web browser. Windows may have another program for .html files, like a video player."""
+    b=ctypes.create_unicode_buffer(999); bad=ctypes.windll.shlwapi.AssocQueryStringW(0,2,'https',None,b,ctypes.byref(ctypes.c_ulong(999)))
+    os.startfile(f) if bad or not os.path.isfile(b.value) else subprocess.Popen([b.value,pathlib.Path(f).absolute().as_uri()])
 def verdict(d,life,hit,warn):
     """Percent changes -> (headline, colour). Defence is the mean of effective life and biggest hit survived."""
     s=(life+hit)/2
@@ -97,7 +101,7 @@ class Overlay:
         def spare(d): s.spare=max(0,s.spare+d); s.show()
         for t,v,f in(('Best uncut skill gem',s.state['gem'] or 'any',gem),('Free passive points',s.spare,spare)) if s.all else ():
             r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(4,0)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
-        if os.path.isfile(s.out+'/plan.html'): s.link(s.view,'Full plan and level 80 look',lambda:os.startfile(s.out+'/plan.html'),DIM,pady=(8,0))
+        if os.path.isfile(s.out+'/plan.html'): s.link(s.view,'Open the full plan in your browser',lambda:page(s.out+'/plan.html'),DIM,pady=(8,0))
     def tree(s):
         s.steptree(); asc=[] if s.list else (s.coach.get('asc') or [])[:2]
         if asc: s.head('Ascendancy next')

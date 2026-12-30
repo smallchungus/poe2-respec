@@ -20,7 +20,7 @@ local LINES={{"(%d+)%% increased damage with ambushing skills$","Damage","INC","
   -- ponytail: an enemy spends the last 35% of its life on Low Life, so a third of the bonus all the time
   {"(%d+)%% increased critical hit chance against targets that are on low life$",as="%d%% increased Critical Hit Chance",times=.35},
   -- ponytail: you are on full life for a part of the fight, a guess in rules.lua
-  {"(%d+)%% increased attack damage while on full life$",as="%d%% increased Attack Damage",times=RULE.full},
+  {"(%d+)%% increased attack damage while on full life$",as="%d%% increased Attack Damage",times=RULE.full,no="FullLife"},
   -- ponytail: one Tailwind half of the time, since a hit takes it away
   {"gain (%d+) tailwind when you enter stealth$","Speed","INC","StealthBrokenRecently",as={"%d%% increased Skill Speed","5%% increased Evasion Rating"}},
   {"gain (%d+) killstreak per power of slain enemies$",streak=true},
@@ -47,7 +47,7 @@ local function clean(l) return (l:lower():gsub("%b{}",""):gsub("^%s*%+?","")) en
 local function when(c) return {type="Condition",var=c} end
 function condline(l) l=clean(l) for _,x in ipairs(LINES) do local v=l:match("^"..x[1]) if v then return x,tonumber(v) or x.is or 100 end end end
 do local parse=modLib.parseMod modLib.parseMod=function(l,...) local x,v=condline(l) if not x then return parse(l,...) end
-    local t={} local function add(text,cond) for _,y in ipairs(parse(text) or {}) do if cond then y[#y+1]=when(cond) end if x.type then y[#y+1]={type="SkillType",skillType=SkillType[x.type]} end t[#t+1]=y end end
+    local t={} local function add(text,cond) for _,y in ipairs(parse(text) or {}) do if cond then y[#y+1]=when(cond) end if x.type then y[#y+1]={type="SkillType",skillType=SkillType[x.type]} end if x.no then y[#y+1]={type="Condition",var=x.no,neg=true} end t[#t+1]=y end end
     if x.as then for _,text in ipairs(type(x.as)=="table" and x.as or {x.as}) do add(text:format(math.floor(v*(x.times or 1)+.5)),x[4]) end return t end
     if x.each then for i=1,4 do add(x.each:format(v),x[4]..i) end return t end if x.streak then for _,s in ipairs(RULE.streaks) do add(s[3]:format(s[2]),"Streak"..s[1]) end return t end
     if x.ward then for _,s in ipairs(x.ward) do t[#t+1]=modLib.createMod("Ward","BASE",v,"",{type="PerStat",stat=s,div=5}) end return t end if x.flag then return {modLib.createMod(x.flag,"FLAG",true,"")} end if x.life then return {modLib.createMod(x.life,"BASE",1,"",{type="PercentStat",stat="Life",percent=v})} end if x.rune then local n=0 for _,s in pairs(build and build.itemsTab and build.itemsTab.slots or {}) do local i=not s.inactive and build.itemsTab.items[s.selItemId] n=n+(i and i.runes and #i.runes or 0) end add(x.rune:format(v*n)) return t end
