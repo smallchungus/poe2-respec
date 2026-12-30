@@ -1,6 +1,8 @@
 -- Shared engine for any class: loads a build, finds its damage skills, scores passive changes.
 HERE=LIB:gsub('/lib.lua','')
 local env=function(k,d) local v=os.getenv(k) if v==nil or v=="" then return d end return v end
+-- Every time limit here counts the time this calculator really worked. Next to a game the clock on the wall runs out long before the search is done, and then the answer is worse.
+do local ffi=require("ffi") ffi.cdef"int GetProcessTimes(void*,uint64_t*,uint64_t*,uint64_t*,uint64_t*); void* GetCurrentProcess(void);" local t=ffi.new("uint64_t[4]") os.clock=function() ffi.C.GetProcessTimes(ffi.C.GetCurrentProcess(),t,t+1,t+2,t+3) return tonumber(t[2]+t[3])/1e7 end end
 function readfile(p) local f=assert(io.open(p,"rb"),p) local t=f:read("*a") f:close() return t end
 dofile(HERE.."/rules.lua") dofile(HERE.."/moods.lua") STEALTH,FREEZE,TRAPS,POISON,CLOUDY,PACKS,EMPOWERS=false,false,false,false,false,false,false
 -- Lines that only count at certain moments of a combo. Path of Building does not read them, so hand it the bonus with a condition. ON holds the

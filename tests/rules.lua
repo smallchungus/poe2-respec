@@ -1,5 +1,6 @@
 -- Checks combo rules on a made-up build. IN=<full path>/tests/build.xml COMBO="..." python -I respec/pob.py pob tests/rules.lua
 dofile((LIB:gsub('lib.lua','core.lua')))
+do local ffi=require("ffi") ffi.cdef"void Sleep(uint32_t);" local t=os.clock() ffi.C.Sleep(300) assert(os.clock()-t<.1,"waiting counts as work, so a busy computer gets worse answers") end
 local s=SKILLS[1] local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
 local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3600,true,0 -- first the rules, on a fight so long that how it starts does not matter
 local d=skilldmg(s,get,true,{}) local P={} for _,p in ipairs(s.parts) do P[p.name]=p end local function near(a,b,w) assert(math.abs(a-b)<=math.abs(b)*.002+.01,w..": "..a.." is not "..b) end

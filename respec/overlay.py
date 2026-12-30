@@ -106,9 +106,9 @@ class Overlay(Look):
         if s.list: s.listed(now)
         elif i==n: s.say(s.view,'All done.',13,GOOD,True,(0,10))
         else:
-            a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title(),9,c,True,wrap=WIDE-60); s.say(r,name,13,FG,True,wrap=WIDE-60)
+            a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=WIDE-60); s.say(r,name,13,FG,True,wrap=WIDE-60)
             for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1))
-            if d: r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
+            if d and a=='take': r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
             s.map=tk.Canvas(s.view,bg=BG,highlightthickness=0,cursor='hand2'); s.map.pack(pady=(10,0)); s.map.bind('<Button-1>',lambda e:(s.state.update(big=not s.state.get('big')),s.save(),s.show())); s.draw(i)
             if w and w[0]: s.say(s.view,w[0][:1].upper()+w[0][1:],9,DIM,pady=(8,0))
         r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(8,0)); s.chip(r,'Back',FG if i else DIM,CARD,lambda:s.go(-1)).pack(side='left'); s.chip(r,'%d of %d'%(i+1,now) if i<now else 'Next levels' if i<n else 'List',DIM,BG,lambda:(setattr(s,'list',not s.list),s.show())).pack(side='left')
@@ -117,6 +117,7 @@ class Overlay(Look):
         """Every step on one page. A click opens it on the map."""
         for k,(a,name,*_) in enumerate(s.steps):
             if k==now: s.head('Next levels')
+            elif k<now and (not k or a!=s.steps[k-1][0]): s.head('Refund' if a=='refund' else 'Take')
             r=tk.Frame(s.view,bg=CARD if k==s.at else BG); r.pack(fill='x'); [(l.config(cursor='hand2'),l.bind('<Button-1>',lambda e,k=k:(setattr(s,'list',False),s.go(k-s.at)))) for l in(s.say(r,a.title(),9,GOOD if a=='take' else BAD,side='left',padx=(6,0)),s.say(r,name,9,FG if k>=s.at else DIM,side='left',padx=(10,0)))]; r.winfo_children()[0].config(width=7)
     def gems(s):
         g=s.coach['gems']; todo=[d for d in g.get('todo') or [] if d['gain']!='small']; s.head('Do next' if todo else 'All good. Nothing to change.')

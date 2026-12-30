@@ -20,7 +20,7 @@ def kept(O,name,key,make):
     f=keep(O,name,key)
     if not os.path.isfile(f): q=make(); json.dump(q,open(f+'.tmp','w',encoding='utf8')); connect.swap(f+'.tmp',f)
     return json.load(open(f,encoding='utf8'))
-def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),10]
+def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),11]
 def late(IN,O,want,w,L):
     """The same character at level 80: its strongest burst, what it needs for that, and the big passives. Only to look forward to: the plan for today does not wait for it or follow it."""
     A=grow(IN,O+'/late0.xml',LEVEL=L,NEW='any'); alone,*_=supports(O+'/late0.xml',w); have=[n for n in want if n in A['new'] or n in A['have']]
@@ -103,7 +103,7 @@ def rival(src,a,O,R,p,most=3):
     """How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So: a tree that may cost one of the combos a lot,
     the best presses on that tree, and then a proper tree for those. Combos of other skills that come close get their own gems and tree too. Returns the combos and the plan if that is better, or None."""
     best=total(p,a.weight)+.01; got=None; D=O+'/rival'; os.makedirs(D,exist_ok=True); start=','.join([str(n['id']) for n in p['take']]+['-%d'%n['id'] for n in p['refund']]); have=[n for n in R['want'] if n in R['sup'] or n in R['have']]
-    S=Search(CALCS,IN=O+'/next.xml',POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear,FREE=1,FLOOR=.3); _,loose=S.best(a.points,a.refund,4,start=start); S.done(loose,D+'/loose').result(); S.close(); boss,pack=pick(D+'/loose.xml',a.combo,a.clear,None,have,SUP=None)
+    S=Search(CALCS,IN=O+'/next.xml',POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear,FREE=1,FLOOR=.3); _,loose=S.best(a.points,a.refund,10,start=start); S.done(loose,D+'/loose').result(); S.close(); boss,pack=pick(D+'/loose.xml',a.combo,a.clear,None,have,SUP=None)
     todo=[(boss[0],pack[0])]; key=lambda x:[sorted(names(c)) for c in x]; seen=[key((a.combo,a.clear))]
     for v,kind,c in R['close']:
         now=(c,a.clear) if kind=='boss' else (a.combo,c)
@@ -125,13 +125,13 @@ def ahead(IN,a,O,p,plan,S):
     start=plan if p['refund'] else ''
     try: old=[x[3] for x in json.load(open(a.last+'/plan.json',encoding='utf8'))['steps'] if x[0]=='take' and -x[3] not in ids(start)]
     except (TypeError,OSError,ValueError,KeyError,IndexError): old=[]
-    _,far=S.best(a.points+10,len(p['refund']),5,start=start,hold=True,stay=','.join(map(str,sorted(ids(start)|set(old)))) if old else None); new=later(far,start)
+    _,far=S.best(a.points+10,len(p['refund']),10,start=start,hold=True,stay=','.join(map(str,sorted(ids(start)|set(old)))) if old else None); new=later(far,start)
     if not new: return None
     lua('opt.lua',IN=O+'/plan.xml' if start else IN,OUT=O+'/ahead',TAKE=','.join(map(str,sorted(new))),TURN=1,POINTS=a.points+10,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/ahead.json',encoding='utf8'))
     return q if q['legal'] and not q['lost'] and q['take'] else None
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,99),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,12),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,99),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,40),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--auto',action='store_true',help='also work out what to press, on a boss and on packs, and plan the tree for that')
     a.add_argument('--fresh',action='store_true',help='get the character from pathofexile.com first'); a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(ROOT+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
@@ -170,7 +170,7 @@ def main():
         put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'quests':gifts,'steps':every,'busy':after}); buildfile(p,steps,T,O+'/plan.build')
         return O,IN,a,p,steps,each,nxt,C,gaps,walk,find,picture(p,steps,T,O+'/plan.svg')
     if not a.auto: return report(*plan(IN,None,None))
-    src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),11]
+    src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),12]
     def full(R,after,first=()):
         """The whole plan for the combo and the gems in R, which next.xml already has."""
         if a.quest is not None: a.points=max(0,a.quest+R['level']-1-R['used'])
