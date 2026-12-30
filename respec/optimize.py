@@ -3,12 +3,12 @@ python respec/optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--ski
 BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all defence.
 --combo is what you press on a boss, --clear what you press on packs while you walk. --auto works those out, with the skills in --want in them, and the gems, buffs, items, ascendancy and later levels too.
 --fresh gets the character from pathofexile.com first (see connect.py). --quest is how many passive points came from quests, so that the free ones follow from your level."""
-import argparse,hashlib,json,os,sys
+import argparse,copy,hashlib,json,math,os,sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gains,gearlist,gemlist,keys,trade
-from ask import ascend,better,buffs,grow,missing,names,packed,pick,priority,rewards,shopping,supports,worth
+from ask import ascend,better,buffs,grow,missing,names,packed,packs,pick,priority,rewards,shopping,supports,worth
 from calc import ROOT,lua,read,warm
 from report import report
 from search import Search,ids
@@ -93,6 +93,16 @@ def seek(IN,a,O,free,first=()):
         for e in('.xml','.json'):
             if os.path.exists(x+e): os.remove(x+e)
     return p,plan,S
+def total(p,w):
+    """How good the finished plan is by itself, to compare plans for different combos of the same character."""
+    q=p['after']; return w*sum(x['weight']*math.log(max(x['after'],1e-9)) for x in p['skills'])+(1-w)*(math.log(q['ehp'])+math.log(q['hit']))/2-.003*len(p['refund'])
+def rival(IN,a,O,R,p):
+    """Two pack combos can clear equally fast, while one of them needs passives that keep you from a much better tree. So those with the same gems get a tree as well. Returns a better one, or None."""
+    all=packs(IN,R['want']); near=[c for v,c in all if v>all[0][0]*.95 and c!=a.clear and set(names(c))<=set(names(a.combo,a.clear))][:2]; best=total(p,a.weight)+.01; got=None
+    for c in near:
+        b=copy.copy(a); b.clear=c; os.makedirs(O+'/rival',exist_ok=True); q,_,S=seek(IN,b,O+'/rival',True); S.close()
+        if total(q,a.weight)>best: best,got=total(q,a.weight),c
+    return got
 def ahead(IN,a,O,p,plan,S):
     """The free points and the ones of the next levels as one plan, so that a big passive a few steps away is seen. With refunds in the plan it starts after those. None if there is nothing to take. What the last plan said stays, unless something is clearly better."""
     start=plan if p['refund'] else ''
@@ -155,8 +165,11 @@ def main():
     if Q:
         try: A=grow(src,O+'/next.xml',**Q['k']); Q.update(level=A['level'],used=A['used']); got=full(Q,'Next: is another combo better?') if A['who']==Q['who'] else None
         except SystemExit: pass # it does not fit this character any more
-    R=kept(O,'road',key,lambda:road(src,a,O,*((lambda **k:None,(Q['boss'],Q['pack'])) if got else (put,))))
-    if not got or any(Q[k]!=R[k] for k in('k','boss','pack')): open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,'')
+    R=kept(O,'road',key,lambda:road(src,a,O,*((lambda **k:None,(Q['boss'],Q['pack'])) if got else (put,)))); ask='' if R.get('tested') else 'Next: is another combo better?'
+    if not got or any(Q[k]!=R[k] for k in('k','boss','pack')): open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,ask)
+    if ask:
+        other=rival(O+'/next.xml',a,O,R,got[3]); R.update(tested=True,pack=other or R['pack']); json.dump(R,open(keep(O,'road',key),'w',encoding='utf8'))
+        if other: got=full(R,'')
     # the first time this takes a minute, and nothing above waits for it
     aim=goal(want,R); put(busy='' if os.path.isfile(keep(O,'late',aim)) else 'Next: a look at level %d'%LATE); q=kept(O,'late',aim,lambda:late(src,O,want,a.weight,aim[1])); C=got[7]
     C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Ascendancy by then',', then '.join(d['name'].replace('Target: ','') for d in q['asc'])]] if q.get('asc') else [])+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put(coach=C,busy='')

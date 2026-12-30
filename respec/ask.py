@@ -20,6 +20,10 @@ def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,**k):
     jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]+[(t,kind,-1) for t,kind in zip(was or (),('boss','pack')) if t]
     with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
     return tuple(max((g for j,g in got if j[1]==kind),key=lambda g,old=[g for j,g in got if j[1]==kind and j[2]<0]:g[2]*(1.02 if g in old else 1)) for kind in('boss','pack'))
+def packs(IN,want,n=4):
+    """The pack combos that several searches of this build end on, best first, each with its score."""
+    def one(i): t=lua('combos.lua',IN=IN,KIND='pack',WITH='|'.join(want),PART=i,OF=n,CAP=8); m=re.search(r'^COMBO\|(.*?)\|',t,re.M); return m and (float(re.search(r'^RANK\|(.*?)\s*$',t,re.M)[1]),m[1])
+    with ThreadPoolExecutor(n) as ex: return sorted({x for x in ex.map(one,range(n)) if x},reverse=True)
 def grow(IN,OUT,**k):
     """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
     t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
