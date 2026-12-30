@@ -2,10 +2,10 @@
 import html,json,math
 from calc import ROOT
 def order(p):
-    """Click order where the tree stays connected and points never run out."""
+    """Click order where the tree stays connected and points never run out: first everything to refund, then everything to take. Only a passive that others still hang on has to wait for their new way."""
     if p['take'] and not p['refund'] and all(n.get('turn') for n in p['take']): return [('take',n) for n in sorted(p['take'],key=lambda n:n['turn'])] # already worked out with real scores
     L={n['id']:n['links'] for k in('orig','take') for n in p[k]}; mode={n['id']:n['mode'] for n in p['final']}; S=set(p['starts'])
-    cur={n['id'] for n in p['orig']}; take={n['id']:n for n in p['take']}; ref={n['id']:n for n in p['refund']}
+    cur={n['id'] for n in p['orig']}
     need={n['id']:n.get('needs') or [] for k in('orig','take') for n in p[k]}; adj={}
     for a,l in L.items():
         for b in l: adj.setdefault(a,set()).add(b); adj.setdefault(b,set()).add(a)
@@ -18,19 +18,22 @@ def order(p):
             for b in [b for b in wait if all(x in v for x in need.get(b,()))]: wait.discard(b); v.add(b); q.append(b)
         return v-S
     assert seen(cur)==cur,'start tree not connected'
-    pts,steps,lent,kept=p['points'],[],{},{n['id']:n for n in p['orig'] if n['id'] not in ref and not mode.get(n['id'])}
-    while take or ref or lent:
-        if not take and not ref: take,lent=lent,{}
-        c=[i for i in take if i in seen(cur|{i})] if pts>0 else []
-        if c:
-            i=max(c,key=lambda i:take[i]['val']); steps.append(('take',take.pop(i))); cur.add(i); pts-=1; continue
-        c=[i for i in ref if seen(cur-{i})==cur-{i}]
-        if not c: # swaps that depend on each other: borrow a point from a kept branch tip, retake it at the end
-            c=[i for i in kept if i in cur and seen(cur-{i})==cur-{i} and not any(i in L[t] or t in L[i] for t in take)]
-            assert c,'no legal click order'
-            i=min(c,key=lambda i:kept[i]['val']); lent[i]=kept[i]; steps.append(('refund',{**kept[i],'name':kept[i]['name']+' (borrowed, you retake it at the end)'})); cur.discard(i); pts+=1; continue
-        i=min(c,key=lambda i:ref[i]['val']); steps.append(('refund',ref.pop(i))); cur.discard(i); pts+=1
-    want={f['id'] for f in p['final']}; assert seen(cur)==cur and cur<=want and all(n['id'] in cur for n in p['take']) and not any(n['id'] in cur for n in p['refund']),'plan does not reach its target'; return steps
+    def way(early):
+        """early: refunds first. Without it a refund only comes when a point is needed, which sometimes gets by with fewer borrowed points."""
+        cur={n['id'] for n in p['orig']}; take={n['id']:n for n in p['take']}; ref={n['id']:n for n in p['refund']}; pts,steps,lent,last=p['points'],[],{},None
+        kept={n['id']:n for n in p['orig'] if n['id'] not in ref and not mode.get(n['id'])}
+        while take or ref or lent:
+            if not take and not ref: take,lent=lent,{}
+            can=[i for i in take if i in seen(cur|{i})] if pts>0 else []; off=[i for i in ref if seen(cur-{i})==cur-{i}]; near=lambda i:i in adj.get(last,()) # the neighbour of the last one next, so nobody has to jump around the tree
+            if off and (not can or early and (not steps or steps[-1][0]=='refund')): last=min(off,key=lambda i:(not near(i),ref[i]['val'])); steps.append(('refund',ref.pop(last)))
+            elif can: last=max(can,key=lambda i:(near(i),take[i]['val'])); steps.append(('take',take.pop(last))); cur.add(last); pts-=1; continue
+            else: # swaps that depend on each other: borrow a point from a kept branch tip, retake it at the end
+                c=[i for i in kept if i in cur and seen(cur-{i})==cur-{i} and not any(i in L[t] or t in L[i] for t in take)]
+                assert c,'no legal click order'
+                last=min(c,key=lambda i:kept[i]['val']); lent[last]=kept[last]; steps.append(('refund',{**kept[last],'name':kept[last]['name']+' (borrowed, you retake it at the end)'}))
+            cur.discard(last); pts+=1
+        want={f['id'] for f in p['final']}; assert seen(cur)==cur and cur<=want and all(n['id'] in cur for n in p['take']) and not any(n['id'] in cur for n in p['refund']),'plan does not reach its target'; return steps
+    return min(way(True),way(False),key=len)
 def tree(*who):
     """The passive tree as one character sees it. Classes that share a start have other passives in the same spots, so name the class and ascendancy."""
     T=json.load(open(ROOT+'/pob/src/TreeData/1_0/tree.json',encoding='utf8'))
