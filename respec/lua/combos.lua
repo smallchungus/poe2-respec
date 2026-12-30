@@ -29,7 +29,8 @@ local MANY=math.max(PACK and 3 or 4,#base.parts) local WIDE,LONG=math.max(PACK a
 local function key(set) local t={} for n in pairs(set) do t[#t+1]=n end table.sort(t) return table.concat(t,", ") end
 -- best order and counts for one set of skills. quick: only score a few obvious orders, these ones included
 local function climb(set,from,quick) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) if memo[k] and not from then return memo[k] end local r=from and memo[k] or {d=0,o=-1e9,set=set} if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} for i,p in ipairs(s.parts) do at[p.name]=i end
-  local function try(b) evals=evals+1 if USES then s.tally=nil end for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
+  local TRIED={} local try local function see1(b) local k={} for i,x in ipairs(b) do k[i]=x[1]..x[2] end k=table.concat(k,",") local r=TRIED[k] if not r then r={try(b)} TRIED[k]=r end return r[1],r[2],r[3] end -- many changes lead to the same presses
+  function try(b) evals=evals+1 if USES then s.tally=nil end for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
     for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 end end
     for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
     if PACK then local d=rate(s,get) return d*cost-now*(.004*uses+.01*#b+.03*#s.parts),d,true end -- a pack is over in seconds: simple wins
@@ -41,8 +42,8 @@ local function climb(set,from,quick) local cost=1 for n in pairs(set) do if EXTR
   local first={} for _,x in ipairs(START) do if x[1]==0 or set[x[1]] then first[#first+1]=x end end for n in pairs(set) do local has for _,x in ipairs(first) do has=has or x[1]==n end if not has then table.insert(first,1,{n,1}) end end
   local kinds={} for n in pairs(set) do kinds[#kinds+1]=n end table.sort(kinds) if DODGE then kinds[#kinds+1]=0 end local flat={} for i,n in ipairs(kinds) do flat[i]={n,1} end
   local more={} for i,n in ipairs(kinds) do more[i]={n,2} end local starts={tidy(first),flat,more} if from then local t={} for _,x in ipairs(from) do if x[1]==0 or set[x[1]] then t[#t+1]={x[1],x[2]} end end starts={tidy(t)} end for _,x in ipairs(quick or {}) do starts[#starts+1]=tidy(x) end
-  for _,b in ipairs(starts) do local o,d,good=try(b)
-    while not quick do local bb,bo,bd,bg=nil,o+1e-6 local function see(c) c=tidy(c) local o,d,g=try(c) if o>bo then bb,bo,bd,bg=c,o,d,g end end
+  for _,b in ipairs(starts) do local o,d,good=see1(b)
+    while not quick do local bb,bo,bd,bg=nil,o+1e-6 local function see(c) c=tidy(c) local o,d,g=see1(c) if o>bo then bb,bo,bd,bg=c,o,d,g end end
       local function with(f) local c={} for i,x in ipairs(b) do c[i]=x end f(c) see(c) end
       for i,x in ipairs(b) do for _,n in ipairs{-2,-1,1,2} do with(function(c) c[i]={x[1],x[2]+n} end) end
         for j=1,#b do if j~=i then with(function(c) table.remove(c,i) table.insert(c,j,x) end) with(function(c) c[i]={x[1],x[2]-1} c[j]={b[j][1],b[j][2]+1} end) end end end

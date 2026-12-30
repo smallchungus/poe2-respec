@@ -67,7 +67,7 @@ function look() local C=build.calcsTab C.mainEnv=C.calcs.initEnv(build,"MAIN") C
 -- Path of Building works out every skill you have for every number, and all of your other weapon set if a skill uses that. few() leaves out the ones that cannot change the chosen skill:
 -- not always on, and with nothing that reaches other skills, or with that switched off. Takes half the time. What it cannot tell is how many attributes your gems need
 function lasting(g) for _,k in ipairs(g.displaySkillList or {}) do if k.skillTypes[SkillType.Persistent] or k.skillTypes[SkillType.HasReservation] then return true end end end
-local function apart(g) if not g.displaySkillList or lasting(g) then return false end for _,x in ipairs(g.gemList) do if x.enableGlobal1 or x.enableGlobal2 then for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then return false end end end end return true end
+function apart(g) if not g.displaySkillList or lasting(g) then return false end for _,x in ipairs(g.gemList) do if x.enableGlobal1 or x.enableGlobal2 then for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then return false end end end end return true end
 local function few(f,...) local main,off=G[build.mainSocketGroup],{} if main and not main.source and not lasting(main) then for _,g in ipairs(G) do if g~=main and g.enabled and apart(g) then off[g]=g.displaySkillList g.enabled=false end end end
   local ok,o=pcall(f,...) for g,l in pairs(off) do g.enabled=true g.displaySkillList=l end if not ok then error(o,0) end return o end
 function fresh() wipeGlobalCache() CF=CF or build.calcsTab:GetMiscCalculator() end
@@ -393,7 +393,7 @@ function cares() look() local c,e={},build.calcsTab.mainEnv local function see(m
   for _,k in ipairs(e.player.activeSkillList) do for _,l in ipairs{k.baseSkillModList,k.skillModList} do for _,m in ipairs(l) do see(m) end end end return c end
 -- The tree and the items stay as they are then too, so each skill has a calculator that keeps those
 local SAMETREE,quick={nodeAlloc=true,requirementsItems=true,skipEHP=true},{}
-local function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
+function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
 function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end
   local t={} for k in pairs(ON) do if not CARE or CARE[k] then t[#t+1]=k end end table.sort(t) t[#t+1]=SHARDS t[#t+1]=TALLY[1] t[#t+1]=TALLY[2] for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
   t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or again(g,a) return MEMO[k] end
