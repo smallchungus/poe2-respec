@@ -25,7 +25,7 @@ def read(src,out):
 def free():
     """Memory that no program is using, in GB."""
     m=(ctypes.c_uint64*8)(); m[0]=64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return m[2]/2**30
-CALCS=max(2,min(8,(os.cpu_count() or 4)//2,int(free()/.7))) # how many calculators work together. Each takes up to 0.7 GB, and the game needs its memory too
+CALCS=max(2,min(8,max(3,(os.cpu_count() or 4)//2),int(free()/.7))) # how many calculators work together. Each takes up to 0.7 GB, and the game needs its memory too
 IDLE=[]; ALL=set(); BUSY=threading.Semaphore(CALCS+2)
 def start(): p=subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=0x4000); ALL.add(p); return p
 def warm(n):

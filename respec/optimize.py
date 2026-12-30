@@ -97,13 +97,15 @@ def seek(IN,a,O,free,first=()):
 def total(p,w):
     """How good the finished plan is by itself, to compare plans for different combos of the same character."""
     q=p['after']; return w*sum(x['weight']*math.log(max(x['after'],1e-9)) for x in p['skills'])+(1-w)*(math.log(q['ehp'])+math.log(q['hit']))/2-.0003*len(p['refund'])
-def presses(IN,a,O,have):
+def presses(IN,a,O):
     """How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So first comes a tree that may cost one of the combos a lot, and then the best presses on that tree. Returns those and the tree."""
     D=O+'/rival'; os.makedirs(D,exist_ok=True); S=Search(CALCS,IN=IN,POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear,FREE=1,FLOOR=.3); _,loose=S.best(a.points,a.refund,10); S.done(loose,D+'/loose').result(); S.close()
-    boss,pack=pick(D+'/loose.xml',a.combo,a.clear,None,have,SUP=None); return boss[0],pack[0],loose
+    boss,pack=pick(D+'/loose.xml',a.combo,a.clear,SAME=1); return boss[0],pack[0],loose
 def rival(src,a,O,R,p,most=2):
     """Combos of other skills that come close, and the other presses for the same ones, get their own gems and tree too. Returns the combos and the plan if that is better, or None."""
     best=total(p,a.weight)+.01; got=None; D=O+'/rival'; start=','.join([str(n['id']) for n in p['take']]+['-%d'%n['id'] for n in p['refund']]); todo=list(R['also']); key=lambda x:[sorted(names(c)) for c in x]; seen=[key((a.combo,a.clear))]
+    boss,pack=pick(D+'/loose.xml',a.combo,a.clear,None,[n for n in R['want'] if n in R['sup'] or n in R['have']],SUP=None) # the tree can also make other skills better
+    if key((boss[0],pack[0])) not in seen: seen.append(key((boss[0],pack[0]))); todo.append((boss[0],pack[0]))
     for v,kind,c in R['close']:
         now=(c,a.clear) if kind=='boss' else (a.combo,c)
         if v>.75 and key(now) not in seen and len(todo)<len(R['also'])+most: seen.append(key(now)); todo.append(now)
@@ -178,8 +180,7 @@ def main():
         a.combo,a.clear=R['boss'],R['pack']; C=dict(gems=gemlist(R,R['level'],league))
         put(**{**R['shown'],'level':R['level'],'ask':dict(points=a.points,limit=a.refund,gem=a.gem,quest=R['used']+a.points-R['level']+1),'press':dict(boss=a.combo,pack=a.clear),'worth':R['score'],'mana':R['mana'],'coach':C,'steps':shown.get('steps') or [],'busy':'Next: your passive tree'})
         if after: # not tested yet
-            was=[a.combo,a.clear]; *new,R['loose']=presses(O+'/next.xml',a,O,[n for n in want if n in R['sup'] or n in R['have']]); same=set(names(*new))<=set(names(*was)); R['also']=[was if same else new]
-            if same: R['boss'],R['pack']=a.combo,a.clear=new; put(press=dict(boss=a.combo,pack=a.clear))
+            R['also']=[[a.combo,a.clear]]; a.combo,a.clear,R['loose']=presses(O+'/next.xml',a,O); R.update(boss=a.combo,pack=a.clear); put(press=dict(boss=a.combo,pack=a.clear))
         json.dump(R,open(O+'/road.json','w',encoding='utf8')); return plan(O+'/next.xml',R,C,after,first)
     # When something changed since the last plan, like a level or a ring, its combo is most likely still the best one. So that comes first, and then the long look at every combo.
     new=not os.path.isfile(keep(O,'road',key)); Q=earlier(a.last,want,a.gem) if new else None; got=None

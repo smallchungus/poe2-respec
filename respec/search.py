@@ -8,7 +8,7 @@ import calc
 class Search:
     known=rows='' # the passives that did something in this run, and what they did in the last full look, or for the last plan
     def __init__(s,n,**env):
-        calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rounds=0; s.seen=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
+        calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rounds=0; s.seen=s.part=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
         def start(i): calc.tell(s.P[i],'opt.lua',dict(env,SERVE=1)); return s.answer(i)
         s.up=[s.ex.submit(start,i) for i in range(n)]
     def answer(s,i):
@@ -18,7 +18,8 @@ class Search:
     def all(s,f): return list(s.ex.map(lambda i:s.ask(i,*f(i)),range(len(s.P))))
     def values(s,plan,only=''):
         """What each passive does, seen from this plan. only: just these, the others keep what they had."""
-        n=len(s.P); rows=';'.join(x[0] for x in s.all(lambda i:('VALUE',plan,i,n,Search.known,only)) if x[0]); Search.known=','.join({*Search.known.split(','),*(r.split(':')[0][1:] for r in rows.split(';'))}-{''})
+        n=len(s.P); had=s.part if not only and s.seen==plan and s.part else ('','') # some just got their value
+        rows=';'.join(filter(None,[had[1],*(x[0] for x in s.all(lambda i:('VALUE',plan,i,n,Search.known,only,had[0])))])); s.part=(only,rows) if only else None; Search.known=','.join({*Search.known.split(','),*(r.split(':')[0][1:] for r in rows.split(';'))}-{''})
         if not only: Search.rows=rows
         s.use(plan,rows,only)
     def use(s,plan,rows,only=''): s.all(lambda i:('SET',plan,rows,only)); s.seen=plan; s.sure=not only
