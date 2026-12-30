@@ -388,7 +388,7 @@ function cares() look() local c,e={},build.calcsTab.mainEnv local function see(m
   for _,k in ipairs(e.player.activeSkillList) do for _,l in ipairs{k.baseSkillModList,k.skillModList} do for _,m in ipairs(l) do see(m) end end end return c end
 -- The tree and the items stay as they are then too, so each skill has a calculator that keeps those
 local SAMETREE,quick={nodeAlloc=true,requirementsItems=true,skipEHP=true},{}
-local function again(g,a) local k=g+(a>=1e6 and 1e3 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
+local function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
 function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end
   local t={} for k in pairs(ON) do if not CARE or CARE[k] then t[#t+1]=k end end table.sort(t) t[#t+1]=SHARDS t[#t+1]=TALLY[1] t[#t+1]=TALLY[2] for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
   t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or again(g,a) return MEMO[k] end
