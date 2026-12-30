@@ -33,11 +33,11 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Some skills can be used while walking, like Cobra Lash or traps. Type those in place of the dodge, for example `Dagger Stab x4, Cobra Lash x4`.
 - Impale counts here. Skills that Impale put them in, other attacks take them out. A stored Impale is 30% of the physical hit before armour, times magnitude. Path of Building does not have this yet, so it is our own estimate. What an attack takes out is added to its hit, so the Poison of that hit grows too.
 - Poison is followed stack by stack. Only the strongest ones deal damage, one by default and two with Viper Strike and two weapons. Necrotic Poison has no limit. Viper's Bite turns regular Poison into Necrotic Poison and calls a serpent if enough damage is left in it, so it needs new Poison before every bite. Cobra Lash turns it too, at its own strength, and on packs it copies it to everyone it chains to.
-- Burns and freezes get popped. Concussive Trap uses up an Ignite for a fire projectile (one of the three is assumed to hit) and a Freeze for an Icy Blast. The order you type matters: put it after the skill that ignites. A popped burn stops burning, so popping is not always better.
+- Burns and freezes get popped. Concussive Trap uses up an Ignite for a fire projectile (one of the three is assumed to hit) and a Freeze for an Icy Blast. The order you type matters: put it after the skill that ignites. A popped burn stops burning, so popping is not always better. An Icy Blast always lands while the buffs that the Freeze started are up (Freezing Mark, Ice Bite, Intimidate), so it gets them in full.
 - Stealth counts. Type `Shroud, Dagger Stab x4` and the first stab is an Ambush: 2% more damage per Darkness, lucky with an Engraved Knife, both weapons hit if the skill says so, and a Shade repeats it for half. Traps, Marks and Ethereal Knives keep you hidden, anything else ends it. Knives thrown while hidden leave Spectral Impales, which come out first and explode for 60%. Viper Strike out of Stealth gives your next melee attacks a Virulent Burst. A stab out of Stealth is taken to fail 4 times in 10, because the enemy moved or saw you, which is a guess. So a combo that also works without it wins over one that only looks good on paper. Cooldowns stand still while hidden, but every trap gets one use back.
 - Impales taken out of a poisoned enemy explode for 20% of their damage again, for the share of time it is poisoned, and leave a wound that makes Poison stronger. Freezing Trap's Ice Fragments count, one per trap that takes an Impale.
 - "Increased Damage if your Hits have Extracted Impale" or "if you've inflicted a Damaging Ailment" count when your combo does that. The bonuses that start with a Freeze (Freezing Mark, Ice Bite, Intimidate) count for the share of time they last.
-- Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
+- Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times, which a recording of a boss fight confirms. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
 - Pestilent Volley leaves a gas cloud if the enemy is Poisoned, and a Detonator such as Fire Trap sets it off. On a boss, 4 of the 6 knives are assumed to hit and leave one cloud, which is a guess: the game does not say. The same goes for the knives of Whirling Blades and Ethereal Knives (4 hit a boss, 8 out of Stealth).
 - Trap weapons that grant Release Toxins count. When a trap goes off it leaves a gas cloud that poisons, and a Detonator such as Fire Trap blows it up.
 - Whispers of the Damned makes your next attacks stronger, one attack per 10 monster power. A boss is worth two.
@@ -72,7 +72,13 @@ There are many ways skills work together, so nothing here relies on one person r
 
 - **Every passive of the tree.** `check_tree.lua` puts each of the about 2,460 different passive lines on the build, one at a time. None may break the score, and more damage or attack speed may never lower the damage.
 
-After a change, run `python test_math.py`. It runs all of this side by side, in about a minute and a half. Give it a build of your own as well, like `python test_math.py myplan/next.xml`. What none of it can find is a rule that the game's text gets wrong: for that, compare a number with the game.
+After a change, run `python test_math.py`. It runs all of this side by side, in about a minute and a half. Give it a build of your own as well, like `python test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game:
+
+```
+python damage.py recording.mp4
+```
+
+The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. `--out hits.json` writes every single hit. It needs ffmpeg, and it has only been tried on recordings of 1920 by 1080. It cannot tell which skill a hit came from. `python test_damage.py` checks it.
 
 ## Overlay for playing
 
@@ -149,7 +155,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - The places of quest rewards come from player guides for 1.0, not from the game's files. What they give does come from the game's files.
 - The log cannot tell characters apart when you get a quest point. If you play two at the same time, set your free points by hand.
 
-Check: `python test_optimize.py`, `python test_math.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
+Check: `python test_optimize.py`, `python test_math.py`, `python test_damage.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
 
 ## Credits
 
