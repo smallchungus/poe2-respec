@@ -1,6 +1,7 @@
 -- Three questions about what you have next to your combos. env: IN build, COMBO, CLEAR, W, NEW, GEM and SUP as in dress.lua, PART n of OF
 -- 1. What to spend Spirit on. Your own buffs are switched off first, so they have to earn their place like any other. Prints FREE|Spirit without them, and
---    BUFF|name|gem level it needs|Spirit|score|boss gain|pack gain|life gain|your level or 0|level it is judged at. OWN|name|level|boss|pack|life is one of yours as it is now. One that moves no number is not listed: this tool cannot judge it.
+--    BUFF|name|gem level it needs|Spirit|score|boss gain|pack gain|life gain|your level or 0|level it is judged at. OWN|name|level|boss|pack|life is one of yours as it is now. One that moves no number is not listed: this tool cannot judge it. One may cost up to 30 Spirit more than you have, since the campaign gives that much at a time.
+-- ponytail: supports on a buff are not tried. Of all that fit a buff and drop in the campaign, none changed a number, and most cost 10 to 40 Spirit
 -- 2. With ASC, the ascendancy points you can have in the end (8): ASC|big passive|points|what you take, in order|score|boss gain|pack gain|life gain|lines that are not in the math. The first one is the best next step, and so on.
 -- 3. With ORDER, which gem to get first. FINAL is the supports you should end up with, like SUP. UP levels, like "Skill=8|Skill=7". ADD new buffs, and OFF the ones that go when those come. Prints STEP|skill|sup, up or on|what|boss gain|pack gain|life gain, best next one first.
 dofile((LIB:gsub('lib.lua','core.lua')))
@@ -41,4 +42,4 @@ local list={} for id,d in pairs(data.gems) do if (d.Tier or 0)>=1 and always(d.g
 for n,x in ipairs(list) do if n%of==part then local d,g=x[3],own[x[1]] local was=g and num(g.gemList[1].was or g.gemList[1].level) or 0 local lv=math.max(was,gemtop(d,GEM,LV)) if d.Tier<=lv then
     local function row(k) local ok,r=pcall(measure) if not ok then return end local v=gain(r,B) local a,b,c=r[1]/B[1]-1,r[2]/B[2]-1,r[3]/B[3]-1 if k then print(string.format("OWN|%s|%d|%.4f|%.4f|%.4f",d.name,was,a,b,c)) else return v,a,b,c end end
     if g then g.enabled=true g.gemList[1].level=was with() row(true) g.gemList[1].level=lv end local left=with(not g and {label="",enabled=true,gemList={gem(d,x[2],lv)}} or nil)
-    if left>=0 and left<FREE then local v,a,b,c=row() if v and v>.005 then print(string.format("BUFF|%s|%d|%d|%.4f|%.4f|%.4f|%.4f|%d|%d",d.name,d.Tier,FREE-left,v,a,b,c,was,lv)) end end if g then g.enabled=false g.gemList[1].level=was end end end end
+    if left>=-30 and left<FREE then local v,a,b,c=row() if v and v>.005 then print(string.format("BUFF|%s|%d|%d|%.4f|%.4f|%.4f|%.4f|%d|%d",d.name,d.Tier,FREE-left,v,a,b,c,was,lv)) end end if g then g.enabled=false g.gemList[1].level=was end end end end

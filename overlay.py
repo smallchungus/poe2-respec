@@ -22,7 +22,7 @@ def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay:
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=False; s.gifts=s.log=None; s.ticks=0
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=False; s.gifts=s.log=s.got=None; s.ticks=0
         w=s.w=tk.Toplevel(root,bg=LINE); w.overrideredirect(True); w.attributes('-topmost',True,'-alpha',.97); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.font=fonts.Font(root,font=('Segoe UI',10))
         f=tk.Frame(w,bg=BG,padx=14,pady=10); f.pack(padx=1,pady=1); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
         s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize now',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
@@ -86,6 +86,7 @@ class Overlay:
         if dry and dry<60: s.say(s.view,'Boss: your mana lasts about %d seconds. Then drink your mana flask.'%dry,9,MIX)
         if wait and wait>=.5: s.say(s.view,'Packs: short on mana by about %.0f second%s a pack. Drink your flask as you go.'%(wait,'' if round(wait)==1 else 's'),9,MIX)
         if any('Shroud' in x and 'Trap' in x for x in s.press.values()): s.say(s.view,'Shroud hides you. Your traps wait until your next hit.',9,DIM)
+        if any("Viper's Bite" in x for x in s.press.values()): s.say(s.view,"The serpent only comes if the enemy has fresh Poison. One Viper Strike feeds one Viper's Bite."+(' Right after a Viper Strike out of Shroud, the next few bites work too.' if any('Shroud' in x and 'Viper Strike' in x for x in s.press.values()) else ''),9,DIM)
         if keys: s.head('KEYS'); s.flow([(k.replace(' mouse',' click')+'   '+n,FG,CARD) for k,n in keys])
         # which skills to build around
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; used=[n for n in names(*s.press.values()) if n in rest]
@@ -121,7 +122,9 @@ class Overlay:
         if small: s.say(s.view,'Hardly matters: '+'. '.join(small)+'.',9,DIM)
         if g.get('buffs'):
             s.head('KEEP THIS BUFF ON')
-            for d in g['buffs']: s.line(d['skill'],d['gain'],bold=True,rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'Uses %d of your %d Spirit. If the game shows free Spirit, it is off: turn it on in the Skills Panel.'%(d['spirit'],d.get('free',d['spirit'])),9,DIM)
+            for d in g['buffs']: s.line(d['skill'],d['gain'],bold=True,rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'Uses %d of your %d Spirit. If the game shows free Spirit, it is off: turn it on in the Skills Panel. Leave its support socket empty: supports for buffs cost more Spirit.'%(d['spirit'],d.get('free',d['spirit'])),9,DIM)
+            m=g.get('more'); r=m and next((r for r in s.rows() if 'Spirit' in s.prize(r)),None)
+            if m: s.line('Next: '+m['skill'],m['gain'],rfg=GOOD,link=m['skill'],pady=(5,0)); s.say(s.view,'Uncut spirit gem, level %d or higher, once you have 30 more Spirit.'%m['level']+(' %s in Act %d gives that.'%(r.where,r.act) if r else ''),9,DIM)
         s.head('SUPPORTS WHEN DONE')
         for d in g['list']: s.line(d['skill'],', '.join(n for n,why in d['sup'] if why!='idle') or 'any',link=d['skill'],pady=(0,2),size=9)
         if g['unused']: s.head('NOT NEEDED NOW'); s.say(s.view,', '.join(g['unused']),9,DIM)
@@ -129,13 +132,14 @@ class Overlay:
             s.head('WORTH GETTING')
             for d in s.coach['buy']: s.line(d['skill'],bold=True,url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
     def gear(s):
-        g=s.coach['gear']; B=g.get('bases') or []
-        if B: s.head('BETTER WEAPON, SAME LINES AS YOURS',first=True)
+        g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
+        if V: s.head('AT A VENDOR',first=True); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V]); s.say(s.view,"Click one, then press Ctrl+V in the vendor's search box. What lights up is worth a look.",9,DIM)
+        if B: s.head('BETTER WEAPON, SAME LINES AS YOURS',first=not V)
         for d in B[:2]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],bold=True,rfg=GOOD,url=d['url'],link=d['name'],pady=0); d['why'] and s.say(s.view,d['why'],9,DIM,pady=(0,4))
         for k,d in enumerate(g['lines'][:3 if B else 4],bool(B)):
-            s.head(d['slot'].upper(),first=not k)
+            s.head(d['slot'].upper(),first=not k and not V)
             for t,v in d['want']: s.line(t,v,rfg=GOOD,size=9,pady=(0,1))
-        if g.get('runes'): s.head('RUNES')
+        if g.get('runes'): s.head('RUNES THAT DROP AT YOUR LEVEL')
         for d in (g.get('runes') or [])[:4 if B else 5]: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
         if g['uniques']: s.head('UNIQUES YOU CAN WEAR')
         for d in g['uniques'][:3 if B else 4]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e0915a',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
@@ -266,7 +270,7 @@ class Overlay:
     def go(s,d):
         s.at=max(0,min(s.at+d,len(s.steps))); s.show()
         if s.out==s.state.get('out'): s.state['step']=s.at; s.save()
-    def copy(s): s.root.clipboard_clear(); s.root.clipboard_append(s.word(s.at)); s.root.update(); s.seq=U.GetClipboardSequenceNumber()
+    def copy(s,t=None): s.root.clipboard_clear(); s.root.clipboard_append(t or s.word(s.at)); s.root.update(); s.seq=U.GetClipboardSequenceNumber()
     def keep(s): s.state.update(x=s.w.winfo_x(),y=s.w.winfo_y()); s.save()
     def close(s):
         s.live=False; s.p.kill()

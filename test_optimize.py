@@ -29,6 +29,14 @@ assert keys(['Fire Trap','Shroud','Lash','Stab','Ice Trap'],{'Fire Trap':'trap',
 r=lambda s,n,d,l,e=0:dict(slot=s,name=n,text='',v=d+l,dmg=d,life=l,empty=e); g=gearlist(dict(lines=[],uniques=[],runes=[r('Boots','Life',0,.1),r('Gloves','Life',0,.1),r('Helmet','Life',0,.1,1),r('Helmet','Small',0,.05,1),r('Weapon 1','Iron',.05,0),r('Weapon 1','Life',0,.1)]),32,None)['runes']
 assert [(x['name'],x['empty'],x['slots']) for x in g]==[('Life',['Helmet'],['Boots','Gloves','Main hand']),('Iron',[],['Main hand'])],g
 b=lambda s,n,v:dict(slot=s,name=n,level=33,v=v,dmg=v,life=0,why='it impales',boss=v,pack=0); shop=dict(lines=[],uniques=[],runes=[],bases=[b('Weapon 1 Swap','Spike Trap',.1),b('Weapon 1 Swap','Bladed Trap',.05),b('Weapon 1','Same',.004)]); k=gearlist(shop,34,'X')['bases']; assert [(x['name'],x['slot'],x['why']) for x in k]==[('Spike Trap','Second weapon set','it impales')] and k[0]['url'].startswith('https://www.pathofexile.com/trade2/'),k # the best of each slot, if it is worth it
+# what lights up at a vendor: good rolls of lines you want, on the kind of weapon you use
+import re
+from optimize import atleast,vendor
+for n in(1,2,7,10,14,42,58,99,100,240): assert [x for x in range(1,1500) if re.search(atleast(n)+' life','%d life'%x)]==list(range(int(str(n)[0])*10**(len(str(n))-1),1500)),n
+l=lambda s,t,v=.05:dict(slot=s,text=t,v=v); V=dict(vendor(dict(kinds=['Dagger','Trap'],bases=[dict(name='Spike Trap',v=.1)],lines=[l('Weapon 2','Adds 10 to 18 Physical Damage'),l('Weapon 1 Swap','Adds 13 to 23 Physical Damage'),l('Weapon 2','97% increased Physical Damage'),l('Boots','+70 to maximum Life'),l('Boots','20% increased Mana Regeneration Rate and 15% increased Light Radius'),l('Helmet','+30 to maximum Mana',.01)])))
+def lit(w,item): return all(any(re.search(p,x,re.I) for x in item.split('\n')) for p in re.findall('"(.*?)"',V[w]))
+W='Item Class: %s\n%s\nPhysical Damage: 12-40\n%s'; assert all(len(v)<=250 for v in V.values()) and [lit('Weapons',W%x) for x in(('Daggers','A','Adds 6 to 12 Physical Damage'),('Daggers','A','Adds 2 to 5 Physical Damage'),('Daggers','A','61% increased Physical Damage'),('Claws','A','Adds 6 to 12 Physical Damage'),('Traps','Spike Trap','+5 to Strength'))]==[True,False,True,False,True],V
+assert lit('Armour and jewellery','+45 to maximum Life') and not lit('Armour and jewellery','+12 to maximum Life\n+80 to maximum Mana'),V
 from optimize import lines,moved
 m=moved('1|1|1|1|10|11|Mana back a second=10=12;Mana=100=105|'.split('|'),'x','y'); assert list(lines('5% increased maximum Mana / +5 to Strength',m))==[('5% increased maximum Mana','100 \u2192 105'),('+5 to Strength','')]
 import connect

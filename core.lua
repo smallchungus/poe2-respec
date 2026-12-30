@@ -139,7 +139,7 @@ function turn(v,now,k,d,dur) local sum,t=0,{} for i=#v,1,-1 do local x=v[i] if n
 -- With SHOT set, a combo is scored by what it does once, from a full start, within that many seconds: burst instead of damage per second.
 SHOT=tonumber(env("SHOT"))
 -- Impales wait on the enemy, at most 20, and an Attack that takes one out adds its stored damage to the hit. Poison is a share of the hit, so it grows with it.
-local function walk(s,B) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,shade,dark,lit,hidden=s.parts,{},0,-1,0,false,0,0,0,0 local cap=RULE.darkmax+(B.dark or 0) local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0
+local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,shade,dark,lit,hidden=s.parts,{},0,-1,0,false,0,0,0,0 local cap=RULE.darkmax+(B.dark or 0) local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0
   local v,emp,nova,near,A,Z,W={},0,nil,0,{0,0},{0,0},{got=0,pop=0,imp=0,venom=0,sick=0,haz=0} local pulls,nth,full={},0,RULE.impales+(B.impales or 0) -- A: Impales on the enemy and what one stores, Z: Spectral ones
   for i,p in ipairs(P) do p.amb,p.ambx,p.pops,p.got,p.sum,p.snakes,p.novad=0,0,0,0,0,0,0 p.max=p.uses+(p.trap and B.trapuse or 0)+(B.use or 0) c[i]=p.cool>0 and p.max or 1 end local eclipse=-1
   local function pass(dt) lit=lit+on*pow*math.max(0,math.min(now+dt,til)-now) if hid then hidden=hidden+dt end local d=bane(v,now,dt) W.venom=W.venom+d now=now+dt if til<=now then on=0 pow=0 end
@@ -158,6 +158,7 @@ local function walk(s,B) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on
       local up,hits,quiet=1,p.h,(hid or dim) and p.quiet local out=(hid or dim) and not (p.stealth or p.trap or p.ismark or p.quiet) if out then hid=false end pass(p.t/p.n) -- Stealth ends when you start the skill
       -- the game says a trap gets a use back when you enter Stealth. ponytail: Shroud again while hidden only leaves another Shade, no use and no Darkness, since the text does not say
       if p.stealth then local first=not hid if first then nth=0 end hid,shade,dark=true,math.min(RULE.shades+(B.shades or 0),shade+1),math.min(cap,dark+(first and p.dark or 0)) for k,q in ipairs(P) do if q.trap and first then c[k]=math.min(q.max,c[k]+1) end end
+      elseif out and slip and not dim then out,dark,shade=false,0,0 -- the opener did not come off: a normal hit
       elseif out then if p.attack and not p.later then local x=(1+dark*RULE.darkness)*(1+(p.melee and shade*RULE.echo*p.shader or 0)) up=(p.ambr or 1)*x p.amb=p.amb+1 p.ambx=p.ambx+x if p.less~=1 then hits=hits*2 up=up*p.less/2 end if not dim then dark=0 end end if not dim then shade=0 end end
       if p.emp then emp=p.emp elseif emp>0 and p.empr then emp=emp-1 up=up*p.empr end
       -- Release Toxins, a skill some Trap weapons come with: a gas cloud just before a Trap goes off, so a Fire Trap sets off its own
@@ -208,6 +209,8 @@ local function loop(s,get,ov) local B=s.B or impbonus(ov) local gap=s.gap or 0 l
     if SNAKE[p.id] then local y=get(p.g,p.a+100*SNAKE[p.id],false) local q={h=2*p.hands,takes=p.takes,d=2*one(y)} s.most=math.max(s.most,venom(q,y)<100 and venom(q,y) or 1) q.kind="necrotic" p.snake=q end end
   if s.tox then local x,o={},get(s.tox.g,s.tox.a,false) venom(x,o) x.cool,x.time,x.blast=num(o.Cooldown),num(o.Duration)>0 and o.Duration or 4,one(get(s.tox.g,s.tox.a+100*CLOUD.ReleaseToxinsPlayer,false)) s.tox.x=x end
   local T,lit,hidden,W=walk(s,B)
+  if s.stealth and RULE.slip>0 then local K,was={"amb","ambx","pops","got","sum","snakes","novad"},{} for i,p in ipairs(s.parts) do was[i]={} for _,k in ipairs(K) do was[i][k]=p[k] end end local a,b,t,l,h,w=s.booms,s.toxes,T,lit,hidden,W
+    local function mix(x,y) return x*(1-RULE.slip)+y*RULE.slip end T,lit,hidden,W=walk(s,B,true) T,lit,hidden,s.booms,s.toxes=mix(t,T),mix(l,lit),mix(h,hidden),mix(a,s.booms),mix(b,s.toxes) for i,p in ipairs(s.parts) do for _,k in ipairs(K) do p[k]=mix(was[i][k],p[k]) end end for k in pairs(W) do W[k]=mix(w[k],W[k]) end end
   for _,p in ipairs(s.parts) do p.use=p.hit*p.sum+(p.snake and p.snakes*p.snake.d or 0)+p.novad if p.amb>0 then p.boost=p.ambr*p.less*p.ambx/p.amb end end
   -- ponytail: bleeding and other stacks are cut by the share of time spent dodging. Too harsh for long bleeds, model durations if that matters.
   dot=dot*(1-gap/T)

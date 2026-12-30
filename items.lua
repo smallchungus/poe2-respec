@@ -1,22 +1,25 @@
--- Which lines, runes and uniques to look for on each piece of gear. Every line that could roll at your level, and every rune you can use, is added to what you wear, one at a time. env: IN, COMBO, CLEAR, W, SHARD n of OF
+-- Which lines, runes and uniques to look for on each piece of gear. Every line that could roll at your level, and every rune that drops at it, is added to what you wear, one at a time. env: IN, COMBO, CLEAR, W, SHARD n of OF
 dofile((LIB:gsub('lib.lua','core.lua')))
 local W,IT,LV=tonumber(os.getenv("W") or "") or .5,build.itemsTab,build.characterLevel local sh,of=tonumber(os.getenv("SHARD") or 0),tonumber(os.getenv("OF") or 1)
 local function ln(a,b) return math.log(math.max(a,1e-9)/math.max(b,1e-9)) end
 local function measure(ov) local r={d={}} for i,s in ipairs(SKILLS) do local d,o=skilldmg(s,function(g,a,skip) pickskill(g,a) return CF(ov,false,nil,skip) end,i>1,ov) r.d[i]=d r.o=r.o or o end
   local o=r.o r.ehp,r.hit=safe(o,SKILLS[1]) return r end
+-- The level from which each common rune drops, as the game's own item list has it (repoe-fork.github.io/poe2). That is well above the level you may use it at.
+-- ponytail: named runes, idols and soul cores are left out, since nobody can count on finding one. If you own one, the item check knows it.
+local DROPS={} for kinds,from in pairs{["Adept Charging Desert Glacial Iron Resolve Robust Storm Tempered Ward"]={5,31,52,65},["Body Mind"]={11,37,57,65},["Stone Vision"]={16,41,59,65},["Inspiration Rebirth"]={21,45,62,65}} do for k in kinds:gmatch("%a+") do for i,t in ipairs{"Lesser ","","Greater ","Perfect "} do DROPS[t..k.." Rune"]=from[i] end end end
 IT:UpdateSockets() local names={} for name,slot in pairs(IT.slots) do local it=IT.items[slot.selItemId] if it and it.base and it.rarity~="UNIQUE" and not name:find("Flask") and not name:find("Charm") and not name:find("Jewel") then names[#names+1]=name end end table.sort(names)
 for n,name in ipairs(names) do if n%of==sh then local raw=IT.items[IT.slots[name].selItemId]:BuildRaw() local base=new("Item"):Item(raw) base:BuildModList() local B=measure({repSlotName=name,repItem=base}) local best={}
   for _,m in pairs(data.itemMods.Item) do if m.level and m.level<=LV and (m.type=="Prefix" or m.type=="Suffix") and base:GetModSpawnWeight(m)>0 then local k=m.type..m.group if not best[k] or m.level>best[k].level then best[k]=m end end end
   -- RUNE|slot|name|line|score|damage gain|life gain|empty sockets
   for rune,mods in pairs(data.itemMods.Runes) do local t,lv={},0 for _,k in ipairs{base:GetSocketedAugmentTypes()} do for _,l in ipairs(mods[k] or {}) do if l:find("%-%d") then lv=99 elseif not l:find("^Bonded:") then t[#t+1]=l end end lv=math.max(lv,mods[k] and num(mods[k].levelReq) or 0) end
-    if #t>0 and lv<=LV and num(base.base.socketLimit)>0 then best[rune]={type="Rune",runes=t} end end
+    if #t>0 and math.max(lv,DROPS[rune] or 99)<=LV and num(base.base.socketLimit)>0 then best[rune]={type="Rune",runes=t} end end
   local empty=num(base.itemSocketCount) for _,r in ipairs(base.runes or {}) do if r~="None" then empty=empty-1 end end
   for id,m in pairs(best) do local t=m.runes or {} for _,l in ipairs(m.runes and {} or m) do t[#t+1]=(l:gsub("%((%-?[%d.]+)%-(%-?[%d.]+)%)",function(a,b) local v=(tonumber(a)+tonumber(b))/2 return tostring(v>=2 and math.floor(v+.5) or v) end)) end
     pcall(function() local x=new("Item"):Item(raw.."\n"..table.concat(t,"\n")) x:BuildModList() local r=measure({repSlotName=name,repItem=x}) local d=0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.d[i],B.d[i]) end local v=W*d+(1-W)*.5*(ln(r.ehp,B.ehp)+ln(r.hit,B.hit))
       if v>.004 then print(string.format((m.runes and "RUNE|%s|"..id:gsub("%%","%%%%").."|%s|" or "LINE|%s|%s|").."%.4f|%.4f|%.4f|%d",name,table.concat(t," and "),v,math.exp(d)-1,math.exp(.5*(ln(r.ehp,B.ehp)+ln(r.hit,B.hit)))-1,empty)) end end) end end end
 -- BASE|slot|name|level|score|damage gain|life gain|what comes with it: your own weapon, lines and all, as every other kind of the same type that you can use.
 -- ponytail: weapons only. Armour of a higher level is always better, and the game shows that by itself. Of the skills that come with a weapon only Release Toxins is counted.
-for n,name in ipairs(names) do local it=IT.items[IT.slots[name].selItemId] if n%of==sh and it.base.weapon then local raw,done=it:BuildRaw(),{} local at=(it.baseName:gsub("%p","%%%0"))
+for n,name in ipairs(names) do local it=IT.items[IT.slots[name].selItemId] if n%of==sh and name:find("Weapon") then print("KIND|"..it.type) end if n%of==sh and it.base.weapon then local raw,done=it:BuildRaw(),{} local at=(it.baseName:gsub("%p","%%%0"))
   for id,b in pairs(data.itemBases) do if b.type==it.type and b.name and b.name~=it.baseName and not b.hidden and num(b.req.level)<=LV and not done[b.name] then done[b.name]=true pcall(function()
     local imp={} for l in (b.implicit or ""):gmatch("[^\n]+") do local toxic if l:find("%(1%-20%)") then local e=l:match("%) (.+)$") local lv=1 for _,d in pairs(data.skills) do if d.name==e and d.fromItem then for k,x in pairs(d.levels) do if x.levelRequirement<=LV and k>lv then lv=k end end end end l=l:gsub("%(1%-20%)",tostring(lv)) end imp[#imp+1]=l:gsub("%((%d+)%-(%d+)%)",function(p,q) return math.floor((p+q)/2+.5) end) end
     local t,skip={},0 for l in raw:gmatch("[^\n]+") do if l:find("^Implicits:") then skip=tonumber(l:match("%d+")) t[#t+1]="Implicits: "..#imp for _,x in ipairs(imp) do t[#t+1]=x end elseif skip>0 then skip=skip-1 elseif not l:find("^LevelReq") then t[#t+1]=(l:gsub(at,(b.name:gsub("%%","%%%%")))) end end
