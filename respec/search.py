@@ -1,23 +1,19 @@
 """Looks for the best passive tree with several calculators at the same time.
 One real score takes about 30 milliseconds, so trying every tree for real is slow. Instead: work out what each passive changes, seen from the best plan so far,
 add those changes up for many thousands of trees, and score only the best of those for real. The winner is where the next round starts, and every real score makes the next guesses better."""
-import json,re
+import json
 from concurrent.futures import ThreadPoolExecutor
 from time import time
 import calc
 class Search:
     known=rows='' # the passives that did something in this run, and what they did in the last full look, or for the last plan
     def __init__(s,n,**env):
-        calc.warm(n); s.P=[calc.IDLE.pop(0) for _ in range(n)]; s.ex=ThreadPoolExecutor(n); s.tried={}; s.rounds=0; s.seen=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
-        def start(i): s.P[i].stdin.write(json.dumps([calc.H+'/lua/opt.lua',{k:str(v) for k,v in dict(env,SERVE=1).items() if v is not None}]).encode()+b'\n'); s.P[i].stdin.flush(); return s.answer(i)
+        calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rounds=0; s.seen=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
+        def start(i): calc.tell(s.P[i],'opt.lua',dict(env,SERVE=1)); return s.answer(i)
         s.up=[s.ex.submit(start,i) for i in range(n)]
     def answer(s,i):
-        seen=[]
-        for l in s.P[i].stdout:
-            l=l.decode('utf8','replace').strip('\r\n')
-            if l.startswith('SRV|'): return l.split('|')[2:]
-            seen.append(l)
-        t='\n'.join(seen); m=re.search(r'USERMSG (.*)',t); raise SystemExit(m[1].strip() if m else 'calculator failed: '+t[-600:])
+        t,l=calc.hear(s.P[i],'SRV|')
+        return l.split('|')[2:] if l else calc.wrong(t)
     def ask(s,i,*x): s.P[i].stdin.write('|'.join(map(str,x)).encode()+b'\n'); s.P[i].stdin.flush(); return s.answer(i)
     def all(s,f): return list(s.ex.map(lambda i:s.ask(i,*f(i)),range(len(s.P))))
     def values(s,plan,only=''):
@@ -54,14 +50,19 @@ class Search:
         """The n best plans that keep the rules, out of all that got a real score."""
         return [p for p,(v,ok,size,back,*_) in sorted(s.tried.items(),key=lambda x:-x[1][0]) if ok and size<=points and back<=refunds][:n]
     def done(s,plan,out):
-        """Starts to work a plan out and to write it, and returns a future with it. The calculator that does this stops afterwards, the others stay free for more questions."""
-        q=s.P.pop()
+        """Starts to work a plan out and to write it, and returns a future with it. One calculator does this and answers no more questions here. The last one stays: somebody may still ask, so then another one has to do it."""
+        q=s.P.pop() if len(s.P)>1 else None
         def work():
-            q.stdin.write(('DONE|%s|%s\n'%(plan,out)).encode()); q.stdin.close(); t=q.stdout.read().decode('utf8','replace'); q.wait()
-            if 'LUA ERROR' in t: raise SystemExit('calculator failed: '+t[-600:])
+            if q:
+                q.stdin.write(('DONE|%s|%s\n'%(plan,out)).encode()); q.stdin.flush(); t,end=calc.hear(q,'END')
+                if not end: calc.drop(q); calc.wrong(t)
+                calc.back(q)
+            else: calc.lua('opt.lua',**{**s.env,'TAKE':plan,'OUT':out})
             return json.load(open(out+'.json',encoding='utf8'))
         return s.ex.submit(work)
     def close(s):
-        for q in s.P: q.kill()
+        for q in s.P:
+            try: q.stdin.write(b'QUIT\n'); q.stdin.flush(); calc.back(q) if calc.hear(q,'END')[1] else calc.drop(q)
+            except OSError: calc.drop(q) # it stopped by itself
         s.P=[]
 def ids(plan): return {int(x) for x in plan.split(',') if x}

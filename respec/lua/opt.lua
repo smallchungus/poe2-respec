@@ -175,7 +175,7 @@ local MANY=40 local function search(seed,ms,hold) math.randomseed(seed) BASE=hol
   local t={said(best)} for _,x in pairs(by) do t[#t+1]=said(x[2]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2]) end return t,bo,rounds end
 local best=copy(ORIG) local bs=0
 if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",table.concat({...},"|"),"\n") io.stdout:flush() end say("READY",N0,#SKILLS)
-  while true do local l=io.read("*l") if not l then os.exit(0) end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
+  while true do local l=io.read("*l") if not l then os.exit(0) elseif l=="QUIT" then return end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
     if c[1]=="VALUE" then say("VAL",table.concat(value(parse(c[2]),tonumber(c[3]),tonumber(c[4]),texts(c[5]),texts(c[6])),";"),evals)
     elseif c[1]=="SET" then set(parse(c[2]),c[3],texts(c[4])) say("SET")
     elseif c[1]=="SEARCH" then BUDGET,R=N0+tonumber(c[4]),c[6]=="1" and 0 or tonumber(c[5]) local t,o,n=search(tonumber(c[2]),tonumber(c[3]),c[6]=="1") say("PLANS",table.concat(t,";"),o,n)
