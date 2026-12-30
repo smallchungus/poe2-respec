@@ -1,0 +1,20 @@
+-- What each step of a plan does for this character, every one on top of the ones before it. env: IN build, COMBO, CLEAR, STEPS like "+123,-456,+789:Strength"
+-- With QUESTS=1 it first prints what every quest reward does, option by option: QUEST|passive|1 if you have it|name|lines|..., then the same as after STEP, and ASC|ascendancy points spent.
+-- STEP|boss before|after|packs before|after|effective life before|after|name=before=after;... of what moved most|lines that are not in the math
+dofile((LIB:gsub('lib.lua','core.lua')))
+local SHOW={{"Life","Life"},{"Energy Shield","EnergyShield"},{"Evasion","Evasion"},{"Armour","Armour"},{"Mana","Mana"},{"Mana back a second","ManaRegenRecovery"},{"Fire resistance","FireResist","%"},{"Cold resistance","ColdResist","%"},{"Lightning resistance","LightningResist","%"},{"Chaos resistance","ChaosResist","%"},
+  {"Hit taken by mana","sharedMindOverMatter","%"},{"Crit chance","CritChance","%"},{"Crit damage","CritMultiplier","x"},{"Stun threshold","StunThreshold"},{"Ailment threshold","AilmentThreshold"},{"Spirit","Spirit"},{"Strength","Str"},{"Dexterity","Dex"},{"Intelligence","Int"}}
+local function score(ov) local r={n={}} for i,s in ipairs(SKILLS) do local d,o=skilldmg(s,function(g,a,skip) pickskill(g,a) return CF(ov,false,nil,skip) end,i>1,ov) r[i]=d if i==1 then r.life=safe(o,s) for _,x in ipairs(SHOW) do r.n[#r.n+1]={x[1],num(o[x[2]]),x[3] or ""} end r.n[#r.n+1]={"Movement speed",num(o.EffectiveMovementSpeedMod)*100,"%"}
+      local store,sick,t,main=0,0,0,nil for _,p in ipairs(s.parts or {}) do if p.main then main=p end store=math.max(store,p.store or 0) if (p.vk or 0)>0 and p.vd>sick then sick,t=p.vd,p.vt end end
+      if main then r.n[#r.n+1]={"One "..main.name,main.hit/math.max(1e-9,main.h),""} end r.n[#r.n+1]={"Each Impale",store,""} r.n[#r.n+1]={"Poison a second",sick,""} r.n[#r.n+1]={"Poison lasts",t," s"} end end return r end
+local now=score({})
+local function row(r,sd) local t,dead={},{} for i,x in ipairs(r.n) do local a,b=now.n[i][2],x[2] local by=math.abs(b-a)/math.max(math.abs(a),1) if by>.004 then t[#t+1]={by,string.format("%s=%.4g%s=%.4g%s",x[1],a,x[3],b,x[3])} end end table.sort(t,function(a,b) return a[1]>b[1] end)
+  for i=1,#t do t[i]=t[i][2] end for _,l in ipairs(sd or {}) do local c,m,rest=counted(l) if c==nil then m,rest=modLib.parseMod(l) c=m and not rest end if not c then dead[#dead+1]=l:gsub("[|\n]"," ") end end
+  local two=SKILLS[2] and 2 or 1 return string.format("%.6g|%.6g|%.6g|%.6g|%.6g|%.6g|%s|%s",now[1],r[1],now[two],r[two],now.life,r.life,table.concat(t,";",1,math.min(4,#t)),table.concat(dead," / ")) end
+if os.getenv("QUESTS") then local asc,like=0,nil for _,n in pairs(sp.nodes) do if n.alloc and n.ascendancyName and n.type~="AscendClassStart" then asc=asc+1 end if n.type=="Normal" and not n.alloc and not n.ascendancyName and not n.isAttribute then like=n end end print("ASC|"..asc)
+  for _,q in pairs(sp.nodes) do if q.isQuestReward then for i,o in ipairs(q.options and q.options[1] and q.options or {{name=q.dn,stats=q.sd}}) do local ml=new("ModList") for _,l in ipairs(o.stats) do local t,rest=modLib.parseMod(l) for _,m in ipairs(not rest and t or {}) do ml:AddMod(m) end end
+    local n=setmetatable({modList=ml,finalModList=ml,id=900000+i,sd=o.stats,dn=o.name,alloc=false},{__index=like}) print(string.format("QUEST|%d|%s|%s|%s|%s",q.id,q.alloc and "1" or "",o.name,table.concat(o.stats," / "),row(score(q.alloc and {} or {addNodes={[n]=true}}),o.stats))) end end end end
+local add,rem={},{}
+for sign,id,attr in (os.getenv("STEPS") or ""):gmatch("([+-])(%d+):?(%a*)") do local n=assert(sp.nodes[tonumber(id)],"no such passive") for i,a in ipairs{"Strength","Dexterity","Intelligence"} do if a==attr and n.isAttribute then sp:SwitchAttributeNode(n.id,i) n=sp.nodes[n.id] end end
+  if sign=="+" then if rem[n] then rem[n]=nil else add[n]=true end else if add[n] then add[n]=nil else rem[n]=true end end
+  local r=score({addNodes=add,removeNodes=rem}) print("STEP|"..row(r,n.sd)) now=r end

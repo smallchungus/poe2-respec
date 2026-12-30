@@ -71,12 +71,12 @@ def supports(IN,w,n=7,only=None,**k):
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('gems.lua',IN=IN,W=w,**{'PART':i,'OF':n,'GEMS':'all',**({'GEMS':i} if only else {}),**k}),only or range(n)))
     return {m[0]:(m[1],m[2],float(m[3]),float(m[4])) for m in re.findall(r'^SUP\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)},dict(re.findall(r'^TOP\|(.*?)\|(.*?)\s*$',t,re.M)),re.findall(r'^IDLE\|(.*?)\|(.*?)\s*$',t,re.M)
 def buffs(IN,n=3,**k):
-    """The buffs worth your Spirit, best first, as many as fit, whether you have them or not. "has" and "now" are your own level and what it gives."""
+    """The buffs worth your Spirit, best first, as many as fit, whether you have them or not. "has" and "now" are your own level and what it gives. Then the ones to turn off, and the best one for the next 30 Spirit."""
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('buffs.lua',IN=IN,PART=i,OF=n,**k),range(n)))
-    rows=[x.strip().split('|') for x in t.splitlines()]; now={x[1]:dict(zip(('boss','pack','life'),map(float,x[3:]))) for x in rows if x[0]=='OWN'}; left=free=float(re.search(r'^FREE\|(.*?)\s*$',t,re.M)[1]); got=[]
+    rows=[x.strip().split('|') for x in t.splitlines()]; now={x[1]:dict(zip(('boss','pack','life'),map(float,x[3:]))) for x in rows if x[0]=='OWN'}; left=free=float(re.search(r'^FREE\|(.*?)\s*$',t,re.M)[1]); got,late=[],[]
     for m in sorted((x for x in rows if x[0]=='BUFF'),key=lambda x:-float(x[4])):
-        if float(m[3])<=left: left-=float(m[3]); got.append(dict(skill=m[1],level=int(m[2]),spirit=int(m[3]),free=int(free),boss=float(m[5]),pack=float(m[6]),life=float(m[7]),has=int(m[8]),to=int(m[9]),now=now.get(m[1])))
-    return got,[n for n in now if n not in [d['skill'] for d in got]]
+        fit=float(m[3])<=left; left-=float(m[3])*fit; (got if fit else late).append(dict(skill=m[1],level=int(m[2]),spirit=int(m[3]),free=int(free),boss=float(m[5]),pack=float(m[6]),life=float(m[7]),has=int(m[8]),to=int(m[9]),now=now.get(m[1])))
+    return got,[n for n in now if n not in [d['skill'] for d in got]],next((d for d in late if d['spirit']<=left+30),None)
 def priority(IN,**k):
     """Which gem to get first: every support, level and buff that is still missing, the best next one on top of the others first."""
     return [dict(skill=m[1],kind=m[2],what=m[3],boss=float(m[4]),pack=float(m[5]),life=float(m[6])) for m in (x.strip().split('|') for x in lua('buffs.lua',IN=IN,ORDER=1,**k).splitlines() if x.startswith('STEP|'))]
@@ -88,7 +88,7 @@ def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list))
 def shopping(IN,combo,clear,w,n=4):
     """Lines and uniques to look for, best first, per piece of gear."""
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n),range(n)))
-    L=[x.strip().split('|') for x in t.splitlines()]; return dict(runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
+    L=[x.strip().split('|') for x in t.splitlines()]; return dict(kinds=sorted({x[1] for x in L if x[0]=='KIND'}),bases=[dict(slot=x[1],name=x[2],level=int(x[3]),v=float(x[4]),life=float(x[6]),why=x[7],boss=float(x[8]) if combo else 0,pack=float(x[9]) if clear else 0) for x in L if x[0]=='BASE'],runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
 def trade(league,level,**what):
     """A link to the official trade site for things you can use at this level. The last part of such a link is the search itself, zipped."""
     q={'status':{'option':'securable'},**what,'filters':{'req_filters':{'filters':{'lvl':{'max':level}}}}}
@@ -113,7 +113,7 @@ def gemlist(R,level,league):
         if d['kind']=='sup': todo.append(dict(text='%s in %s'%(d['what'],d['skill']),gain=g,note='. '.join(x for x in('Move it '+src if src.startswith('from ') else '','%s then costs life, not mana'%d['skill'] if d['what']=='Lifetap' else '') if x),url=None))
         elif d['kind']=='up': todo.append(dict(text='Raise %s from %d to %s'%(d['skill'],R['raised'][d['skill']][0],d['what']),gain=g,note='Uncut spirit gem' if d['skill'] in [b['skill'] for b in R['buffs']] else 'Uncut skill gem',url=None))
         else: todo.append(dict(text='Cut %s and turn it on'%d['skill'],gain=g,note='Uncut spirit gem, level %s'%d['what']+('. Turn off '+', '.join(R['off']) if R['off'] else ''),url=trade(league,level,type=d['skill']) if league else None))
-    return dict(list=out,todo=todo,buffs=[dict(d,gain=gains(d['now'] or d)) for d in R['buffs']],unused=[n for n,(_,on) in R['have'].items() if n not in use and not on])
+    return dict(list=out,todo=todo,buffs=[dict(d,gain=gains(d['now'] or d)) for d in R['buffs']],more=R.get('more') and dict(R['more'],gain=gains(R['more'])),unused=[n for n,(_,on) in R['have'].items() if n not in use and not on])
 def gearlist(shop,level,league):
     """What to look for on each piece of gear, runes for its sockets, and uniques you can wear now. Each with what it adds."""
     pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called={'Weapon 1':'Main hand','Weapon 2':'Off hand','Weapon 1 Swap':'Second weapon set'}
@@ -124,7 +124,24 @@ def gearlist(shop,level,league):
     for s in dict.fromkeys(d['slot'] for d in shop['runes']): # the best rune for damage and the best one for life, for each piece
         mine=[d for d in shop['runes'] if d['slot']==s]
         for d in {d['name']:d for k in('dmg','life') for d in sorted(mine,key=lambda d:-d[k])[:1] if d[k]>.035}.values(): runes.setdefault((d['name'],d['text']),[]).append((d['empty']<1,called.get(s,s),pct(d)))
-    return dict(lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+    kind={}
+    for d in sorted(shop.get('bases',[]),key=lambda d:-d['v']): d['v']>.01 and kind.setdefault(d['slot'],d)
+    return dict(bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],url=trade(league,level,type=d['name']) if league else None) for d in kind.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+def atleast(n):
+    """A search pattern for numbers from about n up. Rounded down to the first digit of n, to keep it short. A longer number is found by its last digits."""
+    n=str(max(1,int(n))); k=len(n); return r'\d'*k if n[0]=='1' else '(%s|%s)'%(('9' if n[0]=='9' else '[%s-9]'%n[0])+r'\d'*(k-1),r'\d'*(k+1))
+def vendor(shop):
+    """What to paste in a vendor's search box, so that things with a line you want light up. A line counts from about 60% of the best roll at your level. The game reads each line of an item by itself, upper and lower case are the same, and the box takes 250 letters."""
+    out=[]; kinds='|'.join(dict(Warstaff='quarterst',Staff='sta',Focus='foci',Shield='tower|targe|crest').get(k,k.lower()) for k in shop.get('kinds',[]))
+    for what,weapon in(('Weapons',True),('Armour and jewellery',False)):
+        top='"s: (%s)" '%kinds if weapon and kinds else ''; every={d['name'].lower():d['name'].lower() for d in shop.get('bases',[]) if weapon and d['v']>.01}
+        for d in shop['lines']:
+            t=d['text'].lower(); n=list(re.finditer(r'\d+(\.\d+)?',t)); adds=t.startswith('adds')
+            if d['slot'].startswith('Weapon')!=weapon or d['v']<.025 or len(n)!=1+adds: continue # two numbers are two lines on the item, and each has its own entry
+            rest=('to ' if adds else '')+'%s'+re.sub(r'([+().*?|])',r'\\\1',t[n[-1].end():]).replace('%','%%'); s='|'.join([*every.values(),rest%atleast(float(n[-1][0])*.6)])
+            if rest not in every and len(top)+len(s)+2<=250: every[rest]=rest%atleast(float(n[-1][0])*.6)
+        if every: out.append([what,top+'"'+'|'.join(every.values())+'"'])
+    return out
 def fits(d): return '. '.join(t+', '.join(x) for t,x in(('Empty socket: ',d['empty']),('Needs a socket first: ',d['slots'])) if x)
 def told(C):
     """The same lists as text, for the written plan."""
@@ -134,7 +151,8 @@ def told(C):
     if g and g.get('buffs'): L['Buffs to keep on']=['%s (%d of your %d Spirit): %s'%(d['skill'],d['spirit'],d['free'],d['gain']) for d in g['buffs']]
     if C.get('asc'): L['Ascendancy points, in this order']=['%s: %s'%(d['take'],d['gain'] or 'nothing the math can see')+('. Not in the math: '+d['miss'] if d['miss'] else '') for d in C['asc']]
     if C.get('buy'): L['Worth getting']=['%s: %s'%(d['skill'],d['why']) for d in C['buy']]
-    if i: L['Items to look for']=['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
+    if i: L['Items to look for']=['Better kind of weapon: %s, %s, with the same lines as yours: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '+d['why'] if d['why'] else '') for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
+    if i and i.get('search'): L['Paste this in the search box of a vendor']=['%s: %s'%tuple(x) for x in i['search']]
     if C.get('later'): L['Late game']=['%s: %s'%tuple(x) for x in C['later']]
     return L
 LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
@@ -144,20 +162,21 @@ def kept(O,name,key,make):
     f=keep(O,name,key)
     if not os.path.isfile(f): q=make(); json.dump(q,open(f+'.tmp','w',encoding='utf8')); os.replace(f+'.tmp',f)
     return json.load(open(f,encoding='utf8'))
-def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),5]
+def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),7]
 def late(IN,O,want,w,L):
     """The same character at level 80: its strongest burst, what it needs for that, and the tree. The tree of today then only takes passives that are in it."""
     A=grow(IN,O+'/late0.xml',LEVEL=L,NEW='any'); alone,*_=supports(O+'/late0.xml',w); have=[n for n in want if n in A['new'] or n in A['have']]
     boss,pack=pick(O+'/late0.xml',None,None,BURST,have,SUP=packed(alone)); use=names(boss[0],pack[0])
     new=[n for n in A['new'] if n in use]; B=grow(IN,O+'/late.xml',LEVEL=L,NEW='|'.join(new),SUP=packed({n:x for n,x in alone.items() if n in use})); pts=max(1,L-1+24-B['used'])
-    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda i:lua('opt.lua',IN=O+'/late.xml',OUT=O+'/late%d'%i,SEED=i,SECS=45,POINTS=pts,R=20,W=w,COMBO=boss[0],CLEAR=pack[0],SHOT=BURST),(1,2,3)))
+    vals=rated(O+'/late.xml',O,W=w,COMBO=boss[0],CLEAR=pack[0],SHOT=BURST)
+    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda i:lua('opt.lua',VALS=vals,IN=O+'/late.xml',OUT=O+'/late%d'%i,SEED=i,SECS=45,POINTS=pts,R=20,W=w,COMBO=boss[0],CLEAR=pack[0],SHOT=BURST),(1,2,3)))
     ps=[json.load(open(O+'/late%d.json'%i,encoding='utf8')) for i in(1,2,3)]; p=max((p for p in ps if p['legal'] and not p['lost']),key=lambda p:p['score'],default=None)
     return dict(level=L,boss=boss[0],pack=pack[0],new={n:A['new'][n] for n in new},asc=ascend(O+'/late.xml',COMBO=boss[0],CLEAR=pack[0],W=w,SHOT=BURST),goal=','.join(str(f['id']) for f in p['final']) if p else None,big=list(dict.fromkeys(n['name'] for n in p['take'] if n['notable'])) if p else [])
 def road(IN,a,O,show=lambda **k:None):
     """What to press and which gems to put in: the best combos out of every skill this character could make now. Each skill gets its best supports first, so a good one is not missed for coming without."""
     want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; warm(8); k=dict(NEW='any',GEM=a.gem,RAISE=1); src=open(IN,encoding='utf8').read()
     if IN.endswith('.json'): c=json.loads(src); src=[c.get(x) for x in('class','level','equipment','skills','jewels','passives')] # experience changes all the time, and moves nothing here
-    with ThreadPoolExecutor(2) as ex: A=ex.submit(grow,IN,O+'/could.xml',WANT='|'.join(want),**k); alone,close,_=kept(O,'supports',[src,a.gem,a.weight,5],lambda:supports(IN,a.weight,**k)); warm(7); A=A.result()
+    with ThreadPoolExecutor(2) as ex: A=ex.submit(grow,IN,O+'/could.xml',WANT='|'.join(want),**k); alone,close,_=kept(O,'supports',[src,a.gem,a.weight,7],lambda:supports(IN,a.weight,**k)); warm(7); A=A.result()
     if a.quest is not None: a.points=max(0,a.quest+A['level']-1-A['used'])
     have=[n for n in want if n in A['new'] or n in A['have']]; new='|'.join(A['new'])
     boss,pack=pick(IN,None,None,None,have,EXTRA=new,SUP=packed(alone),**k)
@@ -168,13 +187,19 @@ def road(IN,a,O,show=lambda **k:None):
     with ThreadPoolExecutor(1) as ex:
         on=ex.submit(buffs,IN,COMBO=boss[0],CLEAR=pack[0],W=a.weight,**{**k,'SUP':packed({n:x for n,x in alone.items() if n in use})})
         sup,_,idle=supports(IN,a.weight,5,use,ONLY=packed({n:x for n,x in close.items() if n in use}),COMBO=boss[0],CLEAR=pack[0],**k); on=on.result()
-    on,off=on; add=[d['skill'] for d in on if not d['has']]; k['NEW']='|'.join([*new,*add]); up={**{n:v for n,v in A['raised'].items() if n in use},**{d['skill']:(d['has'],d['to']) for d in on if 0<d['has']<d['to']}}
+    on,off,more=on; add=[d['skill'] for d in on if not d['has']]; k['NEW']='|'.join([*new,*add]); up={**{n:v for n,v in A['raised'].items() if n in use},**{d['skill']:(d['has'],d['to']) for d in on if 0<d['has']<d['to']}}
     k['OFF']='|'.join(off); warm(3)
-    with ThreadPoolExecutor(2) as ex: B=ex.submit(grow,IN,O+'/next.xml',SUP=packed(sup),**k); boss,pack=pick(IN,boss[0],pack[0],None,have,SUP=packed(sup),**k); B=B.result()
+    for again in(True,False): # the best support for one skill depends on those of the others, so everything gets a second look from the finished setup
+        with ThreadPoolExecutor(2) as ex: B=ex.submit(grow,IN,O+'/next.xml',SUP=packed(sup),**k); boss,pack=pick(IN,boss[0],pack[0],None,have,SUP=packed(sup),**k); B=B.result()
+        if not again: break
+        use=names(boss[0],pack[0]); more,*_=supports(O+'/next.xml',a.weight,5,use,ONLY=packed({n:x for n,x in close.items() if n in use}),COMBO=boss[0],CLEAR=pack[0],GEM=a.gem); more={n:x for n,x in more.items() if x[2]+x[3]>.02}
+        if not more: break
+        for n,(every,_,b,p) in more.items(): mine=A['have'].get(n,([],0))[0]; new_=[x for x in every.split(',') if x not in mine]; was=sup.get(n,('','',0,0)); sup[n]=(every,','.join(new_),(1+was[2])*(1+b)-1,(1+was[3])*(1+p)-1)
+        warm(3)
     steps=priority(IN,W=a.weight,COMBO=boss[0],CLEAR=pack[0],GEM=a.gem,NEW=k['NEW'],FINAL=packed(sup),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in up.items()),ADD='|'.join(add),OFF='|'.join(off))
     hold=[d['skill'] for d in steps if d['kind']=='up' and d['boss']+d['pack']+d['life']<-.002]; steps=[d for d in steps if d['kind']!='up' or d['skill'] not in hold]
     if hold: grow(IN,O+'/next.xml',SUP=packed(sup),HOLD='|'.join(hold),**k) # a higher level that costs more mana than it is worth stays out
-    return dict(boss=boss[0],pack=pack[0],first=first,alone=alone,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,idle=idle,buffs=on,off=off,steps=steps,drop=[(s,n) for n,(ss,_) in A['have'].items() if n in use for s in ss if s.startswith('Ambrosia')],mana=[boss[3],pack[3]],raised={n:v for n,v in up.items() if n not in hold},have=B['have'],could=could,want=want,wait=wait,level=A['level'])
+    return dict(boss=boss[0],pack=pack[0],first=first,alone=alone,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,idle=idle,buffs=on,off=off,more=more,steps=steps,drop=[(s,n) for n,(ss,_) in A['have'].items() if n in use for s in ss if s.startswith('Ambrosia')],mana=[boss[3],pack[3]],raised={n:v for n,v in up.items() if n not in hold},have=B['have'],could=could,want=want,wait=wait,level=A['level'])
 def upgrade(IN,a,R,league):
     """Skills your level allows but your uncut gems do not, when one of them would make a clearly better combo."""
     if not a.gem: return []
@@ -182,19 +207,44 @@ def upgrade(IN,a,R,league):
     if not more: return []
     alone,*_=supports(IN,a.weight,3,more,NEW='any',RAISE=1); got=pick(IN,None,None,None,[n for n in R['want'] if n in R['could']],2,NEW='any',RAISE=1,EXTRA='|'.join(A['new']),SUP=packed({**R['alone'],**alone}))
     return [dict(skill=n,why='needs a level %d uncut gem. %s damage %+.0f%%'%(A['new'][n][0],k,(g[1]/w-1)*100),url=trade(league,A['level'],type=n) if league else None) for g,w,k in zip(got,R['first'],('Boss','Pack')) for n in more if n in names(g[0]) and g[1]>w*1.15]
-def ahead(R,O,w,T,n=10):
-    """The next points, in the order to spend them while you level."""
-    f=lambda i:lua('opt.lua',IN=O+'/plan.xml',OUT=O+'/ahead%d'%i,SEED=i,SECS=15,POINTS=n,R=0,GOAL=R['goal'],W=w,COMBO=R['boss'],CLEAR=R['pack'])
-    with ThreadPoolExecutor(2) as ex: list(ex.map(f,(1,2)))
-    ps=[p for p in(json.load(open(O+'/ahead%d.json'%i,encoding='utf8')) for i in(1,2)) if p['legal'] and not p['lost'] and not p['refund']]
-    if not ps: return []
-    p=max(ps,key=lambda p:p['score']); return [x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,x in enumerate(placed(p,T)[1],1)]
+def rated(IN,O,n=6,**k):
+    """What every passive in reach does by itself, worked out by several calculators together. All searches of one build start from it."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('opt.lua',IN=IN,RATE='%d/%d'%(i,n),**k),range(n)))
+    open(O+'/rated.txt','w',encoding='utf8').write('\n'.join(re.findall(r'^RATE\|.*',t,re.M))); return O+'/rated.txt'
+def ahead(IN,R,O,w,points,vals=None,last=None,secs=15,n=5):
+    """The free points and the ones of the next levels as one plan, so that a big passive a few steps away is seen. None if there is nothing to take. What the last plan said stays, unless something is clearly better."""
+    try: first=','.join(str(x[3]) for x in json.load(open(last+'/plan.json',encoding='utf8'))['steps'] if x[0]=='take')
+    except (TypeError,OSError,ValueError,KeyError,IndexError): first=''
+    def f(i): lua('opt.lua',FIRST=first if i==1 else None,IN=IN,OUT=O+'/ahead%d'%i,SEED=i,SECS=secs,POINTS=points,R=0,VALS=vals,GOAL=R['goal'],W=w,COMBO=R['boss'],CLEAR=R['pack']); return json.load(open(O+'/ahead%d.json'%i,encoding='utf8'))
+    with ThreadPoolExecutor(n) as ex: return max(((p['score']+.01*bool(first and i==1),-i,p) for i,p in enumerate(ex.map(f,range(1,n+1)),1) if p['legal'] and not p['lost'] and not p['refund'] and p['take']),default=(0,0,None))[2]
+def worth(IN,steps,combo,clear):
+    """What each step does for this character, on top of the ones before it."""
+    q=','.join(('+' if k=='take' else '-')+str(i)+(':'+n if n in('Strength','Dexterity','Intelligence') else '') for k,n,_,i,*_ in steps)
+    try: rows=[x.strip('\r\n').split('|') for x in lua('steps.lua',IN=IN,STEPS=q,COMBO=combo,CLEAR=clear).splitlines() if x.startswith('STEP|')] if q else []
+    except (SystemExit,subprocess.TimeoutExpired): return []
+    return [moved(x[1:],combo,clear) for x in rows]
+def moved(x,combo,clear): return dict(boss=[float(x[0]),float(x[1])] if combo or not clear else None,pack=[float(x[2]),float(x[3])] if clear else None,life=[float(x[4]),float(x[5])],stats=[s.split('=') for s in x[6].split(';') if s],dead=x[7].split(' / ') if x[7] else [])
+def rewards(IN,combo,clear):
+    """What every quest reward does for this character, option by option, and which ones it has. See quests.py for where they are."""
+    try: t=[x.strip('\r\n').split('|') for x in lua('steps.lua',IN=IN,QUESTS=1,COMBO=combo,CLEAR=clear).splitlines()]
+    except (SystemExit,subprocess.TimeoutExpired): return None
+    return dict(asc=next(int(x[1]) for x in t if x[0]=='ASC'),list=[dict(moved(x[5:],combo,clear),id=int(x[1]),have=bool(x[2]),name=x[3],text=x[4]) for x in t if x[0]=='QUEST'])
+SAYS=(('Magnitude of Poison','Poison a second'),('Poison Duration','Poison lasts'),('Impale Magnitude','Each Impale'),('Critical Damage','Crit damage'),('Critical Hit Chance','Crit chance'),('Evasion','Evasion'),('Energy Shield','Energy Shield'),('Armour','Armour'),('taken from Mana','Hit taken by mana'),('Mana Regeneration','Mana back a second'),('maximum Life','Life'),('maximum Mana','Mana'),('Movement Speed','Movement speed'),('Stun Threshold','Stun threshold'),('Ailment Threshold','Ailment threshold'),('Spirit','Spirit'),*[(x+' Resistance',x+' resistance') for x in('Fire','Cold','Lightning','Chaos')],*[(x,x) for x in('Strength','Dexterity','Intelligence')],('Damage','One '))
+def lines(text,d):
+    """Every line of a passive, with the number behind it for this character."""
+    for l in text.split(' / '):
+        if d and l.replace('\n',' ') in d['dead']: yield l,'not counted'; continue
+        k=next((k for w,k in SAYS if w in l),None); s=next((s for s in d['stats'] if s[0]==k or k=='One ' and s[0].startswith(k)),None) if d and k else None; yield l,(s[0]+' ' if k=='One ' else '')+'%s \u2192 %s'%tuple(s[1:]) if s else ''
+def changes(d):
+    """What a step does in the end: [what, before and after, percent]."""
+    return [[t,f%d[k][0]+' \u2192 '+f%d[k][1] if '.' in f else format(round(d[k][0]),',')+' \u2192 '+format(round(d[k][1]),','),(d[k][1]/d[k][0]-1)*100] for k,t,f in(('boss','Boss damage','%d'),('pack','Packs a minute','%.1f'),('life','Effective life','%d')) if d.get(k) and d[k][0]>0 and abs(d[k][1]/d[k][0]-1)>=.005]
 def missing(IN,combo,clear):
     """What this character has that the score leaves out: [where, line, why]."""
     try: return [m.split('|') for m in re.findall(r'^MISS\|(.*?)\s*$',lua('audit.lua',IN=IN,COMBO=combo,CLEAR=clear),re.M)]
     except (SystemExit,subprocess.TimeoutExpired): return None
 def order(p):
     """Click order where the tree stays connected and points never run out."""
+    if p['take'] and not p['refund'] and all(n.get('turn') for n in p['take']): return [('take',n) for n in sorted(p['take'],key=lambda n:n['turn'])] # already worked out with real scores
     L={n['id']:n['links'] for k in('orig','take') for n in p[k]}; mode={n['id']:n['mode'] for n in p['final']}; S=set(p['starts'])
     cur={n['id'] for n in p['orig']}; take={n['id']:n for n in p['take']}; ref={n['id']:n for n in p['refund']}
     need={n['id']:n.get('needs') or [] for k in('orig','take') for n in p[k]}; adj={}
@@ -213,7 +263,8 @@ def order(p):
     while take or ref or lent:
         if not take and not ref: take,lent=lent,{}
         c=[i for i in take if i in seen(cur|{i})] if pts>0 else []
-        if c: i=max(c,key=lambda i:take[i]['val']); steps.append(('take',take.pop(i))); cur.add(i); pts-=1; continue
+        if c:
+            i=max(c,key=lambda i:take[i]['val']); steps.append(('take',take.pop(i))); cur.add(i); pts-=1; continue
         c=[i for i in ref if seen(cur-{i})==cur-{i}]
         if not c: # swaps that depend on each other: borrow a point from a kept branch tip, retake it at the end
             c=[i for i in kept if i in cur and seen(cur-{i})==cur-{i} and not any(i in L[t] or t in L[i] for t in take)]
@@ -303,7 +354,7 @@ def page(L,svg,path):
     open(path,'w',encoding='utf8').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>PoE2 Respec plan</title><style>body{background:#12141a;color:#e8e6e0;font:17px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px}svg{width:100%;height:auto;max-height:85vh}td{padding:4px 24px 4px 0}h1,h2{color:#d8b45a}li{margin:6px 0}</style>'+(open(svg,encoding='utf8').read() if svg else '')+'\n'.join(o)+'<p><small>Scores come from Path of Building Community. This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.</small></p></html>')
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,20),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,10),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,15),('seeds',int,max(2,min(6,(os.cpu_count() or 4)//2))),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--auto',action='store_true',help='also work out what to press, on a boss and on packs, and plan the tree for that')
     a.add_argument('--fresh',action='store_true',help='get the character from pathofexile.com first'); a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
@@ -313,7 +364,7 @@ def main():
         try: c=connect.character(json.load(open(a.build,encoding='utf8'))['name']); a.build=O+'/input.json'; json.dump(c,open(a.build+'.tmp','w',encoding='utf8')); os.replace(a.build+'.tmp',a.build)
         except SystemExit as e: note=str(e)+' This plan uses the character from last time.'
     IN=read(a.build,O)
-    pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]; R=C=None; nxt=[]
+    R=C=None; nxt=[]
     def put(**k):
         """plan.json grows while the rest is still being worked out, so that the overlay can already show what is there."""
         shown.update(k); json.dump(shown,open(O+'/plan.tmp','w',encoding='utf8')); os.replace(O+'/plan.tmp',O+'/plan.json')
@@ -329,21 +380,35 @@ def main():
             if not soon: C.update(goods()); put(busy='Next: your passive tree (the first time is slow)')
             q=q.result(); R['goal']=q['goal']
         C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Ascendancy by then',', then '.join(d['name'].replace('Target: ','') for d in q['asc'])]] if q.get('asc') else [])+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put()
+    a.seeds=min(a.seeds,3) if R else a.seeds; pre=[O+'/seed%d'%i for i in range(1,a.seeds+1)]
+    vals=rated(IN,O,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,GOAL=R and R['goal'],FREE=1 if a.free else None)
     with ThreadPoolExecutor(max(2,min(6,(os.cpu_count() or 4)//2))+3) as ex:
-        find=ex.submit(better,IN,a.combo) if not R and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not R and (a.clear or not a.skill) else None; gaps=ex.submit(missing,IN,a.combo,a.clear)
-        list(ex.map(lambda i:lua('opt.lua',IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,GOAL=R and R['goal'],FREE=1 if a.free else None),range(a.seeds)))
-        find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result()
+        far=ex.submit(ahead,IN,R,O,a.weight,a.points+10,vals,a.last) if R else None # while the others look for refunds
+        find=ex.submit(better,IN,a.combo) if not R and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not R and (a.clear or not a.skill) else None; gaps=ex.submit(missing,IN,a.combo,a.clear); gifts=ex.submit(rewards,IN,a.combo,a.clear)
+        list(ex.map(lambda i:lua('opt.lua',VALS=vals,IN=IN,OUT=pre[i],SEED=i+1,SECS=a.secs,POINTS=a.points,R=a.refund,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,GOAL=R and R['goal'],FREE=1 if a.free else None),range(a.seeds)))
+        find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result(); shown['quests']=gifts.result(); far=far and far.result()
     ps=[json.load(open(x+'.json',encoding='utf8')) for x in pre]; good=[i for i,p in enumerate(ps) if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])]
     assert good,'no plan survived being applied'
-    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
-    os.replace(pre[i]+'.xml',O+'/plan.xml')
-    for x in pre:
+    i=max(good,key=lambda i:ps[i]['score']); p=ps[i]; T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T); won=pre[i]
+    if far and not p['refund']: # nothing to refund: spend the free points on the way to what the next levels bring
+        s,every=placed(far,T); now=min(a.points,len(s))
+        if now:
+            lua('opt.lua',IN=IN,OUT=O+'/now',TAKE=','.join(str(n['id']) for _,n in s[:now]),POINTS=a.points,R=0,W=a.weight,COMBO=a.combo,CLEAR=a.clear,GOAL=R['goal']); q=json.load(open(O+'/now.json',encoding='utf8'))
+            if q['legal'] and not q['lost']: p,steps,clicks,won=q,s[:now],every[:now],O+'/now'
+        if len(p['take'])==now: nxt=[(n,x) for (_,n),x in zip(s[now:],every[now:])]
+    os.replace(won+'.xml',O+'/plan.xml')
+    for x in pre+[O+'/now']:
         for e in('.xml','.json'):
             if os.path.exists(x+e): os.remove(x+e)
     if R:
         put(**p,steps=clicks,busy='Next: your next levels'+(' and items' if soon else ''))
-        with ThreadPoolExecutor(1) as ex: g=ex.submit(goods if soon else dict); nxt=ahead(R,O,a.weight,T); clicks+=nxt; C.update(g.result())
-    put(**{**p,'coach':C,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'steps':clicks,'busy':''}); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
+        with ThreadPoolExecutor(1) as ex:
+            g=ex.submit(goods if soon else dict); far=None if nxt else ahead(O+'/plan.xml',R,O,a.weight,10,None,a.last)
+            if far: s,every=placed(far,T); nxt=[(n,x) for (_,n),x in zip(s,every)]
+            C.update(g.result())
+    to=[n.get('to') or '' for _,n in steps]+[n.get('to') or '' for n,_ in nxt]; nxt=[x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,(_,x) in enumerate(nxt,1)]; every=clicks+nxt
+    each=[dict(d,to=t) for d,t in zip(worth(IN,every,a.combo,a.clear),to)] if a.combo or a.clear else []
+    put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'steps':every,'busy':''}); buildfile(p,steps,T,O+'/plan.build'); pic=picture(p,steps,T,O+'/plan.svg')
     sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill or a.combo or a.clear else None
     sc=lambda f,r=None,clear=not a.combo:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=None if a.combo or a.clear else sk,COMBO=None if clear else a.combo,CLEAR=a.clear if clear else None,RES=r))[1].split('|')]
     w=[]
@@ -378,10 +443,11 @@ def main():
     if find:
         i=L.index('## Steps'); f=find
         L[i:i]=['## A stronger combo from skills you have','','**%s**'%f['text'],'','%s damage per second on your current tree%s. One loop takes %.1f seconds and you stand still for %.0f%% of it%s.'%(format(round(f['best']),','),', yours does %s (%+.0f%%)'%(format(round(f['now']),','),(f['best']/f['now']-1)*100) if f['now'] else '',f['time'],f['still']*100,' (yours: %.0f%%)'%(f['mine']*100) if f['now'] else '. Type what you press, with your dodge time, to get one that fits how you play'),'']+['- Without %s you lose %.0f%%, even with the rest rearranged'%(n,v*100) for n,v in f['adds'] if v<1]+['','The steps below are for '+('the combo you typed' if a.combo else 'one skill')+'. Make a new plan with this combo if you want to play it.','']
-    L+=['%d. **%s %s**: %s%s'%(k,s.title(),n['name'],n['text'],' (%s)'%n['where'] if n['where'] else '') for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
+    you=lambda d:'' if not d else '. For you: '+'; '.join(['%s %s (%+.1f%%)'%tuple(x) for x in changes(d)] or ['nothing by itself'+(', it is on the way to '+d['to'] if d['to'] else '')])
+    L+=['%d. **%s %s**: %s%s%s'%(k,s.title(),n['name'],n['text'],' (%s)'%n['where'] if n['where'] else '',you(each[k-1] if each else None)) for k,(s,n) in enumerate(steps,1)] or ['No change found that beats the current tree.']
     if C:
         for t,x in told(C).items(): L+=['','## '+t,'']+['- '+y for y in x]
-        if nxt: L+=['','## Your next levels','']+['- **%s**: %s%s'%(x[1],x[2],' (%s)'%x[4] if x[4] else '') for x in nxt]
+        if nxt: L+=['','## Your next levels','']+['- **%s**: %s%s%s'%(x[1],x[2],' (%s)'%x[4] if x[4] else '',you(each[len(steps)+k] if each else None)) for k,x in enumerate(nxt)]
     if gaps is None: w.append('The check for things the score leaves out did not run.')
     if w: L+=['','## Watch out','']+['- '+x for x in w]
     # ponytail: keyword list, not a real model of what the score misses; extend when a plan drops something useful

@@ -8,7 +8,7 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". The first plan takes about four minutes, later ones about a minute and a half.
 3. The picture and steps open in your browser. "Add to in-game Build Planner" saves the plan where the game looks for it.
 
-Nothing to install. It only goes online to fetch the link you paste. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
+Nothing to install. It only goes online to fetch the link you paste, and to open the wiki and trade pages you click. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
 
 ## Combos
 
@@ -19,7 +19,7 @@ The app works out what to press by itself, one combo for bosses and one for pack
 3. Every set of two and three skills gets a quick score, and the best ones are worked out in full. A skill you do not have yet must be worth at least 5%.
 4. It plans the same character at level 80, for a boss kill in about 4 seconds. The passives you take today are only ones that this later tree also has.
 5. It checks the support gems you already use too. One that adds nothing is marked as free to move, and a gem below your level is listed to be raised.
-6. It switches your own buffs off and tries every one your Spirit, level and attributes allow, yours included. The best ones are listed, with the level to raise them to. It also tries every rune you can use, and every ascendancy passive, and says how many percent each one adds. An ascendancy line that the math cannot read is named.
+6. It switches your own buffs off and tries every one your Spirit, level and attributes allow, yours included. The best ones are listed, with the level to raise them to. It also names the buff to get with your next 30 Spirit. It tries every common rune that drops at your level, and every ascendancy passive, and says how many percent each one adds. A Greater Body Rune can be used from level 30, for example, but only drops from level 57, so it is not suggested before that. Rare named runes, idols and soul cores are left out. An ascendancy line that the math cannot read is named.
 7. It puts all gem changes in order, the best next one first, each counted on top of the ones before it. One that costs more mana than it is worth is left out.
 8. It lists the lines and uniques to look for with links to the trade site, and the points of your next levels.
 
@@ -27,18 +27,19 @@ Name the skills you want to play with, like `Shroud, Blade Vortex`, and the comb
 
 Untick the box, or leave out `--auto`, to have your own combos scored as they are.
 
-To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. The whole loop is scored: all damage divided by all time, with cooldowns. Passives are then picked for the combo and not for one skill.
+To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. It is scored over one whole boss fight of 60 seconds: every charge is ready at the start, then the combo repeats, and all damage is divided by all time. Passives are then picked for the combo and not for one skill.
 
 - Add the time you spend moving, like `Dagger Stab x4, Dodge 2s`. You deal no hits then, but burns keep ticking and cooldowns keep running. If you were waiting for a cooldown anyway, dodging costs nothing. Poison keeps ticking until it runs out.
 - Some skills can be used while walking, like Cobra Lash or traps. Type those in place of the dodge, for example `Dagger Stab x4, Cobra Lash x4`.
 - Impale counts here. Skills that Impale put them in, other attacks take them out. A stored Impale is 30% of the physical hit before armour, times magnitude. Path of Building does not have this yet, so it is our own estimate. What an attack takes out is added to its hit, so the Poison of that hit grows too.
-- Poison is followed stack by stack. Only the strongest ones deal damage, one by default and two with Viper Strike and two weapons. Necrotic Poison has no limit. Viper's Bite turns regular Poison into Necrotic Poison and calls a serpent if enough damage is left in it. Cobra Lash turns it too, at its own strength, and on packs it copies it to everyone it chains to.
+- Poison is followed stack by stack. Only the strongest ones deal damage, one by default and two with Viper Strike and two weapons. Necrotic Poison has no limit. Viper's Bite turns regular Poison into Necrotic Poison and calls a serpent if enough damage is left in it, so it needs new Poison before every bite. Cobra Lash turns it too, at its own strength, and on packs it copies it to everyone it chains to.
 - Burns and freezes get popped. Concussive Trap uses up an Ignite for a fire projectile (one of the three is assumed to hit) and a Freeze for an Icy Blast. The order you type matters: put it after the skill that ignites. A popped burn stops burning, so popping is not always better.
-- Stealth counts. Type `Shroud, Dagger Stab x4` and the first stab is an Ambush: 2% more damage per Darkness, lucky with an Engraved Knife, both weapons hit if the skill says so, and a Shade repeats it for half. Traps, Marks and Ethereal Knives keep you hidden, anything else ends it. Knives thrown while hidden leave Spectral Impales, which come out first and explode for 60%. Viper Strike out of Stealth gives your next melee attacks a Virulent Burst. Cooldowns stand still while hidden, but every trap gets one use back.
+- Stealth counts. Type `Shroud, Dagger Stab x4` and the first stab is an Ambush: 2% more damage per Darkness, lucky with an Engraved Knife, both weapons hit if the skill says so, and a Shade repeats it for half. Traps, Marks and Ethereal Knives keep you hidden, anything else ends it. Knives thrown while hidden leave Spectral Impales, which come out first and explode for 60%. Viper Strike out of Stealth gives your next melee attacks a Virulent Burst. A stab out of Stealth is taken to fail 4 times in 10, because the enemy moved or saw you, which is a guess. So a combo that also works without it wins over one that only looks good on paper. Cooldowns stand still while hidden, but every trap gets one use back.
 - Impales taken out of a poisoned enemy explode for 20% of their damage again, for the share of time it is poisoned, and leave a wound that makes Poison stronger. Freezing Trap's Ice Fragments count, one per trap that takes an Impale.
 - "Increased Damage if your Hits have Extracted Impale" or "if you've inflicted a Damaging Ailment" count when your combo does that. The bonuses that start with a Freeze (Freezing Mark, Ice Bite, Intimidate) count for the share of time they last.
 - Freeze needs 100% buildup, or 70% on a boss with Freezing Mark in the combo. A frozen boss can be popped 3 times. Buildup is counted as zero for 14 seconds after a Freeze, which is a guess from player reports.
 - Pestilent Volley leaves a gas cloud if the enemy is Poisoned, and a Detonator such as Fire Trap sets it off. On a boss, 4 of the 6 knives are assumed to hit and leave one cloud, which is a guess: the game does not say. The same goes for the knives of Whirling Blades and Ethereal Knives (4 hit a boss, 8 out of Stealth).
+- Trap weapons that grant Release Toxins count. When a trap goes off it leaves a gas cloud that poisons, and a Detonator such as Fire Trap blows it up.
 - Whispers of the Damned makes your next attacks stronger, one attack per 10 monster power. A boss is worth two.
 - Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Traps are always thrown with a trap weapon, as in the game.
@@ -47,7 +48,9 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Withering Presence and Attrition count on bosses, as if the boss stays close to you for the whole fight.
 - Jagged Edge counts: every Impale you take out leaves a shard for 8 seconds. The combo is played once to see how many shards it keeps up, up to the limit of the gem.
 - Two Infiltrator passives that Path of Building does not have yet count: Maligaro's Workshop makes every Impale a Spectral one, and the Lord's Labyrinth fires Dart Traps with each trap (one dart is taken to hit).
-- Not counted: pops from other skills, Impales from items, Neurotoxin, and Blind. Things that need a group, like chains and Herald explosions, count for packs, see below.
+- Passives that follow what you do count too: damage per Hazard triggered or Poison inflicted lately, bonuses for the first or third trap out of Stealth, longer living and extra Shades, more Impales on one enemy, and wounds. The combo is played once to see how much of each it reaches.
+- Life that mana can take over counts only for the mana the combo leaves you, spread over three times that a boss empties your life in a fight. That three is a guess.
+- Not counted: pops from other skills, Neurotoxin, Blind, Wither, Conduit, flasks, extra dagger projectiles, a chance to pierce, longer or shorter fuses on traps, and bonuses for being hit lately, for low life, or against one kind of monster such as Undead. Things that need a group, like chains and Herald explosions, count for packs, see below.
 
 The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it allows 4 hits in a row before you must be able to move, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
 
@@ -57,7 +60,7 @@ Type what you press on packs in the second box, like `Fire Trap, Cobra Lash`. Pa
 
 It is played press by press: 6, 10 or 16 monsters of your level, tight or spread out, 15 metres to the next pack. You press the combo once, then repeat its last skill without a cooldown until they are dead. Skills that let you walk keep you moving. Area, chains, burns, poison, freezes, Herald of Ice, Shroud's dash and charges all count, and the plan shows one fight as a list. It also suggests a faster combo made only of skills you can use while walking.
 
-The monsters stand still, and curses and exposure you press are left out. Use the number to compare combos, not as a promise.
+The monsters stand still, and curses and exposure you press are left out. Use the number to compare combos, not as a promise. The presses stay the same when a passive makes you faster, so a few percent up or down on packs means little.
 
 ## How the math is checked
 
@@ -67,7 +70,9 @@ There are many ways skills work together, so nothing here relies on one person r
 - **Two ways to the same answer.** `core.lua` scores a boss combo with a formula. `packs.lua` plays the same fight press by press with real dice. If they differ by more than 10%, the plan says so. `check_combos.lua` compares them on random combos, and that is how most mistakes were found.
 - **A list of what is missing.** `audit.lua` takes every line of your passives and gear, and every support gem, off once. If no number moves, the line goes on the "Not in the math" list in your plan. So does every gem effect that nobody reads.
 
-After a change, run `python test_math.py`. It runs all of this side by side. What none of it can find is a rule that the game's text gets wrong: for that, compare a number with the game.
+- **Every passive of the tree.** `check_tree.lua` puts each of the about 2,460 different passive lines on the build, one at a time. None may break the score, and more damage or attack speed may never lower the damage.
+
+After a change, run `python test_math.py`. It runs all of this side by side, in about a minute and a half. Give it a build of your own as well, like `python test_math.py myplan/next.xml`. What none of it can find is a rule that the game's text gets wrong: for that, compare a number with the game.
 
 ## Overlay for playing
 
@@ -75,15 +80,16 @@ Press "Play with overlay" after you have a plan. A small panel stays on top of t
 
 - **Combo**: what to press on a boss and on packs, in order. Green is a gem you still need. Below that is a key for each skill, the skills to build around, the level of your best uncut skill gem and your free passive points.
 - **Optimize now** is always at the top. New combos show up in about 15 seconds after the first time, and the rest follows while you play. It uses the character from when you made the plan, unless you connected your account, see below.
-- **Tree**: the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Copy name" copies that name for the search box of the passive tree. After the respec come the points of your next levels. Below the map is the order for your ascendancy points.
-- **Gems**, **Gear** and **Later**: what to cut, move, buy and look for, and where the build is going.
+- **Tree**: the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Copy name" copies that name for the search box of the passive tree. After the respec come the points of your next levels. Each line of the passive has the number behind it for your character, like Life 683 to 717, then what the step does to boss damage, packs and life. "Not counted" means the math cannot read that line. Below the map is the order for your ascendancy points.
+- **Gems**, **Gear** and **Later**: what to cut, move, buy and look for, and where the build is going. Gear also says when another kind of weapon would be better with the same lines as yours, and it has two buttons that copy a search text for vendors, one for weapons and one for armour and jewellery. Press Ctrl+V in the vendor's search box, and everything with a good roll of a line you want lights up.
+- **Quests**: the campaign rewards you keep for good that you do not have yet, with the area, what to kill or do, and what each one gives your character. Where you have to pick one, like the Venom Draughts, it says which and why. What you missed in earlier acts is there too. When you enter an area that has one, a gold line says so on every tab. Click one you already have and it goes away.
 - A click on a skill opens its page on the [PoE2 wiki](https://www.poe2wiki.net). "Buy" opens the search on the official trade site, for things your level can use.
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
 - "I put it on" compares new items with that one until you close the overlay.
 - "Hide" leaves only the title bar. An item you check still shows up there.
 - To record it in OBS, add a Window Capture, pick "PoE2 Respec overlay" and set the match to "Window title must match". Capturing only the game window leaves it out.
 
-It sends nothing to the game. It looks at the clipboard once after you copy something, only while Path of Exile 2 is the front window. It knows the gear from when you made the plan, so make a new plan after big changes.
+It sends nothing to the game. It reads three things from the game's log file, `logs/Client.txt`: the area you enter, your level, and passive points from quests. That keeps your free points right while you play. Nothing from it leaves your PC. It looks at the clipboard once after you copy something, only while Path of Exile 2 is the front window. It knows the gear from when you made the plan, so make a new plan after big changes.
 
 ## Connect your account
 
@@ -120,7 +126,8 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--gem N` | with `--auto`: level of your best uncut skill gem | any your level allows |
 | `--fresh` | with a character file: gets that character from pathofexile.com first, see Connect your account | off |
 | `--quest N` | passive points from quests. With this the unspent points follow from your level | not used |
-| `--secs N`, `--seeds N` | search time and number of searches | 20, half your CPU threads (2 to 6) |
+| `--last FOLDER` | an earlier plan. It is kept unless a new one is more than 1% better, so the tree does not change its mind every level | none |
+| `--secs N`, `--seeds N` | search time and number of searches | 15, half your CPU threads (2 to 6, at most 3 with `--auto`) |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
 Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).
@@ -137,6 +144,9 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - Scores are only as good as the Configuration tab of the build. It warns when a gain depends on enemy resistance.
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding.
 - The `.build` file has not been tested in game yet.
+- Weapon set passive points are not planned, only the normal ones.
+- The places of quest rewards come from player guides for 1.0, not from the game's files. What they give does come from the game's files.
+- The log cannot tell characters apart when you get a quest point. If you play two at the same time, set your free points by hand.
 
 Check: `python test_optimize.py`, `python test_math.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
 

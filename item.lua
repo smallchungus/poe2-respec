@@ -5,7 +5,7 @@ local function say(...) io.stdout:write("ITEM ",table.concat({...},"|"),"\n") io
 local RES={{"FireResist","fire"},{"ColdResist","cold"},{"LightningResist","lightning"}}
 local function measure(ov) local r={d={}}
   for i,s in ipairs(SKILLS) do local d,o=skilldmg(s,function(g,a,skip) pickskill(g,a) return CF(ov,false,nil,skip) end,i>1,ov) r.d[i]=d if i==1 then r.o=o end end
-  local o=r.o r.ehp=num(o.TotalEHP) r.hit=math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken)) return r end
+  local o=r.o r.ehp,r.hit=safe(o,SKILLS[1]) return r end
 local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
 local B=measure({}) local last
 local function check(raw)

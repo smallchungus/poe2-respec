@@ -22,6 +22,8 @@ RULE={
   knives=4, clouds=1, cloudtime=8, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife), seconds a cloud stays
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less
   fight=60, -- seconds a boss fight takes. Your mana has to last that long, without a flask
+  slip=.4, -- a guess: how often a stab out of Stealth does not count as one, because the enemy moved or you were already seen. A combo that only works with it is worth less
+  bars=3, -- a guess: how often a boss empties your life in that time, with flasks filling it again. Mana that takes hits for you is spent every time
   eclipse=5, -- seconds in which Eclipse has hardly drained your Darkness: the drain starts after 3 and speeds up
   rearm=4, -- seconds until a rearmed trap can go off again
   marked=70, -- Freezing Mark: freeze buildup a boss needs, in percent

@@ -19,16 +19,16 @@ local names={} for _,p in ipairs(base.parts) do names[p.name]=true if not seen[p
 -- a combo is a list of blocks {skill, times}. Skill 0 is half a second of dodging.
 local function blocks(s) local b={} for _,i in ipairs(s.seq) do local n,k=0,1 if i<0 then k=math.ceil(-i*2) else n=s.parts[i].name end if b[#b] and b[#b][1]==n then b[#b][2]=b[#b][2]+k else b[#b+1]={n,k} end end return b end
 local START,DODGE=blocks(base),typed and not PACK
-local function getter() local m={} return function(g,a) local k=g*1e6+a+SHARDS*1e9 if not m[k] then m[k]=ask(g,a) end return m[k] end end
+local function getter() local m={} return function(g,a) local k=g*1e6+a+SHARDS*1e9+TALLY[1]*1e11+TALLY[2]*1e12 if not m[k] then m[k]=ask(g,a) end return m[k] end end
 local function limits(s) local still,run,most=0,0,0 for _,p in ipairs(s.parts) do if p.still then still=still+p.t end end
   for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) else run=0 end end end if not typed and run>=2*#s.seq then most=99 end return still/s.info.time,most,s.gap/s.info.time end
 local function rate(s,get) if PACK then if not s.X then packread(s,get) end return (packs(s,get,{})) end return (loopdmg(s,get,{})) end
-base.B=impbonus({}) local now=rate(base,getter()) local STILL,RUN,GAP=1,4,0 if typed and not PACK then STILL,RUN,GAP=limits(base) end
+CARE=cares() base.B=impbonus({}) local now=rate(base,getter()) local STILL,RUN,GAP=1,4,0 if typed and not PACK then STILL,RUN,GAP=limits(base) end
 local MANY=math.max(PACK and 3 or 4,#base.parts) local WIDE,LONG=math.max(PACK and 4 or 6,#START+2),PACK and 10 or 24 local evals,memo=0,{}
 local function key(set) local t={} for n in pairs(set) do t[#t+1]=n end table.sort(t) return table.concat(t,", ") end
 -- best order and counts for one set of skills. quick: only score a few obvious orders, these ones included
 local function climb(set,from,quick) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) if memo[k] and not from then return memo[k] end local r=from and memo[k] or {d=0,o=-1e9,set=set} if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} for i,p in ipairs(s.parts) do at[p.name]=i end
-  local function try(b) evals=evals+1 for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
+  local function try(b) evals=evals+1 if USES then s.tally=nil end for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
     for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 end end
     for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
     if PACK then local d=rate(s,get) return d*cost-now*(.004*uses+.01*#b+.03*#s.parts),d,true end -- a pack is over in seconds: simple wins
