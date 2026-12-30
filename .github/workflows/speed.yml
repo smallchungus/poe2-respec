@@ -1,0 +1,23 @@
+name: speed
+
+on:
+  push:
+    branches: [speed]
+
+jobs:
+  speed:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: PathOfBuildingCommunity/PathOfBuilding-PoE2
+          ref: v0.28.0
+          path: pob
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/speed.py out/speed tests/build.xml
+        env:
+          PYTHONUTF8: "1"
