@@ -1,6 +1,6 @@
 """Reads the damage number that the game shows above a boss's life bar out of a recording: every hit, critical or not.
 
-  python damage.py recording.mp4 [--from 1:43:20 --to 1:46:20] [--out hits.json]
+  python tools/damage.py recording.mp4 [--from 1:43:20 --to 1:46:20] [--out hits.json]
 
 Without times it looks for the boss fights itself. Needs ffmpeg. This is the only check of the combo math that does not come from the same reading of the game's texts."""
 import argparse,glob,json,os,subprocess

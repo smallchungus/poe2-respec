@@ -1,0 +1,79 @@
+"""Turns the answers into lists a player can follow: gems, gear, keys, searches for the trade site and for vendors."""
+import base64,gzip,json,re,urllib.parse
+from ask import names
+def gains(d): return ', '.join('%s %+.0f%%'%(n,d[k]*100) for k,n in(('boss','boss'),('pack','packs'),('life','life')) if abs(d.get(k,0))>=.005)
+def trade(league,level,**what):
+    """A link to the official trade site for things you can use at this level. The last part of such a link is the search itself, zipped."""
+    q={'status':{'option':'securable'},**what,'filters':{'req_filters':{'filters':{'lvl':{'max':level}}}}}
+    return 'https://www.pathofexile.com/trade2/search/poe2/%s/%s'%(urllib.parse.quote(league),base64.urlsafe_b64encode(b'\x1f\x8b\x08'+bytes(6)+b'\3'+gzip.compress(json.dumps(q,separators=(',',':')).encode())[10:]).decode().rstrip('='))
+def keys(use,kind):
+    """Which key for which skill: the stab you use most under your left hand's rest, on the mouse, and what you press once in a while around WASD."""
+    free=['Left mouse','Right mouse','Q','E','R','T','F','Middle mouse']; out={}
+    for k,at in(('melee',('Left mouse','Right mouse')),('other',('Right mouse','Left mouse')),('stealth',('Q',)),('trap',('E','R','T','F'))):
+        for n in use:
+            if kind.get(n,'other')==k and n not in out: x=next((x for x in(*at,*free[2:],*free) if x in free),None); x and (free.remove(x),out.update({n:x}))
+    return sorted(([x,n] for n,x in out.items()),key=lambda x:['Left mouse','Right mouse','Middle mouse','Q','E','R','T','F'].index(x[0]))
+def gemlist(R,level,league):
+    """One entry for each skill you press: what goes in it, and what of that you still have to get."""
+    use=names(R['boss'],R['pack']); idle=[(s,n) for n,s in R['idle']]; spare=idle+[(s,n) for n,(ss,on) in R['have'].items() if n not in use and not on for s in ss]; out=[]
+    for n in use:
+        every,add,b,p=R['sup'].get(n) or (','.join(R['have'].get(n,([],))[0]),'',0,0); t=[]
+        for x in filter(None,every.split(',')): src=next((k for k in spare if k[0]==x),None) if x in add.split(',') else None; src and spare.remove(src); t.append([x,'from '+src[1] if src else 'new' if x in add.split(',') else 'idle' if (x,n) in idle else ''])
+        out.append(dict(skill=n,new=R['new'][n][0] if n in R['new'] else None,up=R['raised'].get(n),free=len(t)<2,url=trade(league,level,type=n) if league and n in R['new'] else None,sup=t,boss=b,pack=p))
+    kind={(d['skill'],x[0]):x[1] for d in out for x in d['sup']}; todo=[dict(text='Cut '+d['skill'],gain='',note='Uncut skill gem, level %d or higher'%d['new'],url=d['url']) for d in out if d['new']]+[dict(text='Take %s out of %s'%x,gain='mana',note='It empties your mana flask, one drink for every use',url=None) for x in R['drop']]
+    for d in R['steps']:
+        src=kind.get((d['skill'],d['what']),''); g=gains(d) or 'small'
+        if d['kind']=='sup': todo.append(dict(text='%s in %s'%(d['what'],d['skill']),gain=g,note='. '.join(x for x in('Move it '+src if src.startswith('from ') else '','%s then costs life, not mana'%d['skill'] if d['what']=='Lifetap' else '') if x),url=None))
+        elif d['kind']=='up': todo.append(dict(text='Raise %s from %d to %s'%(d['skill'],R['raised'][d['skill']][0],d['what']),gain=g,note='Uncut spirit gem' if d['skill'] in [b['skill'] for b in R['buffs']] else 'Uncut skill gem',url=None))
+        else: todo.append(dict(text='Cut %s and turn it on'%d['skill'],gain=g,note='Uncut spirit gem, level %s'%d['what']+('. Turn off '+', '.join(R['off']) if R['off'] else ''),url=trade(league,level,type=d['skill']) if league else None))
+    return dict(list=out,todo=todo,buffs=[dict(d,gain=gains(d['now'] or d)) for d in R['buffs']],more=R.get('more') and dict(R['more'],gain=gains(R['more'])),unused=[n for n,(_,on) in R['have'].items() if n not in use and not on])
+def gearlist(shop,level,league):
+    """What to look for on each piece of gear, runes for its sockets, and uniques you can wear now. Each with what it adds."""
+    pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called={'Weapon 1':'Main hand','Weapon 2':'Off hand','Weapon 1 Swap':'Second weapon set'}
+    same={} # boots, helmet and body armour often want the same lines
+    for s in dict.fromkeys(d['slot'] for d in shop['lines']): same.setdefault(tuple((d['text'],pct(d)) for d in [d for d in shop['lines'] if d['slot']==s and max(d['dmg'],d['life'])>=.03][:2]),[]).append(called.get(s,s))
+    q=[]; runes={}
+    for d in sorted(shop['uniques'],key=lambda d:-d['v']-d['dmg']/2): len(q)<5 and sum(x['slot']==d['slot'] for x in q)<2 and q.append(d) # damage counts a bit more here, since that is what people look for in a unique
+    for s in dict.fromkeys(d['slot'] for d in shop['runes']): # the best rune for damage and the best one for life, for each piece
+        mine=[d for d in shop['runes'] if d['slot']==s]
+        for d in {d['name']:d for k in('dmg','life') for d in sorted(mine,key=lambda d:-d[k])[:1] if d[k]>.035}.values(): runes.setdefault((d['name'],d['text']),[]).append((d['empty']<1,called.get(s,s),pct(d)))
+    kind={}
+    for d in sorted(shop.get('bases',[]),key=lambda d:-d['v']): d['v']>.01 and kind.setdefault(d['slot'],d)
+    return dict(bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],url=trade(league,level,type=d['name']) if league else None) for d in kind.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+def atleast(n):
+    """A search pattern for numbers from about n up. Rounded down to the first digit of n, to keep it short. A longer number is found by its last digits."""
+    n=str(max(1,int(n))); k=len(n); return r'\d'*k if n[0]=='1' else '(%s|%s)'%(('9' if n[0]=='9' else '[%s-9]'%n[0])+r'\d'*(k-1),r'\d'*(k+1))
+def vendor(shop):
+    """What to paste in a vendor's search box, so that things with a line you want light up. A line counts from about 60% of the best roll at your level. The game reads each line of an item by itself, upper and lower case are the same, and the box takes 250 letters."""
+    out=[]; kinds='|'.join(dict(Warstaff='quarterst',Staff='sta',Focus='foci',Shield='tower|targe|crest').get(k,k.lower()) for k in shop.get('kinds',[]))
+    for what,weapon in(('Weapons',True),('Armour and jewellery',False)):
+        top='"s: (%s)" '%kinds if weapon and kinds else ''; every={d['name'].lower():d['name'].lower() for d in shop.get('bases',[]) if weapon and d['v']>.01}
+        for d in shop['lines']:
+            t=d['text'].lower(); n=list(re.finditer(r'\d+(\.\d+)?',t)); adds=t.startswith('adds')
+            if d['slot'].startswith('Weapon')!=weapon or d['v']<.025 or len(n)!=1+adds: continue # two numbers are two lines on the item, and each has its own entry
+            rest=('to ' if adds else '')+'%s'+re.sub(r'([+().*?|])',r'\\\1',t[n[-1].end():]).replace('%','%%'); s='|'.join([*every.values(),rest%atleast(float(n[-1][0])*.6)])
+            if rest not in every and len(top)+len(s)+2<=250: every[rest]=rest%atleast(float(n[-1][0])*.6)
+        if every: out.append([what,top+'"'+'|'.join(every.values())+'"'])
+    return out
+def fits(d): return '. '.join(t+', '.join(x) for t,x in(('Empty socket: ',d['empty']),('Needs a socket first: ',d['slots'])) if x)
+def told(C):
+    """The same lists as text, for the written plan."""
+    g,i=C.get('gems'),C.get('gear'); L={}
+    if g: L['Gems to get and move']=['%s%s: %s%s'%(d['skill'],' (new, uncut skill gem level %d or higher)'%d['new'] if d['new'] else ' (raise it from level %d to %d)'%tuple(d['up']) if d.get('up') else '',', '.join(x+(' (%s)'%dict(idle='does nothing here').get(s,s) if s else '') for x,s in d['sup']) or 'no support gems','' if not(d['boss'] or d['pack']) else '  [boss %+.0f%%, packs %+.0f%%]'%(d['boss']*100,d['pack']*100)) for d in g['list']]+(['Not pressed any more: '+', '.join(g['unused'])] if g['unused'] else [])
+    if g and g.get('todo'): L['Do these in order']=['%d. %s%s%s'%(k,d['text'],': '+d['gain'] if d['gain'] else '','. '+d['note'] if d['note'] else '') for k,d in enumerate(g['todo'],1)]
+    if g and g.get('buffs'): L['Buffs to keep on']=['%s (%d of your %d Spirit): %s'%(d['skill'],d['spirit'],d['free'],d['gain']) for d in g['buffs']]
+    if C.get('asc'): L['Ascendancy points, in this order']=['%s: %s'%(d['take'],d['gain'] or 'nothing the math can see')+('. Not in the math: '+d['miss'] if d['miss'] else '') for d in C['asc']]
+    if C.get('buy'): L['Worth getting']=['%s: %s'%(d['skill'],d['why']) for d in C['buy']]
+    if i: L['Items to look for']=['Better kind of weapon: %s, %s, with the same lines as yours: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '+d['why'] if d['why'] else '') for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
+    if i and i.get('search'): L['Paste this in the search box of a vendor']=['%s: %s'%tuple(x) for x in i['search']]
+    if C.get('later'): L['Late game']=['%s: %s'%tuple(x) for x in C['later']]
+    return L
+SAYS=(('Magnitude of Poison','Poison a second'),('Poison Duration','Poison lasts'),('Impale Magnitude','Each Impale'),('Critical Damage','Crit damage'),('Critical Hit Chance','Crit chance'),('Evasion','Evasion'),('Energy Shield','Energy Shield'),('Armour','Armour'),('taken from Mana','Hit taken by mana'),('Mana Regeneration','Mana back a second'),('maximum Life','Life'),('maximum Mana','Mana'),('Movement Speed','Movement speed'),('Stun Threshold','Stun threshold'),('Ailment Threshold','Ailment threshold'),('Spirit','Spirit'),*[(x+' Resistance',x+' resistance') for x in('Fire','Cold','Lightning','Chaos')],*[(x,x) for x in('Strength','Dexterity','Intelligence')],('Damage','One '))
+def lines(text,d):
+    """Every line of a passive, with the number behind it for this character."""
+    for l in text.split(' / '):
+        if d and l.replace('\n',' ') in d['dead']: yield l,'not counted'; continue
+        k=next((k for w,k in SAYS if w in l),None); s=next((s for s in d['stats'] if s[0]==k or k=='One ' and s[0].startswith(k)),None) if d and k else None; yield l,(s[0]+' ' if k=='One ' else '')+'%s \u2192 %s'%tuple(s[1:]) if s else ''
+def changes(d):
+    """What a step does in the end: [what, before and after, percent]."""
+    return [[t,f%d[k][0]+' \u2192 '+f%d[k][1] if '.' in f else format(round(d[k][0]),',')+' \u2192 '+format(round(d[k][1]),','),(d[k][1]/d[k][0]-1)*100] for k,t,f in(('boss','Boss damage','%d'),('pack','Packs a minute','%.1f'),('life','Effective life','%d')) if d.get(k) and d[k][0]>0 and abs(d[k][1]/d[k][0]-1)>=.005]

@@ -1,10 +1,11 @@
-"""python check_game.py [GAME FOLDER] : are Path of Building's numbers still the ones in the game on this computer? Needs Node, takes about 20 seconds. Run it after a game patch.
-python check_game.py --ask "necrotic poison" : who reads it, Path of Building, this tool or nobody. To only look something up, gamedata.py is faster and knows more.
+"""python tools/check_game.py [GAME FOLDER] : are Path of Building's numbers still the ones in the game on this computer? Needs Node, takes about 20 seconds. Run it after a game patch.
+python tools/check_game.py --ask "necrotic poison" : who reads it, Path of Building, this tool or nobody. To only look something up, gamedata.py is faster and knows more.
 It reads the installed game's own tables, changes nothing there, and compares damage, cooldowns, uses, every other number of every gem at every level, the game's constants, and the rule texts that rules.lua reads.
 What is not in those files: the code that plays a fight out, which runs on the game's servers. Only a recording shows that, see damage.py."""
 import collections,json,os,re,sys
 import gamedata
-from optimize import H,lua
+sys.path.insert(0,os.path.dirname(gamedata.D)+'/respec')
+from calc import ROOT as H,lua
 ASK=sys.argv[2] if sys.argv[1:2]==['--ask'] else None
 GAME=sys.argv[1] if len(sys.argv)==2 else gamedata.GAME
 def compare(T,P): # T the game's tables, P what Path of Building has. Returns how much was compared, and every difference
@@ -15,7 +16,7 @@ def compare(T,P): # T the game's tables, P what Path of Building has. Returns ho
     const={x['Id'].strip():x['Value']/(x['Divisor'] or 1) for x in T['GameConstants']}
     for k,v in P['const'].items(): same(k,v,const.get(k.strip()))
     clean=lambda t:' '.join((t or '').split()); text={x['Id']:clean(x['Definition']) for x in T['KeywordPopups']}
-    for k in set(re.findall(r'read\("(\w+)"',open(H+'/rules.lua',encoding='utf8').read())): n['rule texts']+=1; clean(P['texts'].get(k))==text.get(k) or bad.append('the text about %s: %s'%(k,text.get(k)))
+    for k in set(re.findall(r'read\("(\w+)"',open(H+'/respec/lua/rules.lua',encoding='utf8').read())): n['rule texts']+=1; clean(P['texts'].get(k))==text.get(k) or bad.append('the text about %s: %s'%(k,text.get(k)))
     for i,g in enumerate(T['GrantedEffects']):
         p=P['skills'].get(g['Id'])
         if not p: continue
@@ -53,7 +54,7 @@ def ask(T,P,word): # T the game's tables, P who reads what
         if all(p in x['Id'].lower() for p in w.split()): yield 'NUMBER %s = %g'%(x['Id'],x['Value']/(x['Divisor'] or 1))
 if __name__=='__main__':
     d=H+'/out/game'; g=gamedata.load(GAME); T={n:g.rows(n) for n in g.T}
-    if ASK: lua('game.lua',ASK=1,IN=H+'/test_build.xml',OUT=d+'/read.json'); t=list(ask(T,json.load(open(d+'/read.json',encoding='utf8')),ASK)); sys.stdout.reconfigure(encoding='utf8'); print('\n'.join(t) or 'nothing about '+ASK); raise SystemExit(not t)
-    lua('game.lua',OUT=d+'/pob.json'); n,bad=compare(T,json.load(open(d+'/pob.json',encoding='utf8')))
-    lua('game.lua',ASK=1,IN=H+'/test_build.xml',OUT=d+'/read.json'); assert any('duration of 16 seconds" read by this tool' in x for x in ask(T,json.load(open(d+'/read.json',encoding='utf8')),'lethal venom')),'--ask misses Lethal Venom'
+    if ASK: lua(H+'/tools/check_game.lua',ASK=1,IN=H+'/tests/build.xml',OUT=d+'/read.json'); t=list(ask(T,json.load(open(d+'/read.json',encoding='utf8')),ASK)); sys.stdout.reconfigure(encoding='utf8'); print('\n'.join(t) or 'nothing about '+ASK); raise SystemExit(not t)
+    lua(H+'/tools/check_game.lua',OUT=d+'/pob.json'); n,bad=compare(T,json.load(open(d+'/pob.json',encoding='utf8')))
+    lua(H+'/tools/check_game.lua',ASK=1,IN=H+'/tests/build.xml',OUT=d+'/read.json'); assert any('duration of 16 seconds" read by this tool' in x for x in ask(T,json.load(open(d+'/read.json',encoding='utf8')),'lethal venom')),'--ask misses Lethal Venom'
     print('compared: '+', '.join('%d %s'%(v,k) for k,v in n.items())); print('\n'.join(bad[:40]) or 'all the same'); raise SystemExit(bool(bad))

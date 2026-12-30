@@ -1,4 +1,5 @@
-"""python test_overlay.py PLANFOLDER : opens the overlay off screen on a finished plan, tries every tab and button, checks an item, and with --press presses Optimize too."""
+"""python tests/test_overlay.py PLANFOLDER : opens the overlay off screen on a finished plan, tries every tab and button, checks an item, and with --press presses Optimize too."""
+import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
 import copy as cp,ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test

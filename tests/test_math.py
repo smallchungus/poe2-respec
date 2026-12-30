@@ -1,31 +1,33 @@
-"""python test_math.py [BUILD.xml] : every check of the combo math, side by side. About two minutes. Run it after any change to rules.lua, core.lua or packs.lua, and after a new Path of Building."""
+"""python tests/test_math.py [BUILD.xml] : every check of the combo math, side by side. About two minutes. Run it after any change to rules.lua, core.lua or packs.lua, and after a new Path of Building."""
+import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
 import os,re,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
-from optimize import H,ascend,buffs,grow,lua,names,pick,priority,rewards,shopping,supports
+from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports
+from calc import lua
 from quests import ROWS
-IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else H+'/test_build.xml'
-def rules(combo): lua('test_combo.lua',IN=H+'/test_build.xml',COMBO=combo); return 'rules hold for '+combo
+IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else ROOT+'/tests/build.xml'
+def rules(combo): lua(ROOT+'/tests/rules.lua',IN=ROOT+'/tests/build.xml',COMBO=combo); return 'rules hold for '+combo
 def agree(seed): # the formula against the same fight played with dice, once more with Jagged Edge on
-    w=float(re.search(r'WORST ([\d.]+)%',lua('check_combos.lua',IN=IN,SEED=seed,N=12,NEW='Jagged Edge' if seed==5 else None))[1]); assert w<12,'formula and replay differ by %.1f%% (seed %d)'%(w,seed); return '12 random combos, formula and replay within %.1f%%'%w
+    w=float(re.search(r'WORST ([\d.]+)%',lua(ROOT+'/tests/combos.lua',IN=IN,SEED=seed,N=12,NEW='Jagged Edge' if seed==5 else None))[1]); assert w<12,'formula and replay differ by %.1f%% (seed %d)'%(w,seed); return '12 random combos, formula and replay within %.1f%%'%w
 def audit(_):
     t=lua('audit.lua',IN=IN,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); n,m=re.search(r'AUDIT\|(\d+)\|(\d+)',t).groups(); return '%s lines taken off, %s not in the math'%(n,m)
 def tree(part): # every line of every passive, one at a time
-    t=lua('check_tree.lua',IN=IN,COMBO=best.result()[0][0],CLEAR=best.result()[1][0],PART=part,OF=6); n,m,o,bad=map(int,re.search(r'TREE\|(\d+)\|(\d+)\|(\d+)\|(\d+)',t).groups()); assert n>300 and not bad,t[-600:]; return '%d passive lines, %d move the score, %d are not in the math'%(n,m,o)
-def lines(_): t=lua('test_lines.lua',IN=H+'/test_build.xml'); return re.search(r'RES ok (.*)',t)[1]
+    t=lua(ROOT+'/tests/tree.lua',IN=IN,COMBO=best.result()[0][0],CLEAR=best.result()[1][0],PART=part,OF=6); n,m,o,bad=map(int,re.search(r'TREE\|(\d+)\|(\d+)\|(\d+)\|(\d+)',t).groups()); assert n>300 and not bad,t[-600:]; return '%d passive lines, %d move the score, %d are not in the math'%(n,m,o)
+def lines(_): t=lua(ROOT+'/tests/lines.lua',IN=ROOT+'/tests/build.xml'); return re.search(r'RES ok (.*)',t)[1]
 # ascendancy points that change a fight, both ways of counting on each set. node:choice for a passive with a choice
 SETS=[(1,'49159,12799,36460,29307,25344,11312:7897,43404,1053'),(1,'42596,22050,10414,19530,30998,63282,33215,20159'),(2,'36668,58418,4991,29322,37563,42151:15108,13317,15622:53928'),(2,'1894,27091,60377,1226,56451,38263,43555,42151:42117'),(2,'13317,15622:9043,30803,52001')]
 def points(i):
-    k,n=SETS[i]; L=n.split(','); x=open(H+'/test_build.xml',encoding='utf8').read(); f=tempfile.mkdtemp()+'/x.xml'
+    k,n=SETS[i]; L=n.split(','); x=open(ROOT+'/tests/build.xml',encoding='utf8').read(); f=tempfile.mkdtemp()+'/x.xml'
     y=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="%d" ascendancyInternalId="Shadow%d" classId="4" classInternalId="4" nodes="%s" treeVersion="1_0"><Overrides>%s</Overrides></Spec></Tree>\n<Skills '%(k,k,','.join([['5162','45406'][k-1]]+[a.split(':')[0] for a in L]),''.join('<VariantOverride effectId="%s" nodeId="%s"/>'%tuple(a.split(':')[::-1]) for a in L if ':' in a)),1); assert x!=y; open(f,'w',encoding='utf8').write(y)
-    w=float(re.search(r'WORST ([\d.]+)%',lua('check_combos.lua',IN=f,SEED=i+1,N=14))[1]); assert w<12,'formula and replay differ by %.1f%% (ascendancy set %d)'%(w,i); return '14 random combos with ascendancy set %d, within %.1f%%'%(i+1,w)
-def gas(_): lua('test_combo.lua',IN=fit('Grants Skill: Level 9 Release Toxins',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',GAS=1); return 'gas from a trap weapon holds'
+    w=float(re.search(r'WORST ([\d.]+)%',lua(ROOT+'/tests/combos.lua',IN=f,SEED=i+1,N=14))[1]); assert w<12,'formula and replay differ by %.1f%% (ascendancy set %d)'%(w,i); return '14 random combos with ascendancy set %d, within %.1f%%'%(i+1,w)
+def gas(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Release Toxins',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',GAS=1); return 'gas from a trap weapon holds'
 def quests(_): # every reward in the table is in the game's data, and gives what it says
     r=rewards(IN,'Fire Trap, Dagger Stab x4','Fire Trap'); ids={x['id'] for x in r['list']}; want={x.gives for x in ROWS if x.gives not in('book',2,4)}; assert ids==want,ids^want; t={x['name']:x for x in r['list']}; assert t['Mysterious Vial']['have'] or t['Mysterious Vial']['life'][1]>t['Mysterious Vial']['life'][0]; assert t['Venom Draught of Clarity']['have'] or t['Venom Draught of Clarity']['stats'][0][0]=='Mana back a second',t['Venom Draught of Clarity']; return '%d quest rewards'%len(ids)
-def finder(_): b,p=pick(H+'/test_build.xml',None,None); assert b and p; return 'best combos: %s / %s'%(b,p)
+def finder(_): b,p=pick(ROOT+'/tests/build.xml',None,None); assert b and p; return 'best combos: %s / %s'%(b,p)
 def fit(more,out): # the made-up build with something extra on its weapon
-    x=open(H+'/test_build.xml',encoding='utf8').read(); y=x.replace('80% increased Physical Damage</Item>','80% increased Physical Damage\n'+more+'</Item>',1); assert x!=y; open(out,'w',encoding='utf8').write(y); return out
+    x=open(ROOT+'/tests/build.xml',encoding='utf8').read(); y=x.replace('80% increased Physical Damage</Item>','80% increased Physical Damage\n'+more+'</Item>',1); assert x!=y; open(out,'w',encoding='utf8').write(y); return out
 def gems(_): # nothing you cannot get yet, and supports that really help
-    t=tempfile.mkdtemp(); assert set(grow(H+'/test_build.xml',t+'/weak.xml',NEW='any')['new'])<set(grow(fit('+200 to all Attributes',t+'/in.xml'),t+'/fit.xml',NEW='any')['new']),'a gem you lack the attributes for is not one you can get'
+    t=tempfile.mkdtemp(); assert set(grow(ROOT+'/tests/build.xml',t+'/weak.xml',NEW='any')['new'])<set(grow(fit('+200 to all Attributes',t+'/in.xml'),t+'/fit.xml',NEW='any')['new']),'a gem you lack the attributes for is not one you can get'
     IN=t+'/in.xml'; a,b=(grow(IN,t+'/%s.xml'%g,NEW='any',GEM=g) for g in(None,5)); assert a['new'] and all(v<=a['level'] for _,v in a['new'].values()) and all(n<=5 for n,_ in b['new'].values()) and set(b['new'])<set(a['new']),(a['new'],b['new'])
     s,*_=supports(IN,.5,1,GEMS='Pestilent Volley',NEW='Pestilent Volley'); assert max(s['Pestilent Volley'][2:])>.05 and len(s['Pestilent Volley'][0].split(','))==2,s; return '%d new skills at level %d, %d with a level 5 gem'%(len(a['new']),a['level'],len(b['new']))
 def extras(_): # a buff that fits, ascendancy points in order, and runes, each with what it adds
@@ -38,7 +40,7 @@ def extras(_): # a buff that fits, ascendancy points in order, and runes, each w
     assert more is None or more['skill'] not in n,more
     return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],[x['name'] for x in a],len(r))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
-    b,p=pick(H+'/test_build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
+    b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4',"Viper Strike, Viper's Bite, Dagger Stab"]
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder

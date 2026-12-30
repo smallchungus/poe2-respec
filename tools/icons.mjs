@@ -1,7 +1,7 @@
 // The pictures of the passive tree as one sheet, for the map in the overlay. Path of Building ships them packed: zstd, then DDS with BC1 blocks.
-// node icons.mjs writes out/icons.png (64 pixels each, 32 in a row) and out/icons.json (picture name: place). They belong to Grinding Gear Games, so they stay out of this repository.
+// node tools/icons.mjs writes out/icons.png (64 pixels each, 32 in a row) and out/icons.json (picture name: place). They belong to Grinding Gear Games, so they stay out of this repository.
 import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
-const H=path.dirname(fileURLToPath(import.meta.url)),D=H+'/pob/src/TreeData/1_0/',S=64,ROW=32
+const H=path.dirname(path.dirname(fileURLToPath(import.meta.url))),D=H+'/pob/src/TreeData/1_0/',S=64,ROW=32
 const coords=JSON.parse(fs.readFileSync(D+'tree.json','utf8')).ddsCoords,all=[]
 for(const [file,at] of Object.entries(coords)){ const m=file.match(/^skills_(\d+)_\1_BC1/); if(!m) continue
   const b=zlib.zstdDecompressSync(fs.readFileSync(D+file)),h=b.readUInt32LE(12),w=b.readUInt32LE(16),mips=Math.max(1,b.readUInt32LE(28)),start=b.toString('latin1',84,88)==='DX10'?148:128

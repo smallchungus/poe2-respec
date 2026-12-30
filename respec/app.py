@@ -1,7 +1,7 @@
 """PoE2 Respec window: paste a build, get the picture and steps. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,threading,time,tkinter as tk
 from tkinter import messagebox,ttk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay,page; from optimize import placed,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay,page; from trees import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe')
 class App:
     def __init__(s,r):

@@ -1,7 +1,7 @@
 """Gets your character from pathofexile.com, so that a new plan always starts from what you have now.
 You log in once in your browser. That login can only read characters, and the site ends it after 7 days. It is kept on this PC, locked to your Windows account.
 Every program needs its own client id from Grinding Gear Games for this. Put it in client.txt in the data folder. Without that file nothing here is used.
-python connect.py OUT.json "Character name" """
+python respec/connect.py OUT.json "Character name" """
 import base64,ctypes,hashlib,http.server,json,os,re,secrets,sys,time,urllib.error,urllib.parse as up,urllib.request as ur,webbrowser
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); SITE='https://www.pathofexile.com/oauth/'; SCOPE='account:characters'; PORTS=49082,49083,49084 # the ports belong to the client id
 def client():

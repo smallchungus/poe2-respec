@@ -1,10 +1,10 @@
 """The game's own data as plain text, in gamedata/, and a search over it.
-python gamedata.py viper poison        every record that has all of these words. Put words that belong together in quotes
-python gamedata.py --in passives shade only in files whose name starts like that. --all prints every record whole, not only the best ones
-python gamedata.py --extract [GAME FOLDER]  writes gamedata/ again. Run it after a game patch, git diff then shows what the patch changed. Needs Node and internet, takes about a minute
+python tools/gamedata.py viper poison        every record that has all of these words. Put words that belong together in quotes
+python tools/gamedata.py --in passives shade only in files whose name starts like that. --all prints every record whole, not only the best ones
+python tools/gamedata.py --extract [GAME FOLDER]  writes gamedata/ again. Run it after a game patch, git diff then shows what the patch changed. Needs Node and internet, takes about a minute
 It only reads the installed game. Not in there, because the game does not ship it: the code that plays a fight out, which runs on the game's servers, and which mods a unique item has (uniques.txt comes from Path of Building)."""
 import base64,collections,glob,json,os,re,shutil,struct,subprocess,sys
-H=os.path.dirname(os.path.abspath(__file__)); D=H+'/gamedata'; W=H+'/out/game'; GAME=r'C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2'
+H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=H+'/gamedata'; W=H+'/out/game'; GAME=r'C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2'
 def easy(t): # [Poison|Poisoned] is shown as Poisoned, <rgb(1,2,3)>{text} as text
     t=re.sub(r'\[(?:[^\]|]*\|)?([^\]]*)\]',r'\1',t or ''); t=re.sub(r'<<[^>]*>>|<[^>]*>(?=\{)|<[^> ]*>','',t); return ' '.join(re.sub(r'[{}]','',t).split())
 def words_of(q): return [w.lower().replace('_',' ') for w in q]
@@ -228,7 +228,7 @@ def load(game=GAME): # the decoded game. It is only read again after a patch
     os.makedirs(W,exist_ok=True); f=W+'/game.json'; index=game+'/Bundles2/_.index.bin'
     if not os.path.exists(f) or os.path.exists(index) and os.path.getmtime(index)>os.path.getmtime(f):
         if not os.path.isdir(W+'/node_modules/pathofexile-dat'): open(W+'/package.json','w').write('{}'); subprocess.run([shutil.which('npm'),'install','--ignore-scripts','--silent','pathofexile-dat@16.1.1'],cwd=W,check=True)
-        subprocess.run([shutil.which('node'),H+'/extract.mjs',game,'game.json'],cwd=W,check=True)
+        subprocess.run([shutil.which('node'),H+'/tools/extract.mjs',game,'game.json'],cwd=W,check=True)
     return Game(json.load(open(f,encoding='utf8')))
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf8'); a=sys.argv[1:]
