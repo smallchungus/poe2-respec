@@ -67,7 +67,7 @@ jobs:
       - name: Merge
         run: |
           for i in 1 2 3 4 5; do   # GitHub refuses while another merge is going through
-            gh pr merge "$PR" --merge --match-head-commit "$SHA" && exit 0
+            gh pr merge "$PR" --merge --delete-branch --match-head-commit "$SHA" && exit 0
             sleep 10
           done
           exit 1
