@@ -81,9 +81,10 @@ if not TAKE then for _,n in ipairs(sorted(ORIG)) do local v,o=once(n,"-") val[n]
 -- a passive with a line that nobody reads may be taken for its other lines, but not if that line sounds like a price you pay
 local function price(n) for _,l in ipairs(n.sd or {}) do local x=l:lower() if (x:find("^lose ") or x:find("reflected back") or x:find("applied to you") or x:find("slower") or x:find("less effect")) and unread({sd={l}}) then return true end end end
 local function ok(n) return free(n) and not price(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
+local REACH=10 -- how many points away a passive may be. With 7, a passive 8 points away that was worth 42% more damage was missed. ponytail: anything further is found once the plan has grown towards it
 local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) do d[n]=0 q[#q+1]=n end for n in pairs(set) do if (n.allocMode or 0)==0 then d[n]=0 q[#q+1]=n end end
   while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
-if not TAKE then local far=bfs(ORIG,7) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then val[n]=math.max(0,(once(n,"+"))) end end end if RATE then return end if os.getenv("TIMES") then print("TIMES|"..evals.."|"..os.clock().."|slow "..tostring(SKILLS[1].slow).." "..tostring(SKILLS[2] and SKILLS[2].slow)) end
+if not TAKE then local far=bfs(ORIG,REACH) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then val[n]=math.max(0,(once(n,"+"))) end end end if RATE then return end if os.getenv("TIMES") then print("TIMES|"..evals.."|"..os.clock().."|slow "..tostring(SKILLS[1].slow).." "..tostring(SKILLS[2] and SKILLS[2].slow)) end
 local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c+1 end end return c end
 local function off(s) local c=0 for n in pairs(GOAL and s or {}) do if not ORIG[n] and not GOAL[n.id] then c=c+1 end end return c end
 local function pay(s) return .003*(refunds(s)+off(s)) end -- a refund costs gold and clicks, so it has to earn something
@@ -99,7 +100,7 @@ local function trim(s,new) while size(s)>BUDGET do local full,t,done=refunds(s)>
     for _,e in ipairs(t) do s[e[1]]=nil if conn(s) then done=true break end s[e[1]]=true end if not done then return false end end return refunds(s)<=R end
 -- keep taking the best of the most promising paths until none helps
 local function fill(s,o,kick) local miss=0 -- kick: first take one path even if it makes the plan worse
-  while miss<2 and os.clock()-t0<SECS do local d,p=bfs(s,7) local c={}
+  while miss<2 and os.clock()-t0<SECS do local d,p=bfs(s,REACH) local c={}
     for n,dd in pairs(d) do if dd>0 then local v,m=0,n while m and not s[m] and not ISROOT[m] do v=v+(val[m] or 0) m=p[m] end if v>0 then c[#c+1]={n,v/dd*(.6+.8*math.random())} end end end
     table.sort(c,function(a,b) return a[2]>b[2] end) if kick and c[1] then c[1]=c[math.random(math.min(#c,40))] end for i=7,math.min(14,#c) do local j=math.random(i,math.max(i,math.min(#c,60))) c[i],c[j]=c[j],c[i] end -- plus 8 long shots: some nodes only pay off together
     local bt,bo=nil,kick and -9 or o+1e-6

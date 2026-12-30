@@ -45,12 +45,13 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Traps are always thrown with a trap weapon, as in the game.
 - Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
 - Mana counts, without a flask. A boss combo has to last a fight of 60 seconds on your mana and what you regenerate or leech, and one that costs more loses damage for the share you cannot pay. On packs you wait until you can pay for the next one. Ambrosia is never suggested, since it empties the mana flask you need.
+- Withered counts on bosses and packs when a passive gives your hits a chance for it, up to 10 times. Haunted, from standing Shades, counts on bosses. For Withering Touch, which needs Chaos damage, nothing is added.
 - Withering Presence and Attrition count on bosses, as if the boss stays close to you for the whole fight.
 - Jagged Edge counts: every Impale you take out leaves a shard for 8 seconds. The combo is played once to see how many shards it keeps up, up to the limit of the gem.
 - Two Infiltrator passives that Path of Building does not have yet count: Maligaro's Workshop makes every Impale a Spectral one, and the Lord's Labyrinth fires Dart Traps with each trap (one dart is taken to hit).
 - Passives that follow what you do count too: damage per Hazard triggered or Poison inflicted lately, bonuses for the first or third trap out of Stealth, longer living and extra Shades, more Impales on one enemy, and wounds. The combo is played once to see how much of each it reaches.
 - Life that mana can take over counts only for the mana the combo leaves you, spread over three times that a boss empties your life in a fight. That three is a guess.
-- Not counted: pops from other skills, Neurotoxin, Blind, Wither, Conduit, flasks, extra dagger projectiles, a chance to pierce, longer or shorter fuses on traps, and bonuses for being hit lately, for low life, or against one kind of monster such as Undead. Things that need a group, like chains and Herald explosions, count for packs, see below.
+- Not counted: pops from other skills, Neurotoxin, Blind, Withering Touch, Conduit, flasks, extra dagger projectiles, a chance to pierce, longer or shorter fuses on traps, and bonuses for being hit lately, for low life, or against one kind of monster such as Undead. Things that need a group, like chains and Herald explosions, count for packs, see below.
 
 The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it allows 4 hits in a row before you must be able to move, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
 
@@ -66,17 +67,20 @@ The monsters stand still, and curses and exposure you press are left out. Use th
 
 There are many ways skills work together, so nothing here relies on one person remembering them all.
 
-- **One rulebook.** `rules.lua` holds every number about how skills work together. Most are read from the game's own text, and the program stops with a message if a patch changes that text. The few that are typed in by hand say where they come from.
+- **One rulebook.** `rules.lua` holds every number about how skills work together. Most are read from the game's own text, and the program stops with a message if a patch changes that text. The few that are typed in by hand say so, and only a recording can prove those.
 - **Two ways to the same answer.** `core.lua` scores a boss combo with a formula. `packs.lua` plays the same fight press by press with real dice. If they differ by more than 10%, the plan says so. `check_combos.lua` compares them on random combos, and that is how most mistakes were found.
 - **A list of what is missing.** `audit.lua` takes every line of your passives and gear, and every support gem, off once. If no number moves, the line goes on the "Not in the math" list in your plan. So does every gem effect that nobody reads.
 
 - **Every passive of the tree.** `check_tree.lua` puts each of the about 2,460 different passive lines on the build, one at a time. None may break the score, and more damage or attack speed may never lower the damage.
 
-After a change, run `python test_math.py`. It runs all of this side by side, in about a minute and a half. Give it a build of your own as well, like `python test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game:
+After a change, run `python test_math.py`. It runs all of this side by side, in about a minute and a half. Give it a build of your own as well, like `python test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game. There are two ways:
 
 ```
+python check_game.py
 python damage.py recording.mp4
 ```
+
+The first reads the files of the game on this computer and compares every number of every gem, the game's constants and the rule texts with the ones used here. Run it after a patch. It needs [Node](https://nodejs.org) and takes a few seconds. The files hold the numbers, conditions and texts, but not the code that plays a fight out, because that runs on the game's servers. So whether two effects really work together takes the second way, a recording.
 
 The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. `--out hits.json` writes every single hit. It needs ffmpeg, and it has only been tried on recordings of 1920 by 1080. It cannot tell which skill a hit came from. `python test_damage.py` checks it.
 
@@ -159,6 +163,6 @@ Check: `python test_optimize.py`, `python test_math.py`, `python test_damage.py`
 
 ## Credits
 
-All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT). The app includes the parts of it that do the calculations, and a copy of Python (PSF license).
+All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT). The app includes the parts of it that do the calculations, and a copy of Python (PSF license). `check_game.py` reads the game's files with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (MIT), which it installs for itself.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
