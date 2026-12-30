@@ -1,6 +1,6 @@
 """PoE2 Respec window: your last plan, and a box for a new build. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,time,tkinter as tk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look; from overlay import Overlay,page; from paint import Paint,pill; from trees import placed,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,page; from paint import Paint,pill; from trees import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); HINT='Paste a build link or code'
 def documents(): b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); return b.value
 class App(Look):
@@ -92,9 +92,9 @@ class App(Look):
         f=s.out+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
         if s.proc.poll() is None:
             if t!=s.seen: # the plan grows while the rest is still being worked out
-                s.seen=t; q=connect.load(f); s.doing=q.get('busy')
+                s.seen=t; q=s.doing=connect.load(f)
                 if q.get('steps') and 'after' in q: s.ready(); s.show()
-            s.busy.config(text='%s... %d s'%(s.seen and s.doing or ('Trying every set of skills' if s.auto else 'Trying thousands of trees'),time.time()-s.t)); return s.r.after(200,s.wait)
+            t,c=doing(s.doing if s.seen else {},'Trying every set of skills' if s.auto else 'Trying thousands of trees',s.t); s.busy.config(text=t,fg=c); return s.r.after(200,s.wait)
         code,s.proc=s.proc.returncode,None
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=open(s.out+'/log.txt',encoding='utf8',errors='replace').read().strip().splitlines(); s.out=s.old; s.plan and s.ready(); return s.tell('That did not work. '+(e[-1][:400] if e else 'No reason was given.'),BAD)

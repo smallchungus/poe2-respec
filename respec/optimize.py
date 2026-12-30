@@ -20,6 +20,7 @@ def kept(O,name,key,make):
     f=keep(O,name,key)
     if not os.path.isfile(f): q=make(); json.dump(q,open(f+'.tmp','w',encoding='utf8')); connect.swap(f+'.tmp',f)
     return json.load(open(f,encoding='utf8'))
+AGAIN='May still change, checking combos'
 def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),11]
 def late(IN,O,want,w,L):
     """The same character at level 80: its strongest burst, what it needs for that, and the big passives. Only to look forward to: the plan for today does not wait for it or follow it."""
@@ -184,9 +185,9 @@ def main():
     new=not os.path.isfile(keep(O,'road',key)); Q=earlier(a.last,want,a.gem) if new else None; got=None
     if Q:
         warm(9)
-        try: A=grow(src,O+'/next.xml',**Q['k']); Q.update(level=A['level'],used=A['used']); got=full(Q,'Next: is another combo better?') if A['who']==Q['who'] else None
+        try: A=grow(src,O+'/next.xml',**Q['k']); Q.update(level=A['level'],used=A['used']); got=full(Q,AGAIN) if A['who']==Q['who'] else None
         except SystemExit: pass # it does not fit this character any more
-    R=kept(O,'road',key,lambda:road(src,a,O,*((lambda **k:None,(Q['boss'],Q['pack'])) if got else (put,)))); ask='' if R.get('tested') else 'Next: is another combo better?'
+    R=kept(O,'road',key,lambda:road(src,a,O,*((lambda **k:None,(Q['boss'],Q['pack'])) if got else (put,)))); ask='' if R.get('tested') else AGAIN
     if got and ask and Q['k']==R['k'] and sorted(names(Q['boss'],Q['pack']))==sorted(names(R['boss'],R['pack'])): Q['also'].append([R['boss'],R['pack']]); R.update({k:Q[k] for k in('boss','pack','loose','also')}) # the same skills and gems, so the first list stands
     elif not got or any(Q[k]!=R[k] for k in('k','boss','pack')): open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,ask)
     if ask:
@@ -196,8 +197,8 @@ def main():
         R['tested']=True; json.dump(R,open(keep(O,'road',key),'w',encoding='utf8'))
         if other: open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,'',other[2:])
     # both of these take a while the first time, and nothing above waits for them
-    C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,2]; put(busy='' if os.path.isfile(keep(O,'asc',key)) else 'Next: your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
-    aim=goal(want,R); put(busy='' if os.path.isfile(keep(O,'late',aim)) else 'Next: a look at level %d'%LATE); q=kept(O,'late',aim,lambda:late(src,O,want,a.weight,aim[1]))
+    C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,2]; put(final=True,busy='' if os.path.isfile(keep(O,'asc',key)) else 'your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
+    aim=goal(want,R); put(busy='' if os.path.isfile(keep(O,'late',aim)) else 'level %d'%LATE); q=kept(O,'late',aim,lambda:late(src,O,want,a.weight,aim[1]))
     C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Ascendancy by then',', '.join(q['asc']['plan'][-1]['big']).replace('Target: ','')]] if q['asc']['plan'] else [])+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put(coach=C,busy='')
     report(*got)
 if __name__=='__main__': main()
