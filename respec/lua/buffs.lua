@@ -1,6 +1,7 @@
 -- Three questions about what you have next to your combos. env: IN build, COMBO, CLEAR, W, NEW, GEM and SUP as in dress.lua, PART n of OF
 -- 1. What to spend Spirit on. Your own buffs are switched off first, so they have to earn their place like any other. Prints FREE|Spirit without them, and
 --    BUFF|name|gem level it needs|Spirit|score|boss gain|pack gain|life gain|your level or 0|level it is judged at. OWN|name|level|boss|pack|life is one of yours as it is now. One that moves no number is not listed: this tool cannot judge it. One may cost up to 30 Spirit more than you have, since the campaign gives that much at a time.
+-- ponytail: each buff is judged alone, and Meta gems are left out. With Jagged Edge on, Attrition gives 7.2% instead of 7.6%, and Blasphemy with Despair, for all 60 Spirit, less than Jagged Edge alone for 30
 -- ponytail: supports on a buff are not tried. Of all that fit a buff and drop in the campaign, none changed a number, and most cost 10 to 40 Spirit
 -- 2. With ASC, every ascendancy of your class, with every set of big passives that you can pay for: with the points you have used, with two more, and with all 8. PART n of OF.
 --    OWN|ascendancy|points used|big passives, then SET|points|ascendancy|points it needs|big passives|score|boss gain|pack gain|life gain|lines that are not in the math. Gains are seen from what you have now.

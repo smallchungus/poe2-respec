@@ -24,6 +24,7 @@ def points(i):
     y=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="%d" ascendancyInternalId="Shadow%d" classId="4" classInternalId="4" nodes="%s" treeVersion="1_0"><Overrides>%s</Overrides></Spec></Tree>\n<Skills '%(k,k,','.join([['5162','45406'][k-1]]+[a.split(':')[0] for a in L]),''.join('<VariantOverride effectId="%s" nodeId="%s"/>'%tuple(a.split(':')[::-1]) for a in L if ':' in a)),1); assert x!=y; open(f,'w',encoding='utf8').write(y)
     w=float(re.search(r'WORST ([\d.]+)%',lua(ROOT+'/tests/combos.lua',IN=f,SEED=i+1,N=14))[1]); assert w<12,'formula and replay differ by %.1f%% (ascendancy set %d)'%(w,i); return '14 random combos with ascendancy set %d, within %.1f%%'%(i+1,w)
 def gas(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Release Toxins',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',GAS=1); return 'gas from a trap weapon holds'
+def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml'); return 'spirit gems that need more than a number hold'
 def quests(_): # every reward in the table is in the game's data, and gives what it says
     r=rewards(IN,'Fire Trap, Dagger Stab x4','Fire Trap'); ids={x['id'] for x in r['list']}; want={x.gives for x in ROWS if x.gives not in('book',2,4)}; assert ids==want,ids^want; t={x['name']:x for x in r['list']}; assert t['Mysterious Vial']['have'] or t['Mysterious Vial']['life'][1]>t['Mysterious Vial']['life'][0]; assert t['Venom Draught of Clarity']['have'] or t['Venom Draught of Clarity']['stats'][0][0]=='Mana back a second',t['Venom Draught of Clarity']; return '%d quest rewards'%len(ids)
 def finder(_): b,p=pick(ROOT+'/tests/build.xml',None,None); assert b and p; return 'best combos: %s / %s'%(b,p)
@@ -70,7 +71,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(spirit,0),(lines,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

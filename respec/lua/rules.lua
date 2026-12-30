@@ -48,7 +48,8 @@ RULE={
   stand=.5, -- a guess: how much of the time you can fight on a Leyline while there is one
   knives=4, clouds=1, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife)
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less
-  fight=60, -- seconds a boss fight takes. Your mana has to last that long, without a flask
+  fight=30, -- seconds a usual boss fight takes. The damage is the average of it
+  long=60, -- seconds a long one takes. Your mana and your life have to last that long, without a flask
   slip=.4, -- a guess: how often a stab out of Stealth does not count as one, because the enemy moved or you were already seen. A combo that only works with it is worth less
   full=.5, -- a guess: how much of the time you are on full life
   bars=3, -- a guess: how often a boss empties your life in that time, with flasks filling it again. Mana that takes hits for you is spent every time
