@@ -131,6 +131,7 @@ end
 SKILLS={}
 do local found,all={},{}
   wipeGlobalCache() look() -- fills in every group's list of skills
+  for _,g in ipairs(G) do if g.source and g.enabled~=false and #(g.displaySkillList or {})==0 then out() break end end -- a skill that the weapon of the other set brings along is still empty the first time
   for i,g in ipairs(G) do if g.enabled~=false and g.slotEnabled~=false and g.gemList[1] then
         local n=g.displaySkillList and #g.displaySkillList or 0 local best,thr
     for a=1,n do local s=g.displaySkillList[a] pickskill(i,a) local ok,o=pcall(CF,{},false,nil,true)
