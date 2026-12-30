@@ -1,79 +1,115 @@
-"""PoE2 Respec window: paste a build, get the picture and steps. All the work happens in optimize.py."""
-import ctypes,json,os,re,shutil,subprocess,sys,threading,time,tkinter as tk
-from tkinter import messagebox,ttk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay,page; from trees import placed,tree
-DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe')
-class App:
+"""PoE2 Respec window: your last plan, and a box for a new build. All the work happens in optimize.py."""
+import ctypes,json,os,re,shutil,subprocess,sys,time,tkinter as tk
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look; from overlay import Overlay,page; from paint import Paint,pill; from trees import placed,tree
+DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); HINT='Paste a build link or code'
+def documents(): b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); return b.value
+class App(Look):
     def __init__(s,r):
-        s.r,s.proc,s.out=r,None,None; r.title('PoE2 Respec'); r.resizable(False,False); r.protocol('WM_DELETE_WINDOW',s.close)
-        f=ttk.Frame(r,padding=16); f.grid(); g=lambda w,row,col=0,**k:(w.grid(row=row,column=col,sticky=k.pop('sticky','w'),pady=5,**k),w)[1]
-        g(ttk.Label(f,text='Paste a pobb.in or poe.ninja build link, or a Path of Building code'),0,columnspan=3)
-        s.src=g(ttk.Entry(f,width=62),1,columnspan=2); s.src.focus(); g(ttk.Button(f,text='Paste',command=s.paste),1,2)
-        g(ttk.Label(f,text='What matters more'),2); b=g(ttk.Frame(f),2,1,columnspan=2); s.w=tk.DoubleVar(value=50); s.combo,s.clear,s.want,s.gem=(tk.StringVar() for _ in range(4))
-        ttk.Label(b,text='Defence').pack(side='left'); ttk.Scale(b,from_=0,to=100,variable=s.w,length=240).pack(side='left',padx=8); ttk.Label(b,text='Damage').pack(side='left')
-        s.pts,s.ref,s.free,s.auto=tk.StringVar(value='0'),tk.StringVar(value='10'),tk.BooleanVar(),tk.BooleanVar(value=True)
-        g(ttk.Label(f,text='Unspent passive points (the + number in the game)'),3); g(ttk.Spinbox(f,from_=0,to=130,textvariable=s.pts,width=6),3,1)
-        g(ttk.Label(f,text='Most points to refund'),4); g(ttk.Spinbox(f,from_=0,to=60,textvariable=s.ref,width=6),4,1)
-        g(ttk.Label(f,text='What you press on a boss (with the box below unticked)'),6); g(ttk.Entry(f,width=44,textvariable=s.combo),6,1,columnspan=2); g(ttk.Label(f,text='Like: Shroud, Dagger Stab x4, Dodge 2s. Count the hits you really land before you have to move.',foreground='#666'),7,1,columnspan=2)
-        g(ttk.Label(f,text='What you press on packs (with the box below unticked)'),8); g(ttk.Entry(f,width=44,textvariable=s.clear),8,1,columnspan=2); g(ttk.Label(f,text='Like: Fire Trap x2, Cobra Lash. The last one without a cooldown is repeated until they are dead.',foreground='#666'),9,1,columnspan=2)
-        g(ttk.Checkbutton(f,text='May also refund passives the calculator sees no value in (check these yourself)',variable=s.free),5,columnspan=3)
-        g(ttk.Label(f,text='Skills you want to play with (optional)'),11); g(ttk.Entry(f,width=44,textvariable=s.want),11,1,columnspan=2); g(ttk.Label(f,text='Like: Shroud, Blade Vortex. One you are too low for becomes a goal for later.',foreground='#666'),12,1,columnspan=2)
-        g(ttk.Label(f,text='Level of your best uncut skill gem (optional)'),13); g(ttk.Spinbox(f,from_=1,to=20,textvariable=s.gem,width=6),13,1)
-        g(ttk.Checkbutton(f,text='Work out the best combos for me, and plan the tree for those',variable=s.auto),10,columnspan=3)
-        s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),15); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),15,1,columnspan=2)
-        s.msg=g(ttk.Label(f,wraplength=560,justify='left'),16,columnspan=3); b=g(ttk.Frame(f),17,columnspan=3)
-        s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Play with overlay',s.play),('Show picture and steps',lambda:page(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
-        for x in s.after: x.pack(side='left',padx=(0,8))
-        s.tip=g(ttk.Label(f,wraplength=560,justify='left'),18,columnspan=3); s.use=g(ttk.Button(f,text='Make a plan with this',command=s.switch),19,columnspan=3); s.use.grid_remove()
-        r.bind('<Return>',lambda e:s.start())
+        s.r,s.proc,s.out,s.plan=r,None,None,None; r.title('PoE2 Respec'); r.config(bg=BG); r.resizable(False,False); r.protocol('WM_DELETE_WINDOW',s.close); s.fonts(r); s.note=('',DIM); s.open=False
+        icon=Paint(32,32,BG); icon.disc(16,16,13,GOLD); icon.disc(16,16,6,BG); s.icon=icon.photo(); r.iconphoto(True,s.icon)
+        s.w,s.points,s.refund,s.gem,s.auto,s.free=.5,None,10,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.f=tk.Frame(r,bg=BG,padx=24,pady=20); s.f.pack()
         try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.last()
         except (OSError,ValueError,KeyError): s.state={}
+        s.show(); s.src.trace_add('write',lambda *_:s.buttons()); r.bind('<Return>',lambda e:s.start()); r.update_idletasks(); ctypes.windll.dwmapi.DwmSetWindowAttribute(ctypes.c_void_p(int(r.frame(),16)),20,ctypes.byref(ctypes.c_int(1)),4) # a dark title bar
+    # what is on screen
+    def show(s):
+        for x in s.f.winfo_children(): x.destroy()
+        tk.Frame(s.f,bg=BG,width=WIDE).pack(); p=s.plan
+        if p:
+            n,b,a=len(p['take']),p['before']['ehp'],p['after']['ehp']; s.say(s.f,'%s, level %d'%(p['ascendancy'] or p['class'],p['level']),17,bold=True)
+            if n:
+                row=tk.Frame(s.f,bg=BG); row.pack(fill='x',pady=(8,0))
+                for t,v in(('damage',p['dmg']*100),('life',(a/b-1)*100 if b else 0)): s.say(row,'%+.0f%%'%v,13,GOOD if v>=0 else BAD,True,side='left'); s.say(row,t,10,DIM,side='left',padx=(6,18))
+            s.say(s.f,'%d passives to take, %d to refund'%(n,len(p['refund'])) if n else 'Nothing beats the tree you have.',10,DIM,pady=(4,14)); s.main=tk.Frame(s.f,bg=BG); s.main.pack(fill='x')
+            row=tk.Frame(s.f,bg=BG); row.pack(fill='x',pady=(12,0))
+            for t,c in os.path.isfile(s.out+'/plan.html') and(('Full plan',lambda:page(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Folder',lambda:os.startfile(s.out))) or(): s.link(row,t,c,DIM,side='left',padx=(0,18))
+            for v,f,t in s.better: s.say(s.f,'%s%s, from skills you have:'%(t,' (%+.0f%%)'%((f['best']/f['now']-1)*100) if f['now'] else ''),9,DIM,pady=(14,2)); s.say(s.f,f['text'])
+            if s.better: s.chip(s.f,'Make a plan with this',FG,CARD,s.switch).pack(anchor='w',pady=(8,0))
+            tk.Frame(s.f,bg=CARD,height=1).pack(fill='x',pady=18)
+        else: s.say(s.f,'Your build',17,bold=True); s.say(s.f,'From pobb.in, poe.ninja, or Path of Building.',10,DIM,pady=(4,14)); s.main=None
+        row=tk.Frame(s.f,bg=BG); row.pack(fill='x'); s.box=s.field(row,s.src,WIDE-70,HINT); s.chip(row,'Paste',FG,CARD,s.paste,wide=62,high=36).pack(side='right')
+        s.go=tk.Frame(s.f,bg=BG); s.go.pack(fill='x',pady=(10,0)); s.link(s.f,'Fewer options' if s.open else 'Options',s.flip,DIM,pady=(12,0))
+        if s.open: s.options()
+        s.msg=s.say(s.f,s.note[0],9,s.note[1],pady=(8,0)) if s.note[0] else None; s.buttons()
+    def field(s,at,var,wide=WIDE,hint=''):
+        """A line to type in. The hint stands in it for as long as it is empty."""
+        b=tk.Frame(at,bg=BG,width=wide,height=36); tk.Label(b,image=pill(wide,36,CARD,BG),bg=BG,bd=0).place(x=0,y=0); b.pack(side='left' if wide<WIDE else 'top',pady=(0 if wide<WIDE else 4,0)); e=tk.Entry(b,textvariable=var,bg=CARD,fg=FG,insertbackground=FG,relief='flat',bd=0,font=s.font,highlightthickness=0); e.place(x=12,y=7,width=wide-24,height=22)
+        h=tk.Label(b,text=hint,bg=CARD,fg=DIM,font=s.font,bd=0,cursor='xterm'); h.bind('<Button-1>',lambda _:e.focus()); look=lambda *_:e.winfo_exists() and (h.place_forget() if var.get() else h.place(x=12,y=7)); var.trace_add('write',look); look(); return e
+    def buttons(s):
+        """One gold button: play, or make a plan as soon as there is a new build in the box."""
+        new=bool(s.src.get().strip()) and not s.proc; say='Make a plan' if new or not s.plan else 'Update my plan'
+        for at,t,gold,c in((s.main,'Open the overlay',not new,s.play),(s.go,say,new or not s.plan,s.start)):
+            if at is None or not at.winfo_exists(): continue
+            for x in at.winfo_children(): x.destroy()
+            if s.proc and at is s.go: s.busy=s.say(at,'',10,GOLD)
+            else: s.chip(at,t,BG if gold else FG,GOLD if gold else CARD,c,wide=WIDE,high=38).pack()
+    def options(s):
+        def row(t): r=tk.Frame(s.f,bg=BG); r.pack(fill='x',pady=(10,0)); s.say(r,t,10,DIM,side='left'); return r
+        def pick(t,k,all):
+            r=row(t); now=getattr(s,k); near=min(all,key=lambda x:abs(x[1]-now))[1]
+            for n,v in reversed(all): s.chip(r,n,FG if v==near else DIM,CARD if v==near else BG,lambda v=v:s.set(k,v)).pack(side='right',padx=(4,0))
+        def count(t,k,low,high,none=None):
+            r=row(t); v=getattr(s,k); up=lambda d:s.set(k,low if v is None and d>0 else None if none and v is not None and v+d<low else v if v is None else max(low,min(high,v+d)))
+            s.chip(r,'+',FG,CARD,lambda:up(1),wide=30).pack(side='right'); s.say(r,none if v is None else str(v),10,wrap=0,side='right',padx=10); s.chip(r,'\u2212',FG,CARD,lambda:up(-1),wide=30).pack(side='right')
+        pick('What matters more','w',(('Defence',.25),('Both',.5),('Damage',.75))); count('Refund at most','refund',0,60); count('Free passive points','points',0,130,'Auto' if s.plan and not s.src.get().strip() else 'None'); pick('Your combo','auto',(('Find it for me',True),('I type it',False)))
+        if s.auto: count('Best uncut skill gem','gem',1,20,'Any'); s.say(s.f,'Skills you want to play with',10,DIM,pady=(12,0)); s.field(s.f,s.want,hint='Like: Shroud, Blade Vortex')
+        else:
+            for t,v,h in(('On a boss',s.combo,'Like: Shroud, Dagger Stab x4, Dodge 2s'),('On packs',s.clear,'Like: Fire Trap x2, Cobra Lash')): s.say(s.f,t,10,DIM,pady=(12,0)); s.field(s.f,v,hint=h)
+            pick('Passives with no known value','free',(('Keep',False),('May go',True)))
+    def set(s,k,v): setattr(s,k,v); s.show()
+    def flip(s): s.open=not s.open; s.show()
+    def tell(s,t,c=DIM): s.note=(t,c); s.show()
+    # what the buttons do
+    def wishes(s): return dict(w=s.w,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=s.gem)
     def save(s): json.dump(s.state,open(DATA+'/state.json','w',encoding='utf8'))
     def play(s):
         f=s.out+'/plan.json'; p=json.load(open(f,encoding='utf8'))
         if p['steps'] and len(p['steps'][0])<4: p['steps']=placed(p,tree(p['class'],p['ascendancy']))[1]; json.dump(p,open(f,'w',encoding='utf8')) # a plan from before the map
-        s.r.withdraw(); Overlay(s.r,s.out,s.state,s.save,s.back)
+        s.r.withdraw(); s.proc and s.state.update(s.wishes()); o=Overlay(s.r,s.out,s.state,s.save,s.back)
+        if s.proc: o.job=dict(out=s.out,old=s.old,auto=None,seen=0,t=s.t,say='Working on it',log=s.out+'/log.txt',p=s.proc); s.proc=None # still working on the rest: the overlay shows it as it comes in
     def last(s):
-        s.out=s.state['out']; s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.want.set(', '.join(s.state.get('want') or [])); s.gem.set(s.state.get('gem') or ''); s.ready('Your last plan. ')
-    def back(s): s.last(); s.r.deiconify()
+        s.out=s.state['out']; s.w=s.state.get('w',.5); s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.want.set(', '.join(s.state.get('want') or [])); s.gem=s.state.get('gem') or None; s.ready()
+    def back(s): s.last(); s.show(); s.r.deiconify()
     def paste(s):
-        try: t=s.r.clipboard_get().strip()
-        except tk.TclError: return
-        s.src.delete(0,'end'); s.src.insert(0,t)
+        try: s.src.set(s.r.clipboard_get().strip())
+        except tk.TclError: pass
     def start(s):
-        t=s.src.get().strip()
-        if s.proc or not t: return
-        if not(s.pts.get().isdigit() and s.ref.get().isdigit()): return messagebox.showerror('PoE2 Respec','Points must be whole numbers.')
-        if s.gem.get().strip() and not s.gem.get().strip().isdigit(): return messagebox.showerror('PoE2 Respec','The gem level must be a whole number.')
+        t=s.src.get().strip().strip('"'); q=(s.plan or {}).get('ask') or {}; old=s.out
+        if s.proc: return
+        if not t: t=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),'') if s.plan else ''; mine=bool(t)
+        else: mine=False
+        if not t: return s.tell('Paste a build first.' if not s.plan else 'The character of this plan is gone. Paste your build again.',BAD)
         if re.match(r'(www\.)?(pobb\.in|poe\.ninja)/',t): t='https://'+t
-        s.out=os.path.join(DATA,time.strftime('%Y%m%d-%H%M%S')); os.makedirs(s.out,exist_ok=True); f=s.out+'/build.txt'; t=t.strip('"')
-        if os.path.isfile(t) and t.lower().endswith(('.xml','.json')): f=s.out+'/input'+t[t.rindex('.'):].lower(); shutil.copyfile(t,f) # a saved Path of Building build or character file
+        s.out=os.path.join(DATA,time.strftime('%Y%m%d-%H%M%S')); os.makedirs(s.out,exist_ok=True); f=s.out+'/build.txt'
+        if os.path.isfile(t): f=s.out+('/input'+t[t.rindex('.'):].lower() if t.lower().endswith(('.xml','.json')) else '/build.txt'); shutil.copyfile(t,f) # a saved Path of Building build or character file
         else: open(f,'w',encoding='utf8').write(t)
-        s.proc=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--out',s.out,'--weight','%.2f'%(s.w.get()/100),'--points',s.pts.get(),'--refund',s.ref.get()]+['--free']*s.free.get()+['--auto']*s.auto.get()+['--%s=%s'%(k,v.get().strip()) for k,v in((('want',s.want),('gem',s.gem)) if s.auto.get() else (('combo',s.combo),('clear',s.clear))) if v.get().strip()],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
-        s.used=dict(combo=s.combo.get().strip(),clear=s.clear.get().strip()); s.go['state']='disabled'; s.bar.start(12); s.msg['text']='Testing combos and thousands of trees. This takes '+('about four minutes the first time, and less after that.' if s.auto.get() else 'about a minute.')
-        for x in s.after+[s.use]: x['state']='disabled'
-        res=[]; th=threading.Thread(target=lambda:res.append(s.proc.communicate()),daemon=True); th.start(); s.wait(th,res)
-    def wait(s,th,res):
-        if th.is_alive(): return s.r.after(200,s.wait,th,res)
-        code,s.proc=s.proc.returncode,None; s.go['state']=s.use['state']='normal'; s.bar.stop()
+        k=dict(out=s.out,weight=s.w,refund=s.refund,points=s.points or 0,**(dict(want=s.want.get().strip(),gem=s.gem) if s.auto else dict(combo=s.combo.get().strip(),clear=s.clear.get().strip())))
+        if mine: k.update(last=old,quest=q.get('quest') if s.points is None else None) # the same character: free points follow from the level, and the last plan is where the search starts
+        s.old=old; s.t=time.time(); s.proc=subprocess.Popen([PY,'-I',H+'/optimize.py',f]+['--auto']*s.auto+['--free']*(s.free and not s.auto)+['--fresh']*bool(mine and f.endswith('.json') and connect.client() and connect.saved())+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(s.out+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW)
+        s.note=('',DIM); s.seen=0; s.show(); s.wait()
+    def wait(s):
+        if not s.proc: return
+        f=s.out+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
+        if s.proc.poll() is None:
+            if t!=s.seen: # the plan grows while the rest is still being worked out
+                s.seen=t; q=json.load(open(f,encoding='utf8')); s.doing=q.get('busy')
+                if q.get('steps') and 'after' in q: s.ready(); s.show()
+            s.busy.config(text='%s... %d s'%(s.seen and s.doing or ('Trying every set of skills' if s.auto else 'Trying thousands of trees'),time.time()-s.t)); return s.r.after(200,s.wait)
+        code,s.proc=s.proc.returncode,None
         if code or not os.path.isfile(s.out+'/plan.html'):
-            e=res[0][1].decode('utf8','replace').strip().splitlines() if res else []; s.msg['text']='That did not work. '+(e[-1][:400] if e else 'No reason was given.'); return
-        q=json.load(open(s.out+'/plan.json',encoding='utf8'))['press']; s.used=dict(combo=q['boss'],clear=q['pack']); s.combo.set(q['boss']); s.clear.set(q['pack'])
-        s.state.update(out=s.out,step=0,**s.used,w=s.w.get()/100,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=int(s.gem.get() or 0) or None); s.save(); s.ready(''); page(s.out+'/plan.html')
-    def ready(s,pre):
-        p=json.load(open(s.out+'/plan.json',encoding='utf8')); b,a=p['before']['ehp'],p['after']['ehp']; n=len(p['take'])
-        s.msg['text']=pre+'%s: damage %+.1f%%, effective life %+.1f%%. %d to take, %d to refund.'%(p['ascendancy'] or p['class'],p['dmg']*100,(a/b-1)*100 if b else 0,n,len(p['refund'])) if n else 'No change found that beats this tree.'
-        for x in s.after: x['state']='normal'
-        s.better=[(v,f,t) for v,f,t in((s.combo,p.get('better'),'Stronger on a boss'),(s.clear,p.get('better_clear'),'Clears faster while you walk')) if f]
-        s.tip['text']='\n'.join('%s, from skills you have%s:\n%s'%(t,' (%+.0f%%)'%((f['best']/f['now']-1)*100) if f['now'] else '',f['text']) for v,f,t in s.better); s.use.grid() if s.better else s.use.grid_remove()
+            e=open(s.out+'/log.txt',encoding='utf8',errors='replace').read().strip().splitlines(); s.out=s.old; s.plan and s.ready(); return s.tell('That did not work. '+(e[-1][:400] if e else 'No reason was given.'),BAD)
+        q=json.load(open(s.out+'/plan.json',encoding='utf8'))['press']; s.combo.set(q['boss']); s.clear.set(q['pack'])
+        s.state.update(out=s.out,step=0,combo=q['boss'],clear=q['pack'],**s.wishes()); s.save(); s.src.set(''); s.ready(); s.tell('Your new plan is ready.',GOOD)
+    def ready(s):
+        p=s.plan=json.load(open(s.out+'/plan.json',encoding='utf8')); s.better=[(v,f,t) for v,f,t in((s.combo,p.get('better'),'Stronger on a boss'),(s.clear,p.get('better_clear'),'Clears faster while you walk')) if f]
     def switch(s):
-        [v.set(f['text']) for v,f,t in s.better]; s.src.delete(0,'end'); s.src.insert(0,next(f for f in(s.out+'/input'+e for e in('.xml','.json')) if os.path.isfile(f))); s.start()
+        [v.set(f['text']) for v,f,t in s.better]; s.auto=False; s.src.set(''); s.start()
     def planner(s):
-        b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); g=b.value+'/My Games/Path of Exile 2'
-        if not os.path.isdir(g): return messagebox.showinfo('PoE2 Respec','Path of Exile 2 was not found in your Documents. The file is plan.build in the folder that opens with "Open folder".')
+        g=documents()+'/My Games/Path of Exile 2'
+        if not os.path.isdir(g): return s.tell('Path of Exile 2 was not found in your Documents. The file is plan.build in the folder.',BAD)
         d=g+'/BuildPlanner'; os.makedirs(d,exist_ok=True); n=next(n for n in('Respec %d.build'%i for i in range(1,10**6)) if not os.path.exists(d+'/'+n))
         q=json.load(open(s.out+'/plan.build',encoding='utf8')); q['name']='%s (%s)'%(q['name'],n[:-6]); json.dump(q,open(d+'/'+n,'w',encoding='utf8'),indent=1)
-        messagebox.showinfo('PoE2 Respec','Added as "%s". Open the Build Planner in the game to use it.'%q['name'])
+        s.tell('Added as "%s". Open the Build Planner in the game to use it.'%q['name'],GOOD)
     def close(s):
         if s.proc: subprocess.run(['taskkill','/T','/F','/PID',str(s.proc.pid)],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
         s.r.destroy()
