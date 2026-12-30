@@ -32,7 +32,7 @@ def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay(Look):
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.gifts=s.log=s.got=s.found=s.place=s.new=None; s.ticks=s.asked=0
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0
         w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.fonts(root)
         f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
         s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
@@ -174,16 +174,24 @@ class Overlay(Look):
         s.say(s.view,'Got one already? Click its text.',9,DIM,pady=(4,0))
     # a new plan, while this one stays on screen
     def auto(s,flip=1):
-        """Imports your character by itself when you come to a town, and plans again if it has changed."""
+        """Looks at your character by itself in every new area, so that the item check knows what you wear. In a town it also plans again if something has changed."""
         s.state['auto']=bool(s.state.get('auto',True))^bool(flip); s.self_.config(fg=GOLD if s.state['auto'] else DIM); flip and s.save()
     def fetch(s,name):
         try: s.found=connect.character(name,False)
-        except (SystemExit,Exception): pass # no net, a busy site or an old login: the next town is another chance
+        except (SystemExit,Exception): pass # no net, a busy site or an old login: the next area is another chance
+    def alone(s): return bool(s.state.get('auto') and s.log.name and connect.client() and connect.saved()) # it can look by itself
     def visit(s):
         if s.log.area!=s.place: s.place,s.new=s.log.area,True
-        if s.new and re.search('town|hideout',s.place or '',re.I) and s.state.get('auto') and s.log.name and not s.job and time.time()-s.asked>300 and connect.client() and connect.saved(): s.new=False; s.asked=time.time(); threading.Thread(target=s.fetch,args=(s.log.name,),daemon=True).start()
+        if s.new and time.time()-s.asked>60 and s.alone(): s.new=False; s.asked=time.time(); threading.Thread(target=s.fetch,args=(s.log.name,),daemon=True).start()
         c,s.found=s.found,None
-        if c and not s.job and connect.gist(c)!=connect.gist(json.load(open(s.out+'/input.json',encoding='utf8'))): s.optimize(c)
+        if not c: return
+        s.dress(c)
+        if not s.job and re.search('town|hideout',s.place or '',re.I) and connect.gist(c)!=connect.gist(json.load(open(s.out+'/input.json',encoding='utf8'))): s.optimize(c)
+    def dress(s,c):
+        """Tells the item check what you wear now, and asks it about your last item again if that changed."""
+        if connect.gist(c)['equipment']==s.worn: return
+        f=s.out+'/worn.json'; json.dump(c,open(f,'w',encoding='utf8')); t=s.last; s.check(f)
+        if t: s.last=t; s.ask(t)
     def optimize(s,c=None):
         """With c, a character that was just imported, it works in the background: at low priority, so that the game goes first, and your plan stays on screen until the new one is done."""
         if s.job: return
@@ -202,16 +210,17 @@ class Overlay(Look):
             s.state.update(out=j['out'],step=s.at,combo=s.press['boss'],clear=s.press['pack']); s.save(); s.check(); s.show()
         else: t,c=doing(s.plan if j['seen'] else {},j['say'],j['t']); s.title.config(text=t,fg=c)
     # the item check
-    def check(s):
-        b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget() # next.xml has the gems the plan told you to get
+    def check(s,gear=''): # gear: a newer import than the plan, for what you wear
+        b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget(); s.last=None; s.new=s.new or not gear # next.xml has the gems the plan told you to get
+        f=gear or s.out+'/input.json'; s.worn=connect.gist(json.load(open(f,encoding='utf8')))['equipment'] if os.path.isfile(f) else None
         if s.p: s.p.kill()
-        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',ROOT+'/pob',H+'/lua/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':b,'W':str(s.state.get('w',.5)),'COMBO':s.press['boss'],'CLEAR':s.press['pack']},creationflags=subprocess.CREATE_NO_WINDOW)
+        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',ROOT+'/pob',H+'/lua/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':b,'W':str(s.state.get('w',.5)),'COMBO':s.press['boss'],'CLEAR':s.press['pack'],'GEAR':gear},creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=s.listen,args=(s.p,),daemon=True).start()
     def listen(s,p):
         for l in p.stdout:
             l=l.decode('utf8','replace').strip()
             if l.startswith('ITEM '): s.q.put((p,l[5:].split('|')))
-        s.q.put((p,['none','The item check stopped. Close this and start it again.']))
+        s.q.put((p,['none','The item check stopped. It starts again when your gear changes, or when you open this again.']))
     def ask(s,t):
         try: s.p.stdin.write((t.replace('\r','').replace('\n','\1')+'\n').encode()); s.p.stdin.flush()
         except OSError: pass
@@ -222,7 +231,7 @@ class Overlay(Look):
             try: t=s.root.clipboard_get()
             except tk.TclError: t=None; s.miss+=1 # the game still holds it, or it is not text
             if t is not None or s.miss>3: s.seq=n; s.miss=0
-            if t and t.startswith('Item Class:') and len(t)<20000: s.ask(t)
+            if t and t.startswith('Item Class:') and len(t)<20000: s.last=t; s.new=True; s.ask(t) # and look at what you wear, if that was a while ago
         elif n!=s.seq: s.seq=n # copied somewhere else: not ours to read
         while not s.q.empty():
             p,r=s.q.get()
@@ -239,9 +248,9 @@ class Overlay(Look):
     def result(s,r):
         s.wear.pack_forget()
         if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',DIM,''
-        elif r[0]=='worn': h,c,m='Saved',GOOD,'New items are compared with this one now.'
+        elif r[0]=='worn': h,c,m='Hover an item, press Ctrl+C',DIM,'Compared with what you wear now.'
         elif r[0]=='ok':
-            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life %+.0f%%    Biggest hit %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\nWatch out: '+r[6] if r[6] else ''); s.wear.pack(anchor='w',pady=(6,0))
+            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life %+.0f%%    Biggest hit %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
         else: h,c,m=r[1],DIM,''
         s.item.config(text=h,fg=c,font=('Segoe UI Semibold',12) if r[0]=='ok' else ('Segoe UI',10)); s.more.config(text=m)
         if s.small and r[0]=='ok': s.title.config(text='%s: damage %+.0f%%, life %+.0f%%'%(h,d,l),fg=c)

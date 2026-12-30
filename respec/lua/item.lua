@@ -1,4 +1,4 @@
--- Item check for the overlay. env: IN build, W damage weight, COMBO and CLEAR as in opt.lua. One line in = item text with "\1" for line breaks, or WEAR. One line out = "ITEM ..."
+-- Item check for the overlay. env: IN build, W damage weight, COMBO, CLEAR and GEAR as in core.lua and opt.lua. One line in = item text with "\1" for line breaks, or WEAR. One line out = "ITEM ..."
 dofile((LIB:gsub('lib.lua','core.lua')))
 local W,IT=tonumber(os.getenv("W") or "") or .5,build.itemsTab
 local function say(...) io.stdout:write("ITEM ",table.concat({...},"|"),"\n") io.stdout:flush() end
@@ -27,7 +27,8 @@ local function check(raw)
   local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do local c=counted(l.line) if c==false or c==nil and l.extra then skip=skip+1 end end end
   if skip>0 then w[#w+1]=skip.." line"..(skip>1 and "s" or "").." not counted" end
   local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}
-  say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", ")) end
+  local t={} for _,x in ipairs{{"EvadeChance","Dodge","%"},{"Armour","Armour",""},{"EnergyShield","Energy shield",""}} do local was,now=num(b[x[1]]),num(o[x[1]]) if math.floor(was+.5)~=math.floor(now+.5) then t[#t+1]=string.format("%s %.0f to %.0f%s",x[2],was,now,x[3]) end end
+  say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", "),table.concat(t,", ")) end
 say("ready",SKILLS[1].name..(SKILLS[2] and SKILLS[2].kind=="pack" and ", and packs: "..SKILLS[2].name or ""),build.characterLevel)
 for line in io.stdin:lines() do local ok,e=true
   if line=="WEAR" then if last then ok,e=pcall(function() IT:AddItem(last.item,true) last.slot:SetSelItemId(last.item.id) IT:PopulateSlots() out() CF=build.calcsTab:GetMiscCalculator() B=measure({}) last=nil say("worn") end) end
