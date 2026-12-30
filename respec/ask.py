@@ -11,15 +11,15 @@ def better(IN,text,kind='boss'):
     c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
-def pick(IN,combo,clear,shot=None,want=(),parts=3,**k):
-    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look."""
+def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,**k):
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better."""
     def one(x):
         text,kind,i=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=parts,CAP=8 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
         m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M); low=[float(x) if x else None for x in re.search(r'^MANA\|(.*?)\|(.*?)\s*$',t,re.M).groups()] if m else [None]
-        return (text or '',float(m[2]) if m else 0,0,low[0]) if not m or text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
-    jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]
+        return (text or '',0,0,None) if not m else (text,float(m[2]),float(o[1])*float(m[2])/max(float(m[3]),1e-9),low[0]) if text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
+    jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]+[(t,kind,-1) for t,kind in zip(was or (),('boss','pack')) if t]
     with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
-    return tuple(max((g for j,g in got if j[1]==kind),key=lambda g:g[2]) for kind in('boss','pack'))
+    return tuple(max((g for j,g in got if j[1]==kind),key=lambda g,old=[g for j,g in got if j[1]==kind and j[2]<0]:g[2]*(1.02 if g in old else 1)) for kind in('boss','pack'))
 def grow(IN,OUT,**k):
     """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
     t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
@@ -47,10 +47,6 @@ def shopping(IN,combo,clear,w,n=4):
     """Lines and uniques to look for, best first, per piece of gear."""
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n),range(n)))
     L=[x.strip().split('|') for x in t.splitlines()]; return dict(kinds=sorted({x[1] for x in L if x[0]=='KIND'}),bases=[dict(slot=x[1],name=x[2],level=int(x[3]),v=float(x[4]),life=float(x[6]),why=x[7],boss=float(x[8]) if combo else 0,pack=float(x[9]) if clear else 0) for x in L if x[0]=='BASE'],runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
-def rated(IN,O,n=6,**k):
-    """What every passive in reach does by itself, worked out by several calculators together. All searches of one build start from it."""
-    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('opt.lua',IN=IN,RATE='%d/%d'%(i,n),**k),range(n)))
-    open(O+'/rated.txt','w',encoding='utf8').write('\n'.join(re.findall(r'^RATE\|.*',t,re.M))); return O+'/rated.txt'
 def worth(IN,steps,combo,clear):
     """What each step does for this character, on top of the ones before it."""
     q=','.join(('+' if k=='take' else '-')+str(i)+(':'+n if n in('Strength','Dexterity','Intelligence') else '') for k,n,_,i,*_ in steps)
