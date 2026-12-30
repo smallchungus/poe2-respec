@@ -32,7 +32,7 @@ Scores come from [Path of Building](https://github.com/PathOfBuildingCommunity/P
 
 <img align="top" src="docs/pictures/app.png" width="422" alt="A finished plan: 19% more damage, 6 passives to take and 5 to refund"> <img align="top" src="docs/pictures/tree.png" width="404" alt="One step in the overlay: the passive to take, what it adds, and where it is on the tree">
 
-Changed something? "Update my plan" takes about 15 to 25 seconds. "Add to Build Planner" saves the plan where the game's own Build Planner looks for it.
+Changed something? "Update my plan" takes about 10 to 15 seconds. "Add to Build Planner" saves the plan where the game's own Build Planner looks for it.
 
 ## More pictures
 
