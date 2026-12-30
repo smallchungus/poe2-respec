@@ -28,8 +28,8 @@ CARE=cares() base.B=impbonus({}) local now=rate(base,getter()) local STILL,RUN,G
 local MANY=math.max(PACK and 3 or 4,#base.parts) local WIDE,LONG=math.max(PACK and 4 or 6,#START+2),PACK and 10 or 24 local evals,memo=0,{}
 local function key(set) local t={} for n in pairs(set) do t[#t+1]=n end table.sort(t) return table.concat(t,", ") end
 -- best order and counts for one set of skills. quick: only score a few obvious orders, these ones included
-local function climb(set,from,quick) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) if memo[k] and not from then return memo[k] end local r=from and memo[k] or {d=0,o=-1e9,set=set} if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} for i,p in ipairs(s.parts) do at[p.name]=i end
-  local TRIED={} local try local function see1(b) local k={} for i,x in ipairs(b) do k[i]=x[1]..x[2] end k=table.concat(k,",") local r=TRIED[k] if not r then r={try(b)} TRIED[k]=r end return r[1],r[2],r[3] end -- many changes lead to the same presses
+local function climb(set,from,quick,full) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) local r=memo[k] if r and not from and (r.full or not full) then return r end r=r or {d=0,o=-1e9,set=set} r.full=r.full or not from and not quick if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} for i,p in ipairs(s.parts) do at[p.name]=i end
+  local TRIED={} local try local function test(b) local k={} for i,x in ipairs(b) do k[i]=x[1]..x[2] end k=table.concat(k,",") local r=TRIED[k] if not r then r={try(b)} TRIED[k]=r end return r[1],r[2],r[3] end -- many changes lead to the same presses
   function try(b) evals=evals+1 if USES then s.tally=nil end for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
     for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 end end
     for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
@@ -42,8 +42,8 @@ local function climb(set,from,quick) local cost=1 for n in pairs(set) do if EXTR
   local first={} for _,x in ipairs(START) do if x[1]==0 or set[x[1]] then first[#first+1]=x end end for n in pairs(set) do local has for _,x in ipairs(first) do has=has or x[1]==n end if not has then table.insert(first,1,{n,1}) end end
   local kinds={} for n in pairs(set) do kinds[#kinds+1]=n end table.sort(kinds) if DODGE then kinds[#kinds+1]=0 end local flat={} for i,n in ipairs(kinds) do flat[i]={n,1} end
   local more={} for i,n in ipairs(kinds) do more[i]={n,2} end local starts={tidy(first),flat,more} if from then local t={} for _,x in ipairs(from) do if x[1]==0 or set[x[1]] then t[#t+1]={x[1],x[2]} end end starts={tidy(t)} end for _,x in ipairs(quick or {}) do starts[#starts+1]=tidy(x) end
-  for _,b in ipairs(starts) do local o,d,good=see1(b)
-    while not quick do local bb,bo,bd,bg=nil,o+1e-6 local function see(c) c=tidy(c) local o,d,g=see1(c) if o>bo then bb,bo,bd,bg=c,o,d,g end end
+  for _,b in ipairs(starts) do local o,d,good=test(b)
+    while not quick do local bb,bo,bd,bg=nil,o+1e-6 local function see(c) c=tidy(c) local o,d,g=test(c) if o>bo then bb,bo,bd,bg=c,o,d,g end end
       local function with(f) local c={} for i,x in ipairs(b) do c[i]=x end f(c) see(c) end
       for i,x in ipairs(b) do for _,n in ipairs{-2,-1,1,2} do with(function(c) c[i]={x[1],x[2]+n} end) end
         for j=1,#b do if j~=i then with(function(c) table.remove(c,i) table.insert(c,j,x) end) with(function(c) c[i]={x[1],x[2]-1} c[j]={b[j][1],b[j][2]+1} end) end end end
@@ -60,12 +60,13 @@ if PART then local list,i={},0 table.sort(can) local room=MANY-#WITH local funct
   if room>1 then for x=1,#can do for y=x+1,#can do seed(can[x],can[y]) if room>2 then for z=y+1,#can do seed(can[x],can[y],can[z]) end end end end elseif room>0 then for _,n in ipairs(can) do seed(n) end end
   table.sort(list,function(a,b) return a.o>b.o end) if PART>0 or not typed then best={o=-1e9,set={}} end
   for n,x in ipairs(list) do if n>12 or os.clock()-T0>CAP*.8 then break end local r=climb(x.set) if r.o>best.o then best=r end end if os.getenv("TIMES") then print(string.format("TIMES|%d|%d|%.1f",i,#list,os.clock()-T0-1)) end end
--- like a chess program: a quick look at every change, and a proper one only at the best few, and at every added skill, since those need the counts to shift
+-- like a chess program: a quick look at every change, a longer one at the best few and at every added skill, since those need the counts to shift, and then every start for the best three
 while not SAME do local list,top={},best local function but(add,rem) local t,n={},0 for k in pairs(best.set) do if k~=rem then t[k]=true n=n+1 end end if add then t[add]=true n=n+1 end if os.clock()-T0>CAP or n<1 or n>MANY or not whole(t) then return end
     local more={} if rem then local b={} for _,x in ipairs(best.b or {}) do if x[1]~=rem then b[#b+1]=x elseif add then b[#b+1]={add,x[2]} end end more[1]=b else for j=1,#(best.b or {})+1 do local b={unpack(best.b or {})} table.insert(b,j,{add,1}) more[j]=b end end
     local r=climb(t,nil,more) if r.b then r.first=add and not rem list[#list+1]=r end end
   for _,n in ipairs(can) do if best.set[n] then but(nil,n) else but(n) for m in pairs(best.set) do but(n,m) end end end table.sort(list,function(a,b) return a.o>b.o end)
-  for n,x in ipairs(list) do if os.clock()-T0>CAP then break end if n<=8 or x.first then climb(x.set) local r=climb(x.set,x.b) if r.o>top.o+1e-6 then top=r end end end if top==best then break end best=top end
+  for n,x in ipairs(list) do if os.clock()-T0>CAP then break end if n<=8 or x.first then climb(x.set,x.b) end end
+  for n,x in ipairs(list) do list[n]=memo[key(x.set)] or x end table.sort(list,function(a,b) return a.o>b.o end) for n=1,math.min(3,#list) do local r=climb(list[n].set,nil,nil,true) if r.o>top.o+1e-6 then top=r end end if top==best then break end best=top end
 local function show(b) local t={} for _,x in ipairs(b) do if x[1]==0 then t[#t+1]=string.format("Dodge %gs",x[2]/2) else t[#t+1]=x[1]..(x[2]>1 and " x"..x[2] or "") end end return table.concat(t,", ") end
 if not best.b then print("RES none") return end
 KNOWN={} local out1=show(best.b) local s=setcombo(out1,kind) s.B=impbonus({}) local again=rate(s,getter()) assert(math.abs(again/best.d-1)<1e-3,"the combo does not score the same when typed: "..again.." and "..best.d) local st=PACK and 0 or limits(s)
