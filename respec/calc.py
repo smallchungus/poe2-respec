@@ -1,5 +1,5 @@
 """Reads a build, and runs the scripts in lua/ inside Path of Building, several at a time."""
-import argparse,atexit,base64,json,os,re,subprocess,sys,urllib.error,urllib.request,zlib
+import argparse,atexit,base64,ctypes,json,os,re,subprocess,sys,threading,urllib.error,urllib.request,zlib
 H=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(H)
 def load(src,out):
     if os.path.isfile(src):
@@ -22,12 +22,18 @@ def read(src,out):
         x=open(p,encoding='utf8').read(); v=re.findall(r'<Spec\b[^>]*?treeVersion="(\w+)"',x); a=re.search(r'<Tree\b[^>]*?activeSpec="(\d+)"',x)
         if v and v[min(int(a[1]) if a else 1,len(v))-1]!='1_0': raise SystemExit('That build uses an old passive tree. Open it in Path of Building, convert it to the current tree, and use the new code.')
     return p
-IDLE=[]
+def free():
+    """Memory that no program is using, in GB."""
+    m=(ctypes.c_uint64*8)(); m[0]=64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return m[2]/2**30
+CALCS=max(2,min(8,(os.cpu_count() or 4)//2,int(free()/.7))) # how many calculators work together. Each takes up to 0.7 GB, and the game needs its memory too
+IDLE=[]; BUSY=threading.Semaphore(CALCS+2)
 def warm(n):
     """Starts calculators ahead of time. Loading Path of Building takes one about two seconds, and it can do that while others work."""
-    while len(IDLE)<n: IDLE.append(subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x4000))
+    while len(IDLE)<min(n,CALCS): IDLE.append(subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x4000))
 atexit.register(lambda:[p.kill() for p in IDLE])
 def lua(script,**env):
+    with BUSY: return ask(script,env)
+def ask(script,env):
     if not IDLE: warm(1)
     p=IDLE.pop(0)
     try: out,err=p.communicate(json.dumps([os.path.join(H,'lua',script),{k:str(v) for k,v in env.items() if v is not None}]).encode()+b'\n',timeout=600)

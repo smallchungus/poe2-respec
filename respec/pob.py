@@ -10,6 +10,6 @@ def run(p):
 L.luaL_loadstring(st,('arg={};LIB=[['+os.path.dirname(os.path.abspath(__file__)).replace('\\','/')+'/lua/lib.lua]]').encode()); L.lua_pcall(st,0,0,0)
 run('HeadlessWrapper.lua')
 if sys.argv[2]=='-': # started early: wait for one line that says which script to run, and with what settings
-  import json; line=sys.stdin.buffer.readline() or sys.exit(); script,env=json.loads(line); q=lambda s:'"'+''.join('\\%03d'%b for b in s.encode())+'"'
+  L.luaL_loadstring(st,b'collectgarbage()'); L.lua_pcall(st,0,0,0); import json; line=sys.stdin.buffer.readline() or sys.exit(); script,env=json.loads(line); q=lambda s:'"'+''.join('\\%03d'%b for b in s.encode())+'"'
   L.luaL_loadstring(st,('local E={'+','.join('[%s]=%s'%(q(k),q(v)) for k,v in env.items())+'} os.getenv=function(k) return E[k] end').encode()); L.lua_pcall(st,0,0,0)
 run(script)

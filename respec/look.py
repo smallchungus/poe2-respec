@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import font as fonts
 from paint import pill
 BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95a5','#ecc56c','#5fdc92','#ff8080'
-WIDE=372
+WIDE=372; VERSION='0.5.0'
 class Look:
     def fonts(s,root): s.font=fonts.Font(root,font=('Segoe UI',10)); s.bold=fonts.Font(root,font=('Segoe UI Semibold',9))
     def say(s,at,text,size=10,fg=FG,bold=False,pady=0,wrap=WIDE,**k):
