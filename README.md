@@ -5,7 +5,7 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 ## Windows app
 
 1. Download `PoE2-Respec-Setup.exe` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and double-click it. It asks nothing, needs no admin rights, and the app opens by itself.
-2. Paste a build link and press "Make a plan". The first plan takes about a minute and a half. After that, "Update my plan" shows what to refund and take in about 15 to 20 seconds, and the rest in about 40.
+2. Paste a build link and press "Make a plan". The first plan shows what to refund and take after about a minute. After that, "Update my plan" does it in about 15 to 25 seconds, with items and your next levels at about 45. It then keeps looking in the background for a few minutes, for a better combo with its own tree, and for the best ascendancy.
 3. "Open the overlay" shows the plan on top of the game, "Full plan" opens it in your browser, and "Add to Build Planner" saves it where the game looks for it.
 
 The setup puts an icon on your desktop and in the Start menu. Run a newer one any time to update, or the same one to repair: your plans stay. To remove it, use "Installed apps" in the Windows settings.
@@ -21,7 +21,7 @@ The app works out what to press by itself, one combo for bosses and one for pack
 3. Every set of two and three skills gets a quick score, and the best ones are worked out in full. A skill you do not have yet must be worth at least 5%.
 4. It plans the tree for the character you are now. Refunding is cheap, so nothing is held back for a later build. A look at the same character at level 80 comes last and is only there to look forward to.
 5. It checks the support gems you already use too. One that adds nothing is marked as free to move, and a gem below your level is listed to be raised.
-6. It switches your own buffs off and tries every one your Spirit, level and attributes allow, yours included. The best ones are listed, with the level to raise them to. It also names the buff to get with your next 30 Spirit. It tries every common rune that drops at your level, and every ascendancy passive, and says how many percent each one adds. A Greater Body Rune can be used from level 30, for example, but only drops from level 57, so it is not suggested before that. Rare named runes, idols and soul cores are left out. An ascendancy line that the math cannot read is named.
+6. It switches your own buffs off and tries every one your Spirit, level and attributes allow, yours included. The best ones are listed, with the level to raise them to. It also names the buff to get with your next 30 Spirit. It tries every common rune that drops at your level and says how many percent each one adds. It plays every set of big passives of every ascendancy of your class: with the points you have, with your next 2, and with all 8. A Greater Body Rune can be used from level 30, for example, but only drops from level 57, so it is not suggested before that. Rare named runes, idols and soul cores are left out. An ascendancy line that the math cannot read is named.
 7. It puts all gem changes in order, the best next one first, each counted on top of the ones before it. One that costs more mana than it is worth is left out.
 8. It lists the lines and uniques to look for with links to the trade site, and the points of your next levels.
 
@@ -71,7 +71,9 @@ The monsters stand still, and curses and exposure you press are left out. Use th
 
 ## How the tree is found
 
-One real score of a tree takes Path of Building about 20 milliseconds, so trying many thousands of trees that way would take minutes. Instead, several calculators first work out together what each passive within 10 steps changes, seen from the best tree so far. Those changes are added up for thousands of trees, which is quick, and only the best of them get a real score. The winner is where the next round starts, until two rounds in a row bring nothing. The plan you see always has a real score. On the build this was made with, it finds the same tree as the old search did in six runs of 60 seconds.
+One real score of a tree takes Path of Building about 20 milliseconds, so trying many thousands of trees that way would take minutes. Instead, several calculators first work out together what each passive within 10 steps changes, seen from the best tree so far. Those changes are added up for thousands of trees, which is quick, and only the best of them get a real score. The winner is where the next round starts, until two rounds in a row bring nothing. The plan you see always has a real score. The search also takes pieces out of the middle of the tree and joins the rest up another way, and of two paths that are as short it prefers the one with the better passives on it.
+
+Nobody can walk every possible tree, just as no chess program walks every game: there are far too many. Two things keep the search honest. A test walks every tree of up to 7 passives from the start one by one, 735 of them, and none may beat what the search finds. And because the combo is worked out for your old tree, and could keep a much better tree away, the plan is checked once more at the end: a tree that may cost one combo a lot, the best combo on that tree, and then a proper tree for that combo. Combos of other skills that come close get their own support gems and their own tree as well. The better plan of all of these is the one you see.
 
 ## How the math is checked
 
@@ -110,7 +112,7 @@ The game shows a damage number above the right end of a boss's life bar, yellow 
 Press "Open the overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
 
 - **Combo**: what to press on a boss and on packs, in order, each with its key. Green is a gem you still need. "Change" opens the skills to build around, the level of your best uncut skill gem and your free passive points.
-- **Optimize** is always at the top. What to refund and take shows up in about 15 to 20 seconds after the first time, and the rest follows while you play. When something changed since the last plan, like your level or a ring, it first plans for the same combo and then checks whether another one is better. It uses the character from when you made the plan, unless you connected your account, see below.
+- **Optimize** is always at the top. What to refund and take shows up in about 15 to 25 seconds after the first time, and the rest follows while you play. When something changed since the last plan, like your level or a ring, it first plans for the same combo and then checks whether another one is better. It uses the character from when you made the plan, unless you connected your account, see below.
 - **Auto**, next to it, shows up once your account is connected. When you enter a town or your hideout, it imports your character, at most once in 5 minutes. If your level, gear, gems or passives changed, it makes a new plan in the background, at low priority, and your old plan stays on screen until that is done. Click it to turn it off.
 - **Tree**: the next respec step on a map with the pictures of the game. Red is the passive to refund, green the one to take, gold is what you have, and the corner shows where that is on your whole tree. A click makes the map bigger. The white ring is the big passive next to it, and "Copy name" copies its name for the search box of the passive tree, because many small ones share a name. "2 of 11" opens the list of all steps. After the respec come the points of your next levels. Each line of the passive has the number behind it for your character, like Life 683 to 717. "Not counted" means the math cannot read that line. At the bottom are your next ascendancy points.
 - **Gems** and **Gear**: what to cut, move, buy and look for. Gear also says when another kind of weapon would be better with the same lines as yours, and it has two buttons that copy a search text for vendors, one for weapons and one for armour and jewellery. Press Ctrl+V in the vendor's search box, and everything with a good roll of a line you want lights up. Where the build is going is in the full plan, linked at the bottom of Combo.
@@ -148,7 +150,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | Option | Meaning | Default |
 |---|---|---|
 | `--points N` | unspent points | 0 |
-| `--refund N` | most points to refund | 10 |
+| `--refund N` | most points to refund | no limit |
 | `--weight 0..1` | 0 = all defence, 1 = all damage | 0.5 |
 | `--skill "Name"` | skill to optimize | the one selected in the build |
 | `--combo "A, B x4"` | what you press on a boss, see Combos | off |
@@ -174,6 +176,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 
 - Results are good plans, not a proven best.
 - Scores are only as good as the Configuration tab of the build. It warns when a gain depends on enemy resistance.
+- A bonus that needs something the math never switches on counts as nothing: an enemy that is Ignited, Chilled, Marked, Immobilised or on full life, being hit recently, moving, and a rare or unique enemy nearby.
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding. Bonuses that need full life count for half of the time, which is a guess.
 - The `.build` file has not been tested in game yet.
 - Weapon set passive points are not planned, only the normal ones.

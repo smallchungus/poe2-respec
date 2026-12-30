@@ -75,9 +75,10 @@ function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local funct
 if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then dofile(HERE.."/dress.lua") end
 -- The Grand Heist can give you Maligaro's Perfection, an arm to wear. The tree only has its name, the item has the line. ponytail: its own skill, Maligaro's Extraction, is not in the math
 for _,n in pairs(sp.tree.nodes) do for _,o in ipairs(n.options or {}) do if o.name=="Maligaro's Perfection" then o.sd={"Extract an additional Impale on Hit"} end end end for _,n in pairs(sp.nodes) do if n.dn=="Maligaro's Perfection" then n.sd={"Extract an additional Impale on Hit"} end end
--- a passive that lets you pick one of several: takes the i-th
-function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) n=sp.nodes[n.id] for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" n.modList:AddMod(m) end end end end
-for _,n in pairs(sp.nodes) do for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" n.modList:AddMod(m) end end end end
+local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" n.modList:AddMod(m) end end end end
+-- a passive that lets you pick one of several: takes the i-th. Its list of effects is the same one every time, so what this adds to it is only added once
+function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
+for _,n in pairs(sp.nodes) do tell(n) end
 do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=function(self) local f,base=make(self)
     return function(ov,...) local c={NOW} if NOW=="Shade" then c[2]="Ambushing" elseif NOW=="Whispers" then c[2]="Empowered" end for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end for i=1,TALLY[1] do c[#c+1]="Haz"..i end for i=1,TALLY[2] do c[#c+1]="Pois"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end return f(ov,...) end,base end end
 local AG=not ISJSON and build.mainSocketGroup or nil local AS=AG and G[AG] and G[AG].mainActiveSkill -- the skill the build's author picked
