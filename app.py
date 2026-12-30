@@ -1,7 +1,7 @@
 """PoE2 Respec window: paste a build, get the picture and steps. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,threading,time,tkinter as tk
 from tkinter import messagebox,ttk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay; from optimize import placed,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from overlay import Overlay,page; from optimize import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe')
 class App:
     def __init__(s,r):
@@ -22,7 +22,7 @@ class App:
         g(ttk.Checkbutton(f,text='Work out the best combos for me, and plan the tree for those',variable=s.auto),10,columnspan=3)
         s.go=g(ttk.Button(f,text='Find a better tree',command=s.start),15); s.bar=g(ttk.Progressbar(f,mode='indeterminate',length=330),15,1,columnspan=2)
         s.msg=g(ttk.Label(f,wraplength=560,justify='left'),16,columnspan=3); b=g(ttk.Frame(f),17,columnspan=3)
-        s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Play with overlay',s.play),('Show picture and steps',lambda:os.startfile(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
+        s.after=[ttk.Button(b,text=t,command=c,state='disabled') for t,c in(('Play with overlay',s.play),('Show picture and steps',lambda:page(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Open folder',lambda:os.startfile(s.out)))]
         for x in s.after: x.pack(side='left',padx=(0,8))
         s.tip=g(ttk.Label(f,wraplength=560,justify='left'),18,columnspan=3); s.use=g(ttk.Button(f,text='Make a plan with this',command=s.switch),19,columnspan=3); s.use.grid_remove()
         r.bind('<Return>',lambda e:s.start())
@@ -59,7 +59,7 @@ class App:
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=res[0][1].decode('utf8','replace').strip().splitlines() if res else []; s.msg['text']='That did not work. '+(e[-1][:400] if e else 'No reason was given.'); return
         q=json.load(open(s.out+'/plan.json',encoding='utf8'))['press']; s.used=dict(combo=q['boss'],clear=q['pack']); s.combo.set(q['boss']); s.clear.set(q['pack'])
-        s.state.update(out=s.out,step=0,**s.used,w=s.w.get()/100,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=int(s.gem.get() or 0) or None); s.save(); s.ready(''); os.startfile(s.out+'/plan.html')
+        s.state.update(out=s.out,step=0,**s.used,w=s.w.get()/100,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=int(s.gem.get() or 0) or None); s.save(); s.ready(''); page(s.out+'/plan.html')
     def ready(s,pre):
         p=json.load(open(s.out+'/plan.json',encoding='utf8')); b,a=p['before']['ehp'],p['after']['ehp']; n=len(p['take'])
         s.msg['text']=pre+'%s: damage %+.1f%%, effective life %+.1f%%. %d to take, %d to refund.'%(p['ascendancy'] or p['class'],p['dmg']*100,(a/b-1)*100 if b else 0,n,len(p['refund'])) if n else 'No change found that beats this tree.'

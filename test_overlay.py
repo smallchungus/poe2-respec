@@ -1,9 +1,9 @@
 """python test_overlay.py PLANFOLDER : opens the overlay off screen on a finished plan, tries every tab and button, checks an item, and with --press presses Optimize too."""
-import ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
+import copy as cp,ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test
 src=os.path.abspath(sys.argv[1]); D=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
-r=tk.Tk(); r.withdraw(); back=[]; st=dict(x=5000,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1)); seen=[]; browse=overlay.browse; overlay.browse=seen.append
+r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; st=dict(x=5000,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1)); seen=[]; browse=overlay.browse; overlay.browse=seen.append
 def words(w): return [x.cget('text') for x in w.winfo_children() if isinstance(x,tk.Label)]+[t for x in w.winfo_children() for t in words(x)]
 def run(n,done):
     t=time.time()
@@ -14,6 +14,18 @@ assert len({w for w,_ in size})==1,size # it does not change width when you swit
 V=p['coach'].get('gear',{}).get('search') or []; got=[]; copy,o.copy=o.copy,got.append; o.open('Gear'); r.update() # not the real clipboard, somebody may be using it
 for w,t in V: next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==w).event_generate('<Button-1>'); r.update(); assert got[-1]==t and w+': copied' in words(o.view),(w,got)
 o.copy=copy
+# every button and link there is, one at a time
+def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
+def buttons(): return [x for x in every(o.body) if str(x.cget('cursor'))=='hand2' and x.winfo_manager()]
+pages=[]; page,overlay.page=overlay.page,pages.append; o.copy=lambda t=None:got.append(t or o.word(o.at)); was=cp.deepcopy(st); n=0; late=next((k for k,x in enumerate(p['steps']) if len(x)>5),0)
+for tab,at,k in[(t,0,{}) for t in('Combo','Tree','Gems','Gear','Quests')]+[('Combo',0,dict(all=True)),('Tree',2,dict(list=True)),('Tree',late,{}),('Tree',len(p['steps']),{})]+[('Tree',1,dict(big=True))]:
+    i=0
+    while True:
+        st.clear(); st.update(cp.deepcopy(was),big='big' in k); o.all,o.list,o.at,o.got=k.get('all',False),k.get('list',False),min(at,len(p['steps'])),None; o.open(tab); r.update(); b=buttons()
+        if i>=len(b): break
+        name=b[i].cget('text') if isinstance(b[i],tk.Label) else 'the map'; look=lambda:(o.tab,o.at,o.all,o.list,o.spare,len(seen),len(pages),len(got),json.dumps(st)); a=look(); b[i].event_generate('<Enter>'); b[i].event_generate('<Button-1>'); r.update(); assert not broken,(tab,name,broken); assert look()!=a or name in(tab,'Back') and (name==tab or not o.at),(tab,at,name,'does nothing'); i+=1; n+=1
+assert pages and set(pages)=={o.out+'/plan.html'} and all(u.startswith((overlay.WIKI,overlay.TRADE)) for u in seen),(pages,seen); print('%d buttons work, %d different links'%(n,len(set(seen)))); '--links' in sys.argv and print('\n'.join(sorted(set(seen))))
+st.clear(); st.update(was); o.all=o.list=False; o.spare=o.free(); o.copy=copy; overlay.page=page; ran=[]; real=overlay.subprocess.Popen; overlay.subprocess.Popen=ran.append; page(O+'/plan.html'); overlay.subprocess.Popen=real; assert ran and ran[0][0].lower().endswith('.exe') and 'vlc' not in ran[0][0].lower() and ran[0][1].startswith('file:///') and ran[0][1].endswith('/plan.html'),ran # the web browser, whatever Windows opens .html files with
 o.open('Tree'); n=len(p['steps']); [o.go(1) for _ in range(n+3)]; assert o.at==n and 'All done.' in words(o.view); [o.go(-1) for _ in range(n+3)]; assert o.at==0==st['step']
 if n>2: o.list=True; o.show(); r.update(); assert p['steps'][2][1] in words(o.view); next(x for f in o.view.winfo_children() if isinstance(f,tk.Frame) for x in f.winfo_children() if x.cget('text')==p['steps'][2][1]).event_generate('<Button-1>'); r.update(); assert o.at==2 and not o.list; o.go(-2) # the list opens a step on the map
 look=ctypes.windll.user32.GetWindowLongW(ctypes.c_void_p(int(o.w.frame(),16)),-20); assert look&0x08000000 and not look&0x80 and o.w.title()!=r.title(),hex(look) # OBS can record it, and it still never takes focus
@@ -25,7 +37,7 @@ say('INFO',': %s (Shadow) is now level %d'%(o.log.name,p['level']+1)); [say('INF
 o.open('Combo'); r.update(); assert (o.gifts['asc']>=4)==(not any(x.startswith('Here: ') for x in words(o.view))),words(o.view); o.open('Quests'); r.update(); assert 'You are here' in words(o.view) or o.gifts['asc']>=4; k=len(o.rows()); w=next(x for x in o.view.winfo_children() if isinstance(x,tk.Label) and x.cget('cursor')=='hand2'); w.event_generate('<Button-1>'); r.update(); assert len(o.rows())==k-1
 o.open('Combo'); n=o.plan['could'][0]; before=list(st['want']); o.all=True; o.show(); r.update(); chip=next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==n) if n not in before else None
 if chip: chip.event_generate('<Button-1>'); r.update(); assert n in st['want']; st['want'].remove(n); o.show()
-overlay.browse=browse; opened=[]; os.startfile=opened.append; browse('file:///C:/Windows/notepad.exe'); browse('https://www.poe2wiki.net/wiki/Shroud'); assert opened==['https://www.poe2wiki.net/wiki/Shroud'] and overlay.wiki("Viper's Bite").endswith('/Viper%27s_Bite')
+overlay.browse=browse; opened=[]; os.startfile=opened.append; browse('file:///C:/Windows/notepad.exe'); browse(overlay.wiki('Shroud')); assert opened==['https://www.poe2wiki.net/index.php?search=Shroud'] and overlay.wiki("Viper's Bite").endswith('=Viper%27s+Bite')
 o.ask('Item Class: Rings\nRarity: Rare\nTest Loop\nIron Ring\n--------\nItem Level: 30\n--------\n+60 to maximum Life\n+30% to Fire Resistance'); run(30,lambda:o.wear.winfo_manager()); print('item check:',o.item.cget('text'),'|',o.more.cget('text').replace('\n',' | '))
 # auto import: in a town it looks at your character, and only plans again if something counts. Nothing is downloaded or started here
 if o.log.name:
@@ -37,4 +49,4 @@ if o.log.name:
     o.job=None; overlay.subprocess.Popen,connect.client,connect.saved,connect.character=real
 if '--press' in sys.argv:
     t=time.time(); o.optimize(); assert o.job; run(60,lambda:o.out!=O); print('combos after %.0f s: %s | %s'%(time.time()-t,o.press['boss'],o.press['pack'])); run(400,lambda:not o.job); assert not o.note and st['out']==o.out!=O and o.steps and o.coach.get('gear'),o.note; print('all after %.0f s'%(time.time()-t))
-o.close(); assert back; r.destroy(); shutil.rmtree(D,ignore_errors=True); print('ok')
+assert not broken,broken; o.close(); assert back; r.destroy(); shutil.rmtree(D,ignore_errors=True); print('ok')
