@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [keep-open]
+        ref: [faster]
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
