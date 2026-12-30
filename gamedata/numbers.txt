@@ -1,0 +1,521 @@
+NUMBER MonsterAccuracyBase = 28
+
+NUMBER MonsterAccuracyIncremental = 280
+
+NUMBER MonsterAccuracyImprovement = 2.6
+
+NUMBER MonsterArmourBase = 2
+
+NUMBER MonsterArmourIncremental = 1.75
+
+NUMBER MonsterArmourStrengthRatioMultiplier = 3
+
+NUMBER MonsterArmourImprovement = 4.5
+
+NUMBER MonsterEvasionBase = 18
+
+NUMBER MonsterEvasionIncremental = 6
+
+NUMBER MonsterEvasionDexterityRatioMultiplier = 2
+
+NUMBER MonsterEvasionImprovement = 0.75
+
+NUMBER OldLeechModsEffectiveness = 20
+
+NUMBER AscendancyRespecCost = 5
+
+NUMBER SkillDamageBaseEffectiveness = 3.88521
+
+NUMBER SkillDamageIncrementalEffectiveness = 0
+
+NUMBER MaxHideoutDoodads = 750
+
+NUMBER PassiveTreeJewelDistanceMultiplier = 0.84
+
+NUMBER PartyQuantityBonusPerAdditionalPlayer = 0.2
+
+NUMBER PartyQuantityBonusPerAdditionalPlayerTencent = 0.16
+
+NUMBER PartyQuantityBonusPerAdditionalPlayerHardMode = 0.2
+
+NUMBER PartyRarityBonusPerAdditionalPlayer = 0
+
+NUMBER PartyRarityBonusPerAdditionalPlayerTencent = 0
+
+NUMBER PartyRarityBonusPerAdditionalPlayerHardMode = 0
+
+NUMBER PartyUniqueBonusPerAdditionalPlayer = 0.3
+
+NUMBER LightStunMinimumChance = 15
+
+NUMBER LightStunRatioScale = 58
+
+NUMBER LightStunMinimumChancePlayer = 15
+
+NUMBER LightStunRatioScalePlayer = 44
+
+NUMBER HeavyStunDamageScale = 0.58
+
+NUMBER HeavyStunThresholdModifier = 500
+
+NUMBER HeavyStunModifierDuration = 16.5
+
+NUMBER HeavyStunDamageScalePlayer = 0.65
+
+NUMBER HeavyStunThresholdModifierPlayer = 100
+
+NUMBER HeavyStunModifierDurationPlayer = 10
+
+NUMBER FreezeDamageScale = 2.1
+
+NUMBER FreezeDamageScalePlayer = 2
+
+NUMBER FreezeDuration = 4
+
+NUMBER FreezeDurationPlayer = 2
+
+NUMBER FreezeThresholdModifier = 500
+
+NUMBER FreezeModifierDuration = 14
+
+NUMBER ElectrocuteDamageScale = 1.7
+
+NUMBER ElectrocuteDuration = 5000
+
+NUMBER ElectrocuteDurationPlayer = 2000
+
+NUMBER ElectrocuteThresholdModifier = 500
+
+NUMBER ElectrocuteModifierDuration = 15
+
+NUMBER PinDamageScale = 4.2
+
+NUMBER PinDuration = 3
+
+NUMBER PinDurationPlayer = 2
+
+NUMBER PinThresholdModifier = 500
+
+NUMBER PinModifierDuration = 13
+
+NUMBER MonsterIntRatioCovertLifeToEnergyShield = 100
+
+NUMBER ShockChanceMultiplier = 25
+
+NUMBER IgniteChanceMultiplier = 20
+
+NUMBER MiscAilmentChanceMultiplier = 25
+
+NUMBER AilmentChanceExponent = 1
+
+NUMBER BaseShockMagnitude = 20
+
+NUMBER ChillEffectMultiplier = 100
+
+NUMBER ChillMaxEffect = 50
+
+NUMBER DrenchedShockChanceMultiplier = 50
+
+NUMBER DrenchedFreezeBuildupMultiplier = 25
+
+NUMBER SellPriceMultiplier = 0.11
+
+NUMBER MobilePriceMultiplier = 0.25
+
+NUMBER UnidentifiedMagicMultiplier = 1.5
+
+NUMBER UnidentifiedRareMultiplier = 6
+
+NUMBER IdentifiedMagicMultiplier = 1
+
+NUMBER IdentifiedRareMultiplier = 2
+
+NUMBER AtlasPassiveRespecCost = 5000
+
+NUMBER EndgameStartLevel = 65
+
+NUMBER BleedingHitDamagePercentPerMinute = 1800
+
+NUMBER IgniteHitDamagePercentPerMinute = 1200
+
+NUMBER PoisonHitDamagePercentPerMinute = 1200
+
+NUMBER JaggedGroundMagnitude = -40
+
+NUMBER BaseBleedingDuration = 8
+
+NUMBER BaseBleedingDurationPlayer = 5
+
+NUMBER BaseChillDuration = 8
+
+NUMBER BaseChillDurationPlayer = 2
+
+NUMBER BaseShockDuration = 8
+
+NUMBER BaseShockDurationPlayer = 4
+
+NUMBER BasePoisonDuration = 4
+
+NUMBER BaseIgniteDuration = 5
+
+NUMBER BaseBloodstainedAfterBleedingDuration = 6
+
+NUMBER BloodstainedMultiplierWhenMovingOrBleedingAggravated = 2
+
+NUMBER UnholyMightBaseMagnitude = 30
+
+NUMBER ImpalePercentage = 0.3
+
+NUMBER ImpaleMaximumStacks = 20
+
+NUMBER BaseImpaleAOERadius = 15
+
+NUMBER PoisonImpaleAoEDamagePercentage = 0.2
+
+NUMBER SpectralImpaleAoEDamagePercentage = 0.6
+
+NUMBER ElectrifiedImpaleAoEDamagePercentage = 0.4
+
+NUMBER ElectrifiedImpaleAOEMoreElectrocutionBuildup = 800
+
+NUMBER PlayerAilmentThresholdLifeFactor = 0.5
+
+NUMBER BaseShieldRegenCooldownTimeMs = 4000
+
+NUMBER CullingStrikeNormalThreshold = 35
+
+NUMBER CullingStrikeMagicThreshold = 20
+
+NUMBER CullingStrikeRareThreshold = 10
+
+NUMBER CullingStrikeUniqueThreshold = 5
+
+NUMBER OpeningStrikeNormalThreshold = 35
+
+NUMBER OpeningStrikeMagicThreshold = 20
+
+NUMBER OpeningStrikeRareThreshold = 10
+
+NUMBER OpeningStrikeUniqueThreshold = 5
+
+NUMBER BaseRequiredEnemiesToBeConsideredSurrounded = 5
+
+NUMBER NumPetrifiedStacksToPetrify = 5
+
+NUMBER DefaultMaxEvadeChancePercent = 95
+
+NUMBER BasePercentDamageDeflected = 40
+
+NUMBER InfusionRemnantBaseDuration = 12000
+
+NUMBER BaseFlammabilityDuration = 8
+
+NUMBER BaseFlammabilityDurationPlayer = 4
+
+NUMBER IgniteNonHitFlammabilityModifier = 0.8
+
+NUMBER GiganticMagnitude = 20
+
+NUMBER NonHitFlammabilityPermyriadThresholdToIgnite = 5000
+
+NUMBER ShapeshiftVisualsDurationPlayer = 1.2
+
+NUMBER ShapeshiftRevertingAnimationDurationPlayer = 0
+
+NUMBER BriarpatchDurationSpeedWhenWet = -50
+
+NUMBER BriarpatchDamageTickSpeedWhenWet = 50
+
+NUMBER KeystoneAlternateESRecoveryPhysicalDamagePercentageRecoupedAsES = 5
+
+NUMBER BaseMaximumRage = 30
+
+NUMBER BaseRageLossPerMinute = 300
+
+NUMBER BaseRageLossDelayMs = 4000
+
+NUMBER CoatingBaseDurationMs = 20000
+
+NUMBER BaseMaximumCoatings = 1
+
+NUMBER WindBladePercentage = 0.2
+
+NUMBER WindBladeMaximumStacks = 10
+
+NUMBER WindBladeBaseDurationMs = 2000
+
+NUMBER WindBladeHitFrequencyMs = 130
+
+NUMBER WindBladeConsumedHitFrequencyMs = 110
+
+NUMBER ChronomancerDelayedSelfDamageDelayMs = 4000
+
+NUMBER SpellEchoCascadeDelayMs = 500
+
+NUMBER BaseWardRegenerationPercentPerMinute = 300
+
+NUMBER DefaultLowStatusThresholdPercent = 35
+
+NUMBER ReadiedStancePreBufferTimeMs = 200
+
+NUMBER ReadiedStancePostBufferTimeMs = 300
+
+NUMBER EffectiveMaxDamageForLeech = 40000
+
+NUMBER RitualOfferedTributeRequirement = 30000
+
+NUMBER RitualOfferedTributeRequirementQuest = 10000
+
+NUMBER BaseMaximumInfusionCount = 3
+
+NUMBER BaseInfusionDurationMs = 20000
+
+NUMBER SupportGemGoldPrice = 228
+
+NUMBER LineageSupportGemGoldPrice  = 9091
+
+NUMBER DivinityInherentRegenPercentPerMinute = 800
+
+NUMBER OpenWeaknessHealthPercentage = 45
+
+NUMBER ExpeditionMonsterModRuneOpulentMoreIIROfRuneMods = 100
+
+NUMBER ExpeditionMonsterModRuneOpulentPowerMoreIIROfRuneMods = 100
+
+NUMBER KnockbackMomentumSizeFactorNumerator = 22
+
+NUMBER KnockbackMomentumSizeFactorDenominator = 14
+
+NUMBER RupturedBleedingDurationMS = 99
+
+NUMBER FragileRegrowthPercentLifeRecoveryOverTimePerStackLost = 10
+
+NUMBER FragileRegrowthPercentManaRecoveryOverTimePerStackLost = 10
+
+NUMBER JaggedGroundBaseDurationMs = 4000
+
+NUMBER SunderedArmourIncreasedPhysicalDamageTaken = 25
+
+NUMBER VampiricStrikePhysicalAttackDamageLeechedAsLifePermyriad = 3000
+
+NUMBER VampiricStrikePhysicalDamagePlusPercentFinal = 30
+
+NUMBER AncestralBoostDamagePlusPercentFinal = 30
+
+NUMBER AncestralBoostAreaPlusPercent = 25
+
+NUMBER PurifiedCorpseExplodeLifePercent = 10
+
+NUMBER StealthMonsterDetectionRadius = 45
+
+NUMBER StealthBlindedMonsterDetectionRadius = 15
+
+NUMBER StealthUniqueMonsterDetectionRadius = 120
+
+NUMBER StealthMonsterAlternateBehaviourDetectionRadius = 300
+
+NUMBER StealthMonsterDetectionRadiusBaseHeight = 200
+
+NUMBER StealthMonsterDetectionRadiusHeightVariationCap = 150
+
+NUMBER StealthBaseDetectionTimeMs = 1250
+
+NUMBER StealthDetectionMaximumSpeed = 60
+
+NUMBER StealthDetectionGracePeriodTime = 0.5
+
+NUMBER HighAlertEnemiesOnStealthBrokenRadius = 80
+
+NUMBER HighAlertOnStealthBrokenDuration = 8
+
+NUMBER HighAlertOnStealthDetectionRadiusPluspercent = 30
+
+NUMBER HighAlertOnStealthAmbleChancePluspercent = 500
+
+NUMBER StealthUseFlatFadeDuration = 3
+
+NUMBER MoreArmourAndEvasionPerValour = 1
+
+NUMBER ValourDurationSec = 20
+
+NUMBER TrapBaseArmingTimeMs = 400
+
+NUMBER TrapBaseExpirationDurationMs = 0
+
+NUMBER TrapBaseDetectionRadius = 16
+
+NUMBER TrapBaseLimit = 7
+
+NUMBER LinkSkillMaxLinks = 5
+
+NUMBER FortifiedDurationAfterBeingHitMs = 4000
+
+NUMBER FortifiedLostRecentlyDurationMs = 4000
+
+NUMBER BaseBrokenArmourDurationMs = 15000
+
+NUMBER BasePlayerBrokenArmourDurationMs = 4000
+
+NUMBER BaseShadeLifetimeMs = 6000
+
+NUMBER BaseMaximumNumberOfShadesLimit = 3
+
+NUMBER LunarisBoostPhysicalDamagePercentToConvertToCold = 100
+
+NUMBER LunarisBoostFreezeBuildupPluspercent = 100
+
+NUMBER LunarisBoostFreezeConsumptionsPlus = 1
+
+NUMBER LunarisBoostAllDamagePercentToGainAsCold = 0
+
+NUMBER HolyflameBoostPhysicalDamagePercentToConvertToFire = 100
+
+NUMBER HolyflameBoostConsecratedGroundBaseDurationMs = 4000
+
+NUMBER HolyflameBoostConsecratedGroundRadius = 25
+
+NUMBER HolyflameBoostIgniteAlsoAppliesDamageTakenPluspercent = 20
+
+NUMBER MeleeSplashAreaPluspercentFinalPerReckoningConsumed = 20
+
+NUMBER BaseMaximumDarkness = 30
+
+NUMBER BaseDarknessDecayDelayMs = 30000
+
+NUMBER BaseDarknessLossPerMinute = 300
+
+NUMBER BaseMoreDamagePerDarkness = 2
+
+NUMBER DarknessPerInflictedImpaleOnEngulfedInDarknessEnemies = 1
+
+NUMBER MaximumDarknessPerSecondFromImpale = 5000
+
+NUMBER BaseDarknessFromRemnants = 3
+
+NUMBER ForgedInFlameSlamsAllDamagePercentToGainAsFire = 25
+
+NUMBER CoveredInAshFlammabilityOnSelfToApply = 100
+
+NUMBER BaseOrdnanceDurationMs = 20000
+
+NUMBER FarShadeSpawnDistanceMin = 15
+
+NUMBER FarShadeSpawnDistanceMax = 30
+
+NUMBER SnareIncreasedMeleeDamageTaken = 20
+
+NUMBER ParryBaseDamageTakenPluspercentFinalMagnitude = 50
+
+NUMBER ParryBaseDurationMS = 2000
+
+NUMBER FragileRegrowthMaxBaseStacks = 10
+
+NUMBER HeadhunterSpecialCorruptionModBuffDurationMs  = 20000
+
+NUMBER OverloadedAmmoMaximumAmmoPlusPercent = 50
+
+NUMBER BloodwellMagnitudePerChargesMultiplier = 0.1
+
+NUMBER MysticismBuffMoreSpellDamage = 15
+
+NUMBER StolenSightBuffMoreAccuracy = 20
+
+NUMBER StolenSightBuffMoreEvasion = 20
+
+NUMBER StolenSightBuffIncreasedCriticalStrikeChance = 30
+
+NUMBER PoisonCloudIgnitionDurationMs = 500
+
+NUMBER NeurotoxinMultiplier = 80
+
+NUMBER BaseNeurotoxinDuration = 8
+
+NUMBER BaseParalysisDuration = 5
+
+NUMBER BaseParalysisDurationPlayer = 3
+
+NUMBER BaseParalysisMovementSpeedPluspercentFinalPlayer = -70
+
+NUMBER BaseParalysisIncreasedChaosDamageTaken = 20
+
+NUMBER BaseNeurotoxinImmunityAfterBeingParalysed = 12
+
+NUMBER MaxNeurotoxinPercentAppliedPerHitVsUnique = 20
+
+NUMBER MinNeurotoxinPercentAppliedPerHit = 1
+
+NUMBER SatiationBasePercentDamageGainedAsPhysPerStack = 2
+
+NUMBER SatiationBaseMaximumLifePlusPercentPerStack = 1
+
+NUMBER SatiationBaseMaximumStacks = 10
+
+NUMBER SatiationBaseDurationMs = 8000
+
+NUMBER BaseAssassinCoinSlots = 2
+
+NUMBER MaxAssassinCoinSlots = 4
+
+NUMBER SupportLunarasGaleInitialDelayIsRepeatIntervalPercent = 33
+
+NUMBER BaseMaximumOrdnance = 3
+
+NUMBER AppliedOpenWeaknessExpandWhenBleedingPercentagePerSecond = 0.02
+
+NUMBER MaxAppliedOpenWeaknesses = 6
+
+NUMBER AppliedOpenWeaknessExtraPercentageOfMaxLifeWhenHeavyStunned = 8
+
+NUMBER OpenWeaknessInherentDamageBonus = 20
+
+NUMBER DarkguardPhysicalDamageTakenPlus = -1
+
+NUMBER KillstreakDuration = 8
+
+NUMBER AssasinNecroticPoisonDurationOverrideMs = 16000
+
+NUMBER DeathsHarpReapersTouchGranted = 2
+
+NUMBER FracturedModLevelRequirementMultiplier = 0.5
+
+NUMBER DefaultMeleeTrailLength = 200
+
+NUMBER CriticalWeaknessTotalCriticalStrikeChance = 100
+
+NUMBER CriticalWeaknessBaseDurationMs = 8000
+
+NUMBER HauntedIncreasedStealthDetectionRadius = -20
+
+NUMBER HauntedMoreDamagingAilmentEffectOnSelf = 10
+
+NUMBER BaseComboStacksDecayDelayMs = 6000
+
+NUMBER SpectralShadePhysicalDamagePercentToConvertToChaos = 100
+
+NUMBER ReapersTouchDuration = 15
+
+NUMBER ViperBiteIndicatorRange = 80
+
+NUMBER ViperBiteIndicatorDelayMs = 2000
+
+NUMBER FesteringWoundsPoisonMagnitude = 2
+
+NUMBER ConquerorsDefencePowerMultiplier = 50
+
+NUMBER OvergrownMeleeTotemAdditionalAfterShockChancePercent = 25
+
+NUMBER OvergrownMeleeTotemsAdditionalBranchingFissures = 1
+
+NUMBER SlamsDestroyCorpsesBloodGroundRadius = 15
+
+NUMBER SlamsDestroyCorpsesBloodGroundBaseDurationMs = 4000
+
+NUMBER ConquerorsCommanderStationingSupplyCost = 20000
+
+NUMBER BatIdolSoulCorePercentageOfMaxLifeToBloodGroundDamagePerSecond = 25
+
+NUMBER BatIdolSoulCoreBloodGroundDurationMs = 4000
+
+NUMBER ElectrifiedImpaleExtractionBeamTargetRadius = 80
+
+NUMBER ElectrifiedImpaleExtractionBeamDuration = 0.2

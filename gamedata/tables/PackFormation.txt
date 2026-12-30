@@ -1,0 +1,39 @@
+HeistTemplarDoubleFile | ?2=13 | ?3=13 | ?4=2
+HeistTemplarPhalanx | ?1=2 | ?2=10 | ?3=10
+HeistTemplarDoorCircle | ?1=3 | ?2=30 | ?3=30 | ?4=180
+HeistScienceDoubleFile | ?2=13 | ?3=13 | ?4=2
+HeistThugCrew | ?2=15 | ?3=12 | ?4=2 | ?5=8
+HeistRobotLine | ?1=2 | ?2=5 | ?3=3
+HeistRobotLineNoBreak | ?1=2 | ?2=5 | ?3=3 | ?8=1
+HeistRobotPair | ?2=10 | ?3=10 | ?4=2
+HeistRobotSolo | ?4=1
+HeistRobotSoloNoBreak | ?4=1 | ?8=1
+HeistScienceUndeadPhalanx | ?1=2 | ?2=10 | ?3=10
+HeistScienceUndeadLine | ?3=15 | ?4=1
+KaruiShoresAtlasPatrol | ?2=23 | ?3=13 | ?4=2 | ?5=3
+G2_3MutewindPatrol1 | ?2=15 | ?3=20 | ?4=2 | ?5=5
+G2_4_2BeetlePatrol1 | ?4=1 | ?8=2 | Monster=Daemon (FormationControllerDaemonBeetle_)
+G2_BeetleBoss | ?4=1 | ?8=2 | Monster=Daemon (FormationControllerDaemonBigBeetle)
+G2_3MutewindDoorGuards1 | ?1=3 | ?2=20 | ?3=20 | ?4=75
+G2_8HarpyPatrol1 | ?1=3 | ?2=20 | ?3=20 | ?4=90 | ?5=5
+G3_VaalGuardXby2 | ?2=13 | ?3=13 | ?4=2
+G3_VaalGuardXby3 | ?2=13 | ?3=13 | ?4=3
+G3_VaalGuardFormation1 | ?2=13 | ?3=13 | ?4=5
+G3_ShieldWallFormation | ?2=10 | ?3=10 | ?4=10 | ?6=yes | ?7=yes | ?8=2
+G3_BeastMasterFormation | ?2=16 | ?3=13 | ?4=3 | ?7=yes | Monster=Daemon (FormationControllerDaemonGeneric)
+G4_TwilightOrder_ArastasFormation | ?2=15 | ?3=15 | ?4=1 | Monster=Daemon (FormationControllerDaemonEstates)
+G5_HarbourTwilightOrder | ?2=13 | ?3=13 | ?4=2 | Monster=Daemon (FormationControllerDaemonG5_1Harbour) | ?10=yes
+G5_EstatesPatrols | ?2=13 | ?3=13 | ?4=1 | Monster=Daemon (FormationControllerDaemonEstates) | ?10=yes
+G2_WingedFiend | ?2=1 | ?3=1 | ?4=1 | ?8=1 | ?10=yes | ?11=yes
+G3_VaalZealotSacrifices | ?2=15 | ?4=1 | ?5=10 | ?8=2 | Monster=Daemon (FormationControllerDaemonVaalZealot) | ?11=yes
+G5_TwilightSoldier-cradle | ?2=13 | ?3=13 | ?4=2 | ?8=1 | Monster=Daemon (FormationControllerDaemonCradle) | ?10=yes
+G5_TwilightAssassin-cradle | ?2=16 | ?3=16 | ?4=2 | ?8=1 | Monster=Daemon (FormationControllerDaemonCradle) | ?10=yes
+G5_EstatesDoorHold | ?1=1 | ?2=8 | ?3=16 | ?4=2 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_EstatesDoorHoldRare | ?1=1 | ?2=8 | ?3=16 | ?4=1 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_EstatesDoorHoldBrute | ?1=3 | ?3=30 | ?4=45 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_GuardingShield | ?1=1 | ?2=8 | ?3=16 | ?4=1 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_GuardingSword | ?1=1 | ?2=8 | ?3=16 | ?4=1 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_GuardingBrute | ?1=1 | ?2=8 | ?3=16 | ?4=1 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_GuardingArcher | ?1=1 | ?2=8 | ?3=16 | ?4=1 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G5_EstateEntranceDuo | ?1=1 | ?2=8 | ?3=65 | ?4=1 | ?7=yes | Monster=Daemon (FormationControllerDaemonEstatesDoorHold)
+G6_AsalaMarakethGuard | ?2=16 | ?3=16 | ?4=10 | ?7=yes | Monster=Daemon (FormationControllerDaemonAsalasDreamGuard)

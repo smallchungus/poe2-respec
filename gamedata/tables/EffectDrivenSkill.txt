@@ -1,0 +1,177 @@
+EffectDrivenSkill 0 | ?0=1 | Animation=SynthesisDroneSpawnEffect | ?3=4 | ?4=1 | ?9=1 | ?11=4 | ?15=1792 | ?18=25 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 1 | ?0=2 | Animation=SynthesisDroneSpawnOnSelfEffect | ?3=2 | ?4=1 | ?9=1 | ?11=4 | ?15=1792 | ?18=25 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 2 | ?0=3 | Animation=SynthesisDroneTurretWave | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=4 | ?12=90 | ?15=1792 | ?18=110 | ?19=-65 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 3 | ?0=4 | Animation=SynthesisDroneTurretWave | ?3=4 | ?4=1 | ?6=yes | ?7=yes | ?9=1 | ?11=4 | ?12=-90 | ?15=1792 | ?18=110 | ?19=65 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 4 | ?0=5 | Animation=SynthesisGuardian2FlameSlash1 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=18 | ?26=13 | ?27=13
+EffectDrivenSkill 5 | ?0=6 | Animation=SynthesisGuardian2FlameSlash2 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=18 | ?26=13 | ?27=13
+EffectDrivenSkill 6 | ?0=7 | Animation=SynthesisGolemBossCannon | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=4 | ?14=yes | ?15=1792 | ?18=111 | ?26=13 | ?27=13
+EffectDrivenSkill 7 | ?0=8 | Animation=SynthesisGolemLeapSlamUp | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=4 | ?15=1792 | ?18=20 | ?26=13 | ?27=13
+EffectDrivenSkill 8 | ?0=9 | Animation=SynthesisQuicksandStartEffect | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?18=15 | ?26=13 | ?27=13
+EffectDrivenSkill 9 | ?0=10 | Animation=LegionEternalEmpireStampede1 + LegionEternalEmpireStampede2 + LegionEternalEmpireStampede3 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=55 | ?26=13 | ?27=13
+EffectDrivenSkill 10 | ?0=11 | Animation=LegionVaalViperSnakeDash | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=4 | ?15=1792 | ?18=110 | ?26=13 | ?27=13
+EffectDrivenSkill 11 | ?0=12 | Animation=LegionLioneyeSiegeArrow | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=27 | ?26=13 | ?27=13
+EffectDrivenSkill 12 | ?0=13 | Animation=LegionLioneyeSiegeHellfire | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=10 | ?26=13 | ?27=13
+EffectDrivenSkill 13 | ?0=14 | Animation=LegionVaalViperSpawnSnakes | ?3=4 | ?4=1 | ?9=1 | ?11=4 | ?15=1792 | ?18=25 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 14 | ?0=15 | Animation=LegionTemplarHolyBlastBigBeam | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=4 | ?14=yes | ?15=1792 | ?18=111 | ?26=13 | ?27=13
+EffectDrivenSkill 15 | ?0=16 | Animation=LegionTemplarSummonStatues | ?3=2 | ?4=1 | ?9=1 | ?11=2 | ?12=180 | ?15=1792 | ?18=25 | ?26=13 | ?27=13
+EffectDrivenSkill 16 | ?0=17 | Animation=LegionVaalViperCollapsingOrbs | ?3=4 | ?4=1 | ?6=yes | ?9=4 | ?10=11 | ?11=4 | ?15=1792 | ?18=20 | ?26=13 | ?27=13
+EffectDrivenSkill 17 | ?0=18 | Animation=LegionLioneyeCircleArrows | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=37 | ?26=13 | ?27=13
+EffectDrivenSkill 18 | ?0=19 | Animation=LegionLioneyeCircleArrows2 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=37 | ?26=13 | ?27=13
+EffectDrivenSkill 19 | ?0=20 | Animation=AtlasExileBoss1SlamProjectileSlam | ?3=4 | ?4=1 | ?6=yes | ?9=4 | ?10=11 | ?11=4 | ?15=1792 | ?18=110 | ?26=13 | ?27=13
+EffectDrivenSkill 20 | ?0=21 | Animation=AtlasExileBoss1RuneExplosion | ?3=2 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=27 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 21 | ?0=22 | Animation=CrusaderInfluenceMageguardBeam | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=4 | ?14=yes | ?15=1792 | ?18=111 | ?26=13 | ?27=13
+EffectDrivenSkill 22 | ?0=23 | Animation=AtlasExileEyrieFrozenHalfPipe | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?18=18 | ?23=5500 | ?26=13 | ?27=13
+EffectDrivenSkill 23 | ?0=24 | Animation=EyrieArcticCasterChargedBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=4 | ?14=yes | ?15=1792 | ?18=14 | ?26=13 | ?27=13
+EffectDrivenSkill 24 | ?0=25 | Animation=AtlasAdjudicatorLionStampede1 + AtlasAdjudicatorLionStampede2 + AtlasAdjudicatorLionStampede3 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=55 | ?26=13 | ?27=13
+EffectDrivenSkill 25 | ?0=26 | Animation=AtlasAdjudicatorMasterSpearEDS + AtlasAdjudicatorMasterSpearEDS2 + AtlasAdjudicatorMasterSpearEDS3 | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=40 | ?26=13 | ?27=13
+EffectDrivenSkill 26 | ?0=27 | Animation=AfflictionColdIceGround | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?18=27 | ?23=5500 | ?26=13 | ?27=13
+EffectDrivenSkill 27 | ?0=28 | Animation=AfflictionModFireBeam | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=2 | ?14=yes | ?15=1792 | ?18=60 | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 28 | ?0=29 | Animation=AfflictionLightningWarpDown | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=11 | ?26=13 | ?27=13
+EffectDrivenSkill 29 | ?0=30 | Animation=HarvestSpikerBreath | ?3=2 | ?4=1 | ?6=yes | ?9=3 | ?11=2 | ?15=1792 | ?18=23 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 30 | ?0=31 | Animation=HarvestHoundFlamethrowerFlipped | ?3=3 | ?4=1 | ?6=yes | ?7=yes | ?9=3 | ?11=4 | ?12=-10 | ?15=1792 | ?18=30 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 31 | ?0=32 | Animation=HarvestHoundFlamethrower | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=4 | ?12=10 | ?15=1792 | ?18=30 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 32 | ?0=33 | Animation=HarvestMinerHammerCloud | ?3=2 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=12 | ?20=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 33 | ?0=34 | Animation=HarvestCombatVineOrange | ?3=4 | ?4=1 | ?9=1 | ?11=5 | ?15=1792 | ?18=37 | ?26=13 | ?27=13
+EffectDrivenSkill 34 | ?0=35 | Animation=HeistCultistUnarmedGasCloud | ?3=2 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=12 | ?20=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 35 | ?0=36 | Animation=HeistRobotBossFlameblast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=28 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 36 | ?0=37 | Animation=HeistAdmiralCannonBallImpact | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=20 | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 37 | ?0=38 | Animation=HeistFriedrichLeapslamSmash | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=20 | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 38 | ?0=39 | Animation=CrimsonPriestRuneBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=20 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 39 | ?0=40 | Animation=CrimsonPriestRuneBlast2 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=20 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 40 | ?0=41 | Animation=CrimsonPriestRuneBlast3 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=20 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 41 | ?0=42 | Animation=CrimsonPriestRuneBlastPattern | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=20 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 42 | ?0=43 | Animation=CrimsonPriestRuneBlastCascade | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=12 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 43 | ?0=44 | Animation=StandalonePhysBreachBossBoneBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?17=yes | ?18=15 | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 44 | ?0=45 | Animation=MavenBrainExplosion | ?3=2 | ?4=1 | ?9=1 | ?11=4 | ?12=180 | ?15=1792 | ?17=yes | ?18=85 | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 45 | ?0=46 | Animation=MavenSlamAoE | ?3=3 | ?4=1 | ?9=4 | ?11=2 | ?15=1792 | ?18=35 | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 46 | ?0=47 | Animation=MavenRectBeam | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=4 | ?14=yes | ?15=1792 | ?17=yes | ?18=161 | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 47 | ?0=48 | Animation=UltimatumDaemonSawblade | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?15=1792 | ?18=130 | ?25=yes | ?26=4 | ?27=11
+EffectDrivenSkill 48 | ?0=49 | Animation=ExpeditionArbalestROARing | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?17=yes | ?18=18 | ?26=13 | ?27=13
+EffectDrivenSkill 49 | ?0=50 | Animation=ExpeditionGolemancerReap | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=2 | ?15=1792 | ?18=27 | ?19=-20 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 50 | ?0=51 | Animation=ExpeditionGolemancerReapFlipped | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=2 | ?15=1792 | ?18=27 | ?19=-20 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 51 | ?0=52 | Animation=ArbalestRainOfArrowsOnce | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?17=yes | ?18=75 | ?26=13 | ?27=13
+EffectDrivenSkill 52 | ?0=53 | Animation=ExpeditionOlrothGroundBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=12 | ?20=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 53 | ?0=54 | Animation=ExpeditionOlrothGroundBlastLarge | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=23 | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 54 | ?0=55 | Animation=IzaroReave2 | ?3=2 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?17=yes | ?18=108 | ?26=13 | ?27=13
+EffectDrivenSkill 55 | ?0=56 | Animation=HellscapeDemonBossFissureSlam | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=35 | ?20=yes | ?26=4 | ?27=3
+EffectDrivenSkill 56 | ?0=57 | Animation=BlackStarBossFireSkyBeam | ?3=4 | ?9=1 | ?11=2 | ?15=1792 | ?18=20 | ?26=13 | ?27=13
+EffectDrivenSkill 57 | ?0=58 | Animation=BlackStarBossColdSkyBeam | ?3=4 | ?9=1 | ?11=2 | ?15=1792 | ?18=20 | ?26=13 | ?27=13
+EffectDrivenSkill 58 | ?0=59 | Animation=ArchnemesisReckoning | ?3=2 | ?4=1 | ?6=yes | ?9=4 | ?10=11 | ?11=4 | ?14=yes | ?15=1792 | ?18=37 | ?19=10 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 59 | ?0=60 | Animation=ArbalestRainOfArrowsOnce | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?17=yes | ?18=75 | ?26=13 | ?27=13
+EffectDrivenSkill 60 | ?0=61 | Animation=SanctumGuardMagicBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?17=yes | ?18=12 | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 61 | ?0=62 | Animation=SanctumLyciaTeleportSlamImpact | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=35 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 62 | ?0=63 | Animation=SanctumLycia2DelayedBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=37 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 63 | ?0=65 | Animation=AncestralMoltenHulkFissure | ?3=8 | ?4=1 | ?6=yes | ?9=1 | ?11=4 | ?15=1792 | ?18=20 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 64 | ?0=1000 | Animation=HagBossSummonWolfEffect | ?3=3 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=9 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 65 | ?0=1001 | Animation=RustKingCascadeSpear400 + RustKingCascadeSpear600 + RustKingCascadeAxe400 + RustKingCascadeAxe600 + RustKingCascadeSword400 + RustKingCascadeSword600 + RustKingCascadeDagger400 + RustKingCascadeDagger600 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 66 | ?0=1002 | Animation=RustKingComboSpear400 + RustKingComboSpear600 + RustKingComboSpear800 + RustKingComboSpear1000 + RustKingComboAxe400 + RustKingComboAxe600 + RustKingComboAxe800 + RustKingComboAxe1000 + RustKingComboSword400 + RustKingComboSword600 + RustKingComboSword800 + RustKingComboSword1000 + RustKingComboDagger400 + RustKingComboDagger600 + RustKingComboDagger800 + RustKingComboDagger1000 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 67 | ?0=1003 | Animation=GhoulCommanderVomit | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=4 | ?14=yes | ?15=1792 | ?18=30 | ?26=13 | ?27=13
+EffectDrivenSkill 68 | ?0=1004 | Animation=RustKingCascadeSpear800 + RustKingCascadeAxe800 + RustKingCascadeSword800 + RustKingCascadeDagger800 + RustKingCascadeSwordTwo800 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 69 | ?0=1005 | Animation=RustKingCascadeSpear1000 + RustKingCascadeAxe1000 + RustKingCascadeSword1000 + RustKingCascadeDagger1000 + RustKingCascadeSwordTwo1000 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 70 | ?0=1006 | Animation=RustKingCascadeSpear800 + RustKingCascadeAxe800 + RustKingCascadeSword800 + RustKingCascadeDagger800 + RustKingCascadeSwordTwo800 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 71 | ?0=1007 | Animation=RustKingCascadeSpear1000 + RustKingCascadeAxe1000 + RustKingCascadeSword1000 + RustKingCascadeDagger1000 + RustKingCascadeSwordTwo1000 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 72 | ?0=1008 | Animation=RustKingComboSpear400 + RustKingComboAxe400 + RustKingComboSword400 + RustKingComboDagger400 + RustKingComboSwordTwo400 + RustKingComboSpear600 + RustKingComboAxe600 + RustKingComboSword600 + RustKingComboDagger600 + RustKingComboSwordTwo600 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 73 | ?0=1009 | Animation=RustKingComboSpear800 + RustKingComboAxe800 + RustKingComboSword800 + RustKingComboDagger800 + RustKingComboSwordTwo800 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 74 | ?0=1010 | Animation=RustKingComboSpear1000 + RustKingComboAxe1000 + RustKingComboSword1000 + RustKingComboDagger1000 + RustKingComboSwordTwo1000 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 75 | ?0=1011 | Animation=RustKingCascadeSpear1000 + RustKingCascadeAxe1000 + RustKingCascadeSword1000 + RustKingCascadeDagger1000 + RustKingCascadeSwordTwo1000 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=5 | ?26=13 | ?27=13
+EffectDrivenSkill 76 | ?0=1012 | Animation=ShellMonsterFlamethrower | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=33 | ?26=10 | ?27=3
+EffectDrivenSkill 77 | ?0=1013 | Animation=ZealotMeteor | ?3=4 | ?4=1 | ?6=yes | ?9=4 | ?11=4 | ?15=1792 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 78 | ?0=1014 | Animation=MastodonNecroBossBallExplode | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?18=14 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 79 | ?0=1015 | Animation=ChimeraBossPoisonSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=42 | ?25=yes | ?26=3 | ?27=10
+EffectDrivenSkill 80 | ?0=1016 | Animation=ChimeraBossFireBreath | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=42 | ?25=yes | ?26=3 | ?27=10
+EffectDrivenSkill 81 | ?0=1017 | Animation=SpittingSnakeSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=18 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 82 | ?0=1018 | Animation=HarvestHoundFlamethrowerFlipped | ?3=3 | ?4=1 | ?6=yes | ?7=yes | ?9=3 | ?11=4 | ?15=1792 | ?18=73 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 83 | ?0=1019 | Animation=VaalArchivistColdRuneBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?15=1792 | ?18=21 | ?26=13 | ?27=13
+EffectDrivenSkill 84 | ?0=1020 | Animation=RiverTaniwhaCloudSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=38 | ?26=3 | ?27=10
+EffectDrivenSkill 85 | ?0=1021 | Animation=VaalZealotFireStorm | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=14 | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 86 | ?0=1022 | Animation=VaalZealotChaosSnap | ?3=4 | ?4=1 | ?9=1 | ?11=7 | ?15=1792 | ?18=12 | ?26=13 | ?27=13
+EffectDrivenSkill 87 | ?0=1023 | Animation=AnchoriteMotherMushrooms1 + AnchoriteMotherMushrooms2 + AnchoriteMotherMushrooms3 + AnchoriteMotherMushrooms4 + AnchoriteMotherMushrooms5 | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=10 | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 88 | ?0=1024 | Animation=CenobiteLeashIgniteMushroomImpact | ?3=4 | ?4=1 | ?6=yes | ?9=4 | ?10=10 | ?11=7 | ?15=1792 | ?18=16 | ?26=13 | ?27=13
+EffectDrivenSkill 89 | ?0=1025 | Animation=VaalHumanoidPyramidHandsLancingBeam | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=58 | ?26=10 | ?27=3
+EffectDrivenSkill 90 | ?0=1026 | Animation=PrisonNecromancerDelayedBlast | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=7 | ?15=1792 | ?18=16 | ?20=yes | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 91 | ?0=1027 | Animation=SwarmHostSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 92 | ?0=1028 | Animation=BrimstoneCrabPoisonSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=33 | ?26=10 | ?27=3
+EffectDrivenSkill 93 | ?0=1029 | Animation=SirenBossScreech | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=90 | ?25=yes | ?26=3 | ?27=10
+EffectDrivenSkill 94 | ?0=1030 | Animation=SirenBossDoubleWaterSmash | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?12=90 | ?14=yes | ?15=1792 | ?18=18 | ?25=yes | ?26=12 | ?27=4
+EffectDrivenSkill 95 | ?0=1031 | Animation=GoblinGiantBossSulphiteBurpCone | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=55 | ?26=10 | ?27=3
+EffectDrivenSkill 96 | ?0=1032 | Animation=YamaChaosCloud | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=50 | ?26=10 | ?27=3
+EffectDrivenSkill 97 | ?0=1033 | Animation=BloodFeverDrunkFlySpray | ?3=3 | ?4=1 | ?9=3 | ?11=13 | ?15=1792 | ?18=30 | ?25=yes | ?26=3 | ?27=10
+EffectDrivenSkill 98 | ?0=1034 | Animation=BloodFeverDrunkSelfVomit | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=20 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 99 | ?0=1035 | Animation=OctopusParasiteInkSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=49 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 100 | ?0=1036 | Animation=SpiritTurtleFireSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 101 | ?0=1037 | Animation=BloodClanCasterWaterCrush | ?3=12 | ?4=1 | ?6=yes | ?9=4 | ?11=13 | ?14=yes | ?15=1792 | ?18=18 | ?26=12 | ?27=4
+EffectDrivenSkill 102 | ?0=1038 | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 103 | ?0=1039 | Animation=IceHoundFrostBreath | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?20=yes | ?26=10 | ?27=3
+EffectDrivenSkill 104 | ?0=1040 | Animation=WarzoneCatapultFlight | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?17=yes | ?26=13 | ?27=13
+EffectDrivenSkill 105 | ?0=1041 | Animation=WarzoneCatapultFlight | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?12=180 | ?15=1792 | ?17=yes | ?26=13 | ?27=13
+EffectDrivenSkill 106 | ?0=1042 | Animation=ImperialGraveyardKnightMinionSwordThrust | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=83 | ?20=yes | ?21=yes | ?22=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 107 | ?0=1043 | Animation=Scientist4RainOfArrows | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?20=yes | ?21=yes | ?22=yes | ?26=13 | ?27=13 | ?28=100
+EffectDrivenSkill 108 | ?0=1044 | Animation=EDSMutantBirdVomitSpray | ?3=3 | ?4=1 | ?9=3 | ?11=13 | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 109 | ?0=1045 | Animation=ChimeraBossFireSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 110 | ?0=1046 | Animation=ChimeraBossChaosSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 111 | ?0=1047 | Animation=ChimeraBossIceHalfpipe | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?18=18 | ?23=5500 | ?26=13 | ?27=13
+EffectDrivenSkill 112 | ?0=1048 | Animation=SirenBossTripleWaterSmash | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?12=90 | ?14=yes | ?15=1792 | ?18=18 | ?25=yes | ?26=12 | ?27=4
+EffectDrivenSkill 113 | ?0=1049 | Animation=PrisonerBossGigaCleave | ?3=2 | ?4=1 | ?6=yes | ?7=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=45 | ?20=yes | ?22=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 114 | ?0=1050 | Animation=HarborBossFlamewall | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=78 | ?23=45000 | ?24=yes | ?25=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 115 | ?0=1051 | Animation=TwilightOverseerLightningStorm | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=9 | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 116 | ?0=1052 | Animation=TwilightOrderClericDelayedBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=16 | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 117 | ?0=1053 | Animation=EssieDelayedBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=28 | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 118 | ?0=1054 | Animation=EssieDelayedBlastDonut | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=108 | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 119 | ?0=1055 | Animation=TwilightOrderHighPriestPizzaSlice | ?3=12 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=68 | ?23=3000 | ?24=yes | ?26=12 | ?27=4
+EffectDrivenSkill 120 | ?0=1056 | Animation=TwilightOrderHighPriestFlameblast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=55 | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 121 | ?0=1057 | Animation=RatKingVomitSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 122 | ?0=1058 | Animation=DwarvenBossSmokeSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 123 | ?0=1059 | Animation=DwarvenBossSmokeSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=46 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 124 | ?0=1060 | Animation=DwarvenBossSmokeSpray | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=60 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 125 | ?0=1061 | Animation=BaronBossBloodBurst | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=10 | ?26=2 | ?27=6 | ?28=200
+EffectDrivenSkill 126 | ?0=1062 | Animation=CorruptedMageAct1FlameThrower | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?15=1792 | ?18=50 | ?26=3 | ?27=10
+EffectDrivenSkill 127 | ?0=1063 | Animation=DoryaniHumanBossFlamethrower | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=64 | ?26=10 | ?27=3
+EffectDrivenSkill 128 | ?0=1064 | Animation=DoryaniHumanBossFlameblast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=37 | ?26=13 | ?27=13
+EffectDrivenSkill 129 | ?0=1065 | Animation=DoryaniHumanBossFlameblastSelf | ?3=2 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=37 | ?26=13 | ?27=13
+EffectDrivenSkill 130 | ?0=1066 | Animation=DoryaniHumanBossFlameblastTriggered | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=27 | ?26=13 | ?27=13
+EffectDrivenSkill 131 | ?0=1067 | Animation=ForgeMasterBossEpicBrand | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=2 | ?14=yes | ?15=1792 | ?18=45 | ?22=yes | ?23=1700 | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 132 | ?0=1068 | Animation=ZealotMeteor | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=17 | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 133 | ?0=1069 | Animation=PerennialKingBigZapImpact | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=51 | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 134 | ?0=1070 | Animation=DoryaniCrabClawSlam | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=110 | ?26=10 | ?27=3
+EffectDrivenSkill 135 | ?0=1071 | Animation=DoryaniBeamBlast | ?3=12 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=44 | ?22=yes | ?25=yes | ?26=2 | ?27=12
+EffectDrivenSkill 136 | ?0=1072 | Animation=DoryaniHumanBossFlameblastTriggeredSelf | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=27 | ?26=13 | ?27=13
+EffectDrivenSkill 137 | ?0=1073 | Animation=UltimatumDelayedBlastDonut | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=120 | ?21=yes | ?22=yes | ?23=16000 | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 138 | ?0=1074 | Animation=MercurialCasterBlastAoE | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=22 | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 139 | ?0=1075 | Animation=UltimatumDelayedBlastCircle | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=83 | ?21=yes | ?22=yes | ?23=9600 | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 140 | ?0=1076 | Animation=BreachBossHandSlamLeft | ?3=12 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=50 | ?20=yes | ?26=12 | ?27=4
+EffectDrivenSkill 141 | ?0=1077 | Animation=ChaosGodTriHeadLizardChaosBeam | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=36 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 142 | ?0=1078 | Animation=BreachBossHandSlamRight | ?3=12 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=50 | ?20=yes | ?26=12 | ?27=4
+EffectDrivenSkill 143 | ?0=1079 | Animation=FireEssenceFlameblast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=37 | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 144 | ?0=1080 | Animation=FireEssenceFlameblastSelf | ?3=2 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=37 | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 145 | ?0=1081 | Animation=FireEssenceFlameblastTriggered | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=27 | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 146 | ?0=1082 | Animation=FireEssenceFlameblastTriggeredSelf | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=27 | ?22=yes | ?26=13 | ?27=13
+EffectDrivenSkill 147 | ?0=1083 | Animation=EssenceCascadeSpear600 + EssenceCascadeAxe600 + EssenceCascadeSword600 + EssenceCascadeDagger600 + EssenceComboSwordTwo600 + EssenceCascadeSwordTwo600 | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=4 | ?26=13 | ?27=13
+EffectDrivenSkill 148 | ?0=1084 | Animation=EssenceCascadeSpear800 + EssenceCascadeAxe800 + EssenceCascadeSword800 + EssenceCascadeDagger800 + EssenceCascadeSwordTwo800 | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=4 | ?26=13 | ?27=13
+EffectDrivenSkill 149 | ?0=1085 | Animation=EssenceCascadeSpear1000 + EssenceCascadeAxe1000 + EssenceCascadeSword1000 + EssenceCascadeDagger1000 + EssenceCascadeSwordTwo1000 | ?3=4 | ?4=1 | ?9=1 | ?11=2 | ?15=1792 | ?18=4 | ?26=13 | ?27=13
+EffectDrivenSkill 150 | ?0=1086 | Animation=MarakethPriestSanctumFlameBlast | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=37 | ?22=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 151 | ?0=1087 | Animation=HellscapeDemonEliteScreech | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?15=1792 | ?18=37 | ?22=yes | ?25=yes | ?26=2 | ?27=6 | ?28=200
+EffectDrivenSkill 152 | ?0=1088 | Animation=HellscapeDemonElite2FlameBlast | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=26 | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 153 | ?0=1089 | Animation=FrozenOneRightOuterSpikes | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=5 | ?15=1792 | ?18=50 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 154 | ?0=1090 | Animation=FrozenOneRightInnerSpikes | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=5 | ?12=270 | ?15=1792 | ?18=50 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 155 | ?0=1091 | Animation=FrozenOneCentreSpikes | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=5 | ?15=1792 | ?18=50 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 156 | ?0=1092 | Animation=FrozenOneLeftInnerSpikes | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=5 | ?12=180 | ?15=1792 | ?18=50 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 157 | ?0=1093 | Animation=FrozenOneLeftOuterSpikes | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=5 | ?15=1792 | ?18=50 | ?20=yes | ?26=13 | ?27=13
+EffectDrivenSkill 158 | ?0=1094 | Animation=TwilightOrderClericDelayedBlastChaos | ?3=4 | ?4=1 | ?6=yes | ?9=3 | ?11=7 | ?15=1792 | ?18=18 | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 159 | ?0=1095 | Animation=TwilightOverlordMazeDetonationRectangle | ?3=2 | ?4=1 | ?6=yes | ?9=3 | ?11=2 | ?15=1792 | ?18=140 | ?19=-40 | ?20=yes | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 160 | ?0=1096 | Animation=AbyssMeteor | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=9 | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 161 | ?0=1097 | Animation=EDSAbyssMorayClanFlamethrower | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?15=1792 | ?18=50 | ?26=3 | ?27=10
+EffectDrivenSkill 162 | ?0=1098 | Animation=DoryaniCrabClawSlamMini | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=65 | ?26=10 | ?27=3
+EffectDrivenSkill 163 | ?0=1099 | Animation=SpittingSnakeSprayIncursion | ?3=3 | ?4=1 | ?6=yes | ?9=3 | ?11=13 | ?14=yes | ?15=1792 | ?18=18 | ?25=yes | ?26=10 | ?27=3
+EffectDrivenSkill 164 | ?0=1100 | Animation=AbyssMeteor | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=9 | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 165 | ?0=1101 | Animation=EDSRitualWendigoP2_AlliedSolarSpear | ?3=2 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?14=yes | ?15=1792 | ?18=46 | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 166 | ?0=1102 | Animation=BoneCultistZealotRunemarkedMeteor | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=7 | ?15=1792 | ?18=17 | ?22=yes | ?24=yes | ?26=13 | ?27=13
+EffectDrivenSkill 167 | ?0=1103 | Animation=EDAHarborBossShieldCrush | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=74 | ?20=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 168 | ?0=1104 | Animation=HarborBossChargeStompFire | ?3=3 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=28 | ?20=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 169 | ?0=1105 | Animation=EDSFallenGodBossGigaSlam | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=1792 | ?18=51 | ?20=yes | ?22=yes | ?24=yes | ?25=yes | ?26=13 | ?27=13
+EffectDrivenSkill 170 | ?0=1106 | Animation=EDAFountainStatueBossGooMonsterSlam | ?3=12 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=40 | ?20=yes | ?24=yes | ?26=12 | ?27=4
+EffectDrivenSkill 171 | ?0=1107 | Animation=EDSLumeriusBossDescryCannonShot | ?3=12 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=78 | ?20=yes | ?26=12 | ?27=4
+EffectDrivenSkill 172 | ?0=1108 | Animation=EDSLumeriusBossP2DescryClapImpact | ?3=12 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?18=23 | ?22=yes | ?24=yes | ?25=yes | ?26=12 | ?27=4
+EffectDrivenSkill 173 | ?0=1109 | Animation=EDSLumeriusBossP2FireDonutDescryExplosion | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?17=yes | ?18=74 | ?22=yes | ?24=yes | ?25=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 174 | ?0=1110 | Animation=EDSLumeriusBossP2LightningDonutDescryExplosion | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?14=yes | ?15=1792 | ?17=yes | ?18=74 | ?22=yes | ?24=yes | ?25=yes | ?26=2 | ?27=6 | ?28=100
+EffectDrivenSkill 175 | ?0=1111 | Animation=EDAManifestWeaponSwordSwing1H | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=512 | ?18=54 | ?26=4 | ?27=11
+EffectDrivenSkill 176 | ?0=1112 | Animation=EDAManifestWeaponSwordSwing2H | ?3=4 | ?4=1 | ?6=yes | ?9=1 | ?11=13 | ?15=512 | ?18=54 | ?26=4 | ?27=11

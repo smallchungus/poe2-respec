@@ -1,0 +1,14 @@
+Amethyst | Name=Amethyst | DisplayText=Amethyst | Stats=base_chaos_damage_resistance_% | StatValues=45
+Basalt | Name=Basalt | DisplayText=Basalt | Stats=physical_damage_reduction_rating_+% | StatValues=150
+Bismuth | Name=Bismuth | DisplayText=Bismuth | Stats=base_resist_all_elements_% | StatValues=45
+Diamond | Name=Diamond | DisplayText=Diamond | Stats=critical_strike_chance_+% | StatValues=75
+Gold | Name=Gold | DisplayText=Gold | Stats=base_item_found_rarity_+% | StatValues=45
+Granite | Name=Granite | DisplayText=Granite | Stats=base_physical_damage_reduction_rating | StatValues=2000
+Jade | Name=Jade | DisplayText=Jade | Stats=base_evasion_rating | StatValues=2000
+Quicksilver | Name=Quicksilver | DisplayText=Quicksilver | Stats=base_movement_velocity_+% | StatValues=30
+Ruby | Name=Ruby | DisplayText=Ruby | Stats=base_fire_damage_resistance_% + base_maximum_fire_damage_resistance_% | StatValues=60 + 5
+Sapphire | Name=Sapphire | DisplayText=Sapphire | Stats=base_cold_damage_resistance_% + base_maximum_cold_damage_resistance_% | StatValues=60 + 5
+Silver | Name=Silver | DisplayText=Silver | Stats=skill_speed_+% | StatValues=30
+Stibnite | Name=Stibnite | DisplayText=Stibnite | Stats=evasion_rating_+% | StatValues=150
+Sulphur | Name=Sulphur | DisplayText=Sulphur | Stats=consecrated_ground_while_stationary_radius + damage_+% | StatValues=25 + 60
+Topaz | Name=Topaz | DisplayText=Topaz | Stats=base_lightning_damage_resistance_% + base_maximum_lightning_damage_resistance_% | StatValues=60 + 5

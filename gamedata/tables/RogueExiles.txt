@@ -1,0 +1,17 @@
+Taua, the Ruthless (ExileWarrior1) | MonsterVarietiesKey=Taua, the Ruthless (ExileWarrior1) | ?9=1 | AudioCharacter=RogueStrB | Name=UNIQUE_ITEM
+Raok, the Bloodthirsty (ExileWarrior2) | MonsterVarietiesKey=Raok, the Bloodthirsty (ExileWarrior2) | ?9=1 | AudioCharacter=RogueStrB | Name=UNIQUE_ITEM
+Bronnach, the Manhunter (ExileRanger1) | MonsterVarietiesKey=Bronnach, the Manhunter (ExileRanger1) | ?9=2 | AudioCharacter=RogueDex | Name=UNIQUE_ITEM
+Adrienne, the Malignant Rose (ExileRanger2) | MonsterVarietiesKey=Adrienne, the Malignant Rose (ExileRanger2) | ?9=2 | AudioCharacter=RogueDex | Name=UNIQUE_ITEM
+Nisha, the Fierce (ExileHuntress1) | MonsterVarietiesKey=Nisha, the Fierce (ExileHuntress1) | ?9=2 | AudioCharacter=RogueDexB | Name=UNIQUE_ITEM
+Izel, Atziri's Chosen (ExileHuntress2) | MonsterVarietiesKey=Izel, Atziri's Chosen (ExileHuntress2) | ?9=2 | AudioCharacter=RogueDexB | Name=UNIQUE_ITEM
+Vasa, of the Death Akhara (ExileWitch1) | MonsterVarietiesKey=Vasa, of the Death Akhara (ExileWitch1) | ?9=3 | AudioCharacter=RogueInt | Name=UNIQUE_ITEM
+Ciara, the Curse Weaver (ExileWitch2) | MonsterVarietiesKey=Ciara, the Curse Weaver (ExileWitch2) | ?9=3 | AudioCharacter=RogueInt | Name=UNIQUE_ITEM
+Nyassa, the Flaming Hand (ExileSorceress1) | MonsterVarietiesKey=Nyassa, the Flaming Hand (ExileSorceress1) | ?9=3 | AudioCharacter=RogueIntB | Name=UNIQUE_ITEM
+Hesperia, the Arcane Tempest (ExileSorceress2) | MonsterVarietiesKey=Hesperia, the Arcane Tempest (ExileSorceress2) | ?9=3 | AudioCharacter=RogueIntB | Name=UNIQUE_ITEM
+DNT Duelist Exile 1 (ExileDuelist1) | MonsterVarietiesKey=DNT Duelist Exile 1 (ExileDuelist1) | ?9=1 + 2 | AudioCharacter=RogueStrDex | Name=UNIQUE_ITEM
+DNT Duelist Exile 2 (ExileDuelist2) | MonsterVarietiesKey=DNT Duelist Exile 2 (ExileDuelist2) | ?9=1 + 2 | AudioCharacter=RogueStrDex | Name=UNIQUE_ITEM
+DNT Duelist Exile 3 (ExileDuelist3) | MonsterVarietiesKey=DNT Duelist Exile 3 (ExileDuelist3) | ?9=1 + 2 | AudioCharacter=RogueStrDex | Name=UNIQUE_ITEM
+Ulfred, the Afflicted (ExileMercenary1) | MonsterVarietiesKey=Ulfred, the Afflicted (ExileMercenary1) | ?9=1 + 2 | AudioCharacter=RogueStrDexB | Name=UNIQUE_ITEM
+Drusian, the Artillerist (ExileMercenary2) | MonsterVarietiesKey=Drusian, the Artillerist (ExileMercenary2) | ?9=1 + 2 | AudioCharacter=RogueStrDexB | Name=UNIQUE_ITEM
+Sondar, the Stormbinder (ExileMonk1) | MonsterVarietiesKey=Sondar, the Stormbinder (ExileMonk1) | ?9=2 + 3 | AudioCharacter=RogueDexIntB | Name=UNIQUE_ITEM
+Doran, the Deft (ExileMonk2) | MonsterVarietiesKey=Doran, the Deft (ExileMonk2) | ?9=2 + 3 | AudioCharacter=RogueDexIntB | Name=UNIQUE_ITEM

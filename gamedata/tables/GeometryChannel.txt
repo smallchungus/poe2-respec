@@ -1,0 +1,52 @@
+HeistTemplarMelee2HSlash | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+HeistTemplarCasterChannelledBlast | AnimationStart=Channel | AnimationEnd=ChannelEnd | MiscAnimated=HeistTemplarCasterRune | ?4=start | ?5=idle | ?6=end | ?7=yes | ?8=yes | ?12=500 | ?13=800
+HeistTemplarShieldBash | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | MiscAnimated2=HeistMilitaryChokepointShieldChannel | ?12=150 | ?13=200
+HeistTemplarSpearThrust | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+GPHeistTemplarRangedSnipe | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | MiscAnimated2=HeistMilitaryChokepointRangedChannelling
+TEMPGSHeistNilesMineControlChannelled | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+HeistTemplarShieldBashElite | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | MiscAnimated2=HeistMilitaryChokepointShieldChannelElite | ?12=150 | ?13=200
+HeistThugRangedExplosiveArrow | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+HeistTemplarShieldBashMiniboss | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | MiscAnimated2=HeistMilitaryMinibossShieldChannel | ?12=150 | ?13=200
+HeistThugSpearThrust | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+HeistThugGroundSlam | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+HeistThugCleaveWave | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+HeistThugRangedShotgun | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+HeistThugGroundslamMiniboss | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | ?12=150 | ?13=400
+HeistTemplarBallLightning | AnimationStart=BarrageFireMain | AnimationEnd=BarrageFireOff | ?7=yes | ?8=yes | MiscAnimated2=HeistMilitaryChokepointChannelBL
+HeistScienceMinionPortal | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+HeistRobotMegaBeam | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes | MiscAnimated2=HeistRobotMegaBeamChannel | ?12=150 | ?13=400
+GCThaumaturgyAddBuff | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSExpeditionMedvedHealBeam | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSDoomBossVomit | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSConsumeBossPizzaSpin | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+SanctumDamageZoneHazard | AnimationStart=Channel | AnimationEnd=ChannelEnd
+GSMundaneMagiChannelMortar | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GCPerennialKingAsalaLightningBolt | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GCSerpentCasterBossSnakeSwarm | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GCSerpentCasterBossMinionEmerge | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSJellyfishLightningTendrils | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GABloodFeverCaptainHookSpin | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSCreepyHagProjectileChannel | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSIceCasterChannel | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSPrisonerKneel | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSDemonicSpikerBarrage | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSChimeraBossDragonBreath | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSBaronBossColdBreath | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSPlayerBaronImpale | AnimationStart=BaronSwordImpaledLoop | AnimationEnd=BaronSwordImpaledEnd
+GSVoodooKingRitual | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSVoodooKingPullLifeforce | AnimationStart=ChannelBow | AnimationEnd=ChannelBowEnd | ?8=yes
+GSDoryaniHumanBossConstantLightning | AnimationStart=Channel | AnimationEnd=ChannelEnd
+GSDemonClawBossBulletHell | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSDeliriumBossFireFlurry | AnimationStart=DeliriumBossFireLoop | AnimationEnd=DeliriumBossFireEnd | ?8=yes
+GSDeliriumBossLightningFlurry | AnimationStart=DeliriumBossLightningLoop | AnimationEnd=DeliriumBossLightningEnd | ?8=yes
+GSRitualWendigoBossVacuum | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSExpeditionPrimordialBossFeedChannel | AnimationStart=Channel | AnimationEnd=ChannelEnd
+GSMundaneMagiRunemarkedPoisonCloudChannel | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GCStarfallKnightBossSwordMinigun | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GCIceCasterExpeditionIceSpikes | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSChimeraDownwardFlamebreath | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GAInterruptHarborBoss | AnimationStart=Channel | AnimationEnd=ChannelEnd
+GSCyclopsBossFlameSmash | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GACyclopsBossHulkSmash | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GSSoulCasterJadeMortar | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?8=yes
+GAVQCBloodWavesVampDash | AnimationStart=Channel | AnimationEnd=ChannelEnd | ?7=yes | ?8=yes

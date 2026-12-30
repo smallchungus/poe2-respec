@@ -1,0 +1,4 @@
+Breach | Text=The Twisted Domain | ?2=427 | ?3=428 | ?4=429
+Simulacrum | Text=The Simulacrum | ?2=617 | ?3=618 | ?4=619
+Expedition | Text=The Kalguuran Tomb | ?2=609 | ?3=610 | ?4=611
+Ritual | Text=The Crux of Nothingness | ?2=421 | ?3=422 | ?4=423

@@ -1,0 +1,6 @@
+Marauder2 | PassiveSkills=Armour (armour6) + Melee Damage (melee17)
+Ranger2 | PassiveSkills=Attack Damage (attack35) + Evasion (evasion11)
+Witch2 | PassiveSkills=Spell Damage (spells18) + Energy Shield (energy_shield15)
+Duelist2 | PassiveSkills=Attack Damage (attack1) + Attack Speed (attack_speed1)
+Templar2 | PassiveSkills=Armour and Energy Shield (placeholder1) + Spell and Attack Damage (placeholder2)
+Shadow2 | PassiveSkills=Attack Damage (attack_speed25) + Evasion and Energy Shield (evasion_and_energy_shield1)

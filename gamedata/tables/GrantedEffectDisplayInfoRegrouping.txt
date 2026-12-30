@@ -1,0 +1,2 @@
+SSMCarverBogBoneWall | GrantedEffects=GTBogShamanBoneWall1 + GTBogShamanBoneWall2 + GTBogShamanBoneWall3
+GSVaalShamanFireballImpact | GrantedEffects=MPSVaalSavageShamanFireball

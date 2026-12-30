@@ -1,0 +1,14 @@
+ConsoleMovementMaxDistance | MaxDistance=80 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0
+ConsoleFiftyUnitsDistance | MaxDistance=50 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0
+ConsoleAtFeet | MaxDistance=5 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 3
+ConsoleAtFeetNormalSelfcast | MaxDistance=0 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 3
+ConsoleQuickDodge | MaxDistance=80 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=1
+ConsoleFiftyUnitsDistanceRespectTarget | MaxDistance=50 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 2
+ConsoleForceLocationMaxDistance | MaxDistance=80 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 3
+ConsoleThirtyUnitsDistanceRespectTarget | MaxDistance=30 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 2 + 3
+ConsoleFortyUnitsDistance | MaxDistance=40 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 3
+ConsoleFiftyFiveUnitsDistanceRespectTarget | MaxDistance=55 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 2
+ConsoleEightyUnitsDistanceRespectTarget | MaxDistance=80 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 2
+ConsoleFifteenUnitsNormalSelfcast | MaxDistance=0 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 3
+ConsoleAtFeetRespectTarget | MaxDistance=5 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 2
+ConsoleEightyUnitsDistanceRespectTargetUpdate | MaxDistance=80 | ClientStrings=ConsoleSkillBarAlternativeBehaviour | TargetingFlags=0 + 2 + 4

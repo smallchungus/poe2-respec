@@ -1,0 +1,5 @@
+Helmets (Helmet) | ItemClass=Helmets (Helmet)
+1 | ItemClass=Body Armours (Body Armour)
+2 | ItemClass=Body Armours (Body Armour)
+3 | ItemClass=Gloves
+4 | ItemClass=Boots

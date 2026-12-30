@@ -1,0 +1,12 @@
+Axe (Marauder) | Character=Marauder (StrFour) | Name=Axe
+Occult (Witch) | Character=Witch (IntFour) | Name=Occult
+Bow (Ranger) | Character=Ranger (DexFour) | Name=Bow
+Sword (Gladiator) | Character=Duelist (StrDexFour) | Name=Sword
+Dagger & Trap (Assassin) | Character=Shadow (DexIntFour) | Name=Dagger & Trap
+Flail (Templar) | Character=Templar (StrIntFour) | Name=Flail
+Mace (Brute) | Character=Warrior (StrFourb) | Name=Mace
+Elemental (Sorceress) | Character=Sorceress (IntFourb) | Name=Elemental
+Spear (Huntress) | Character=Huntress (DexFourb) | Name=Spear
+Crossbow (Mercenary) | Character=Mercenary (StrDexFourb) | Name=Crossbow
+Quarterstaff (Monk) | Character=Monk (DexIntFourb) | Name=Quarterstaff
+Primal (Druid) | Character=Druid (StrIntFourb) | Name=Primal

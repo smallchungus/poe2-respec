@@ -1,0 +1,6 @@
+warping_rune_add_item_tag_1 | Stat=warping_rune_add_item_tag_1 | Tag=chronomancy
+warping_rune_add_item_tag_2 | Stat=warping_rune_add_item_tag_2 | Tag=soul
+warping_rune_add_item_tag_3 | Stat=warping_rune_add_item_tag_3 | Tag=berserking
+warping_rune_add_item_tag_4 | Stat=warping_rune_add_item_tag_4 | Tag=marksman
+warping_rune_add_item_tag_5 | Stat=warping_rune_add_item_tag_5 | Tag=decay
+warping_rune_add_item_tag_6 | Stat=warping_rune_add_item_tag_6 | Tag=destruction

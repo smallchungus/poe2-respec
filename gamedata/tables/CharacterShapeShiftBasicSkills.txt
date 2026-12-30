@@ -1,0 +1,3 @@
+Bear (WereBear) | ShapeShiftForm=Bear (WereBear) | Skill=Maul
+Werewolf (Wolf) | ShapeShiftForm=Werewolf (Wolf) | Skill=Shred
+Wyvern | ShapeShiftForm=Wyvern | Skill=Rend

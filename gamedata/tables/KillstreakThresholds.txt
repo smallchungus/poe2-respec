@@ -1,0 +1,11 @@
+KillstreakThresholds 0 | Kills=25 | Stats=evasion_rating_and_energy_shield_+%_final_from_killstreak | StatValues=15
+KillstreakThresholds 1 | Kills=60 | ?5=ReapersTouchKillstreak
+KillstreakThresholds 2 | Kills=100 | Stats=recover_x_life_on_hit_with_opening_strike_against_target | StatValues=10
+KillstreakThresholds 3 | Kills=150 | Stats=damage_+% | StatValues=30
+KillstreakThresholds 4 | Kills=200 | Stats=enemies_in_presence_are_haunted_for_x_ms | StatValues=4000
+KillstreakThresholds 5 | Kills=250 | Stats=skill_speed_+% | StatValues=8
+KillstreakThresholds 6 | Kills=350 | Stats=chance_to_intimidate_enemies_in_presence_on_killing_blow_% | StatValues=100
+KillstreakThresholds 7 | Kills=450 | Stats=base_movement_velocity_+% | StatValues=10
+KillstreakThresholds 8 | Kills=600 | Stats=has_killstreak_inevitable_criticals + killstreak_inevitable_criticals_critical_strike_chance_+%_per_second + killstreak_inevitable_criticals_critical_strike_chance_+%_cap | StatValues=1 + 5 + 40
+KillstreakThresholds 9 | Kills=800 | Stats=base_opening_strike_threshold_+% | StatValues=50
+KillstreakThresholds 10 | Kills=1000 | Stats=base_culling_strike_vs_unique_enemy + culling_strike_threshold_+%_vs_unique_monsters | StatValues=1 + 100

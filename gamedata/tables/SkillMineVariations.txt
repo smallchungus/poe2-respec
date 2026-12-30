@@ -1,0 +1,18 @@
+SkillMineVariations 0 | SkillMinesKey=1
+SkillMineVariations 1 | SkillMinesKey=1 | ?1=1
+SkillMineVariations 2 | SkillMinesKey=1 | ?1=2
+SkillMineVariations 3 | SkillMinesKey=2
+SkillMineVariations 4 | SkillMinesKey=2 | ?1=1
+SkillMineVariations 5 | SkillMinesKey=3
+SkillMineVariations 6 | SkillMinesKey=3 | ?1=1
+SkillMineVariations 7 | SkillMinesKey=4
+SkillMineVariations 8 | SkillMinesKey=4 | ?1=1
+SkillMineVariations 9 | SkillMinesKey=5
+SkillMineVariations 10 | SkillMinesKey=5 | ?1=1
+SkillMineVariations 11 | SkillMinesKey=5 | ?1=2
+SkillMineVariations 12 | SkillMinesKey=6
+SkillMineVariations 13 | SkillMinesKey=6 | ?1=1
+SkillMineVariations 14 | SkillMinesKey=6 | ?1=2
+SkillMineVariations 15 | SkillMinesKey=7
+SkillMineVariations 16 | SkillMinesKey=7 | ?1=1
+SkillMineVariations 17 | SkillMinesKey=7 | ?1=2

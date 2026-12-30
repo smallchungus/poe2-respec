@@ -1,0 +1,294 @@
+MortarMolten | Projectile=MortarMolten | Animation=SpellProjectile | ImpactAnimation=MoltenProjectileImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1 | Projectile=MortarMoltenSmall | Animation=SpellProjectile | ImpactAnimation=MoltenProjectileImpactSmall | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+2 | Projectile=MortarDoedreBlood | Animation=SpellProjectile | ImpactAnimation=MortarBloodImpact | ?9=10 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+3 | Projectile=FireElementalMortar | Animation=SpellProjectile | ImpactAnimation=FireElementalMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+4 | Projectile=MalachaiMortar | Animation=SpellProjectile | ImpactAnimation=MalachaiMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+5 | Projectile=MortarMoltenSmall | Animation=SpellProjectile | ImpactAnimation=MoltenProjectileImpactSmall | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+6 | Projectile=RunicMonsterMortar | Animation=SpellProjectile | ImpactAnimation=RunicMonsterMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+7 | Projectile=MortarLightning | Animation=SpellProjectile | ImpactAnimation=LightningMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+8 | Projectile=SoulMortar | Animation=SpellProjectile | ImpactAnimation=SoulMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+9 | Projectile=BoneMortar | Animation=SpellProjectile | ImpactAnimation=BoneMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+10 | Projectile=ArakaaliMortar | Animation=SpellProjectileUpwardChaos | ImpactAnimation=ArakaaliMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+11 | Projectile=MortarDoedreBloodTriggerBubbles | Animation=SpellProjectileUpwardChaos | ImpactAnimation=MortarBloodImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+12 | Projectile=ClockworkGolemLightningMortar | Animation=SpellProjectile | ImpactAnimation=ClockworkGolemLightningMortarExplode | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+13 | Projectile=TrioMortarRed | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+14 | Projectile=TrioMortarPurple | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+15 | Projectile=ObsidianMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+16 | Projectile=ObsidianMortar | Animation=SpellProjectileUpwardChaos | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+17 | Projectile=AbyssBoneHuskMortar | Animation=SpellProjectileUpwardChaos | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+18 | Projectile=AbyssGrubBasicMortar | Animation=SpellProjectileFire | ImpactAnimation=AbyssGrubMortarExplode | ?8=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+19 | Projectile=ElderGuardianGoldWeaponThrow | Animation=SpellProjectileUpwardChaos | ImpactAnimation=ElderGuardianHolyWeaponImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+20 | Projectile=ObsidianMortar2 | Animation=SpellProjectileUpwardChaos | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+21 | Projectile=ObsidianMortar3 | Animation=SpellProjectileUpwardChaos | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+22 | Projectile=AbyssTotemMortar | Animation=SpellProjectile | ImpactAnimation=AbyssTotemMortar | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+23 | Projectile=UndyingMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+24 | Projectile=UndyingMortar | Animation=SpellProjectileUpwardChaos | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+25 | Projectile=PhysicalReflectMortar | Animation=SpellProjectile | ImpactAnimation=PhysicalReflectMortarAoe | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+26 | Projectile=ElementalReflectMortar | Animation=SpellProjectile | ImpactAnimation=ElementalReflectMortarAoe | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+27 | Projectile=ElderGuardianChaosStrafeCombo | Animation=SpellProjectile | ImpactAnimation=ElderGuardianChaosComboArrowImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+28 | Projectile=AbyssBoneHuskMortarLich | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+29 | Projectile=AbyssTotemMortar2 | Animation=SpellProjectile | ImpactAnimation=AbyssTotemMortar | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+30 | Projectile=BestiarySpiderBossSpitMortar | Animation=SpellProjectileUpwardChaos | ImpactAnimation=BestiarySpiderBossSpitMortar | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+31 | Projectile=BestiaryKiwethCorpseMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+32 | Projectile=BestiaryDesecrateMortar | Animation=SpellProjectile | ImpactAnimation=MortarBloodImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+33 | Projectile=FlameBileMortar | Animation=SpellProjectile | ImpactAnimation=FlameBileMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+34 | Projectile=IncursionPhysicalMortar | Animation=SpellProjectile | ImpactAnimation=IncursionVaalMortarPhysicalImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+35 | Projectile=IncursionNovasoulFireMortar | Animation=SpellProjectileLightning | ImpactAnimation=IncursionNovasoulFireMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+36 | Projectile=IncursionSwordMortar | Animation=SpellProjectile | ImpactAnimation=VaalIncursionSwordImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+37 | Projectile=IncursionGrenadeMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+38 | Projectile=IncursionGrenadeMortarSecondary | Animation=SpellProjectile | ?4=50 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+39 | Projectile=Trap | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+40 | Projectile=IncursionNovasoulLightningMortar | Animation=SpellProjectileLightning | ImpactAnimation=IncursionNovasoulLightningMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+41 | Projectile=IncursionNovasoulFireMortarDelayed | Animation=SpellProjectileCold | ImpactAnimation=IncursionNovasoulFireMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+42 | Projectile=DelveFlareMortar | Animation=SpellProjectile | ?5=yes | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+43 | Projectile=DelveDynamiteMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+44 | Projectile=MonkeyBomb | Animation=SpellProjectile | ImpactAnimation=BloodMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+45 | Projectile=HeraldOfAgonyMinionMortar | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMinionMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+46 | Projectile=DelveFlareMortar | Animation=Throw | ?5=yes | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+47 | Projectile=AbyssTotemMortarDelve | Animation=SpellProjectile | ImpactAnimation=AbyssTotemMortar | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+48 | Projectile=DelveAbyssCrystalMineMortar | Animation=SpellProjectile | ?4=50 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+49 | Projectile=DelveMonkeyMortar | Animation=SpellProjectile | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+50 | Projectile=MachinariumBossSprayIce | Animation=SpellProjectile | ImpactAnimation=MachinariumBarrageCold | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+51 | Projectile=MachinariumBossSprayLightning | Animation=SpellProjectile | ImpactAnimation=MachinariumBarrageLightning | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+52 | Projectile=MachinariumBossSprayFire | Animation=SpellProjectile | ImpactAnimation=MachinariumBarrageFire | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+53 | Projectile=HeraldOfAgonyMinionMortarBloodGuard | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactBloodGuard | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+54 | Projectile=HeraldOfAgonyMinionMortarFaithGuard | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactFaithGuard | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+55 | Projectile=ScavengerFireMortar | Animation=Throw | ImpactAnimation=ScavengerFireMortarImpact | ?10=15 | ?11=50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+56 | Projectile=EinharGrenadeMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+57 | Projectile=EinharGrenadeMortarSecondary | Animation=SpellProjectile | ?4=50 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+58 | Projectile=HeraldOfAgonyMinionMortarCelestial | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactCelestial | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+59 | Projectile=BetrayalNetMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+60 | Projectile=BetrayalScientistGrenadeMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+61 | Projectile=BetrayalGraviciusMortar | Animation=SpellProjectileUpwardChaos | ImpactAnimation=BetrayalGraviciusProjectileImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+62 | Projectile=BetrayalAislinBombs | Animation=SpellProjectileUpwardChaos | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+63 | Projectile=BetrayalThaneMortar | Animation=SpellProjectile | ImpactAnimation=BetrayalThaneMortarImpact | ?4=20 | ?5=yes | ?6=yes | ?10=8 | ?13=2 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+64 | Projectile=BetrayalSkeletonCannonMortar | Animation=SpellProjectile | ImpactAnimation=BetrayalSkeletonCannonMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+65 | Projectile=BetrayalRikerClusterBombSecondary | Animation=SpellProjectile | ImpactAnimation=BetrayalRikerBombArrowSecondaryExplosion | ?4=50 | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+66 | Projectile=BetrayalRikerClusterBomb | Animation=SpellProjectile | ?5=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+67 | Projectile=BetrayalKeemaMortar | Animation=SpellProjectile | ImpactAnimation=BetrayalKeemaMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+68 | Projectile=CatarinaCarpetMortarProjectile | Animation=SpellProjectile | ImpactAnimation=CatarinaCarpetMortarImpact | ?4=25 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+69 | Projectile=BetrayalRikerArcBomb | Animation=SpellProjectileLightning | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+70 | Projectile=SynthesisGuardianMortar1 | Animation=SpellProjectileFire | ImpactAnimation=SynthesisGuardian3MortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+71 | Projectile=SynthesisFinalBossMortar | Animation=SpellProjectileFire | ImpactAnimation=SynthesisGuardian3MortarImpact | ?4=25 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+72 | Projectile=SynthesisDroneMortar | Animation=SpellProjectile | ImpactAnimation=SynthesisDroneCrashEffect | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+73 | Projectile=SynthesisPhysicalMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+74 | Projectile=SynthesisRibbonMortar | Animation=SpellProjectileFire | ImpactAnimation=SynthesisRibbonLargeMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+75 | Projectile=SynthesisRibbonMassMortar | Animation=SpellProjectileFire | ImpactAnimation=SynthesisRibbonLargeMortarImpactSmall | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+76 | Projectile=SynthesisWalkerMortar | Animation=SpellProjectile | ImpactAnimation=SynthesisWalkerMortarImpact | ?10=11 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+77 | Projectile=SynthesisWyvernMortar | Animation=SpellProjectile | ImpactAnimation=SynthesisWyvernMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+78 | Projectile=HeraldOfAgonyMinionMortarDemonic | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactDemonic | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+79 | Projectile=LegionTemplarBossNetMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+80 | Projectile=LegionKaruiHyrriMortar | Animation=SpellProjectile | ImpactAnimation=LegionKaruiHyrriMortarImpact | ?10=11 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+81 | Projectile=BetrayalAislinBombs | Animation=SpellProjectile | ImpactAnimation=SynthesisWalkerMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+82 | Projectile=LegionKaruiCleaveMortar | Animation=SpellProjectile | ImpactAnimation=LegionKaruiSergeantMortarImpact | ?4=25 | ?5=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+83 | Projectile=LegionKaruiHyrriTeleportMortar | Animation=SpellProjectile | ImpactAnimation=LegionKaruiHyrriSubmergeEmergeMortarImpact | ?5=yes | ?10=18 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+84 | Projectile=LegionVaalSergeantWeaponThrow | Animation=SpellProjectile | ImpactAnimation=LegionVaalSergeantThrowImpact | ?5=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+85 | Projectile=LegionVaalViperSnakeProjectile | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+86 | Projectile=LegionMarakethSergeantMortar | Animation=SpellProjectile | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+87 | Projectile=LegionMarakethSergeantMortarArrow | Animation=SpellProjectile | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+88 | Projectile=LegionMarakethGeneralMortar | Animation=SpellProjectile | ImpactAnimation=LegionMarakethGeneralMortarExplode | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+89 | Projectile=HeraldOfAgonyMinionMortarEmpyrean | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactEmpyrean | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+90 | Projectile=PhysicalReflectMortar | Animation=SpellProjectile | ImpactAnimation=PhysicalReflectMortarAoe | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+91 | Projectile=BlightModFireOnDeath | Animation=SpellProjectile | ImpactAnimation=BlightModFireOnDeathImpact | ?4=25 | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+92 | Projectile=BlightModColdOnDeath | Animation=SpellProjectile | ?4=25 | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+93 | Projectile=BlightZombieBossDaemonMortar | Animation=SpellProjectile | ImpactAnimation=BetrayalSkeletonCannonMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+94 | Projectile=BlightPyromancerFireElementalMortar | Animation=SpellProjectile | ImpactAnimation=FireElementalMortarImpact | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+95 | Projectile=BlightSnakePoisonMortar | Animation=SpellProjectile | ImpactAnimation=ElderGuardianCausticMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+96 | Projectile=BlightModFireOnDeath | Animation=SpellProjectile | ImpactAnimation=BlightModFireOnDeathImpact | ?4=25 | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+97 | Projectile=HeraldOfAgonyMinionMortarPolarisWhite | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactPolarisWhite | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+98 | Projectile=BirdmanBloodBall | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+99 | Projectile=AtlasExileOrionCarpetMortar | Animation=SpellProjectile | ImpactAnimation=BetrayalSkeletonCannonMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+100 | Projectile=AxisGeneralMortar | Animation=SpellProjectileFire | ImpactAnimation=BetrayalKeemaMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+101 | Projectile=AtlasExileCrusaderSisterMortar | Animation=SpellProjectile | ImpactAnimation=CrusaderInfluenceMortarImpact | ?10=9 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+102 | Projectile=MerveilSeaWitchMortar | Animation=SpellProjectileLightning | ImpactAnimation=MerveilMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+103 | Projectile=MatriachMortar | Animation=SpellProjectileUpwardFire | ImpactAnimation=MatriachMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+105 | Projectile=AtlasExileBasiliskShoulderSnakeMortar | Animation=SpellProjectile | ImpactAnimation=BasiliskShoulderSnakeMortarImpact | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+106 | Projectile=AtlasBasiliskSnakeTasterMortar | Animation=SpellProjectile | ImpactAnimation=BasiliskTasterPrimaryMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+107 | Projectile=AtlasBasiliskSnakeTasterMortarSecondary | Animation=SpellProjectile | ImpactAnimation=BasiliskTasterSecondaryMortarImpact | ?4=20 | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+109 | Projectile=AtlasEyrieArcherMortar | Animation=SpellProjectile | ImpactAnimation=EyrieSeraphArcherMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+110 | Projectile=AtlasEyrieKiwethMortar | Animation=SpellProjectile | ImpactAnimation=EyrieKiwethMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+112 | Projectile=AtlasWarlordGladiatorWeaponThrow | Animation=SpellProjectile | ImpactAnimation=AtlasAdjudicatorGladiatorMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+113 | Projectile=AfflictionDemonPhysWeaponToss | Animation=SpellProjectile | ImpactAnimation=AfflictionDemonPhysWeaponTossImpact | ?5=yes | ?9=4 | ?10=20 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+114 | Projectile=AfflictionSoulMortar | Animation=SpellProjectile | ImpactAnimation=AfflictionSoulMortarImpact | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+115 | Projectile=AfflictionBossPhysSprayMortar | Animation=SpellProjectileUpwardChaos | ImpactAnimation=AfflictionBossPhysProjectileImpact | ?7=yes | ?10=10 | ?11=-50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+116 | Projectile=AfflictionBossLightningGigaBallGT | Animation=SpellProjectile | ?5=yes | ?10=10 | ?11=400 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+117 | Projectile=AfflictionMinionVomitChunk | Animation=SpellProjectile | ?4=10 | ?5=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+118 | Projectile=AfflictionLightningFlailProjectile | Animation=SpellProjectile | ImpactAnimation=AfflictionLightningDemonFlailBallImpact | ?5=yes | ?10=10 | ?11=-50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+119 | Projectile=AfflictionCorpseMortar | Animation=SpellProjectile | ImpactAnimation=AfflictionSoulMortarImpact | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+120 | Projectile=AfflictionMinionDeathSpike | Animation=SpellProjectile | ?7=yes | ?10=3 | ?12=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+121 | Projectile=HeraldOfAgonyMinionMortarDragonHunter | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactDragonHunter | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+122 | Projectile=HeraldOfAgonyMinionMortarStygian | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactStygian | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+123 | Projectile=HeraldOfAgonyMinionMortarGlimmerwood | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactGlimmerwood | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+124 | Projectile=HarvestRegurgitatorMortar | Animation=SpellProjectile | ImpactAnimation=HarvestRegurgitatorDeathMortarImpact | ?5=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+125 | Projectile=HarvestGrubProjectile | Animation=SpellProjectile | ImpactAnimation=HarvestGrubProjectileImpact | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+126 | Projectile=HarvestSpiderWebProjectile | Animation=SpellProjectile | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+127 | Projectile=HarvestBlackStriderMortar | Animation=SpellProjectile | ImpactAnimation=HarvestBlackStriderMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+128 | Projectile=HarvestBlackStriderMassMortar | Animation=SpellProjectile | ImpactAnimation=HarvestBlackStriderMassMortarImpact | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+129 | Projectile=HarvestMinerLanternMortar | Animation=SpellProjectile | ImpactAnimation=HarvestLanternMinerMortarExplode | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+130 | Projectile=HarvestMonkeyBombMortar | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+131 | Projectile=HarvestSpikerSpikeProjectile | Animation=SpellProjectile | ImpactAnimation=HarvestSpikerSpikeImpact | ?5=yes | ?6=yes | ?7=yes | ?10=7 | ?11=100 | ?12=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+132 | Projectile=RiverBossWaterMortar | Animation=SpellProjectileUpwardCold | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+133 | Projectile=HarvestChieftainVolatileProjectile | Animation=SpellProjectile | ImpactAnimation=HarvestChieftainVolatileMortarImpact | ?5=yes | ?10=15 | ?13=3 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+134 | Projectile=HarvestSandspitterMortarProjectile | Animation=SpellProjectile | ?6=yes | ?7=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+135 | Projectile=HarvestShieldCrabWaterMortar | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+136 | Projectile=HarvestInsectSpawnerSporeBarrageMortar | Animation=SpellProjectile | ImpactAnimation=HarvestInsectSpawnerSporeBarrageImpact | ?5=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+137 | Projectile=HarvestChieftainMoltenStrikeChunk | Animation=SpellProjectile | ImpactAnimation=HarvestChieftainMoltenProjectileImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+138 | Projectile=IceFissureGeyserMortar | Animation=SpellProjectile | ImpactAnimation=AfflictionSoulMortarImpact | ?5=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+139 | Projectile=ThaumaturgyVatProjectile | Animation=SpellProjectile | ImpactAnimation=ThaumaturgyVatMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+140 | Projectile=IcedSaplingPermafrostMortar | Animation=SpellProjectile | ImpactAnimation=AfflictionSoulMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+141 | Projectile=HeistCultistCanisterRed | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+142 | Projectile=HeistCultistCanisterYellow | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+143 | Projectile=HeistCultistCanisterGreen | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+144 | Projectile=HeraldOfAgonyMinionMortarDarkwood | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactDarkwood | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+145 | Projectile=HeistBridgeMortar | Animation=SpellProjectile | ?10=1 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+146 | Projectile=HeistThugTorchBombMortar | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+147 | Projectile=HeistThugTorchOilVase | Animation=SpellProjectile | ?10=20 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+148 | Projectile=HeistThugTrapperVolatileMortar | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+149 | Projectile=HeistThugTorchBombMortarLightning | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+150 | Projectile=HeistDriverThrowDemoCharge | Animation=SpellProjectile | ImpactAnimation=HeistDriverDemoChargeImpact | ?5=yes | ?6=yes | ?10=15 | ?11=50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+151 | Projectile=HeistThugTrapperLightningGridMine | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+152 | Projectile=HeistIslaMortar | Animation=SpellProjectile | ImpactAnimation=HeistIslaMortarImpact | ?10=15 | ?11=300 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+153 | Projectile=HeistThugTrapperEnsnaringTotemMortar | Animation=SpellProjectile | ?10=1 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+154 | Projectile=HeistTurretDamageMortarMilitary | Animation=SpellProjectile | ImpactAnimation=HeistTurretMilitaryImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+155 | Projectile=HeistTurretNetMortar | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+156 | Projectile=HeistRobotClockworkGolemMortarProjectile | Animation=SpellProjectile | ImpactAnimation=HeistRobotClockworkGolemMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+157 | Projectile=HeistTurretDamageMortarRobot | Animation=SpellProjectile | ImpactAnimation=HeistTurretRobotImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+158 | Projectile=HeistTurretDamageMortarCultist | Animation=SpellProjectile | ImpactAnimation=HeistTurretScienceImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+159 | Projectile=HeistTurretDamageMortarThug | Animation=SpellProjectile | ImpactAnimation=HeistTurretThugImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+160 | Projectile=HeistTurretNetMortarRobot | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+161 | Projectile=HeistTurretTarMortarThug | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+162 | Projectile=HeistTurretTarMortarCultist | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+163 | Projectile=HeistAdmiralDashMortars | Animation=SpellProjectile | ImpactAnimation=HeistAdmiralMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+164 | Projectile=HeistFreidrichGroundMortar | Animation=SpellProjectile | ImpactAnimation=HeistFreidrichGroundMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+165 | Projectile=HeistFreidrichGroundMortar2 | Animation=SpellProjectile | ImpactAnimation=HeistFreidrichGroundMortarImpact2 | ?10=11 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+166 | Projectile=HeistFreidrichGroundMortar3 | Animation=SpellProjectile | ImpactAnimation=HeistFreidrichGroundMortarImpact3 | ?10=12 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+167 | Projectile=SpikerBullFireball | Animation=SpellProjectileFire | ImpactAnimation=SpikerBullMortarImpact | ?10=26 | ?11=67 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+168 | Projectile=IceSaplingOrbMortar | Animation=SpellProjectile | ImpactAnimation=IceSaplingOrbMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+169 | Projectile=SwampBehemothMortar | Animation=SpellProjectile | ImpactAnimation=SwampBehemothMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+170 | Projectile=IceSaplingOrbMortarBlood | Animation=SpellProjectile | ImpactAnimation=IceSaplingOrbMortarImpactBlood | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+171 | Projectile=MortarMoltenGroundLava | Animation=SpellProjectile | ImpactAnimation=MoltenProjectileImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+172 | Projectile=RitualMiniMeteor | Animation=SpellProjectile | ImpactAnimation=RitualMiniMeteorImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+173 | Projectile=HeraldOfAgonyMinionMortarDespair | Animation=SpellProjectileUpwardChaos | ImpactAnimation=HeraldOfAgonyMortarImpactDespair | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+174 | Projectile=BoneMortarStandalonePhysBreachBoss | Animation=SpellProjectile | ImpactAnimation=BoneMortarImpact | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+175 | Projectile=UltimatumSerpentMortar | Animation=SpellProjectileFire | ?5=yes | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+176 | Projectile=UltimatumSerpentMortarRuin | Animation=SpellProjectileFire | ?5=yes | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+177 | Projectile=TrialmasterFireMortar | Animation=SpellProjectile | ImpactAnimation=TrialmasterFireMortarExplode | ?5=yes | ?10=13 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+178 | Projectile=TrialmasterColdMortar | Animation=SpellProjectile | ImpactAnimation=TrialmasterColdMortarExplode | ?5=yes | ?10=13 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+179 | Projectile=TrialmasterLightningMortar | Animation=SpellProjectile | ImpactAnimation=TrialmasterLightningMortarExplode | ?5=yes | ?10=13 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+180 | Projectile=TrialmasterSpikeMortar | Animation=SpellProjectile | ImpactAnimation=TrialmasterSpikeMortarExplode | ?5=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+181 | Projectile=WaterElementalMortar | Animation=SpellProjectile | ImpactAnimation=WaterElementalMortarImpact | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+182 | Projectile=WaterElementalMetaMortar | Animation=SpellProjectile | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+183 | Projectile=SandspitterMortarProjectile | Animation=SpellProjectile | ?6=yes | ?7=yes | ?10=3 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+184 | Projectile=SandspitterMortarProjectileFire | Animation=SpellProjectile | ?6=yes | ?7=yes | ?10=3 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+185 | Projectile=SandspitterMortarProjectileCold | Animation=SpellProjectile | ?6=yes | ?7=yes | ?10=3 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+186 | Projectile=SandspitterMortarProjectileLightning | Animation=SpellProjectile | ?6=yes | ?7=yes | ?10=3 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+187 | Projectile=SandspitterMortarProjectileChaos | Animation=SpellProjectile | ?6=yes | ?7=yes | ?10=3 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+188 | Projectile=ExpeditionTujenGrenadeMortar | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+189 | Projectile=HellscapeFleshPustule | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=6 | ?12=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+190 | Projectile=HellscapeDemonBossSiphonProj | Animation=SpellProjectile | ImpactAnimation=HellscapeDemonBossMortarImpactSmall | ?4=10 | ?10=7 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+193 | Projectile=HellscapeDemonEliteTripleMortar | Animation=SpellProjectile | ImpactAnimation=HellscapeDemonEliteTripleMortarImpact | ?4=30 | ?6=yes | ?10=6 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+197 | Projectile=CleansingFodder1Mortar | Animation=SpellProjectile | ImpactAnimation=MagmaHarpyMortarImpact | ?10=11 | ?13=4 | ?15=yes | BounceAnimation=MagmaHarpyMortarBounce | ?17=7 | ?18=0.7 | ?19=0.7 | ?20=1.1 | ?21=yes
+198 | Projectile=CleansingBossBugBomb | Animation=SpellProjectile | ImpactAnimation=CleansingBossBugBombImpact | ?10=10 | ?11=30 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+199 | Projectile=DoomBossVomitChunk | Animation=SpellProjectile | ImpactAnimation=DoomBossVomitImpact | ?10=7 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+200 | Projectile=ArchnemesisBombardierMortar | Animation=SpellProjectile | ImpactAnimation=ArchnemesisBombardierImpact | ?10=12 | ?13=4 | ?18=1 | ?19=1 | ?20=1
+201 | Projectile=DoomBossVomitChunklet | Animation=SpellProjectile | ImpactAnimation=DoomBossVomitChunkletImpact | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+202 | Projectile=MortarDoedreBloodVariableRange | Animation=SpellProjectile | ImpactAnimation=MortarBloodImpact | ?9=10 | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+203 | Projectile=CleansingFodder1SanctumMortar | Animation=SpellProjectile | ImpactAnimation=SanctumHarpyMortarImpact | ?10=15 | ?11=-50 | ?13=4 | ?15=yes | BounceAnimation=AtlasInvadersCleansingFodder1MortarBounce | ?17=7 | ?18=0.7 | ?19=1.4 | ?20=1.4 | ?21=yes
+204 | Projectile=SanctumCandleProjectile | Animation=SpellProjectile | ImpactAnimation=SanctumCandleMortarImpact | ?4=10 | ?7=yes | ?10=14 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+205 | Projectile=SanctumThugTorchBombMortar | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+206 | Projectile=SanctumThugTrapperVolatileMortar | Animation=SpellProjectile | ?6=yes | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1000 | Projectile=HuhuGrubLarvaeMortar | Animation=SpellProjectile | ImpactAnimation=HuhuGrubLarvaeBasicMortarImpact | ?8=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1001 | Projectile=FungalArtilleryMortar | Animation=SpellProjectileUpward | ImpactAnimation=FungalArtilleryMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1002 | Projectile=MudBurrowerAcidMortar | Animation=SpellProjectileChaos | ImpactAnimation=MudBurrowerAcidMortarImpact | ?10=20 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1003 | Projectile=MudBurrowerMortar | Animation=SpellProjectile | ImpactAnimation=MudBurrowerMortarImpact | ?10=17 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1004 | Projectile=MudBurrowerAcidMortarSmall | Animation=SpellProjectileUpwardChaos | ImpactAnimation=MudBurrowerAcidMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1005 | Projectile=EinharPheremones | Animation=SpellProjectileUpwardChaos | ImpactAnimation=EinharCrowbellMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1006 | Projectile=MudBurrowerGoopMortar | Animation=SpellProjectile | ImpactAnimation=MudBurrowerGoopMortarImpact | ?7=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1007 | Projectile=MutantBirdMortar | Animation=SpellProjectile | ImpactAnimation=MudBurrowerMortarImpact | ?10=17 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1008 | Projectile=DemonVineMortarTotemMortar | Animation=SpellProjectile | ImpactAnimation=MudBurrowerGoopMortarImpact | ?7=yes | ?10=10 | ?12=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1009 | Projectile=MutantBirdVomitMortarSmall | Animation=SpellProjectile | ImpactAnimation=MudBurrowerMortarImpact | ?10=17 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1010 | Projectile=MutantBirdVomitMortarMedium | Animation=SpellProjectile | ImpactAnimation=MudBurrowerMortarImpact | ?10=17 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1011 | Projectile=MutantBirdVomitMortarLarge | Animation=SpellProjectile | ImpactAnimation=MudBurrowerMortarImpact | ?10=17 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1012 | Projectile=BaronBloodWallMortarSmall | Animation=SpellProjectile | ImpactAnimation=BaronBloodWallMortarImpactSmall | ?10=6 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1013 | Projectile=BaronBloodWallMortarMedium | Animation=SpellProjectile | ImpactAnimation=BaronBloodWallMortarImpactMedium | ?10=9 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1014 | Projectile=BaronBloodWallMortarLarge | Animation=SpellProjectile | ImpactAnimation=BaronBloodWallMortarImpactLarge | ?10=12 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1015 | Projectile=VultureRegurgitatorMortar | Animation=SpellProjectile | ImpactAnimation=VultureRegurgitateImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1016 | Projectile=MundaneMagiMortar | Animation=SpellProjectileFire | ImpactAnimation=MagiMortarImpact | ?7=yes | ?10=15 | ?11=50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ImpactAnimation2=MagiMortarImpact | ?23=aux_projectile
+1017 | Projectile=HeartseekerBloodMortar | Animation=SpellProjectileUpward | ?5=yes | ?10=20 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1018 | Projectile=BlackStriderWebProjectile | Animation=SpellProjectile | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1019 | Projectile=BlackStriderWebProjectile | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1020 | Projectile=ShellMonsterDeathMortar | Animation=SpellProjectile | ImpactAnimation=ShellMonsterDeathMortarImpact | ?5=yes | ?10=4 | ?11=100 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1021 | Projectile=AcolyteMortar | Animation=SpellProjectileFire | ImpactAnimation=MarAcolyteMortarImpact | ?10=8 | ?11=50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1022 | Projectile=PitifulSkullMortar | Animation=SpellProjectile | ImpactAnimation=PitifulSkullMortar | ?6=yes | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1024 | Projectile=RamGiantMortar | Animation=SpellProjectileUpward | ?7=yes | ?10=10 | ?11=-25 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1025 | Projectile=SpikerSpike | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=3 | ?11=-20 | ?12=yes | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1026 | Projectile=SpikerSpikeChrome | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=5 | ?11=-20 | ?12=yes | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1027 | Projectile=PorcupineAntSpikeball | Animation=SpellProjectile | ?5=yes | ?10=5 | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1028 | Projectile=PorcupineAntSpikeballSpikes | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=10 | ?11=15 | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1029 | Projectile=RamGiantWheel | Animation=SpellProjectile | ?5=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1032 | Projectile=BaneSaplingMortar | Animation=SpellProjectile | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1033 | Projectile=VaalSavageThrownSpear | Animation=SpellProjectile | ?7=yes | ?10=15 | ?11=100 | ?12=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1034 | Projectile=CannibalShamanSwampMortar | Animation=SpellProjectile | ImpactAnimation=CannibalShamanSwampMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1035 | Projectile=QuadrillaRock | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1036 | Projectile=ChimeraPoisonMortar | Animation=SpellProjectile | ImpactAnimation=ChimeraBossPoisonImpact | ?10=6 | ?11=100 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1037 | Projectile=VaalConstructSkitterbotGrenade | Animation=SpellProjectile | ?4=20 | ?10=15 | ?13=4 | ?15=yes | ?18=0.75 | ?19=0.9 | ?20=1.2 | ?21=yes
+1038 | Projectile=BoneRabbleLightningMortar | Animation=SpellProjectile | ImpactAnimation=BoneRabbleLightningImpact | ?7=yes | ?10=6 | ?11=600 | ?13=4 | ?15=yes | BounceAnimation=BoneRabbleLightningBounce | ?17=6 | ?18=0.9 | ?19=0.9 | ?20=0.9 | ?21=yes
+1039 | Projectile=UndeadVaalGuardGrenade | Animation=SpellProjectile | ImpactAnimation=UndeadVaalGuardGrenadeExplosion | ?4=5 | ?10=15 | ?13=4 | ?15=yes | ?18=0.75 | ?19=0.75 | ?20=1 | ?21=yes
+1040 | Projectile=SpittingSnakeSpit | Animation=SpellProjectile | ImpactAnimation=SpittingSnakeVomitMortarImpact | ?7=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes | ImpactAnimation2=ConstrictorCorpseMortarCollisionImpact | ?23=aux_mortar_01
+1041 | Projectile=ConstrictorCorpseMortar | Animation=SpellProjectile | ImpactAnimation=ConstrictorCorpseMortarImpact | ?7=yes | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes | ImpactAnimation2=ConstrictorCorpseMortarCollisionImpact | ?23=aux_mortar_01
+1042 | Projectile=CrazySnakeLadyFlask | Animation=SpellProjectile | ImpactAnimation=CrazySnakeLadyFlaskImpact | ?7=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1043 | Projectile=CrazySnakeLadySnakeSpit | Animation=SpellProjectile | ImpactAnimation=CrazySnakeLadySnakeSpitImpact | ?7=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1044 | Projectile=CrazySnakeLadySnakeSpitCharged | Animation=SpellProjectile | ImpactAnimation=CrazySnakeLadySnakeSpitChargedImpact | ?7=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1045 | Projectile=SpittingSnakeVomitMortar | Animation=SpellProjectile | ImpactAnimation=SpittingSnakeVomitMortarImpact | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1046 | Projectile=VaalGuardGrenade | Animation=SpellProjectile | ImpactAnimation=VaalGuardGrenadeExplosion | ?4=5 | ?10=15 | ?13=4 | ?15=yes | ?18=0.75 | ?19=0.75 | ?20=1 | ?21=yes
+1047 | Projectile=VaalGuardOilMortar | Animation=SpellProjectile | ImpactAnimation=VaalGuardOilMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1048 | Projectile=FishParasiteColdMortar | Animation=SpellProjectile | ImpactAnimation=FishParasiteColdMortarImpact | ?4=25 | ?7=yes | ?10=5 | ?11=60 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes | ImpactAnimation2=ParasiteFishMortarImpactAir | ?23=root
+1049 | Projectile=EelBossMortar | Animation=SpellProjectile | ImpactAnimation=FishParasiteColdMortarImpact | ?4=15 | ?7=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes | ?23=root
+1053 | Projectile=IceSaplingOrbMortar | Animation=SpellProjectile | ImpactAnimation=UltimatumCrystalTotemIceNovaRuin | ?9=5 | ?10=20 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1054 | Projectile=VaalStormcallerLightningMortarBarrage | Animation=SpellProjectile | ImpactAnimation=VaalStormcallerLightningMortarBarrageImpact | ?7=yes | ?10=6 | ?11=600 | ?13=4 | ?15=yes | BounceAnimation=VaalStormcallerLightningMortarBarrageBounce | ?17=6 | ?18=0.9 | ?19=0.9 | ?20=0.9 | ?21=yes
+1055 | Projectile=VaalWeaponAxeThrow | Animation=SpellProjectile | ImpactAnimation=VaalWeaponAxeThrow | ?5=yes | ?7=yes | ?10=7 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes | ImpactAnimation2=VaalWeaponAxeThrowImpact | ?23=sceptremesh
+1056 | Projectile=VaalGoliathCrystalHolder | Animation=SpellProjectile | ?5=yes | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1057 | Projectile=VaalGoliathCrystal | Animation=SpellProjectile | ?4=30 | ?13=4 | ?14=yes | ?15=yes | ?18=0.5 | ?19=0.6 | ?20=1.5 | ?21=yes
+1058 | Projectile=VaalStormcallerLightningMortarBarrageFirst | Animation=SpellProjectile | ImpactAnimation=VaalStormcallerLightningMortarBarrageImpact | ?7=yes | ?10=6 | ?11=600 | ?13=4 | ?15=yes | BounceAnimation=VaalStormcallerLightningMortarBarrageBounce | ?17=6 | ?18=0.9 | ?19=0.9 | ?20=0.9 | ?21=yes
+1059 | Projectile=CenobiteMortarPoison | Animation=SpellProjectileChaos | ImpactAnimation=CenobiteLeashPoisonMushroomImpact | ?4=10 | ?10=12 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1060 | Projectile=CenobiteMortarExplode | Animation=SpellProjectileFire | ?4=10 | ?10=12 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1061 | Projectile=CenobiteMortarHeal | Animation=SpellProjectile | ?4=10 | ?10=12 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1062 | Projectile=CauldronCroneVomitChunk | Animation=SpellProjectile | ImpactAnimation=DoomBossVomitImpact | ?10=7 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1063 | Projectile=CauldronCroneVomitChunklet | Animation=SpellProjectile | ImpactAnimation=DoomBossVomitChunkletImpact | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1064 | Projectile=BootyBlasterSouls | Animation=SpellProjectile | ?4=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1065 | Projectile=PirateGrenade | Animation=SpellProjectile | ?4=10 | ?10=15 | ?13=4 | ?15=yes | ?18=0.75 | ?19=0.6 | ?20=1.2 | ?21=yes
+1066 | Projectile=PirateBarrelBarrel | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1067 | Projectile=VaalHumanoidSkitterbotGrenade | Animation=SpellProjectile | ?4=20 | ?10=15 | ?13=4 | ?15=yes | ?18=0.75 | ?19=0.9 | ?20=1.2 | ?21=yes
+1068 | Projectile=VaalHumanoidCannonNapalmBlobs | Animation=SpellProjectile | ?4=25 | ?10=1 | ?13=4 | ?18=1 | ?19=1 | ?20=1
+1069 | Projectile=CaptainRothSoulMortar | Animation=SpellProjectile | ImpactAnimation=CaptainRothSoulMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1070 | Projectile=ShellMonsterDeathMortarPoison | Animation=SpellProjectile | ImpactAnimation=BrimstoneCrabPoisonImpact | ?4=20 | ?5=yes | ?10=4 | ?11=80 | ?13=4 | ?18=1 | ?19=1 | ?20=1
+1071 | Projectile=TwilightKaruiVolcanicPopcorn | Animation=SpellProjectile | ImpactAnimation=VolcanicSlamMortarImpact | ?10=10 | ?13=4 | ?15=yes | ?18=0.75 | ?19=0.6 | ?20=1.2 | ?21=yes
+1072 | Projectile=RootedHeadProjectile | Animation=SpellProjectileChaos | ImpactAnimation=RootedHeadMortarImpact | ?10=5 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1073 | Projectile=GargoyoleCandleProjectilePoEM | Animation=SpellProjectile | ImpactAnimation=GargoyleCandleMortarImpactPoEM | ?4=10 | ?10=14 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1074 | Projectile=FountainStatueBossSkullBarrage | Animation=SpellProjectile | ImpactAnimation=FountainStatueBossSkullMortarImpact | ?4=25 | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1075 | Projectile=CreepyHagDebuffProjectile | Animation=SpellProjectile | ImpactAnimation=CreepyHagDebuffProjImpact | ?4=10 | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1076 | Projectile=WifeMonsterSoulMortar | Animation=SpellProjectile | ImpactAnimation=WifeMonsterMortarImpact | ?10=10 | ?11=30 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1077 | Projectile=BlackStriderWebProjectileSanctum | Animation=SpellProjectile | ?10=8 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1078 | Projectile=PorcupineAntSpikeballSanctum | Animation=SpellProjectile | ?5=yes | ?10=5 | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1079 | Projectile=FungusBehemothMortar | Animation=SpellProjectile | ImpactAnimation=FungusBehemothMortarImpact | ?10=10 | ?11=30 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1080 | Projectile=VaseMonsterSummonScarabProjectile | Animation=SpellProjectile | ImpactAnimation=VaseMonsterMortarImpact | ?5=yes | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1
+1081 | Projectile=MundaneMagiMortarSanctum | Animation=SpellProjectileFire | ImpactAnimation=MagiMortarImpact | ?7=yes | ?10=15 | ?11=50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ImpactAnimation2=MagiMortarImpact | ?23=aux_projectile
+1082 | Projectile=PorcupineAntSpikeballSpikesSanctum | Animation=SpellProjectile | ?5=yes | ?6=yes | ?7=yes | ?10=10 | ?11=15 | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1083 | Projectile=WifeMonsterSoulMortar | Animation=SpellProjectile | ImpactAnimation=WifeMonsterMortarImpact | ?10=10 | ?11=30 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1084 | Projectile=VampireQueenSoulMortar | Animation=SpellProjectile | ImpactAnimation=VampireQueenMortarImpact | ?10=10 | ?11=30 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1085 | Projectile=CaptainSandStormMortarProjectile | Animation=SpellProjectile | ImpactAnimation=CaptainSandStormMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1086 | Projectile=AbyssCocoon3ChargedSphereMortar | Animation=SpellProjectile | ImpactAnimation=Cocoon3ChargedSphereMortarImpact | ?10=10 | ?13=4 | ?15=yes | BounceAnimation=Cocoon3ChargedSphereMortarImpact | ?17=10 | ?18=0.7 | ?19=1 | ?20=1 | ?21=yes | ImpactAnimation2=Cocoon3ChargedSphereMortarImpact | ?23=aux_projectile
+1087 | Projectile=AbyssSoulMortar | Animation=SpellProjectile | ImpactAnimation=AbyssSoulMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1088 | Projectile=CyclopsSpiderMortar | Animation=SpellProjectile | ImpactAnimation=CyclopsSpiderMortarImpact | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1089 | Projectile=AbyssSoulMortar | Animation=SpellProjectile | ImpactAnimation=AbyssSoulcanoMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1090 | Projectile=VaalSunPriestBossSoulerCoaster | Animation=SpellProjectile | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1091 | Projectile=SpittingSnakeSpitIncursion | Animation=SpellProjectile | ImpactAnimation=SpittingSnakeVomitMortarImpactIncursion | ?7=yes | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes | ImpactAnimation2=ConstrictorCorpseMortarCollisionImpact | ?23=aux_mortar_01
+1092 | Projectile=MPSAoDP2_SoulReleaseProj | Animation=SpellProjectile | ImpactAnimation=GSAoDP2_SoulReleaseProjImpact | ?10=12 | ?13=4 | ?14=yes | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1093 | Projectile=CorruptionProcessorChaosBeamProj | Animation=SpellProjectile | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1094 | Projectile=VaseMonsterUndercroftSummonPlagueProjectile | Animation=SpellProjectile | ImpactAnimation=VaseMonsterUndercroftMortarImpact | ?5=yes | ?6=yes | ?10=15 | ?13=4 | ?18=1 | ?19=1 | ?20=1
+1095 | Projectile=PrimordialBlightBossMortar | Animation=SpellProjectile | ImpactAnimation=PrimordialBlightBossMortarImpact | ?10=10 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1096 | Projectile=FungusBehemothRAREMortar | Animation=SpellProjectile | ImpactAnimation=FungusBehemothRAREMortarImpact | ?10=10 | ?11=30 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1097 | Projectile=TheBeastSoulerCoaster | Animation=SpellProjectile | ImpactAnimation=TheBeastSoulerCoaster | ?4=33 | ?10=7 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1098 | Projectile=SoulCasterJadeMortar | Animation=SpellProjectile | ?4=10 | ?10=3 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1099 | Projectile=PrisonerConquerorsBossBarrageProjectile | Animation=SpellProjectile | ?10=4 | ?11=50 | ?13=4 | ?18=1 | ?19=1 | ?20=1 | ?21=yes
+1100 | Projectile=SocketedHeadDoryaniBouncingLightning | Animation=SpellProjectile | ImpactAnimation=SocketedHeadDoryaniBouncingLightningImpact | ?7=yes | ?10=6 | ?11=100 | ?13=4 | ?15=yes | BounceAnimation=SocketedHeadDoryaniBouncingLightningBounce | ?17=6 | ?18=0.9 | ?19=0.9 | ?20=0.9 | ?21=yes

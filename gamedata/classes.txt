@@ -1,0 +1,71 @@
+CLASS Marauder
+  life 16, mana 30, strength 15, dexterity 7, intelligence 7
+  unarmed: 2 to 8 damage, one attack every 606 ms
+  ascendancies: 
+  Hear me, ancestors! A warrior stands before you, a man who chooses his own Way. I fight without fear, and should I die, know that my war will continue in the Halls of the Dead. Neither monster nor man shall stand in my way.
+
+CLASS Witch
+  life 16, mana 30, strength 7, dexterity 7, intelligence 15
+  unarmed: 2 to 5 damage, one attack every 606 ms
+  ascendancies: Infernalist, Blood Mage, Lich, Abyssal Lich
+  I do not fear death. I am its master. Darkness and the dead are my weapons of war. My enemies will rot from the inside out, as my army of corpses tears them screaming limb from limb.
+
+CLASS Ranger
+  life 16, mana 30, strength 7, dexterity 15, intelligence 7
+  unarmed: 2 to 5 damage, one attack every 606 ms
+  ascendancies: Deadeye, Pathfinder
+  All I need is a single well-placed arrow. I'm fleet of foot, and have the eyes of a hawk. Put a bow in my hands, and they'll die trying to catch me.
+
+CLASS Duelist
+  life 16, mana 30, strength 11, dexterity 11, intelligence 7
+  unarmed: 2 to 6 damage, one attack every 606 ms
+  ascendancies: Master at Arms, Knight
+  The world has tried and failed to kill me. Sword in hand, I am unstoppable. The arena taught me to be ruthless. I'll carve my way through all that oppose me.
+
+CLASS Shadow
+  life 16, mana 30, strength 7, dexterity 11, intelligence 11
+  unarmed: 2 to 5 damage, one attack every 606 ms
+  ascendancies: Assassin, Infiltrator
+  As if I were the very night, shadows bend before me. I am the silent blade. I've struck a deal with Death itself. By its will, I draw upon the darkness to cut down my marks, unseen.
+
+CLASS Templar
+  life 16, mana 30, strength 11, dexterity 7, intelligence 11
+  unarmed: 2 to 6 damage, one attack every 606 ms
+  ascendancies: 
+  Do not mistake me for humble and weak because I am a man of God. No. We Templars have learned we must handle earthly affairs on our own. Though God is absent, evil shall not go unpunished.
+
+CLASS Warrior
+  life 16, mana 30, strength 15, dexterity 7, intelligence 7
+  unarmed: 2 to 8 damage, one attack every 606 ms
+  ascendancies: Titan, Warbringer, Smith of Kitava
+  I wanted very little for myself. A forge, a bed. They took that all away. Give me a hammer, and they will learn there is nothing more dangerous than a man of peace roused to war.
+
+CLASS Sorceress
+  life 16, mana 30, strength 7, dexterity 7, intelligence 15
+  unarmed: 2 to 5 damage, one attack every 606 ms
+  ascendancies: Stormweaver, Chronomancer, Disciple of Varashta
+  I know why lightning strikes, why fire burns, and why cold freezes. They do so because I command it. My vengeance will find those who have transgressed, no matter where they run.
+
+CLASS Huntress
+  life 16, mana 30, strength 7, dexterity 15, intelligence 7
+  unarmed: 2 to 5 damage, one attack every 606 ms
+  ascendancies: Amazon, Spirit Walker, Ritualist
+  The Spirit bid me leave my mountain, only to find violence and death. Give me a spear! If they want blood, I will show them what it means to fight for survival.
+
+CLASS Mercenary
+  life 16, mana 30, strength 11, dexterity 11, intelligence 7
+  unarmed: 2 to 6 damage, one attack every 606 ms
+  ascendancies: Tactician, Witchhunter, Gemling Legionnaire
+  You've got a weapon, I'll wield it. Just tell me where to point it. I've seen the highs and horrors of war, and I'll do whatever it takes to survive. If you've got coin, I'm your man.
+
+CLASS Monk
+  life 16, mana 30, strength 7, dexterity 11, intelligence 11
+  unarmed: 2 to 5 damage, one attack every 606 ms
+  ascendancies: Martial Artist, Invoker, Acolyte of Chayula
+  My life has been naught but discipline and focus, preparing me for this. I fight for the Benevolent Dreamer. Free my hands, and those who seek chaos will fall before me!
+
+CLASS Druid
+  life 16, mana 30, strength 11, dexterity 7, intelligence 11
+  unarmed: 2 to 6 damage, one attack every 606 ms
+  ascendancies: Oracle, Shaman
+  The wrath of the wild and the mind of a man - with the ruthlessness of both. I have weathered more than most could fathom, and I will have my vengeance.

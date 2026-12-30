@@ -1,0 +1,10 @@
+Regal Orb | Currency=Regal Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4232 | ?3=1417
+Greater Regal Orb | Currency=Greater Regal Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4232 | ?3=1417
+Perfect Regal Orb | Currency=Perfect Regal Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4232 | ?3=1417
+Exalted Orb | Currency=Exalted Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4233 | ?3=1417
+Greater Exalted Orb | Currency=Greater Exalted Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4233 | ?3=1417
+Perfect Exalted Orb | Currency=Perfect Exalted Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4233 | ?3=1417
+Orb of Alchemy | Currency=Orb of Alchemy | ItemClass=Tablet (TowerAugmentation) | ?2=4233 | ?3=1417
+Chaos Orb | Currency=Chaos Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4232 | ?3=1417
+Greater Chaos Orb | Currency=Greater Chaos Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4232 | ?3=1417
+Perfect Chaos Orb | Currency=Perfect Chaos Orb | ItemClass=Tablet (TowerAugmentation) | ?2=4232 | ?3=1417

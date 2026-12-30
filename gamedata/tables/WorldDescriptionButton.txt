@@ -1,0 +1,9 @@
+AbyssLichBlackblood | ?3=yes | Sound1=AbyssLichPower | ?7=yes
+AbyssLichLightless | ?3=yes | Sound1=AbyssLichPower | ?7=yes
+AbyssLichPit | ?3=yes | Sound1=AbyssLichPower | ?7=yes
+AbyssLichTheHeir | ?3=yes | Sound1=AbyssLichPower | ?7=yes
+AbyssCraftingAltar | ?3=yes | Sound1=AbyssJumpDown
+AbyssJump | ?3=yes | Sound1=AbyssJumpDown | Sound2=AbyssJumpUp
+RitualWendigoBossFall | ?3=yes | Sound1=RitualWendigoBossFallDown | Sound2=RitualWendigoBossFallUp
+ConquerorsLootBody | ?3=yes
+ConquerorsLootContainer | ?3=yes

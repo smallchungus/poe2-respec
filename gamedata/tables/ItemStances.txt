@@ -1,0 +1,6 @@
+TwoHandSword | ?2=OneHandSword
+TwoHandMace | ?2=OneHandSword
+Shield | ?1=yes
+SpiritShield | ?1=yes
+Buckler | ?1=yes
+ThrownShield | ?1=yes

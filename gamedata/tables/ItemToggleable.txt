@@ -1,0 +1,42 @@
+Omen of Refreshment | BaseItemType=Omen of Refreshment
+Omen of Resurgence | BaseItemType=Omen of Resurgence
+Omen of Amelioration | BaseItemType=Omen of Amelioration
+Omen of Whittling | BaseItemType=Omen of Whittling | ?2=yes
+Omen of Sinistral Erasure | BaseItemType=Omen of Sinistral Erasure | ?2=yes
+Omen of Dextral Erasure | BaseItemType=Omen of Dextral Erasure | ?2=yes
+Omen of Sinistral Alchemy | BaseItemType=Omen of Sinistral Alchemy | ?2=yes
+Omen of Dextral Alchemy | BaseItemType=Omen of Dextral Alchemy | ?2=yes
+Omen of Sinistral Coronation | BaseItemType=Omen of Sinistral Coronation | ?2=yes
+Omen of Dextral Coronation | BaseItemType=Omen of Dextral Coronation | ?2=yes
+Omen of Corruption | BaseItemType=Omen of Corruption | ?2=yes
+Omen of Greater Exaltation | BaseItemType=Omen of Greater Exaltation | ?2=yes
+Omen of Sinistral Exaltation | BaseItemType=Omen of Sinistral Exaltation | ?2=yes
+Omen of Dextral Exaltation | BaseItemType=Omen of Dextral Exaltation | ?2=yes
+Omen of Greater Annulment | BaseItemType=Omen of Greater Annulment | ?2=yes
+Omen of Sinistral Annulment | BaseItemType=Omen of Sinistral Annulment | ?2=yes
+Omen of Dextral Annulment | BaseItemType=Omen of Dextral Annulment | ?2=yes
+Omen of Answered Prayers | BaseItemType=Omen of Answered Prayers
+Omen of Secret Compartments | BaseItemType=Omen of Secret Compartments
+Omen of the Hunt | BaseItemType=Omen of the Hunt
+Omen of Reinforcements | BaseItemType=Omen of Reinforcements
+Omen of Homogenising Exaltation | BaseItemType=Omen of Homogenising Exaltation | ?2=yes
+Omen of Homogenising Coronation | BaseItemType=Omen of Homogenising Coronation | ?2=yes
+Omen of Gambling | BaseItemType=Omen of Gambling
+Omen of Bartering | BaseItemType=Omen of Bartering
+Omen of the Blessed | BaseItemType=Omen of the Blessed | ?2=yes
+Omen of Chaotic Rarity | BaseItemType=Omen of Chaotic Rarity | ?2=yes
+Omen of Chaotic Quantity | BaseItemType=Omen of Chaotic Quantity | ?2=yes
+Omen of Chaotic Monsters | BaseItemType=Omen of Chaotic Monsters | ?2=yes
+Omen of Chaotic Effectiveness | BaseItemType=Omen of Chaotic Effectiveness | ?2=yes
+Omen of Chance | BaseItemType=Omen of Chance | ?2=yes
+Omen of the Ancients | BaseItemType=Omen of the Ancients | ?2=yes
+Omen of Sanctification | BaseItemType=Omen of Sanctification | ?2=yes
+Omen of Dextral Crystallisation | BaseItemType=Omen of Dextral Crystallisation | ?2=yes
+Omen of Sinistral Crystallisation | BaseItemType=Omen of Sinistral Crystallisation | ?2=yes
+Omen of Catalysing Exaltation | BaseItemType=Omen of Catalysing Exaltation | ?2=yes
+Omen of Abyssal Echoes | BaseItemType=Omen of Abyssal Echoes
+Aldur's Saga | BaseItemType=Aldur's Saga
+Medved's Saga | BaseItemType=Medved's Saga
+Vorana's Saga | BaseItemType=Vorana's Saga
+Uhtred's Saga | BaseItemType=Uhtred's Saga
+Olroth's Saga | BaseItemType=Olroth's Saga

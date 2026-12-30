@@ -1,0 +1,3 @@
+AddedEffectVerisiumCharacterEffect | VisualIdentity=AddedEffectVerisiumCharacterEffect | ShapeshiftForm=Werewolf (Wolf)
+AddedEffectVerisiumCharacterEffect | VisualIdentity=AddedEffectVerisiumCharacterEffect | ShapeshiftForm=Bear (WereBear)
+AddedEffectVerisiumCharacterEffect | VisualIdentity=AddedEffectVerisiumCharacterEffect | ShapeshiftForm=Wyvern

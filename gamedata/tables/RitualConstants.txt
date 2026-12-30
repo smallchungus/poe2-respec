@@ -1,0 +1,11 @@
+ExpectedNumberOfMonsters | Value=40
+SpawnRateExponentVsMonsterCount | Value=0.75
+ShaderMaxPercentageOfKills | Value=90
+MonsterFirstReviveLessXP | Value=40
+MonsterFirstReviveLessIIQ | Value=40
+MonsterFirstReviveLessPoints | Value=0
+MonsterFirstReviveLessBeyondPortalChance | Value=50
+MonsterRepeatReviveLessXP | Value=20
+MonsterRepeatReviveLessIIQ | Value=20
+MonsterRepeatReviveLessPoints | Value=25
+MonsterRepeatReviveLessBeyondPortalChance | Value=50

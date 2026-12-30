@@ -1,0 +1,16 @@
+Bows (Bow) | ItemClass=Bows (Bow) | RangeMax=120 | Name=WeaponClassDisplayNameBow
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | RangeMax=14 | Name=WeaponClassDisplayNameDagger
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | RangeMax=13 | Name=WeaponClassDisplayNameOneHandedAxe
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | RangeMax=13 | Name=WeaponClassDisplayNameOneHandedMace
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | RangeMax=13 | Name=WeaponClassDisplayNameOneHandedSword
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | RangeMax=15 | Name=WeaponClassDisplayNameTwoHandedAxe
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | RangeMax=15 | Name=WeaponClassDisplayNameTwoHandedMace
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | RangeMax=16 | Name=WeaponClassDisplayNameTwoHandedSword
+Claws (Claw) | ItemClass=Claws (Claw) | RangeMax=11 | Name=WeaponClassDisplayNameClaw
+Fishing Rods (FishingRod) | ItemClass=Fishing Rods (FishingRod) | RangeMax=13 | Name=WeaponClassDisplayNameFishingRod
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | RangeMax=14 | Name=WeaponClassDisplayNameWarstaff
+Spears (Spear) | ItemClass=Spears (Spear) | RangeMax=15 | Name=WeaponClassDisplayNameSpear
+Crossbows (Crossbow) | ItemClass=Crossbows (Crossbow) | RangeMax=120 | Name=WeaponClassDisplayNameCrossbow
+Flails (Flail) | ItemClass=Flails (Flail) | RangeMax=13 | Name=WeaponClassDisplayNameFlail
+Talismans (Talisman) | ItemClass=Talismans (Talisman) | RangeMax=12 | Name=WeaponClassDisplayNameTalisman
+Traps (TrapTool) | ItemClass=Traps (TrapTool) | RangeMax=120 | Name=WeaponClassDisplayNameTrap

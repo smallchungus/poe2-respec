@@ -1,0 +1,310 @@
+The Ziggurat Refuge (G_Endgame_Town) | Map=The Ziggurat Refuge (G_Endgame_Town) | Biomes=Swamp + Grass + Forest + Desert
+Blooming Field (MapBloomingField) | Map=Blooming Field (MapBloomingField) | Biomes=Grass + Forest + Island | ?5=25 + 25 + 100
+Savannah (MapSavanna) | Map=Savannah (MapSavanna) | Biomes=Grass + Desert + Island + Breach Stronghold (BreachCity) | ?5=25 + 25 + 100 + 125
+Fortress (MapFortress) | Map=Fortress (MapFortress) | Biomes=Desert + Island + Breach Stronghold (BreachCity) | ?5=100 + 100 + 100
+Penitentiary (MapPenitentiary) | Map=Penitentiary (MapPenitentiary) | Biomes=Ezomyte City (EzomyteCity) + Grass + Island + Breach Stronghold (BreachCity) | ?5=40 + 40 + 100 + 100
+Lost Towers (MapLostTowers) | Map=Lost Towers (MapLostTowers) | Biomes=Forest + Island | ?5=0
+Sandspit (MapSandspit) | Map=Sandspit (MapSandspit) | Biomes=Water + Ocean | AdjacentBiomes=Grass + Forest | ?4=2 | ?5=50 + 100
+Forge (MapForge) | Map=Forge (MapForge) | Biomes=Mountain + Desert | ?5=33 + 33
+Sulphuric Caverns (MapSulphuricCaverns) | Map=Sulphuric Caverns (MapSulphuricCaverns) | Biomes=Swamp + Desert + Island + Breach Stronghold (BreachCity) | ?5=30 + 50 + 100 + 100
+Mire (MapMire) | Map=Mire (MapMire) | Biomes=Forest + Swamp + Island | ?5=30 + 50 + 100
+Woodland (MapWoodland) | Map=Woodland (MapWoodland) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=75 + 100 + 100
+Sump (MapSump) | Map=Sump (MapSump) | Biomes=Swamp + Island + Breach Stronghold (BreachCity) | ?5=100 + 100 + 100
+Willow (MapWillow) | Map=Willow (MapWillow) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=75 + 100 + 125
+Headland (MapHeadland) | Map=Headland (MapHeadland) | Biomes=Faridun City (FaridunCity) + Desert + Mountain + Island + Breach Stronghold (BreachCity) | ?5=15 + 40 + 40 + 100 + 100
+Lofty Summit (MapLoftySummit) | Map=Lofty Summit (MapLoftySummit) | Biomes=Mountain + Island | ?5=60 + 100
+Necropolis (MapNecropolis) | Map=Necropolis (MapNecropolis) | Biomes=Ezomyte City (EzomyteCity) + Forest + Breach Stronghold (BreachCity) | ?5=33 + 60 + 100
+Crypt (MapCrypt) | Map=Crypt (MapCrypt) | Biomes=Grass + Desert | ?5=25 + 25
+Steaming Springs (MapSteamingSprings) | Map=Steaming Springs (MapSteamingSprings) | Biomes=Grass + Forest + Island + Breach Stronghold (BreachCity) | ?5=33 + 33 + 100 + 100
+Seepage (MapSeepage) | Map=Seepage (MapSeepage) | Biomes=Grass + Swamp + Forest | ?5=25 + 25 + 25
+Riverside (MapRiverside) | Map=Riverside (MapRiverside) | Biomes=Forest + Breach Stronghold (BreachCity) | ?5=100 + 100
+Steppe (MapSteppe) | Map=Steppe (MapSteppe) | Biomes=Grass + Island + Breach Stronghold (BreachCity) | ?5=50 + 100 + 125
+Slick (MapSlick) | Map=Slick (MapSlick) | Biomes=Grass + Desert + Breach Stronghold (BreachCity) | ?5=35 + 35 + 100
+Spider Woods (MapSpiderWoods) | Map=Spider Woods (MapSpiderWoods) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=100 + 100 + 100
+Marrow (MapMarrow) | Map=Marrow (MapMarrow) | Biomes=Grass + Desert | ?5=33 + 33
+Vaal City (MapVaalCity) | Map=Vaal City (MapVaalCity) | Biomes=Vaal City (VaalCity) + Swamp | ?5=50 + 80
+Bloodwood (MapBloodwood) | Map=Bloodwood (MapBloodwood) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=100 + 100 + 100
+Cenotes (MapCenotes) | Map=Cenotes (MapCenotes) | Biomes=Mountain + Swamp + Desert + Island | ?5=25 + 25 + 25 + 100
+Hidden Grotto (MapHiddenGrotto) | Map=Hidden Grotto (MapHiddenGrotto) | Biomes=Grass + Swamp + Forest + Island | ?5=25 + 25 + 25 + 100
+Ravine (MapRavine) | Map=Ravine (MapRavine) | Biomes=Mountain + Forest + Island | ?5=25 + 25 + 100
+Alpine Ridge (MapAlpineRidge) | Map=Alpine Ridge (MapAlpineRidge) | Biomes=Ezomyte City (EzomyteCity) + Mountain | ?5=0
+Augury (MapAugury) | Map=Augury (MapAugury) | Biomes=Grass + Swamp + Forest | ?5=25 + 25 + 25
+Bastille (MapBastille) | Map=Bastille (MapBastille) | Biomes=Grass + Forest + Island + Breach Stronghold (BreachCity) | ?5=33 + 33 + 100 + 100
+Creek (MapCreek) | Map=Creek (MapCreek) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=100 + 100 + 100
+Crimson Shores (MapCrimsonShores) | Map=Crimson Shores (MapCrimsonShores) | Biomes=Water + Ocean | AdjacentBiomes=Desert | ?4=2 | ?5=100 + 200
+Decay (MapDecay) | Map=Decay (MapDecay) | Biomes=Grass + Swamp + Forest + Island + Breach Stronghold (BreachCity) | ?5=25 + 25 + 25 + 100 + 100
+Derelict Mansion (MapDerelictMansion) | Map=Derelict Mansion (MapDerelictMansion) | Biomes=Grass + Swamp + Forest | ?5=3 + 3 + 3
+Deserted (MapDeserted) | Map=Deserted (MapDeserted) | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=100 + 100
+Grimhaven (MapGrimhaven) | Map=Grimhaven (MapGrimhaven) | Biomes=Ezomyte City (EzomyteCity) + Grass + Breach Stronghold (BreachCity) | ?5=50 + 50 + 100
+Hive (MapHive) | Map=Hive (MapHive) | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=100 + 100
+Inferno (MapInferno) | Map=Inferno (MapInferno) | Biomes=Forest | ?5=0
+Mineshaft (MapMineshaft) | Map=Mineshaft (MapMineshaft) | Biomes=Faridun City (FaridunCity) + Desert + Mountain + Island | ?5=25 + 25 + 25 + 100
+Oasis (MapOasis) | Map=Oasis (MapOasis) | Biomes=Faridun City (FaridunCity) + Desert + Island | ?5=33 + 80 + 100
+Outlands (MapOutlands) | Map=Outlands (MapOutlands) | Biomes=Faridun City (FaridunCity) | ?5=0
+Rockpools (MapRockpools) | Map=Rockpools (MapRockpools) | Biomes=Water + Ocean + Island | ?5=25 + 50 + 100
+Sinking Spire (MapSwampTower) | Map=Sinking Spire (MapSwampTower) | Biomes=Vaal City (VaalCity) + Swamp | ?5=0
+The Iron Citadel (MapUberBoss_IronCitadel) | Map=The Iron Citadel (MapUberBoss_IronCitadel) | Biomes=Ezomyte City (EzomyteCity) | ?5=0
+The Stone Citadel (MapUberBoss_StoneCitadel) | Map=The Stone Citadel (MapUberBoss_StoneCitadel) | Biomes=Vaal City (VaalCity) | ?5=0
+The Copper Citadel (MapUberBoss_CopperCitadel) | Map=The Copper Citadel (MapUberBoss_CopperCitadel) | Biomes=Faridun City (FaridunCity) | ?5=0
+Castaway (MapUniqueCastaway) | Map=Castaway (MapUniqueCastaway) | Biomes=Water + Ocean | AdjacentBiomes=Mountain | ?4=2 | ?5=12 + 20
+Untainted Paradise (MapUniqueUntaintedParadise) | Map=Untainted Paradise (MapUniqueUntaintedParadise) | Biomes=Water + Ocean | AdjacentBiomes=Grass + Desert | ?4=2 | ?5=12 + 20
+Vaults of Kamasa (MapUniqueVault) | Map=Vaults of Kamasa (MapUniqueVault) | Biomes=Vaal City (VaalCity) | ?5=5
+Merchant's Campsite (MapUniqueMerchant01_Chimeral) | Map=Merchant's Campsite (MapUniqueMerchant01_Chimeral) | Biomes=Forest + Swamp | ?5=0
+Jado's Campsite (MapUniqueMerchant01_Oasis) | Map=Jado's Campsite (MapUniqueMerchant01_Oasis) | Biomes=Desert | ?5=0
+Merchant's Campsite (MapUniqueMerchant01_Sandswept) | Map=Merchant's Campsite (MapUniqueMerchant01_Sandswept) | Biomes=Swamp | ?5=0
+Merchant's Campsite (MapUniqueMerchant02_Crimson) | Map=Merchant's Campsite (MapUniqueMerchant02_Crimson) | Biomes=Desert | ?5=0
+Merchant's Campsite (MapUniqueMerchant02_Farmland) | Map=Merchant's Campsite (MapUniqueMerchant02_Farmland) | Biomes=Grass | ?5=0
+Hilda's Campsite (Map_HildaCampsite) | Map=Hilda's Campsite (Map_HildaCampsite) | Biomes=Forest + Swamp | ?5=0
+Moment of Zen (MapUniqueMerchant03_Beach) | Map=Moment of Zen (MapUniqueMerchant03_Beach) | Biomes=Island | ?4=2 | ?5=0
+Moment of Zen (MapUniqueMerchant03_Raft) | Map=Moment of Zen (MapUniqueMerchant03_Raft) | Biomes=Water + Ocean | ?4=2 | ?5=12 + 20
+Moment of Zen (MapUniqueMerchant03_Tropical) | Map=Moment of Zen (MapUniqueMerchant03_Tropical) | Biomes=Forest + Swamp | ?5=0
+Vaal Village (MapVaalVillage) | Map=Vaal Village (MapVaalVillage) | Biomes=Vaal City (VaalCity) + Swamp | ?5=0
+Rustbowl (MapRustbowl) | Map=Rustbowl (MapRustbowl) | Biomes=Desert + Island + Breach Stronghold (BreachCity) | ?5=80 + 100 + 125
+Backwash (MapBackwash) | Map=Backwash (MapBackwash) | Biomes=Forest + Swamp + Island + Breach Stronghold (BreachCity) | ?5=33 + 33 + 100 + 100
+Burial Bog (MapBurialBog) | Map=Burial Bog (MapBurialBog) | Biomes=Swamp + Breach Stronghold (BreachCity) | ?5=90 + 100
+Wetlands (MapWetlands) | Map=Wetlands (MapWetlands) | Biomes=Swamp + Island + Breach Stronghold (BreachCity) | ?5=100 + 100 + 100
+Felled Hideout (MapHideoutFelled_Claimable) | Map=Felled Hideout (MapHideoutFelled_Claimable) | Biomes=Forest + Island | ?5=5 + 5
+Limestone Hideout (MapHideoutLimestone_Claimable) | Map=Limestone Hideout (MapHideoutLimestone_Claimable) | Biomes=Water + Ocean | AdjacentBiomes=Grass + Forest + Mountain + Desert | ?4=2 | ?5=5 + 10
+Shrine Hideout (MapHideoutShrine_Claimable) | Map=Shrine Hideout (MapHideoutShrine_Claimable) | Biomes=Desert | ?5=10
+Canal Hideout (MapHideoutCanal_Claimable) | Map=Canal Hideout (MapHideoutCanal_Claimable) | Biomes=Grass | ?5=10
+Sun Temple (MapSunTemple) | Map=Sun Temple (MapSunTemple) | Biomes=Vaal City (VaalCity) + Swamp | ?5=50 + 60
+Channel (MapChannel) | Map=Channel (MapChannel) | Biomes=Faridun City (FaridunCity) + Desert | ?5=50 + 80
+Molten Vault (MapVaalFoundry) | Map=Molten Vault (MapVaalFoundry) | Biomes=Vaal City (VaalCity) + Mountain + Desert | ?5=0
+The Assembly (MapVaalFactory) | Map=The Assembly (MapVaalFactory) | Biomes=Vaal City (VaalCity) + Grass + Breach Stronghold (BreachCity) | ?5=50 + 50 + 125
+Mesa (MapMesa) | Map=Mesa (MapMesa) | Biomes=Faridun City (FaridunCity) + Desert | ?5=0
+Bluff (MapBluff) | Map=Bluff (MapBluff) | Biomes=Grass + Island | ?5=0
+The Viridian Wildwood (MapUniqueWildwood) | Map=The Viridian Wildwood (MapUniqueWildwood) | Biomes=Forest + Swamp + Island | ?5=12 + 12 + 12
+The Silent Cave (MapUniqueSelenite) | Map=The Silent Cave (MapUniqueSelenite) | Biomes=Mountain + Desert + Island | ?5=6 + 6 + 6
+The Ezomyte Megaliths (MapUniqueMegalith) | Map=The Ezomyte Megaliths (MapUniqueMegalith) | Biomes=Grass + Forest + Island | ?5=8 + 8 + 8
+Azmerian Ranges (MapAzmerianRanges) | Map=Azmerian Ranges (MapAzmerianRanges) | Biomes=Mountain + Forest | AdjacentBiomes=Mountain | ?4=2 | ?5=33
+The Fractured Lake (MapUniqueLake) | Map=The Fractured Lake (MapUniqueLake) | Biomes=Water + Ocean | AdjacentBiomes=Grass + Forest + Mountain + Desert | ?4=2 | ?5=12 + 20
+Frozen Falls (MapFrozenFalls) | Map=Frozen Falls (MapFrozenFalls) | Biomes=Mountain + Island | ?5=50 + 100
+Trenches (MapTrenches) | Map=Trenches (MapTrenches) | Biomes=Forest + Swamp + Island | ?5=40 + 25 + 100
+Farmlands Hideout (MapHideoutFarmlands_Claimable) | Map=Farmlands Hideout (MapHideoutFarmlands_Claimable) | Biomes=Grass | ?5=0
+Prison Hideout (MapHideoutPrison_Claimable) | Map=Prison Hideout (MapHideoutPrison_Claimable) | Biomes=Swamp | ?5=0
+The Jade Isles (MapUberBoss_JadeCitadel) | Map=The Jade Isles (MapUberBoss_JadeCitadel) | Biomes=Water + Ocean | ?5=25
+Sacred Reservoir (MapCavernCity) | Map=Sacred Reservoir (MapCavernCity) | Biomes=Desert | ?5=10
+Confluence (MapSevenWaters) | Map=Confluence (MapSevenWaters) | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=80 + 125
+Overgrown (MapOvergrown) | Map=Overgrown (MapOvergrown) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=80 + 100 + 100
+Stronghold (MapStronghold) | Map=Stronghold (MapStronghold) | Biomes=Water + Ocean | ?5=20 + 40
+Rupture (MapRupture) | Map=Rupture (MapRupture) | Biomes=Swamp + Island + Breach Stronghold (BreachCity) | ?5=100 + 50 + 100
+Spring (MapSpring_) | Map=Spring (MapSpring_) | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=80 + 100
+Wayward Isle (MapWaywardIsle) | Map=Wayward Isle (MapWaywardIsle) | Biomes=Water + Ocean | ?5=25 + 50
+Epitaph (MapEpitaph) | Map=Epitaph (MapEpitaph) | Biomes=Mountain + Grass + Forest | ?5=20 + 20 + 20
+Cliffside (MapCliffside) | Map=Cliffside (MapCliffside) | Biomes=Water + Ocean + Island | AdjacentBiomes=Grass + Forest + Mountain | ?4=2 | ?5=33 + 66 + 100
+Sinkhole (MapSinkhole) | Map=Sinkhole (MapSinkhole) | Biomes=Water + Ocean | ?5=25 + 50
+Caldera (MapCaldera) | Map=Caldera (MapCaldera) | Biomes=Water + Ocean + Island | ?5=25 + 50 + 100
+Flotsam (MapFlotsam) | Map=Flotsam (MapFlotsam) | Biomes=Grass + Forest + Water + Ocean + Island + Breach Stronghold (BreachCity) | AdjacentBiomes=Water + Ocean | ?4=2 | ?5=20 + 20 + 20 + 40 + 100 + 100
+Hive Fortress (ChayulaLeague_Tower) | Map=Hive Fortress (ChayulaLeague_Tower) | Biomes=Breach Stronghold (BreachCity) | ?5=0
+Hive Colony (ChayulaLeague_TowerBoss) | Map=Hive Colony (ChayulaLeague_TowerBoss) | Biomes=Breach Stronghold (BreachCity) | ?5=0
+Western Gateway (MapUniqueReactor_01) | Map=Western Gateway (MapUniqueReactor_01) | ?5=0
+Ancient Gateway (MapUniqueReactor_02) | Map=Ancient Gateway (MapUniqueReactor_02) | ?5=0
+Eastern Gateway (MapUniqueReactor_03) | Map=Eastern Gateway (MapUniqueReactor_03) | ?5=0
+The Origin Tower (MapUberBoss_Divinity) | Map=The Origin Tower (MapUberBoss_Divinity) | ?5=0
+The Patriarch Halls (MapMothersoul_Male) | Map=The Patriarch Halls (MapMothersoul_Male) | Biomes=Desert + Forest + Swamp + Grass | ?5=0
+The Matriarch Halls (MapMothersoul_Female) | Map=The Matriarch Halls (MapMothersoul_Female) | Biomes=Desert + Forest + Swamp + Grass | ?5=0
+The Burning Monolith (MapUberBoss_Monolith) | Map=The Burning Monolith (MapUberBoss_Monolith) | ?5=0
+Western Enigma Chamber (MapUberBoss_IronCitadel_Quest) | Map=Western Enigma Chamber (MapUberBoss_IronCitadel_Quest) | Biomes=Ezomyte City (EzomyteCity) | ?5=0
+Eastern Enigma Chamber (MapUberBoss_StoneCitadel_Quest) | Map=Eastern Enigma Chamber (MapUberBoss_StoneCitadel_Quest) | Biomes=Faridun City (FaridunCity) | ?5=0
+Snowfall (MapSnowfall) | Map=Snowfall (MapSnowfall) | Biomes=Mountain + Island | ?5=25 + 25 + 100
+Greenhouse (MapGreenhouse) | Map=Greenhouse (MapGreenhouse) | Biomes=Forest + Swamp | ?5=50 + 50
+Chasm (MapChasm) | Map=Chasm (MapChasm) | Biomes=Mountain + Water + Ocean + Island | ?5=0
+Pit (MapPit) | Map=Pit (MapPit) | Biomes=Mountain + Desert + Island + Breach Stronghold (BreachCity) + Faridun City (FaridunCity) | ?5=33 + 33 + 100 + 100 + 33
+Port (MapPort) | Map=Port (MapPort) | Biomes=Water + Grass + Ocean + Island | AdjacentBiomes=Water + Ocean | ?4=2 | ?5=20 + 20 + 20 + 40 + 100
+Arid Plains (MapAridPlains) | Map=Arid Plains (MapAridPlains) | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=100 + 100
+Bazaar (MapBazaar) | Map=Bazaar (MapBazaar) | Biomes=Vaal City (VaalCity) | ?5=25 + 25 + 25
+Sinter Rift (MapSinterRift) | Map=Sinter Rift (MapSinterRift) | Biomes=Mountain + Desert + Island + Breach Stronghold (BreachCity) | ?5=33 + 33 + 100 + 100
+Reservoir (MapReservoir) | Map=Reservoir (MapReservoir) | Biomes=Swamp + Forest + Island | ?5=80 + 100
+Slash (MapSlash) | Map=Slash (MapSlash) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=80 + 100 + 100
+Plantation (MapPlantation) | Map=Plantation (MapPlantation) | Biomes=Grass + Island + Breach Stronghold (BreachCity) | ?5=50 + 100 + 100
+Orbala's Crossing (MapOrbalasCrossing) | Map=Orbala's Crossing (MapOrbalasCrossing) | Biomes=Mountain + Desert | ?5=0
+The Monument (MapMonument) | Map=The Monument (MapMonument) | Biomes=Grass + Swamp + Island | ?5=0
+Sanctuary (MapSanctuary) | Map=Sanctuary (MapSanctuary) | Biomes=Desert + Island | ?5=100 + 100
+Swarm (MapSwarm) | Map=Swarm (MapSwarm) | Biomes=Grass + Desert | ?5=0
+Deforestation (MapDeforestation) | Map=Deforestation (MapDeforestation) | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=80 + 100 + 125
+Forge (MapPrecipice) | Map=Forge (MapPrecipice) | Biomes=Mountain + Grass + Forest + Island | AdjacentBiomes=Mountain | ?4=2 | ?5=0
+Simulacrum of Delusion (Delirium_Act1Town) | Map=Simulacrum of Delusion (Delirium_Act1Town) | Biomes=Swamp + Grass + Forest + Desert | ?5=0
+Barren Atoll (ExpeditionLogBook_Atoll) | Map=Barren Atoll (ExpeditionLogBook_Atoll) | Biomes=Ocean | ?5=28
+Simulacrum of Delusion (Delirium_Act1Town_Quest) | Map=Simulacrum of Delusion (Delirium_Act1Town_Quest) | Biomes=Swamp + Grass + Forest + Desert | ?5=0
+The Fallen Star (EndgameDoodad_MeteorCrater) | Map=The Fallen Star (EndgameDoodad_MeteorCrater) | ?5=0
+Ruins of Kingsmarch (MapUberBoss_FallenStar) | Map=Ruins of Kingsmarch (MapUberBoss_FallenStar) | ?5=0
+Monastery of the Keepers (ChayulaLeague) | Map=Monastery of the Keepers (ChayulaLeague) | ?5=0
+The Chained Beast (EndgameDoodad_BeastGroundZero) | Map=The Chained Beast (EndgameDoodad_BeastGroundZero) | ?5=0
+Caer Tarth (MapUberBoss_Ritual) | Map=Caer Tarth (MapUberBoss_Ritual) | ?5=0
+The Withered Willow (MapUberBoss_Delirium) | Map=The Withered Willow (MapUberBoss_Delirium) | ?5=0
+The Well of Souls (Abyss_Pinnacle) | Map=The Well of Souls (Abyss_Pinnacle) | ?5=0
+Vaal Ruins (IncursionHubEndgame) | Map=Vaal Ruins (IncursionHubEndgame) | ?5=0
+Sprawling Jungle (ExpeditionSubArea_MedvedBoss) | Map=Sprawling Jungle (ExpeditionSubArea_MedvedBoss) | Biomes=Ocean | ?5=12
+Mournful Cliffside (ExpeditionSubArea_VoranaBoss) | Map=Mournful Cliffside (ExpeditionSubArea_VoranaBoss) | Biomes=Ocean | ?5=12
+Secluded Temple (ExpeditionSubArea_UhtredBoss) | Map=Secluded Temple (ExpeditionSubArea_UhtredBoss) | Biomes=Ocean | ?5=12
+Obscure Island (ExpeditionSubArea_OlrothBoss) | Map=Obscure Island (ExpeditionSubArea_OlrothBoss) | Biomes=Ocean | ?5=8
+Precursor Tower (MapPrecursorTowerDesert) | Map=Precursor Tower (MapPrecursorTowerDesert) | Biomes=Desert | ?5=0
+Precursor Tower (MapPrecursorTowerForest) | Map=Precursor Tower (MapPrecursorTowerForest) | Biomes=Forest | ?5=0
+Precursor Tower (MapPrecursorTowerGrass) | Map=Precursor Tower (MapPrecursorTowerGrass) | Biomes=Grass | ?5=0
+Precursor Tower (MapPrecursorTowerMountain) | Map=Precursor Tower (MapPrecursorTowerMountain) | Biomes=Mountain | ?5=0
+Precursor Tower (MapPrecursorTowerSwamp) | Map=Precursor Tower (MapPrecursorTowerSwamp) | Biomes=Swamp | ?5=0
+Stagnant Basin (ExpeditionLogBook_Basin) | Map=Stagnant Basin (ExpeditionLogBook_Basin) | Biomes=Ocean | ?5=28
+Exhumed Ruins (ExpeditionLogBook_Digsite) | Map=Exhumed Ruins (ExpeditionLogBook_Digsite) | Biomes=Ocean | ?5=18
+Sloughed Gully (ExpeditionLogBook_Gully) | Map=Sloughed Gully (ExpeditionLogBook_Gully) | Biomes=Ocean | ?5=28
+Moor of Fallen Skies (ExpeditionLogBook_Heath) | Map=Moor of Fallen Skies (ExpeditionLogBook_Heath) | Biomes=Ocean | ?5=4
+Moor of Fallen Skies (ExpeditionLogBook_Heath) | Map=Moor of Fallen Skies (ExpeditionLogBook_Heath) | ?1=1 | Biomes=Ocean | ?5=2
+Craggy Peninsula (ExpeditionLogBook_Peninsula) | Map=Craggy Peninsula (ExpeditionLogBook_Peninsula) | Biomes=Ocean | ?5=28
+Grazed Prairie (ExpeditionLogBook_Prairie) | Map=Grazed Prairie (ExpeditionLogBook_Prairie) | Biomes=Ocean | ?5=28
+Bleached Shoals (ExpeditionLogBook_Reef) | Map=Bleached Shoals (ExpeditionLogBook_Reef) | Biomes=Ocean | ?5=28
+Lush Isle (ExpeditionLogBook_Tropical) | Map=Lush Isle (ExpeditionLogBook_Tropical) | Biomes=Ocean | ?5=28
+Frigid Bluffs (ExpeditionLogBook_Tundra) | Map=Frigid Bluffs (ExpeditionLogBook_Tundra) | Biomes=Ocean | ?5=28
+Scorched Cay (ExpeditionLogBook_Wastes) | Map=Scorched Cay (ExpeditionLogBook_Wastes) | Biomes=Ocean | ?5=28
+Digsite (MapExcavation) | Map=Digsite (MapExcavation) | Biomes=Grass + Desert + Island + Breach Stronghold (BreachCity) | ?5=25 + 25 + 100 + 125
+Ice Cave (MapIceCave) | Map=Ice Cave (MapIceCave) | Biomes=Mountain + Island | ?5=50 + 100
+Razed Fields (MapRazedFields) | Map=Razed Fields (MapRazedFields) | Biomes=Grass + Island | ?5=30 + 100
+Rugosa (MapRugosa) | Map=Rugosa (MapRugosa) | Biomes=Water + Ocean | ?5=30 + 60
+Riverhold (MapRiverhold) | Map=Riverhold (MapRiverhold) | Biomes=Grass + Forest | ?5=33 + 33 + 33
+Mortuary (MapMortuary) | Map=Mortuary (MapMortuary) | Biomes=Grass + Swamp | ?5=0
+Precursor Tower (MapUniqueInitialTower) | Map=Precursor Tower (MapUniqueInitialTower) | ?5=0
+Sealed Vault (MapVaalVault) | Map=Sealed Vault (MapVaalVault) | Biomes=Mountain | ?5=3
+Ornate Chambers (MapOrnateChambers) | Map=Ornate Chambers (MapOrnateChambers) | Biomes=Mountain + Desert | ?5=33 + 100
+Canyon (MapCanyon) | Map=Canyon (MapCanyon) | Biomes=Mountain + Desert + Breach Stronghold (BreachCity) | AdjacentBiomes=Desert | ?5=33 + 100 + 100
+Blooming Field (MapBloomingField) | Map=Blooming Field (MapBloomingField) | ?1=1 | Biomes=Grass + Forest + Island | ?5=24 + 40 + 75
+Savannah (MapSavanna) | Map=Savannah (MapSavanna) | ?1=1 | Biomes=Grass + Desert + Island + Breach Stronghold (BreachCity) | ?5=22 + 44 + 70 + 70
+Fortress (MapFortress) | Map=Fortress (MapFortress) | ?1=1 | Biomes=Desert + Island + Breach Stronghold (BreachCity) | ?5=62 + 100 + 100
+Penitentiary (MapPenitentiary) | Map=Penitentiary (MapPenitentiary) | ?1=1 | Biomes=Ezomyte City (EzomyteCity) + Grass + Island + Breach Stronghold (BreachCity) | ?5=25 + 20 + 65 + 65
+Sandspit (MapSandspit) | Map=Sandspit (MapSandspit) | ?1=1 | Biomes=Water + Ocean | AdjacentBiomes=Grass + Forest | ?4=2 | ?5=34 + 66
+Forge (MapForge) | Map=Forge (MapForge) | ?1=1 | Biomes=Mountain + Desert | ?5=35 + 62
+Sulphuric Caverns (MapSulphuricCaverns) | Map=Sulphuric Caverns (MapSulphuricCaverns) | ?1=1 | Biomes=Swamp + Desert + Island + Breach Stronghold (BreachCity) | ?5=55 + 62 + 100 + 100
+Mire (MapMire) | Map=Mire (MapMire) | ?1=1 | Biomes=Forest + Swamp + Island | ?5=54 + 55 + 100
+Woodland (MapWoodland) | Map=Woodland (MapWoodland) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 100
+Sump (MapSump) | Map=Sump (MapSump) | ?1=1 | Biomes=Swamp + Island + Breach Stronghold (BreachCity) | ?5=55 + 100 + 100
+Willow (MapWillow) | Map=Willow (MapWillow) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 125
+Headland (MapHeadland) | Map=Headland (MapHeadland) | ?1=1 | Biomes=Faridun City (FaridunCity) + Desert + Mountain + Island + Breach Stronghold (BreachCity) | ?5=11 + 45 + 25 + 70 + 70
+Lofty Summit (MapLoftySummit) | Map=Lofty Summit (MapLoftySummit) | ?1=1 | Biomes=Mountain + Island | ?5=35 + 100
+Necropolis (MapNecropolis) | Map=Necropolis (MapNecropolis) | ?1=1 | Biomes=Ezomyte City (EzomyteCity) + Forest + Breach Stronghold (BreachCity) | ?5=33 + 54 + 100
+Crypt (MapCrypt) | Map=Crypt (MapCrypt) | ?1=1 | Biomes=Grass + Desert | ?5=17 + 35
+Steaming Springs (MapSteamingSprings) | Map=Steaming Springs (MapSteamingSprings) | ?1=1 | Biomes=Grass + Forest + Island + Breach Stronghold (BreachCity) | ?5=23 + 40 + 75 + 75
+Seepage (MapSeepage) | Map=Seepage (MapSeepage) | ?1=1 | Biomes=Grass + Swamp + Forest | ?5=15 + 30 + 30
+Riverside (MapRiverside) | Map=Riverside (MapRiverside) | ?1=1 | Biomes=Forest + Breach Stronghold (BreachCity) | ?5=54 + 100
+Steppe (MapSteppe) | Map=Steppe (MapSteppe) | ?1=1 | Biomes=Grass + Island + Breach Stronghold (BreachCity) | ?5=32 + 100 + 125
+Slick (MapSlick) | Map=Slick (MapSlick) | ?1=1 | Biomes=Grass + Desert + Breach Stronghold (BreachCity) | ?5=20 + 44 + 65
+Spider Woods (MapSpiderWoods) | Map=Spider Woods (MapSpiderWoods) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 100
+Marrow (MapMarrow) | Map=Marrow (MapMarrow) | ?1=1 | Biomes=Grass + Desert | ?5=18 + 40
+Vaal City (MapVaalCity) | Map=Vaal City (MapVaalCity) | ?1=1 | Biomes=Vaal City (VaalCity) + Swamp | ?5=50 + 55
+Bloodwood (MapBloodwood) | Map=Bloodwood (MapBloodwood) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 100
+Cenotes (MapCenotes) | Map=Cenotes (MapCenotes) | ?1=1 | Biomes=Mountain + Swamp + Desert + Island | ?5=25 + 45 + 42 + 80
+Hidden Grotto (MapHiddenGrotto) | Map=Hidden Grotto (MapHiddenGrotto) | ?1=1 | Biomes=Grass + Swamp + Forest + Island | ?5=18 + 30 + 30 + 54
+Ravine (MapRavine) | Map=Ravine (MapRavine) | ?1=1 | Biomes=Mountain + Forest + Island | ?5=35 + 54 + 100
+Augury (MapAugury) | Map=Augury (MapAugury) | ?1=1 | Biomes=Grass + Swamp + Forest | ?5=18 + 18 + 30
+Bastille (MapBastille) | Map=Bastille (MapBastille) | ?1=1 | Biomes=Grass + Forest + Island + Breach Stronghold (BreachCity) | ?5=23 + 40 + 75 + 75
+Creek (MapCreek) | Map=Creek (MapCreek) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 100
+Crimson Shores (MapCrimsonShores) | Map=Crimson Shores (MapCrimsonShores) | ?1=1 | Biomes=Water + Ocean | AdjacentBiomes=Desert | ?4=2 | ?5=34 + 66
+Decay (MapDecay) | Map=Decay (MapDecay) | ?1=1 | Biomes=Grass + Swamp + Forest + Island + Breach Stronghold (BreachCity) | ?5=12 + 25 + 25 + 55 + 55
+Deserted (MapDeserted) | Map=Deserted (MapDeserted) | ?1=1 | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=62 + 100
+Grimhaven (MapGrimhaven) | Map=Grimhaven (MapGrimhaven) | ?1=1 | Biomes=Ezomyte City (EzomyteCity) + Grass + Breach Stronghold (BreachCity) | ?5=28 + 14 + 57
+Hive (MapHive) | Map=Hive (MapHive) | ?1=1 | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=62 + 100
+Mineshaft (MapMineshaft) | Map=Mineshaft (MapMineshaft) | ?1=1 | Biomes=Faridun City (FaridunCity) + Desert + Mountain + Island | ?5=25 + 45 + 24 + 75
+Oasis (MapOasis) | Map=Oasis (MapOasis) | ?1=1 | Biomes=Faridun City (FaridunCity) + Desert + Island | ?5=33 + 62 + 100
+Rockpools (MapRockpools) | Map=Rockpools (MapRockpools) | ?1=1 | Biomes=Water + Ocean + Island | ?5=34 + 66 + 100
+Rustbowl (MapRustbowl) | Map=Rustbowl (MapRustbowl) | ?1=1 | Biomes=Desert + Island + Breach Stronghold (BreachCity) | ?5=62 + 100 + 125
+Backwash (MapBackwash) | Map=Backwash (MapBackwash) | ?1=1 | Biomes=Forest + Swamp + Island + Breach Stronghold (BreachCity) | ?5=54 + 55 + 100 + 100
+Burial Bog (MapBurialBog) | Map=Burial Bog (MapBurialBog) | ?1=1 | Biomes=Swamp + Breach Stronghold (BreachCity) | ?5=55 + 100
+Wetlands (MapWetlands) | Map=Wetlands (MapWetlands) | ?1=1 | Biomes=Swamp + Island + Breach Stronghold (BreachCity) | ?5=55 + 100 + 100
+Sun Temple (MapSunTemple) | Map=Sun Temple (MapSunTemple) | ?1=1 | Biomes=Vaal City (VaalCity) + Swamp | ?5=50 + 55
+Channel (MapChannel) | Map=Channel (MapChannel) | ?1=1 | Biomes=Faridun City (FaridunCity) + Desert | ?5=50 + 62
+The Assembly (MapVaalFactory) | Map=The Assembly (MapVaalFactory) | ?1=1 | Biomes=Vaal City (VaalCity) + Grass + Breach Stronghold (BreachCity) | ?5=20 + 12 + 50
+Frozen Falls (MapFrozenFalls) | Map=Frozen Falls (MapFrozenFalls) | ?1=1 | Biomes=Mountain + Island | ?5=35 + 100
+Trenches (MapTrenches) | Map=Trenches (MapTrenches) | ?1=1 | Biomes=Forest + Swamp + Island | ?5=54 + 55 + 100
+Confluence (MapSevenWaters) | Map=Confluence (MapSevenWaters) | ?1=1 | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=62 + 125
+Overgrown (MapOvergrown) | Map=Overgrown (MapOvergrown) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 100
+Stronghold (MapStronghold) | Map=Stronghold (MapStronghold) | ?1=1 | Biomes=Water + Ocean | ?5=34 + 66
+Rupture (MapRupture) | Map=Rupture (MapRupture) | ?1=1 | Biomes=Swamp + Island + Breach Stronghold (BreachCity) | ?5=55 + 50 + 100
+Spring (MapSpring_) | Map=Spring (MapSpring_) | ?1=1 | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=62 + 100
+Wayward Isle (MapWaywardIsle) | Map=Wayward Isle (MapWaywardIsle) | ?1=1 | Biomes=Water + Ocean | ?5=34 + 66
+Epitaph (MapEpitaph) | Map=Epitaph (MapEpitaph) | ?1=1 | Biomes=Mountain + Grass + Forest | ?5=20 + 18 + 28
+Cliffside (MapCliffside) | Map=Cliffside (MapCliffside) | ?1=1 | Biomes=Water + Ocean + Island | AdjacentBiomes=Grass + Forest + Mountain | ?4=2 | ?5=34 + 66 + 100
+Sinkhole (MapSinkhole) | Map=Sinkhole (MapSinkhole) | ?1=1 | Biomes=Water + Ocean | ?5=34 + 66
+Caldera (MapCaldera) | Map=Caldera (MapCaldera) | ?1=1 | Biomes=Water + Ocean + Island | ?5=34 + 66 + 100
+Flotsam (MapFlotsam) | Map=Flotsam (MapFlotsam) | ?1=1 | Biomes=Grass + Forest + Water + Ocean + Island + Breach Stronghold (BreachCity) | AdjacentBiomes=Water + Ocean | ?4=2 | ?5=24 + 40 + 24 + 66 + 100 + 75
+Snowfall (MapSnowfall) | Map=Snowfall (MapSnowfall) | ?1=1 | Biomes=Mountain + Island | ?5=35 + 25 + 100
+Greenhouse (MapGreenhouse) | Map=Greenhouse (MapGreenhouse) | ?1=1 | Biomes=Forest + Swamp | ?5=54 + 55
+Pit (MapPit) | Map=Pit (MapPit) | ?1=1 | Biomes=Mountain + Desert + Island + Breach Stronghold (BreachCity) + Faridun City (FaridunCity) | ?5=23 + 42 + 75 + 75 + 33
+Port (MapPort) | Map=Port (MapPort) | ?1=1 | Biomes=Water + Grass + Ocean + Island | AdjacentBiomes=Water + Ocean | ?4=2 | ?5=34 + 32 + 66 + 40 + 100
+Arid Plains (MapAridPlains) | Map=Arid Plains (MapAridPlains) | ?1=1 | Biomes=Desert + Breach Stronghold (BreachCity) | ?5=62 + 100
+Bazaar (MapBazaar) | Map=Bazaar (MapBazaar) | ?1=1 | Biomes=Vaal City (VaalCity) | ?5=25 + 25 + 25
+Sinter Rift (MapSinterRift) | Map=Sinter Rift (MapSinterRift) | ?1=1 | Biomes=Mountain + Desert + Island + Breach Stronghold (BreachCity) | ?5=35 + 62 + 100 + 100
+Reservoir (MapReservoir) | Map=Reservoir (MapReservoir) | ?1=1 | Biomes=Swamp + Forest + Island | ?5=55 + 54 + 0
+Slash (MapSlash) | Map=Slash (MapSlash) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 100
+Plantation (MapPlantation) | Map=Plantation (MapPlantation) | ?1=1 | Biomes=Grass + Island + Breach Stronghold (BreachCity) | ?5=32 + 100 + 100
+Sanctuary (MapSanctuary) | Map=Sanctuary (MapSanctuary) | ?1=1 | Biomes=Desert + Island | ?5=62 + 100
+Deforestation (MapDeforestation) | Map=Deforestation (MapDeforestation) | ?1=1 | Biomes=Forest + Island + Breach Stronghold (BreachCity) | ?5=54 + 100 + 125
+Digsite (MapExcavation) | Map=Digsite (MapExcavation) | ?1=1 | Biomes=Grass + Desert + Island + Breach Stronghold (BreachCity) | ?5=18 + 46 + 75 + 100
+Ice Cave (MapIceCave) | Map=Ice Cave (MapIceCave) | ?1=1 | Biomes=Mountain + Island | ?5=35 + 100
+Razed Fields (MapRazedFields) | Map=Razed Fields (MapRazedFields) | ?1=1 | Biomes=Grass + Island | ?5=32 + 100
+Rugosa (MapRugosa) | Map=Rugosa (MapRugosa) | ?1=1 | Biomes=Water + Ocean | ?5=34 + 66
+Riverhold (MapRiverhold) | Map=Riverhold (MapRiverhold) | ?1=1 | Biomes=Grass + Forest | ?5=21 + 35
+Ornate Chambers (MapOrnateChambers) | Map=Ornate Chambers (MapOrnateChambers) | ?1=1 | Biomes=Mountain + Desert | ?5=35 + 62
+Canyon (MapCanyon) | Map=Canyon (MapCanyon) | ?1=1 | Biomes=Mountain + Desert + Breach Stronghold (BreachCity) | AdjacentBiomes=Desert | ?5=35 + 62 + 100
+Hive Fortress (ChayulaLeague_Tower) | Map=Hive Fortress (ChayulaLeague_Tower) | ?1=3 | Biomes=Breach Stronghold (BreachCity) | ?5=100
+The Viridian Wildwood (MapUniqueWildwood) | Map=The Viridian Wildwood (MapUniqueWildwood) | ?1=4
+Player Hideout (PlayerAtlasHideout) | Map=Player Hideout (PlayerAtlasHideout) | ?1=5 | Biomes=Grass + Forest + Swamp + Desert + Mountain | ?5=0
+Vulnerable Colony (Conquerors_Village_Defence_Endgame) | Map=Vulnerable Colony (Conquerors_Village_Defence_Endgame) | ?1=6 | Biomes=Forest (EzomyteCastle) + Forest | ?5=100 + 10
+Defiled Village (Conquerors_Village_Offense_Endgame) | Map=Defiled Village (Conquerors_Village_Offense_Endgame) | ?1=6 | Biomes=Forest (EzomyteCastle) + Forest | ?5=100 + 10
+Noble Necropolis (Conquerors_NobleCemetery_Endgame) | Map=Noble Necropolis (Conquerors_NobleCemetery_Endgame) | ?1=6 | Biomes=Forest (EzomyteCastle) + Forest | ?5=100 + 10
+Fortified Penitentiary (Conquerors_Prison_Endgame) | Map=Fortified Penitentiary (Conquerors_Prison_Endgame) | ?1=6 | Biomes=Forest (EzomyteCastle) + Forest | ?5=100 + 10
+Hostage Encampment (Conquerors_ForestCamp_Endgame) | Map=Hostage Encampment (Conquerors_ForestCamp_Endgame) | ?1=6 | Biomes=Forest (EzomyteCastle) + Forest | ?5=100 + 10
+Outlaw Convoy (Conquerors_Caravan_Endgame) | Map=Outlaw Convoy (Conquerors_Caravan_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert | ?5=100 + 10
+Desert Forum (Conquerors_WaterTemple_Endgame) | Map=Desert Forum (Conquerors_WaterTemple_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert | ?5=100 + 10
+Dried Cistern (Conquerors_FaridunQimah_Endgame) | Map=Dried Cistern (Conquerors_FaridunQimah_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert | ?5=100 + 10
+Serpent Territory (Conquerors_SerpentClan_Endgame) | Map=Serpent Territory (Conquerors_SerpentClan_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert | ?5=100 + 10
+Impenetrable Fortress (Conquerors_FaridunGates_Endgame) | Map=Impenetrable Fortress (Conquerors_FaridunGates_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert | ?5=100 + 10
+Merciless Tribe (Conquerors_Carver_Endgame) | Map=Merciless Tribe (Conquerors_Carver_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Forest + Swamp | ?5=100 + 100 + 10 + 10 + 10
+Barren Marsh (Conquerors_Ziggurat_Endgame) | Map=Barren Marsh (Conquerors_Ziggurat_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Forest + Swamp | ?5=100 + 100 + 10 + 10 + 10
+Ominous Altar (Conquerors_Picts_Ritual_Endgame) | Map=Ominous Altar (Conquerors_Picts_Ritual_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Forest + Swamp | ?5=100 + 100 + 10 + 10 + 10
+Commune of the Lost (Conquerors_Picts_Village_Endgame) | Map=Commune of the Lost (Conquerors_Picts_Village_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Forest + Swamp | ?5=100 + 100 + 10 + 10 + 10
+Raucous Menagerie (Conquerors_GoblinCamp_Endgame) | Map=Raucous Menagerie (Conquerors_GoblinCamp_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Swamp + Mountain + Water | ?5=100 + 100 + 10 + 10 + 10 + 10
+Necromancer's Gathering (Conquerors_LostMen_Ritual_Endgame) | Map=Necromancer's Gathering (Conquerors_LostMen_Ritual_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert + Swamp | ?5=100 + 10 + 10
+Frenzied Village (Conquerors_Karui_Offence_Endgame) | Map=Frenzied Village (Conquerors_Karui_Offence_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Water | ?5=100 + 100 + 10 + 10
+Coastal Warcamp (Conquerors_Karui_Defence_Endgame) | Map=Coastal Warcamp (Conquerors_Karui_Defence_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Desert (MarakethCastle) + Grass + Water | ?5=100 + 100 + 10 + 10
+Guarded Manse (Conquerors_EstateSiege_Endgame) | Map=Guarded Manse (Conquerors_EstateSiege_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Grass | ?5=100 + 10
+Neglected Lighthouse (Conquerors_Docks_Endgame) | Map=Neglected Lighthouse (Conquerors_Docks_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Water | ?5=100 + 10
+Treacherous Dig Site (Conquerors_QuarryCamp_Endgame) | Map=Treacherous Dig Site (Conquerors_QuarryCamp_Endgame) | ?1=6 | Biomes=Desert (MarakethCastle) + Desert + Mountain | ?5=100 + 10 + 10
+Gemling Sanctum (Conquerors_Temples_Endgame) | Map=Gemling Sanctum (Conquerors_Temples_Endgame) | ?1=6 | Biomes=Grass (KaruiCastle) + Grass | ?5=100 + 10
+Rathmire Castle (Conquerors_Castle_Ezomyte) | Map=Rathmire Castle (Conquerors_Castle_Ezomyte) | ?1=6 | Biomes=Forest (EzomyteCastle) | ?5=0
+Lazarin Castle (Conquerors_Castle_Maraketh) | Map=Lazarin Castle (Conquerors_Castle_Maraketh) | ?1=6 | Biomes=Desert (MarakethCastle) | ?5=0
+Morukoa Castle (Conquerors_Castle_Karui) | Map=Morukoa Castle (Conquerors_Castle_Karui) | ?1=6 | Biomes=Grass (KaruiCastle) | ?5=0
+Frozen Lake (Conquerors_Castle_Vampire) | Map=Frozen Lake (Conquerors_Castle_Vampire) | ?1=6
+The Last Bastion (Conquerors_Castle_Unclaimed) | Map=The Last Bastion (Conquerors_Castle_Unclaimed) | ?1=6
+Recruitment Outpost (Conquerors_Endgame_Recruit) | Map=Recruitment Outpost (Conquerors_Endgame_Recruit) | ?1=6 | Biomes=Water + Mountain + Grass + Forest + Swamp + Desert | ?5=0
+Guidance on the Peaks (MapUniqueMerchant05) | Map=Guidance on the Peaks (MapUniqueMerchant05) | ?1=6 | Biomes=Mountain | ?5=12
+Hushed Sanctuary (MapUniqueMerchant06) | Map=Hushed Sanctuary (MapUniqueMerchant06) | ?1=6 | Biomes=Desert | ?5=12
+Estate Hideout (MapHideoutEstate_Claimable) | Map=Estate Hideout (MapHideoutEstate_Claimable) | ?1=6 | Biomes=Forest + Island | ?5=10 + 5
+Farmlands Hideout (MapHideoutFarmlands_Claimable) | Map=Farmlands Hideout (MapHideoutFarmlands_Claimable) | ?1=6 | Biomes=Grass | ?5=10
+Prison Hideout (MapHideoutPrison_Claimable) | Map=Prison Hideout (MapHideoutPrison_Claimable) | ?1=6 | Biomes=Swamp + Mountain + Island | ?5=5 + 5 + 5
+Molten Vault (MapVaalFoundry) | Map=Molten Vault (MapVaalFoundry) | ?1=6 | Biomes=Vaal City (VaalCity) + Mountain + Desert | ?5=30 + 30 + 30
+Swarm (MapSwarm) | Map=Swarm (MapSwarm) | ?1=6 | Biomes=Grass + Desert | ?5=0 + 0
+Forge (MapPrecipice) | Map=Forge (MapPrecipice) | ?1=6 | Biomes=Mountain + Grass + Forest + Island | AdjacentBiomes=Mountain | ?4=2 | ?5=30 + 30 + 30 + 100
+Creek (MapTrail) | Map=Creek (MapTrail) | ?1=6 | Biomes=Forest + Island | ?5=30 + 100
+Colony (MapBirdColony) | Map=Colony (MapBirdColony) | ?1=6 | Biomes=Water + Ocean + Island | ?5=30 + 30 + 100
+Ashlands (MapAshlands) | Map=Ashlands (MapAshlands) | ?1=6 | Biomes=Desert + Island | ?5=0 + 0
+Septic (MapSeptic) | Map=Septic (MapSeptic) | ?1=6 | Biomes=Grass + Swamp | ?5=30 + 30
+Crossing (MapCrossing) | Map=Crossing (MapCrossing) | ?1=6 | Biomes=Grass + Island | ?5=0 + 0
+Chateau (MapChateau) | Map=Chateau (MapChateau) | ?1=6 | Biomes=Forest + Desert + Island | ?5=0
+Riverhold (MapUrbanPark) | Map=Riverhold (MapUrbanPark) | ?1=6 | Biomes=Grass + Forest + Breach Stronghold (BreachCity) | ?5=30 + 30 + 100
+Catacombs (MapCatacombs) | Map=Catacombs (MapCatacombs) | ?1=6 | Biomes=Grass + Forest + Swamp + Desert + Mountain + Island + Breach Stronghold (BreachCity) | ?5=0 + 0 + 0 + 0 + 0 + 0 + 0
+Cloister (MapCloister) | Map=Cloister (MapCloister) | ?1=6 | Biomes=Swamp + Forest + Grass + Breach Stronghold (BreachCity) | AdjacentBiomes=Swamp | ?4=2 | ?5=30 + 30 + 30 + 100
+Asylum (MapAsylum) | Map=Asylum (MapAsylum) | ?1=6 | Biomes=Grass + Forest + Swamp + Desert + Mountain + Island + Breach Stronghold (BreachCity) | ?5=0 + 0 + 0 + 0 + 0 + 0 + 0
+Cabaret (MapCabaret) | Map=Cabaret (MapCabaret) | ?1=6 | Biomes=Grass + Forest + Desert | ?5=30 + 30 + 30
+Lofty Summit (MapDivineHeights) | Map=Lofty Summit (MapDivineHeights) | ?1=6 | Biomes=Mountain | ?5=30
+Sandspit (MapMarooned) | Map=Sandspit (MapMarooned) | ?1=6 | Biomes=Water + Ocean | ?5=30 + 30
+Deserted (MapKingdomsEdge) | Map=Deserted (MapKingdomsEdge) | ?1=6 | Biomes=Desert | ?5=30
+Docks (MapDocks) | Map=Docks (MapDocks) | ?1=6 | Biomes=Water + Grass + Ocean + Island | AdjacentBiomes=Ocean + Water | ?4=2 | ?5=0 + 0 + 0 + 0
+Domes (MapDomes) | Map=Domes (MapDomes) | ?1=6 | Biomes=Grass + Breach Stronghold (BreachCity) | ?5=0 + 0
+Archives (MapArchives) | Map=Archives (MapArchives) | ?1=6 | Biomes=Grass + Forest + Desert + Mountain + Island + Breach Stronghold (BreachCity) | ?5=0 + 0 + 0 + 0 + 0 + 0
+Circuit (MapCircuit) | Map=Circuit (MapCircuit) | ?1=6 | Biomes=Desert + Grass + Island + Breach Stronghold (BreachCity) | ?5=0 + 0 + 0 + 0
+Necropolis (MapSuburb) | Map=Necropolis (MapSuburb) | ?1=6 | Biomes=Grass + Forest + Breach Stronghold (BreachCity) + Island | ?5=30 + 30 + 100 + 100
+Ghetto (MapGhetto) | Map=Ghetto (MapGhetto) | ?1=6 | Biomes=Grass + Breach Stronghold (BreachCity) + Island | ?5=30 + 100 + 100
+Plaza (MapPlaza) | Map=Plaza (MapPlaza) | ?1=6 | Biomes=Grass + Swamp + Breach Stronghold (BreachCity) + Island | ?5=30 + 30 + 100 + 100
+Mausoleum (MapMausoleum) | Map=Mausoleum (MapMausoleum) | ?1=6 | Biomes=Grass + Mountain + Breach Stronghold (BreachCity) + Island | ?5=30 + 30 + 100 + 100
+Domicile (MapDomicile) | Map=Domicile (MapDomicile) | ?1=6 | Biomes=Forest + Island | ?5=30 + 100
+Wharf (MapWharf) | Map=Wharf (MapWharf) | ?1=6 | Biomes=Water + Grass + Ocean + Island | AdjacentBiomes=Ocean + Water | ?4=2 | ?5=30 + 30 + 30 + 100
+Mezzanine (MapMezzanine) | Map=Mezzanine (MapMezzanine) | ?1=6 | Biomes=Grass + Mountain + Island | ?5=30 + 30 + 100
+Epitaph (MapAcademy) | Map=Epitaph (MapAcademy) | ?1=6 | Biomes=Grass + Forest + Breach Stronghold (BreachCity) + Island | ?5=30 + 30 + 100 + 100
+Vaal City (MapOverlook) | Map=Vaal City (MapOverlook) | ?1=6 | Biomes=Grass + Forest + Breach Stronghold (BreachCity) + Island | ?5=30 + 30 + 100 + 100
+Amphitheatre (MapAmphitheatre) | Map=Amphitheatre (MapAmphitheatre) | ?1=6 | Biomes=Desert + Grass + Breach Stronghold (BreachCity) + Island | ?5=0 + 0 + 0 + 0

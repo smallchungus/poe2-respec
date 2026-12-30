@@ -1,0 +1,92 @@
+abberath_minion_buff | BuffDefinitions=abberath_minion_buff | Stats1Keys=base_damage_taken_+% + non_skill_base_physical_damage_%_to_gain_as_fire | Stat1Values=0
+Arcane Surge (arcane_surge) | BuffDefinitions=Arcane Surge (arcane_surge) | Stat1Values=0 | ?4=1
+The Flow Untethered (harbinger_action_speed_aura) | BuffDefinitions=The Flow Untethered (harbinger_action_speed_aura) | Stats1Keys=action_speed_-% | Stat1Values=25 | ?4=2 | ?8=1 + 2 + 3
+The Unshattered Will (harbinger_channel_buff) | BuffDefinitions=The Unshattered Will (harbinger_channel_buff) | ?1=1 + 1 | Stats1Keys=base_damage_taken_+% | Stat1Values=0 | ?4=3
+The Fracturing Spinner (harbinger_projectile_buff) | BuffDefinitions=The Fracturing Spinner (harbinger_projectile_buff) | Stats1Keys=number_of_additional_projectiles + number_of_chains + projectile_base_number_of_targets_to_pierce + projectiles_fork | Stat1Values=0 | ?4=4
+The Enmity Divine (harbinger_damage_buff) | BuffDefinitions=The Enmity Divine (harbinger_damage_buff) | Stats1Keys=damage_+% + base_damage_taken_+% + attack_speed_+% + base_movement_velocity_+% | Stat1Values=0 | ?4=5
+bestiary_legendary_enrage | BuffDefinitions=bestiary_legendary_enrage | Stats1Keys=damage_+% + attack_speed_+% + base_cast_speed_+% + base_movement_velocity_+% + base_damage_taken_+% | Stat1Values=0 | ?4=6
+kitava_heart_damage_taken | BuffDefinitions=kitava_heart_damage_taken | Stats1Keys=monster_damage_taken_lerp_+%_final_min + monster_damage_taken_lerp_+%_final_max + monster_damage_taken_lerp_+%_final_time | Stat1Values=0 | ?4=7
+Darkness (delve_antilight) | BuffDefinitions=Darkness (delve_antilight) | ?1=1 | Stat1Values=30 | ?4=8 | ?8=3
+Mark of the Synthete (synthesis_turret_charge_projectile_target) | BuffDefinitions=Mark of the Synthete (synthesis_turret_charge_projectile_target) | Stat1Values=0 | ?4=9
+necromancer_skeleton_buff | BuffDefinitions=necromancer_skeleton_buff | Stats1Keys=base_movement_velocity_+% + attack_speed_+% | Stat1Values=0 | ?4=10
+blight_npc_tower_buff | BuffDefinitions=blight_npc_tower_buff | Stats1Keys=damage_+% | Stat1Values=0 | ?4=11
+blight_ice_monster_absorb_buff | BuffDefinitions=blight_ice_monster_absorb_buff | Stats1Keys=base_actor_scale_+% + damage_+% | Stat1Values=0 | ?4=12
+Protective Shield (atlas_orion_immunity) | BuffDefinitions=Protective Shield (atlas_orion_immunity) | Stats1Keys=base_cannot_be_damaged | Stat1Values=0 | ?4=17
+Redeemer's Storm (atlas_orion_eyrie_hurricane) | BuffDefinitions=Redeemer's Storm (atlas_orion_eyrie_hurricane) | Stats1Keys=cold_damage_to_deal_per_minute | Stat1Values=200 | ?4=18 | ?5=100 | ?8=3 + 10
+Redeemer's Storm (atlas_orion_eyrie_hurricane) | BuffDefinitions=Redeemer's Storm (atlas_orion_eyrie_hurricane) | Stats1Keys=cold_damage_to_deal_per_minute | Stat1Values=200 | ?4=19 | ?5=85 | ?8=3 + 10
+Redeemer's Storm (atlas_orion_eyrie_hurricane) | BuffDefinitions=Redeemer's Storm (atlas_orion_eyrie_hurricane) | Stats1Keys=cold_damage_to_deal_per_minute | Stat1Values=200 | ?4=20 | ?5=70 | ?8=3 + 10
+Redeemer's Storm (atlas_orion_eyrie_hurricane) | BuffDefinitions=Redeemer's Storm (atlas_orion_eyrie_hurricane) | Stats1Keys=cold_damage_to_deal_per_minute | Stat1Values=200 | ?4=21 | ?5=55 | ?8=3 + 10
+Redeemer's Storm (atlas_orion_eyrie_hurricane) | BuffDefinitions=Redeemer's Storm (atlas_orion_eyrie_hurricane) | Stats1Keys=cold_damage_to_deal_per_minute | Stat1Values=200 | ?4=22 | ?5=35 | ?8=3 + 10
+Outer Deatomization Storm (atlas_orion_death_zone) | BuffDefinitions=Outer Deatomization Storm (atlas_orion_death_zone) | Stats1Keys=physical_skill_dot_area_damage_to_deal_per_minute + fire_skill_dot_area_damage_to_deal_per_minute + lightning_skill_dot_area_damage_to_deal_per_minute + chaos_skill_dot_area_damage_to_deal_per_minute + action_speed_-% | Stat1Values=74 | ?4=23 | ?8=3 + 10 + 11
+Inner Deatomization Storm (atlas_orion_death_zone_core) | BuffDefinitions=Inner Deatomization Storm (atlas_orion_death_zone_core) | Stats1Keys=physical_skill_dot_area_damage_to_deal_per_minute + fire_skill_dot_area_damage_to_deal_per_minute + lightning_skill_dot_area_damage_to_deal_per_minute + chaos_skill_dot_area_damage_to_deal_per_minute + action_speed_-% | Stat1Values=55 | ?4=24 | ?8=3 + 10 + 11
+Outer Deatomization Storm (atlas_orion_death_zone_minion) | BuffDefinitions=Outer Deatomization Storm (atlas_orion_death_zone_minion) | Stats1Keys=physical_skill_dot_area_damage_to_deal_per_minute + fire_skill_dot_area_damage_to_deal_per_minute + lightning_skill_dot_area_damage_to_deal_per_minute + chaos_skill_dot_area_damage_to_deal_per_minute + action_speed_-% | Stat1Values=74 | ?4=25 | ?8=3 + 10 + 18
+Inner Deatomization Storm (atlas_orion_death_zone_core_minion) | BuffDefinitions=Inner Deatomization Storm (atlas_orion_death_zone_core_minion) | Stats1Keys=physical_skill_dot_area_damage_to_deal_per_minute + fire_skill_dot_area_damage_to_deal_per_minute + lightning_skill_dot_area_damage_to_deal_per_minute + chaos_skill_dot_area_damage_to_deal_per_minute + action_speed_-% | Stat1Values=55 | ?4=26 | ?8=3 + 10 + 18
+The Yielding Mortality (harbinger_damage_buff_uber) | BuffDefinitions=The Yielding Mortality (harbinger_damage_buff_uber) | Stats1Keys=damage_+% + base_damage_taken_+% + attack_speed_+% + base_movement_velocity_+% + bleeding_enemies_explode_for_%_life_as_physical_damage | Stat1Values=0 | ?4=28
+The Immortal Will (harbinger_channel_buff_uber) | BuffDefinitions=The Immortal Will (harbinger_channel_buff_uber) | ?1=1 + 1 + 1 | Stats1Keys=base_damage_taken_+% | Stat1Values=0 | ?4=29
+The Shattered Divinity (harbinger_projectile_buff_uber) | BuffDefinitions=The Shattered Divinity (harbinger_projectile_buff_uber) | Stats1Keys=number_of_additional_projectiles + number_of_chains + projectile_base_number_of_targets_to_pierce + projectiles_fork + number_of_additional_forks_base | Stat1Values=0 | ?4=30
+The Torrent's Reclamation (harbinger_action_speed_aura_uber) | BuffDefinitions=The Torrent's Reclamation (harbinger_action_speed_aura_uber) | Stats1Keys=action_speed_-% | Stat1Values=35 | ?4=31 | ?8=1 + 2
+The Surging Thoughts (harbinger_lightning_buff_uber) | BuffDefinitions=The Surging Thoughts (harbinger_lightning_buff_uber) | Stats1Keys=base_reduce_enemy_lightning_resistance_% + base_chance_to_shock_% | Stat1Values=0 | ?4=32
+Soulfire (pirate_boss_ghostfire_degen) | BuffDefinitions=Soulfire (pirate_boss_ghostfire_degen) | Stats1Keys=fire_damage_to_deal_per_minute | Stat1Values=23 | ?4=33 | ?8=3 + 5 + 10
+Soulfire (pirate_boss_ghostfire_degen) | BuffDefinitions=Soulfire (pirate_boss_ghostfire_degen) | Stats1Keys=fire_damage_to_deal_per_minute | Stat1Values=11 | ?4=34 | ?8=3 + 5 + 10
+Gambler's Greed (ritual_golden_coin_buff) | BuffDefinitions=Gambler's Greed (ritual_golden_coin_buff) | Stats1Keys=base_damage_taken_+% + base_item_found_quantity_+% + base_item_found_rarity_+% | Stat1Values=16 | ?4=35 | ?8=3 + 11
+Maven's Grace (maven_boss_buff) | BuffDefinitions=Maven's Grace (maven_boss_buff) | Stats1Keys=action_speed_-% | Stat1Values=0 | ?4=36
+ritual_toxic_grasping_vines_aura | BuffDefinitions=ritual_toxic_grasping_vines_aura | ?1=-8 | Stats1Keys=chaos_damage_to_deal_per_minute | Stat1Values=120 | ?4=37 | ?8=3 + 10 + 11
+ritual_totem_defences | BuffDefinitions=ritual_totem_defences | Stats1Keys=base_damage_taken_+% | Stat1Values=28 | ?4=38 | ?8=2 + 10 + 14
+Speed Gale (ritual_generic_speed_buff) | BuffDefinitions=Speed Gale (ritual_generic_speed_buff) | Stats1Keys=action_speed_-% | Stat1Values=120 | ?4=39 | ?8=1 + 2 + 3 + 10
+ritual_es_recharge | BuffDefinitions=ritual_es_recharge | Stats1Keys=energy_shield_delay_-% + energy_shield_recharge_rate_+% | Stat1Values=0 | ?4=40
+Soulfire (pirate_boss_ghostfire_degen) | BuffDefinitions=Soulfire (pirate_boss_ghostfire_degen) | Stats1Keys=fire_damage_to_deal_per_minute | Stat1Values=23 | ?4=41 | ?8=3 + 4 + 10
+Soulfire (pirate_boss_ghostfire_degen) | BuffDefinitions=Soulfire (pirate_boss_ghostfire_degen) | Stats1Keys=fire_damage_to_deal_per_minute | Stat1Values=11 | ?4=42 | ?8=3 + 4 + 10
+Haemolytic Aura (ultimatum_pale_ape_degen_aura) | BuffDefinitions=Haemolytic Aura (ultimatum_pale_ape_degen_aura) | Stats1Keys=base_physical_damage_%_of_maximum_life_taken_per_minute | Stat1Values=14 | ?4=43 | ?8=3
+Haemolytic Aura (ultimatum_pale_ape_degen_aura_ruin) | BuffDefinitions=Haemolytic Aura (ultimatum_pale_ape_degen_aura_ruin) | Stats1Keys=base_physical_damage_%_of_maximum_life_taken_per_minute | Stat1Values=14 | ?4=44 | Stat2Values=400 | ?8=3
+projectile_bull_thorns | BuffDefinitions=projectile_bull_thorns | Stat1Values=0 | ?4=45
+The Black Reaping (expedition_vorana_storm) | BuffDefinitions=The Black Reaping (expedition_vorana_storm) | Stats1Keys=physical_damage_to_deal_per_minute + cold_damage_to_deal_per_minute | Stat1Values=150 | ?4=46 | ?5=55 | ?8=3 + 10
+Mana Siphoning (monster_mod_mana_siphoner) | BuffDefinitions=Mana Siphoning (monster_mod_mana_siphoner) | Stats1Keys=mana_degeneration_per_minute_% + lightning_damage_to_deal_per_minute | Stat1Values=38 | ?4=47 | ?5=28 | ?8=3
+archnemesis_echoist | BuffDefinitions=archnemesis_echoist | Stats1Keys=attack_speed_+% + base_cast_speed_+% + skill_repeat_count + interrupt_for_X_ms_after_skill_use | Stat1Values=0 | ?4=48
+Inner Deatomization Storm (atlas_orion_death_zone_core) | BuffDefinitions=Inner Deatomization Storm (atlas_orion_death_zone_core) | Stats1Keys=physical_skill_dot_area_damage_to_deal_per_minute + fire_skill_dot_area_damage_to_deal_per_minute + lightning_skill_dot_area_damage_to_deal_per_minute + chaos_skill_dot_area_damage_to_deal_per_minute + action_speed_-% | Stat1Values=48 | ?4=49 | ?8=3 + 10 + 11
+Heretic's Ire (sanctum_vortex_degen) | BuffDefinitions=Heretic's Ire (sanctum_vortex_degen) | Stats1Keys=chaos_damage_to_deal_per_minute | Stat1Values=15 | ?4=50 | ?8=3 + 10
+Divine Tempest (divine_storm) | BuffDefinitions=Divine Tempest (divine_storm) | ?1=1 | Stat1Values=0 | ?4=51
+Soul Siphoning of Enfeebling (monster_mod_abyss_mana_siphoner) | BuffDefinitions=Soul Siphoning of Enfeebling (monster_mod_abyss_mana_siphoner) | Stats1Keys=physical_damage_to_deal_per_minute + izaro_charge_damage_+%_final | Stat1Values=32 | ?4=52 | ?5=22 | ?8=3
+Soul Siphoning of Exhaustion (monster_mod_abyss_mana_siphoner_outer) | BuffDefinitions=Soul Siphoning of Exhaustion (monster_mod_abyss_mana_siphoner_outer) | Stats1Keys=physical_damage_to_deal_per_minute + skill_speed_+%_final_per_recent_skill_use_from_soul_siphoner | Stat1Values=62 | ?4=53 | ?5=50 | ?8=3
+Spider's Web (spider_web_tether) | BuffDefinitions=Spider's Web (spider_web_tether) | ?1=10 | Stat1Values=0 | ?4=1000 | Stat2Values=1 + 50
+pitiful_fabrication_buff | BuffDefinitions=pitiful_fabrication_buff | ?1=20 + 10 | Stat1Values=0 | ?4=1001 | ?8=1 + 2 + 3
+corrupt_venarius_poem_buff | BuffDefinitions=corrupt_venarius_poem_buff | ?1=-20 + 30 | Stat1Values=0 | ?4=1003
+skeleton_cleric_heal | BuffDefinitions=skeleton_cleric_heal | Stats1Keys=skeletal_cleric_grants_base_life_regeneration_rate_per_minute | Stat1Values=0 | ?4=1004
+reaver_enrage_buff | BuffDefinitions=reaver_enrage_buff | ?1=0 | Stats1Keys=reaver_enrage_decay_rate_increase_+%_final + gain_x_rage_on_attack_hit | Stat1Values=0 | ?4=1005 | Stats2Keys=reaver_enrage_base_life_%_degen_per_minute
+Blood of the Bearer (procession_banner_blood_drain_inactive) | BuffDefinitions=Blood of the Bearer (procession_banner_blood_drain_inactive) | Stat1Values=30 | ?4=1007 | ?8=24 + 14
+Blood of the Bearer (procession_banner_blood_drain_regen) | BuffDefinitions=Blood of the Bearer (procession_banner_blood_drain_regen) | ?1=6000 | Stat1Values=30 | ?4=1008 | ?8=14 + 8
+Blood of the Bearer (procession_banner_blood_drain_active) | BuffDefinitions=Blood of the Bearer (procession_banner_blood_drain_active) | Stats1Keys=base_physical_damage_taken_per_minute | Stat1Values=30 | ?4=1009 | ?8=3
+Blood of the Bearer (procession_banner_blood_drain_regen) | BuffDefinitions=Blood of the Bearer (procession_banner_blood_drain_regen) | ?1=180 | Stat1Values=30 | ?4=1010 | ?8=14 + 2
+Executioner's Presence (monster_aura_executioner) | BuffDefinitions=Executioner's Presence (monster_aura_executioner) | ?1=50 | Stat1Values=42 | ?4=1011 | ?8=3
+Physical Damage Aura (monster_aura_physical_damage) | BuffDefinitions=Physical Damage Aura (monster_aura_physical_damage) | ?1=40 | Stat1Values=50 | ?4=1012 | ?8=1 + 2
+Speed Aura (monster_mod_speed) | BuffDefinitions=Speed Aura (monster_mod_speed) | ?1=25 + 25 | Stat1Values=50 | ?4=1013 | ?8=1 + 2
+Energy Shield Aura (monster_aura_energy_shield) | BuffDefinitions=Energy Shield Aura (monster_aura_energy_shield) | ?1=30 | Stat1Values=25 | ?4=1014 | ?8=1 + 2
+Resists Aura (monster_aura_resists) | BuffDefinitions=Resists Aura (monster_aura_resists) | ?1=35 | Stat1Values=50 | ?4=1015 | ?8=1 + 2
+Temporal Bubble (archnemesis_time_bubble) | BuffDefinitions=Temporal Bubble (archnemesis_time_bubble) | ?1=25 + 40 + -60 | Stat1Values=32 | ?4=1016 | ?8=3
+generic_buff_aura | BuffDefinitions=generic_buff_aura | Stat1Values=30 | ?4=1017 | Stat2Values=6 + -30 | ?8=3
+Drought (monster_flask_drain_aura) | BuffDefinitions=Drought (monster_flask_drain_aura) | ?1=-3 | Stat1Values=36 | ?4=1018 | ?8=3 + 5
+Executioner's Presence (monster_aura_executioner) | BuffDefinitions=Executioner's Presence (monster_aura_executioner) | ?1=50 | Stat1Values=42 | ?4=1019 | ?8=3
+Physical Damage Aura (monster_aura_physical_damage) | BuffDefinitions=Physical Damage Aura (monster_aura_physical_damage) | ?1=40 | Stat1Values=50 | ?4=1020 | ?8=1 + 2
+Speed Aura (monster_mod_speed) | BuffDefinitions=Speed Aura (monster_mod_speed) | ?1=25 + 25 | Stat1Values=50 | ?4=1021 | ?8=1 + 2
+Energy Shield Aura (monster_aura_energy_shield) | BuffDefinitions=Energy Shield Aura (monster_aura_energy_shield) | ?1=30 | Stat1Values=25 | ?4=1022 | ?8=1 + 2
+Resists Aura (monster_aura_resists) | BuffDefinitions=Resists Aura (monster_aura_resists) | ?1=35 | Stat1Values=50 | ?4=1023 | ?8=1 + 2
+Temporal Bubble (archnemesis_time_bubble) | BuffDefinitions=Temporal Bubble (archnemesis_time_bubble) | ?1=25 + 40 + -60 | Stat1Values=32 | ?4=1024 | ?8=3
+generic_buff_aura | BuffDefinitions=generic_buff_aura | Stat1Values=30 | ?4=1025 | Stat2Values=6 + -30 | ?8=3
+Drought (monster_flask_drain_aura) | BuffDefinitions=Drought (monster_flask_drain_aura) | ?1=-3 | Stat1Values=36 | ?4=1026 | ?8=3 + 5
+Mana Siphoning (monster_mod_mana_siphoner) | BuffDefinitions=Mana Siphoning (monster_mod_mana_siphoner) | Stats1Keys=mana_degeneration_per_minute_% + lightning_damage_to_deal_per_minute | Stat1Values=38 | ?4=1027 | ?5=28 | ?8=3
+Speed Aura (monster_mod_speed) | BuffDefinitions=Speed Aura (monster_mod_speed) | ?1=12 + 12 | Stat1Values=50 | ?4=1028 | ?8=1 + 2
+Energy Shield Aura (monster_aura_energy_shield) | BuffDefinitions=Energy Shield Aura (monster_aura_energy_shield) | ?1=10 | Stat1Values=50 | ?4=1029 | ?8=1 + 2
+Temporal Bubble (archnemesis_time_bubble) | BuffDefinitions=Temporal Bubble (archnemesis_time_bubble) | ?1=10 + 40 + -20 | Stat1Values=32 | ?4=1030 | ?8=3
+The Blade's Storm (EzomyteReaper_storm) | BuffDefinitions=The Blade's Storm (EzomyteReaper_storm) | Stats1Keys=base_lightning_damage_taken_per_minute | Stat1Values=150 | ?4=1031 | ?5=55 | ?8=3 + 10
+Holy Fire (twilight_order_holy_fire) | BuffDefinitions=Holy Fire (twilight_order_holy_fire) | Stats1Keys=base_fire_damage_to_deal_per_minute | Stat1Values=18 | ?4=1032 | ?8=3 + 10
+Soul Siphoning of Enfeebling (monster_mod_abyss_mana_siphoner) | BuffDefinitions=Soul Siphoning of Enfeebling (monster_mod_abyss_mana_siphoner) | Stats1Keys=physical_damage_to_deal_per_minute + izaro_charge_damage_+%_final | Stat1Values=32 | ?4=1033 | ?5=22 | ?8=3
+Soul Siphoning of Exhaustion (monster_mod_abyss_mana_siphoner_outer) | BuffDefinitions=Soul Siphoning of Exhaustion (monster_mod_abyss_mana_siphoner_outer) | Stats1Keys=physical_damage_to_deal_per_minute + skill_speed_+%_final_per_recent_skill_use_from_soul_siphoner | Stat1Values=62 | ?4=1034 | ?5=50 | ?8=3
+Marked for Consumption (karui_captain_kitava_blood_siphon) | BuffDefinitions=Marked for Consumption (karui_captain_kitava_blood_siphon) | Stat1Values=0 | ?4=1035
+Invulnerability Aura (monster_mod_abyss_immune_aura) | BuffDefinitions=Invulnerability Aura (monster_mod_abyss_immune_aura) | Stat1Values=50 | ?4=1036 | ?8=1 + 2
+Invulnerability Aura (monster_mod_abyss_immune_aura) | BuffDefinitions=Invulnerability Aura (monster_mod_abyss_immune_aura) | ?1=1 | Stat1Values=50 | ?4=1037 | ?8=1 + 2 + 4
+Corrupted Blood (corrupted_blood) | BuffDefinitions=Corrupted Blood (corrupted_blood) | Stats1Keys=skill_corrupted_blood_amount_to_apply + support_corrupting_cry_apply_corrupted_blood_+%_final_permyriad_per_10_upfront_life_cost_of_triggering_skill + support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final | Stat1Values=0 | ?4=1039
+The Black Reaping (expedition_vorana_storm) | BuffDefinitions=The Black Reaping (expedition_vorana_storm) | Stats1Keys=physical_damage_to_deal_per_minute + cold_damage_to_deal_per_minute | Stat1Values=200 | ?4=1040 | ?5=80 | ?8=3 + 10
+Bone Armour (monster_bone_armour) | BuffDefinitions=Bone Armour (monster_bone_armour) | Stat1Values=0 | ?4=1041
+Empowered Medallion (empowered_medallion) | BuffDefinitions=Empowered Medallion (empowered_medallion) | Stats1Keys=empowered_medallion_amulet_effect_of_bonuses_+% | Stat1Values=0 | ?4=1042 | ?10=yes
+Eclipse (eclipse) | BuffDefinitions=Eclipse (eclipse) | ?1=0 | Stats1Keys=darkness_gained_+%_final_from_eclipse_to_grant | Stat1Values=0 | ?4=1043 | Stats2Keys=eclipse_duration_until_darkness_drain_starts_ms + eclipse_base_darkness_drain_per_minute + eclipse_darkness_drain_+% + eclipse_darkness_drain_update_delay_ms | ?10=yes
+Paua Shell (ascendancy_tortoise_paua) | BuffDefinitions=Paua Shell (ascendancy_tortoise_paua) | ?1=40 + 6000 + 80 | Stat1Values=0 | ?4=1044 | ?8=10 + 2
+chaos_infuser | BuffDefinitions=chaos_infuser | ?1=48000 + 2000 + 25000 | Stat1Values=0 | ?4=1055

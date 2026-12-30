@@ -1,0 +1,13 @@
+Staunching Charm (utility_charm_bleeding_immunity) | BuffDefinition=Staunching Charm (utility_charm_bleeding_immunity)
+Thawing Charm (utility_charm_freeze_immunity) | BuffDefinition=Thawing Charm (utility_charm_freeze_immunity)
+Dousing Charm (utility_charm_ignite_immunity) | BuffDefinition=Dousing Charm (utility_charm_ignite_immunity)
+Grounding Charm (utility_charm_shock_immunity) | BuffDefinition=Grounding Charm (utility_charm_shock_immunity)
+Antidote Charm (utility_charm_poison_immunity) | BuffDefinition=Antidote Charm (utility_charm_poison_immunity)
+Stone Charm (utility_charm_stun_immunity) | BuffDefinition=Stone Charm (utility_charm_stun_immunity)
+Silver Charm (utility_charm_slow_immunity) | BuffDefinition=Silver Charm (utility_charm_slow_immunity)
+Ruby Charm (utility_charm_fire_resistance) | BuffDefinition=Ruby Charm (utility_charm_fire_resistance) | StatValues=25
+Sapphire Charm (utility_charm_cold_resistance) | BuffDefinition=Sapphire Charm (utility_charm_cold_resistance) | StatValues=25
+Topaz Charm (utility_charm_lightning_resistance) | BuffDefinition=Topaz Charm (utility_charm_lightning_resistance) | StatValues=25
+Amethyst Charm (utility_charm_chaos_resistance) | BuffDefinition=Amethyst Charm (utility_charm_chaos_resistance) | StatValues=18
+Golden Charm (utility_charm_item_rarity) | BuffDefinition=Golden Charm (utility_charm_item_rarity) | StatValues=15
+Cleansing Charm (utility_charm_curse_immunity) | BuffDefinition=Cleansing Charm (utility_charm_curse_immunity)

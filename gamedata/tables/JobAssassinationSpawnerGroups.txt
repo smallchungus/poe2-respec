@@ -1,0 +1,1 @@
+JobAssassinationSpawnerGroups 0 | ?0=1

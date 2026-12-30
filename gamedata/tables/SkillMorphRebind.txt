@@ -1,0 +1,1 @@
+Soaring Midnight (nightfall_soaring_midnight) | ActiveSkill1=Soaring Midnight (nightfall_soaring_midnight) | ActiveSkill2=Embrace The Fall (nightfall_embrace_the_fall) | BuffDefinitions=nightfall_soaring_midnight_thrown

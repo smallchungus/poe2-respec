@@ -1,0 +1,39 @@
+reroll_affixes_highest_of_X | Function=reroll_affixes_highest_of_X | Arguments=prefix count 1 | ?3=1 | Description=Reroll Prefix Modifiers. | SoundEffect=UseOrb | DealFamily=REROLL_PREFIXES_BEST
+1 | Function=reroll_affixes_highest_of_X | Arguments=suffix count 1 | ?3=2 | Description=Reroll Suffix Modifiers. | SoundEffect=UseOrb | DealFamily=REROLL_SUFFIXES_BEST
+2 | Function=reroll_mods_lucky | Arguments=prefix suffix single ignore_max count 1 | ?3=12 | Description=Reroll Modifier Values of a single Modifier. | SoundEffect=UseOrb | DealFamily=VALUES_AFFIXES_LUCKY
+3 | Function=reroll_mods_lucky | Arguments=prefix ignore_max count 1 | ?3=13 | Description=Reroll Modifier Values of Prefixes. | SoundEffect=UseOrb | DealFamily=VALUES_PREFIXES_LUCKY
+4 | Function=reroll_mods_lucky | Arguments=suffix ignore_max count 1 | ?3=14 | Description=Reroll Modifier Values of Suffixes. | SoundEffect=UseOrb | DealFamily=VALUES_SUFFIXES_LUCKY
+5 | Function=add_mod_to_rare_highest_of_X | Arguments=prefix 1 | ?3=4 | Description=Add a Prefix Modifier. | SoundEffect=UseOrb | DealFamily=ADD_PREFIX_BEST
+6 | Function=add_mod_to_rare_highest_of_X | Arguments=suffix 1 | ?3=5 | Description=Add a Suffix Modifier. | SoundEffect=UseOrb | DealFamily=ADD_SUFFIX_BEST
+7 | Function=remove_X_lowest_level_mods | Arguments=1 | ?3=6 | Description=Remove a single Modifier with the lowest Modifier level. | SoundEffect=UseOrb | DealFamily=REMOVE_LOWEST_LEVEL
+8 | Function=remove_affixes_of_type | Arguments=prefix | ?3=15 | Description=Remove all Prefix Modifiers. | SoundEffect=UseOrb | DealFamily=REMOVE_ALL_PREFIXES
+9 | Function=remove_affixes_of_type | Arguments=suffix | ?3=16 | Description=Remove all Suffix Modifiers. | SoundEffect=UseOrb | DealFamily=REMOVE_ALL_SUFFIXES
+10 | Function=upgrade_X_mods_to_max_tier | Arguments=1 only_one_tier | ?3=17 | Description=Upgrade the level of a Modifier by 1 tier. | SoundEffect=UseOrb | DealFamily=UPGRADE_ONE_TIER
+11 | Function=fill_mods_on_rare | ?3=9 | Description=Fill all empty Modifier slots. | SoundEffect=UseOrb | DealFamily=FILL_EMPTY_MODS
+12 | Function=add_mod_to_magic_making_rare | Arguments=1 | ?3=18 | Description=Add a Modifier and make Rare. | SoundEffect=UseOrb | DealFamily=ADD_PREFIX_BEST
+13 | Function=reroll_affixes_highest_of_X | Arguments=prefix count 1 | ?3=1 | Description=Reroll Prefix Modifiers. | SoundEffect=UseOrb | DealFamily=REROLL_PREFIXES_BEST
+14 | Function=reroll_affixes_highest_of_X | Arguments=suffix count 1 | ?3=2 | Description=Reroll Suffix Modifiers. | SoundEffect=UseOrb | DealFamily=REROLL_SUFFIXES_BEST
+15 | Function=reroll_mods_lucky | Arguments=prefix suffix single ignore_max count 1 | ?3=12 | Description=Reroll Modifier Values of a single Modifier. | SoundEffect=UseOrb | DealFamily=VALUES_AFFIXES_LUCKY
+16 | Function=reroll_mods_lucky | Arguments=prefix ignore_max count 1 | ?3=13 | Description=Reroll Modifier Values of Prefixes. | SoundEffect=UseOrb | DealFamily=VALUES_PREFIXES_LUCKY
+17 | Function=reroll_mods_lucky | Arguments=suffix ignore_max count 1 | ?3=14 | Description=Reroll Modifier Values of Suffixes. | SoundEffect=UseOrb | DealFamily=VALUES_SUFFIXES_LUCKY
+18 | Function=add_mod_to_rare_highest_of_X | Arguments=prefix 1 | ?3=4 | Description=Add a Prefix Modifier. | SoundEffect=UseOrb | DealFamily=ADD_PREFIX_BEST
+19 | Function=add_mod_to_rare_highest_of_X | Arguments=suffix 1 | ?3=5 | Description=Add a Suffix Modifier. | SoundEffect=UseOrb | DealFamily=ADD_SUFFIX_BEST
+20 | Function=remove_X_lowest_level_mods | Arguments=1 | ?3=6 | Description=Remove a single Modifier with the lowest Modifier level. | SoundEffect=UseOrb | DealFamily=REMOVE_LOWEST_LEVEL
+21 | Function=remove_affixes_of_type | Arguments=prefix | ?3=15 | Description=Remove all Prefix Modifiers. | SoundEffect=UseOrb | DealFamily=REMOVE_ALL_PREFIXES
+22 | Function=remove_affixes_of_type | Arguments=suffix | ?3=16 | Description=Remove all Suffix Modifiers. | SoundEffect=UseOrb | DealFamily=REMOVE_ALL_SUFFIXES
+23 | Function=upgrade_X_mods_to_max_tier | Arguments=1 only_one_tier | ?3=8 | Description=Upgrade the level of a Modifier by 1 tier. | SoundEffect=UseOrb | DealFamily=UPGRADE_ONE_TIER
+24 | Function=fill_mods_on_rare | ?3=9 | Description=Fill all empty Modifier slots. | SoundEffect=UseOrb | DealFamily=FILL_EMPTY_MODS
+25 | Function=add_mod_to_magic_making_rare | Arguments=1 | ?3=18 | Description=Add a Modifier and make Rare. | SoundEffect=UseOrb | DealFamily=ADD_PREFIX_BEST
+26 | Function=reroll_affixes_highest_of_X | Arguments=prefix count 1 | ?3=1 | Description=Reroll Prefix Modifiers. | SoundEffect=UseOrb | DealFamily=REROLL_PREFIXES_BEST
+27 | Function=reroll_affixes_highest_of_X | Arguments=suffix count 1 | ?3=2 | Description=Reroll Suffix Modifiers. | SoundEffect=UseOrb | DealFamily=REROLL_SUFFIXES_BEST
+28 | Function=reroll_mods_lucky | Arguments=prefix suffix single ignore_max count 1 | ?3=12 | Description=Reroll Modifier Values of a single Modifier. | SoundEffect=UseOrb | DealFamily=VALUES_AFFIXES_LUCKY
+29 | Function=reroll_mods_lucky | Arguments=prefix ignore_max count 1 | ?3=13 | Description=Reroll Modifier Values of Prefixes. | SoundEffect=UseOrb | DealFamily=VALUES_PREFIXES_LUCKY
+30 | Function=reroll_mods_lucky | Arguments=suffix ignore_max count 1 | ?3=14 | Description=Reroll Modifier Values of Suffixes. | SoundEffect=UseOrb | DealFamily=VALUES_SUFFIXES_LUCKY
+31 | Function=add_mod_to_rare_highest_of_X | Arguments=prefix 1 | ?3=4 | Description=Add a Prefix Modifier. | SoundEffect=UseOrb | DealFamily=ADD_PREFIX_BEST
+32 | Function=add_mod_to_rare_highest_of_X | Arguments=suffix 1 | ?3=5 | Description=Add a Suffix Modifier. | SoundEffect=UseOrb | DealFamily=ADD_SUFFIX_BEST
+33 | Function=remove_X_lowest_level_mods | Arguments=1 | ?3=6 | Description=Remove a single Modifier with the lowest Modifier level. | SoundEffect=UseOrb | DealFamily=REMOVE_LOWEST_LEVEL
+34 | Function=remove_affixes_of_type | Arguments=prefix | ?3=15 | Description=Remove all Prefix Modifiers. | SoundEffect=UseOrb | DealFamily=REMOVE_ALL_PREFIXES
+35 | Function=remove_affixes_of_type | Arguments=suffix | ?3=16 | Description=Remove all Suffix Modifiers. | SoundEffect=UseOrb | DealFamily=REMOVE_ALL_SUFFIXES
+36 | Function=upgrade_X_mods_to_max_tier | Arguments=1 only_one_tier | ?3=17 | Description=Upgrade the level of a Modifier by 1 tier. | SoundEffect=UseOrb | DealFamily=UPGRADE_ONE_TIER
+37 | Function=fill_mods_on_rare | ?3=9 | Description=Fill all empty Modifier slots. | SoundEffect=UseOrb | DealFamily=FILL_EMPTY_MODS
+38 | Function=add_mod_to_magic_making_rare | Arguments=1 | ?3=18 | Description=Add a Modifier and make Rare. | SoundEffect=UseOrb | DealFamily=ADD_PREFIX_BEST

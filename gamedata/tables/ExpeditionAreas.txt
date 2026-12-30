@@ -1,0 +1,17 @@
+NULL | Area=NULL | PosX=0 | PosY=0 | TextAudio=DannigLogbookGeneric | ?10=yes | ?11=yes
+Lush Isle (ExpeditionLogBook_Tropical) | Area=Lush Isle (ExpeditionLogBook_Tropical) | PosX=981 | PosY=797 | TextAudio=DannigEndgame_LB_LushIsle_Long | ?7=yes | ?8=1 | ?9=2 | ?10=yes | ?11=yes
+Craggy Peninsula (ExpeditionLogBook_Peninsula) | Area=Craggy Peninsula (ExpeditionLogBook_Peninsula) | PosX=1078 | PosY=700 | TextAudio=DannigEndgame_LB_Peninsula_Long | ?7=yes | ?9=3 | ?10=yes | ?11=yes
+Frigid Bluffs (ExpeditionLogBook_Tundra) | Area=Frigid Bluffs (ExpeditionLogBook_Tundra) | PosX=1273 | PosY=421 | TextAudio=DannigEndgame_LB_Bluffs_Long | ?7=yes | ?9=3 | ?10=yes | ?11=yes
+Barren Atoll (ExpeditionLogBook_Atoll) | Area=Barren Atoll (ExpeditionLogBook_Atoll) | PosX=1181 | PosY=611 | TextAudio=DannigEndgame_LB_Atoll_Long | ?7=yes | ?9=2 | ?10=yes | ?11=yes
+Exhumed Ruins (ExpeditionLogBook_Digsite) | Area=Exhumed Ruins (ExpeditionLogBook_Digsite) | PosX=868 | PosY=922 | TextAudio=DannigEndgame_LB_Excavation_Long | ?8=1 | ?9=2 | ?10=yes | ?11=yes
+Bleached Shoals (ExpeditionLogBook_Reef) | Area=Bleached Shoals (ExpeditionLogBook_Reef) | PosX=0 | PosY=0 | TextAudio=DannigLogbookSiren | ?7=yes | ?8=1 | ?9=1 | ?10=yes | ?11=yes
+Scorched Cay (ExpeditionLogBook_Wastes) | Area=Scorched Cay (ExpeditionLogBook_Wastes) | PosX=0 | PosY=0 | TextAudio=DannigLogbookGeneric | ?7=yes | ?8=1 | ?9=2 | ?10=yes | ?11=yes
+Moor of Fallen Skies (ExpeditionLogBook_Heath) | Area=Moor of Fallen Skies (ExpeditionLogBook_Heath) | PosX=0 | PosY=0 | TextAudio=DannigLogbookGeneric | ?7=yes
+Stagnant Basin (ExpeditionLogBook_Basin) | Area=Stagnant Basin (ExpeditionLogBook_Basin) | PosX=0 | PosY=0 | TextAudio=DannigLogbookGeneric | ?7=yes | ?9=3 | ?10=yes | ?11=yes
+Sloughed Gully (ExpeditionLogBook_Gully) | Area=Sloughed Gully (ExpeditionLogBook_Gully) | PosX=0 | PosY=0 | TextAudio=DannigLogbookGeneric | ?7=yes | ?8=1 | ?9=2 | ?10=yes | ?11=yes
+Grazed Prairie (ExpeditionLogBook_Prairie) | Area=Grazed Prairie (ExpeditionLogBook_Prairie) | PosX=0 | PosY=0 | TextAudio=DannigLogbookGeneric | ?7=yes | ?8=1 | ?9=2 | ?10=yes | ?11=yes
+Plunder's Point (G4_13) | Area=Plunder's Point (G4_13) | PosX=0 | PosY=0 | ?10=yes | ?11=yes
+Sprawling Jungle (ExpeditionSubArea_MedvedBoss) | Area=Sprawling Jungle (ExpeditionSubArea_MedvedBoss) | PosX=0 | PosY=0 | TextAudio=DannigLogbookMedved | ?6=yes | ?10=yes | ?11=yes
+Mournful Cliffside (ExpeditionSubArea_VoranaBoss) | Area=Mournful Cliffside (ExpeditionSubArea_VoranaBoss) | PosX=0 | PosY=0 | TextAudio=DannigLogbookVorana | ?6=yes | ?10=yes | ?11=yes
+Secluded Temple (ExpeditionSubArea_UhtredBoss) | Area=Secluded Temple (ExpeditionSubArea_UhtredBoss) | PosX=0 | PosY=0 | TextAudio=DannigLogbookUhtred | ?6=yes | ?10=yes | ?11=yes
+Obscure Island (ExpeditionSubArea_OlrothBoss) | Area=Obscure Island (ExpeditionSubArea_OlrothBoss) | PosX=0 | PosY=0 | TextAudio=DannigLogbookOlroth | ?6=yes | ?10=yes | ?11=yes

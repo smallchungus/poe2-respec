@@ -1,0 +1,78 @@
+NoFunction | TranslationId=no_function
+Negate | TranslationId=negate
+PerMinuteToPerSecond | TranslationId=per_minute_to_per_second
+PerMinuteToPerSecond0dp | TranslationId=per_minute_to_per_second_0dp
+PerMinuteToPerSecond1dp | TranslationId=per_minute_to_per_second_1dp
+PerMinuteToPerSecond2dp | TranslationId=per_minute_to_per_second_2dp
+PerMinuteToPerSecond2dpIfRequired | TranslationId=per_minute_to_per_second_2dp_if_required
+PermyriadPerMinuteToPercentPerSecond | TranslationId=permyriad_per_minute_to_%_per_second
+DecisecondsToSeconds | TranslationId=deciseconds_to_seconds
+MillisecondsToSeconds | TranslationId=milliseconds_to_seconds
+MillisecondsToSeconds0dp | TranslationId=milliseconds_to_seconds_0dp
+MillisecondsToSeconds1dp | TranslationId=milliseconds_to_seconds_1dp
+MillisecondsToSeconds2dp | TranslationId=milliseconds_to_seconds_2dp
+MillisecondsToSeconds2dpIfRequired | TranslationId=milliseconds_to_seconds_2dp_if_required
+DivideByOneHundred | TranslationId=divide_by_one_hundred
+DivideByOneHundred0dp | TranslationId=divide_by_one_hundred_0dp
+DivideByOneHundred1dp | TranslationId=divide_by_one_hundred_1dp
+DivideByOneHundred2dp | TranslationId=divide_by_one_hundred_2dp
+DivideByOneHundredAndNegate | TranslationId=divide_by_one_hundred_and_negate
+MultiplicativeDamageModifier | TranslationId=multiplicative_damage_modifier
+ModValueToItemClass | TranslationId=mod_value_to_item_class | ?2=yes
+MultiplicativePermyriadDamageModifier | TranslationId=multiplicative_permyriad_damage_modifier
+OldLeechPercent | TranslationId=old_leech_percent
+OldLeechPermyriad | TranslationId=old_leech_permyriad
+TempestModText | TranslationId=tempest_mod_text | ?2=yes
+SixtyPercentOfValue | TranslationId=60%_of_value
+ThirtyPercentOfValue | TranslationId=30%_of_value
+DivideByTen0dp | TranslationId=divide_by_ten_0dp
+DivideByTwentyThenDouble0dp | TranslationId=divide_by_twenty_then_double_0dp
+DivideByFifteen0dp | TranslationId=divide_by_fifteen_0dp
+DivideByTwo0dp | TranslationId=divide_by_two_0dp
+MultiplyByEightyThenMsToSeconds0dp | TranslationId=multiply_by_80_then_ms_to_seconds_0dp
+TimesTwenty | TranslationId=times_twenty
+DivideByTwelve | TranslationId=divide_by_twelve
+DivideBySix | TranslationId=divide_by_six
+PassiveHash | TranslationId=passive_hash | ?2=yes
+IndexToTreeExpansionJewelPassive | TranslationId=tree_expansion_jewel_passive | ?2=yes
+AfflictionRewardType | TranslationId=affliction_reward_type | ?2=yes
+DisplayIndexableSupport | TranslationId=display_indexable_support | ?2=yes
+DivideByFive | TranslationId=divide_by_five
+DivideByThree | TranslationId=divide_by_three
+MultiplyByFour | TranslationId=multiply_by_four
+MultiplyByFourAndNegate | TranslationId=multiply_by_four_and_negate
+MillisecondsToSecondsHalved | TranslationId=milliseconds_to_seconds_halved
+DivideByTen1dp | TranslationId=divide_by_ten_1dp
+DivideByTen1dpIfRequired | TranslationId=divide_by_ten_1dp_if_required
+DivideByOneHundred2dpIfRequired | TranslationId=divide_by_one_hundred_2dp_if_required
+NegateAndDouble | TranslationId=negate_and_double
+Double | TranslationId=double
+TimesOnePointFive | TranslationId=times_one_point_five
+DivideByFour | TranslationId=divide_by_four
+DivideByFifty | TranslationId=divide_by_fifty
+MultiplyByTen | TranslationId=multiply_by_ten
+DivideByOneThousand | TranslationId=divide_by_one_thousand
+PlusTwoHundred | TranslationId=plus_two_hundred
+MultiplyByOneHundred | TranslationId=multiply_by_one_hundred
+UltimatumWagerTypeHash | TranslationId=ultimatum_wager_type_hash | ?2=yes
+SpecificSkill | TranslationId=specific_skill | ?2=yes
+OneHundredDivideByValue | TranslationId=one_hundred_divide_by_value
+OneHundredDivideByValue0dp | TranslationId=one_hundred_divide_by_value_0dp
+OneHundredDivideByValue1dp | TranslationId=one_hundred_divide_by_value_1dp
+OneHundredDivideByValue2dp | TranslationId=one_hundred_divide_by_value_2dp
+PassiveKeystoneIndex | TranslationId=passive_keystone_index | ?2=yes
+Mod100 | TranslationId=mod_100
+DivideByOneHundredRoundDown | TranslationId=divide_by_one_hundred_round_down
+DivideByTenThousand0dp | TranslationId=divide_by_ten_thousand_0dp
+DivideByTenThousand1dp | TranslationId=divide_by_ten_thousand_1dp
+DivideByTenThousand2dp | TranslationId=divide_by_ten_thousand_2dp
+AddOne | TranslationId=add_one
+MagesLegacyIndex | TranslationId=mages_legacy_index | ?2=yes
+SubtractOne | TranslationId=subtract_one
+HeadhunterIndexableMonsterModName | TranslationId=headhunter_indexable_monster_mod_name | ?2=yes
+DegreesPerSecondToSeconds2dpIfRequired | TranslationId=degrees_per_second_to_degrees_2dp_if_required
+ConquerorsReforgeCurrencyHashIndex | TranslationId=conquerors_reforge_currency_hash_index | ?2=yes
+LesserAffinity | TranslationId=lesser_affinity | ?2=yes
+MediumAffinity | TranslationId=medium_affinity | ?2=yes
+GreaterAffinity | TranslationId=greater_affinity | ?2=yes
+SoulEntrapmentSoulName | TranslationId=soul_entrapment_soul_name | ?2=yes

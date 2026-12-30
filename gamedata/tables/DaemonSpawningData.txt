@@ -1,0 +1,10 @@
+BloodWaves | MonsterVarieties=Daemon (BloodWaveDaemon) | ?2=3 | ?4=2000 | ?7=yes
+OrbitingInsects | MonsterVarieties=Daemon (OrbitingInsectsDaemon) | ?2=10 | ?4=2000 | ?7=yes
+RatTornado | MonsterVarieties=Creeping Fire (RatTornado) | ?2=1 | ?4=1000 | ?8=yes
+PurplePustules | MonsterVarieties=Daemon (PurplePustuleDaemon) | ?2=1 | ?4=2200 | ?6=yes
+TreeRoots | MonsterVarieties=Daemon (TreeRootDaemon) | ?2=1 | ?4=1000 | ?7=yes
+CrimsonWolf | MonsterVarieties=Daemon (CrimsonWolfDaemon) | ?2=1 | ?4=1000 | ?7=yes
+ToadPortals | MonsterVarieties=Daemon (ToadPortalDaemon) | ?2=1 | ?4=1000 | ?7=yes
+CorpseFissures | MonsterVarieties=Daemon (CorpseFissureDaemon) | ?2=1 | ?4=1000
+CreepingFog | MonsterVarieties=Daemon (CreepingFogDaemon) | ?2=3 | ?4=3000 | ?8=yes
+Queen | MonsterVarieties=Queen in the Mists (ViperNapuatziAzmeriRitual) | ?2=1 | ?4=1000 | ?6=yes | ?7=yes

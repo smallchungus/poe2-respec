@@ -1,0 +1,10 @@
+TemporalChains | BuffDefinition=Temporal Chains (curse_temporal_chains) | ?2=yes | HexproofStat=temporal_chains_ignores_hexproof | ActionType=TemporalChains
+Enfeeble | BuffDefinition=Enfeeble (curse_enfeeble) | ?2=yes | HexproofStat=enfeeble_ignores_hexproof | ActionType=Enfeeble
+Vulnerability | BuffDefinition=Vulnerability (curse_vulnerability) | ?2=yes | HexproofStat=vulnerability_ignores_hexproof | ActionType=Vulnerability
+Flammability | BuffDefinition=Flammability (curse_fire_weakness) | HexproofStat=fire_weakness_ignores_hexproof | ActionType=FireWeakness
+Frostbite | BuffDefinition=Hypothermia (curse_cold_weakness) | HexproofStat=cold_weakness_ignores_hexproof | ActionType=ColdWeakness
+Conductivity | BuffDefinition=Conductivity (curse_lightning_weakness) | HexproofStat=lightning_weakness_ignores_hexproof | ActionType=LightningWeakness
+Despair | BuffDefinition=Despair (curse_chaos_weakness) | ?2=yes | HexproofStat=chaos_weakness_ignores_hexproof | ActionType=ChaosWeakness
+ElementalWeakness | BuffDefinition=Elemental Weakness (curse_elemental_weakness) | ?2=yes | HexproofStat=elemental_weakness_ignores_hexproof | ActionType=ElementalWeakness
+Repulsion | BuffDefinition=Repulsion (curse_repulsion) | HexproofStat=repulsion_ignores_hexproof | ActionType=Repulsion
+Dominate | BuffDefinition=Dominate (curse_dominate) | HexproofStat=dominate_ignores_hexproof | ActionType=Dominate

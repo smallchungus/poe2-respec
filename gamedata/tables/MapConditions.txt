@@ -1,0 +1,112 @@
+TestConditionTag | RequiredTag=swamp_biome | MinLevel=1 | MaxLevel=100
+TestConditionIgnoreTag | IgnoreTag=swamp_biome | MinLevel=1 | MaxLevel=100
+TestConditionStat | RequiredStats=consecrated_path_damage_+% | MinLevel=1 | MaxLevel=100
+TestConditionIgnoreStats | IgnoreStats=consecrated_path_damage_+% | MinLevel=1 | MaxLevel=100
+TestConditionArea | Area=Mesa (MapMesa) | MinLevel=1 | MaxLevel=100
+TestConditionLevel | MinLevel=60 | MaxLevel=65
+CorruptedMap | RequiredStats=map_is_corrupted | MinLevel=1 | MaxLevel=100
+CorruptedWaystone | RequiredStats=map_is_corrupted_waystone | MinLevel=1 | MaxLevel=100
+CoalescedCorruption | RequiredStats=map_is_corrupted + map_beyond_rules | MinLevel=1 | MaxLevel=100
+CorruptedNexus | RequiredStats=map_is_corrupted + map_beyond_rules + map_spawn_beyond_boss_after_last_rare_defeated | MinLevel=1 | MaxLevel=100
+Cleansed | RequiredStats=map_is_cleansed | MinLevel=1 | MaxLevel=100
+BiomeIsWater | RequiredStats=map_water_biome | RequiredTag=water_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsMountain | RequiredStats=map_mountain_biome | RequiredTag=mountain_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsGrass | RequiredStats=map_grass_biome | RequiredTag=grass_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsForest | RequiredStats=map_forest_biome | RequiredTag=forest_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsSwamp | RequiredStats=map_swamp_biome | RequiredTag=swamp_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsDesert | RequiredStats=map_desert_biome | RequiredTag=desert_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsEzomyteCity | RequiredStats=map_ezomyte_city_biome | RequiredTag=ezomyte_city | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsFaridunCity | RequiredStats=map_faridun_city_biome | RequiredTag=faridun_city | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsVaalCity | RequiredStats=map_vaal_city_biome | RequiredTag=vaal_city | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsOcean | RequiredStats=map_ocean_biome | RequiredTag=ocean_biome | MinLevel=1 | MaxLevel=100 | ?10=2
+BiomeIsCity | MinLevel=1 | MaxLevel=100 | TagStats=map_ezomyte_city_biome + map_faridun_city_biome + map_vaal_city_biome | Tags=vaal_city + ezomyte_city + faridun_city | ?10=2
+BiomeIsNotCity | IgnoreStats=map_ezomyte_city_biome + map_faridun_city_biome + map_vaal_city_biome | IgnoreTag=vaal_city + ezomyte_city + faridun_city | MinLevel=1 | MaxLevel=100
+MapUniqueMerchant03_Beach | Area=Moment of Zen (MapUniqueMerchant03_Beach) | MinLevel=1 | MaxLevel=100
+MapUniqueMerchant03_Tropical | Area=Moment of Zen (MapUniqueMerchant03_Tropical) | MinLevel=1 | MaxLevel=100
+MapUniqueMerchant03_Raft | Area=Moment of Zen (MapUniqueMerchant03_Raft) | MinLevel=1 | MaxLevel=100
+MapUniqueSelenite | Area=The Silent Cave (MapUniqueSelenite) | MinLevel=1 | MaxLevel=100
+MapUniqueUntaintedParadise | Area=Untainted Paradise (MapUniqueUntaintedParadise) | MinLevel=1 | MaxLevel=100
+IsMarakethCultureArea | RequiredTag=maraketh_culture_area | MinLevel=1 | MaxLevel=100
+IsVaalCultureArea | RequiredTag=vaal_culture_area | MinLevel=1 | MaxLevel=100
+IsNeutralCultureArea | RequiredTag=neutral_culture_area | MinLevel=1 | MaxLevel=100
+IsKaruiCultureArea | RequiredTag=karui_culture_area | MinLevel=1 | MaxLevel=100
+IsEzomyteCultureArea | RequiredTag=ezomyte_culture_area | MinLevel=1 | MaxLevel=100
+IsTwilightOrderCultureArea | RequiredTag=twilightorder_culture_area | MinLevel=1 | MaxLevel=100
+IsPrecursorCultureArea | RequiredTag=precursor_culture_area | MinLevel=1 | MaxLevel=100
+IsOriathanCultureArea | RequiredTag=oriathan_culture_area | MinLevel=1 | MaxLevel=100
+IsCarverCultureArea | RequiredTag=carver_culture_area | MinLevel=1 | MaxLevel=100
+IsLostMenCultureArea | RequiredTag=lostmen_culture_area | MinLevel=1 | MaxLevel=100
+IsFaridunCultureArea | RequiredTag=faridun_culture_area | MinLevel=1 | MaxLevel=100
+MapUniqueLake | Area=The Fractured Lake (MapUniqueLake) | MinLevel=1 | MaxLevel=100
+HasMapbossAugment | RequiredStats=map_tower_augments_num_mapboss_augments | MinLevel=1 | MaxLevel=100
+HasBreachAugment | RequiredStats=map_tower_augments_num_breach_augments | MinLevel=1 | MaxLevel=100
+HasExpeditionAugment | RequiredStats=map_tower_augments_num_expedition_augments | MinLevel=1 | MaxLevel=100
+HasDeliriumAugment | RequiredStats=map_tower_augments_num_delirium_augments | MinLevel=1 | MaxLevel=100
+HasRitualAugment | RequiredStats=map_tower_augments_num_ritual_augments | MinLevel=1 | MaxLevel=100
+HasGenericAugment | RequiredStats=map_tower_augments_num_generic_augments | MinLevel=1 | MaxLevel=100
+HasAbyssAugment | RequiredStats=map_tower_augments_num_abyss_augments | MinLevel=1 | MaxLevel=100
+HasIncursionAugment | RequiredStats=map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+NoMapbossAugment | IgnoreStats=map_tower_augments_num_mapboss_augments | MinLevel=1 | MaxLevel=100
+NoBreachAugment | IgnoreStats=map_tower_augments_num_breach_augments | MinLevel=1 | MaxLevel=100
+NoExpeditionAugment | IgnoreStats=map_tower_augments_num_expedition_augments | MinLevel=1 | MaxLevel=100
+NoDeliriumAugment | IgnoreStats=map_tower_augments_num_delirium_augments | MinLevel=1 | MaxLevel=100
+NoRitualAugment | IgnoreStats=map_tower_augments_num_ritual_augments | MinLevel=1 | MaxLevel=100
+NoGenericAugment | IgnoreStats=map_tower_augments_num_generic_augments | MinLevel=1 | MaxLevel=100
+NoAbyssAugment | IgnoreStats=map_tower_augments_num_abyss_augments | MinLevel=1 | MaxLevel=100
+NoIncursionAugment | IgnoreStats=map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+NoAbyssAugmentNoOverrun | IgnoreStats=map_tower_augments_num_abyss_augments + map_abyss_overrun_no_monsters | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_%_all_damage_to_gain_as_fire | RequiredStats=map_monsters_%_all_damage_to_gain_as_fire | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_%_all_damage_to_gain_as_cold | RequiredStats=map_monsters_%_all_damage_to_gain_as_cold | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_%_all_damage_to_gain_as_lightning | RequiredStats=map_monsters_%_all_damage_to_gain_as_lightning | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_damage_+% | RequiredStats=map_monsters_damage_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monster_attack_cast_and_movement_speed_+% | RequiredStats=map_monster_attack_cast_and_movement_speed_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_critical_strike_chance_+% | RequiredStats=map_monsters_critical_strike_chance_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_life_+% | RequiredStats=map_monsters_life_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_additional_elemental_resistance | RequiredStats=map_monsters_additional_elemental_resistance | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_chance_to_poison_on_hit_% | RequiredStats=map_monsters_chance_to_poison_on_hit_% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_chance_to_inflict_bleeding_% | RequiredStats=map_monsters_chance_to_inflict_bleeding_% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_stun_threshold_+% | RequiredStats=map_monsters_stun_threshold_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_ailment_threshold_+% | RequiredStats=map_monsters_ailment_threshold_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_armour_break_physical_damage_%_dealt_as_armour_break | RequiredStats=map_monsters_armour_break_physical_damage_%_dealt_as_armour_break | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_accuracy_rating_+% | RequiredStats=map_monsters_accuracy_rating_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_%_all_damage_to_gain_as_chaos | RequiredStats=map_monsters_%_all_damage_to_gain_as_chaos | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_hit_damage_stun_multiplier_+% | RequiredStats=map_monsters_hit_damage_stun_multiplier_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_elemental_ailment_chance_+% | RequiredStats=map_monsters_elemental_ailment_chance_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_additional_number_of_projecitles | RequiredStats=map_monsters_additional_number_of_projecitles | MinLevel=1 | MaxLevel=100
+HasStat_map_base_ground_fire_damage_to_deal_per_10_seconds | RequiredStats=map_base_ground_fire_damage_to_deal_per_10_seconds | MinLevel=1 | MaxLevel=100
+HasStat_map_ground_ice_base_magnitude | RequiredStats=map_ground_ice_base_magnitude | MinLevel=1 | MaxLevel=100
+HasStat_map_ground_lightning | RequiredStats=map_ground_lightning | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_penetrate_elemental_resistances_% | RequiredStats=map_monsters_penetrate_elemental_resistances_% | MinLevel=1 | MaxLevel=100
+HasStat_map_additional_player_maximum_resistances_% | RequiredStats=map_additional_player_maximum_resistances_% | MinLevel=1 | MaxLevel=100
+HasStat_map_player_charges_gained_+% | RequiredStats=map_player_charges_gained_+% | MinLevel=1 | MaxLevel=100
+HasStat_map_player_life_and_es_recovery_speed_+%_final | RequiredStats=map_player_life_and_es_recovery_speed_+%_final | MinLevel=1 | MaxLevel=100
+HasStat_map_player_cooldown_speed_+%_final | RequiredStats=map_player_cooldown_speed_+%_final | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_base_self_critical_strike_multiplier_-% | RequiredStats=map_monsters_base_self_critical_strike_multiplier_-% | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_curse_effect_on_self_+%_final | RequiredStats=map_monsters_curse_effect_on_self_+%_final | MinLevel=1 | MaxLevel=100
+HasStat_map_monsters_steal_charges | RequiredStats=map_monsters_steal_charges | MinLevel=1 | MaxLevel=100
+PowerfulMapBoss | RequiredStats=map_contains_powerful_map_boss | MinLevel=1 | MaxLevel=100
+InvadedByFaridun | RequiredStats=map_invaded_by_faridun | IgnoreStats=map_faridun_city_biome | MinLevel=1 | MaxLevel=100
+InvadedByEzomyte | RequiredStats=map_invaded_by_ezomyte | IgnoreStats=map_ezomyte_city_biome | MinLevel=1 | MaxLevel=100
+InvadedByVaal | RequiredStats=map_invaded_by_vaal | IgnoreStats=map_vaal_city_biome | MinLevel=1 | MaxLevel=100
+DeliriumGigaMirror | RequiredStats=map_delirium_has_giga_mirror | MinLevel=1 | MaxLevel=100
+DeliriumSimulacrum | Area=Simulacrum of Delusion (Delirium_Act1Town) | MinLevel=1 | MaxLevel=100
+PinnacleBoss | RequiredTag=pinnacle_boss | MinLevel=1 | MaxLevel=100
+IncursionTemple | Area=Atziri's Temple (IncursionTemple) | MinLevel=1 | MaxLevel=100
+MapArea | RequiredStats=map_tier | MinLevel=1 | MaxLevel=100
+OnlyMapbossAugment | RequiredStats=map_tower_augments_num_mapboss_augments | IgnoreStats=map_tower_augments_num_breach_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_abyss_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyBreachAugment | RequiredStats=map_tower_augments_num_breach_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_abyss_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyExpeditionAugment | RequiredStats=map_tower_augments_num_expedition_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_breach_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_abyss_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyDeliriumAugment | RequiredStats=map_tower_augments_num_delirium_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_breach_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_abyss_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyRitualAugment | RequiredStats=map_tower_augments_num_ritual_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_breach_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_abyss_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyGenericAugment | RequiredStats=map_tower_augments_num_generic_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_breach_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_abyss_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyAbyssAugment | RequiredStats=map_tower_augments_num_abyss_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_breach_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_incursion_augments | MinLevel=1 | MaxLevel=100
+OnlyIncursionAugment | RequiredStats=map_tower_augments_num_incursion_augments | IgnoreStats=map_tower_augments_num_mapboss_augments + map_tower_augments_num_breach_augments + map_tower_augments_num_expedition_augments + map_tower_augments_num_delirium_augments + map_tower_augments_num_ritual_augments + map_tower_augments_num_generic_augments + map_tower_augments_num_abyss_augments | MinLevel=1 | MaxLevel=100
+LogbookArea | RequiredStats=map_expedition_is_logbook_area | MinLevel=1 | MaxLevel=100
+NonLogbookArea | IgnoreStats=map_expedition_is_logbook_area | MinLevel=1 | MaxLevel=100
+NoFogBank | IgnoreStats=jank_custom_bits_are_map_endgame_fog_depth_and_fog_bank_id | MinLevel=1 | MaxLevel=100
+NotForbiddenRitesLeague | IgnoreStats=map_ritual_area_groups_enabled | MinLevel=1 | MaxLevel=100
+TowerArea | RequiredTag=map_tower | MinLevel=1 | MaxLevel=100
+HasAncientModifier | RequiredStats=map_has_ancient_modifier | MinLevel=1 | MaxLevel=100
+AreaHasNotBeenUncompleted | IgnoreStats=map_is_force_uncompleted_area | MinLevel=1 | MaxLevel=100
+DoesNotHaveBeyondRules | IgnoreStats=map_beyond_rules | MinLevel=1 | MaxLevel=100
+DoesNotHaveRandomVampireShrines | IgnoreStats=map_shrines_can_be_vampire | MinLevel=1 | MaxLevel=100

@@ -1,0 +1,7 @@
+AreaDenialDaemon | ?1=yes
+CentralObjectDaemon | ?1=yes
+TurretDaemon | ?1=yes
+PlayerAttachedDaemon | ?1=yes
+SpawnOneDaemon | ?1=yes
+Wager | ?1=yes
+WagerShade | ?1=yes

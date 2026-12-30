@@ -1,0 +1,24 @@
+Exalted Orb | CurrencyItem=Exalted Orb | Code=exalted
+Greater Exalted Orb | CurrencyItem=Greater Exalted Orb | Code=greater-exalted-orb
+Perfect Exalted Orb | CurrencyItem=Perfect Exalted Orb | Code=perfect-exalted-orb
+Divine Orb | CurrencyItem=Divine Orb | Code=divine
+Chaos Orb | CurrencyItem=Chaos Orb | Code=chaos
+Greater Chaos Orb | CurrencyItem=Greater Chaos Orb | Code=greater-chaos-orb
+Perfect Chaos Orb | CurrencyItem=Perfect Chaos Orb | Code=perfect-chaos-orb
+Orb of Alchemy | CurrencyItem=Orb of Alchemy | Code=alch
+Orb of Annulment | CurrencyItem=Orb of Annulment | Code=annul
+Regal Orb | CurrencyItem=Regal Orb | Code=regal
+Greater Regal Orb | CurrencyItem=Greater Regal Orb | Code=greater-regal-orb
+Perfect Regal Orb | CurrencyItem=Perfect Regal Orb | Code=perfect-regal-orb
+Orb of Transmutation | CurrencyItem=Orb of Transmutation | Code=transmute
+Greater Orb of Transmutation | CurrencyItem=Greater Orb of Transmutation | Code=greater-orb-of-transmutation
+Perfect Orb of Transmutation | CurrencyItem=Perfect Orb of Transmutation | Code=perfect-orb-of-transmutation
+Orb of Augmentation | CurrencyItem=Orb of Augmentation | Code=aug
+Greater Orb of Augmentation | CurrencyItem=Greater Orb of Augmentation | Code=greater-orb-of-augmentation
+Perfect Orb of Augmentation | CurrencyItem=Perfect Orb of Augmentation | Code=perfect-orb-of-augmentation
+Orb of Chance | CurrencyItem=Orb of Chance | Code=chance
+Vaal Orb | CurrencyItem=Vaal Orb | Code=vaal
+Artificer's Orb | CurrencyItem=Artificer's Orb | Code=artificers
+Fracturing Orb | CurrencyItem=Fracturing Orb | Code=fracturing-orb
+Mirror of Kalandra | CurrencyItem=Mirror of Kalandra | Code=mirror
+Scroll of Wisdom | CurrencyItem=Scroll of Wisdom | Code=wisdom

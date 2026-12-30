@@ -1,0 +1,5 @@
+Minor Afflictions (MinorCurse) | Curse=yes | Name=Minor Afflictions
+Minor Boons (MinorBoon) | Boon=yes | Name=Minor Boons
+Major Afflictions (MajorCurse) | Curse=yes | Name=Major Afflictions
+Major Boons (MajorBoon) | Boon=yes | Name=Major Boons
+Pledges (Pact) | Name=Pledges

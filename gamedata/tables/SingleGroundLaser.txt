@@ -1,0 +1,25 @@
+DelveAbyssLich3ChannelledBeam | MiscBeams=DelveAbyssLich3ChannelledBeam | MiscAnimated=DelveAbyssLichBossChannelledBeamImpact | ?3=40 | ?4=root | ?15=2 | ?16=2 | ?17=yes
+1 | MiscBeams=LegionTemplarSkyBeamBeam | MiscAnimated=LegionTemplarSkyBeamImpact | ?3=40 | ?4=R_Weapon | ?6=30 | ?15=2 | ?16=2 | ?17=yes
+2 | MiscBeams=HarvestHellionGodzillaBeam | MiscAnimated=HarvestHellionGodzillaBeamImpact | ?3=20 | ?4=mouth_fx_mid | ?5=yes | ?8=20 | ?9=78 | ?15=2 | ?16=2 | ?17=yes
+3 | MiscBeams=HarvestHellionGodzillaBeam | MiscAnimated=HarvestHellionGodzillaBeamImpact | ?3=20 | ?4=mouth_fx_mid | ?6=30 | ?15=2 | ?16=2 | ?17=yes
+4 | MiscBeams=HellscapeDemonFodderFaceLaser | ?3=18 | ?4=facelaser | ?5=yes | ?6=10 | ?7=yes | ?15=1 | ?16=2
+5 | MiscBeams=DelveAbyssLichTotemPurpleBeam | ?3=36 | ?4=root | ?5=yes | ?15=2 | ?16=2 | ?17=yes
+6 | MiscBeams=DelveAbyssLichTotemPurpleBeam | ?3=20 | ?4=root | ?5=yes | ?15=2 | ?16=2 | ?17=yes
+7 | MiscBeams=BrutalPirateLordScorchBeam | MiscAnimated=BrutalPirateLordScorchBeamImpact | ?3=15 | ?4=aux_lantern | ?5=yes | ?8=20 | ?9=78 | ?15=2 | ?16=2 | ?17=yes
+8 | MiscBeams=UltimatumCrystalTotemBeam | MiscAnimated=UltimatumCrystalTotemBeamImpact | ?3=20 | ?4=aux_laser | ?5=yes | ?8=20 | ?9=78 | ?15=2 | ?16=2 | ?17=yes
+9 | MiscBeams=ExpeditionArmourBeam | MiscAnimated=ExpeditionArmourBeamImpact | ?3=20 | ?4=aux_L_Weapon_attachment | ?6=10 | ?7=yes | ?15=2 | ?16=2 | ?17=yes
+10 | MiscBeams=ConsumeBossDoomLaserBeam | MiscAnimated=ConsumeBossDoomLaserImpact | ?3=20 | ?4=death_beam | ?5=yes | MiscBeamsPulse=ConsumeBossDoomLaserPulseBeam | MiscAnimatedPulse=ConsumeBossDoomLaserPulseImpact | ?12=30 | ?13=yes | ?15=2 | ?16=2 | ?17=yes
+11 | MiscBeams=SanctumTotemHolySkyBeamBeam | MiscAnimated=SanctumTotemHolySkyBeamImpact | ?3=18 | ?4=stone_jntBnd | ?5=yes | ?9=78 | ?12=5 | ?15=1 | ?17=yes
+12 | MiscBeams=ChimeraBossFrostLaser | MiscAnimated=ChimeraBossFrostBreath | ?3=1 | ?4=head_Ice_dir | ?8=16 | ?9=24 | ?15=1 | ?17=yes
+13 | MiscBeams=EelBossLightningLaser | MiscAnimated=ConsumeBossDoomLaserImpact | ?3=30 | ?4=antenna_jntBnd_9 | ?5=yes | ?6=60 | ?7=yes | ?15=2 | ?16=2 | ?17=yes
+14 | MiscBeams=FallenLunarisBeam | MiscAnimated=FallenLunarisBeamImpact | ?3=7 | ?4=laser_start | ?5=yes | ?6=25 | ?12=28 | ?15=2 | ?16=2 | ?17=yes
+15 | MiscBeams=SunWorshipperEyeLaser | MiscAnimated=SunWorshipperEyeLaserImpact | ?3=12 | ?4=FX_laserStart | ?5=yes | ?6=25 | ?12=30 | ?15=2
+16 | MiscBeams=BreachFallenLunarisBeam | MiscAnimated=BreachEliteFallenLunarisBeamImpact | ?3=7 | ?4=laser_start | ?5=yes | ?6=25 | ?12=28 | ?15=2 | ?16=2 | ?17=yes
+17 | MiscBeams=GeneticsScientistMaleEyeLaser | MiscAnimated=GeneticsScientistMaleEyeLaserImpact | ?3=20 | ?4=FX_laserStart | ?5=yes | ?6=25 | ?12=30 | ?15=2
+18 | MiscBeams=GeneticsScientistMaleEyeLaser | MiscAnimated=GeneticsScientistMaleEyeLaserImpact | ?3=20 | ?4=FX_laserStart | ?5=yes | ?6=25 | ?7=yes | ?12=30 | ?15=2
+19 | MiscBeams=GeneticsScientistFemaleEyeLaser | MiscAnimated=GeneticsScientistFemaleEyeLaserImpact | ?3=20 | ?4=FX_laserStart | ?5=yes | ?6=25 | ?12=30 | ?15=2
+20 | MiscBeams=GeneticsScientistFemaleEyeLaser | MiscAnimated=GeneticsScientistFemaleEyeLaserImpact | ?3=20 | ?4=FX_laserStart | ?5=yes | ?6=25 | ?7=yes | ?12=30 | ?15=2
+21 | MiscBeams=TwilightOrderMessengerLaser | MiscAnimated=TwilightOrderMessengerLaserImpact | ?3=20 | ?4=aux_weapon_top | ?5=yes | ?6=25 | ?15=2
+22 | MiscBeams=AsalasDevotedIceBeam | MiscAnimated=AsalasDevotedIceBeamImpact | ?3=7 | ?4=aux_head_jntBnd | ?5=yes | ?6=25 | ?12=28 | ?15=2 | ?16=2 | ?17=yes
+23 | MiscBeams=TwilightOrderMessengerLaser | MiscAnimated=TwilightOrderMessengerLaserImpact | ?3=20 | ?4=aux_weapon_top | ?5=yes | ?6=25 | ?15=2
+24 | MiscBeams=SocketedHeadDoryaniLaserBeam | ?3=10 | ?4=face_jntBnd | ?5=yes | ?6=15 | ?15=2 | ?17=yes

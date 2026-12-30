@@ -1,0 +1,3 @@
+Lesser | BonusCount=3 | AffinityCount=19
+Medium | BonusCount=5 | AffinityCount=59
+Greater | BonusCount=7 | AffinityCount=19

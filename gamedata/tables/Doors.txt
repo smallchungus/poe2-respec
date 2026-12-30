@@ -1,0 +1,9 @@
+Door | ?1=yes
+IncaDoorLight | ?1=yes
+BellyArseDoor | ?1=yes
+DoorTriggerableNotarget | ?1=yes
+Door_grate_temp | ?1=yes
+ScepterDoorLight | ?1=yes
+Smashable | ?1=yes
+SmashableNoHighlight | ?1=yes
+LabyrinthSmashableDoor | ?1=yes

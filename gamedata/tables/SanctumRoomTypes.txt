@@ -1,0 +1,26 @@
+Explore | QuestFlagEnter=Sanctum-ExploreEntered | QuestFlagComplete=Sanctum-ExploreCompleted | ?9=Escape Trial + Escape Trial + Escape Trial + Escape Trial
+TimerArena | QuestFlagEnter=Sanctum-TimerArenaEntered | QuestFlagComplete=Sanctum-TimerArenaCompleted | ?9=Hourglass Trial + Hourglass Trial + Hourglass Trial + Hourglass Trial
+PortalArena | QuestFlagEnter=Sanctum-PortalArenaEntered | QuestFlagComplete=Sanctum-PortalArenaCompleted | ?9=Ritual Trial + Ritual Trial + Ritual Trial + Ritual Trial
+Lair | QuestFlagEnter=Sanctum-RareLairEntered | QuestFlagComplete=Sanctum-RareLairCompleted | ?9=Chalice Trial + Chalice Trial + Chalice Trial + Chalice Trial
+Maze | QuestFlagEnter=Sanctum-PuzzleEntered | QuestFlagComplete=Sanctum-ExploreCompleted | ?9=Sacred Chronicles + Sacred Chronicles + Sacred Chronicles + Sacred Chronicles
+Gauntlet | QuestFlagEnter=Sanctum-PuzzleEntered | QuestFlagComplete=Sanctum-ExploreCompleted | ?9=Gauntlet Trial + Gauntlet Trial + Gauntlet Trial + Gauntlet Trial
+Miniboss | ?2=yes | QuestFlagEnter=Sanctum-KillBossEntered | QuestFlagComplete=Sanctum-KillBossCompleted | ?7=yes | ?9=Scriptorium + Reliquary + Sanctum Bellum + Mausoleum
+Vault | QuestFlagEnter=Sanctum-ExploreEntered | QuestFlagComplete=Sanctum-ExploreCompleted | ?9=Repository + Treasury + Forsaken Arcae + Templar Coffers
+Puzzle | QuestFlagEnter=Sanctum-PuzzleEntered | QuestFlagComplete=Sanctum-PuzzleCompleted | ?9=Puzzle + Conundrum + Enigma + Quandary
+Boss | QuestFlagEnter=Sanctum-KillFloorBossEntered | QuestFlagComplete=Sanctum-KillFloorBossCompleted | ?5=yes | ?7=yes | ?9=Collapsing Cavern + Ceremonial Chamber + Sand Pit + Outside of Time
+Merchant | ?1=yes | Description=Contains Merchant | ?9=Merchant + Merchant + Merchant + Merchant
+LegendHonor | ?1=yes | Description=Awards a Shrine to restore Honour | ?9=Honour Tabana + Honour Tabana + Honour Tabana + Honour Tabana
+LegendPledge | ?1=yes | Description=Awards a Pledge which can be accepted to change the Trial's Parameters | ?9=Pledge to Kochai + Pledge to Kochai + Pledge to Kochai + Pledge to Kochai
+LegendWater | ?1=yes | Description=Awards a Shrine to restore Honour and gain Sacred Water | ?9=Honour Halani + Honour Halani + Honour Halani + Honour Halani | ?12=yes
+LegendCurse | ?1=yes | Description=Awards a Shrine that greatly restores Honour and burdens you with an Affliction | ?9=Honour Ahkeli + Honour Ahkeli + Honour Ahkeli + Honour Ahkeli
+LegendBoon | ?1=yes | Description=Awards a Shrine that restores Honour and grants you a Boon | ?9=Honour Orbala + Honour Orbala + Honour Orbala + Honour Orbala
+LegendRandom | ?1=yes | Description=Awards a Shrine that bestows the fickle Blessings of the Wind | ?9=Honour Galai + Honour Galai + Honour Galai + Honour Galai
+WaterMajor | ?1=yes | Description=Awards a Large Sacred Water Fountain | ?9=Fountain + Fountain + Fountain + Fountain
+WaterMinor | ?1=yes | Description=Awards a Sacred Water Fountain | ?9=Fountain + Fountain + Fountain + Fountain
+Final | ?1=yes | ?9=Candlelit Chapel + Candlelit Chapel + Candlelit Chapel + Candlelit Chapel
+BronzeKey | ?1=yes | Description=Awards Bronze Key | ?9=Bronze Key + Bronze Key + Bronze Key + Bronze Key
+SilverKey | ?1=yes | Description=Awards Silver Key | ?9=Silver Key + Silver Key + Silver Key + Silver Key
+GoldKey | ?1=yes | Description=Awards Gold Key | ?9=Gold Key + Gold Key + Gold Key + Gold Key
+BronzeKeyChest | ?1=yes | Description=Awards a Bronze Cache. Requires a Bronze Key to Open | ?9=Bronze Cache + Bronze Cache + Bronze Cache + Bronze Cache
+SilverKeyChest | ?1=yes | Description=Awards a Silver Cache. Requires a Silver Key to Open | ?9=Silver Cache + Silver Cache + Silver Cache + Silver Cache
+GoldKeyChest | ?1=yes | Description=Awards a Gold Cache. Requires a Gold Key to Open | ?9=Golden Cache + Golden Cache + Golden Cache + Golden Cache

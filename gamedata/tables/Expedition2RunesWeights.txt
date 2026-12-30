@@ -1,0 +1,175 @@
+0 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Tempest | MinAreaLevel=1 | MaxAreaLevel=16 | TableComments=START OF 2 SLOTS | ?9=4536
+1 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Momentum | MinAreaLevel=1 | MaxAreaLevel=45 | ?9=4537
+2 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Fire | MinAreaLevel=4 | MaxAreaLevel=16 | ?9=4538
+3 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Cold | MinAreaLevel=4 | MaxAreaLevel=16 | ?9=4539
+4 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Lightning | MinAreaLevel=4 | MaxAreaLevel=16 | ?9=4540
+5 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Fire | MinAreaLevel=15 | MaxAreaLevel=40 | ?9=4541
+6 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Momentum | MinAreaLevel=4 | MaxAreaLevel=16 | ?9=4542
+7 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Tempest | MinAreaLevel=4 | MaxAreaLevel=16 | ?9=4543
+8 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Stone | MinAreaLevel=5 | MaxAreaLevel=64 | ?9=4544
+9 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Arcane | MinAreaLevel=5 | MaxAreaLevel=16 | ?9=4545
+10 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Cold | MinAreaLevel=5 | MaxAreaLevel=16 | ?9=4546
+51 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=5 | MaxAreaLevel=64 | ?9=4547
+11 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Stone | MinAreaLevel=5 | MaxAreaLevel=16 | ?9=4548
+12 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Cyclonic | MinAreaLevel=100 | MaxAreaLevel=100 | ?9=4549
+13 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Moon | MinAreaLevel=5 | MaxAreaLevel=30 | ?9=4550
+14 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Electrocuting | MinAreaLevel=8 | MaxAreaLevel=16 | ?9=4551
+15 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Prismatic | MinAreaLevel=12 | MaxAreaLevel=40 | ?9=4552
+16 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Rage | MinAreaLevel=15 | MaxAreaLevel=35 | ?9=4553
+17 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Moon | MinAreaLevel=15 | MaxAreaLevel=35 | ?9=4554
+18 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Tidal | MinAreaLevel=15 | MaxAreaLevel=35 | ?9=4555
+19 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Protective | MinAreaLevel=15 | MaxAreaLevel=30 | ?9=4556
+20 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Cyclonic | MinAreaLevel=15 | MaxAreaLevel=35 | ?9=4557
+21 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Rebirth | MinAreaLevel=12 | MaxAreaLevel=35 | ?9=4558
+22 | RecipeRuneCount=2 | HighlightedRuneSlot=1 | HighlightedRune=Gasp | MinAreaLevel=15 | MaxAreaLevel=35 | ?9=4559
+52 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Vision | MinAreaLevel=15 | MaxAreaLevel=35 | ?9=4560
+53 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Celestial | MinAreaLevel=25 | MaxAreaLevel=75 | ?9=4561
+23 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Adaptive | MinAreaLevel=18 | MaxAreaLevel=64 | ?9=4562
+24 | RecipeRuneCount=2 | HighlightedRuneSlot=2 | HighlightedRune=Protective | MinAreaLevel=15 | MaxAreaLevel=40 | ?9=4563
+25 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Rage | MinAreaLevel=30 | MaxAreaLevel=74 | TableComments=START OF 3 SLOTS | ?9=4564
+26 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Moon | MinAreaLevel=30 | MaxAreaLevel=74 | ?9=4565
+27 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Tidal | MinAreaLevel=30 | MaxAreaLevel=74 | ?9=4566
+28 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Protective | MinAreaLevel=30 | MaxAreaLevel=77 | ?9=4567
+29 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Cyclonic | MinAreaLevel=30 | MaxAreaLevel=77 | ?9=4568
+30 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Protective | MinAreaLevel=30 | MaxAreaLevel=77 | ?9=4569
+31 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=12 | MaxAreaLevel=100 | ?9=4570
+32 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Cyclonic | MinAreaLevel=13 | MaxAreaLevel=77 | ?9=4571
+33 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Ward | MinAreaLevel=30 | MaxAreaLevel=74 | ?9=4572
+34 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Celestial | MinAreaLevel=8 | MaxAreaLevel=77 | ?9=4573
+35 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Electrocuting | MinAreaLevel=15 | MaxAreaLevel=74 | ?9=4574
+36 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Vision | MinAreaLevel=30 | MaxAreaLevel=77 | ?9=4575
+37 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Rebirth | MinAreaLevel=28 | MaxAreaLevel=77 | ?9=4576
+38 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Tidal | MinAreaLevel=17 | MaxAreaLevel=100 | ?9=4577
+39 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Adaptive | MinAreaLevel=17 | MaxAreaLevel=74 | ?9=4578
+40 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Prismatic | MinAreaLevel=25 | MaxAreaLevel=100 | ?9=4579
+41 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Momentum | MinAreaLevel=44 | MaxAreaLevel=77 | ?9=4580
+43 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Bloodletting | MinAreaLevel=24 | MaxAreaLevel=100 | ?9=4582
+44 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Arcane | MinAreaLevel=8 | MaxAreaLevel=100 | ?9=4583
+45 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Ward | MinAreaLevel=23 | MaxAreaLevel=77 | ?9=4584
+46 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Earth | MinAreaLevel=44 | MaxAreaLevel=77 | ?9=4585
+47 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Prismatic | MinAreaLevel=55 | MaxAreaLevel=77 | ?9=4586
+48 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Sky | MinAreaLevel=33 | MaxAreaLevel=77 | ?9=4587
+49 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Stone | MinAreaLevel=100 | MaxAreaLevel=100 | ?9=4588
+50 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Stone | MinAreaLevel=30 | MaxAreaLevel=64 | ?9=4589
+54 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Rebirth | MinAreaLevel=30 | MaxAreaLevel=77 | ?9=4590
+55 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Rage | MinAreaLevel=12 | MaxAreaLevel=74 | TableComments=START OF 4 SLOTS | ?9=4591
+56 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Oath | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4592
+57 | RecipeRuneCount=4 | HighlightedRuneSlot=4 | HighlightedRune=Momentum | MinAreaLevel=12 | MaxAreaLevel=74 | ?9=4593
+58 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Protective | MinAreaLevel=12 | MaxAreaLevel=74 | ?9=4594
+59 | RecipeRuneCount=4 | HighlightedRuneSlot=3 | HighlightedRune=Tidal | MinAreaLevel=24 | MaxAreaLevel=100 | ?9=4595
+60 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Moon | MinAreaLevel=15 | MaxAreaLevel=100 | ?9=4596
+61 | RecipeRuneCount=4 | HighlightedRuneSlot=4 | HighlightedRune=Ward | MinAreaLevel=44 | MaxAreaLevel=78 | ?9=4597
+62 | RecipeRuneCount=4 | HighlightedRuneSlot=4 | HighlightedRune=Cyclonic | MinAreaLevel=45 | MaxAreaLevel=100 | ?9=4598
+63 | RecipeRuneCount=4 | HighlightedRuneSlot=4 | HighlightedRune=Stone | MinAreaLevel=100 | MaxAreaLevel=100 | ?9=4599
+64 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Ward | MinAreaLevel=30 | MaxAreaLevel=74 | ?9=4600
+65 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Arcane | MinAreaLevel=15 | MaxAreaLevel=74 | ?9=4601
+66 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Prismatic | MinAreaLevel=45 | MaxAreaLevel=100 | ?9=4602
+67 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=24 | MaxAreaLevel=100 | ?9=4603
+68 | RecipeRuneCount=4 | HighlightedRuneSlot=3 | HighlightedRune=Soul | MinAreaLevel=24 | MaxAreaLevel=100 | ?9=4604
+69 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Moon | MinAreaLevel=15 | MaxAreaLevel=74 | ?9=4605
+70 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Earth | MinAreaLevel=15 | MaxAreaLevel=74 | ?9=4606
+71 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Sky | MinAreaLevel=15 | MaxAreaLevel=74 | ?9=4607
+72 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Toxic | MinAreaLevel=50 | MaxAreaLevel=74 | ?9=4608
+73 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Oath | MinAreaLevel=45 | MaxAreaLevel=100 | ?9=4609
+74 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Gasp | MinAreaLevel=50 | MaxAreaLevel=74 | ?9=4610
+75 | RecipeRuneCount=4 | HighlightedRuneSlot=4 | HighlightedRune=Wisdom | MinAreaLevel=15 | MaxAreaLevel=100 | ?9=4611
+76 | RecipeRuneCount=4 | HighlightedRuneSlot=3 | HighlightedRune=Power | MinAreaLevel=35 | MaxAreaLevel=100 | ?9=4612
+77 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Rebirth | MinAreaLevel=38 | MaxAreaLevel=100 | ?9=4613
+78 | RecipeRuneCount=5 | HighlightedRuneSlot=1 | HighlightedRune=Celestial | MinAreaLevel=65 | MaxAreaLevel=100 | TableComments=START OF 5 SLOTS | ?9=4614
+79 | RecipeRuneCount=5 | HighlightedRuneSlot=5 | HighlightedRune=Bond | MinAreaLevel=44 | MaxAreaLevel=100 | ?9=4615
+80 | RecipeRuneCount=5 | HighlightedRuneSlot=4 | HighlightedRune=Stone | MinAreaLevel=45 | MaxAreaLevel=100 | ?9=4616
+81 | RecipeRuneCount=5 | HighlightedRuneSlot=3 | HighlightedRune=Ward | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4617
+82 | RecipeRuneCount=5 | HighlightedRuneSlot=1 | HighlightedRune=Cyclonic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4618
+83 | RecipeRuneCount=5 | HighlightedRuneSlot=4 | HighlightedRune=Arcane | MinAreaLevel=55 | MaxAreaLevel=100 | ?9=4619
+84 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Fire | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4620
+85 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Arcane | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4621
+86 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Bond | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4622
+87 | RecipeRuneCount=5 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4623
+88 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Tidal | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4624
+89 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Bloodletting | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4625
+90 | RecipeRuneCount=5 | HighlightedRuneSlot=1 | HighlightedRune=Prismatic | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4626
+91 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Sky | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4627
+92 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Rage | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4628
+93 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Cold | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4629
+94 | RecipeRuneCount=5 | HighlightedRuneSlot=3 | HighlightedRune=Electrocuting | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4630
+95 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Toxic | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4631
+96 | RecipeRuneCount=5 | HighlightedRuneSlot=3 | HighlightedRune=Death | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4632
+97 | RecipeRuneCount=5 | HighlightedRuneSlot=5 | HighlightedRune=Tidal | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4633
+98 | RecipeRuneCount=5 | HighlightedRuneSlot=3 | HighlightedRune=Sky | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4634
+99 | RecipeRuneCount=5 | HighlightedRuneSlot=3 | HighlightedRune=Power | MinAreaLevel=55 | MaxAreaLevel=100 | ?9=4635
+100 | RecipeRuneCount=5 | HighlightedRuneSlot=2 | HighlightedRune=Rebirth | MinAreaLevel=44 | MaxAreaLevel=100 | ?9=4636
+101 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Oath | MinAreaLevel=70 | MaxAreaLevel=100 | TableComments=START OF 6 SLOTS | ?9=4637
+102 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4638
+103 | RecipeRuneCount=6 | HighlightedRuneSlot=2 | HighlightedRune=Vision | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4639
+104 | RecipeRuneCount=6 | HighlightedRuneSlot=4 | HighlightedRune=Moon | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4640
+105 | RecipeRuneCount=6 | HighlightedRuneSlot=3 | HighlightedRune=Bond | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4641
+106 | RecipeRuneCount=6 | HighlightedRuneSlot=6 | HighlightedRune=Time | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4642
+107 | RecipeRuneCount=6 | HighlightedRuneSlot=6 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4643
+108 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Momentum | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4644
+109 | RecipeRuneCount=6 | HighlightedRuneSlot=2 | HighlightedRune=Sky | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4645
+110 | RecipeRuneCount=6 | HighlightedRuneSlot=3 | HighlightedRune=Prismatic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4646
+111 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Fire | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4647
+112 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Cold | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4648
+113 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Lightning | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4649
+114 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Celestial | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4650
+115 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Toxic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4651
+116 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Time | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4652
+117 | RecipeRuneCount=6 | HighlightedRuneSlot=3 | HighlightedRune=Sky | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4653
+118 | RecipeRuneCount=6 | HighlightedRuneSlot=3 | HighlightedRune=Cyclonic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4654
+119 | RecipeRuneCount=6 | HighlightedRuneSlot=3 | HighlightedRune=Arcane | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4655
+120 | RecipeRuneCount=6 | HighlightedRuneSlot=5 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4656
+121 | RecipeRuneCount=6 | HighlightedRuneSlot=2 | HighlightedRune=Rebirth | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4657
+122 | RecipeRuneCount=6 | HighlightedRuneSlot=3 | HighlightedRune=Power | MinAreaLevel=65 | MaxAreaLevel=100 | ?9=4658
+123 | RecipeRuneCount=6 | HighlightedRuneSlot=4 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4659
+124 | RecipeRuneCount=7 | HighlightedRuneSlot=3 | HighlightedRune=Momentum | MinAreaLevel=70 | MaxAreaLevel=100 | TableComments=START of 7+ | ?8=yes | ?9=4660
+125 | RecipeRuneCount=7 | HighlightedRuneSlot=1 | HighlightedRune=Cyclonic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4661
+127 | RecipeRuneCount=7 | HighlightedRuneSlot=2 | HighlightedRune=Cold | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4663
+128 | RecipeRuneCount=7 | HighlightedRuneSlot=2 | HighlightedRune=Lightning | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4664
+129 | RecipeRuneCount=7 | HighlightedRuneSlot=2 | HighlightedRune=Fire | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4665
+130 | RecipeRuneCount=7 | HighlightedRuneSlot=2 | HighlightedRune=Toxic | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4666
+131 | RecipeRuneCount=7 | HighlightedRuneSlot=1 | HighlightedRune=Soul | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4667
+132 | RecipeRuneCount=7 | HighlightedRuneSlot=2 | HighlightedRune=Vision | MinAreaLevel=78 | MaxAreaLevel=100 | ?8=yes | ?9=4668
+133 | RecipeRuneCount=7 | HighlightedRuneSlot=1 | HighlightedRune=Wisdom | MinAreaLevel=78 | MaxAreaLevel=100 | ?8=yes | ?9=4669
+134 | RecipeRuneCount=7 | HighlightedRuneSlot=6 | HighlightedRune=Soul | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4670
+135 | RecipeRuneCount=7 | HighlightedRuneSlot=2 | HighlightedRune=Rebirth | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4671
+136 | RecipeRuneCount=7 | HighlightedRuneSlot=4 | HighlightedRune=Adaptive | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4672
+137 | RecipeRuneCount=8 | HighlightedRuneSlot=7 | HighlightedRune=Bloodletting | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4673
+138 | RecipeRuneCount=8 | HighlightedRuneSlot=7 | HighlightedRune=Moon | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4674
+139 | RecipeRuneCount=8 | HighlightedRuneSlot=2 | HighlightedRune=Rebirth | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4675
+140 | RecipeRuneCount=8 | HighlightedRuneSlot=2 | HighlightedRune=Bond | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4676
+142 | RecipeRuneCount=8 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4678
+143 | RecipeRuneCount=8 | HighlightedRuneSlot=8 | HighlightedRune=Rebirth | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4679
+144 | RecipeRuneCount=8 | HighlightedRuneSlot=4 | HighlightedRune=Fire | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4680
+145 | RecipeRuneCount=8 | HighlightedRuneSlot=6 | HighlightedRune=Vision | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4681
+146 | RecipeRuneCount=8 | HighlightedRuneSlot=4 | HighlightedRune=Tempest | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4682
+147 | RecipeRuneCount=8 | HighlightedRuneSlot=6 | HighlightedRune=Life | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4683
+148 | RecipeRuneCount=8 | HighlightedRuneSlot=8 | HighlightedRune=Cold | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4684
+149 | RecipeRuneCount=8 | HighlightedRuneSlot=4 | HighlightedRune=Moon | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4685
+151 | RecipeRuneCount=8 | HighlightedRuneSlot=8 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4687
+152 | RecipeRuneCount=9 | HighlightedRuneSlot=4 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4688
+153 | RecipeRuneCount=9 | HighlightedRuneSlot=6 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4689
+154 | RecipeRuneCount=9 | HighlightedRuneSlot=7 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4690
+155 | RecipeRuneCount=9 | HighlightedRuneSlot=9 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4691
+156 | RecipeRuneCount=9 | HighlightedRuneSlot=3 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4692
+157 | RecipeRuneCount=9 | HighlightedRuneSlot=1 | HighlightedRune=Adaptive | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4693
+158 | RecipeRuneCount=9 | HighlightedRuneSlot=1 | HighlightedRune=Celestial | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4694
+159 | RecipeRuneCount=9 | HighlightedRuneSlot=2 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | TableComments=Hinekora's Lock | ?9=4695
+160 | RecipeRuneCount=9 | HighlightedRuneSlot=1 | HighlightedRune=Power | MinAreaLevel=70 | MaxAreaLevel=100 | TableComments=Mirror | ?9=4696
+161 | RecipeRuneCount=10 | HighlightedRuneSlot=3 | HighlightedRune=Power | MinAreaLevel=78 | MaxAreaLevel=100 | ?8=yes | ?9=4697
+162 | RecipeRuneCount=6 | HighlightedRuneSlot=1 | HighlightedRune=Cyclonic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4698
+163 | RecipeRuneCount=9 | HighlightedRuneSlot=1 | HighlightedRune=Cyclonic | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4699
+164 | RecipeRuneCount=6 | HighlightedRuneSlot=4 | HighlightedRune=Ward | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4700
+165 | RecipeRuneCount=8 | HighlightedRuneSlot=8 | HighlightedRune=Lightning | MinAreaLevel=70 | MaxAreaLevel=100 | ?8=yes | ?9=4701
+166 | RecipeRuneCount=5 | HighlightedRuneSlot=4 | HighlightedRune=Bloodletting | MinAreaLevel=70 | MaxAreaLevel=100 | ?9=4702
+167 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Stone | MinAreaLevel=15 | MaxAreaLevel=70 | ?9=4703
+168 | RecipeRuneCount=3 | HighlightedRuneSlot=3 | HighlightedRune=Electrocuting | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4574
+169 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Ward | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4572
+170 | RecipeRuneCount=3 | HighlightedRuneSlot=2 | HighlightedRune=Adaptive | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4578
+171 | RecipeRuneCount=3 | HighlightedRuneSlot=1 | HighlightedRune=Momentum | MinAreaLevel=78 | MaxAreaLevel=100 | ?9=4580
+172 | RecipeRuneCount=4 | HighlightedRuneSlot=2 | HighlightedRune=Ward | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4600
+173 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Arcane | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4601
+174 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Moon | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4605
+175 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Earth | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4606
+176 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Sky | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4607
+177 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Toxic | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4608
+178 | RecipeRuneCount=4 | HighlightedRuneSlot=1 | HighlightedRune=Gasp | MinAreaLevel=75 | MaxAreaLevel=100 | ?9=4610

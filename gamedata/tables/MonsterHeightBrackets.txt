@@ -1,0 +1,9 @@
+Small | ?1=100 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=300 | ?5=1 | ?6=1.25 | Tag=small_height | ?8=30 | ?9=1 | ?10=0.8
+MediumSmall | ?1=100 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=300 | ?5=1 | ?6=1.15 | Tag=medium_small_height | ?8=50 | ?9=1 | ?10=0.9
+Medium | ?1=100 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=300 | ?5=1 | ?6=1.05 | Tag=medium_height | ?8=50 | ?9=1 | ?10=1
+Large | ?1=125 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=350 | ?5=1 | ?6=0.85 | Tag=large_height | ?8=20 | ?9=1 | ?10=1.25
+ExtraLarge | ?1=150 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=350 | ?5=1 | ?6=0.7 | Tag=extra_large_height | ?8=40 | ?9=1 | ?10=1.8
+ExtraExtraLarge | ?1=175 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=400 | ?5=1 | ?6=0.55 | Tag=extra_extra_large_height | ?8=70 | ?9=1 | ?10=2
+Kitava | ?1=200 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=350 | ?5=1 | ?6=0.35 | Tag=kitava_height | ?8=200 | ?9=1 | ?10=3
+ExtraSmall | ?1=100 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=300 | ?5=1 | ?6=1.5 | Tag=extra_small_height | ?8=50 | ?9=1 | ?10=0.7
+ExtraExtraSmall | ?1=100 | BuffVisuals1=affliction_split_buff | BuffVisuals2=affliction_split_buff_end | ?4=300 | ?5=1 | ?6=1.5 | Tag=extra_extra_small_height | ?8=40 | ?9=1 | ?10=0.5

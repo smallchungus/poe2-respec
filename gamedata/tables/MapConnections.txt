@@ -1,0 +1,118 @@
+The Riverbank (G1_1) | MapPinsKey0=The Riverbank (G1_1) | MapPinsKey1=Clearfell Encampment (G1_town) | ?6=1 | ?7=1
+Clearfell Encampment (G1_town) | MapPinsKey0=Clearfell Encampment (G1_town) | MapPinsKey1=Clearfell (G1_2) | ?6=1 | ?7=9
+Clearfell (G1_2) | MapPinsKey0=Clearfell (G1_2) | MapPinsKey1=Mud Burrow (G1_3) | ?6=1 | ?7=9
+Clearfell (G1_2) | MapPinsKey0=Clearfell (G1_2) | MapPinsKey1=The Grelwood (G1_4) | ?6=1 | ?7=9
+The Grelwood (G1_4) | MapPinsKey0=The Grelwood (G1_4) | MapPinsKey1=The Red Vale (G1_5) | ?6=1 | ?7=9
+The Grelwood (G1_4) | MapPinsKey0=The Grelwood (G1_4) | MapPinsKey1=The Grim Tangle (G1_6) | ?6=1 | ?7=9
+The Grelwood (G1_4) | MapPinsKey0=The Grelwood (G1_4) | MapPinsKey1=Root Hollow (G1_10) | ?6=1 | ?7=9
+The Grelwood (G1_4) | MapPinsKey0=The Grelwood (G1_4) | MapPinsKey1=Lost Catacombs (ExpeditionSubArea_Kalguur_Act1) | ?6=1 | ?7=9
+The Grim Tangle (G1_6) | MapPinsKey0=The Grim Tangle (G1_6) | MapPinsKey1=Cemetery of the Eternals (G1_7) | ?6=1 | ?7=9
+Cemetery of the Eternals (G1_7) | MapPinsKey0=Cemetery of the Eternals (G1_7) | MapPinsKey1=Mausoleum of the Praetor (G1_8) | ?6=1 | ?7=9
+Cemetery of the Eternals (G1_7) | MapPinsKey0=Cemetery of the Eternals (G1_7) | MapPinsKey1=Tomb of the Consort (G1_9) | ?6=1 | ?7=9
+Cemetery of the Eternals (G1_7) | MapPinsKey0=Cemetery of the Eternals (G1_7) | MapPinsKey1=Hunting Grounds (G1_11) | ?6=1 | ?7=9
+Hunting Grounds (G1_11) | MapPinsKey0=Hunting Grounds (G1_11) | MapPinsKey1=Freythorn (G1_12) | ?6=1 | ?7=9
+Hunting Grounds (G1_11) | MapPinsKey0=Hunting Grounds (G1_11) | MapPinsKey1=Ogham Farmlands (G1_13_1) | ?6=1 | ?7=9
+Ogham Farmlands (G1_13_1) | MapPinsKey0=Ogham Farmlands (G1_13_1) | MapPinsKey1=Ogham Village (G1_13_2) | ?6=1 | ?7=9
+Ogham Village (G1_13_2) | MapPinsKey0=Ogham Village (G1_13_2) | MapPinsKey1=The Manor Ramparts (G1_14) | ?6=1 | ?7=9
+The Manor Ramparts (G1_14) | MapPinsKey0=The Manor Ramparts (G1_14) | MapPinsKey1=Ogham Manor (G1_15) | ?6=1 | ?7=9
+Vastiri Outskirts (G2_1) | MapPinsKey0=Vastiri Outskirts (G2_1) | MapPinsKey1=Vastiri Outskirts (G2_town_marker0) | ?6=2 | ?7=9
+Vastiri Outskirts (G2_town_marker0) | MapPinsKey0=Vastiri Outskirts (G2_town_marker0) | MapPinsKey1=The Ardura Caravan (G2_town_marker1) | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker1) | MapPinsKey0=The Ardura Caravan (G2_town_marker1) | MapPinsKey1=Keth (G2_town_marker_keth) | ?6=2 | ?7=9
+Keth (G2_town_marker_keth) | MapPinsKey0=Keth (G2_town_marker_keth) | MapPinsKey1=The Ardura Caravan (G2_town_marker2) | QuestFlagStart=RisuRevealedTraitorsPassage | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker2) | MapPinsKey0=The Ardura Caravan (G2_town_marker2) | MapPinsKey1=Traitor's Passage (G2_town_marker_gates) | ?6=2 | ?7=9
+Traitor's Passage (G2_town_marker_gates) | MapPinsKey0=Traitor's Passage (G2_town_marker_gates) | MapPinsKey1=Traitor's Passage (G2_2) | QuestFlagStart=RisuRevealedTraitorsPassage | ?6=2 | ?7=9
+Keth (G2_town_marker_keth) | MapPinsKey0=Keth (G2_town_marker_keth) | MapPinsKey1=The Halani Gates (G2_town_marker_lockedgates) | ?6=2 | ?7=9
+The Halani Gates (G2_town_marker_lockedgates) | MapPinsKey0=The Halani Gates (G2_town_marker_lockedgates) | MapPinsKey1=The Halani Gates (G2_3a) | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker1) | MapPinsKey0=The Ardura Caravan (G2_town_marker1) | MapPinsKey1=Mawdun Quarry (G2_town_marker_quarry) | ?6=2 | ?7=9
+Mawdun Quarry (G2_town_marker_quarry) | MapPinsKey0=Mawdun Quarry (G2_town_marker_quarry) | MapPinsKey1=Mawdun Quarry (G2_10_1) | ?6=2 | ?7=9
+Mawdun Quarry (G2_10_1) | MapPinsKey0=Mawdun Quarry (G2_10_1) | MapPinsKey1=Mawdun Mine (G2_10_2) | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker1) | MapPinsKey0=The Ardura Caravan (G2_town_marker1) | MapPinsKey1=Skull of the Titan (G2_town_marker_expedition) | ?6=2 | ?7=9
+Skull of the Titan (G2_town_marker_expedition) | MapPinsKey0=Skull of the Titan (G2_town_marker_expedition) | MapPinsKey1=Skull of the Titan (ExpeditionSubArea_Kalguur_Act2) | ?6=2 | ?7=9
+Traitor's Passage (G2_2) | MapPinsKey0=Traitor's Passage (G2_2) | MapPinsKey1=The Halani Gates (G2_3) | ?6=2 | ?7=9
+Traitor's Passage (G2_town_marker_gates) | MapPinsKey0=Traitor's Passage (G2_town_marker_gates) | MapPinsKey1=The Ardura Caravan (G2_town_marker3) | ?6=2 | ?7=9
+Keth (G2_town_marker_keth) | MapPinsKey0=Keth (G2_town_marker_keth) | MapPinsKey1=Keth (G2_4_1) | ?6=2 | ?7=9
+Keth (G2_4_1) | MapPinsKey0=Keth (G2_4_1) | MapPinsKey1=The Lost City (G2_4_2) | ?6=2 | ?7=9
+The Lost City (G2_4_2) | MapPinsKey0=The Lost City (G2_4_2) | MapPinsKey1=Buried Shrines (G2_4_3) | ?6=2 | ?7=9
+The Lost City (G2_4_2_Underground) | MapPinsKey0=The Lost City (G2_4_2_Underground) | MapPinsKey1=Buried Shrines (G2_4_3_Underground) | ?6=2 | ?7=9
+Keth (G2_town_marker_keth) | MapPinsKey0=Keth (G2_town_marker_keth) | MapPinsKey1=Valley of the Titans (G2_town_marker_titans) | ?6=2 | ?7=9
+Valley of the Titans (G2_town_marker_titans) | MapPinsKey0=Valley of the Titans (G2_town_marker_titans) | MapPinsKey1=Valley of the Titans (G2_6) | ?6=2 | ?7=9
+Valley of the Titans (G2_6) | MapPinsKey0=Valley of the Titans (G2_6) | MapPinsKey1=The Titan Grotto (G2_7) | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker1) | MapPinsKey0=The Ardura Caravan (G2_town_marker1) | MapPinsKey1=Mastodon Badlands (G2_town_marker_badlands) | ?6=2 | ?7=9
+Mastodon Badlands (G2_town_marker_badlands) | MapPinsKey0=Mastodon Badlands (G2_town_marker_badlands) | MapPinsKey1=Mastodon Badlands (G2_5_1) | ?6=2 | ?7=9
+Mastodon Badlands (G2_5_1) | MapPinsKey0=Mastodon Badlands (G2_5_1) | MapPinsKey1=The Bone Pits (G2_5_2) | ?6=2 | ?7=9
+Mastodon Badlands (G2_5_1) | MapPinsKey0=Mastodon Badlands (G2_5_1) | MapPinsKey1=Lightless Passage (G2_Abyss_Intro) | ?6=2 | ?7=9
+Lightless Passage (G2_Abyss_Intro) | MapPinsKey0=Lightless Passage (G2_Abyss_Intro) | MapPinsKey1=The Well of Souls (G2_Abyss_Hub) | ?6=2 | ?7=9
+Lightless Passage (G2_Abyss_Intro_Underground) | MapPinsKey0=Lightless Passage (G2_Abyss_Intro_Underground) | MapPinsKey1=The Well of Souls (G2_Abyss_Hub_Underground) | ?6=2 | ?7=9
+Traitor's Passage (G2_town_marker_gates) | MapPinsKey0=Traitor's Passage (G2_town_marker_gates) | MapPinsKey1=The Sandstorm Barrier (G2_sandstorm) | QuestFlagStart=ZarkaHornQuestGiven | QuestFlagEnd=SandstormHornUsed | ?5=SandstormHornUsed | ?6=2 | ?7=9
+Keth (G2_town_marker_keth) | MapPinsKey0=Keth (G2_town_marker_keth) | MapPinsKey1=Trial of the Sekhemas (G2_town_marker_ascendancy) | ?6=2 | ?7=9
+Trial of the Sekhemas (G2_town_marker_ascendancy) | MapPinsKey0=Trial of the Sekhemas (G2_town_marker_ascendancy) | MapPinsKey1=Trial of the Sekhemas (G2_13) | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker3) | MapPinsKey0=The Ardura Caravan (G2_town_marker3) | MapPinsKey1=Deshar (G2_town_marker_spires) | QuestFlagStart=SandstormHornUsed | ?6=2 | ?7=9
+Deshar (G2_town_marker_spires) | MapPinsKey0=Deshar (G2_town_marker_spires) | MapPinsKey1=Deshar (G2_8) | QuestFlagStart=SandstormHornUsed | ?6=2 | ?7=9
+Deshar (G2_8) | MapPinsKey0=Deshar (G2_8) | MapPinsKey1=Path of Mourning (G2_9_1) | ?6=2 | ?7=9
+Path of Mourning (G2_9_1) | MapPinsKey0=Path of Mourning (G2_9_1) | MapPinsKey1=The Spires of Deshar (G2_9_2) | ?6=2 | ?7=9
+The Ardura Caravan (G2_town_marker3) | MapPinsKey0=The Ardura Caravan (G2_town_marker3) | MapPinsKey1=Dreadnought (G2_town_marker_dreadnought) | ?6=2 | ?7=9
+Dreadnought (G2_town_marker_dreadnought) | MapPinsKey0=Dreadnought (G2_town_marker_dreadnought) | MapPinsKey1=Dreadnought (G2_12) | ?6=2 | ?7=9
+Sandswept Marsh (G3_1) | MapPinsKey0=Sandswept Marsh (G3_1) | MapPinsKey1=Ziggurat Encampment (G3_town) | ?6=3 | ?7=9
+Ziggurat Encampment (G3_town) | MapPinsKey0=Ziggurat Encampment (G3_town) | MapPinsKey1=Jungle Ruins (G3_3) | ?6=3 | ?7=9
+Ziggurat Encampment (G3_town) | MapPinsKey0=Ziggurat Encampment (G3_town) | MapPinsKey1=The Drowned City (G3_8) | ?6=3 | ?7=9
+Ziggurat Encampment (G3_town) | MapPinsKey0=Ziggurat Encampment (G3_town) | MapPinsKey1=Temple of Kopec (G3_12) | QuestFlagStart=G3_12EntranceOpened | QuestFlagEnd=Visited-G3_town | ?6=3
+Ziggurat Encampment (G3_town) | MapPinsKey0=Ziggurat Encampment (G3_town) | MapPinsKey1=Utzaal (G3_14) | ?6=3
+Jungle Ruins (G3_3) | MapPinsKey0=Jungle Ruins (G3_3) | MapPinsKey1=The Matlan Waterways (G3_2_2) | QuestFlagStart=G3_2_2EntranceOpened | QuestFlagEnd=Visited-G3_3 | ?6=3 | ?7=9
+The Matlan Waterways (G3_2_2) | MapPinsKey0=The Matlan Waterways (G3_2_2) | MapPinsKey1=The Azak Bog (G3_7) | ?6=3 | ?7=9
+Infested Barrens (G3_2_1) | MapPinsKey0=Infested Barrens (G3_2_1) | MapPinsKey1=Chimeral Wetlands (G3_5) | ?6=3 | ?7=9
+Infested Barrens (G3_2_1) | MapPinsKey0=Infested Barrens (G3_2_1) | MapPinsKey1=Mystic Refuge (ExpeditionSubArea_Kalguur_Act3) | ?6=3 | ?7=9
+Jungle Ruins (G3_3) | MapPinsKey0=Jungle Ruins (G3_3) | MapPinsKey1=The Venom Crypts (G3_4) | ?6=3 | ?7=9
+Jungle Ruins (G3_3) | MapPinsKey0=Jungle Ruins (G3_3) | MapPinsKey1=Infested Barrens (G3_2_1) | ?6=3 | ?7=9
+Chimeral Wetlands (G3_5) | MapPinsKey0=Chimeral Wetlands (G3_5) | MapPinsKey1=Jiquani's Machinarium (G3_6_1) | ?6=3 | ?7=9
+Chimeral Wetlands (G3_5) | MapPinsKey0=Chimeral Wetlands (G3_5) | MapPinsKey1=The Temple of Chaos (G3_10) | ?6=3 | ?7=9
+Jiquani's Machinarium (G3_6_1) | MapPinsKey0=Jiquani's Machinarium (G3_6_1) | MapPinsKey1=Jiquani's Sanctum (G3_6_2) | ?6=3 | ?7=9
+Jiquani's Machinarium (G3_6_1_Underground) | MapPinsKey0=Jiquani's Machinarium (G3_6_1_Underground) | MapPinsKey1=Jiquani's Sanctum (G3_6_2_Underground) | ?6=3 | ?7=9
+The Drowned City (G3_8) | MapPinsKey0=The Drowned City (G3_8) | MapPinsKey1=The Molten Vault (G3_9) | ?6=3 | ?7=9
+The Drowned City (G3_8) | MapPinsKey0=The Drowned City (G3_8) | MapPinsKey1=Apex of Filth (G3_11) | ?6=3 | ?7=9
+Utzaal (G3_14) | MapPinsKey0=Utzaal (G3_14) | MapPinsKey1=Aggorat (G3_16) | ?6=3 | ?7=9
+Aggorat (G3_16) | MapPinsKey0=Aggorat (G3_16) | MapPinsKey1=The Black Chambers (G3_17) | ?6=3 | ?7=4
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Isle of Kin (G4_1_1) | ?6=4 | ?7=9
+Isle of Kin (G4_1_1) | MapPinsKey0=Isle of Kin (G4_1_1) | MapPinsKey1=Volcanic Warrens (G4_1_2) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Kedge Bay (G4_2_1) | ?6=4 | ?7=9
+Kedge Bay (G4_2_1) | MapPinsKey0=Kedge Bay (G4_2_1) | MapPinsKey1=Journey's End (G4_2_2) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Whakapanu Island (G4_3_1) | ?6=4 | ?7=9
+Whakapanu Island (G4_3_1) | MapPinsKey0=Whakapanu Island (G4_3_1) | MapPinsKey1=Singing Caverns (G4_3_2) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Eye of Hinekora (G4_4_1) | ?6=4 | ?7=9
+Eye of Hinekora (G4_4_1) | MapPinsKey0=Eye of Hinekora (G4_4_1) | MapPinsKey1=Halls of the Dead (G4_4_2) | ?6=4 | ?7=9
+Halls of the Dead (G4_4_2) | MapPinsKey0=Halls of the Dead (G4_4_2) | MapPinsKey1=Trial of the Ancestors (G4_4_3) | ?6=4 | ?7=4
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Abandoned Prison (G4_5_1) | ?6=4 | ?7=9
+Abandoned Prison (G4_5_1) | MapPinsKey0=Abandoned Prison (G4_5_1) | MapPinsKey1=Solitary Confinement (G4_5_2) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Shrike Island (G4_7) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Arastas (G4_8a) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Arastas (G4_8b) | ?6=4 | ?7=9
+Arastas (G4_8b) | MapPinsKey0=Arastas (G4_8b) | MapPinsKey1=The Excavation (G4_10_1) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Ngakanu (G4_11_1a) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Ngakanu (G4_11_1b) | ?6=4 | ?7=9
+Ngakanu (G4_11_1b) | MapPinsKey0=Ngakanu (G4_11_1b) | MapPinsKey1=Heart of the Tribe (G4_11_2) | ?6=4 | ?7=9
+Kingsmarch (G4_town) | MapPinsKey0=Kingsmarch (G4_town) | MapPinsKey1=Plunder's Point (G4_13) | ?6=4 | ?7=9
+Oriath Harbour (G5_1) | MapPinsKey0=Oriath Harbour (G5_1) | MapPinsKey1=The Hideaway (G5_Town) | ?6=5 | ?7=9
+The Hideaway (G5_Town) | MapPinsKey0=The Hideaway (G5_Town) | MapPinsKey1=Slums of Theopolis (G5_2) | ?6=5 | ?7=3
+Slums of Theopolis (G5_2) | MapPinsKey0=Slums of Theopolis (G5_2) | MapPinsKey1=The Cisterns (G5_3_1) | ?6=5 | ?7=9
+The Cisterns (G5_3_1) | MapPinsKey0=The Cisterns (G5_3_1) | MapPinsKey1=Plaza of Patrons (G5_5) | ?6=5 | ?7=9
+Den of Pleasure (G5_4) | MapPinsKey0=Den of Pleasure (G5_4) | MapPinsKey1=The Undercroft (G5_12) | ?4=6196 | ?6=5 | ?7=9 | ?9=DenOfPleasureSecretEntranceOpened
+Den of Pleasure (G5_4_Underground) | MapPinsKey0=Den of Pleasure (G5_4_Underground) | MapPinsKey1=The Undercroft (G5_12_Underground) | ?4=6196 | ?6=5 | ?7=9 | ?9=DenOfPleasureSecretEntranceOpened
+Plaza of Patrons (G5_5) | MapPinsKey0=Plaza of Patrons (G5_5) | MapPinsKey1=The Grand Arena (G5_6) | ?6=5 | ?7=9
+Plaza of Patrons (G5_5) | MapPinsKey0=Plaza of Patrons (G5_5) | MapPinsKey1=Eternal Pantheon (G5_7) | ?6=5 | ?7=9
+Eternal Pantheon (G5_7) | MapPinsKey0=Eternal Pantheon (G5_7) | MapPinsKey1=Hallowed Tombs (G5_8_1) | ?6=5 | ?7=9
+Hallowed Tombs (G5_8_1) | MapPinsKey0=Hallowed Tombs (G5_8_1) | MapPinsKey1=Blighted Crypt (G5_8_2) | ?6=5 | ?7=9
+Hallowed Tombs (G5_8_1) | MapPinsKey0=Hallowed Tombs (G5_8_1) | MapPinsKey1=Gardens of Cecilia (G5_9) | ?6=5 | ?7=9
+Gardens of Cecilia (G5_9) | MapPinsKey0=Gardens of Cecilia (G5_9) | MapPinsKey1=Fallen Estates (G5_10) | ?6=5 | ?7=9
+Fallen Estates (G5_10) | MapPinsKey0=Fallen Estates (G5_10) | MapPinsKey1=Estate of the High Templar (G5_11) | ?6=5 | ?7=9
+Fallen Estates (G5_10) | MapPinsKey0=Fallen Estates (G5_10) | MapPinsKey1=Den of Pleasure (G5_4) | ?6=5 | ?7=9
+Estate of the High Templar (G5_11) | MapPinsKey0=Estate of the High Templar (G5_11) | MapPinsKey1=The Undercroft (G5_12) | ?6=5 | ?7=9
+The Undercroft (G5_12) | MapPinsKey0=The Undercroft (G5_12) | MapPinsKey1=Cradle of the Nine (G5_13) | ?6=5 | ?7=9
+Cradle of the Nine (G5_13) | MapPinsKey0=Cradle of the Nine (G5_13) | MapPinsKey1=The Procession Hall (G5_14) | ?6=5 | ?7=9
+The Procession Hall (G5_14) | MapPinsKey0=The Procession Hall (G5_14) | MapPinsKey1=Noble Terraces (G5_15) | ?6=5 | ?7=9
+Noble Terraces (G5_15) | MapPinsKey0=Noble Terraces (G5_15) | MapPinsKey1=Square of the Saviour (G5_16) | ?6=5 | ?7=9
+All That Remains (G6_town) | MapPinsKey0=All That Remains (G6_town) | MapPinsKey1=Corrupted Expanse (G6_1) | ?6=6 | ?7=2
+Corrupted Expanse (G6_1) | MapPinsKey0=Corrupted Expanse (G6_1) | MapPinsKey1=Asala's Dream (G6_2) | ?6=6 | ?7=9
+Doryani's Dream (G6_3) | MapPinsKey0=Doryani's Dream (G6_3) | MapPinsKey1=Corrupted Expanse (G6_1) | ?6=6 | ?7=9
+Tavakai's Dream (G6_4) | MapPinsKey0=Tavakai's Dream (G6_4) | MapPinsKey1=Corrupted Expanse (G6_1) | ?6=6 | ?7=9
+Oriana's Dream (G6_5) | MapPinsKey0=Oriana's Dream (G6_5) | MapPinsKey1=Corrupted Expanse (G6_1) | QuestFlagStart=Act6OrianasDreamGrowthDestroyed | QuestFlagEnd=Visited-G6_1 | ?6=6 | ?7=9
+Oriana's Dream (G6_5) | MapPinsKey0=Oriana's Dream (G6_5) | MapPinsKey1=Domain of the Beast (G6_6_1) | ?6=6 | ?7=9
+Domain of the Beast (G6_6_1) | MapPinsKey0=Domain of the Beast (G6_6_1) | MapPinsKey1=Nexus of Nightmare (G6_6_2) | ?6=6 | ?7=9

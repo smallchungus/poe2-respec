@@ -1,0 +1,8 @@
+MerchantHeal | Reward=Restore 0 Honour
+PurchaseRelic1x2 | Reward=Urn Relic | Item=Urn Relic
+PurchaseRelic1x3 | Reward=Amphora Relic | Item=Amphora Relic
+PurchaseRelic1x4 | Reward=Vase Relic | Item=Vase Relic
+PurchaseRelic2x1 | Reward=Seal Relic | Item=Seal Relic
+PurchaseRelic2x2 | Reward=Coffer Relic | Item=Coffer Relic
+PurchaseRelic3x1 | Reward=Tapestry Relic | Item=Tapestry Relic
+PurchaseRelic4x1 | Reward=Incense Relic | Item=Incense Relic

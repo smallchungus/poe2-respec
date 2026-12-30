@@ -1,0 +1,16 @@
+ChayulaFirestormDaemon | Description=Bombard the Hiveborn | ?7=30 | ?8=59
+ChayulaFlameWallDaemon | Description=Conjure a wall of the Dreamer's Flame | ?7=25 | ?8=50
+ChayulaFreezePulseDaemon | Description=Freeze and Hinder the Hiveborn | ?7=30 | ?8=59
+ChayulaAilithHealDaemon | Description=Heal Ailith | ?7=20 | ?8=40
+ChayulaAilithShieldDaemon | Description=Grant Ailith a Shield | ?7=20 | ?8=40
+ChayulaEnhancedFlameAuraDaemon | Description=Gain an Enhanced Flame | ?7=30 | ?8=59
+ChayulaWallDestructionDaemon | Description=Destroy the Hive walls around Ailith (this skill is removed at wave 4) | ?7=10 | ?8=15
+ChayulaMagicPackSpawnDaemon | Description=Spawns Magic Monsters | ?7=30 | ?8=80 | Stat=map_breach_additional_skills_that_summon_enemies
+ChayulaTulAndEshSpawnDaemon | Description=Spawns It That Was Tul and It That Was Esh | ?7=30 | ?8=80 | Stat=map_breach_additional_skills_that_summon_enemies
+ChayulaMonsterPotencyBuffDaemon | Description=Increase Monster Effectiveness | ?7=10 | ?8=59 | Stat=map_breach_additional_monster_potency_skill
+ChayulaMonsterUpgradeDaemon | Description=Creates a zone that upgrades Monster Rarity | ?7=60 | ?8=80 | Stat=map_breach_additional_upgrade_zone_skill
+ChayulaAdditionalRarePackDaemon | Description=Spawns an additional Pack with a Rare Monster at the start of each wave | ?7=10 | ?8=59 | Stat=map_breach_additional_rare_spawner_skill
+ChayulaAdditionalMagicPacksDaemon | Description=Spawns 2 additional Packs of Magic Monsters at the start of each wave | ?7=10 | ?8=59 | Stat=map_breach_additional_skills_that_summon_enemies
+ChayulaAdditionalRareModDaemon | Description=Creates a zone that adds a Modifier to Rare Monsters | ?7=60 | ?8=80 | Stat=map_breach_additional_rare_mod_skill
+ChayulaSacrificeForRarityDaemon | Description=Sacrifice half of Ailith's Life to gain Rarity | ?7=20 | ?8=40 | Stat=map_breach_additional_sacrifice_for_rarity_skill
+ChayulaSacrificeForPowerDaemon | Description=Sacrifice half of Ailith's Life to gain Damage and Damage Immunity | ?7=20 | ?8=40 | Stat=map_breach_additional_sacrifice_for_buff_skill

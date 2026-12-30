@@ -1,0 +1,9 @@
+UniqueMap | BaseItemType=Singular Scouting Report | MinMapTier=0
+Breachstone | BaseItemType=Otherworldly Scouting Report | MinMapTier=14
+ExtraHiddenMaps | BaseItemType=Comprehensive Scouting Report | MinMapTier=0
+CorruptedMaps | BaseItemType=Vaal Scouting Report | MinMapTier=0
+DeliriousMaps | BaseItemType=Delirious Scouting Report | MinMapTier=0
+JuicedMaps | BaseItemType=Operative's Scouting Report | MinMapTier=0
+BlightedMap | BaseItemType=Blighted Scouting Report | MinMapTier=0
+GuardianMap | BaseItemType=Influenced Scouting Report | MinMapTier=14
+UncompletedMaps | BaseItemType=Explorer's Scouting Report | MinMapTier=0

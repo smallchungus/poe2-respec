@@ -83,7 +83,16 @@ python damage.py recording.mp4
 
 The first reads the files of the game on this computer and compares every number of every gem, the game's constants and the rule texts with the ones used here. Run it after a patch. It needs [Node](https://nodejs.org) and takes a few seconds. The files hold the numbers, conditions and texts, but not the code that plays a fight out, because that runs on the game's servers. So whether two effects really work together takes the second way, a recording.
 
-To look something up in those files, run `python check_game.py --ask "necrotic poison"`. It lists every passive, skill, rule text and constant about that, by name or by what it does, with the numbers. It also says who reads each one: Path of Building, this tool, or nobody. The names of the numbers often tell more than the text in the game does.
+**Looking something up.** `gamedata/` holds the game's own data as plain text: classes, ascendancies, every passive and what it is next to, skills and support gems with their numbers at each level, items, mods with their chances, runes, monsters with resistances and skills, bosses, rule texts, constants, and more than 400 smaller tables. Search all of it at once with any words that should appear together:
+
+```
+python gamedata.py viper poison
+python gamedata.py --in passives "killstreak"
+```
+
+The best records come out whole, the rest by name. After a patch, `python gamedata.py --extract` writes the folder again, and `git diff` shows what the patch changed. `python test_gamedata.py` compares it with Path of Building. The names of the numbers often tell more than the text in the game does. Two things are not in there, because the game does not ship them: the code that plays a fight out, and which mods a unique item has. `uniques.txt` comes from Path of Building.
+
+`python check_game.py --ask "necrotic poison"` also says who reads each number: Path of Building, this tool, or nobody.
 
 The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. `--out hits.json` writes every single hit. It needs ffmpeg, and it has only been tried on recordings of 1920 by 1080. It cannot tell which skill a hit came from. `python test_damage.py` checks it.
 
@@ -165,6 +174,8 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 Check: `python test_optimize.py`, `python test_math.py`, `python test_damage.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
 
 ## Credits
+
+The files in `gamedata/` are the property of Grinding Gear Games, read out of the game with [SnosMe's decoder](https://github.com/SnosMe/poe-dat-viewer) (MIT). This project is not affiliated with them.
 
 All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT). The app includes the parts of it that do the calculations, and a copy of Python (PSF license). `check_game.py` reads the game's files with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (MIT), which it installs for itself.
 

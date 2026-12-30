@@ -1,0 +1,292 @@
+double_strike_claw.epk | ?3=65 | ?4=11 | ?5=65
+double_strike_onehand.epk | ?3=120 | ?4=11 | ?5=120
+double_strike_staffmain.epk | ?3=150 | ?4=13 | ?5=150
+double_strike_staffoff.epk | ?3=150 | ?4=13 | ?5=150
+double_strike_twohand.epk | ?3=150 | ?4=13 | ?5=150
+smite_enchant_L_unarmed.epk | ?3=65 | ?4=11 | ?5=65
+smite_enchant_R_unarmed.epk | ?3=65 | ?4=11 | ?5=65
+smite_enchant_onehand_L.epk | ?3=120 | ?4=11 | ?5=120
+smite_enchant_onehand_R.epk | ?3=120 | ?4=11 | ?5=120
+smite_enchant_twohand.epk | ?3=200 | ?4=13 | ?5=200
+claw_unarded.epk | ?3=65 | ?4=11 | ?5=65
+claw_unarded_L.epk | ?3=65 | ?4=11 | ?5=65
+one_handed.epk | ?3=120 | ?4=13 | ?5=120
+one_handed_L.epk | ?3=120 | ?4=13 | ?5=120
+staff_main.epk | ?3=150 | ?4=14 | ?5=150
+staff_off.epk | ?3=150 | ?4=14 | ?5=150
+two_handed.epk | ?3=150 | ?4=15 | ?5=150
+claw_unarded.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/claw_unarded.epk Fixed Length | ?3=65 | ?5=65
+claw_unarded_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/claw_unarded_L.epk Fixed Length | ?3=65 | ?5=65
+one_handed.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/one_handed.epk Fixed Length | ?3=120 | ?5=120
+one_handed_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/one_handed_L.epk Fixed Length | ?3=120 | ?5=120
+staff_main.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/staff_main.epk Fixed Length | ?3=150 | ?5=150
+staff_off.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/staff_off.epk Fixed Length | ?3=150 | ?5=150
+two_handed.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/default_attack/two_handed.epk Fixed Length | ?3=150 | ?5=150
+double_strike_claw.epk | ?3=65 | ?4=11 | ?5=65
+double_strike_onehand.epk | ?3=120 | ?4=11 | ?5=120
+double_strike_staffmain.epk | ?3=150 | ?4=13 | ?5=150
+double_strike_staffoff.epk | ?3=150 | ?4=13 | ?5=150
+double_strike_twohand.epk | ?3=150 | ?4=13 | ?5=150
+frenzy_clawunarmed_L.epk | ?3=65 | ?4=11 | ?5=65
+frenzy_clawunarmed_R.epk | ?3=65 | ?4=11 | ?5=65
+frenzy_onehanded_L.epk | ?3=120 | ?4=11 | ?5=120
+frenzy_onehanded_R.epk | ?3=120 | ?4=11 | ?5=120
+frenzy_staffmain.epk | ?3=150 | ?4=13 | ?5=150
+frenzy_staffoff.epk | ?3=150 | ?4=13 | ?5=150
+frenzy_twohanded_R.epk | ?3=150 | ?4=13 | ?5=150
+heavy_strike_claw.epk | ?3=60 | ?4=11 | ?5=60
+heavy_strike_onehand.epk | ?3=110 | ?4=11 | ?5=110
+heavy_strike_onehandoff.epk | ?3=110 | ?4=11 | ?5=110
+heavy_strike_staffmain.epk | ?3=135 | ?4=13 | ?5=135
+heavy_strike_staffoff.epk | ?3=135 | ?4=13 | ?5=135
+heavy_strike_twohand.epk | ?3=135 | ?4=13 | ?5=135
+monster_unarmed_R.epk | ?3=65 | ?4=11 | ?5=65
+monster_unarmed_L.epk | ?3=65 | ?4=11 | ?5=65
+monster unarmed green R | EPKFile1=monster unarmed green R | ?3=65 | ?4=11 | ?5=65
+monster unarmed green L | EPKFile1=monster unarmed green L | ?3=65 | ?4=11 | ?5=65
+slice_R.epk | ?3=120 | ?4=10 | ?5=120
+slice_L.epk | ?3=120 | ?4=10 | ?5=120
+fire_unarmed_L.epk | ?3=65 | ?4=11 | ?5=65
+fire_unarmed_R.epk | ?3=65 | ?4=11 | ?5=65
+fire_one_hand_L.epk | ?3=120 | ?4=11 | ?5=120
+fire_one_hand_R.epk | ?3=120 | ?4=11 | ?5=120
+fire_two_hand_R.epk | ?3=120 | ?4=13 | ?5=120
+fire_staff_main.epk | ?3=150 | ?4=13 | ?5=150
+fire_staff_off.epk | ?3=150 | ?4=13 | ?5=150
+fire_unarmed_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_unarmed_L.epk Fixed Length | ?3=65 | ?5=65
+fire_unarmed_R.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_unarmed_R.epk Fixed Length | ?3=65 | ?5=65
+fire_one_hand_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_one_hand_L.epk Fixed Length | ?3=120 | ?5=120
+fire_one_hand_R.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_one_hand_R.epk Fixed Length | ?3=120 | ?5=120
+fire_two_hand_R.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_two_hand_R.epk Fixed Length | ?3=120 | ?5=120
+fire_staff_main.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_staff_main.epk Fixed Length | ?3=150 | ?5=150
+fire_staff_off.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_staff_off.epk Fixed Length | ?3=150 | ?5=150
+fortify_unarmed_L.epk | ?3=65 | ?4=11 | ?5=65
+fortify_unarmed_R.epk | ?3=65 | ?4=11 | ?5=65
+fortify_one_hand_L.epk | ?3=120 | ?4=11 | ?5=120
+fortify_one_hand_R.epk | ?3=120 | ?4=11 | ?5=120
+fortify_staff_main.epk | ?3=150 | ?4=13 | ?5=150
+fortify_staff_off.epk | ?3=150 | ?4=13 | ?5=150
+fortify_two_hand_L.epk | ?3=150 | ?4=13 | ?5=150
+fortify_two_hand_R.epk | ?3=150 | ?4=13 | ?5=150
+ice_one_hand_L.epk | ?3=65 | ?4=11 | ?5=65
+ice_one_hand_R.epk | ?3=65 | ?4=11 | ?5=65
+ice_staff_main.epk | ?3=150 | ?4=13 | ?5=150
+ice_staff_off.epk | ?3=150 | ?4=13 | ?5=150
+ice_two_hand_L.epk | ?3=120 | ?4=13 | ?5=120
+ice_two_hand_R.epk | ?3=120 | ?4=13 | ?5=120
+ice_unarmed_L.epk | ?3=120 | ?4=11 | ?5=120
+ice_unarmed_R.epk | ?3=120 | ?4=11 | ?5=120
+ice_one_hand_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_one_hand_L.epk Fixed Length | ?3=65 | ?5=65
+ice_one_hand_R.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_one_hand_R.epk Fixed Length | ?3=65 | ?5=65
+ice_staff_main.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_staff_main.epk Fixed Length | ?3=150 | ?5=150
+ice_staff_off.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_staff_off.epk Fixed Length | ?3=150 | ?5=150
+ice_two_hand_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_two_hand_L.epk Fixed Length | ?3=120 | ?5=120
+ice_two_hand_R.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_two_hand_R.epk Fixed Length | ?3=120 | ?5=120
+ice_unarmed_L.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_unarmed_L.epk Fixed Length | ?3=120 | ?5=120
+ice_unarmed_R.epk Fixed Length | EPKFile1=Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_unarmed_R.epk Fixed Length | ?3=120 | ?5=120
+Holy Claw Unarmed L | EPKFile1=Holy Claw Unarmed L | ?3=65 | ?4=11 | ?5=65
+Holy Claw Unarmed R | EPKFile1=Holy Claw Unarmed R | ?3=65 | ?4=11 | ?5=65
+Holy One Hand L | EPKFile1=Holy One Hand L | ?3=120 | ?4=11 | ?5=120
+Holy One Hand R | EPKFile1=Holy One Hand R | ?3=120 | ?4=11 | ?5=120
+Holy Staff L | EPKFile1=Holy Staff L | ?3=150 | ?4=13 | ?5=150
+Holy Staff R | EPKFile1=Holy Staff R | ?3=150 | ?4=13 | ?5=150
+Holy Two Hand | EPKFile1=Holy Two Hand | ?3=150 | ?4=13 | ?5=150
+dualstrike_claw | EPKFile1=dualstrike_claw | ?3=80 | ?4=9 | ?5=80
+dualstrike_onehanded | EPKFile1=dualstrike_onehanded | ?3=80 | ?4=9 | ?5=80
+leapslam_claw_carneval | EPKFile1=leapslam_claw_carneval
+leapslam_onehanded_carneval | EPKFile1=leapslam_onehanded_carneval
+leapslam_twohanded_carneval | EPKFile1=leapslam_twohanded_carneval
+leapslam_staff_carneval | EPKFile1=leapslam_staff_carneval
+viper_strike_claw | EPKFile1=viper_strike_claw | ?3=80 | ?4=9 | ?5=80
+viper_strike_one_handed | EPKFile1=viper_strike_one_handed | ?3=80 | ?4=9 | ?5=80
+viper_strike_two_handed | EPKFile1=viper_strike_two_handed | ?3=120 | ?4=11 | ?5=120
+mamba_strike_claw | EPKFile1=mamba_strike_claw | ?3=80 | ?4=9 | ?5=80
+mamba_strike_one_handed | EPKFile1=mamba_strike_one_handed | ?3=80 | ?4=9 | ?5=80
+trail_test_1 | EPKFile1=trail_test_1 | ?3=80 | ?4=11 | ?5=80
+trail_test_2 | EPKFile1=trail_test_2 | ?3=150 | ?4=11 | ?5=150
+trail_test_3 | EPKFile1=trail_test_3 | ?3=150 | ?4=13 | ?5=150
+trail_test_4 | EPKFile1=trail_test_4 | ?3=150 | ?4=13 | ?5=150
+trail_test_5 | EPKFile1=trail_test_5 | ?3=150 | ?4=13 | ?5=150
+weapontrail_l.epk | ?3=120 | ?4=9 | ?5=120
+weapontrail_r.epk | ?3=120 | ?4=9 | ?5=120
+IceCrashAutomatonOneHandL | EPKFile1=IceCrashAutomatonOneHandL
+IceCrashAutomatonOneHandR | EPKFile1=IceCrashAutomatonOneHandR
+IceCrashAutomatonStaffMain | EPKFile1=IceCrashAutomatonStaffMain
+IceCrashAutomatonStaffOff | EPKFile1=IceCrashAutomatonStaffOff
+IceCrashAutomatonTwoHandL | EPKFile1=IceCrashAutomatonTwoHandL
+IceCrashAutomatonTwoHandR | EPKFile1=IceCrashAutomatonTwoHandR
+IceCrashAutomatonUnarmedL | EPKFile1=IceCrashAutomatonUnarmedL
+IceCrashAutomatonUnarmedR | EPKFile1=IceCrashAutomatonUnarmedR
+HeistMilitary1hSword | EPKFile1=HeistMilitary1hSword | ?3=74 | ?4=10 | ?5=74
+HeistMilitary2hAxe | EPKFile1=HeistMilitary2hAxe | ?3=127 | ?4=18 | ?5=127
+HeistSkeleton | EPKFile1=HeistSkeleton | ?3=80 | ?4=11 | ?5=80
+HeistHuck | EPKFile1=HeistHuck | ?3=210 | ?4=15 | ?5=150
+HeistTibbs | EPKFile1=HeistTibbs | ?3=135 | ?4=15 | ?5=135
+HeistVinderi | EPKFile1=HeistVinderi | ?3=135 | ?4=11 | ?5=135
+Monster Trail Neutral R | EPKFile1=Monster Trail Neutral R | ?3=65 | ?4=11 | ?5=65
+Monster Trail Neutral L | EPKFile1=Monster Trail Neutral L | ?3=65 | ?4=11 | ?5=65
+CelestialDominatingBlowUnarmed | EPKFile1=CelestialDominatingBlowUnarmed | ?3=65 | ?4=9 | ?5=65
+CelestialDominatingBlowOneHand | EPKFile1=CelestialDominatingBlowOneHand | ?3=120 | ?4=11 | ?5=120
+CelestialDominatingBlowStaffMain | EPKFile1=CelestialDominatingBlowStaffMain | ?3=150 | ?4=13 | ?5=150
+CelestialDominatingBlowStaffOff | EPKFile1=CelestialDominatingBlowStaffOff | ?3=150 | ?4=13 | ?5=150
+CelestialDominatingBlowTwoHand | EPKFile1=CelestialDominatingBlowTwoHand | ?3=150 | ?4=13 | ?5=150
+StygianConsecratedPathStaff | EPKFile1=StygianConsecratedPathStaff | ?3=65 | ?4=11 | ?5=65
+StygianConsecratedPathStaffOff | EPKFile1=StygianConsecratedPathStaffOff | ?3=65 | ?4=11 | ?5=65
+StygianConsecratedPathOneHandL | EPKFile1=StygianConsecratedPathOneHandL | ?3=120 | ?4=11 | ?5=120
+StygianConsecratedPathOneHandR | EPKFile1=StygianConsecratedPathOneHandR | ?3=120 | ?4=11 | ?5=120
+StygianConsecratedPathClawL | EPKFile1=StygianConsecratedPathClawL | ?3=150 | ?4=13 | ?5=150
+StygianConsecratedPathClawR | EPKFile1=StygianConsecratedPathClawR | ?3=150 | ?4=13 | ?5=150
+StygianConsecratedPathTwoHand | EPKFile1=StygianConsecratedPathTwoHand | ?3=150 | ?4=13 | ?5=150
+ArcaneFrenzyClawL | EPKFile1=ArcaneFrenzyClawL | ?3=65 | ?4=11 | ?5=65
+ArcaneFrenzyClawR | EPKFile1=ArcaneFrenzyClawR | ?3=65 | ?4=11 | ?5=65
+ArcaneFrenzyOneHandL | EPKFile1=ArcaneFrenzyOneHandL | ?3=120 | ?4=11 | ?5=120
+ArcaneFrenzyOneHandR | EPKFile1=ArcaneFrenzyOneHandR | ?3=120 | ?4=11 | ?5=120
+ArcaneFrenzyStaff | EPKFile1=ArcaneFrenzyStaff | ?3=150 | ?4=13 | ?5=150
+ArcaneFrenzyStaffOff | EPKFile1=ArcaneFrenzyStaffOff | ?3=150 | ?4=13 | ?5=150
+ArcaneFrenzyTwoHand | EPKFile1=ArcaneFrenzyTwoHand | ?3=150 | ?4=13 | ?5=150
+StygianInfernalBlowStaff | EPKFile1=StygianInfernalBlowStaff | ?3=65 | ?4=11 | ?5=65
+StygianInfernalBlowStaffOff | EPKFile1=StygianInfernalBlowStaffOff | ?3=65 | ?4=11 | ?5=65
+StygianInfernalBlowOneHandL | EPKFile1=StygianInfernalBlowOneHandL | ?3=120 | ?4=11 | ?5=120
+StygianInfernalBlowOneHandR | EPKFile1=StygianInfernalBlowOneHandR | ?3=120 | ?4=11 | ?5=120
+StygianInfernalBlowClawL | EPKFile1=StygianInfernalBlowClawL | ?3=150 | ?4=13 | ?5=150
+StygianInfernalBlowClawR | EPKFile1=StygianInfernalBlowClawR | ?3=150 | ?4=13 | ?5=150
+StygianInfernalBlowTwoHand | EPKFile1=StygianInfernalBlowTwoHand | ?3=150 | ?4=13 | ?5=150
+dualstrike_claw_nightfall | EPKFile1=dualstrike_claw_nightfall | ?3=80 | ?4=9 | ?5=80
+dualstrike_onehanded_nightfall | EPKFile1=dualstrike_onehanded_nightfall | ?3=80 | ?4=9 | ?5=80
+TraumaStrike1Hand | EPKFile1=TraumaStrike1Hand | ?3=110 | ?4=11 | ?5=110
+TraumaStrike2Hand | EPKFile1=TraumaStrike2Hand | ?3=135 | ?4=13 | ?5=135
+TraumaStrike2HandOff | EPKFile1=TraumaStrike2HandOff | ?3=135 | ?4=13 | ?5=135
+TraumaStrikeClaw | EPKFile1=TraumaStrikeClaw | ?3=60 | ?4=11 | ?5=60
+AncestralProtector1Hand | EPKFile1=AncestralProtector1Hand | ?3=110 | ?4=11 | ?5=110
+AncestralProtector2Hand | EPKFile1=AncestralProtector2Hand | ?3=135 | ?4=13 | ?5=135
+AncestralProtector2HandOff | EPKFile1=AncestralProtector2HandOff | ?3=135 | ?4=13 | ?5=135
+AncestralProtectorClaw | EPKFile1=AncestralProtectorClaw | ?3=90 | ?4=11 | ?5=90
+IllusionistCobraLashClawL | EPKFile1=IllusionistCobraLashClawL
+IllusionistCobraLashClawR | EPKFile1=IllusionistCobraLashClawR
+IllusionistCobraLashClawOneHandedL | EPKFile1=IllusionistCobraLashClawOneHandedL
+IllusionistCobraLashClawOneHandedR | EPKFile1=IllusionistCobraLashClawOneHandedR
+WhirlwindSpearMainhand | EPKFile1=WhirlwindSpearMainhand | ?3=135 | ?4=13 | ?5=135
+WhirlwindSpearOffhand | EPKFile1=WhirlwindSpearOffhand | ?3=135 | ?4=13 | ?5=135
+GenericTestTrail360 | EPKFile1=GenericTestTrail360 | ?8=yes | ?9=attack_360
+GenericTestTrail280 | EPKFile1=GenericTestTrail280 | ?8=yes | ?9=attack_280
+GenericTestTrail270 | EPKFile1=GenericTestTrail270 | ?8=yes | ?9=attack_270
+GenericTestTrail220 | EPKFile1=GenericTestTrail220 | ?8=yes | ?9=attack_220
+GenericTestTrail180 | EPKFile1=GenericTestTrail180 | ?8=yes | ?9=attack_180
+GenericTestTrail120 | EPKFile1=GenericTestTrail120 | ?8=yes | ?9=attack_120
+LightningStrikeTrail | EPKFile1=LightningStrikeTrail | ?8=yes | ?9=attack_220
+LightningStrikeTrailStoneBender | EPKFile1=LightningStrikeTrailStoneBender | ?8=yes | ?9=attack_220
+WhirlingAssaultTrail | EPKFile1=WhirlingAssaultTrail | ?8=yes | ?9=attack_360
+WhirlingAssaultTrail | EPKFile1=WhirlingAssaultTrail | ?1=1 | ?8=yes | ?9=attack_360
+BreachlordWhirlingAssaultTrail | EPKFile1=BreachlordWhirlingAssaultTrail | ?8=yes | ?9=attack_360
+BreachlordWhirlingAssaultTrail | EPKFile1=BreachlordWhirlingAssaultTrail | ?1=1 | ?8=yes | ?9=attack_360
+StoneBenderWhirlingAssaultTrail | EPKFile1=StoneBenderWhirlingAssaultTrail | ?8=yes | ?9=attack_360
+StoneBenderWhirlingAssaultTrail | EPKFile1=StoneBenderWhirlingAssaultTrail | ?1=1 | ?8=yes | ?9=attack_360
+GoldenPhantomWhirlingAssaultTrail | EPKFile1=GoldenPhantomWhirlingAssaultTrail | ?8=yes | ?9=attack_360
+GoldenPhantomWhirlingAssaultTrail | EPKFile1=GoldenPhantomWhirlingAssaultTrail | ?1=1 | ?8=yes | ?9=attack_360
+GaleStrikeTrail | EPKFile1=GaleStrikeTrail | ?8=yes | ?9=melee
+GaleStrikeTrail | EPKFile1=GaleStrikeTrail | ?1=1 | ?8=yes | ?9=melee
+GaleStrikeTrailGoldenPhantom | EPKFile1=GaleStrikeTrailGoldenPhantom | ?8=yes | ?9=melee
+GaleStrikeTrailGoldenPhantom | EPKFile1=GaleStrikeTrailGoldenPhantom | ?1=1 | ?8=yes | ?9=melee
+StaffComboTrail | EPKFile1=StaffComboTrail | ?8=yes | ?9=attack_180
+StaffComboTrail | EPKFile1=StaffComboTrail | ?1=1 | ?8=yes | ?9=attack_180
+StaffComboTrail | EPKFile1=StaffComboTrail | ?1=2 | ?8=yes | ?9=attack_270
+StaffComboTrailAurora | EPKFile1=StaffComboTrailAurora | ?8=yes | ?9=attack_180
+StaffComboTrailAurora | EPKFile1=StaffComboTrailAurora | ?1=1 | ?8=yes | ?9=attack_180
+StaffComboTrailAurora | EPKFile1=StaffComboTrailAurora | ?1=2 | ?8=yes | ?9=attack_270
+ShadowThiefSlashTrail | EPKFile1=ShadowThiefSlashTrail | ?8=yes | ?9=attack_360
+ShadowThiefSlashTrail | EPKFile1=ShadowThiefSlashTrail | ?1=1 | ?8=yes | ?9=attack_360
+PestilentSlashTrail | EPKFile1=PestilentSlashTrail | ?8=yes | ?9=attack_270
+DefaultMaulTrail360 | EPKFile1=DefaultMaulTrail360 | ?8=yes | ?9=attack_360
+DefaultMaulTrail280 | EPKFile1=DefaultMaulTrail280 | ?8=yes | ?9=attack_280
+DefaultMaulTrail270 | EPKFile1=DefaultMaulTrail270 | ?8=yes | ?9=attack_270
+DefaultMaulTrail220 | EPKFile1=DefaultMaulTrail220 | ?8=yes | ?9=attack_220
+DefaultMaulTrail180 | EPKFile1=DefaultMaulTrail180 | ?8=yes | ?9=attack_180
+DefaultMaulTrail120 | EPKFile1=DefaultMaulTrail120 | ?8=yes | ?9=attack_120
+DefaultMaceTrail360 | EPKFile1=DefaultMaceTrail360 | ?8=yes | ?9=attack_360
+DefaultMaceTrail280 | EPKFile1=DefaultMaceTrail280 | ?8=yes | ?9=attack_280
+DefaultMaceTrail270 | EPKFile1=DefaultMaceTrail270 | ?8=yes | ?9=attack_270
+DefaultMaceTrail220 | EPKFile1=DefaultMaceTrail220 | ?8=yes | ?9=attack_220
+DefaultMaceTrail180 | EPKFile1=DefaultMaceTrail180 | ?8=yes | ?9=attack_180
+DefaultMaceTrail120 | EPKFile1=DefaultMaceTrail120 | ?8=yes | ?9=attack_120
+DefaultStaffTrail360 | EPKFile1=DefaultStaffTrail360 | ?8=yes | ?9=attack_360
+DefaultStaffTrail280 | EPKFile1=DefaultStaffTrail280 | ?8=yes | ?9=attack_280
+DefaultStaffTrail270 | EPKFile1=DefaultStaffTrail270 | ?8=yes | ?9=attack_270
+DefaultStaffTrail220 | EPKFile1=DefaultStaffTrail220 | ?8=yes | ?9=attack_220
+DefaultStaffTrail180 | EPKFile1=DefaultStaffTrail180 | ?8=yes | ?9=attack_180
+DefaultStaffTrail120 | EPKFile1=DefaultStaffTrail120 | ?8=yes | ?9=attack_120
+FlickerStrikeTrail | EPKFile1=FlickerStrikeTrail
+BearMaulTrail | EPKFile1=BearMaulTrail | ?8=yes | ?9=attack_280
+BearMaulTrailForgemaster | EPKFile1=BearMaulTrailForgemaster | ?8=yes | ?9=attack_280
+BearMaulTrailDivine | EPKFile1=BearMaulTrailDivine | ?8=yes | ?9=attack_280
+BearMaulTrailVesselOfWrath | EPKFile1=BearMaulTrailVesselOfWrath | ?8=yes | ?9=attack_280
+DisengageTrail | EPKFile1=DisengageTrail | ?8=yes | ?9=attack_220
+SandstormSwipeTrail | EPKFile1=SandstormSwipeTrail | ?8=yes | ?9=attack_360
+BrambleghastSandstormSwipeTrail | EPKFile1=BrambleghastSandstormSwipeTrail | ?8=yes | ?9=attack_360
+WendigoSandstormSwipeTrail | EPKFile1=WendigoSandstormSwipeTrail | ?8=yes | ?9=attack_360
+SkeletonMelee | EPKFile1=SkeletonMelee | ?8=yes | ?9=attack_180
+FrostwhirlTrail | EPKFile1=FrostwhirlTrail | ?8=yes | ?9=attack_360
+BloodHuntTrail | EPKFile1=BloodHuntTrail | ?8=yes | ?9=attack_360
+PerfectComboTrail | EPKFile1=PerfectComboTrail | ?8=yes | ?9=attack_360
+BrambleghastDisengageTrail | EPKFile1=BrambleghastDisengageTrail | ?8=yes | ?9=attack_220
+ValkyriePerfectComboTrail | EPKFile1=ValkyriePerfectComboTrail | ?8=yes | ?9=attack_360
+DarkTempestPerfectComboTrail | EPKFile1=DarkTempestPerfectComboTrail | ?8=yes | ?9=attack_360
+WyvernSwipeTrail | EPKFile1=WyvernSwipeTrail | ?8=yes | ?9=attack_220
+WyvernSwipeTrail | EPKFile1=WyvernSwipeTrail | ?1=1 | ?8=yes | ?9=attack_220
+LichbornWyvernSwipeTrail | EPKFile1=LichbornWyvernSwipeTrail | ?8=yes | ?9=attack_220
+LichbornWyvernSwipeTrail | EPKFile1=LichbornWyvernSwipeTrail | ?1=1 | ?8=yes | ?9=attack_220
+DivineDragonWyvernSwipeTrail | EPKFile1=DivineDragonWyvernSwipeTrail | ?8=yes | ?9=attack_220
+DivineDragonWyvernSwipeTrail | EPKFile1=DivineDragonWyvernSwipeTrail | ?1=1 | ?8=yes | ?9=attack_220
+ReapTrail | EPKFile1=ReapTrail | ?8=yes | ?9=attack_270
+WinnowingFlameTrail | EPKFile1=WinnowingFlameTrail | ?8=yes | ?9=attack_270
+LunarAssaultTrail | EPKFile1=LunarAssaultTrail | ?8=yes | ?9=attack_280
+LunarAssaultTrail | EPKFile1=LunarAssaultTrail | ?1=1 | ?8=yes | ?9=attack_280_alt
+BloodMoonLunarAssaultTrail | EPKFile1=BloodMoonLunarAssaultTrail | ?8=yes | ?9=attack_280
+BloodMoonLunarAssaultTrail | EPKFile1=BloodMoonLunarAssaultTrail | ?1=1 | ?8=yes | ?9=attack_280_alt
+VaalExperimentLunarAssaultTrail | EPKFile1=VaalExperimentLunarAssaultTrail | ?8=yes | ?9=attack_280
+VaalExperimentLunarAssaultTrail | EPKFile1=VaalExperimentLunarAssaultTrail | ?1=1 | ?8=yes | ?9=attack_280_alt
+FrozenClawsTrail | EPKFile1=FrozenClawsTrail | ?8=yes | ?9=attack_220
+FrozenClawsTrail | EPKFile1=FrozenClawsTrail | ?1=1 | ?8=yes | ?9=attack_280
+FrozenClawsTrail | EPKFile1=FrozenClawsTrail | ?1=2 | ?8=yes | ?9=attack_280
+FrozenClawsTrail | EPKFile1=FrozenClawsTrail | ?1=3 | ?8=yes | ?9=attack_280
+BloodMoonFrozenClawsTrail | EPKFile1=BloodMoonFrozenClawsTrail | ?8=yes | ?9=attack_220
+BloodMoonFrozenClawsTrail | EPKFile1=BloodMoonFrozenClawsTrail | ?1=1 | ?8=yes | ?9=attack_280
+BloodMoonFrozenClawsTrail | EPKFile1=BloodMoonFrozenClawsTrail | ?1=2 | ?8=yes | ?9=attack_280
+BloodMoonFrozenClawsTrail | EPKFile1=BloodMoonFrozenClawsTrail | ?1=3 | ?8=yes | ?9=attack_280
+VaalExperimentFrozenClawsTrail | EPKFile1=VaalExperimentFrozenClawsTrail | ?8=yes | ?9=attack_220
+VaalExperimentFrozenClawsTrail | EPKFile1=VaalExperimentFrozenClawsTrail | ?1=1 | ?8=yes | ?9=attack_280
+VaalExperimentFrozenClawsTrail | EPKFile1=VaalExperimentFrozenClawsTrail | ?1=2 | ?8=yes | ?9=attack_280
+VaalExperimentFrozenClawsTrail | EPKFile1=VaalExperimentFrozenClawsTrail | ?1=3 | ?8=yes | ?9=attack_280
+FrostwhirlTrailAncestral | EPKFile1=FrostwhirlTrailAncestral | ?8=yes | ?9=attack_360
+AncestralPerfectComboTrail | EPKFile1=AncestralPerfectComboTrail | ?8=yes | ?9=attack_360
+EmpyreanDescent | EPKFile1=EmpyreanDescent
+MistRavenCommandDiveBomb | EPKFile1=MistRavenCommandDiveBomb
+BloodChannelledDash | EPKFile1=BloodChannelledDash | ?8=yes | ?9=attack_280
+SandChannelledBlade | EPKFile1=SandChannelledBlade | ?8=yes | ?9=attack_280
+PerfectDrawSlash | EPKFile1=PerfectDrawSlash | ?8=yes | ?9=attack_360_alt
+SlicingWinds | EPKFile1=SlicingWinds | ?8=yes | ?9=attack_220
+SlicingWinds | EPKFile1=SlicingWinds | ?1=1 | ?8=yes | ?9=attack_280
+SlicingWinds | EPKFile1=SlicingWinds | ?1=2 | ?8=yes | ?9=attack_280_alt
+SlicingWinds | EPKFile1=SlicingWinds | ?1=3 | ?8=yes | ?9=attack_180
+SlicingWinds | EPKFile1=SlicingWinds | ?1=4 | ?8=yes | ?9=attack_270_alt
+SlicingWinds | EPKFile1=SlicingWinds | ?1=5 | ?8=yes | ?9=attack_220_alt
+LightningAssault | EPKFile1=LightningAssault | ?8=yes | ?9=attack_220
+LightningAssault | EPKFile1=LightningAssault | ?1=1 | ?8=yes | ?9=attack_220_alt
+LightningAssault | EPKFile1=LightningAssault | ?1=2 | ?8=yes | ?9=attack_360_alt
+LightningAssaultDoryani | EPKFile1=LightningAssaultDoryani | ?8=yes | ?9=attack_220
+LightningAssaultDoryani | EPKFile1=LightningAssaultDoryani | ?1=1 | ?8=yes | ?9=attack_220_alt
+LightningAssaultDoryani | EPKFile1=LightningAssaultDoryani | ?1=2 | ?8=yes | ?9=attack_360_alt
+LightningAssaultDivine | EPKFile1=LightningAssaultDivine | ?8=yes | ?9=attack_220
+LightningAssaultDivine | EPKFile1=LightningAssaultDivine | ?1=1 | ?8=yes | ?9=attack_220_alt
+LightningAssaultDivine | EPKFile1=LightningAssaultDivine | ?1=2 | ?8=yes | ?9=attack_360_alt
+BloodLossSlash | EPKFile1=BloodLossSlash | ?8=yes | ?9=attack_280
+ViperStrikeTrail | EPKFile1=ViperStrikeTrail | ?8=yes | ?9=attack_180
+BladeOfNightTrail | EPKFile1=BladeOfNightTrail | ?8=yes | ?9=attack_180
+BladeOfNightTrail | EPKFile1=BladeOfNightTrail | ?1=1 | ?8=yes | ?9=attack_180_alt
+ShadowExtractionTrail | EPKFile1=ShadowExtractionTrail | ?8=yes | ?9=attack_270
+ShadowExtractionTrail | EPKFile1=ShadowExtractionTrail | ?1=1 | ?8=yes | ?9=attack_360
+ShadowExtractionTrail | EPKFile1=ShadowExtractionTrail | ?1=2 | ?8=yes | ?9=attack_270_alt
+KnifeInTheDarkTrail | EPKFile1=KnifeInTheDarkTrail | ?8=yes | ?9=attack_360
+GladiatorsProwessTrail | EPKFile1=GladiatorsProwessTrail | ?8=yes | ?9=attack_360
+GladiatorsProwessTrail | EPKFile1=GladiatorsProwessTrail | ?1=1 | ?8=yes | ?9=attack_360
+Eviscerate | EPKFile1=Eviscerate | ?8=yes | ?9=attack_220
+Eviscerate | EPKFile1=Eviscerate | ?1=1 | ?8=yes | ?9=attack_220_alt

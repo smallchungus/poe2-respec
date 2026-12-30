@@ -1,0 +1,15 @@
+BoneShatterStun | AudioEvent=Skill_BoneShatterStunned
+MagmaBarrierBlock | AudioEvent=Skill_MoltenShellBlock
+ShieldDrumArmourBroken | AudioEvent=Skill_ShieldDrumBreak
+SkeletalBruteStun | AudioEvent=Skill_BruteSlamStunned
+SkeletalClericRevive | AudioEvent=Skill_SkeletonClericRaise
+SkeletonResummon | AudioEvent=Skill_SkeletonsReturnToCombat
+IceNovaFrostBolt | AudioEvent=Skill_FrostBoltRemote
+LightningWarpSuccess | AudioEvent=Skill_LightningWarpSuccess
+LightningWarpFail | AudioEvent=Skill_LightningWarpFail
+SnipeFailure | AudioEvent=Skill_SnipeFailure
+SnipeSuccess | AudioEvent=Skill_SnipeSuccess
+SnipeSuccessHit | AudioEvent=Skill_SnipeSuccessHit
+PerfectStrikeFail | AudioEvent=Skill_PerfectStrikeFail
+PerfectStrikeSuccess | AudioEvent=Skill_PerfectStrikeSuccess
+UnearthConstructs | AudioEvent=Skill_Unearth

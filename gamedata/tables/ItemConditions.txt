@@ -1,0 +1,32 @@
+BreachRing | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Breach Ring + Refined Breach Ring + Biostatic Ring + Vitalic Ring + Mnemonic Ring + Kinetic Ring + Oneiric Ring + Grasping Ring
+BreachRingBase | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Breach Ring
+Catalyst | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | Tags=catalyst
+JewelCatalyst | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | Tags=jewel_catalyst
+BereksTamingExchangeInput | ItemClasses=Rings (Ring) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0
+QualityCurrency | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | Tags=quality_currency
+BreachSplinter | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Breach Splinter
+ChaosOrVaal | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Chaos Orb + Greater Chaos Orb + Perfect Chaos Orb + Vaal Orb
+AlchemyOrb | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Orb of Alchemy
+RegalOrb | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Regal Orb + Greater Regal Orb + Perfect Regal Orb
+ExaltedOrb | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Exalted Orb + Greater Exalted Orb + Perfect Exalted Orb
+FourUniqueRing26a | ItemClasses=Rings (Ring) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+FourUniqueRing26b | ItemClasses=Rings (Ring) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+FourUniqueRing26c | ItemClasses=Rings (Ring) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange2Input1 | ItemClasses=Amulets (Amulet) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange3Input1 | ItemClasses=Amulets (Amulet) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange4Input1 | ItemClasses=Two Hand Swords (Two Hand Sword) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange5Input1 | ItemClasses=Sceptres (Sceptre) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange5Output1 | ItemClasses=Two Hand Swords (Two Hand Sword) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+Map | ItemClasses=Waystones (Map) | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0
+Tablet | ItemClasses=Tablet (TowerAugmentation) | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0
+UniqueExchange6Input1 | ItemClasses=One Hand Swords (One Hand Sword) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange6Input2 | ItemClasses=One Hand Swords (One Hand Sword) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange6Input3 | ItemClasses=One Hand Swords (One Hand Sword) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchange6Input4 | ItemClasses=Belts (Belt) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM
+UniqueExchangeTemp | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0
+MoltenLump | ?2=8 | ?3=16 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Coalesced Essence
+FourTwoHandSwordUnique1 | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Covetous Blade
+FourTwoHandSwordUnique2 | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Cursed Blade
+FourTwoHandSwordUnique3 | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | BaseItemTypes=Primordial Blade
+Equipment | ?2=8 | ?3=16 | ?4=yes | MinLevel=0 | MaxLevel=0
+UniqueExchange7Input1 | ItemClasses=One Hand Swords (One Hand Sword) | ?2=8 | ?3=8 | MinLevel=0 | MaxLevel=0 | Words=UNIQUE_ITEM

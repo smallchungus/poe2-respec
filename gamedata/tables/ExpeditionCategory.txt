@@ -1,0 +1,5 @@
+Currency | Name=Currency
+Runes | Name=Runes
+Gems | Name=Gems
+Alloys | Name=Alloys
+Uniques | Name=Uniques

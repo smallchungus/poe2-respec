@@ -1,0 +1,325 @@
+HarvestThornOnHit | MiscAnimated=HarvestThornOnHit | ?3=1
+HarvestBulbOnHit | MiscAnimated=HarvestBulbOnHit | ?3=1
+HarvestScaleOnHit | MiscAnimated=HarvestScaleOnHit | ?3=1
+HarvestRavenBossScreechHit | MiscAnimated=HarvestRavenBossScreechHit | ?3=1 | ?4=1 | ?5=
+HarvestSpikerBreathImpact | MiscAnimated=HarvestSpikerBreathImpact | ?3=1 | ?4=1 | ?6=root
+HarvestCatBossStealthHit | MiscAnimated=HarvestCatBossStealthHit | ?3=1 | ?4=1
+HarvestPlagueSpiderViperStrikeImpact | MiscAnimated=HarvestPlagueSpiderViperStrikeImpact | ?3=1 | ?4=1 | ?6=root
+HarvestMinerHammerGasHit | MiscAnimated=HarvestMinerHammerGasHit | ?3=1
+HarvestSnakeHeadbuttImpact | MiscAnimated=HarvestSnakeHeadbuttImpact | ?3=1 | ?4=1 | ?6=root
+HeistTemplarRangedSnipeImpact | MiscAnimated=HeistTemplarRangedSnipeImpact | ?3=1 | ?4=1
+HeistMilitaryBounceShield | MiscAnimated=HeistMilitaryBounceShield | ?3=1 | ?4=1 | ?6=frameupper
+GreenShockHit | MiscAnimated=GreenShockHit | ?3=1
+HeistYellowChaosHit | MiscAnimated=HeistYellowChaosHit | ?3=1
+RedLightningHit | MiscAnimated=RedLightningHit | ?3=1
+HeistTrapLaserBeamImpact | MiscAnimated=HeistTrapLaserBeamImpact | ?3=1
+HeistTwinsColdSnipeImpact | MiscAnimated=HeistTwinsColdSnipeImpact | ?3=1 | ?6=root
+BrutalPirateLordHitEffect | MiscAnimated=BrutalPirateLordHitEffect | ?3=1
+CrimsonPriestRuneHitEffect | MiscAnimated=CrimsonPriestRuneHitEffect | ?3=1 | ?5=
+MavenOnHitEffect | MiscAnimated=MavenOnHitEffect | ?3=1
+MavenBrainOnHitEffect | MiscAnimated=MavenBrainOnHitEffect | ?3=1
+BloodTendrilsOnHitEffect | MiscAnimated=BloodTendrilsOnHitEffect | ?3=1 | ?4=3
+BloodScytheHitEffect | MiscAnimated=BloodScytheHitEffect | ?3=1 | ?4=3
+BloodScytheHitEffectConsole | MiscAnimated=BloodScytheHitEffectConsole | ?3=1 | ?4=3
+OblivionToxicRainHitEffect | MiscAnimated=OblivionToxicRainHitEffect | ?3=1
+ArcaneHit | MiscAnimated=ArcaneHit | ?3=1
+VoidEmperorFireDamage | ?3=1 | EffectPack=VoidEmperorFireDamage
+StygianFireHit | MiscAnimated=StygianFireHit | ?3=1
+DemonicLightningHit | MiscAnimated=DemonicLightningHit | ?3=1
+BloodTendrilsOnHitEffectTranscendence | MiscAnimated=BloodTendrilsOnHitEffectTranscendence | ?3=1 | ?4=3
+SpectralSpiralHitEffect | ?3=1 | EffectPack=SpectralSpiralHitEffect
+TraumaStrikeHitEffect | MiscAnimated=TraumaStrikeHitEffect | ?3=1
+RageVortexHit | MiscAnimated=RageVortexHit | ?3=1
+BurningArrowMysticHit | MiscAnimated=BurningArrowMysticHit | ?3=1
+ExpeditionMedvedChaosHit | MiscAnimated=ExpeditionMedvedChaosHit | ?3=1
+ExpeditionVoranaHit | MiscAnimated=ExpeditionVoranaHit | ?3=1
+ExpeditionPhsicalOnHit | MiscAnimated=ExpeditionPhsicalOnHit | ?3=1
+ExpeditionFireOnHit | MiscAnimated=ExpeditionFireOnHit | ?3=1
+ExpeditionColdOnHit | MiscAnimated=ExpeditionColdOnHit | ?3=1
+ExpeditionChaosOnHit | MiscAnimated=ExpeditionChaosOnHit | ?3=1
+OlrothBloodSpatter1 | MiscAnimated=OlrothBloodSpatter1 | ?3=1
+OlrothBloodSpatter2 | MiscAnimated=OlrothBloodSpatter2 | ?3=1 | ?4=1
+OlrothBloodSpatter3 | MiscAnimated=OlrothBloodSpatter3 | ?3=1 | ?4=1
+MyrmidonLightningStrikeHit | MiscAnimated=MyrmidonLightningStrikeHit | ?3=1
+HellscapeDemonEliteScreechHit | MiscAnimated=HellscapeDemonEliteScreechHit | ?3=1 | ?4=1 | ?5=
+DirebladeFireHit | MiscAnimated=DirebladeFireHit | ?3=1
+VaalGuardSnipePierce | MiscAnimated=VaalGuardSnipePierce | ?3=1 | ?4=1
+HellscapePaleBossSnipePierce | MiscAnimated=HellscapePaleBossSnipePierce | ?3=1 | ?4=1
+HellscapePaleBossAxeTossPierce | MiscAnimated=HellscapePaleBossAxeTossPierce | ?3=1 | ?4=1
+OblivionSummonRagingSpiritsHit | MiscAnimated=OblivionSummonRagingSpiritsHit | ?3=1
+OnyxOblivionSummonRagingSpiritsHit | MiscAnimated=OnyxOblivionSummonRagingSpiritsHit | ?3=1
+StygianScourgeArrowHit | MiscAnimated=StygianScourgeArrowHit | ?3=1
+ProjectEssenceDrainHit | MiscAnimated=ProjectEssenceDrainHit | ?3=1
+ScientistEssenceDrainHit | MiscAnimated=ScientistEssenceDrainHit | ?3=1
+VoidSparkHit | MiscAnimated=VoidSparkHit | ?3=1
+AuspiciousToxicRainHit | MiscAnimated=AuspiciousToxicRainHit | ?3=1
+BloodTendrilsOnHitEffectMercurial | MiscAnimated=BloodTendrilsOnHitEffectMercurial | ?3=1 | ?4=3
+ToxicRainOnHitEffectVulcan | MiscAnimated=ToxicRainOnHitEffectVulcan | ?3=1
+ConsumeBossLightningHit | MiscAnimated=ConsumeBossLightningHit | ?3=1
+VulcanLightningStrikeHit | MiscAnimated=VulcanLightningStrikeHit | ?3=1
+SummonRagingSpiritsDemonicHit | MiscAnimated=SummonRagingSpiritsDemonicHit | ?3=1
+CelestialEnergyBladeHit | MiscAnimated=CelestialEnergyBladeHit | ?3=1 | ?4=3
+DivineLightningArrowHit | MiscAnimated=DivineLightningArrowHit | ?3=1
+OblivionFireTrapHit | MiscAnimated=OblivionFireTrapHit | ?3=1
+OozeCharacterEffectHit | MiscAnimated=OozeCharacterEffectHit | ?3=1 | ?4=3
+MagmaMoltenShellHit | MiscAnimated=MagmaMoltenShellHit | ?3=1 | ?4=3
+TraumaStrikeHitEffectCelestial | MiscAnimated=TraumaStrikeHitEffectCelestial | ?3=1 | ?4=3
+MistCharacterEffectHit | MiscAnimated=MistCharacterEffectHit | ?3=1 | ?4=1
+BattlePassThreeColdIronPointHit | MiscAnimated=BattlePassThreeColdIronPointHit | ?3=1 | ?4=3
+IllusionistCobraLashHit | MiscAnimated=IllusionistCobraLashHit | ?3=1
+VoidEmperorLightningStrikeHit | MiscAnimated=VoidEmperorLightningStrikeHit | ?3=1 | ?5=
+StarfallRageSlashHit | MiscAnimated=StarfallRageSlashHit | ?3=1
+StarfallBloodScytheHit | MiscAnimated=StarfallBloodScytheHitEffect | ?3=1 | ?4=3
+StarfallBloodScytheHitConsole | MiscAnimated=StarfallBloodScytheHitEffectConsole | ?3=1 | ?4=3
+HolyUndeadHit | MiscAnimated=HolyUndeadHitEffectMTX | ?3=1
+AutomatonLightningTendrilHit | MiscAnimated=AutomatonLightningTendrilHit | ?3=1
+ClockworkCharacterEffectHit | MiscAnimated=ClockworkCharacterEffectHit | ?3=1 | ?4=1
+MTXTopazFlaskShieldHitEffect | MiscAnimated=MTXTopazFlaskShieldHitEffect | ?3=1 | ?4=1
+MTXRubyFlaskShieldHitEffect | MiscAnimated=MTXRubyFlaskShieldHitEffect | ?3=1 | ?4=1
+MTXSapphireFlaskShieldHitEffect | MiscAnimated=MTXSapphireFlaskShieldHitEffect | ?3=1 | ?4=1
+MTXAmethystFlaskShieldHitEffect | MiscAnimated=MTXAmethystFlaskShieldHitEffect | ?3=1 | ?4=2
+MtxBattlePassFourShavronnesWrappingsHitEffect | MiscAnimated=MtxBattlePassFourShavronnesWrappingsHitEffect | ?3=1 | ?4=1
+SanctumReaperHit | MiscAnimated=SanctumReaperHitEffect | ?3=1
+SawbladeLightningStrikeHit | MiscAnimated=SawbladeLightningStrikeHit | ?3=1
+VineBloodScytheHit | MiscAnimated=VineBloodScytheHitEffect | ?3=1 | ?4=3
+VineBloodScytheHitConsole | MiscAnimated=VineBloodScytheHitEffectConsole | ?3=1 | ?4=3
+PlayerBlood | Particles=Metadata/Particles/elemental_damages/blood_impacts/blood_impact_player.pet | ?3=1 | ?4=4
+AsalaLightningHit | ?3=1 | EffectPack=AsalaLightningHit
+RathbreakerSlashHit | MiscAnimated=RathbreakerSlashHit | ?3=1 | ?4=3 | ?6=frameupper
+MutewindGirlSpearHit | MiscAnimated=MutewindGirlSpearHit | ?3=1
+SerpentClanTailWhipStun | MiscAnimated=SerpentClanTailWhipStun | ?3=1
+PushHitEffect | MiscAnimated=PushHitEffect | ?3=1 | ?6=frameupper
+Global_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+Global_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+Global_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+NormalBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+NormalBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+NormalBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+RottenBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+RottenBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+RottenBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+PusBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/PUS_B.pet | ?3=1 | ?4=4
+PusBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/PUS_P.pet | ?3=1 | ?4=4
+PusBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/PUS_S.pet | ?3=1 | ?4=4
+OilBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/OIL_B.pet | ?3=1 | ?4=4
+OilBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/OIL_P.pet | ?3=1 | ?4=4
+OilBlood_Slash | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/OIL_S.pet | ?3=1 | ?4=4
+InsectBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+InsectBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+InsectBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+FluorescentBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+FluorescentBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+FluorescentBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+EctoplasmBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/ECTOPLASM_B.pet | ?3=1 | ?4=4
+EctoplasmBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/ECTOPLASM_P.pet | ?3=1 | ?4=4
+EctoplasmBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/ECTOPLASM_S.pet | ?3=1 | ?4=4
+GlobalBoneBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+GlobalBoneBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+GlobalBoneBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+GlobalMudBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/MUD_B.pet | ?3=1 | ?4=4
+GlobalMudBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/MUD_P.pet | ?3=1 | ?4=4
+GlobalMudBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/MUD_S.pet | ?3=1 | ?4=4
+SporeBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+SporeBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+SporeBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+DustBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+DustBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+DustBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+SandBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+SandBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+SandBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+WaterBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/WATER_B.pet | ?3=1 | ?4=4
+WaterBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/WATER_P.pet | ?3=1 | ?4=4
+WaterBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/WATER_S.pet | ?3=1 | ?4=4
+LavaBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/LAVA_B.pet | ?3=1 | ?4=4
+LavaBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/LAVA_P.pet | ?3=1 | ?4=4
+LavaBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/LAVA_S.pet | ?3=1 | ?4=4
+DemonicBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+DemonicBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+DemonicBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+BlueBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+BlueBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+BlueBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+GreenBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+GreenBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+GreenBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+VioletBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+VioletBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+VioletBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+MaggotBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+MaggotBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+MaggotBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+GlobalSandBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+GlobalSandBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+GlobalSandBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+GlobalDustBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+GlobalDustBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+GlobalDustBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+EffigyWood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_B.pet | ?3=1 | ?4=4
+EffigyWood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_P.pet | ?3=1 | ?4=4
+EffigyWood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/BLOOD_S.pet | ?3=1 | ?4=4
+Debris_WOOD | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1
+Debris_ROCK | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1
+Debris_GIBS | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1
+Debris_MAGGOT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1
+Debris_METAL | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1
+DefaultPhys_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/PHYS_blunt.pet | ?3=1 | ?4=4
+DefaultPhys_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/PHYS_pierce.pet | ?3=1 | ?4=4
+DefaultPhys_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/PHYS_slash.pet | ?3=1 | ?4=4
+DefaultCold_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/COLD_blunt.pet | ?3=1 | ?4=4
+DefaultCold_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/COLD_pierce.pet | ?3=1 | ?4=4
+DefaultCold_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/COLD_slash.pet | ?3=1 | ?4=4
+DefaultFire_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/FIRE_blunt.pet | ?3=1 | ?4=4
+DefaultFire_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/FIRE_pierce.pet | ?3=1 | ?4=4
+DefaultFire_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/FIRE_slash.pet | ?3=1 | ?4=4
+Holy_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1 | ?4=5
+Holy_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1 | ?4=5
+Holy_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1 | ?4=4
+MeteorShowerFire_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1 | ?4=5
+MeteorShowerFire_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1 | ?4=5
+MeteorShowerFire_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/00_null.pet | ?3=1 | ?4=4
+DefaultLightning_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/LIGHT_blunt.pet | ?3=1 | ?4=4
+DefaultLightning_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/LIGHT_pierce.pet | ?3=1 | ?4=4
+DefaultLightning_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/LIGHT_slash.pet | ?3=1 | ?4=4
+DefaultChaos_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/CHAOS_blunt.pet | ?3=1 | ?4=4
+DefaultChaos_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/CHAOS_pierce.pet | ?3=1 | ?4=4
+DefaultChaos_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/CHAOS_slash.pet | ?3=1 | ?4=4
+GreenChaos_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/POISON_blunt.pet | ?3=1 | ?4=4
+GreenChaos_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/POISON_pierce.pet | ?3=1 | ?4=4
+GreenChaos_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/POISON_slash.pet | ?3=1 | ?4=4
+BloodPhysical_SLASH | Particles=Metadata/Effects/Spells/duelist_bloodloss/FX/bloodloss_Small_Hit_Direction.pet | ?3=1 | ?4=4
+DefaultColdAddon | Particles=Metadata/Effects/Spells/hit_and_blood/FX/hitAddons/COLD_add.pet | ?3=1 | ?4=4
+DefaultFireAddon | Particles=Metadata/Effects/Spells/hit_and_blood/FX/hitAddons/FIRE_add.pet | ?3=1 | ?4=4
+DefaultLightningAddon | Particles=Metadata/Effects/Spells/hit_and_blood/FX/hitAddons/LIGHT_add.pet | ?3=1 | ?4=4
+DefaultChaosAddon | Particles=Metadata/Effects/Spells/hit_and_blood/FX/hitAddons/CHAOS_add.pet | ?3=1 | ?4=4
+GreenChaosAddon | Particles=Metadata/Effects/Spells/hit_and_blood/FX/hitAddons/CHAOS_add.pet | ?3=1 | ?4=4
+BloodBoilEffect | ?3=1 | EffectPack=MTXBloodBoilEffect
+MtxMagmaBlood | Particles=Metadata/Effects/Microtransactions/BodyArmours/DarkKing/fx/molten_blood/blood_impact_player.pet | ?3=1
+MtxMagmaBloodCrit | Particles=Metadata/Effects/Microtransactions/BodyArmours/DarkKing/fx/molten_blood/critical_strikes_player.pet | ?3=1
+MtxCordycepBowHit | MiscAnimated=MtxCordycepBowHit | ?3=1 | ?4=3
+VaalSunApparitionLaserImpact | MiscAnimated=VaalSunApparitionLaserImpact | ?3=1 | ?4=1 | ?6=frameupper
+VaalCycloneConstructSpinImpact | MiscAnimated=VaalCycloneConstructSpinImpact | ?3=1
+ScarecrowCrowBloodwings | MiscAnimated=BloodScytheHitEffect | ?3=1 | ?4=5
+BaronBossSwordImpale | MiscAnimated=BaronBossImpaleImpact | ?3=1 | ?4=5
+SparkHitEffect | ?3=1 | EffectPack=SparkHitEffect
+GemlingArcherBossSnipePierce | MiscAnimated=GemlingArcherBossSnipePierceImpact | ?3=1 | ?4=1
+GemlingArcherBossNormalShotPierceImpact | MiscAnimated=GemlingArcherBossNormalShotPierceImpact | ?3=1
+WindPhys_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/PHYS_blunt.pet | ?3=1 | ?4=4
+WindPhys_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/PHYS_pierce.pet | ?3=1 | ?4=4
+WindPhys_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/PHYS_slash.pet | ?3=1 | ?4=4
+ArcHitEffect | MiscAnimated=ArcHitNew | ?3=1 | EffectPack=ArcHit
+BurstShotImpact | Particles=Metadata/Effects/Spells/crossbow_basic/pet/burst_impact.pet | ?3=1 | ?4=4
+BurstShotImpactPiercing | Particles=Metadata/Effects/Spells/crossbow_armour_piercing/pet/burst_impact.pet | ?3=1 | ?4=4
+BurstShotImpactFire | Particles=Metadata/Effects/Spells/crossbow_incendiary/pet/impact_BURST.pet | ?3=1 | ?4=4
+BurstShotImpactLightning | Particles=Metadata/Effects/Spells/crossbow_stormblast/pet/burst_impact.pet | ?3=1 | ?4=4
+BurstShotImpactIce | Particles=Metadata/Effects/Spells/crossbow_permafrost/pet/impact_BURST.pet | ?3=1 | ?4=4
+PowerShotImpact | Particles=Metadata/Effects/Spells/crossbow_basic/pet/power_impact.pet | ?3=1 | ?4=4
+PowerShotImpactPiercing | Particles=Metadata/Effects/Spells/crossbow_armour_piercing/pet/power_impact.pet | ?3=1 | ?4=4
+PowerShotImpactFire | Particles=Metadata/Effects/Spells/crossbow_basic/pet/burst_impact.pet | ?3=1 | ?4=4
+PowerShotImpactLightning | Particles=Metadata/Effects/Spells/crossbow_stormblast/pet/power_impact.pet | ?3=1 | ?4=4
+PowerShotImpactIce | Particles=Metadata/Effects/Spells/crossbow_basic/pet/burst_impact.pet | ?3=1 | ?4=4
+PowerShotPassThrough | Particles=Metadata/Effects/Spells/crossbow_basic/pet/power_impact_pierce.pet | ?3=1 | ?4=4
+PowerShotPassThroughPiercing | Particles=Metadata/Effects/Spells/crossbow_armour_piercing/pet/power_pierce.pet | ?3=1 | ?4=4
+RapidShotImpact | Particles=Metadata/Effects/Spells/crossbow_basic/pet/rapid_impact.pet | ?3=1 | ?4=4
+RapidShotImpactPiercing | Particles=Metadata/Effects/Spells/crossbow_armour_piercing/pet/rapid_impact.pet | ?3=1 | ?4=4
+RapidShotImpactFire | Particles=Metadata/Effects/Spells/crossbow_incendiary/pet/impact_RAPID.pet | ?3=1 | ?4=4
+RapidShotImpactLightning | Particles=Metadata/Effects/Spells/crossbow_stormblast/pet/rapid_impact.pet | ?3=1 | ?4=4
+RapidShotImpactIce | Particles=Metadata/Effects/Spells/crossbow_permafrost/pet/impact_RAPID.pet | ?3=1 | ?4=4
+RapidShotPassThrough | Particles=Metadata/Effects/Spells/crossbow_basic/pet/rapid_pierce.pet | ?3=1 | ?4=4
+RapidShotPassThroughPiercing | Particles=Metadata/Effects/Spells/crossbow_armour_piercing/pet/rapid_pierce.pet | ?3=1 | ?4=4
+RapidShotPassThroughFire | Particles=Metadata/Effects/Spells/crossbow_incendiary/pet/pierce_RAPID.pet | ?3=1 | ?4=4
+RapidShotPassThroughIce | Particles=Metadata/Effects/Spells/crossbow_permafrost/pet/pierce_RAPID.pet | ?3=1 | ?4=4
+SkeletonSniperMinionImpact | Particles=Metadata/Effects/Spells/undead_summon_skeletons/pet/skeleton_arrow_impact.pet | ?3=1 | ?4=4
+LightningArrowImpact | ?3=1 | EffectPack=LightningArrowImpact
+LightningArrowImpactFaridun | ?3=1 | EffectPack=LightningArrowImpactFaridun
+PerennialKingLightning_BLUNT | Particles=Metadata/Effects/Spells/monsters_effects/Act2_FOUR/PerennialKing/pet/alt_hitfx/LIGHT_blunt.pet | ?3=1 | ?4=4
+PerennialKingLightning_PIERCE | Particles=Metadata/Effects/Spells/monsters_effects/Act2_FOUR/PerennialKing/pet/alt_hitfx/LIGHT_pierce.pet | ?3=1 | ?4=4
+PerennialKingLightning_SLASH | Particles=Metadata/Effects/Spells/monsters_effects/Act2_FOUR/PerennialKing/pet/alt_hitfx/LIGHT_slash.pet | ?3=1 | ?4=4
+MoltenBlastSecondaryImpact | Particles=Metadata/Effects/Spells/warrior_molten_blast/pet/secondary_impact.pet | ?3=1 | ?4=5
+VerisiumMoltenBlastSecondaryImpact | Particles=Metadata/Effects/Microtransactions/Misc/uniques/Himindrygr/MoltenBlast/fx/verisium_secondary_impact.pet | ?3=1 | ?4=5
+GreaterFireballSecondaryImpact | MiscAnimated=GreaterFireballSecondaryExplosion | ?3=1
+GhostDanceWhenHitEffect | Particles=Metadata/Effects/Spells/reservation_ghost_dance/fx/on_hit/midup.pet | ?3=1
+MtxDemonicFirehit | Particles=Metadata/Effects/Microtransactions/Spells/Witch/DemonicFire/Fireball/pet/impact.pet | ?3=1
+PowerShotImpactLightningDoryani | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Doryani/pet/Plasma_Blast/stormblastPOWER_Impact_Wall.pet | ?3=1 | ?4=4
+RapidShotImpactLightningDoryani | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Doryani/pet/Shockburst_Rounds/rapid_impact.pet | ?3=1 | ?4=4
+BurstShotImpactLightningDoryani | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Doryani/pet/Galvanic_Shards/burst_impact.pet | ?3=1 | ?4=4
+FaridunLightningHit_PIERCE | Particles=Metadata/Effects/Microtransactions/Spells/Ranger/Faridun/hits/pet/LIGHT_pierce.pet | ?3=1
+FaridunLightningHit_BLUNT | Particles=Metadata/Effects/Microtransactions/Spells/Ranger/Faridun/hits/pet/LIGHT_blunt.pet | ?3=1
+FaridunHit | MiscAnimated=FaridunHit | ?3=1
+GreaterFireballSecondaryImpactDemonic | MiscAnimated=GreaterFireballSecondaryExplosionDemonic | ?3=1
+MoltenBlastSecondaryImpactKitava | Particles=Metadata/Effects/Microtransactions/Spells/warrior_molten_blast/kitava/pet/secondary_impact.pet | ?3=1 | ?4=5
+LightningArrowMainHitFaridun | MiscAnimated=LightningArrowMainHitFaridun | ?3=1
+MtxDemonicFireHitMonster | Particles=Metadata/Effects/Microtransactions/Spells/Witch/DemonicFire/hitfx/FIRE_blunt.pet | ?3=1
+WindSpearImpact | Particles=Metadata/Effects/Spells/spear_wind_spear/pet/impact.pet | ?3=1 | ?4=5
+WhirlwindLanceImpact | Particles=Metadata/Effects/Spells/spear_windstorm_lance/pet/impact.pet | ?3=1
+CaptainRothGhostFire | Particles=Metadata/Effects/Spells/hit_and_blood/FX/theme_variants/FIRE_blunt_GhostFlame.pet | ?3=1
+GlacialLancePierce | MiscAnimated=GlacialLancePierce | ?3=1 | ?4=4
+WindSerpentImpact | MiscAnimated=WindSerpentImpact | ?3=1 | ?4=3
+WindSpearImpactBrambleghast | Particles=Metadata/Effects/Microtransactions/Spells/spear_wind_spear/brambleghast/pet/impact.pet | ?3=1 | ?4=5
+MTXChaosDelirium | Particles=Metadata/Effects/Spells/hit_and_blood/FX/theme_variants/DELIRIUM_blunt.pet | ?3=1 | ?4=4
+MTXRadiantDisasterHit | Particles=Metadata/Effects/Microtransactions/Spells/Druid/RadiantDisaster/Hits_and_Aliments/fx/LIGHT_blunt.pet | ?3=1 | ?4=4
+LightningCoil | Particles=Metadata/Effects/Microtransactions/Misc/uniques/LightningCoil/fx/hit/hit.pet | ?3=1
+RunicTemperingBacklashPlayer | ?3=1 | ?4=3 | EffectPack=RunicTemperingBacklashPlayer
+MTXRadiantDisasterHit2 | Particles=Metadata/Effects/Microtransactions/Spells/Druid/RadiantDisaster/Hits_and_Aliments/fx/FIRE_blunt.pet | ?3=1
+MTXRadiantDisasterHit3 | Particles=Metadata/Effects/Microtransactions/Spells/Druid/RadiantDisaster/Hits_and_Aliments/fx/PHYS_blunt.pet | ?3=1
+BurstShotImpactLightningSulphite | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Sulphite/pet/Galvanic_Shards/burst_impact.pet | ?3=1 | ?4=4
+SparkHitDarkshard | ?3=1 | EffectPack=SparkHitDarkshard
+PowerShotImpactLightningSulphite | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Sulphite/pet/Plasma_Blast/sulphite_stormblast_POWER_impact_wall.pet | ?3=1 | ?4=4
+RapidShotImpactLightningSulphite | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Sulphite/pet/Shockburst_Rounds/sulphite_rapid_impact.pet | ?3=1 | ?4=4
+MtxAbyssalHit | Particles=Metadata/Effects/Microtransactions/Spells/Druid/Abyssal/Hits_and_Aliments/fx/LIGHT_blunt.pet | ?3=1
+GlacialLancePierceAurora | MiscAnimated=GlacialLancePierceAurora | ?3=1
+GlacialLancePierceAncestral | MiscAnimated=GlacialLancePierceAncestral | ?3=1
+BurstShotImpactPiercingVampiric | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Vampiric/fragmentation_rounds/FX/Burst_Impact_01.pet | ?3=1 | ?4=4
+MtxDarkshardHit | Particles=Metadata/Effects/Microtransactions/Spells/Sorceress/Darkshard/BallLightning/pet/ball_lightning_hit.pet | ?3=1
+GreaterFireballSecondaryImpactStygian | MiscAnimated=GreaterFireballSecondaryExplosionStygian | ?3=1
+VerisiumMetallicBlood_BLUNT | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/VERISIUM_B.pet + Metadata/Effects/Spells/hit_and_blood/FX/blood_types/VERISIUM_B_02.pet | ?3=1 | ?4=4
+VerisiumMetallicBlood_PIERCE | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/VERISIUM_P.pet + Metadata/Effects/Spells/hit_and_blood/FX/blood_types/VERISIUM_P_02.pet | ?3=1 | ?4=4
+VerisiumMetallicBlood_SLASH | Particles=Metadata/Effects/Spells/hit_and_blood/FX/blood_types/VERISIUM_S.pet + Metadata/Effects/Spells/hit_and_blood/FX/blood_types/VERISIUM_S_02.pet | ?3=1 | ?4=4
+VaalSunApparitionLaserImpactCold | MiscAnimated=VaalSunApparitionLaserImpactCold | ?3=1 | ?4=1 | ?6=frameupper
+AncestralFirePierceHit | Particles=Metadata/Effects/Microtransactions/Spells/spear_mine/Ancestral/fx/hit_fx/FIRE_pierce.pet | ?3=1 | ?4=4
+AncestralLightningBluntHit | Particles=Metadata/Effects/Microtransactions/Spells/spear_lightningspear/Ancestral/FX/jade_Light_blunt.pet | ?3=1 | ?4=4
+MTXStygianBlunt | Particles=Metadata/Effects/Spells/hit_and_blood/FX/theme_variants/FIRE_blunt_Stygian.pet | ?3=1 | ?4=4
+MTXStygianSlash | Particles=Metadata/Effects/Spells/hit_and_blood/FX/theme_variants/FIRE_slash_Stygian.pet | ?3=1 | ?4=4
+MTXStygianPierce | Particles=Metadata/Effects/Spells/hit_and_blood/FX/theme_variants/FIRE_pierce_Stygian.pet | ?3=1 | ?4=4
+RunicFortressHit | MiscAnimated=RunicFortressOnHit | ?3=1 | EffectPack=RunicFortressHit | ?8=yes | ?9=yes
+NightscaleBarrierPulse | ?3=1 | EffectPack=NightscaleBarrierPulse | ?8=yes | ?9=yes
+GlacialLancePierceSpiritWalker | MiscAnimated=GlacialLancePierceSpiritWalker | ?3=1 | ?4=4
+RapidShotImpactPiercingVerisium | MiscAnimated=RapidShotImpactPiercingVerisium | ?3=1 | ?4=4
+BurstShotImpactPiercingVerisium | MiscAnimated=BurstShotImpactPiercingVerisium | ?3=1 | ?4=4
+PowerShotImpactPiercingVerisium | MiscAnimated=PowerShotImpactPiercingVerisium | ?3=1 | ?4=4
+WardboundMinionSpellHit | ?3=1 | EffectPack=WardboundMinionsSpellHit
+PowerShotImpactPiercingVampiric | MiscAnimated=PowerShotImpactPiercingVampiric | ?3=1 | ?4=4
+PowerShotPassThroughPiercingVampiric | MiscAnimated=PowerShotPassThroughPiercingVampiric | ?3=1
+RapidShotImpactPiercingVampiric | MiscAnimated=RapidShotImpactPiercingVampiric | ?3=1
+WhirlwindLanceImpactVoodoo | Particles=Metadata/Effects/Microtransactions/Spells/Huntress/BodachMoth/spear_wind_spear/pet/impact.pet | ?3=1
+WhirlwindVoodoHitBlunt | Particles=Metadata/Effects/Microtransactions/Spells/Huntress/BodachMoth/Hits_and_Aliments/fx/PHYS_blunt.pet | ?3=1
+BurstShotImpactFireStygian | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Stygian/incendiary/fx/stygian_incendiary_burst_impact.pet | ?3=1 | ?4=4
+RapidShotImpactFireStygian | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Stygian/incendiary/fx/stygian_incendiary_rapid_impact.pet | ?3=1 | ?4=4
+RapidShotPassThroughFireStygian | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Stygian/incendiary/fx/stygian_incendiary_rapid_impact.pet | ?3=1 | ?4=4
+SpiritWalkerHit | MiscAnimated=SpiritWalkerHit | ?3=1 | ?4=4
+PowerShotImpactFirePhantasmal | MiscAnimated=PowerShotImpactFirePhantasmal | ?3=1 | ?4=4
+StoneOfLazhwarBlock | MiscAnimated=StoneOfLazhwarHit | ?3=1 | EffectPack=StoneOfLazhwarBlock | ?8=yes | ?9=yes
+StygianLightning_PIERCE | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Stygian/ballista/fx/stygian_ballista_hit.pet | ?3=1 | ?4=4
+BurstShotImpactFireBuccaneer | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Ghostflame/projectile/fx/ghostflame_incendiary_impact.pet | ?3=1 | ?4=4
+RapidShotImpactFireBuccaneer | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Ghostflame/projectile/fx/ghostflame_rapid_impact.pet | ?3=1 | ?4=4
+RapidShotPassThroughFireBuccaneer | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Ghostflame/projectile/fx/ghostflame_rapid_impact.pet | ?3=1 | ?4=4
+PowerShotImpactFireBuccaneer | MiscAnimated=PowerShotImpactFireBuccaneer | ?3=1 | ?4=4
+MTXBuccaneerBallistaHit | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Ghostflame/ballista/fx/ghostflame_ballista_hit.pet | ?3=1 | ?4=4
+DivineLightning_BLUNT | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Divine/crossbow_shock_grenade/pet/LIGHT_blunt.pet | ?3=1 | ?4=4
+MTXObsidianHit | Particles=Metadata/Effects/Microtransactions/Spells/Sorceress/Obsidian/hit/FX/hit_Obsidian.pet | ?3=1
+EtherealKnivesFinalImpact | MiscAnimated=EtherealKnivesFinalImpact | ?3=1 | ?4=4
+EtherealKnivesFinalImpactStealth | MiscAnimated=EtherealKnivesFinalImpactStealth | ?3=1 | ?4=4
+EtherealKnivesPassThrough | MiscAnimated=EtherealKnivesPassThroughStealth | ?3=1 | ?4=4
+BurstShotImpactPiercingAbyssal | MiscAnimated=BurstShotImpactPiercingAbyssal | ?3=1
+BurstShotImpactLightningDivine | MiscAnimated=BurstShotImpactLightningDivine | ?3=1 | ?4=4
+PowerShotImpactIceAbyssal | MiscAnimated=PowerShotImpactBurstAbyssal | ?3=1 | ?4=4
+MTXDoryaniLightningHit | Particles=Metadata/Effects/Microtransactions/Spells/Duelist/VaalLightning/duelist_lightningassault/FX/LIGHT_slash.pet | ?3=1 | ?4=4
+MTXDivineLightningHit | Particles=Metadata/Effects/Microtransactions/Spells/Duelist/DivineLightning/duelist_lightningassault/FX/LIGHT_slash.pet | ?3=1 | ?4=4
+RapidShotImpactLightningDivine | Particles=Metadata/Effects/Microtransactions/Spells/Mercenary/Divine/Divine_Lightning/pet/Shockburst_Rounds/rapid_impact.pet | ?3=1 | ?4=4
+StunforgedHit | MiscAnimated=StunforgedHit | ?3=1
+SkeletonSniperMinionImpactLich | MiscAnimated=SkeletonSniperMinionImpactLich | ?3=1
+SkeletonSniperMinionImpactInfernalist | MiscAnimated=SkeletonSniperMinionImpactInfernalist | ?3=1
+AsalaComboSnipe | MiscAnimated=AsalaComboSnipe | ?3=1
+BloodAsalaComboSnipe | MiscAnimated=BloodAsalaComboSnipe | ?3=1
+UniqueVaalWererwolfHit | Particles=Metadata/Effects/Microtransactions/Misc/uniques/AtmohuasLie/debuffs/pet/LIGHT_slash.pet | ?3=1
+MtxDoryaniBluntHit | Particles=Metadata/Effects/Microtransactions/Spells/Duelist/VaalLightning/duelist_generic/pet/LIGHT_blunt.pet | ?3=1

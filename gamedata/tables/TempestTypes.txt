@@ -1,0 +1,2 @@
+0 | MiscObject=TempestCorrupted | ?4=yes | BuffTemplatePlayer=TempestCorruptedPlayer | BuffTemplateMonster=TempestCorruptedMonster | ?8=map_tempest_corruption_weight | ?9=15000 | MiscBeam=TempestCorruptedBuffBeam | ?12=beam_bone | ?13=grp_chest | ?14=frameupper | ?15=2000
+1 | MiscObject=TempestRadiant | ?4=yes | BuffTemplatePlayer=TempestRadiantPlayer | BuffTemplateMonster=TempestRadiantMonster | ?8=map_tempest_radiant_weight | ?9=15000 | MiscBeam=TempestRadiantBuffBeam | ?12=beam_bone | ?13=grp_chest | ?14=frameupper | ?15=3000

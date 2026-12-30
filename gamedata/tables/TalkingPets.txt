@@ -1,0 +1,9 @@
+Daughter of Sin (DaughterOfSin) | Pet=TencentGirl01 + TencentGirl02 + TencentGirl03 + DaughterOfSinSpringPremium + DaughterOfSinSpringPremiumExpired
+Freya | Pet=Freya + FreyaPremium + FreyaPremiumExpired + FreyaSummerPremium + FreyaSummerPremiumExpired
+Hasina | Pet=Hasina01 + Hasina02 + Hasina03 + HasinaSpringPremium + HasinaSpringPremiumExpired
+Skadi | Pet=Skadi + SkadiPremium + SkadiPremiumExpired
+Blade Soul (BladeSoul) | Pet=BladeSoulSword + BladeSoulCompanion + BladeSoulCompanionExpired
+Mel | Pet=AlchemistCompanion01 + AlchemistCompanion02 + AlchemistCompanion03
+Squire (LoyalCompanion01) | Pet=LoyalCompanion01
+Squire (LoyalCompanion02) | Pet=LoyalCompanion02
+Squire (LoyalCompanion03) | Pet=LoyalCompanion03

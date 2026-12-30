@@ -1,0 +1,6 @@
+TealPurple | Description=Amethyst
+Green | Description=Verdant
+Pink | Description=Ruby
+OceanBlue | Description=Cobalt
+Sunset | Description=Sunset
+Gold | Description=Aureate

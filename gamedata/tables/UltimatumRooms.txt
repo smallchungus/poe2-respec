@@ -1,0 +1,9 @@
+Slay1 | EncounterType=Slay all Monsters (Slay) | ?6=2
+Survive1 | EncounterType=Survive | ?6=2
+Collect1 | EncounterType=Implant the Soul Cores (Collect) | ?6=2
+Escort1 | EncounterType=Escort the Statue (Escort) | ?6=2
+Sacrifice1 | EncounterType=Sacrifice Monsters (Sacrifice) | ?6=2
+Destroy1 | EncounterType=Destroy the Idols (Destroy) | ?6=2
+Boss1 | EncounterType=Slay the Boss (Boss) | ?6=3 | NPCAudio=TrialmasterG3_ApproachMutantBirdBoss_Random
+Boss2 | EncounterType=Slay the Boss (Boss) | ?6=2 | NPCAudio=TrialmasterG3_ApproachChimeraBoss_Random
+Boss3 | EncounterType=Slay the Boss (Boss) | ?6=2 | NPCAudio=TrialmasterG3_ApproachOwlBoss_Random

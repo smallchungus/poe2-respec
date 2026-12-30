@@ -1,0 +1,18 @@
+IsEnemyCullable | MonsterStats=cannot_die + is_hidden_monster + cannot_be_damaged + immune_to_culling_strike + is_spectral_bell | ?4=yes | ?7=yes
+IsKillableByArsonist | MonsterStats=is_hidden_monster + cannot_be_damaged + is_totem_object | ?5=yes
+IsEnemyCrushable | MonsterStats=cannot_be_stunned + is_hidden_monster + is_spectral_bell | ?7=yes | ?9=0
+IsEnemyCrushableFromAssassinsMark | MonsterStats=cannot_be_stunned + is_hidden_monster + is_spectral_bell | ConditionStat=hits_against_you_have_poise_cull_from_assassins_mark | ?7=yes | ?9=0
+IsEnemyOverloadable | MonsterStats=cannot_be_electrocuted + is_hidden_monster | ?7=yes | ?9=2
+IsEnemyOverloadableFromVoltaicMark | MonsterStats=cannot_be_electrocuted + is_hidden_monster | ConditionStat=can_be_overloaded_from_voltaic_mark | ?7=yes | ?9=2
+IsEnemyOverloadableFromAssassinsMark | MonsterStats=cannot_be_electrocuted + is_hidden_monster | ConditionStat=hits_against_you_have_poise_cull_from_assassins_mark | ?7=yes | ?9=2
+IsEnemyFreezable | MonsterStats=cannot_be_frozen + is_hidden_monster | ?7=yes | ?9=1
+IsEnemyFreezableFromFreezingMark | MonsterStats=cannot_be_frozen + is_hidden_monster | ConditionStat=has_freeze_cull_from_freezing_mark | ?7=yes | ?9=1
+IsEnemyFreezableFromAssassinsMark | MonsterStats=cannot_be_frozen + is_hidden_monster | ConditionStat=hits_against_you_have_poise_cull_from_assassins_mark | ?7=yes | ?9=1
+IsEnemyPinnableFromAssassinsMark | MonsterStats=cannot_be_pinned + is_hidden_monster | ConditionStat=hits_against_you_have_poise_cull_from_assassins_mark | ?7=yes | ?9=3
+IsEnemyBloodstained | MonsterStats=base_cannot_be_bloodstained | ConditionStat=is_bloodstained | ?7=yes
+IsEnemyIgnited | MonsterStats=is_hidden_monster | ConditionStat=is_ignited | ?7=yes
+IsEnemyArmourBroken | MonsterStats=is_hidden_monster | ConditionStat=armour_is_fully_broken | ?7=yes
+IsPrimedForPinFromStun | MonsterStats=is_hidden_monster + cannot_be_pinned | ?7=yes | ?11=3
+IsEnemyRareOrUnique | ?7=yes | Rarity=Rare + Unique
+DoesEnemyHaveDecay | MonsterStats=is_hidden_monster | ConditionStat=current_decay | ?7=yes
+IsEnemyPrimedForVipersBite | MonsterStats=is_hidden_monster | ConditionStat=is_primed_for_vipers_bite | ?7=yes

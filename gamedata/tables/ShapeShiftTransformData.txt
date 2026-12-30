@@ -1,0 +1,72 @@
+Human | BaseForm=Human | ShapeShiftTransform=Bear (WereBear) | Pose=Standing | ?3=0.225 | Animation=ShapeshiftToBear
+Human | BaseForm=Human | ShapeShiftTransform=Werewolf (Wolf) | Pose=Standing | ?3=0.225 | Animation=ShapeshiftToWolf
+Human | BaseForm=Human | ShapeShiftTransform=Demon | Pose=default | ?3=1 | Animation=ShapeshiftHumanToDemon | ?5=yes
+Human | BaseForm=Human | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225 | Animation=ShapeshiftToWyvern
+Human | BaseForm=Human | ShapeShiftTransform=Tree | Pose=default | ?3=0.225
+Human | BaseForm=Human | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Human | BaseForm=Human | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=1 | Animation=ShapeshiftHumanToDemon | ?5=yes
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=Human | Pose=default | ?3=0.225 | Animation=ShapeshiftToHumanStandalone
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=Werewolf (Wolf) | Pose=Standing | ?3=0.225
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=Demon | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=Tree | Pose=default | ?3=0.225
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=Human | Pose=default | ?3=0.225 | Animation=ShapeshiftToHumanStandalone
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=Bear (WereBear) | Pose=Standing | ?3=0.225
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=Demon | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=Tree | Pose=default | ?3=0.225
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Demon | BaseForm=Demon | ShapeShiftTransform=Human | Pose=default | ?3=1 | Animation=ShapeshiftDemonToHuman | ?5=yes
+Demon | BaseForm=Demon | ShapeShiftTransform=Bear (WereBear) | Pose=Standing | ?3=0.225 | Animation=TakeHitForward
+Demon | BaseForm=Demon | ShapeShiftTransform=Werewolf (Wolf) | Pose=Standing | ?3=0.225 | Animation=TakeHitForward
+Demon | BaseForm=Demon | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225 | Animation=TakeHitForward
+Demon | BaseForm=Demon | ShapeShiftTransform=Tree | Pose=default | ?3=0.225 | Animation=TakeHitForward
+Demon | BaseForm=Demon | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Demon | BaseForm=Demon | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=1 | Animation=ShapeshiftDemonToHuman | ?5=yes
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=Human | Pose=default | ?3=0.225 | Animation=ShapeshiftToHumanStandalone
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=Bear (WereBear) | Pose=Standing | ?3=0.225
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=Werewolf (Wolf) | Pose=Standing | ?3=0.225
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=Demon | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=Tree | Pose=default | ?3=0.225
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Tree | BaseForm=Tree | ShapeShiftTransform=Human | Pose=default | ?3=0.225 | Animation=ShapeshiftTreeToHuman
+Tree | BaseForm=Tree | ShapeShiftTransform=Bear (WereBear) | Pose=Standing | ?3=0.225
+Tree | BaseForm=Tree | ShapeShiftTransform=Werewolf (Wolf) | Pose=Standing | ?3=0.225
+Tree | BaseForm=Tree | ShapeShiftTransform=Demon | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+Tree | BaseForm=Tree | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225
+Tree | BaseForm=Tree | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Tree | BaseForm=Tree | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Human | Pose=default | ?3=0.225 | Animation=ShapeshiftFallback | ?5=yes | ?6=yes | ?7=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Bear (WereBear) | Pose=Standing | ?3=0.225 | ?5=yes | ?6=yes | ?7=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Werewolf (Wolf) | Pose=Standing | ?3=0.225 | ?5=yes | ?6=yes | ?7=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Demon | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon | ?5=yes | ?6=yes | ?7=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225 | ?5=yes | ?6=yes | ?7=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Tree | Pose=default | ?3=0.225 | ?5=yes | ?6=yes | ?7=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=0.225 | Animation=ShapeshiftHumanToDemon | ?5=yes | ?6=yes | ?7=yes
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Human | Pose=default | ?3=1 | Animation=ShapeshiftDemonToHuman | ?5=yes
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Bear (WereBear) | Pose=default | ?3=0.225 | Animation=TakeHitForward
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Werewolf (Wolf) | Pose=default | ?3=0.225 | Animation=TakeHitForward
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Demon | Pose=default | ?3=0.225 | Animation=TakeHitForward
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Wyvern | Pose=default | ?3=0.225 | Animation=TakeHitForward
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Tree | Pose=default | ?3=0.225 | Animation=TakeHitForward
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=0.225 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=Human | Pose=default | ?3=1 | ?5=yes
+Human | BaseForm=Human | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=Bear (WereBear) | Pose=default | ?3=1 | ?5=yes
+Bear (WereBear) | BaseForm=Bear (WereBear) | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=Werewolf (Wolf) | Pose=default | ?3=1 | ?5=yes
+Werewolf (Wolf) | BaseForm=Werewolf (Wolf) | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=Demon | Pose=default | ?3=1 | ?5=yes
+Demon | BaseForm=Demon | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=Wyvern | Pose=default | ?3=1 | ?5=yes
+Wyvern | BaseForm=Wyvern | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=Tree | Pose=default | ?3=1 | ?5=yes
+Tree | BaseForm=Tree | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=PrimalAvatar | Pose=default | ?3=1 | ?5=yes
+PrimalAvatar | BaseForm=PrimalAvatar | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes
+Centaur | BaseForm=Centaur | ShapeShiftTransform=DNT Avatar of Corruption (AvatarOfCorruption) | Pose=default | ?3=1 | ?5=yes
+DNT Avatar of Corruption (AvatarOfCorruption) | BaseForm=DNT Avatar of Corruption (AvatarOfCorruption) | ShapeShiftTransform=Centaur | Pose=default | ?3=1 | ?5=yes

@@ -1,0 +1,16 @@
+MapTiers 0 | Tier=1 | Level=65 | Level2=65
+MapTiers 1 | Tier=2 | Level=66 | Level2=66 | ?3=10
+MapTiers 2 | Tier=3 | Level=67 | Level2=67 | ?3=17
+MapTiers 3 | Tier=4 | Level=68 | Level2=68 | ?3=24
+MapTiers 4 | Tier=5 | Level=69 | Level2=69 | ?3=31
+MapTiers 5 | Tier=6 | Level=70 | Level2=70 | ?3=38
+MapTiers 6 | Tier=7 | Level=71 | Level2=71 | ?3=45
+MapTiers 7 | Tier=8 | Level=72 | Level2=72 | ?3=52
+MapTiers 8 | Tier=9 | Level=73 | Level2=73 | ?3=59
+MapTiers 9 | Tier=10 | Level=74 | Level2=74 | ?3=66
+MapTiers 10 | Tier=11 | Level=75 | Level2=75 | ?3=73
+MapTiers 11 | Tier=12 | Level=76 | Level2=76 | ?3=80
+MapTiers 12 | Tier=13 | Level=77 | Level2=77 | ?3=87
+MapTiers 13 | Tier=14 | Level=78 | Level2=78 | ?3=94
+MapTiers 14 | Tier=15 | Level=79 | Level2=79 | ?3=99
+MapTiers 15 | Tier=16 | Level=80 | Level2=80 | ?3=100

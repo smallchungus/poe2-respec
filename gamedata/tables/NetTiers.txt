@@ -1,0 +1,10 @@
+Simple Rope Net | BaseItemTypesKey=Simple Rope Net | Tier=1
+Reinforced Rope Net | BaseItemTypesKey=Reinforced Rope Net | Tier=2
+Strong Rope Net | BaseItemTypesKey=Strong Rope Net | Tier=3
+Simple Iron Net | BaseItemTypesKey=Simple Iron Net | Tier=4
+Reinforced Iron Net | BaseItemTypesKey=Reinforced Iron Net | Tier=5
+Strong Iron Net | BaseItemTypesKey=Strong Iron Net | Tier=6
+Simple Steel Net | BaseItemTypesKey=Simple Steel Net | Tier=7
+Reinforced Steel Net | BaseItemTypesKey=Reinforced Steel Net | Tier=8
+Strong Steel Net | BaseItemTypesKey=Strong Steel Net | Tier=9
+Thaumaturgical Net | BaseItemTypesKey=Thaumaturgical Net | Tier=10

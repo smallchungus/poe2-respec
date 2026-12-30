@@ -1,0 +1,32 @@
+Lesser Life Flask | BaseItemType=Lesser Life Flask | Name=Lesser Life Flask | Type=LIFE | LifePerUse=50 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30
+Medium Life Flask | BaseItemType=Medium Life Flask | Name=Medium Life Flask | Type=LIFE | LifePerUse=90 | ManaPerUse=0 | RecoveryTime=50 | RecoveryTime2=50
+Greater Life Flask | BaseItemType=Greater Life Flask | Name=Greater Life Flask | Type=LIFE | LifePerUse=150 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40
+Grand Life Flask | BaseItemType=Grand Life Flask | Name=Grand Life Flask | Type=LIFE | LifePerUse=260 | ManaPerUse=0 | RecoveryTime=50 | RecoveryTime2=50
+Giant Life Flask | BaseItemType=Giant Life Flask | Name=Giant Life Flask | Type=LIFE | LifePerUse=340 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40
+Colossal Life Flask | BaseItemType=Colossal Life Flask | Name=Colossal Life Flask | Type=LIFE | LifePerUse=450 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40
+Gargantuan Life Flask | BaseItemType=Gargantuan Life Flask | Name=Gargantuan Life Flask | Type=LIFE | LifePerUse=710 | ManaPerUse=0 | RecoveryTime=50 | RecoveryTime2=50
+Transcendent Life Flask | BaseItemType=Transcendent Life Flask | Name=Transcendent Life Flask | Type=LIFE | LifePerUse=840 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40
+Ultimate Life Flask | BaseItemType=Ultimate Life Flask | Name=Ultimate Life Flask | Type=LIFE | LifePerUse=920 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30
+Lesser Mana Flask | BaseItemType=Lesser Mana Flask | Name=Lesser Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=50 | RecoveryTime=20 | RecoveryTime2=20
+Medium Mana Flask | BaseItemType=Medium Mana Flask | Name=Medium Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=70 | RecoveryTime=30 | RecoveryTime2=30
+Greater Mana Flask | BaseItemType=Greater Mana Flask | Name=Greater Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=90 | RecoveryTime=25 | RecoveryTime2=25
+Grand Mana Flask | BaseItemType=Grand Mana Flask | Name=Grand Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=110 | RecoveryTime=25 | RecoveryTime2=25
+Giant Mana Flask | BaseItemType=Giant Mana Flask | Name=Giant Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=165 | RecoveryTime=35 | RecoveryTime2=35
+Colossal Mana Flask | BaseItemType=Colossal Mana Flask | Name=Colossal Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=165 | RecoveryTime=25 | RecoveryTime2=25
+Gargantuan Mana Flask | BaseItemType=Gargantuan Mana Flask | Name=Gargantuan Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=185 | RecoveryTime=20 | RecoveryTime2=20
+Transcendent Mana Flask | BaseItemType=Transcendent Mana Flask | Name=Transcendent Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=285 | RecoveryTime=35 | RecoveryTime2=35
+Ultimate Mana Flask | BaseItemType=Ultimate Mana Flask | Name=Ultimate Mana Flask | Type=MANA | LifePerUse=0 | ManaPerUse=310 | RecoveryTime=30 | RecoveryTime2=30
+Anemic Flask | BaseItemType=Anemic Flask | Name=Anemic Flask | Type=MANA | LifePerUse=0 | ManaPerUse=333 | RecoveryTime=30 | RecoveryTime2=30
+Thawing Charm | BaseItemType=Thawing Charm | Name=Thawing Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Thawing Charm (utility_charm_freeze_immunity)
+Staunching Charm | BaseItemType=Staunching Charm | Name=Staunching Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Staunching Charm (utility_charm_bleeding_immunity)
+Antidote Charm | BaseItemType=Antidote Charm | Name=Antidote Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Antidote Charm (utility_charm_poison_immunity)
+Dousing Charm | BaseItemType=Dousing Charm | Name=Dousing Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Dousing Charm (utility_charm_ignite_immunity)
+Grounding Charm | BaseItemType=Grounding Charm | Name=Grounding Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Grounding Charm (utility_charm_shock_immunity)
+Stone Charm | BaseItemType=Stone Charm | Name=Stone Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Stone Charm (utility_charm_stun_immunity)
+Silver Charm | BaseItemType=Silver Charm | Name=Silver Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Silver Charm (utility_charm_slow_immunity)
+Ruby Charm | BaseItemType=Ruby Charm | Name=Ruby Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40 | UtilityBuff=Ruby Charm (utility_charm_fire_resistance)
+Sapphire Charm | BaseItemType=Sapphire Charm | Name=Sapphire Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40 | UtilityBuff=Sapphire Charm (utility_charm_cold_resistance)
+Topaz Charm | BaseItemType=Topaz Charm | Name=Topaz Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40 | UtilityBuff=Topaz Charm (utility_charm_lightning_resistance)
+Amethyst Charm | BaseItemType=Amethyst Charm | Name=Amethyst Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=40 | RecoveryTime2=40 | UtilityBuff=Amethyst Charm (utility_charm_chaos_resistance)
+Golden Charm | BaseItemType=Golden Charm | Name=Golden Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=10 | RecoveryTime2=10 | UtilityBuff=Golden Charm (utility_charm_item_rarity)
+Cleansing Charm | BaseItemType=Cleansing Charm | Name=Cleansing Charm | Type=HYBRID | LifePerUse=0 | ManaPerUse=0 | RecoveryTime=30 | RecoveryTime2=30 | UtilityBuff=Cleansing Charm (utility_charm_curse_immunity)

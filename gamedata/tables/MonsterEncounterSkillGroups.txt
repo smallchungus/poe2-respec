@@ -1,0 +1,2 @@
+QuillCrab | MonsterVarieties=Porcupine Crab (QuillCrab) + Porcupine Crab (QuillCrabBig)
+HuhuGrub | MonsterVarieties=Flesh Larva (HuhuGrubLarvae) + Flesh Larva (HuhuGrubLarvaeRanged1) + Flesh Larva (HuhuGrubLarvaeEmerge1)

@@ -1,0 +1,38 @@
+Ancestral Bond (passive_keystone_ancestral_bond) | Passive=Ancestral Bond (passive_keystone_ancestral_bond) | DisplayText=Ancestral Bond
+Giant's Blood (passive_keystone_giants_blood) | Passive=Giant's Blood (passive_keystone_giants_blood) | DisplayText=Giant's Blood
+Unwavering Stance (passive_keystone_unwavering_stance_) | Passive=Unwavering Stance (passive_keystone_unwavering_stance_) | DisplayText=Unwavering Stance
+Avatar of Fire (passive_keystone_avatar_of_fire) | Passive=Avatar of Fire (passive_keystone_avatar_of_fire) | DisplayText=Avatar of Fire
+Blood Magic (passive_keystone_blood_magic) | Passive=Blood Magic (passive_keystone_blood_magic) | DisplayText=Blood Magic
+Resolute Technique (passive_keystone_resolute_technique) | Passive=Resolute Technique (passive_keystone_resolute_technique) | DisplayText=Resolute Technique
+Pain Attunement (passive_keystone_pain_attunement) | Passive=Pain Attunement (passive_keystone_pain_attunement) | DisplayText=Pain Attunement
+Chaos Inoculation (passive_keystone_chaos_inoculation) | Passive=Chaos Inoculation (passive_keystone_chaos_inoculation) | DisplayText=Chaos Inoculation
+Eldritch Battery (passive_keystone_eldritch_battery__) | Passive=Eldritch Battery (passive_keystone_eldritch_battery__) | DisplayText=Eldritch Battery
+Mind Over Matter (passive_keystone_mind_over_matter) | Passive=Mind Over Matter (passive_keystone_mind_over_matter) | DisplayText=Mind Over Matter
+Whispers of Doom (passive_keystone_whispers_of_doom) | Passive=Whispers of Doom (passive_keystone_whispers_of_doom) | DisplayText=Whispers of Doom
+Necromantic Talisman (passive_keystone_necromantic_talisman) | Passive=Necromantic Talisman (passive_keystone_necromantic_talisman) | DisplayText=Necromantic Talisman
+Conduit (passive_keystone_conduit) | Passive=Conduit (passive_keystone_conduit) | DisplayText=Conduit
+Resonance (passive_keystone_resonance) | Passive=Resonance (passive_keystone_resonance) | DisplayText=Resonance
+Eternal Youth (passive_keystone_eternal_youth) | Passive=Eternal Youth (passive_keystone_eternal_youth) | DisplayText=Eternal Youth
+Primal Hunger (passive_keystone_acrobatics) | Passive=Primal Hunger (passive_keystone_acrobatics) | DisplayText=Primal Hunger
+Withering Disintegration (passive_keystone_withering_disintegration) | Passive=Withering Disintegration (passive_keystone_withering_disintegration) | DisplayText=Withering Disintegration
+Heartstopper (passive_keystone_heartstopper) | Passive=Heartstopper (passive_keystone_heartstopper) | DisplayText=Heartstopper
+Oasis (passive_keystone_oasis) | Passive=Oasis (passive_keystone_oasis) | DisplayText=Oasis
+Vaal Pact (passive_keystone_vaal_pact) | Passive=Vaal Pact (passive_keystone_vaal_pact) | DisplayText=Vaal Pact
+Iron Reflexes (passive_keystone_iron_reflexes_) | Passive=Iron Reflexes (passive_keystone_iron_reflexes_) | DisplayText=Iron Reflexes
+Glancing Blows (passive_keystone_glancing_blows_) | Passive=Glancing Blows (passive_keystone_glancing_blows_) | DisplayText=Glancing Blows
+Elemental Equilibrium (passive_keystone_elemental_equilibrium) | Passive=Elemental Equilibrium (passive_keystone_elemental_equilibrium) | DisplayText=Elemental Equilibrium
+Bulwark (passive_keystone_bulwark) | Passive=Bulwark (passive_keystone_bulwark) | DisplayText=Bulwark
+Trusted Kinship (passive_keystone_two_companions) | Passive=Trusted Kinship (passive_keystone_two_companions) | DisplayText=Trusted Kinship
+Crimson Assault (passive_keystone_crimson_dance_) | Passive=Crimson Assault (passive_keystone_crimson_dance_) | DisplayText=Crimson Assault
+Hollow Palm Technique (passive_keystone_hollow_palm_technique) | Passive=Hollow Palm Technique (passive_keystone_hollow_palm_technique) | DisplayText=Hollow Palm Technique
+Blackflame Covenant (passive_keystone_fire_spells_to_chaos) | Passive=Blackflame Covenant (passive_keystone_fire_spells_to_chaos) | DisplayText=Blackflame Covenant
+Ritual Cadence (passive_keystone_auto_invocation) | Passive=Ritual Cadence (passive_keystone_auto_invocation) | DisplayText=Ritual Cadence
+Scarred Faith (passive_keystone_alternate_es_recovery) | Passive=Scarred Faith (passive_keystone_alternate_es_recovery) | DisplayText=Scarred Faith
+Lord of the Wilds (passive_keystone_lord_of_the_wilds) | Passive=Lord of the Wilds (passive_keystone_lord_of_the_wilds) | DisplayText=Lord of the Wilds
+Wildsurge Incantation (passive_keystone_wildsurge_incantation) | Passive=Wildsurge Incantation (passive_keystone_wildsurge_incantation) | DisplayText=Wildsurge Incantation
+Zealot's Oath (passive_keystone_zealots_oath) | Passive=Zealot's Oath (passive_keystone_zealots_oath) | DisplayText=Zealot's Oath
+Indomitable Will (passive_keystone_indominatable_will) | Passive=Indomitable Will (passive_keystone_indominatable_will) | DisplayText=Indomitable Will
+Arcane Archery (passive_keystone_arcane_archery) | Passive=Arcane Archery (passive_keystone_arcane_archery) | DisplayText=Arcane Archery
+Embrace the Night (passive_keystone_darkness) | Passive=Embrace the Night (passive_keystone_darkness) | DisplayText=Embrace the Night
+Trarthan Ingenuity (passive_keystone_trarthan_rebellion_technique) | Passive=Trarthan Ingenuity (passive_keystone_trarthan_rebellion_technique) | DisplayText=Trarthan Rebellion Technique
+Emergency Aid (passive_keystone_emergency_aid) | Passive=Emergency Aid (passive_keystone_emergency_aid) | DisplayText=Emergency Aid

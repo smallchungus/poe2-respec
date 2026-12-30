@@ -1,0 +1,33 @@
+Crossbow Shot (player_melee_crossbow) | ActiveSkill=Crossbow Shot (player_melee_crossbow) | ProjectileOverride=BasicBolt
+Power Shot (power_shot) | ActiveSkill=Power Shot (power_shot) | ProjectileOverride=BasicBolt
+Explosive Shot (explosive_shot) | ActiveSkill=Explosive Shot (explosive_shot) | ProjectileOverride=BasicBolt
+High Velocity Rounds (high_velocity_rounds) | ActiveSkill=High Velocity Rounds (high_velocity_rounds) | ProjectileOverride=BasicBolt
+High Velocity Rounds (high_velocity_rounds) | ActiveSkill=High Velocity Rounds (high_velocity_rounds) | ?1=3 | ProjectileOverride=BasicBoltVampiric
+Glacial Bolt (glacial_bolt) | ActiveSkill=Glacial Bolt (glacial_bolt) | ProjectileOverride=BasicBolt
+Plasma Blast (plasma_blast) | ActiveSkill=Plasma Blast (plasma_blast) | ProjectileOverride=BasicBolt
+Siege Cascade (siege_cascade) | ActiveSkill=Siege Cascade (siege_cascade) | ProjectileOverride=BasicBolt
+Hailstorm Rounds (hailstorm_rounds) | ActiveSkill=Hailstorm Rounds (hailstorm_rounds) | ProjectileOverride=BasicBolt
+Stormblast Bolts (stormblast_bolts) | ActiveSkill=Stormblast Bolts (stormblast_bolts) | ProjectileOverride=BasicBolt
+Burst Shot (burst_shot_default) | ActiveSkill=Burst Shot (burst_shot_default) | ProjectileOverride=BurstShot
+Incendiary Shot (incendiary_shot) | ActiveSkill=Incendiary Shot (incendiary_shot) | ProjectileOverride=BurstShotIncendiary
+Incendiary Shot (incendiary_shot) | ActiveSkill=Incendiary Shot (incendiary_shot) | ?1=5 | ProjectileOverride=BurstShotIncendiaryStygian
+Incendiary Shot (incendiary_shot) | ActiveSkill=Incendiary Shot (incendiary_shot) | ?1=6 | ProjectileOverride=BurstShotIncendiaryBuccaneer
+Fragmentation Rounds (fragmentation_rounds) | ActiveSkill=Fragmentation Rounds (fragmentation_rounds) | ProjectileOverride=BurstShotArmourPiercing
+Fragmentation Rounds (fragmentation_rounds) | ActiveSkill=Fragmentation Rounds (fragmentation_rounds) | ?1=3 | ProjectileOverride=BurstShotArmourPiercingVampiric
+Fragmentation Rounds (fragmentation_rounds) | ActiveSkill=Fragmentation Rounds (fragmentation_rounds) | ?1=4 | ProjectileOverride=BurstShotArmourPiercingVerisium
+Fragmentation Rounds (fragmentation_rounds) | ActiveSkill=Fragmentation Rounds (fragmentation_rounds) | ?1=8 | ProjectileOverride=BurstShotArmourPiercingAbyssal
+Permafrost Bolts (permafrost_bolts) | ActiveSkill=Permafrost Bolts (permafrost_bolts) | ProjectileOverride=BurstShotPermafrost
+Permafrost Bolts (permafrost_bolts) | ActiveSkill=Permafrost Bolts (permafrost_bolts) | ?1=8 | ProjectileOverride=BurstShotPermafrostAbyssal
+Shockburst Shards (shockburst_shards) | ActiveSkill=Shockburst Shards (shockburst_shards) | ProjectileOverride=BurstShotStormblast
+Shockburst Shards (shockburst_shards) | ActiveSkill=Shockburst Shards (shockburst_shards) | ?1=1 | ProjectileOverride=BurstShotStormblastDoryani
+Shockburst Shards (shockburst_shards) | ActiveSkill=Shockburst Shards (shockburst_shards) | ?1=2 | ProjectileOverride=BurstShotStormblastSulphite
+Shockburst Shards (shockburst_shards) | ActiveSkill=Shockburst Shards (shockburst_shards) | ?1=7 | ProjectileOverride=BurstShotStormblastDivine
+Rapid Shot (rapid_shot_default) | ActiveSkill=Rapid Shot (rapid_shot_default) | ProjectileOverride=BasicBolt
+Rapid Shot (rapid_shot) | ActiveSkill=Rapid Shot (rapid_shot) | ProjectileOverride=BasicBolt
+Rapid Shot (rapid_shot) | ActiveSkill=Rapid Shot (rapid_shot) | ?1=5 | ProjectileOverride=MicrotransactionRapidShotNoBolt
+Rapid Shot (rapid_shot) | ActiveSkill=Rapid Shot (rapid_shot) | ?1=6 | ProjectileOverride=MicrotransactionRapidShotNoBolt
+Armour Piercing Rounds (armour_piercing_rounds) | ActiveSkill=Armour Piercing Rounds (armour_piercing_rounds) | ProjectileOverride=BasicBolt
+Armour Piercing Rounds (armour_piercing_rounds) | ActiveSkill=Armour Piercing Rounds (armour_piercing_rounds) | ?1=3 | ProjectileOverride=BurstShotArmourPiercingVampiric
+Ice Shards (ice_shards) | ActiveSkill=Ice Shards (ice_shards) | ProjectileOverride=BasicBolt
+Galvanic Rounds (galvanic_rounds) | ActiveSkill=Galvanic Rounds (galvanic_rounds) | ProjectileOverride=BasicBolt
+Graven Stakes (graven_stakes) | ActiveSkill=Graven Stakes (graven_stakes) | ProjectileOverride=BasicBolt

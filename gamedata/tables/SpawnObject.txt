@@ -1,0 +1,188 @@
+40 | ?3=4 | ?8=2 | ?9=10 | ?10=4 | ?13=2
+41 | ?3=5 | ?8=1 | ?10=7 | ?13=2
+43 | MiscObjects=AfflictionBossLightningVolatile | ?3=5 | ?8=1 | ?10=7 | ?13=2
+44 | ?3=4 | ?8=1 | ?10=7 | ?13=2
+86 | MiscObjects=SwampBehemothPod1 + SwampBehemothPod2 + SwampBehemothPod3 | ?3=4 | ?4=3 | ?5=7 | ?8=1 | ?10=7 | ?12=pods | ?13=2 | ?14=yes
+91 | MiscObjects=ExpeditionArbalestSnipeObject | ?3=4 | ?8=2 | ?10=2 | ?12=pods | ?13=2 | ?14=yes
+92 | MiscObjects=ExpeditionBoneCultistEgg | ?3=4 | ?8=1 | ?10=7 | ?13=2
+93 | MiscObjects=ExpeditionArmourVolatile | ?3=4 | ?8=1 | ?10=7 | ?13=2
+95 | MiscObjects=OlrothEmbeddedSword | ?3=4 | ?4=12 | ?5=12 | ?8=2 | ?9=13 | ?10=2 | ?13=2
+96 | MiscObjects=HellscapeFleshEliteBloodOrb_ | ?3=4 | ?8=1 | ?10=7 | ?12=blood_orb | ?13=2
+98 | MiscObjects=TwigMonsterPod | ?3=4 | ?8=1 | ?10=7 | ?13=2
+103 | MiscObjects=ArchnemesisGlacialCageCentre | ?3=4 | ?8=1 | ?10=7 | ?13=2
+109 | MiscObjects=AzmeriPictBowPodExplode | ?3=4 | ?8=1 | ?10=7 | ?12=pods | ?13=2 | ?14=yes
+117 | MiscObjects=MTXLegionCommanderPaleBoss | ?3=4 | ?8=1 | ?10=4 | ?13=2
+118 | MiscObjects=MTXLegionCommanderPaleElite | ?3=4 | ?8=1 | ?10=4 | ?13=2
+119 | MiscObjects=MTXLegionCommanderPaleFodder1 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+120 | MiscObjects=MTXLegionCommanderPaleFodder2 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+121 | MiscObjects=MTXLegionCommanderDemonBoss | ?3=4 | ?8=1 | ?10=4 | ?13=2
+122 | MiscObjects=MTXLegionCommanderDemonElite | ?3=4 | ?8=1 | ?10=4 | ?13=2
+123 | MiscObjects=MTXLegionCommanderDemonFodder1 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+124 | MiscObjects=MTXLegionCommanderDemonFodder2 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1000 | MiscObjects=FungalMine1 + FungalMine2 + FungalMine3 | ?3=4 | ?8=2 | ?10=4 | ?13=2
+1001 | MiscObjects=FungalMine1 + FungalMine2 + FungalMine3 | ?3=4 | ?8=2 | ?10=4 | ?13=2
+1002 | MiscObjects=FungalMine1 + FungalMine2 + FungalMine3 | ?3=3 | ?8=1 | ?10=2 | ?13=2
+1003 | MiscObjects=FungalMine1 + FungalMine2 + FungalMine3 | ?3=4 | ?5=5 | ?8=1 | ?10=7 | ?13=2 | ?14=yes
+1004 | MiscObjects=FlankMarker | ?3=4 | ?8=1 | ?10=7 | ?12=flank_markers | ?13=2 | ?14=yes
+1005 | MiscObjects=SaltGolemFissure | ?3=3 | ?8=1 | ?10=7 | ?13=2
+1006 | MiscObjects=SandGolemSpike | ?3=4 | ?8=1 | ?10=7 | ?12=sand_golem_spike | ?13=2 | ?14=yes
+2000 | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1007 | MiscObjects=MastodonBoneSpike2 + MastodonBoneSpike1 | ?3=4 | ?8=1 | ?10=7 | ?12=mastodon_spike | ?13=2 | ?14=yes
+1008 | ?3=4 | ?8=1 | ?10=2 | ?12=forsaken_ground_effect | ?13=2 | ?14=yes
+1009 | MiscObjects=BoneStorm | ?3=4 | ?8=1 | ?10=7 | ?12=bone_storm | ?13=2 | ?14=yes
+1010 | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1011 | MiscObjects=MastodonFirestormMarker | ?3=4 | ?8=1 | ?10=4 | ?12=meteormarker | ?13=2 | ?14=yes
+1012 | MiscObjects=MastodonLightningMarker | ?3=4 | ?8=1 | ?10=4 | ?12=stormmarker | ?13=2 | ?14=yes
+1013 | MiscObjects=FarudinSpearArenaSpear + FarudinSpearArenaSpearFlipped | ?3=4 | ?7=180 | ?8=1 | ?10=4 | ?12=arenaspear | ?13=2 | ?14=yes
+1014 | ?3=4 | ?8=1 | ?10=2 | ?12=cascadespear | ?13=2 | ?14=yes
+1015 | MiscObjects=BalbalaCloneRune | ?3=4 | ?8=1 | ?10=2 | ?12=coins | ?13=2 | ?14=yes
+1016 | MiscObjects=RattleCageFissure | ?3=3 | ?8=1 | ?10=7 | ?13=2
+1017 | MiscObjects=TitanBossStalagmite | ?3=4 | ?8=1 | ?10=2 | ?12=stalagmites | ?13=2 | ?14=yes
+1018 | MiscObjects=IgnagdukBoneWallSegment | ?3=4 | ?8=1 | ?10=7 | ?12=bone_walls | ?13=2 | ?14=yes
+1019 | MiscObjects=BlackJawSlamCrack1 + BlackJawSlamCrack2 + BlackJawSlamCrack3 | ?3=4 | ?8=1 | ?10=7 | ?12=slam_cracks | ?13=2 | ?14=yes
+1020 | MiscObjects=IgnagdukBoneWallCorridorSegment | ?3=4 | ?7=-90 | ?8=1 | ?10=2 | ?12=fire_wall_bone | ?13=2 | ?14=yes
+1021 | MiscObjects=IgnagdukBoneWallCorridorSegment | ?3=4 | ?7=90 | ?8=1 | ?10=2 | ?12=fire_wall_bone | ?13=2 | ?14=yes
+1022 | MiscObjects=IgnagdukFlameWallSegment | ?3=4 | ?8=1 | ?10=2 | ?12=flamewall_fire | ?13=2 | ?14=yes
+1023 | MiscObjects=VaalArchivistFlamewall | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1024 | MiscObjects=VaalArchivistFireRune | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1025 | MiscObjects=VaalArchivistLightningRune | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1026 | MiscObjects=VaalArchivistMonkeyRune | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1027 | MiscObjects=VaalArchivistSnakeRune | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1028 | MiscObjects=IgnagdukBoneWallCorridorSegment | ?3=4 | ?8=1 | ?10=2 | ?12=fire_wall_bone | ?13=2 | ?14=yes
+1029 | MiscObjects=ProcessionBowArrowDown | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1030 | MiscObjects=LegionnaireCausticRainOfArrowDown | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1031 | MiscObjects=LegionnaireSmokeRainOfArrow | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1032 | MiscObjects=VaalZealotLightningBlast | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1034 | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1035 | MiscObjects=QueenOfFilthMushroomSpawnPoint | ?3=4 | ?8=1 | ?10=7 | ?12=shroomers | ?13=2 | ?14=yes
+1036 | MiscObjects=GullGoliathSlamSpikes | ?3=4 | ?8=1 | ?10=7 | ?12=slam_spikes | ?13=2 | ?14=yes
+1037 | MiscObjects=GoblinVoltaxicStorm | ?3=4 | ?8=1 | ?10=7 | ?12=rocks | ?13=2 | ?14=yes
+1038 | ?3=4 | ?8=1 | ?10=7 | ?12=geyser | ?13=2 | ?14=yes
+1039 | ?3=4 | ?8=1 | ?10=7 | ?12=swordnado | ?13=2
+1040 | MiscObjects=BloodClanTrapperBearTrap | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1041 | MiscObjects=RootedSporeProjectileOrigin | ?3=4 | ?8=1 | ?10=7 | ?12=spore_proj | ?13=2 | ?14=yes
+148 | MiscObjects=IgnagdukBoneWallSegment | ?3=4 | ?8=1 | ?10=7 | ?12=bone_walls | ?13=2 | ?14=yes
+1042 | MiscObjects=VolcanicQuakeFissure | ?3=3 | ?8=1 | ?10=7 | ?13=2
+1043 | MiscObjects=BaronBossIcicle | ?3=4 | ?8=1 | ?10=4 | ?12=my_icicles | ?13=2 | ?14=yes
+1044 | MiscObjects=CarrionCroneIceSpike | ?3=4 | ?8=1 | ?10=7 | ?12=my_icicles | ?13=2 | ?14=yes
+1045 | MiscObjects=SaltGolemFissure | ?3=3 | ?8=1 | ?10=7 | ?13=2
+1046 | MiscObjects=PerennialKingObsidianMinigunPortal | ?3=4 | ?8=1 | ?10=2 | ?12=my_minigun_portal | ?13=2 | ?14=yes
+1047 | MiscObjects=DoryaniHumanBossSolarOrb | ?3=4 | ?8=1 | ?10=7 | ?12=my_solar_orbs | ?13=2 | ?14=yes
+1048 | MiscObjects=PerennialKingMultiSpearRock | ?3=4 | ?8=1 | ?10=7 | ?12=my_spear_rocks | ?13=2 | ?14=yes
+1049 | MiscObjects=PerennialKingElectricFenceSpike | ?3=4 | ?8=1 | ?10=2 | ?12=my_fence_posts | ?13=2 | ?14=yes
+1050 | ?3=4 | ?8=1 | ?10=2 | ?12=my_bones | ?13=2 | ?14=yes
+1051 | MiscObjects=FungusBehemothPod1 + FungusBehemothPod2 + FungusBehemothPod3 | ?3=4 | ?8=1 | ?10=7 | ?12=pods | ?13=2 | ?14=yes
+1052 | MiscObjects=SOCarnivorousPlantBossVolatileTrees | ?3=4 | ?8=1 | ?10=7 | ?12=tree_spawner | ?13=2 | ?14=yes
+1053 | MiscObjects=StationaryTitanBossLaserTarget | ?3=4 | ?8=1 | ?10=7 | ?12=stationary_laser_target | ?13=2 | ?14=yes
+1054 | MiscObjects=FarudinSpearCascadeSpearElite | ?3=4 | ?8=1 | ?10=2 | ?12=cascadespear | ?13=2 | ?14=yes
+1055 | MiscObjects=TwilightOverlordUpwardRock | ?3=4 | ?8=1 | ?10=7 | ?12=razerocks | ?13=2 | ?14=yes
+1056 | MiscObjects=VaalForgeMasterFissureSpike | ?3=4 | ?8=1 | ?10=7 | ?12=spikes | ?13=2 | ?14=yes
+1057 | MiscObjects=MarakethSentinelMaceBossIceSpike | ?3=4 | ?8=1 | ?10=4 | ?12=my_icicles | ?13=2 | ?14=yes
+1058 | MiscObjects=SilentSpiresApparitionTrap | ?3=4 | ?8=1 | ?10=4 | ?12=all_my_traps | ?13=2 | ?14=yes
+1059 | MiscObjects=VaalForgeMasterFissureTrail | ?3=12 | ?8=1 | ?10=4 | ?12=trails | ?13=2 | ?14=yes
+1060 | MiscObjects=SilentSpiresApparitionSummonElipticalOrbitDaemon | ?3=3 | ?8=1 | ?10=4 | ?13=2
+1061 | MiscObjects=VoodooKingSporePod | ?3=4 | ?8=1 | ?10=7 | ?12=flowers | ?13=2 | ?14=yes
+1062 | MiscObjects=MTXLegionCommanderPaleBoss | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1063 | MiscObjects=MTXLegionCommanderPaleElite | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1064 | MiscObjects=MTXLegionCommanderPaleFodder1 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1065 | MiscObjects=MTXLegionCommanderPaleFodder2 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1066 | MiscObjects=MTXLegionCommanderDemonBoss | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1067 | MiscObjects=MTXLegionCommanderDemonElite | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1068 | MiscObjects=MTXLegionCommanderDemonFodder1 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1069 | MiscObjects=MTXLegionCommanderDemonFodder2 | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1070 | MiscObjects=BreachEliteFlameWallSegment | ?3=4 | ?8=1 | ?10=2 | ?12=flamewall_fire | ?13=2 | ?14=yes
+1071 | MiscObjects=SilentSpiresApparitionTimeTrialCollectable | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1072 | MiscObjects=ChaosGodBatPoisonCloud | ?3=3 | ?8=1 | ?10=2 | ?13=2
+1073 | MiscObjects=PlayerMonsterModFlamewaller | ?3=4 | ?8=1 | ?10=7 | ?12=my_walls | ?13=2
+1074 | MiscObjects=IgnagdukBoneWallSegmentQuick | ?3=4 | ?8=1 | ?10=7 | ?12=bone_walls | ?13=2 | ?14=yes
+1075 | MiscObjects=RattlecageVolcano | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1076 | MiscObjects=BloodBurstObject + BloodBurstObject2 | ?3=2 | ?5=6 | ?8=1 | ?10=7 | ?13=2
+1077 | MiscObjects=BloodBurstObject + BloodBurstObject2 | ?3=4 | ?4=2 | ?5=6 | ?8=1 | ?10=7 | ?13=2
+1078 | MiscObjects=RitualVolatilePlants | ?3=4 | ?8=1 | ?10=7 | ?12=tree_spawner | ?13=2 | ?14=yes
+1079 | MiscObjects=RitualPurplePustule | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1080 | MiscObjects=RitualBloodBall | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1081 | MiscObjects=RitualTreeRoot1 + RitualTreeRoot2 + RitualTreeRoot3 | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1082 | MiscObjects=FireEssenceSolarOrb | ?3=4 | ?8=1 | ?10=7 | ?12=my_solar_orbs | ?13=2 | ?14=yes
+1083 | MiscObjects=ManaEssenceBlastZone | ?3=4 | ?8=1 | ?10=7 | ?12=my_mana_zones | ?13=2 | ?14=yes
+1084 | MiscObjects=ShellMonsterVolcano | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1085 | MiscObjects=StrongboxIceSpike | ?3=4 | ?8=1 | ?10=4 | ?12=my_icicles | ?13=2 | ?14=yes
+1086 | MiscObjects=SpeedEssenceTimeTraps | ?3=4 | ?8=1 | ?10=4 | ?12=all_my_traps | ?13=2 | ?14=yes
+1087 | ?3=4 | ?8=1 | ?10=4 | ?12=orbits | ?13=2 | ?14=yes
+1088 | MiscObjects=IgnagdukBogWitchEffigySTANDALONE | ?3=4 | ?8=1 | ?10=4 | ?13=2 | ?14=yes
+1089 | MiscObjects=ColdEssenceDeliveryObject | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1090 | MiscObjects=VaalForgeMasterFissureTrailStandAlone | ?3=12 | ?8=1 | ?10=4 | ?12=trails | ?13=2 | ?14=yes
+1091 | MiscObjects=HellscapeDemonVolcano | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1092 | MiscObjects=ForgeMasterLavaSTANDALONE | ?3=4 | ?8=1 | ?10=7 | ?12=lava_pool | ?13=2 | ?14=yes
+1093 | MiscObjects=HellscapeFleshFodderPustule | ?3=12 | ?8=1 | ?10=7 | ?12=my_mines | ?13=2 | ?14=yes
+1094 | ?3=4 | ?8=1 | ?10=7 | ?12=pounce_loc | ?13=2
+1095 | MiscObjects=SpiritOfTheOxWarning | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1096 | MiscObjects=BalbalaCloneRuneMap | ?3=4 | ?8=1 | ?10=2 | ?12=coins | ?13=2 | ?14=yes
+1097 | MiscObjects=SOMonsterModVolatilePlants2 | ?3=4 | ?8=1 | ?10=7 | ?12=tree_spawner | ?13=2 | ?14=yes
+1098 | MiscObjects=AreYouFeelingLucky | ?3=4 | ?8=1 | ?10=7 | ?12=lucky_object | ?13=2 | ?14=yes
+1099 | MiscObjects=StrongboxMushroom | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1100 | MiscObjects=MonsterModsPlayerVolatilePlants2 | ?3=4 | ?8=1 | ?10=7 | ?12=tree_spawner | ?13=2 | ?14=yes
+1101 | MiscObjects=MonsterModsPlayerVolatilePlants | ?3=4 | ?8=1 | ?10=7 | ?12=tree_spawner | ?13=2 | ?14=yes
+1102 | MiscObjects=MonsterModFlamewaller | ?3=4 | ?8=1 | ?10=7 | ?12=my_walls | ?13=2
+1103 | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1104 | MiscObjects=SOMonsterModVolatilePlants1 | ?3=4 | ?8=1 | ?10=7 | ?12=tree_spawner | ?13=2 | ?14=yes
+1105 | MiscObjects=VolcanicMinibossVolcano | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1106 | MiscObjects=BreachHandMageSpiderMines | ?3=3 | ?8=1 | ?10=7 | ?12=my_mines | ?13=2
+1107 | MiscObjects=IceOwlBossIceSpike | ?3=4 | ?8=1 | ?10=4 | ?12=my_icicles | ?13=2 | ?14=yes
+1108 | MiscObjects=FrozenOneBossIceSpike | ?3=4 | ?8=1 | ?10=4 | ?12=my_icicles | ?13=2 | ?14=yes
+1109 | MiscObjects=KulemakProximityMine | ?3=4 | ?8=1 | ?10=7 | ?12=my_proximity_mines | ?13=2 | ?14=yes
+1110 | MiscObjects=MoltenHulkFlamewall | ?3=4 | ?8=1 | ?10=7 | ?12=my_walls | ?13=2
+1111 | MiscObjects=TrawlerTrap | ?3=4 | ?8=1 | ?10=4 | ?12=all_my_traps | ?13=2 | ?14=yes
+1112 | MiscObjects=BloodFeverPustule | ?3=4 | ?8=1 | ?10=7 | ?12=my_pustules | ?13=2 | ?14=yes
+1113 | MiscObjects=TwilightOrderKaruiEarthquake | ?3=3 | ?8=1 | ?10=7 | ?13=2
+1114 | MiscObjects=SOBlackbloodRemnant | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1115 | MiscObjects=TwilightOrderGuardBossHolyRing | ?3=12 | ?8=1 | ?10=4 | ?12=holy_walls | ?13=2 | ?14=yes
+1116 | MiscObjects=AzmerianViperWhirlingSlash | ?3=4 | ?8=1 | ?10=7 | ?12=whirling_slashes | ?13=2 | ?14=yes
+1117 | MiscObjects=DoomBossDoomCrystal | ?3=4 | ?8=1 | ?10=7 | ?12=mycrystals | ?13=2 | ?14=yes
+1118 | MiscObjects=AbyssLightlessWell | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1119 | MiscObjects=AbyssCrystalMine | ?3=4 | ?8=1 | ?10=7 | ?12=my_crystals | ?13=2 | ?14=yes
+1120 | MiscObjects=AbyssGroundPustule1 + AbyssGroundPustule2 + AbyssGroundPustule3 + AbyssGroundPustule4 | ?3=4 | ?8=1 | ?10=7 | ?12=pustules | ?13=2 | ?14=yes
+1121 | MiscObjects=MonsterModAbyssCrystalMine | ?3=4 | ?8=1 | ?10=7 | ?12=my_crystals | ?13=2 | ?14=yes
+1122 | MiscObjects=PlayerMonsterModAbyssCrystalMine | ?3=4 | ?8=1 | ?10=7 | ?12=my_crystals | ?13=2 | ?14=yes
+1123 | MiscObjects=AbyssCrystalMineSpectre | ?3=4 | ?8=1 | ?10=7 | ?12=my_crystals | ?13=2 | ?14=yes
+1124 | MiscObjects=BloodFeverPustuleSpectre | ?3=4 | ?8=1 | ?10=7 | ?12=my_pustules | ?13=2 | ?14=yes
+1125 | MiscObjects=TrawlerTrapSpectre | ?3=4 | ?8=1 | ?10=4 | ?12=all_my_traps | ?13=2 | ?14=yes
+1126 | MiscObjects=TangmazuStormcallMarker | ?3=4 | ?8=1 | ?10=4 | ?12=my_markers | ?13=2 | ?14=yes
+1127 | MiscObjects=AtziriFlamewall | ?3=4 | ?8=1 | ?10=7 | ?12=my_walls | ?13=2
+1128 | MiscObjects=AtziriEmpoweredFlamewall | ?3=4 | ?8=1 | ?10=7 | ?12=my_walls | ?13=2
+1129 | MiscObjects=DoryaniHumanBossSolarOrb | ?3=4 | ?8=1 | ?10=7 | ?12=my_solar_orbs | ?13=2 | ?14=yes
+1130 | MiscObjects=ChayulaSkillFlameWall | ?3=4 | ?8=1 | ?10=2 | ?12=flamewall_fire | ?13=2 | ?14=yes
+1131 | MiscObjects=PlayerAbyssGroundPustule1 + PlayerAbyssGroundPustule2 + PlayerAbyssGroundPustule3 + PlayerAbyssGroundPustule4 | ?3=4 | ?8=1 | ?10=7 | ?12=pustules | ?13=2 | ?14=yes
+1132 | MiscObjects=PlayerMonsterModAbyssCrystalMine | ?3=4 | ?8=1 | ?10=7 | ?12=my_crystals | ?13=2 | ?14=yes
+1133 | MiscObjects=ExpeditionForgemasterVolcano | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1134 | MiscObjects=GeneticsScientistMaleOrbitBallDaemon | ?3=3 | ?8=1 | ?10=7 | ?12=OrbitBalls | ?13=2 | ?14=yes
+1135 | MiscObjects=GeneticsScientistFemaleOrbitBallDaemon | ?3=3 | ?8=1 | ?10=7 | ?12=OrbitBalls | ?13=2 | ?14=yes
+1136 | ?3=4 | ?8=1 | ?10=2 | ?12=lightning_rods | ?13=2 | ?14=yes
+1137 | MiscObjects=UhtredRuneCold + UhtredRuneFire + UhtredRuneLightning | ?3=4 | ?8=1 | ?10=7 | ?12=my_runes | ?13=2 | ?14=yes
+1138 | MiscObjects=SpearFighterWomanLightningPulseSpear | ?3=4 | ?8=1 | ?10=7 | ?12=lightning_spear | ?13=2 | ?14=yes
+1139 | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1140 | ?3=4 | ?8=1 | ?10=7 | ?12=blood_orb | ?13=2
+1141 | MiscObjects=StarfallKnightFallingSword | ?3=4 | ?8=1 | ?10=7 | ?12=falling_swords | ?13=2 | ?14=yes
+1142 | MiscObjects=StarfallKnightMaceSlamClone | ?3=4 | ?8=1 | ?10=7 | ?12=mace_clones | ?13=2 | ?14=yes
+1143 | MiscObjects=StarfallKnightSwordSlashClone | ?3=4 | ?8=1 | ?10=7 | ?12=sword_clones | ?13=2 | ?14=yes
+1144 | MiscObjects=SpiritOfTheOxWarningPlayer | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1145 | MiscObjects=AreYouFeelingLuckyPlayer | ?3=4 | ?8=1 | ?10=7 | ?12=lucky_object | ?13=2 | ?14=yes
+1146 | MiscObjects=TheBeastFleshPillar | ?3=4 | ?8=1 | ?10=7 | ?12=mypillars | ?13=2 | ?14=yes
+1147 | ?3=4 | ?8=1 | ?10=7 | ?12=ice_mines | ?13=2 | ?14=yes
+1148 | MiscObjects=StarfallKnightFallingSwordSingle | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1149 | MiscObjects=FungusBehemothRARESpore1 + FungusBehemothRARESpore2 + FungusBehemothRARESpore3 | ?3=4 | ?8=1 | ?10=7 | ?12=spores | ?13=2 | ?14=yes
+1150 | MiscObjects=LieutenantArcherIceRainArrow | ?3=4 | ?8=1 | ?10=2 | ?12=ice_rain_arrows | ?13=2 | ?14=yes
+1151 | MiscObjects=LieutenantArcherIceShotArrow | ?3=4 | ?8=1 | ?10=2 | ?12=ice_shot_arrows | ?13=2 | ?14=yes
+1152 | MiscObjects=LieutenantArcherLightningRodArrow | ?3=4 | ?8=1 | ?10=2 | ?12=lightning_rod_arrows | ?13=2 | ?14=yes
+1153 | MiscObjects=TwilightOrderClericBubble | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1154 | MiscObjects=TwilightOrderChains | ?3=4 | ?8=1 | ?10=7 | ?12=chains | ?13=2
+1155 | MiscObjects=TheBeastBoneSpike | ?3=4 | ?8=1 | ?10=4 | ?12=my_bones | ?13=2 | ?14=yes
+1156 | MiscObjects=TwilightRuneTracerHolyRune | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1157 | MiscObjects=SoulCasterJadeSplinter | ?3=4 | ?8=1 | ?10=7 | ?12=my_jade | ?13=2 | ?14=yes
+1158 | MiscObjects=CorruptedMageBeastBloodOrb | ?3=4 | ?8=1 | ?10=7 | ?13=2
+1159 | MiscObjects=SculptorEndRock | ?3=4 | ?8=1 | ?10=4 | ?12=end_rock | ?13=2
+1160 | MiscObjects=SculptorRockStrike | ?3=4 | ?8=1 | ?10=4 | ?12=rock_strike | ?13=2
+1161 | MiscObjects=TwilightExecutionerConquerorsDescry | ?3=4 | ?8=1 | ?10=4 | ?13=2
+1162 | MiscObjects=PrisonerConquerorsBossFirePillar | ?3=4 | ?8=1 | ?10=7 | ?12=fire_pillars | ?13=2 | ?14=yes
+1163 | MiscObjects=TwilightArcherBowArrowDown | ?3=4 | ?8=1 | ?10=2 | ?13=2
+1164 | MiscObjects=TwilightTenderizerHolyGround | ?3=4 | ?8=1 | ?10=7 | ?12=holy_ground | ?13=2 | ?14=yes
+2001 | MiscObjects=VampireStigmataArcherRainArrowDown | ?3=4 | ?8=1 | ?10=2 | ?13=2

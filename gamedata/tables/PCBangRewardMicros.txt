@@ -1,0 +1,4 @@
+Hallowed Keeper Body Armour (MicrotransactionHallowedKeeperBodyArmour) | Mtx=Hallowed Keeper Body Armour (MicrotransactionHallowedKeeperBodyArmour)
+Hallowed Keeper Boots (MicrotransactionHallowedKeeperBoots) | Mtx=Hallowed Keeper Boots (MicrotransactionHallowedKeeperBoots)
+Hallowed Keeper Gloves (MicrotransactionHallowedKeeperGloves) | Mtx=Hallowed Keeper Gloves (MicrotransactionHallowedKeeperGloves)
+Hallowed Keeper Helmet (MicrotransactionHallowedKeeperHelmet) | Mtx=Hallowed Keeper Helmet (MicrotransactionHallowedKeeperHelmet)

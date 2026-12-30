@@ -1,0 +1,4 @@
+Kalguuran | Format=Kalguuran 0
+Ezomyte | Format=Ezomyte 0
+Vaal | Format=Vaal 0
+Seven-League | Format=Socketless 0

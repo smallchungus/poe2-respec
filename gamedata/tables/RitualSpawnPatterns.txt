@@ -1,0 +1,5 @@
+SpawnOutsideRandom | SpawnOrder=Outside | ?3=yes
+Circle | ?1=3 | SpawnOrder=Outside | ?3=yes
+OutsideFirst | ?1=1 | SpawnOrder=Outside + Inside | ?3=yes
+SpawnInsideRandom | SpawnOrder=Inside | ?3=yes
+InsideFirst | ?1=2 | SpawnOrder=Inside + Outside | ?3=yes

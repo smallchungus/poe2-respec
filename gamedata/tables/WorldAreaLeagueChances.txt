@@ -1,0 +1,135 @@
+None | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G1_1 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G1_2 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G1_3 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G1_4 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G1_5 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_6 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_7 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | ?19=45 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_8 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | ?19=45 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_9 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | ?19=45 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_10 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_11 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G1_12 | ?4=0 + 250 + 40 + 10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G1_13_1 | ?2=33 | ?4=0 + 250 + 40 + 10 | ?10=26 | ?11=10 | AbyssChance=0 | ?19=20 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_13_2 | ?2=10 | ?4=0 + 250 + 40 + 10 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=30 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_14 | ?4=0 + 250 + 40 + 10 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=20 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G1_15 | ?4=0 + 250 + 40 + 10 | ?10=52 | ?11=10 | AbyssChance=0 | ?19=45 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_1 | ?2=75 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_2 | ?2=50 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_3 | ?4=150 + 89 + 40 + 21 | ?10=52 | ?11=10 | AbyssChance=0 | ?19=20 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_4_1 | ?2=75 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_4_2 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_4_3 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=60 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_5_1 | ?2=50 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=100 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_5_2 | ?2=50 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_6 | ?2=50 | ?3=15 | ?4=150 + 89 + 40 + 21 | ?10=26 | ?11=10 | AbyssChance=100 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_7 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=20 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_8 | ?2=50 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_9_1 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G2_9_2 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=20 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_10_1 | ?2=20 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_10_2 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_11 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G2_12 | ?4=150 + 89 + 40 + 21 | ?10=52 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G3_1 | ?2=75 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_2_1 | ?2=75 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_2_2 | ?2=33 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=33 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_3 | ?2=75 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_4 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=100 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_5 | ?2=75 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_6_1 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_6_2 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=75 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_7 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_9 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=75 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_10 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G3_11 | ?4=150 + 89 + 40 + 21 | ?10=39 | ?11=10 | AbyssChance=0 | ?19=20 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_12 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_14 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_15 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=25 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_16 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=25 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G3_17 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_1_1 | ?1=8 | ?2=33 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_1_2 | ?2=20 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_2_1 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_2_2 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=50 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_3_1 | ?1=8 | ?2=75 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=75 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_3_2 | ?1=8 | ?2=50 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_4_1 | ?1=8 | ?2=25 | ?3=5 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_4_2 | ?2=25 | ?3=5 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=75 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_4_3 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G4_5_1 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_5_2 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_6 | ?1=8 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G4_7 | ?1=8 | ?2=66 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_8a | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G4_8b | ?1=8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_9_ | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_10 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_11_1a | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G4_11_1b | ?1=8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=39 | ?11=10 | AbyssChance=100 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_11_2 | ?1=8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?10=39 | ?11=10 | AbyssChance=0 | ?19=75 | ?20=15 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+G4_12 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G4_13 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G4_14 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G5_10_1 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P1_1 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=20 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P1_2 | ?1=8 | ?2=33 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=100 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P1_3 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P1_4 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P1_5 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P1_6 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_1 | ?1=8 | ?2=66 | ?3=10 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_2 | ?1=8 | ?2=33 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_3 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_4 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_5 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=100 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_6 | ?1=8 | ?2=33 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P2_7 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+P3_1 | ?1=8 | ?2=50 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=100 | ExpeditionChance=100 | RitualChance=100
+P3_2 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=100 | StoneCirclesChance=0 | VaalTempleChance=100 | ExpeditionChance=100 | RitualChance=100
+P3_3 | ?1=8 | ?2=50 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=100 | ExpeditionChance=100 | RitualChance=100
+P3_4 | ?1=8 | ?2=50 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=100 | ExpeditionChance=100 | RitualChance=100
+P3_5 | ?1=8 | ?2=50 | ?3=5 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=100 | ExpeditionChance=100 | RitualChance=100
+P3_6 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=100 | ExpeditionChance=100 | RitualChance=100
+P3_7 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=66 | ?20=10 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+StoryNoEssence | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+Story | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+Maps | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=15 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsNoAbyss | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=10 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreEssences | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=12 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=10 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreStrongboxes | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=18 | ?20=15 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreShrines | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=33 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=10 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreEverything | ?1=8 | ?2=18 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=33 | ?6=15 | ?10=12 | ?11=15 | AbyssChance=0 | ?19=18 | ?20=15 | StoneCirclesChance=6 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreEverythingNoAbyss | ?1=8 | ?2=18 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=33 | ?6=15 | ?10=12 | ?11=15 | AbyssChance=0 | ?19=18 | ?20=15 | StoneCirclesChance=6 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreAzmeriSpirits | ?1=6 | ?2=18 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=10 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+MapsMoreStoneCircles | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=10 | StoneCirclesChance=6 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=100
+ConquerorsEndgame | ?1=6 | ?2=12 | ?3=15 | ?4=150 + 80 + 40 + 30 | ?5=12 | ?6=15 | ?10=8 | ?11=15 | AbyssChance=0 | ?19=12 | ?20=15 | StoneCirclesChance=4 | VaalTempleChance=0 | ExpeditionChance=100 | RitualChance=0
+G5_1 | ?1=8 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_2 | ?1=8 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_3_1 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_3_2 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_5 | ?4=150 + 89 + 40 + 21 | ?5=12 | ?6=15 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_6 | ?1=12 | ?4=150 + 89 + 40 + 21 | ?5=6 | ?6=7 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_7 | ?5=12 | ?6=14 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_8_1 | ?1=8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?5=6 | ?6=7 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_8_2 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?5=6 | ?6=7 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_4 | ?1=8 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_9 | ?1=8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?5=6 | ?6=7 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_10 | ?1=8 | ?2=33 | ?4=150 + 89 + 40 + 21 | ?5=6 | ?6=7 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_11 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?5=6 | ?6=7 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_11_1 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_12 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_13 | ?4=150 + 89 + 40 + 21 | ?5=12 | ?6=15 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_14 | ?4=150 + 89 + 40 + 21 | ?5=12 | ?6=15 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_15 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?5=12 | ?6=15 | ?10=13 | ?11=10 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+G5_16 | ?1=8 | ?4=150 + 89 + 40 + 21 | ?5=12 | ?6=15 | ?10=13 | ?11=10 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=100
+Expedition | ?4=150 + 80 + 40 + 0 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_1 | ?10=8 | ?11=15 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_2 | ?5=12 | ?6=15 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_3 | ?5=12 | ?6=15 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_4 | ?4=150 + 89 + 40 + 21 | AbyssChance=0 | ?19=33 | ?20=5 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_5 | ?5=6 | ?6=7 | ?10=8 | ?11=15 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_6_1 | ?10=8 | ?11=15 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0
+G6_6_2 | ?10=8 | ?11=15 | AbyssChance=0 | StoneCirclesChance=0 | VaalTempleChance=0 | ExpeditionChance=0 | RitualChance=0

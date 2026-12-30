@@ -1,0 +1,38 @@
+Owl-Touched (SpiritOfTheOwlTouched) | Mod=Owl-Touched (SpiritOfTheOwlTouched) | ?1=spiritprimal
+Hunted by the Winter Owl (SpiritOfTheOwlPossessed) | Mod=Hunted by the Winter Owl (SpiritOfTheOwlPossessed) | ?1=spiritprimal
+Serpent-Touched (SpiritOfTheSnakeTouched) | Mod=Serpent-Touched (SpiritOfTheSnakeTouched) | ?1=spiritprimal
+Hunted by the Ancient Serpent (SpiritOfTheSnakePossessed) | Mod=Hunted by the Ancient Serpent (SpiritOfTheSnakePossessed) | ?1=spiritprimal
+Primate-Touched (SpiritOfTheMonkeyTouched) | Mod=Primate-Touched (SpiritOfTheMonkeyTouched) | ?1=spiritprimal
+Hunted by the Howling Ape (SpiritOfTheMonkeyPossessed) | Mod=Hunted by the Howling Ape (SpiritOfTheMonkeyPossessed) | ?1=spiritprimal
+Bear-Touched (SpiritOfTheBearTouched) | Mod=Bear-Touched (SpiritOfTheBearTouched) | ?1=spiritwild
+Hunted by the Great Bear (SpiritOfTheBearPossessed) | Mod=Hunted by the Great Bear (SpiritOfTheBearPossessed) | ?1=spiritwild
+Boar-Touched (SpiritOfTheBoarTouched) | Mod=Boar-Touched (SpiritOfTheBoarTouched) | ?1=spiritwild
+Hunted by the Frenzied Boar (SpiritOfTheBoarPossessed) | Mod=Hunted by the Frenzied Boar (SpiritOfTheBoarPossessed) | ?1=spiritwild
+Ox-Touched (SpiritOfTheOxTouched) | Mod=Ox-Touched (SpiritOfTheOxTouched) | ?1=spiritwild
+Hunted by the Raging Ox (SpiritOfTheOxPossessed) | Mod=Hunted by the Raging Ox (SpiritOfTheOxPossessed) | ?1=spiritwild
+Wolf-Touched (SpiritOfTheWolfTouched) | Mod=Wolf-Touched (SpiritOfTheWolfTouched) | ?1=spiritvivid
+Hunted by the Noble Wolf (SpiritOfTheWolfPossessed) | Mod=Hunted by the Noble Wolf (SpiritOfTheWolfPossessed) | ?1=spiritvivid
+Stag-Touched (SpiritOfTheStagTouched) | Mod=Stag-Touched (SpiritOfTheStagTouched) | ?1=spiritvivid
+Hunted by the Fabled Stag (SpiritOfTheStagPossessed) | Mod=Hunted by the Fabled Stag (SpiritOfTheStagPossessed) | ?1=spiritvivid
+Cat-Touched (SpiritOfTheCatTouched) | Mod=Cat-Touched (SpiritOfTheCatTouched) | ?1=spiritvivid
+Hunted by the Wild Cat (SpiritOfTheCatPossessed) | Mod=Hunted by the Wild Cat (SpiritOfTheCatPossessed) | ?1=spiritvivid
+Hare-Touched (SpiritOfTheRabbitTouched) | Mod=Hare-Touched (SpiritOfTheRabbitTouched) | ?1=spiritsacred
+Hunted by the Spring Hare (SpiritOfTheRabbitRarePossessed) | Mod=Hunted by the Spring Hare (SpiritOfTheRabbitRarePossessed) | ?1=spiritsacred
+Hunted by the Spring Hare (SpiritOfTheRabbitUniquePossessed) | Mod=Hunted by the Spring Hare (SpiritOfTheRabbitUniquePossessed) | ?1=spiritsacred
+Fox-Touched (SpiritOfTheFoxTouched) | Mod=Fox-Touched (SpiritOfTheFoxTouched) | ?1=spiritsacred
+Hunted by the Cunning Fox (SpiritOfTheFoxPossessed) | Mod=Hunted by the Cunning Fox (SpiritOfTheFoxPossessed) | ?1=spiritsacred
+Hunted by the Fabled Stag (SpiritOfTheStagIntroPossessed) | Mod=Hunted by the Fabled Stag (SpiritOfTheStagIntroPossessed) | ?1=spiritvivid
+Protected by the Winter Owl (PossessedChestOwl) | Mod=Protected by the Winter Owl (PossessedChestOwl) | ?1=spiritprimal
+Protected by the Ancient Serpent (PossessedChestSerpent) | Mod=Protected by the Ancient Serpent (PossessedChestSerpent) | ?1=spiritprimal
+Protected by the Howling Ape (PossessedChestPrimate) | Mod=Protected by the Howling Ape (PossessedChestPrimate) | ?1=spiritprimal
+Protected by the Great Bear (PossessedChestBear) | Mod=Protected by the Great Bear (PossessedChestBear) | ?1=spiritwild
+Protected by the Frenzied Boar (PossessedChestBoar) | Mod=Protected by the Frenzied Boar (PossessedChestBoar) | ?1=spiritwild
+Protected by the Raging Ox (PossessedChestOx) | Mod=Protected by the Raging Ox (PossessedChestOx) | ?1=spiritwild
+Protected by the Noble Wolf (PossessedChestWolf) | Mod=Protected by the Noble Wolf (PossessedChestWolf) | ?1=spiritvivid
+Protected by the Fabled Stag (PossessedChestStag) | Mod=Protected by the Fabled Stag (PossessedChestStag) | ?1=spiritvivid
+Protected by the Wild Cat (PossessedChestCat) | Mod=Protected by the Wild Cat (PossessedChestCat) | ?1=spiritvivid
+Protected by the Spring Hare (PossessedChestRabbit) | Mod=Protected by the Spring Hare (PossessedChestRabbit) | ?1=spiritsacred
+Protected by the Cunning Fox (PossessedChestFox) | Mod=Protected by the Cunning Fox (PossessedChestFox) | ?1=spiritsacred
+Hunted by the Abyssal (SpiritOfTheAbyssPossessed) | Mod=Hunted by the Abyssal (SpiritOfTheAbyssPossessed) | ?1=archnemesismodabyss
+Abyss-Touched (SpiritOfTheAbyssTouched) | Mod=Abyss-Touched (SpiritOfTheAbyssTouched) | ?1=archnemesismodabyss
+Protected by the Abyssal (PossessedChestAbyss) | Mod=Protected by the Abyssal (PossessedChestAbyss) | ?1=archnemesismodabyss

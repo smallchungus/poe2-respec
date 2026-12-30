@@ -1,0 +1,132 @@
+Amulets (Amulet) | ItemClass=Amulets (Amulet) | Influence=CRUSADER | Tag=amulet_crusader
+Amulets (Amulet) | ItemClass=Amulets (Amulet) | Influence=ELDER | Tag=amulet_elder
+Amulets (Amulet) | ItemClass=Amulets (Amulet) | Influence=BASILISK | Tag=amulet_basilisk
+Amulets (Amulet) | ItemClass=Amulets (Amulet) | Influence=EYRIE | Tag=amulet_eyrie
+Amulets (Amulet) | ItemClass=Amulets (Amulet) | Influence=SHAPER | Tag=amulet_shaper
+Amulets (Amulet) | ItemClass=Amulets (Amulet) | Influence=ADJUDICATOR | Tag=amulet_adjudicator
+Belts (Belt) | ItemClass=Belts (Belt) | Influence=CRUSADER | Tag=belt_crusader
+Belts (Belt) | ItemClass=Belts (Belt) | Influence=ELDER | Tag=belt_elder
+Belts (Belt) | ItemClass=Belts (Belt) | Influence=BASILISK | Tag=belt_basilisk
+Belts (Belt) | ItemClass=Belts (Belt) | Influence=EYRIE | Tag=belt_eyrie
+Belts (Belt) | ItemClass=Belts (Belt) | Influence=SHAPER | Tag=belt_shaper
+Belts (Belt) | ItemClass=Belts (Belt) | Influence=ADJUDICATOR | Tag=belt_adjudicator
+Body Armours (Body Armour) | ItemClass=Body Armours (Body Armour) | Influence=CRUSADER | Tag=body_armour_crusader
+Body Armours (Body Armour) | ItemClass=Body Armours (Body Armour) | Influence=ELDER | Tag=body_armour_elder
+Body Armours (Body Armour) | ItemClass=Body Armours (Body Armour) | Influence=BASILISK | Tag=body_armour_basilisk
+Body Armours (Body Armour) | ItemClass=Body Armours (Body Armour) | Influence=EYRIE | Tag=body_armour_eyrie
+Body Armours (Body Armour) | ItemClass=Body Armours (Body Armour) | Influence=SHAPER | Tag=body_armour_shaper
+Body Armours (Body Armour) | ItemClass=Body Armours (Body Armour) | Influence=ADJUDICATOR | Tag=body_armour_adjudicator
+Boots | ItemClass=Boots | Influence=CRUSADER | Tag=boots_crusader
+Boots | ItemClass=Boots | Influence=ELDER | Tag=boots_elder
+Boots | ItemClass=Boots | Influence=BASILISK | Tag=boots_basilisk
+Boots | ItemClass=Boots | Influence=EYRIE | Tag=boots_eyrie
+Boots | ItemClass=Boots | Influence=SHAPER | Tag=boots_shaper
+Boots | ItemClass=Boots | Influence=ADJUDICATOR | Tag=boots_adjudicator
+Bows (Bow) | ItemClass=Bows (Bow) | Influence=CRUSADER | Tag=bow_crusader
+Bows (Bow) | ItemClass=Bows (Bow) | Influence=ELDER | Tag=bow_elder
+Bows (Bow) | ItemClass=Bows (Bow) | Influence=BASILISK | Tag=bow_basilisk
+Bows (Bow) | ItemClass=Bows (Bow) | Influence=EYRIE | Tag=bow_eyrie
+Bows (Bow) | ItemClass=Bows (Bow) | Influence=SHAPER | Tag=bow_shaper
+Bows (Bow) | ItemClass=Bows (Bow) | Influence=ADJUDICATOR | Tag=bow_adjudicator
+Claws (Claw) | ItemClass=Claws (Claw) | Influence=CRUSADER | Tag=claw_crusader
+Claws (Claw) | ItemClass=Claws (Claw) | Influence=ELDER | Tag=claw_elder
+Claws (Claw) | ItemClass=Claws (Claw) | Influence=BASILISK | Tag=claw_basilisk
+Claws (Claw) | ItemClass=Claws (Claw) | Influence=EYRIE | Tag=claw_eyrie
+Claws (Claw) | ItemClass=Claws (Claw) | Influence=SHAPER | Tag=claw_shaper
+Claws (Claw) | ItemClass=Claws (Claw) | Influence=ADJUDICATOR | Tag=claw_adjudicator
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | Influence=CRUSADER | Tag=dagger_crusader
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | Influence=ELDER | Tag=dagger_elder
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | Influence=BASILISK | Tag=dagger_basilisk
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | Influence=EYRIE | Tag=dagger_eyrie
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | Influence=SHAPER | Tag=dagger_shaper
+Daggers (Dagger) | ItemClass=Daggers (Dagger) | Influence=ADJUDICATOR | Tag=dagger_adjudicator
+Gloves | ItemClass=Gloves | Influence=CRUSADER | Tag=gloves_crusader
+Gloves | ItemClass=Gloves | Influence=ELDER | Tag=gloves_elder
+Gloves | ItemClass=Gloves | Influence=BASILISK | Tag=gloves_basilisk
+Gloves | ItemClass=Gloves | Influence=EYRIE | Tag=gloves_eyrie
+Gloves | ItemClass=Gloves | Influence=SHAPER | Tag=gloves_shaper
+Gloves | ItemClass=Gloves | Influence=ADJUDICATOR | Tag=gloves_adjudicator
+Helmets (Helmet) | ItemClass=Helmets (Helmet) | Influence=CRUSADER | Tag=helmet_crusader
+Helmets (Helmet) | ItemClass=Helmets (Helmet) | Influence=ELDER | Tag=helmet_elder
+Helmets (Helmet) | ItemClass=Helmets (Helmet) | Influence=BASILISK | Tag=helmet_basilisk
+Helmets (Helmet) | ItemClass=Helmets (Helmet) | Influence=EYRIE | Tag=helmet_eyrie
+Helmets (Helmet) | ItemClass=Helmets (Helmet) | Influence=SHAPER | Tag=helmet_shaper
+Helmets (Helmet) | ItemClass=Helmets (Helmet) | Influence=ADJUDICATOR | Tag=helmet_adjudicator
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | Influence=CRUSADER | Tag=axe_crusader
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | Influence=ELDER | Tag=axe_elder
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | Influence=BASILISK | Tag=axe_basilisk
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | Influence=EYRIE | Tag=axe_eyrie
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | Influence=SHAPER | Tag=axe_shaper
+One Hand Axes (One Hand Axe) | ItemClass=One Hand Axes (One Hand Axe) | Influence=ADJUDICATOR | Tag=axe_adjudicator
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | Influence=CRUSADER | Tag=mace_crusader
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | Influence=ELDER | Tag=mace_elder
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | Influence=BASILISK | Tag=mace_basilisk
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | Influence=EYRIE | Tag=mace_eyrie
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | Influence=SHAPER | Tag=mace_shaper
+One Hand Maces (One Hand Mace) | ItemClass=One Hand Maces (One Hand Mace) | Influence=ADJUDICATOR | Tag=mace_adjudicator
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | Influence=CRUSADER | Tag=sword_crusader
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | Influence=ELDER | Tag=sword_elder
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | Influence=BASILISK | Tag=sword_basilisk
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | Influence=EYRIE | Tag=sword_eyrie
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | Influence=SHAPER | Tag=sword_shaper
+One Hand Swords (One Hand Sword) | ItemClass=One Hand Swords (One Hand Sword) | Influence=ADJUDICATOR | Tag=sword_adjudicator
+Quivers (Quiver) | ItemClass=Quivers (Quiver) | Influence=CRUSADER | Tag=quiver_crusader
+Quivers (Quiver) | ItemClass=Quivers (Quiver) | Influence=ELDER | Tag=quiver_elder
+Quivers (Quiver) | ItemClass=Quivers (Quiver) | Influence=BASILISK | Tag=quiver_basilisk
+Quivers (Quiver) | ItemClass=Quivers (Quiver) | Influence=EYRIE | Tag=quiver_eyrie
+Quivers (Quiver) | ItemClass=Quivers (Quiver) | Influence=SHAPER | Tag=quiver_shaper
+Quivers (Quiver) | ItemClass=Quivers (Quiver) | Influence=ADJUDICATOR | Tag=quiver_adjudicator
+Rings (Ring) | ItemClass=Rings (Ring) | Influence=CRUSADER | Tag=ring_crusader
+Rings (Ring) | ItemClass=Rings (Ring) | Influence=ELDER | Tag=ring_elder
+Rings (Ring) | ItemClass=Rings (Ring) | Influence=BASILISK | Tag=ring_basilisk
+Rings (Ring) | ItemClass=Rings (Ring) | Influence=EYRIE | Tag=ring_eyrie
+Rings (Ring) | ItemClass=Rings (Ring) | Influence=SHAPER | Tag=ring_shaper
+Rings (Ring) | ItemClass=Rings (Ring) | Influence=ADJUDICATOR | Tag=ring_adjudicator
+Sceptres (Sceptre) | ItemClass=Sceptres (Sceptre) | Influence=CRUSADER | Tag=sceptre_crusader
+Sceptres (Sceptre) | ItemClass=Sceptres (Sceptre) | Influence=ELDER | Tag=sceptre_elder
+Sceptres (Sceptre) | ItemClass=Sceptres (Sceptre) | Influence=BASILISK | Tag=sceptre_basilisk
+Sceptres (Sceptre) | ItemClass=Sceptres (Sceptre) | Influence=EYRIE | Tag=sceptre_eyrie
+Sceptres (Sceptre) | ItemClass=Sceptres (Sceptre) | Influence=SHAPER | Tag=sceptre_shaper
+Sceptres (Sceptre) | ItemClass=Sceptres (Sceptre) | Influence=ADJUDICATOR | Tag=sceptre_adjudicator
+Tower Shields (TowerShield) | ItemClass=Tower Shields (TowerShield) | Influence=CRUSADER | Tag=shield_crusader
+Tower Shields (TowerShield) | ItemClass=Tower Shields (TowerShield) | Influence=ELDER | Tag=shield_elder
+Tower Shields (TowerShield) | ItemClass=Tower Shields (TowerShield) | Influence=BASILISK | Tag=shield_basilisk
+Tower Shields (TowerShield) | ItemClass=Tower Shields (TowerShield) | Influence=EYRIE | Tag=shield_eyrie
+Tower Shields (TowerShield) | ItemClass=Tower Shields (TowerShield) | Influence=SHAPER | Tag=shield_shaper
+Tower Shields (TowerShield) | ItemClass=Tower Shields (TowerShield) | Influence=ADJUDICATOR | Tag=shield_adjudicator
+Staves (Staff) | ItemClass=Staves (Staff) | Influence=CRUSADER | Tag=staff_crusader
+Staves (Staff) | ItemClass=Staves (Staff) | Influence=ELDER | Tag=staff_elder
+Staves (Staff) | ItemClass=Staves (Staff) | Influence=BASILISK | Tag=staff_basilisk
+Staves (Staff) | ItemClass=Staves (Staff) | Influence=EYRIE | Tag=staff_eyrie
+Staves (Staff) | ItemClass=Staves (Staff) | Influence=SHAPER | Tag=staff_shaper
+Staves (Staff) | ItemClass=Staves (Staff) | Influence=ADJUDICATOR | Tag=staff_adjudicator
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | Influence=CRUSADER | Tag=2h_axe_crusader
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | Influence=ELDER | Tag=2h_axe_elder
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | Influence=BASILISK | Tag=2h_axe_basilisk
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | Influence=EYRIE | Tag=2h_axe_eyrie
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | Influence=SHAPER | Tag=2h_axe_shaper
+Two Hand Axes (Two Hand Axe) | ItemClass=Two Hand Axes (Two Hand Axe) | Influence=ADJUDICATOR | Tag=2h_axe_adjudicator
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | Influence=CRUSADER | Tag=2h_mace_crusader
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | Influence=ELDER | Tag=2h_mace_elder
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | Influence=BASILISK | Tag=2h_mace_basilisk
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | Influence=EYRIE | Tag=2h_mace_eyrie
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | Influence=SHAPER | Tag=2h_mace_shaper
+Two Hand Maces (Two Hand Mace) | ItemClass=Two Hand Maces (Two Hand Mace) | Influence=ADJUDICATOR | Tag=2h_mace_adjudicator
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | Influence=CRUSADER | Tag=2h_sword_crusader
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | Influence=ELDER | Tag=2h_sword_elder
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | Influence=BASILISK | Tag=2h_sword_basilisk
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | Influence=EYRIE | Tag=2h_sword_eyrie
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | Influence=SHAPER | Tag=2h_sword_shaper
+Two Hand Swords (Two Hand Sword) | ItemClass=Two Hand Swords (Two Hand Sword) | Influence=ADJUDICATOR | Tag=2h_sword_adjudicator
+Wands (Wand) | ItemClass=Wands (Wand) | Influence=CRUSADER | Tag=wand_crusader
+Wands (Wand) | ItemClass=Wands (Wand) | Influence=ELDER | Tag=wand_elder
+Wands (Wand) | ItemClass=Wands (Wand) | Influence=BASILISK | Tag=wand_basilisk
+Wands (Wand) | ItemClass=Wands (Wand) | Influence=EYRIE | Tag=wand_eyrie
+Wands (Wand) | ItemClass=Wands (Wand) | Influence=SHAPER | Tag=wand_shaper
+Wands (Wand) | ItemClass=Wands (Wand) | Influence=ADJUDICATOR | Tag=wand_adjudicator
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | Influence=CRUSADER | Tag=warstaff_crusader
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | Influence=ELDER | Tag=warstaff_elder
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | Influence=BASILISK | Tag=warstaff_basilisk
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | Influence=EYRIE | Tag=warstaff_eyrie
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | Influence=SHAPER | Tag=warstaff_shaper
+Quarterstaves (Warstaff) | ItemClass=Quarterstaves (Warstaff) | Influence=ADJUDICATOR | Tag=warstaff_adjudicator

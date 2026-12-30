@@ -1,0 +1,44 @@
+Gold (GoldReward) | Name=Gold | Description=This quest will give you gold. | Reward=Gold
+Gold (GoldRewardTreasureVault) | Name=Gold | Description=This quest will give you gold. | Reward=Gold | QuestFlag=RaidTheTreasureVaultRewardTaken
+Artificer's Orb (ArtificersOrb) | Name=Artificer's Orb | Description=This quest will reward you with an Artificer's Orb | Reward=Artificer's Orb
+Artificer's Orb (ArtificersOrbTreasureVault) | Name=Artificer's Orb | Description=This quest will reward you with an Artificer's Orb | Reward=Artificer's Orb | QuestFlag=RaidTheTreasureVaultArtificersOrbRewardTaken
+Book of Specialisation (BookOfSpecialiation) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialiation. | Reward=Book of Specialisation
+Uncut Skill Gem (UncutSkillGem) | Name=Uncut Skill Gem | Description=This quest will reward you with an Uncut Skill Gem. | Reward=Uncut Skill Gem
+Uncut Skill Gem (UncutSkillGemTreasureVault) | Name=Uncut Skill Gem | Description=This quest will reward you with an Uncut Skill Gem. | Reward=Uncut Skill Gem | QuestFlag=RaidTheTreasureVaultRewardTaken
+Uncut Support Gem (UncutSupportGem) | Name=Uncut Support Gem | Description=This quest will reward you with an Uncut Support Gem. | Reward=Uncut Support Gem
+Uncut Buff Skill Gem (UncutBuffSkillGem) | Name=Uncut Buff Skill Gem | Description=This quest will reward you with an Uncut Buff Skill Gem. | Reward=Uncut Spirit Gem
+Permanent Benefit Consumable (ConsumablePermanentBenefit) | Name=Permanent Benefit Consumable | Description=This quest will reward you with a consumable that can be used to grant you a permanent benefit.
+Magic Ring (RingMagic) | Name=Magic Ring | Description=This quest will reward you with a magic Ring.
+Rare Ring (RingRare) | Name=Rare Ring | Description=This quest will reward you with a rare Ring.
+Magic Amulet (AmuletMagic) | Name=Magic Amulet | Description=This quest will reward you with a magic Amulet.
+Magic Utility Flask (FlaskMagic) | Name=Magic Utility Flask | Description=This quest will reward you with a magic Utility Flask.
+Magic Boots (BootsMagic) | Name=Magic Boots | Description=This quest will reward you with a pair of magic Boots.
+Magic Gloves (GlovesMagic) | Name=Magic Gloves | Description=This quest will reward you with a pair of magic Gloves.
+Rare Gloves (GlovesRare) | Name=Rare Gloves | Description=This quest will reward you with a pair of rare Gloves.
+Helmet | Name=Helmet | Description=This quest will reward you with a Helmet.
+Equippable Item (Gear) | Name=Equippable Item | Description=This quest will reward you with an equippable item.
+Weapon (Weapons) | Name=Weapon | Description=This quest will reward you with a Weapon.
+Waystone (MapMagic) | Name=Waystone | Description=This quest will reward you with a magic Waystone.
+Salvage Bench Unlock (CraftingBench) | Name=Salvage Bench Unlock | Description=This quest will unlock use of the Salvage Bench.
+Verisium Anvil Unlock (CraftingBenchExpedition) | Name=Verisium Anvil Unlock | Description=This quest will unlock use of the Verisium Anvil.
+Atlas Passive Points (AtlasPassivePoints) | Name=Atlas Passive Points | Description=This quest will reward you with Atlas Passive Points.
+Charm | Name=Charm | Description=This quest will reward you with a Charm.
+Spirit Draught (SpiritDraught1) | Name=Spirit Draught | Description=This quest will reward you with a Spirit Draught. | Reward=Gembloom Skull
+Spirit Draught (SpiritDraught2) | Name=Spirit Draught | Description=This quest will reward you with a Spirit Draught. | Reward=Gemrot Skull
+Spirit Draught (SpiritDraught3) | Name=Spirit Draught | Description=This quest will reward you with a Spirit Draught. | Reward=Gemcrust Skull
+Tablet (PrecursorTablet) | Name=Tablet | Description=This quest will reward you with a Tablet.
+Distilled Emotion (DistilledEmotion1) | Name=Distilled Emotion | Description=This quest will reward you with a Distilled Emotion. | Reward=Diluted Liquid Ire
+Distilled Emotion (DistilledEmotion2) | Name=Distilled Emotion | Description=This quest will reward you with a Distilled Emotion. | Reward=Diluted Liquid Guilt
+Distilled Emotion (DistilledEmotion3) | Name=Distilled Emotion | Description=This quest will reward you with a Distilled Emotion. | Reward=Diluted Liquid Greed
+Distilled Emotion (DistilledEmotion4) | Name=Distilled Emotion | Description=This quest will reward you with a Distilled Emotion. | Reward=Liquid Paranoia
+Distilled Emotion (DistilledEmotion5) | Name=Distilled Emotion | Description=This quest will reward you with a Distilled Emotion. | Reward=Liquid Envy
+Book of Specialisation (BookOfSpecialisation1) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=A4BlindBeastSkillBookUsed
+Book of Specialisation (BookOfSpecialisation2) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=A4Tattoo4Used
+Book of Specialisation (BookOfSpecialisation4) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=DwarvenPipeBoss-InterludePart2SkillBookUsed
+Book of Specialisation (BookOfSpecialisation5) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=Oriana-InterludePart3SkillBookUsed
+Book of Specialisation (BookOfSpecialisation6) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=BeastKilled-InterludeFinalSkillBookUsed
+Book of Specialisation (BookOfSpecialisation7) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=CyclopsBossSkillBookUsed
+Book of Specialisation (BookOfSpecialisation8) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=BeastKilledSkillBookUsed
+Book of Specialisation (BookOfSpecialisation9) | Name=Book of Specialisation | Description=This quest will reward you with a Book of Specialisation. | Reward=Book of Specialisation | QuestFlag=DwarvenPipeBossSkillBookUsed
+Reforging Bench Unlock (CraftingBenchConquerors) | Name=Reforging Bench Unlock | Description=This quest will unlock use of the Reforging Bench.
+Currency (GenericCurrency) | Name=Currency | Description=This quest will reward you with valuable currency.

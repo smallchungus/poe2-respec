@@ -1,0 +1,11 @@
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Fate
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Dominance
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Summoning
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Awakening
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Sacrifice
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Transcendence
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Transcendence
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Transcendence
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of the Ghost
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of the Ritual
+UNIQUE_ITEM | BaseUnique=UNIQUE_ITEM | UpgradeCurrency=Vial of Consequence

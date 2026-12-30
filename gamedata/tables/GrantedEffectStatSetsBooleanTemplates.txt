@@ -1,0 +1,10 @@
+RedFlashSkill | ?1=20979 + 17996 + 29861
+CanBeBlockedAndParried | ?1=17995
+CanBeDodgeRolled | ?1=17977
+CanBeBlockedParriedAndDodged | ?1=17995 + 17977
+CannotBeDodgedEvadedOrBlocked | ?1=23665
+BlockFromAllDirections | ?1=23187
+ParryIgnoringDistance | ?1=23186
+CannotBeParried | ?1=21838
+DoNotFaceOrPathfindToTarget | ?1=12409 + 18459
+DealNoDamage | ?1=2858

@@ -1,0 +1,112 @@
+TriggerBeam 0 | ?1=IncursionNovasoulMassTriggerBeam | ?2=IncursionNovasoulTriggerBeam | ?3=7 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 1 | ?0=1 | ?2=SynthesisBossTriggerBeam | ?3=71 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 2 | ?0=2 | ?2=LegionKaruiSergeantSnipeBeam | ?3=66 | ?4=yes | ?5=1 | ?8=120 | ?12=10
+TriggerBeam 3 | ?0=3 | ?2=AtlasExileBoss1SpammableBeam | ?3=50 | ?4=yes | ?5=2 | ?6=10 | ?7=4 | ?8=120 | ?12=10
+TriggerBeam 4 | ?0=4 | ?2=AtlasExileBoss1SpammableBeam | ?3=75 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 5 | ?0=5 | ?2=AfflictionModBeam | ?3=0 | ?4=yes | ?5=3 | ?8=120 | ?12=10
+TriggerBeam 6 | ?0=6 | ?2=AfflictionModBeamFire | ?3=0 | ?4=yes | ?5=3 | ?8=120 | ?12=10
+TriggerBeam 7 | ?0=7 | ?2=AfflictionModBeamCold | ?3=0 | ?4=yes | ?5=3 | ?8=120 | ?12=10
+TriggerBeam 8 | ?0=8 | ?2=AfflictionModBeamLightning | ?3=0 | ?4=yes | ?5=3 | ?8=120 | ?12=10
+TriggerBeam 9 | ?0=9 | ?2=AfflictionNoodleBeam1 + AfflictionNoodleBeam2 + AfflictionNoodleBeam3 + AfflictionNoodleBeam4 + AfflictionNoodleBeam5 + AfflictionNoodleBeam6 | ?3=36 + 66 + 67 + 57 + 55 + 68 + 54 + 51 | ?4=yes | ?5=2 | ?6=15 | ?7=14 | ?8=120 | ?12=6
+TriggerBeam 10 | ?0=10 | ?2=AfflictionBossLightningBeam1 + AfflictionBossLightningBeam2 + AfflictionBossLightningBeam3 + AfflictionBossLightningBeam4 + AfflictionBossLightningBeam5 | ?3=49 | ?4=yes | ?5=2 | ?6=30 | ?7=25 | ?8=120 | ?12=10 | ?13=yes
+TriggerBeam 11 | ?0=11 | ?2=AfflictionBossLightningBeam6 + AfflictionBossLightningBeam7 + AfflictionBossLightningBeam8 + AfflictionBossLightningBeam9 + AfflictionBossLightningBeam10 | ?3=53 | ?4=yes | ?5=2 | ?6=30 | ?7=25 | ?8=120 | ?12=10 | ?13=yes
+TriggerBeam 12 | ?0=12 | ?2=HarvestSquidNoodleBeam1 + HarvestSquidNoodleBeam2 + HarvestSquidNoodleBeam3 + HarvestSquidNoodleBeam4 | ?3=44 + 45 + 48 + 49 | ?5=2 | ?6=10 | ?7=22 | ?8=120 | ?12=10 | ?13=yes
+TriggerBeam 13 | ?0=13 | ?2=BarghestTailLaserBeam | ?3=42 + 43 + 44 + 45 + 46 + 47 + 48 + 49 + 50 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 14 | ?0=14 | ?2=HeistTemplarCasterBallLightningBeam | ?3=0 | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 15 | ?0=15 | ?2=HeistCultistSummonedPylonBeam | ?3=2 | ?4=yes | ?5=2 | ?8=120 | ?12=10 | ?13=yes
+TriggerBeam 16 | ?0=16 | ?2=HeistRobotBossMagneticTendrils | ?3=35 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 17 | ?0=17 | ?2=HeistRobotBossMagneticTendrils | ?3=37 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 18 | ?0=18 | ?1=HeistRobotBossAimBeam | ?2=HeistRobotBossBlastBeam | ?3=2 | ?4=yes | ?5=2 | ?8=200 | ?9=yes | ?10=1 | ?11=yes | ?12=5
+TriggerBeam 19 | ?0=19 | ?2=RitualDischargeBeamFire | ?3=16 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 20 | ?0=20 | ?2=RitualDischargeBeamCold | ?3=17 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 21 | ?0=21 | ?2=RitualDischargeBeamLightning | ?3=18 | ?4=yes | ?5=2 | ?8=120 | ?12=10
+TriggerBeam 22 | ?0=22 | ?2=MavenMapBeamOrb | ?3=1 | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?10=1 | ?11=yes | ?12=7
+TriggerBeam 23 | ?0=23 | ?2=HellscapePaleEliteCasterBeam | ?3=29 | ?4=yes | ?5=2 | ?6=8 | ?7=3 | ?8=60 | ?12=4
+TriggerBeam 24 | ?0=24 | ?2=HellscapePaleEliteCasterBeam | ?3=26 | ?4=yes | ?5=2 | ?6=8 | ?7=3 | ?8=60 | ?12=4
+TriggerBeam 25 | ?0=25 | ?2=CarrionWingScreechBeam | ?3=36 | ?4=yes | ?5=2 | ?6=4 | ?7=2 | ?8=120 | ?12=2
+TriggerBeam 26 | ?0=26 | ?2=SanctumPaleEliteCasterBeam | ?3=29 | ?4=yes | ?5=2 | ?6=8 | ?7=3 | ?8=60 | ?12=4
+TriggerBeam 27 | ?0=27 | ?2=SanctumPaleEliteCasterBeam | ?3=26 | ?4=yes | ?5=2 | ?6=8 | ?7=3 | ?8=60 | ?12=4
+TriggerBeam 28 | ?0=28 | ?2=SanctumLyciaTrackingBeam | ?3=83 | ?4=yes | ?5=2 | ?6=40 | ?7=15 | ?8=70 | ?12=5 | ?13=yes
+TriggerBeam 29 | ?0=1000 | ?2=AsalaLightningBeamGround | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=aux_melee_trail_02
+TriggerBeam 30 | ?0=1001 | ?2=AsalaLightningBeam | ?3=54 | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?10=1 | ?11=yes | ?12=2
+TriggerBeam 31 | ?0=1002 | ?2=RibratteBeam | ?4=yes | ?5=3 | ?8=120 | ?12=4 | ?14=stick_jntBnd
+TriggerBeam 32 | ?0=1003 | ?2=AsalaLightningBeam | ?3=49 | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?10=1 | ?11=yes | ?12=2
+TriggerBeam 33 | ?0=1004 | ?2=DesertBatBeam | ?5=2 | ?6=15 | ?7=6 | ?8=60 | ?12=2 | ?14=top_jaw
+TriggerBeam 34 | ?0=1005 | ?2=PerennialKingBallBeam | ?5=3 | ?6=5 | ?7=3 | ?8=70 | ?12=2 | ?14=R_Weapon
+TriggerBeam 35 | ?0=1006 | ?2=BeetleBossFrontLaser | ?4=yes | ?5=2 | ?8=120 | ?12=3 | ?14=eye_laser
+TriggerBeam 36 | ?0=1007 | ?2=BeetleBossSideLaser | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=back_laser
+TriggerBeam 37 | ?0=1008 | ?2=BeetleBossSideLaser | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=left_laser
+TriggerBeam 38 | ?0=1009 | ?2=BeetleBossSideLaser | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=right_laser
+TriggerBeam 39 | ?0=1010 | ?2=HellscapePaleEliteCasterBeam | ?3=36 | ?4=yes | ?5=3 | ?6=4 | ?7=2 | ?8=120 | ?10=1 | ?12=2
+TriggerBeam 40 | ?0=1011 | ?2=VaalConstructPyramidBeam | ?5=2 | ?8=120 | ?9=yes | ?11=yes | ?12=3 | ?14=aux_window1 + aux_window2 + aux_window3 + aux_window4
+TriggerBeam 41 | ?0=1012 | ?2=VaalConstructPyramidBeam | ?5=2 | ?8=60 | ?12=3 | ?14=aux_fx_pipe_dir
+TriggerBeam 42 | ?0=1013 | ?2=ManOWarLightningTendrils | ?4=yes | ?5=2 | ?8=120 | ?12=6 | ?13=yes | ?14=L_Weapon
+TriggerBeam 43 | ?0=1014 | ?2=ManOWarLightningTendrils | ?4=yes | ?5=2 | ?8=120 | ?12=6 | ?13=yes | ?14=R_Weapon
+TriggerBeam 44 | ?0=1015 | ?2=CaptainRothMinionBeam | ?4=yes | ?5=3 | ?8=80 | ?12=2 | ?14=skull_1 + skull_2 + skull_3 + skull_4 + skull_5 + skull_6 + skull_7 + skull_8
+TriggerBeam 45 | ?0=1016 | ?2=Cocoons3HornOrbBeam | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=central_horn_jntBnd
+TriggerBeam 46 | ?0=1017 | ?2=RootedGuy5Beam | ?4=yes | ?5=3 | ?8=120 | ?12=4 | ?14=head_jntBnd
+TriggerBeam 47 | ?0=1018 | ?2=CocoonLightningTendrils | ?4=yes | ?5=2 | ?8=80 | ?12=2 | ?14=R_Weapon + L_Weapon
+TriggerBeam 48 | ?0=1019 | ?2=RitualDischargeBeamCold | ?3=10 + 2 | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?11=yes | ?12=2
+TriggerBeam 49 | ?0=1020 | ?2=VaalStatueBossInvisBeam | ?3=0 | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?10=0 | ?11=yes | ?12=4 | ?13=yes
+TriggerBeam 50 | ?0=1021 | ?2=PrisonerBossBloodTendrilBeam | ?5=2 | ?6=10 | ?7=5 | ?8=120 | ?12=2 | ?13=yes | ?14=L_Weapon
+TriggerBeam 51 | ?0=1022 | ?2=VaalPyramidBeamAttack | ?4=yes | ?5=2 | ?8=60 | ?12=4 | ?14=aux_fx_pipe_dir
+TriggerBeam 52 | ?0=1023 | ?2=RustKingBeam | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=R_Weapon
+TriggerBeam 53 | ?0=1024 | ?2=FallenGodCrawlerLightning | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=focus_fire
+TriggerBeam 54 | ?0=1025 | ?2=TwigMonsterPodBeam | ?5=3 | ?8=60 | ?12=1 | ?14=R_Weapon + L_Weapon
+TriggerBeam 55 | ?0=1026 | ?2=SilentSpiresApparitionLightningTendrils | ?4=yes | ?5=2 | ?8=80 | ?12=2 | ?14=aux_R_bot_Weapon + aux_L_bot_Weapon + aux_R_top_Weapon + aux_L_top_Weapon
+TriggerBeam 56 | ?0=1027 | ?2=SanctumHazardBeam | ?3=14 | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 57 | ?0=1028 | ?2=SanctumHazardBeam | ?3=13 | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 58 | ?0=1029 | ?2=SanctumHazardBeam | ?3=16 | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 59 | ?0=1030 | ?2=SanctumHazardBeam | ?3=15 | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 60 | ?0=1031 | ?2=SpiritSpawnBeamPrimal | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 61 | ?0=1032 | ?2=SpiritSpawnBeamWild | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 62 | ?0=1033 | ?2=SpiritSpawnBeamWild | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 63 | ?0=1034 | ?2=SpiritSpawnBeamWild | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 64 | ?0=1035 | ?2=SpiritSpawnBeamVivid | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 65 | ?0=1036 | ?2=SpiritSpawnBeamPrimal | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 66 | ?0=1037 | ?2=SpiritSpawnBeamVivid | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 67 | ?0=1038 | ?2=SpiritSpawnBeamVivid | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 68 | ?0=1039 | ?2=SpiritSpawnBeamSacred | ?4=yes | ?5=3 | ?8=120
+TriggerBeam 69 | ?0=1040 | ?2=EzomyteReaperLightningBeam | ?4=yes | ?5=2 | ?8=120 | ?12=3 | ?13=yes | ?14=chest_jntBnd
+TriggerBeam 70 | ?0=1041 | ?2=ExcavatorSceptreErraticBeam | ?4=yes | ?5=2 | ?8=120 | ?12=6 | ?13=yes | ?14=FX_Socket
+TriggerBeam 71 | ?0=1042 | ?2=ThunderBirdLightningBeam | ?4=yes | ?5=2 | ?8=120 | ?12=6 | ?13=yes | ?14=R_clavicle_jntBnd + L_clavicle_jntBnd
+TriggerBeam 72 | ?0=1043 | ?2=CaptainSandStormMinionBeam | ?4=yes | ?5=3 | ?8=80 | ?12=2 | ?14=skull_1 + skull_2 + skull_3 + skull_4 + skull_5 + skull_6 + skull_7 + skull_8
+TriggerBeam 73 | ?0=1044 | ?2=OverlordBarrageBeam | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 74 | ?0=1045 | ?2=VaalStatueBossInvisBeam | ?4=yes | ?5=3 | ?8=120 | ?12=10 | ?14=aux_beam_01
+TriggerBeam 75 | ?0=1046 | ?2=PhantasmalEyeBeamPlayerMinion | ?4=yes | ?5=2 | ?8=40 | ?9=yes | ?10=2 | ?12=2 | ?14=eye_ribbon_jntBnd_1
+TriggerBeam 76 | ?0=1047 | ?2=AbyssCocoonLightning | ?4=yes | ?5=2 | ?8=80 | ?12=2 | ?14=R_Weapon + L_Weapon
+TriggerBeam 77 | ?0=1048 | ?2=AbyssCocoonLightning | ?4=yes | ?5=2 | ?8=80 | ?12=2 | ?14=R_Weapon + L_Weapon
+TriggerBeam 78 | ?0=1049 | ?2=AbyssCarrionWingBeam | ?4=yes | ?5=2 | ?6=4 | ?7=2 | ?8=120 | ?12=5 | ?14=jaw_jntBnd
+TriggerBeam 79 | ?0=1050 | ?2=Scientist1StormOrbBeam | ?4=yes | ?5=2 | ?8=120 | ?10=0 | ?12=2 | ?14=sphere_01
+TriggerBeam 80 | ?0=1051 | ?2=SpiteMinionLightningBeam | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 81 | ?0=1052 | ?2=TangmazuStormcallBeam | ?5=2 | ?8=120 | ?12=2 | ?14=aux_R_Weapon_attachment_jntBnd_02 | ?16=yes
+TriggerBeam 82 | ?0=1053 | ?2=BrequelChayulaSkillAilithBeam | ?4=yes | ?5=3 | ?8=120 | ?9=yes | ?10=8 | ?11=yes
+TriggerBeam 83 | ?0=1054 | ?2=BrequelSiphonAuraBeamNoDelay | ?4=yes | ?5=3 | ?8=120 | ?9=yes | ?10=8 | ?11=yes
+TriggerBeam 84 | ?0=1055 | ?2=SpiritSpawnBeamPrimal | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 85 | ?0=1056 | ?2=TangmazuRefractionLaser | ?4=yes | ?5=2 | ?8=170 | ?10=2 | ?12=2 | ?14=aux_R_Weapon_attachment_jntBnd_02
+TriggerBeam 86 | ?0=1057 | ?2=TangmazuRefractionLaserBounceCold | ?3=2 | ?4=yes | ?5=2 | ?8=170 | ?9=yes | ?10=2 | ?12=2 | ?16=yes
+TriggerBeam 87 | ?0=1058 | ?2=TangmazuRefractionLaserBounceFire | ?3=2 | ?4=yes | ?5=2 | ?8=170 | ?9=yes | ?10=2 | ?12=2 | ?16=yes
+TriggerBeam 88 | ?0=1059 | ?2=TangmazuRefractionLaserBounceLightning | ?3=2 | ?4=yes | ?5=2 | ?8=170 | ?9=yes | ?10=2 | ?12=2 | ?16=yes
+TriggerBeam 89 | ?0=1060 | ?2=TangmazuRefractionLaserBouncePoison | ?3=2 | ?4=yes | ?5=2 | ?8=170 | ?9=yes | ?10=2 | ?12=2 | ?16=yes
+TriggerBeam 90 | ?0=1061 | ?2=TangmazuRefractionLaserBounceChaos | ?3=2 | ?4=yes | ?5=2 | ?8=170 | ?9=yes | ?10=2 | ?12=2 | ?16=yes
+TriggerBeam 91 | ?0=1062 | ?2=CorruptionProcessorChaosBeam | ?3=18 + 19 + 20 + 21 + 22 | ?4=yes | ?5=2 | ?8=120 | ?12=2
+TriggerBeam 92 | ?0=1063 | ?2=CorruptionProcessorIceBeam | ?3=18 + 19 + 20 + 21 + 22 | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 93 | ?0=1064 | ?2=PrecursorCannisterArc | ?3=22 | ?4=yes | ?5=2 | ?8=20 | ?12=2
+TriggerBeam 94 | ?0=1065 | ?2=PrecursorCentipedeArc | ?3=4 | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?16=yes
+TriggerBeam 95 | ?0=1066 | ?2=PrecursorCentipedeArc | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?10=8 | ?12=2 | ?14=aux_line_01
+TriggerBeam 96 | ?0=1067 | ?2=DeliriumEliteFuryComboBeam | ?4=yes | ?5=2 | ?8=120 | ?12=2 | ?14=aux_eye_offset
+TriggerBeam 97 | ?0=1068 | ?2=SpiritSpawnBeamPrimal | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 98 | ?0=1069 | ?2=TangmazuMinionTentacleBeam | ?3=1 | ?4=yes | ?5=2 | ?8=120 | ?9=yes | ?12=2
+TriggerBeam 99 | ?0=1070 | ?2=MonsterModFireBeacon | ?4=yes | ?5=3 | ?8=120
+TriggerBeam 100 | ?0=1071 | ?2=MonsterModColdBeacon | ?4=yes | ?5=3 | ?8=120
+TriggerBeam 101 | ?0=1072 | ?2=MonsterModLightningBeacon | ?4=yes | ?5=3 | ?8=120
+TriggerBeam 102 | ?0=1073 | ?2=LieutenantArcherLightningRodArc | ?4=yes | ?5=1 | ?8=120 | ?12=2
+TriggerBeam 103 | ?0=1074 | ?2=PhantasmalEyeBeamBeast | ?4=yes | ?5=2 | ?8=40 | ?12=2 | ?13=yes | ?14=eye_jntBnd_10
+TriggerBeam 104 | ?0=1075 | ?2=DwarvenBossSmokeSpawnBeam | ?3=51 | ?4=yes | ?5=3 | ?8=120 | ?10=0 | ?12=2
+TriggerBeam 105 | ?0=1076 | ?2=SpiritSpawnBeamWildUnique | ?4=yes | ?5=3 | ?8=120 | ?12=2
+TriggerBeam 106 | ?0=1077 | ?2=FleshOvermindEyeBlastBeam | ?4=yes | ?5=3 | ?8=120 | ?12=3 | ?13=yes | ?14=eye_jntBnd
+TriggerBeam 107 | ?0=1078 | ?2=SpookyFireWraithBeam | ?4=yes | ?5=3 | ?6=2 | ?8=120 | ?12=2 | ?14=spine_2_jntBnd
+TriggerBeam 108 | ?0=1079 | ?2=JadeTotemVolatileSummonBeam | ?4=yes | ?5=3 | ?8=120 | ?12=2 | ?14=aux_head_attach
+TriggerBeam 109 | ?0=1080 | ?2=JadeTotemVolatileSummonBeam | ?4=yes | ?5=3 | ?8=120 | ?12=2 | ?14=aux_head_attach
+TriggerBeam 110 | ?0=1081 | ?2=SeedpodDoryaniBuffBeam | ?4=yes | ?5=3 | ?8=120 | ?9=yes | ?11=yes | ?14=spores_jntBnd
+TriggerBeam 111 | ?0=1082 | ?2=DoryaniColossusSplitBeamInvisible | ?4=yes | ?5=3 | ?8=120 | ?12=2 | ?13=yes | ?14=aux_laser_01

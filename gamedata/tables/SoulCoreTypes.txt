@@ -1,0 +1,5 @@
+Rune | EffectStat=local_rune_effect_+% | Name=Rune | SocketedStat=num_socketed_runes
+Soul Core (SoulCore) | EffectStat=local_soul_core_effect_+% | Name=Soul Core | SocketedStat=num_socketed_soul_cores
+Idol | Name=Idol | SocketedStat=num_socketed_idols
+Abyssal Eye (AbyssalEye) | Name=Abyssal Eye | SocketedStat=num_socketed_abyssal_eyes
+Congealed Mist (CongealedMist) | Name=Congealed Mist | SocketedStat=num_socketed_congealed_mist

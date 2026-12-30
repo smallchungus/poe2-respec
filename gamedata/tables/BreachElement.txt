@@ -1,0 +1,6 @@
+Physical | Element=Physical | ShardBaseItemType=Splinter of Uul-Netol | BaseBreachstone=Uul-Netol's Breachstone | BossMapMod=map_breach_chance_to_be_uul_netol_+% | DuplicateBoss=map_chance_for_area_%_to_duplicate_breach_boss_uul_netol
+Fire | Element=Fire | ShardBaseItemType=Splinter of Xoph | BaseBreachstone=Xoph's Breachstone | BossMapMod=map_breach_chance_to_be_xoph_+% | DuplicateBoss=map_chance_for_area_%_to_duplicate_breach_boss_xoph
+Cold | Element=Cold | ShardBaseItemType=Splinter of Tul | BaseBreachstone=Tul's Breachstone | BossMapMod=map_breach_chance_to_be_tul_+% | DuplicateBoss=map_chance_for_area_%_to_duplicate_breach_boss_tul
+Lightning | Element=Lightning | ShardBaseItemType=Splinter of Esh | BaseBreachstone=Esh's Breachstone | BossMapMod=map_breach_chance_to_be_esh_+% | DuplicateBoss=map_chance_for_area_%_to_duplicate_breach_boss_esh
+Chaos | Element=Chaos | ShardBaseItemType=Splinter of Chayula | BaseBreachstone=Chayula's Breachstone | BossMapMod=map_chance_for_breaches_to_be_chayula_+% | DuplicateBoss=map_chance_for_area_%_to_duplicate_breach_boss_chayula
+Four | Element=Four | ShardBaseItemType=Breach Splinter | BaseBreachstone=Breachstone

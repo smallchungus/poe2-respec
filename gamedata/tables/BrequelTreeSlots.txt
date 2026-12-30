@@ -1,0 +1,5 @@
+Currency Womb (BrequelTreeCurrencySlot) | PassiveSkill=Currency Womb (BrequelTreeCurrencySlot) | BrequelSubTree=Currency
+Amulet Womb (BrequelTreeAmuletsSlot) | PassiveSkill=Amulet Womb (BrequelTreeAmuletsSlot) | BrequelSubTree=Amulet (Amulets)
+Belt Womb (BrequelTreeBeltsSlot) | PassiveSkill=Belt Womb (BrequelTreeBeltsSlot) | BrequelSubTree=Belt (Belts)
+Ring Womb (BrequelTreeRingsSlot) | PassiveSkill=Ring Womb (BrequelTreeRingsSlot) | BrequelSubTree=Ring (Rings)
+Breachstone Womb (BrequelTreeBreachstonesSlot) | PassiveSkill=Breachstone Womb (BrequelTreeBreachstonesSlot) | BrequelSubTree=Breachstone (Breachstones)

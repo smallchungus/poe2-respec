@@ -1,0 +1,7 @@
+Default | Description=Regular | IsEnabled=yes | ?8=-100
+HighContrast | Description=High-contrast | IsEnabled=yes | ?8=-99
+ContrastGreenArmour | Description=Green | IsEnabled=yes
+ContrastGreenArmourInvert | Description=Green (Inverted) | IsEnabled=yes
+ContrastInvert | Description=High-contrast (Inverted) | IsEnabled=yes | ?8=-99
+ContrastPinkArmour | Description=Pink | IsEnabled=yes
+ContrastPinkArmourInvert | Description=Pink (Inverted) | IsEnabled=yes

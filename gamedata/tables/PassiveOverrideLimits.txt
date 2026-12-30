@@ -1,0 +1,7 @@
+Embrace | Description=1 Loyalty Tattoo
+StrNotable | Description=1 Strength Notable Tattoo
+DexNotable | Description=1 Dexterity Notable Tattoo
+IntNotable | Description=1 Intelligence Notable Tattoo
+AttributeNotable | Description=1 Attribute Notable Tattoo
+Family | Description=1 Ancestral Tattoo
+Keystone | Description=1 Keystone Tattoo

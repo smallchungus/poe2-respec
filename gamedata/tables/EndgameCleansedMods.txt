@@ -1,0 +1,11 @@
+EndgameCleansedBasic | Mod=EndgameCleansedBasic | ?1=150
+EndgameCleansedObelisks | Mod=EndgameCleansedObelisks | ?1=40
+EndgameCleansedAffixEffect | Mod=EndgameCleansedAffixEffect | ?1=70
+EndgameCleansedMonsterNoEquipmentDrops | Mod=EndgameCleansedMonsterNoEquipmentDrops | ?1=0
+EndgameCleansedAvatarOfWealth | Mod=EndgameCleansedAvatarOfWealth | ?1=20 | ?2=yes
+EndgameCleansedGoldFind | Mod=EndgameCleansedGoldFind | ?1=90
+EndgameCleansedStackingRarity | Mod=EndgameCleansedStackingRarity | ?1=40
+EndgameCleansedEnhancedAzmeriSpirits | Mod=EndgameCleansedEnhancedAzmeriSpirits | ?1=40
+EndgameCleansedRarityQuantity | Mod=EndgameCleansedRarityQuantity | ?1=50
+EndgameCleansedRarityExperience | Mod=EndgameCleansedRarityExperience | ?1=50
+EndgameCleansedMapLevel | Mod=EndgameCleansedMapLevel | ?1=50

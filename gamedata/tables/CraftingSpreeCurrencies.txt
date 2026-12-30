@@ -1,0 +1,13 @@
+Transmute | BaseItemTypesKey=Orb of Transmutation
+Alteration | BaseItemTypesKey=Orb of Alteration
+Augmentation | BaseItemTypesKey=Orb of Augmentation
+Regal | BaseItemTypesKey=Regal Orb
+Exalted | BaseItemTypesKey=Exalted Orb
+Divine | BaseItemTypesKey=Divine Orb
+Vaal | BaseItemTypesKey=Vaal Orb
+Scouring | BaseItemTypesKey=Orb of Scouring
+Alchemy | BaseItemTypesKey=Orb of Alchemy
+Chaos | BaseItemTypesKey=Chaos Orb
+Blessed | BaseItemTypesKey=Blessed Orb
+Annulment | BaseItemTypesKey=Orb of Annulment
+Essence | HasSpecificBaseItem=yes

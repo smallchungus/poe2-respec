@@ -1,0 +1,8 @@
+Standard | Name1=Standard | Name2=Standard
+Village | Name1=Settlers | Name2=Settlers
+DawnOfTheHunt | Name1=Dawn of the Hunt | Name2=Dawn of the Hunt
+RiseOfTheAbyssal | Name1=Rise Of The Abyssal | Name2=Rise Of The Abyssal
+FateOfTheVaal | Name1=Fate Of The Vaal | Name2=Fate Of The Vaal
+RunesofAldur | Name1=Runes of Aldur | Name2=Runes of Aldur
+ForbiddenRites | Name1=Forbidden Rites | Name2=Forbidden Rites
+ConquerorsOfWraeclast | Name1=Conquerors of Wraeclast | Name2=Conquerors

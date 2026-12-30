@@ -1,0 +1,2 @@
+triggered_by_manaforged_arrows_support_%_chance | Stat=triggered_by_manaforged_arrows_support_%_chance
+triggered_by_cross_slash | Stat=triggered_by_cross_slash

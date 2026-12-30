@@ -1,0 +1,21 @@
+TrapNormal2 | Metadata=Metadata/MiscellaneousObjects/TrapNormal2
+1 | Metadata=Metadata/MiscellaneousObjects/PyroTrap
+2 | Metadata=Metadata/MiscellaneousObjects/PyroCausticTrap
+3 | Metadata=Metadata/MiscellaneousObjects/TrapBomb
+4 | Metadata=Metadata/MiscellaneousObjects/PyroColdTrap
+5 | Metadata=Metadata/MiscellaneousObjects/TrapRune
+6 | Metadata=Metadata/MiscellaneousObjects/TrapMalachaiRune | MiscAnimated=MalachaiRuneExplosion
+7 | Metadata=Metadata/MiscellaneousObjects/TrapMaligaroFire | MiscAnimated=MaligaroFireTrapExplode
+8 | Metadata=Metadata/MiscellaneousObjects/TrapRunicGreen | MiscAnimated=RunicTrapExplosionGreen
+9 | Metadata=Metadata/MiscellaneousObjects/TrapRunicBlue | MiscAnimated=RunicTrapExplosionBlue
+10 | Metadata=Metadata/MiscellaneousObjects/TrapProphecyRed
+11 | Metadata=Metadata/MiscellaneousObjects/TrapFireRune | MiscAnimated=DisjunctionExplosion
+12 | Metadata=Metadata/MiscellaneousObjects/TrapVisible
+13 | Metadata=Metadata/MiscellaneousObjects/SmokeTrap
+14 | Metadata=Metadata/MiscellaneousObjects/TrapPlace
+15 | Metadata=Metadata/MiscellaneousObjects/TrapNormal
+16 | Metadata=Metadata/MiscellaneousObjects/LightningTrap
+17 | Metadata=Metadata/MiscellaneousObjects/TrapCelestial
+18 | Metadata=Metadata/MiscellaneousObjects/TrapBlade
+19 | Metadata=Metadata/MiscellaneousObjects/TrapStygianSeismic
+20 | Metadata=Metadata/MiscellaneousObjects/TrapOblivionFire | MiscAnimated=FireTrapOblivionExplosion

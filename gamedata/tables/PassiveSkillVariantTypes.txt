@@ -1,0 +1,141 @@
+GenericAttribute | ?1=yes
+PathfinderAlternateAttribute | ?1=yes
+AtlasStrongboxNotable10 | ?2=yes
+AtlasDeliriumNotable10 | ?2=yes
+AtlasBreachNotable13 | ?2=yes
+AtlasBreachNotable16 | ?2=yes
+AtlasBiomeCityNotable10 | ?2=yes
+AtlasBiomeCityNotable11 | ?2=yes
+AtlasBiomeCityNotable12 | ?2=yes
+AtlasIncursionNotable10 | ?2=yes
+AtlasShrinesNotable4_ | ?2=yes
+AtlasShrinesNotable11 | ?2=yes
+AtlasAbyssNotable8 | ?2=yes
+AtlasAbyssNotable14__ | ?2=yes
+AtlasAbyssNotable9 | ?2=yes
+AtlasBreachNotable6 | ?2=yes
+AtlasMapBossNotable1_ | ?2=yes
+AtlasMapBossNotable5 | ?2=yes
+AtlasEssenceNotable11 | ?2=yes
+AtlasStoneCircleNotable6 | ?2=yes
+AtlasAzmeriSpiritNotable15 | ?2=yes
+AtlasAzmeriSpiritNotable16__ | ?2=yes
+AtlasEssenceNotable12 | ?2=yes
+AtlasMagicMonsterNotable6 | ?2=yes
+AtlasRareNotable5 | ?2=yes
+AtlasRogueExilesNotable12 | ?2=yes
+AtlasRogueExilesNotable13 | ?2=yes
+AtlasContentTypeSelector1 | ?2=yes
+AtlasPortalsVsIrradiated | ?2=yes
+AtlasRitualNotable6 | ?2=yes
+AtlasEssenceNotable13 | ?2=yes
+AtlasMonsterPackSizeSelector1 | ?2=yes
+BrequelTreeAmulets19 | ?2=yes
+BrequelTreeAmulets23 | ?2=yes
+BrequelTreeAmulets38 | ?2=yes
+BrequelTreeAmulets39 | ?2=yes
+BrequelTreeAmulets40 | ?2=yes
+BrequelTreeAmulets45 | ?2=yes
+BrequelTreeAmulets54 | ?2=yes
+BrequelTreeAmulets60_ | ?2=yes
+BrequelTreeBelts20 | ?2=yes
+BrequelTreeBelts21 | ?2=yes
+BrequelTreeBelts22_ | ?2=yes
+BrequelTreeBelts23 | ?2=yes
+BrequelTreeBelts30 | ?2=yes
+BrequelTreeBelts34 | ?2=yes
+BrequelTreeBelts37_ | ?2=yes
+BrequelTreeBelts42 | ?2=yes
+BrequelTreeBelts44 | ?2=yes
+BrequelTreeBelts51 | ?2=yes
+BrequelTreeRings10 | ?2=yes
+BrequelTreeRings14 | ?2=yes
+BrequelTreeRings15 | ?2=yes
+BrequelTreeRings16 | ?2=yes
+BrequelTreeRings20 | ?2=yes
+BrequelTreeRings21 | ?2=yes
+BrequelTreeRings22 | ?2=yes
+BrequelTreeRings31 | ?2=yes
+BrequelTreeRings34 | ?2=yes
+BrequelTreeRings37 | ?2=yes
+BrequelTreeRings44 | ?2=yes
+BrequelTreeRings47 | ?2=yes
+BrequelTreeRings50 | ?2=yes
+BrequelTreeRings55 | ?2=yes
+BrequelTreeRings56 | ?2=yes
+BrequelTreeCurrency23 | ?2=yes
+BrequelTreeCurrency35 | ?2=yes
+BrequelTreeCurrency37 | ?2=yes
+BrequelTreeCurrency39 | ?2=yes
+BrequelTreeCurrency69 | ?2=yes
+AtlasRitualNotable2 | ?2=yes
+AtlasBreachNotable5 | ?2=yes
+AtlasBiomeSwampNotable4 | ?2=yes
+AtlasBiomeWaterNotable4 | ?2=yes
+AtlasBiomeForestNotable4_ | ?2=yes
+AtlasBiomeMountainNotable4 | ?2=yes
+AtlasBiomeDesertNotable4 | ?2=yes
+AtlasBiomeGrassNotable4 | ?2=yes
+AtlasAzmeriSpiritNotable17 | ?2=yes
+AtlasExpeditionNotable1 | ?2=yes
+AtlasExpeditionNotable2_ | ?2=yes
+AtlasExpeditionNotable6 | ?2=yes
+AtlasExpeditionNotable7_ | ?2=yes
+AtlasExpeditionNotable8 | ?2=yes
+AtlasExpeditionNotable9_ | ?2=yes
+AscendancyDuelist1SkillSelection | ?1=yes | ?2=yes
+AscendancyDuelist1ReservationSelection | ?1=yes | ?2=yes
+AscendancyDuelist1UniqueSelection | ?1=yes | ?2=yes
+AscendancyDuelist1DefensiveSelection | ?1=yes | ?2=yes
+AscendancyRanger1Notable2_Choice | ?1=yes | ?2=yes
+AscendancyRanger3Notable7_Choice | ?1=yes | ?2=yes
+AscendancyRanger3Notable8_Choice_ | ?1=yes | ?2=yes
+AscendancyWitch1Notable8 | ?1=yes | ?2=yes
+AscendancyMercenary3Notable2 | ?1=yes | ?2=yes
+AscendancyMonk3Notable6_Choice | ?1=yes | ?2=yes
+AscendancyMonk3Notable2 | ?1=yes | ?2=yes
+AscendancyDuelist2Notable6 | ?1=yes | ?2=yes
+AscendancyDuelist2Notable9 | ?1=yes | ?2=yes
+AscendancyShadow1Notable7 | ?1=yes
+AscendancyShadow2Notable3 | ?1=yes | ?2=yes
+AscendancyShadow2Notable4 | ?1=yes | ?2=yes
+YellowLeagueWeightingMultichoice_ | ?2=yes
+WhiteAzmeriSpiritMultichoice | ?2=yes
+RedAzmeriSpiritMultichoice_ | ?2=yes
+RedEssencesMultichoice | ?2=yes
+RedVaalCityMultichoice | ?2=yes
+RedEzomyteCityMultichoice__ | ?2=yes
+RedFaridunCityMultichoice | ?2=yes
+YellowPowerfulBossesLeagueMultichoice1 | ?2=yes
+YellowPowerfulBossesLeagueMultichoice2 | ?2=yes
+YellowShrinesMultichoice | ?2=yes
+YellowAzmeriSpiritMultichoice | ?2=yes
+YellowRogueExilesMultichoice | ?2=yes
+YellowEssencesMultichoice | ?2=yes
+YellowMagicMultichoice_ | ?2=yes
+YellowRareMultichoice__ | ?2=yes
+YellowGenericMonsterMultichoice | ?2=yes
+WhiteStrongboxMultichoice_ | ?2=yes
+WhiteShrinesMultichoice_ | ?2=yes
+WhiteRogueExilesMultichoice | ?2=yes
+WhiteEssencesMultichoice_ | ?2=yes
+WhiteStoneCircleMultichoice | ?2=yes
+YellowBiomeMultichoice1 | ?2=yes
+YellowBiomeMultichoice2 | ?2=yes
+YellowBiomeMultichoice3 | ?2=yes
+YellowBiomeMultichoice4 | ?2=yes
+YellowBiomeMultichoice5 | ?2=yes
+YellowBiomeMultichoice6 | ?2=yes
+RedCityMultichoice | ?2=yes
+RedTowerMultichoice | ?2=yes
+RedAncientModifierMultichoice | ?2=yes
+RedCleansedMultichoice | ?2=yes
+RedCorruptedMultichoice | ?2=yes
+QuestFlagRewardPassiveMedallion | ?1=yes | ?2=yes
+QuestFlagRewardPassiveSnakeLadyPotion_ | ?1=yes | ?2=yes
+QuestFlagRewardPassiveTattoo1_ | ?1=yes | ?2=yes
+QuestFlagRewardPassiveTattoo2 | ?1=yes | ?2=yes
+QuestFlagRewardPassiveTattoo3 | ?1=yes | ?2=yes
+QuestFlagRewardPassiveJusticeScaleActive | ?1=yes | ?2=yes
+QuestFlagRewardPassiveAct4Totem | ?1=yes | ?2=yes
+AtlasAbyssNotable17 | ?2=yes

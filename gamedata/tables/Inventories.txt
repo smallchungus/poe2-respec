@@ -1,0 +1,138 @@
+MainInventory1 | InventoryIdKey=0 | InventoryTypeKey=12 | ?5=5 | ?7=31
+BodyArmour1 | InventoryIdKey=1 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=3 | ?7=6
+Weapon1 | InventoryIdKey=2 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=4
+Offhand1 | InventoryIdKey=3 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=4 | ?7=1
+Helm1 | InventoryIdKey=4 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=2 | ?7=8
+Amulet1 | InventoryIdKey=5 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=17
+Ring1 | InventoryIdKey=6 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=14
+Ring2 | InventoryIdKey=6 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=15
+Gloves1 | InventoryIdKey=7 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=2 | ?7=9
+Boots1 | InventoryIdKey=8 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=2 | ?7=10
+Belt1 | InventoryIdKey=9 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=1 | ?7=16
+Flask1 | InventoryIdKey=10 | InventoryTypeKey=8 | ?4=yes | ?5=2 | ?7=31
+Cursor1 | InventoryIdKey=11 | InventoryTypeKey=4 | ?3=yes | ?5=4 | ?7=31
+Map1 | InventoryIdKey=12 | InventoryTypeKey=2 | ?5=2 | ?7=31
+Weapon2 | InventoryIdKey=2 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=4 | ?7=2
+Offhand2 | InventoryIdKey=3 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=4 | ?7=3
+Expedition2Crafting | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+StrDexMasterCrafting | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+DexMasterCrafting | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+DexIntMasterCrafting | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+IntMasterCrafting | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+VerisiumCraftingInput | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+VerisiumCraftingOutput | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+PassiveJewels1 | InventoryIdKey=13 | InventoryTypeKey=70 | ?5=1 | ?7=31
+AnimatedArmour1 | InventoryIdKey=14 | InventoryTypeKey=10 | ?5=4 | ?7=31
+GuildTag1 | InventoryIdKey=12 | InventoryTypeKey=6 | ?5=1 | ?7=31
+StashInventoryId | InventoryIdKey=17 | InventoryTypeKey=1 | ?5=1 | ?7=31
+DivinationCardTrade | InventoryIdKey=15 | InventoryTypeKey=4 | ?3=yes | ?5=8 | ?7=31
+Darkshrine | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+TalismanTrade | InventoryIdKey=15 | InventoryTypeKey=5 | ?5=1 | ?7=31
+Leaguestone1 | InventoryIdKey=16 | InventoryTypeKey=3 | ?5=1 | ?7=31
+BestiaryCrafting | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+IncursionSacrifice | InventoryIdKey=15 | InventoryTypeKey=2 | ?5=5 | ?7=31
+Unveiling1 | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+ItemSynthesisInput | InventoryIdKey=15 | InventoryTypeKey=6 | ?5=4 | ?7=31
+ItemSynthesisOutput | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+BlightCraftingInput | InventoryIdKey=15 | InventoryTypeKey=4 | ?5=1 | ?7=31
+BlightCraftingItem | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+DONOTUSE5 | InventoryIdKey=15 | InventoryTypeKey=5 | ?5=1 | ?7=31
+AtlasUpgrades1 | InventoryIdKey=28 | InventoryTypeKey=4 | ?5=1 | ?6=yes | ?7=31
+AtlasUpgradesStorage | InventoryIdKey=28 | InventoryTypeKey=4 | ?5=1 | ?6=yes | ?7=31
+ExpeditionMapMission | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+ExpeditionDeal1 | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+HarvestCraftingItem | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+HeistContractMission | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+HeistNpcEquipment1 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment2 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment3 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment4 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment5 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment6 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment7 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment8 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+HeistNpcEquipment9 | InventoryIdKey=34 | InventoryTypeKey=7 | ?5=2 | ?6=yes | ?7=31
+Trinket1 | InventoryIdKey=35 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=31
+HeistBlueprintMission | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+HeistStorage1 | InventoryIdKey=36 | InventoryTypeKey=107 | ?5=12 | ?6=yes | ?7=31
+RitualSavedRewards1 | InventoryIdKey=37 | InventoryTypeKey=100 | ?5=4 | ?7=31
+DONOTUSE1 | InventoryIdKey=12 | InventoryTypeKey=3 | ?5=2 | ?6=yes | ?7=31
+DONOTUSE2 | InventoryIdKey=12 | InventoryTypeKey=3 | ?5=2 | ?6=yes | ?7=31
+DONOTUSE3 | InventoryIdKey=12 | InventoryTypeKey=3 | ?5=2 | ?6=yes | ?7=31
+DONOTUSE4 | InventoryIdKey=12 | InventoryTypeKey=3 | ?5=2 | ?6=yes | ?7=31
+SkillSlots1 | InventoryIdKey=41 | InventoryTypeKey=15 | ?5=1 | ?7=31
+Currency1 | InventoryIdKey=42 | InventoryTypeKey=5 | ?5=5 | ?7=31
+MapCurrency1 | InventoryIdKey=43 | InventoryTypeKey=3 | ?5=1 | ?7=31
+MobileMapInventory1 | InventoryIdKey=12 | InventoryTypeKey=64 | ?5=5 | ?7=31
+UltimatumCraftingItem | InventoryIdKey=44 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+DelveCraftingItem | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+MobileHeldMapsInventory1 | InventoryIdKey=12 | InventoryTypeKey=5 | ?5=5 | ?7=31
+DONOTUSE7 | InventoryIdKey=29 | InventoryTypeKey=14 | ?5=9 | ?6=yes | ?7=31
+HellscapeModificationInventory1 | InventoryIdKey=45 | InventoryTypeKey=6 | ?5=5 | ?7=31
+DONOTUSE6 | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+SentinelDroneInventory1 | InventoryIdKey=48 | InventoryTypeKey=6 | ?5=2 | ?7=31
+SentinelStorage1 | InventoryIdKey=49 | InventoryTypeKey=37 | ?5=10 | ?6=yes | ?7=31
+LakeTabletInventory1 | InventoryIdKey=50 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+MemoryLineMaps | InventoryIdKey=12 | InventoryTypeKey=5 | ?5=1 | ?6=yes | ?7=31
+Relics1 | InventoryIdKey=52 | InventoryTypeKey=5 | ?5=4 | ?7=31
+RelicStorage1 | InventoryIdKey=53 | InventoryTypeKey=12 | ?5=12 | ?6=yes | ?7=31
+SanctumSpecialRelic1 | InventoryIdKey=54 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=2 | ?7=31
+Weapon3 | InventoryIdKey=2 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=4 | ?7=4
+Offhand3 | InventoryIdKey=3 | InventoryTypeKey=2 | ?3=yes | ?4=yes | ?5=4 | ?7=5
+MobileSkillGemCrafting1 | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+CurrentSanctumRun1 | InventoryIdKey=55 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+MercenaryCompanionBodyArmour1 | InventoryIdKey=1 | InventoryTypeKey=2 | ?3=yes | ?5=3 | ?7=31
+MercenaryCompanionHelm1 | InventoryIdKey=4 | InventoryTypeKey=2 | ?3=yes | ?5=2 | ?7=31
+MercenaryCompanionGloves1 | InventoryIdKey=7 | InventoryTypeKey=2 | ?3=yes | ?5=2 | ?7=31
+MercenaryCompanionBoots1 | InventoryIdKey=8 | InventoryTypeKey=2 | ?3=yes | ?5=2 | ?7=31
+MercenaryCompanionWeapon1 | InventoryIdKey=2 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+MercenaryCompanionOffhand1 | InventoryIdKey=3 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+ThreeToOneOutput | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+UNUSED1 | InventoryIdKey=17 | InventoryTypeKey=2 | ?3=yes | ?5=2 | ?7=31
+ThreeToOneInput | InventoryIdKey=15 | InventoryTypeKey=6 | ?5=4 | ?7=31
+UNUSED2 | InventoryIdKey=17 | InventoryTypeKey=2 | ?3=yes | ?5=2 | ?7=31
+UltimatumKey1 | InventoryIdKey=56 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+DefaultAttackSkills1 | InventoryIdKey=57 | InventoryTypeKey=3 | ?5=3 | ?7=31
+AscendancySkills1 | InventoryIdKey=57 | InventoryTypeKey=8 | ?5=1 | ?7=31
+Tower1 | InventoryIdKey=58 | InventoryTypeKey=4 | ?5=1 | ?7=31
+ExpandedInventory1 | InventoryIdKey=0 | InventoryTypeKey=4 | ?5=5 | ?7=31
+ExpeditionDeal2 | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+ExpeditionDeal3 | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+UltimatumKeySacrifice1 | InventoryIdKey=59 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+Ring3 | InventoryIdKey=6 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=31
+RecombinatorInput | InventoryIdKey=15 | InventoryTypeKey=8 | ?5=4 | ?7=31
+RecombinatorOutput | InventoryIdKey=15 | InventoryTypeKey=4 | ?3=yes | ?5=4 | ?7=31
+EndgameSplinters1 | InventoryIdKey=63 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+Chakra1 | InventoryIdKey=65 | InventoryTypeKey=5 | ?5=1 | ?7=31
+CraftPredictionScratch | InventoryIdKey=15 | InventoryTypeKey=6 | ?5=4 | ?7=31
+IncursionLegLeft | InventoryIdKey=66 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=31
+IncursionLegRight | InventoryIdKey=66 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=31
+IncursionArmLeft | InventoryIdKey=67 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=31
+IncursionArmRight | InventoryIdKey=67 | InventoryTypeKey=1 | ?3=yes | ?4=yes | ?5=1 | ?7=31
+IncursionRewardBench1 | InventoryIdKey=68 | InventoryTypeKey=4 | ?3=yes | ?5=4 | ?7=31
+BrequelExchange | InventoryIdKey=15 | InventoryTypeKey=60 | ?5=1 | ?6=yes | ?7=31 | EffectPack=MeleeHitImpactTest
+LoreweaveExchange | InventoryIdKey=15 | InventoryTypeKey=60 | ?5=1 | ?6=yes | ?7=31
+UNUSED3 | InventoryIdKey=17 | InventoryTypeKey=2 | ?3=yes | ?5=3 | ?7=31
+LoreweaveExchangeOutput | InventoryIdKey=15 | InventoryTypeKey=4 | ?5=3 | ?6=yes | ?7=31
+RiteOfTheNameless1 | InventoryIdKey=70 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?6=yes | ?7=31
+BereksTamingExchangeInput | InventoryIdKey=15 | InventoryTypeKey=3 | ?5=1 | ?6=yes | ?7=31 | EffectPack=DarkRitual
+BereksTamingExchangeOutput | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?6=yes | ?7=31
+TrialOfChaosBench | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+UltimatumEarnedRewards1 | InventoryIdKey=40 | InventoryTypeKey=12 | ?5=10 | ?7=31
+UniqueExchange2Input | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?6=yes | ?7=31 | EffectPack=QuickGuardFadeOutStygian
+UniqueExchange2Output | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?6=yes | ?7=31
+UniqueExchange3Input | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?6=yes | ?7=31 | EffectPack=BoneArmourFadeOut
+UniqueExchange3Output | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?6=yes | ?7=31
+UniqueExchange4Input | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?6=yes | ?7=31 | EffectPack=DoubleSlashMaxStages
+UniqueExchange4Output | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?6=yes | ?7=31
+ConquerorsMapQueue1 | InventoryIdKey=73 | InventoryTypeKey=20 | ?5=3 | ?6=yes | ?7=31 | EffectPack=QuickGuardHitBlock
+ConquerorsTabletQueue1 | InventoryIdKey=74 | InventoryTypeKey=3 | ?5=3 | ?6=yes | ?7=31 | EffectPack=QuickGuardHitBlockStygian
+UniqueExchange5Input | InventoryIdKey=15 | InventoryTypeKey=8 | ?5=4 | ?6=yes | ?7=31 | EffectPack=LegionEndlessActive
+UniqueExchange5Output | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?6=yes | ?7=31
+ConquerorsBench | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?7=31
+AssassinCoins1 | InventoryIdKey=75 | InventoryTypeKey=4 | ?4=yes | ?5=1 | ?7=31
+Uncutting | InventoryIdKey=15 | InventoryTypeKey=1 | ?3=yes | ?5=1 | ?7=31
+UniqueExchange6Input | InventoryIdKey=15 | InventoryTypeKey=6 | ?5=4 | ?6=yes | ?7=31
+UniqueExchange6Output | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?6=yes | ?7=31
+UniqueExchange7Input | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?6=yes | ?7=31
+UniqueExchange7Output | InventoryIdKey=15 | InventoryTypeKey=2 | ?3=yes | ?5=4 | ?6=yes | ?7=31

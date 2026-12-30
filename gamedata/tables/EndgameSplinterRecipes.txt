@@ -1,0 +1,12 @@
+Simulacrum Splinter | BaseItemType=Simulacrum Splinter | Difficulty=0 | Cost=50 | DestinationArea=Simulacrum of Delusion (Delirium_Act1Town) | ?8=5031 | ?9=24
+Simulacrum Splinter | BaseItemType=Simulacrum Splinter | Difficulty=1 | Cost=100 | DestinationArea=Simulacrum of Delusion (Delirium_Act1Town) | ?8=617 | ?9=24
+Simulacrum Splinter | BaseItemType=Simulacrum Splinter | Difficulty=2 | Cost=150 | DestinationArea=Simulacrum of Delusion (Delirium_Act1Town) | ?8=618 | ?9=24
+Breach Splinter | BaseItemType=Breach Splinter | Difficulty=0 | Cost=50 | DestinationArea=Twisted Domain (BreachDomain_01) | ?8=5031 | ?9=22
+Breach Splinter | BaseItemType=Breach Splinter | Difficulty=1 | Cost=100 | DestinationArea=Twisted Domain (BreachDomain_01) | ?8=427 | ?9=22
+Breach Splinter | BaseItemType=Breach Splinter | Difficulty=2 | Cost=150 | DestinationArea=Twisted Domain (BreachDomain_01) | ?8=428 | ?9=22
+Petition Splinter | BaseItemType=Petition Splinter | Difficulty=0 | Cost=50 | DestinationArea=Crux of Nothingness (RitualLeagueBoss) | ?8=5031 | ?9=23
+Petition Splinter | BaseItemType=Petition Splinter | Difficulty=1 | Cost=100 | DestinationArea=Crux of Nothingness (RitualLeagueBoss) | ?8=421 | ?9=23
+Petition Splinter | BaseItemType=Petition Splinter | Difficulty=2 | Cost=150 | DestinationArea=Crux of Nothingness (RitualLeagueBoss) | ?8=422 | ?9=23
+Runic Splinter | BaseItemType=Runic Splinter | Difficulty=0 | Cost=50 | DestinationArea=Kalguuran Tomb (ExpeditionLeagueBoss) | ?8=5031 | ?9=183
+Runic Splinter | BaseItemType=Runic Splinter | Difficulty=1 | Cost=100 | DestinationArea=Kalguuran Tomb (ExpeditionLeagueBoss) | ?8=609 | ?9=183
+Runic Splinter | BaseItemType=Runic Splinter | Difficulty=2 | Cost=150 | DestinationArea=Kalguuran Tomb (ExpeditionLeagueBoss) | ?8=610 | ?9=183

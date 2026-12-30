@@ -1,0 +1,3 @@
+Magic | Rarity=Magic | BaseItemType=Transmutation Shard | BaseValue=1
+Rare | Rarity=Rare | BaseItemType=Regal Shard | BaseValue=1
+Unique | Rarity=Unique | BaseItemType=Chance Shard | BaseValue=1

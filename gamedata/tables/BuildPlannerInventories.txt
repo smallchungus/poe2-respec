@@ -1,0 +1,17 @@
+Weapon1 | Inventory=Weapon1
+Offhand1 | Inventory=Offhand1
+Helm1 | Inventory=Helm1
+Amulet1 | Inventory=Amulet1
+Ring1 | Inventory=Ring1
+Ring2 | Inventory=Ring2
+Gloves1 | Inventory=Gloves1
+Boots1 | Inventory=Boots1
+Belt1 | Inventory=Belt1
+Flask1 | Inventory=Flask1
+Weapon2 | Inventory=Weapon2
+Offhand2 | Inventory=Offhand2
+Trinket1 | Inventory=Trinket1
+Ring3 | Inventory=Ring3
+Weapon3 | Inventory=Weapon3
+Offhand3 | Inventory=Offhand3
+BodyArmour1 | Inventory=BodyArmour1

@@ -1,0 +1,44 @@
+Rolling Slam | SkillGem1=Rolling Slam | SkillGem2=Boneshatter | SkillGems=Brink I
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Bloodied Blade | SkillGems=Open Wound + Deep Cuts I + Blood Reave + Open Wound II
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Bloodied Blade | SkillGems=Open Wound + Deep Cuts I + Open Wound II
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Bloodied Blade | SkillGems=Open Wound + Gouge + Deep Cuts I + Blood Reave + Open Wound II
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Bloodied Blade | SkillGems=Gouge + Deep Cuts I + Open Wound II
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Sand Scour | SkillGems=Eroding Sands + Sandstorm
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Sand Scour | SkillGems=Eroding Sands + Sandstorm
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Sand Scour | SkillGems=Eroding Sands + Sandstorm
+Sword Slash | SkillGem1=Sword Slash | SkillGem2=Sand Scour | SkillGems=Eroding Sands + Sandstorm
+Skewer | SkillGem1=Skewer | SkillGem2=Parry | SkillGems=Blade Eruption
+Bloodied Blade | SkillGem1=Bloodied Blade | SkillGem2=Engage | SkillGems=Perpetual Charge
+Bloodied Blade | SkillGem1=Bloodied Blade | SkillGem2=Parry | SkillGems=Ancestral Advantage + Open Wound II
+Bloodied Blade | SkillGem1=Bloodied Blade | SkillGem2=Parry | SkillGems=Ancestral Advantage + Open Wound II
+Bloodied Blade | SkillGem1=Bloodied Blade | SkillGem2=Parry | SkillGems=Ancestral Advantage + Open Wound II
+Sand Scour | SkillGem1=Sand Scour | SkillGem2=Intimidate | SkillGems=Enduring Impact I + Enduring Impact II
+Engage | SkillGem1=Engage | SkillGem2=Sand Scour | SkillGems=Brink I
+Blade Plunge | SkillGem1=Blade Plunge | SkillGem2=Sand Scour | SkillGems=Eroding Sands
+Perforate | SkillGem1=Perforate | SkillGem2=Bloodied Blade | SkillGems=Gouge
+Perforate | SkillGem1=Perforate | SkillGem2=Sand Scour | SkillGems=Blindside + Sandstorm
+Cyclone | SkillGem1=Cyclone | SkillGem2=Sand Scour | SkillGems=Eroding Sands
+Cyclone | SkillGem1=Cyclone | SkillGem2=Bloodied Blade | SkillGems=Gouge + Rip + Open Wound II
+Earthrend | SkillGem1=Earthrend | SkillGem2=Sword Slash | SkillGems=Life Leech I
+DNT-UNUSED WindBladeAttack | SkillGem1=DNT-UNUSED WindBladeAttack | SkillGem2=Sword Slash | SkillGems=Life Leech I
+Rending Dash | SkillGem1=Rending Dash | SkillGem2=Sword Slash | SkillGems=Life Leech I
+Rending Dash | SkillGem1=Rending Dash | SkillGem2=Parry | SkillGems=Frenzied Riposte
+Rending Dash | SkillGem1=Rending Dash | SkillGem2=Parry | SkillGems=Frenzied Riposte
+Rending Dash | SkillGem1=Rending Dash | SkillGem2=Parry | SkillGems=Frenzied Riposte
+Worldcutter | SkillGem1=Worldcutter | SkillGem2=Bloodied Blade | SkillGems=Concoct I + Concoct II
+Blade of Night | SkillGem1=Blade of Night | SkillGem2=Freezing Trap | SkillGems=Rapid Attacks I
+Viper's Bite | SkillGem1=Viper's Bite | SkillGem2=Electrocution Trap | SkillGems=Thrill of the Kill I
+Lightning Arrow | SkillGem1=Lightning Arrow | SkillGem2=Electrocuting Arrow | SkillGems=Lightning Rod
+Lightning Rod | SkillGem1=Lightning Rod | SkillGem2=Electrocuting Arrow | SkillGems=Lightning Rod
+Stormblast Bolts | SkillGem1=Stormblast Bolts | SkillGem2=Voltaic Grenade | SkillGems=Lightning Rod
+Plasma Blast | SkillGem1=Plasma Blast | SkillGem2=Voltaic Grenade | SkillGems=Lightning Rod
+Frost Bomb | SkillGem1=Frost Bomb | SkillGem2=Ice Nova | SkillGems=Short Fuse I
+Frost Bomb | SkillGem1=Frost Bomb | SkillGem2=Spark | SkillGems=Short Fuse I
+Frost Bomb | SkillGem1=Frost Bomb | SkillGem2=Firestorm | SkillGems=Short Fuse I
+Spark | SkillGem1=Spark | SkillGem2=Arc | SkillGems=Electromagnetism
+Arc | SkillGem1=Arc | SkillGem2=Thunderstorm | SkillGems=Coursing Current
+Ball Lightning | SkillGem1=Ball Lightning | SkillGem2=Thunderstorm | SkillGems=Coursing Current
+Skewer | SkillGem1=Skewer | SkillGem2=Parry | SkillGems=Frenzied Riposte
+Skewer | SkillGem1=Skewer | SkillGem2=Parry | SkillGems=Frenzied Riposte
+Skewer | SkillGem1=Skewer | SkillGem2=Parry | SkillGems=Frenzied Riposte
+Skewer | SkillGem1=Skewer | SkillGem2=Parry | SkillGems=Frenzied Riposte

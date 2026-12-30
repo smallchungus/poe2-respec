@@ -1,0 +1,220 @@
+FracturingOrb | BaseItemType=Fracturing Orb | ItemLevel=1
+ExaltedOrb | BaseItemType=Exalted Orb | ItemLevel=5
+DivineOrb | BaseItemType=Divine Orb | ItemLevel=35
+ChaosOrb | BaseItemType=Chaos Orb | ItemLevel=12
+AnnulmentOrb | BaseItemType=Orb of Annulment | ItemLevel=35
+OrbofChance | BaseItemType=Orb of Chance | ItemLevel=12
+VaalOrb | BaseItemType=Vaal Orb | ItemLevel=35
+RegalOrb | BaseItemType=Regal Orb | ItemLevel=5
+GemcuttersPrism | BaseItemType=Gemcutter's Prism | ItemLevel=12
+OrbOfTransmutation | BaseItemType=Orb of Transmutation | ItemLevel=1
+OrbOfAugmentation | BaseItemType=Orb of Augmentation | ItemLevel=1
+OrbOfAugmentationGreater | BaseItemType=Greater Orb of Augmentation | ItemLevel=46
+OrbOfTransmutationGreater | BaseItemType=Greater Orb of Transmutation | ItemLevel=46
+ChaosOrbGreater | BaseItemType=Greater Chaos Orb | ItemLevel=72
+RegalOrbGreater | BaseItemType=Greater Regal Orb | ItemLevel=72
+ExaltedOrbGreater | BaseItemType=Greater Exalted Orb | ItemLevel=72
+OrbOfAugmentationPerfect | BaseItemType=Perfect Orb of Augmentation | ItemLevel=72
+OrbOfTransmutationPerfect | BaseItemType=Perfect Orb of Transmutation | ItemLevel=72
+ChaosOrbPerfect | BaseItemType=Perfect Chaos Orb | ItemLevel=79
+RegalOrbPerfect | BaseItemType=Perfect Regal Orb | ItemLevel=79
+ExaltedOrbPerfect | BaseItemType=Perfect Exalted Orb | ItemLevel=79
+JewellersOrbPerfect | BaseItemType=Perfect Jeweller's Orb | ItemLevel=65
+MapKeyTier1 | BaseItemType=Waystone (Tier 1) | ItemLevel=58
+MapKeyTier2 | BaseItemType=Waystone (Tier 2) | ItemLevel=66
+MapKeyTier3 | BaseItemType=Waystone (Tier 3) | ItemLevel=67
+MapKeyTier4 | BaseItemType=Waystone (Tier 4) | ItemLevel=68
+MapKeyTier5 | BaseItemType=Waystone (Tier 5) | ItemLevel=69
+MapKeyTier6 | BaseItemType=Waystone (Tier 6) | ItemLevel=70
+MapKeyTier7 | BaseItemType=Waystone (Tier 7) | ItemLevel=71
+MapKeyTier8 | BaseItemType=Waystone (Tier 8) | ItemLevel=72
+MapKeyTier9 | BaseItemType=Waystone (Tier 9) | ItemLevel=73
+MapKeyTier10 | BaseItemType=Waystone (Tier 10) | ItemLevel=74
+MapKeyTier11 | BaseItemType=Waystone (Tier 11) | ItemLevel=75
+MapKeyTier12 | BaseItemType=Waystone (Tier 12) | ItemLevel=76
+MapKeyTier13 | BaseItemType=Waystone (Tier 13) | ItemLevel=77
+MapKeyTier14 | BaseItemType=Waystone (Tier 14) | ItemLevel=78
+MapKeyTier15 | BaseItemType=Waystone (Tier 15) | ItemLevel=79
+MapKeyTier16 | BaseItemType=Waystone (Tier 16) | ItemLevel=80
+GenericAugment | BaseItemType=Irradiated Tablet | ItemLevel=65
+MapBossAugment | BaseItemType=Overseer Tablet | ItemLevel=65
+MegalomaniacUnique | BaseItemType=Diamond | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueJewel4 | FlavourText=FourUniqueJewel4 | ItemFrameType=Unique | ItemLevel=20
+DeliriumSplinter | BaseItemType=Simulacrum Splinter | ItemLevel=1
+UniqueMageblood | BaseItemType=Utility Belt | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueBelt24 | FlavourText=FourUniqueBelt24 | ItemFrameType=Unique | ItemLevel=54
+EndgameDistilledEmotion1 | BaseItemType=Potent Liquid Melancholy | ItemLevel=65
+EndgameDistilledEmotion2 | BaseItemType=Potent Liquid Ferocity | ItemLevel=65
+EndgameDistilledEmotion3 | BaseItemType=Potent Liquid Contempt | ItemLevel=65
+BreachFruitCurrency | BaseItemType=Lavish Wombgift | ItemLevel=1
+BreachFruitAmulet | BaseItemType=Ornate Wombgift | ItemLevel=1
+BreachFruitBelt | BaseItemType=Banded Wombgift | ItemLevel=1
+BreachFruitRing | BaseItemType=Signet Wombgift | ItemLevel=1
+BreachFruitBreachstone | BaseItemType=Revelatory Wombgift | ItemLevel=80
+BreachVruunHead | BaseItemType=The Head of Vruun | ItemLevel=1
+FourRingLake1 | BaseItemType=Dusk Ring | ItemLevel=1
+FourRingLake2 | BaseItemType=Gloam Ring | ItemLevel=1
+FourRingLake3 | BaseItemType=Penumbra Ring | ItemLevel=1
+FourRingLake4 | BaseItemType=Tenebrous Ring | ItemLevel=1
+FourAmuletLake1 | BaseItemType=Dusk Amulet | ItemLevel=1
+FourAmuletLake2 | BaseItemType=Gloam Amulet | ItemLevel=1
+FourAmuletLake3 | BaseItemType=Penumbra Amulet | ItemLevel=1
+FourAmuletLake4 | BaseItemType=Tenebrous Amulet | ItemLevel=1
+CurrencyCorruptedEssenceBreach | BaseItemType=Essence of the Breach | ItemLevel=1
+PinnacleKey1 | BaseItemType=Ancient Crisis Fragment | ItemLevel=1
+PinnacleKey2 | BaseItemType=Faded Crisis Fragment | ItemLevel=1
+PinnacleKey3 | BaseItemType=Weathered Crisis Fragment | ItemLevel=1
+RitualPinnacleEffigyPiece | BaseItemType=Call of the Shadows | ItemLevel=1
+OmenGreaterAnnulment | BaseItemType=Omen of Greater Annulment | ItemLevel=75
+OmenAmelioration | BaseItemType=Omen of Amelioration | ItemLevel=1
+OmenWhittling | BaseItemType=Omen of Whittling | ItemLevel=75
+OmenSinistralErasure | BaseItemType=Omen of Sinistral Erasure | ItemLevel=80
+OmenDextralErasure | BaseItemType=Omen of Dextral Erasure | ItemLevel=80
+OmenCorruption | BaseItemType=Omen of Corruption | ItemLevel=1
+OmenSinistralExaltation | BaseItemType=Omen of Sinistral Exaltation | ItemLevel=1
+OmenDextralExaltation | BaseItemType=Omen of Dextral Exaltation | ItemLevel=1
+OmenSinistralAnnulment | BaseItemType=Omen of Sinistral Annulment | ItemLevel=80
+OmenDextralAnnulment | BaseItemType=Omen of Dextral Annulment | ItemLevel=80
+OmenBlessed | BaseItemType=Omen of the Blessed | ItemLevel=80
+OmenChance | BaseItemType=Omen of Chance | ItemLevel=75
+OmenSanctification | BaseItemType=Omen of Sanctification | ItemLevel=80
+OmenDextralCrystallisation | BaseItemType=Omen of Dextral Crystallisation | ItemLevel=75
+OmenSinistralCrystallisation | BaseItemType=Omen of Sinistral Crystallisation | ItemLevel=75
+FourUniqueJewel12 | BaseItemType=Diamond | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueJewel12_ | FlavourText=FourUniqueJewel12 | ItemFrameType=Unique | ItemLevel=20
+FourUniqueBelt24 | BaseItemType=Utility Belt | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueBelt24 | FlavourText=FourUniqueBelt24 | ItemFrameType=Unique | ItemLevel=54
+FourUniqueBelt18 | BaseItemType=Heavy Belt | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueBelt18__ | FlavourText=FourUniqueBelt18_ | ItemFrameType=Unique | ItemLevel=50
+FourUniqueRing32 | BaseItemType=Ring | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueRing32_ | FlavourText=FourUniqueRing32 | ItemFrameType=Unique | ItemLevel=1
+FourUniqueBodyDex10 | BaseItemType=Smuggler Coat | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueBodyDex10 | FlavourText=FourUniqueBodyDex10 | ItemFrameType=Unique | ItemLevel=51
+FourUniqueHelmetDex11 | BaseItemType=Plumed Cap | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueHelmetDex11 | FlavourText=FourUniqueHelmetDex11 | ItemFrameType=Unique | ItemLevel=61
+FourUniqueAmulet8 | BaseItemType=Jade Amulet | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueAmulet8 | FlavourText=FourUniqueAmulet8 | ItemFrameType=Unique | ItemLevel=8
+FourUniqueAmulet14 | BaseItemType=Bloodstone Amulet | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueAmulet14 | FlavourText=FourUniqueAmulet14 | ItemFrameType=Unique | ItemLevel=18
+FourUniqueAmulet15 | BaseItemType=Stellar Amulet | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueAmulet15 | FlavourText=FourUniqueAmulet15_ | ItemFrameType=Unique | ItemLevel=25
+FourUniqueRing11 | BaseItemType=Sapphire Ring | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueRing11 | FlavourText=FourUniqueRing11 | ItemFrameType=Unique | ItemLevel=12
+FourUniqueRing18 | BaseItemType=Amethyst Ring | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueRing18 | FlavourText=FourUniqueRing18 | ItemFrameType=Unique | ItemLevel=20
+BreachAugment | BaseItemType=Breach Tablet | ItemLevel=65
+ExpeditionAugment | BaseItemType=Expedition Tablet | ItemLevel=65
+DeliriumAugment | BaseItemType=Delirium Tablet | ItemLevel=65
+RitualAugment | BaseItemType=Ritual Tablet | ItemLevel=65
+AbyssAugment | BaseItemType=Abyss Tablet | ItemLevel=65
+IncursionAugment | BaseItemType=Temple Tablet | ItemLevel=65
+Quarterstaff1 | BaseItemType=Wrapped Quarterstaff | ItemLevel=1
+Quarterstaff2 | BaseItemType=Long Quarterstaff | ItemLevel=4
+GlovesStr1 | BaseItemType=Stocky Mitts | ItemLevel=1
+GlovesDexInt2 | BaseItemType=Linen Wraps | ItemLevel=16
+FlaskMana1 | BaseItemType=Lesser Mana Flask | ItemLevel=1
+FlaskMana3 | BaseItemType=Greater Mana Flask | ItemLevel=10
+HandWraps | BaseItemType=Fists of Stone | ItemLevel=1
+BreachstoneQuest | BaseItemType=Breachstone | ItemLevel=1
+RitualBossFragmentQuest | BaseItemType=An Audience with the King | ItemLevel=1
+ExpeditionLogbookQuest1 | BaseItemType=Makoru's Logbook | ItemLevel=65
+ExpeditionLogbookQuest2 | BaseItemType=Vorana's Logbook | ItemLevel=65
+ExpeditionLogbookQuest3 | BaseItemType=Uhtred's Logbook | ItemLevel=65
+ExpeditionLogbookQuest4 | BaseItemType=Olroth's Logbook | ItemLevel=65
+LoreweaveRecipeBook | BaseItemType=Journey to the East | ItemLevel=65
+BreachstoneCurrency | BaseItemType=Breachstone | ItemLevel=68
+RitualBossFragmentCurrency | BaseItemType=An Audience with the King | ItemLevel=1
+ExpeditionLogbookCurrency | BaseItemType=Expedition Logbook | ItemLevel=78
+ExpeditionLogbookSpecialCurrency | BaseItemType=Aldur's Saga | ItemLevel=78
+ExpeditionLogbookOlrothCurrency | BaseItemType=Olroth's Saga | ItemLevel=78
+ExpeditionLogbookUhtredCurrency | BaseItemType=Uhtred's Saga | ItemLevel=78
+ExpeditionLogbookMedvedCurrency | BaseItemType=Medved's Saga | ItemLevel=78
+ExpeditionLogbookVoranaCurrency | BaseItemType=Vorana's Saga | ItemLevel=78
+RiteOfPassage | BaseItemType=Golden Charm | UniqueName=UNIQUE_ITEM | ItemVisualIdentity=FourUniqueSpirit1 | FlavourText=FourUniqueSpirit1 | ItemFrameType=Unique | ItemLevel=50
+IdolCorrupted1 | BaseItemType=Idol of the Sycophant | ItemLevel=65
+IdolCorrupted2 | BaseItemType=Idol of the Martyr | ItemLevel=65
+IdolCorrupted3 | BaseItemType=Idol of the Pharisee | ItemLevel=65
+BreachSplinter | BaseItemType=Breach Splinter | ItemLevel=1
+UltimatumKey | BaseItemType=Inscribed Ultimatum | ItemLevel=0 | ?7=yes
+SanctumKey | BaseItemType=Djinn Barya | ItemLevel=0 | ?7=yes
+PerfectEssenceLife | BaseItemType=Perfect Essence of the Body | ItemLevel=72
+PerfectEssenceMana | BaseItemType=Perfect Essence of the Mind | ItemLevel=72
+PerfectEssenceDefences | BaseItemType=Perfect Essence of Enhancement | ItemLevel=72
+PerfectEssencePhysical | BaseItemType=Perfect Essence of Abrasion | ItemLevel=72
+PerfectEssenceFire | BaseItemType=Perfect Essence of Flames | ItemLevel=72
+PerfectEssenceCold | BaseItemType=Perfect Essence of Ice | ItemLevel=72
+PerfectEssenceLightning | BaseItemType=Perfect Essence of Electricity | ItemLevel=72
+PerfectEssenceChaos | BaseItemType=Perfect Essence of Ruin | ItemLevel=72
+PerfectEssenceAttack | BaseItemType=Perfect Essence of Battle | ItemLevel=72
+PerfectEssenceCaster | BaseItemType=Perfect Essence of Sorcery | ItemLevel=72
+PerfectEssenceSpeed | BaseItemType=Perfect Essence of Haste | ItemLevel=72
+PerfectEssenceAttribute | BaseItemType=Perfect Essence of the Infinite | ItemLevel=72
+PerfectEssenceCritical | BaseItemType=Perfect Essence of Seeking | ItemLevel=72
+PerfectEssenceFireResist | BaseItemType=Perfect Essence of Insulation | ItemLevel=1
+PerfectEssenceColdResist | BaseItemType=Perfect Essence of Thawing | ItemLevel=1
+PerfectEssenceLightningResist | BaseItemType=Perfect Essence of Grounding | ItemLevel=1
+PerfectEssenceSpeedCaster | BaseItemType=Perfect Essence of Alacrity | ItemLevel=1
+PerfectEssenceRarity | BaseItemType=Perfect Essence of Opulence | ItemLevel=1
+PerfectEssenceAlly | BaseItemType=Perfect Essence of Command | ItemLevel=1
+GreaterEssenceLife | BaseItemType=Greater Essence of the Body | ItemLevel=60
+GreaterEssenceMana | BaseItemType=Greater Essence of the Mind | ItemLevel=60
+GreaterEssenceDefences | BaseItemType=Greater Essence of Enhancement | ItemLevel=60
+GreaterEssencePhysical | BaseItemType=Greater Essence of Abrasion | ItemLevel=60
+GreaterEssenceFire | BaseItemType=Greater Essence of Flames | ItemLevel=60
+GreaterEssenceCold | BaseItemType=Greater Essence of Ice | ItemLevel=60
+GreaterEssenceLightning | BaseItemType=Greater Essence of Electricity | ItemLevel=60
+GreaterEssenceChaos | BaseItemType=Greater Essence of Ruin | ItemLevel=60
+GreaterEssenceAttack | BaseItemType=Greater Essence of Battle | ItemLevel=60
+GreaterEssenceCaster | BaseItemType=Greater Essence of Sorcery | ItemLevel=60
+GreaterEssenceSpeed | BaseItemType=Greater Essence of Haste | ItemLevel=60
+GreaterEssenceAttribute | BaseItemType=Greater Essence of the Infinite | ItemLevel=60
+GreaterEssenceCritical | BaseItemType=Greater Essence of Seeking | ItemLevel=60
+GreaterEssenceFireResist | BaseItemType=Greater Essence of Insulation | ItemLevel=1
+GreaterEssenceColdResist | BaseItemType=Greater Essence of Thawing | ItemLevel=1
+GreaterEssenceLightningResist | BaseItemType=Greater Essence of Grounding | ItemLevel=1
+GreaterEssenceSpeedCaster | BaseItemType=Greater Essence of Alacrity | ItemLevel=1
+GreaterEssenceRarity | BaseItemType=Greater Essence of Opulence | ItemLevel=1
+GreaterEssenceAlly | BaseItemType=Greater Essence of Command | ItemLevel=1
+OrbOfAlchemy | BaseItemType=Orb of Alchemy | ItemLevel=5
+StrongboxKey | BaseItemType=Cryptic Key | ItemLevel=1
+SacrificialRegalia | BaseItemType=Sacrificial Regalia | ItemLevel=65
+JewelleryQualityLife | BaseItemType=Flesh Catalyst | ItemLevel=30
+JewelleryQualityMana | BaseItemType=Neural Catalyst | ItemLevel=30
+JewelleryQualityDefences | BaseItemType=Carapace Catalyst | ItemLevel=30
+JewelleryQualityPhysical | BaseItemType=Uul-Netol's Catalyst | ItemLevel=30
+JewelleryQualityFire | BaseItemType=Xoph's Catalyst | ItemLevel=30
+JewelleryQualityCold | BaseItemType=Tul's Catalyst | ItemLevel=30
+JewelleryQualityLightning | BaseItemType=Esh's Catalyst | ItemLevel=30
+JewelleryQualityChaos | BaseItemType=Chayula's Catalyst | ItemLevel=30
+JewelleryQualityAttack | BaseItemType=Reaver Catalyst | ItemLevel=30
+JewelleryQualityCaster | BaseItemType=Sibilant Catalyst | ItemLevel=30
+JewelleryQualitySpeed | BaseItemType=Skittering Catalyst | ItemLevel=30
+JewelleryQualityAttribute | BaseItemType=Adaptive Catalyst | ItemLevel=30
+JewelleryQualityMinion | BaseItemType=Necrotic Catalyst | ItemLevel=30
+CrimsonAmulet | BaseItemType=Crimson Amulet | ItemLevel=1
+AzureAmulet | BaseItemType=Azure Amulet | ItemLevel=1
+AmberAmulet | BaseItemType=Amber Amulet | ItemLevel=8
+JadeAmulet | BaseItemType=Jade Amulet | ItemLevel=8
+LapisAmulet | BaseItemType=Lapis Amulet | ItemLevel=8
+LunarAmulet | BaseItemType=Lunar Amulet | ItemLevel=14
+BloodstoneAmulet | BaseItemType=Bloodstone Amulet | ItemLevel=18
+StellarAmulet | BaseItemType=Stellar Amulet | ItemLevel=25
+SolarAmulet | BaseItemType=Solar Amulet | ItemLevel=30
+GoldAmulet | BaseItemType=Gold Amulet | ItemLevel=35
+BiostaticRing | BaseItemType=Biostatic Ring | ItemLevel=52
+VitalicRing | BaseItemType=Vitalic Ring | ItemLevel=40
+MnemonicRing | BaseItemType=Mnemonic Ring | ItemLevel=40
+KineticRing | BaseItemType=Kinetic Ring | ItemLevel=40
+OneiricRing | BaseItemType=Oneiric Ring | ItemLevel=47
+GraspingRing | BaseItemType=Grasping Ring | ItemLevel=40
+LamentAmulet | BaseItemType=Lament Amulet | ItemLevel=42
+PortentAmulet | BaseItemType=Portent Amulet | ItemLevel=42
+AbsentAmulet | BaseItemType=Absent Amulet | ItemLevel=50
+CoronaAmulet | BaseItemType=Corona Amulet | ItemLevel=40
+EnrichedCrimsonAmulet | BaseItemType=Enriched Crimson Amulet | ItemLevel=65
+EnrichedBloodstoneAmulet | BaseItemType=Enriched Bloodstone Amulet | ItemLevel=65
+UtilityBelt | BaseItemType=Utility Belt | ItemLevel=54
+FineBelt | BaseItemType=Fine Belt | ItemLevel=61
+LoadedBelt | BaseItemType=Loaded Belt | ItemLevel=60
+StalkingBelt | BaseItemType=Stalking Belt | ItemLevel=50
+InvokingBelt | BaseItemType=Invoking Belt | ItemLevel=32
+SinewBelt | BaseItemType=Sinew Belt | ItemLevel=32
+ForkingBelt | BaseItemType=Forking Belt | ItemLevel=32
+BreachlordSac | BaseItemType=Breachlord Sac | ItemLevel=1
+BreachRing | BaseItemType=Breach Ring | ItemLevel=40
+RefinedBreachRing | BaseItemType=Refined Breach Ring | ItemLevel=40
+EssenceOfTheBreach | BaseItemType=Essence of the Breach | ItemLevel=1
+ConquerorsSanguarEssence | BaseItemType=Essence of the Sanguar | ItemLevel=1
+ConquerorsBloodboundEssence | BaseItemType=Bloodbound Essence | ItemLevel=1
+AlteredCollarbone | BaseItemType=Altered Collarbone | ItemLevel=1
+VaultKeyWorldDrop | BaseItemType=Twilight Reliquary Key | ItemLevel=65
+CurrencyRerollRemnant | BaseItemType=Liquid Verisium | ItemLevel=1
+Verisium | BaseItemType=Verisium | ItemLevel=13
+SwordParry | BaseItemType=Parry | ItemLevel=1

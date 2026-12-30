@@ -1,0 +1,51 @@
+AllEquipment | ItemClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Spears (Spear) + Bows (Bow) + Quarterstaves (Warstaff) + Daggers (Dagger) + Helmets (Helmet) + Body Armours (Body Armour) + Gloves + Boots + Tower Shields (TowerShield) + Staves (Staff) + Wands (Wand) + Sceptres (Sceptre) + Rings (Ring) + Amulets (Amulet) + Belts (Belt) + Quivers (Quiver) + Crossbows (Crossbow) + Flails (Flail) + Talismans (Talisman) + Foci (Focus) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) | Text=Equipment
+Weapons | ItemClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Spears (Spear) + Bows (Bow) + Quarterstaves (Warstaff) + Daggers (Dagger) + Crossbows (Crossbow) + Flails (Flail) + Talismans (Talisman) + Traps (TrapTool) | Text=Martial Weapon
+Armour | ItemClasses=Helmets (Helmet) + Body Armours (Body Armour) + Gloves + Boots + Tower Shields (TowerShield) + Bucklers (Buckler) + Foci (Focus) + Targes (Targe) + Crest Shields (CrestShield) | Text=Armour
+Caster | ItemClasses=Staves (Staff) + Wands (Wand) + Sceptres (Sceptre) | Text=Caster Weapon
+Jewellery | ItemClasses=Rings (Ring) + Amulets (Amulet) + Belts (Belt) | Text=Jewellery or Belt
+HelmetRingAmulet | ItemClasses=Helmets (Helmet) + Rings (Ring) + Amulets (Amulet) + Boots + Gloves | Text=Boots, Gloves, Helmet or Jewellery
+GlovesBoots | ItemClasses=Gloves + Boots | Text=Gloves or Boots
+BodyArmour | ItemClasses=Body Armours (Body Armour) | Text=Body Armour
+Belt | ItemClasses=Belts (Belt) | Text=Belt
+Amulet | ItemClasses=Amulets (Amulet) | Text=Amulet
+ArmourJewellery | ItemClasses=Helmets (Helmet) + Body Armours (Body Armour) + Gloves + Boots + Tower Shields (TowerShield) + Rings (Ring) + Amulets (Amulet) + Belts (Belt) + Bucklers (Buckler) + Foci (Focus) + Targes (Targe) + Crest Shields (CrestShield) | Text=Armour, Belt or Jewellery
+ArmourBelt | ItemClasses=Helmets (Helmet) + Body Armours (Body Armour) + Gloves + Boots + Tower Shields (TowerShield) + Belts (Belt) + Bucklers (Buckler) + Foci (Focus) + Targes (Targe) + Crest Shields (CrestShield) | Text=Armour or Belt
+AmuletRing | ItemClasses=Rings (Ring) + Amulets (Amulet) | Text=Jewellery
+ShieldBeltHelmetBody | ItemClasses=Belts (Belt) + Body Armours (Body Armour) + Helmets (Helmet) + Tower Shields (TowerShield) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) | Text=Belt, Body Armour, Helmet or Shield
+AmuletBootsGlovesRing | ItemClasses=Amulets (Amulet) + Boots + Gloves + Rings (Ring) | Text=Amulet, Boots, Gloves or Ring
+AmuletBootsGloves | ItemClasses=Amulets (Amulet) + Boots + Gloves | Text=Amulet, Boots or Gloves
+BeltHelmetShield | ItemClasses=Belts (Belt) + Helmets (Helmet) + Tower Shields (TowerShield) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) | Text=Belt, Helmet or Shield
+FocusSceptreWand | ItemClasses=Foci (Focus) + Sceptres (Sceptre) + Wands (Wand) | Text=Focus, Sceptre or Wand
+Staff | ItemClasses=Staves (Staff) | Text=Staff
+BeltBootsGlovesHelmet | ItemClasses=Boots + Gloves + Helmets (Helmet) + Belts (Belt) | Text=Belt, Boots, Gloves or Helmet
+MeleeMartialWeapons | ItemClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Spears (Spear) + Quarterstaves (Warstaff) + Daggers (Dagger) + Flails (Flail) + Talismans (Talisman) | Text=Melee Weapon
+OneHandMartialBow | ItemClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Spears (Spear) + Daggers (Dagger) + Bows (Bow) + Flails (Flail) | Text=One Handed Melee Weapon or Bow
+TwoHandMartialCrossBow | ItemClasses=Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Crossbows (Crossbow) + Talismans (Talisman) + Traps (TrapTool) | Text=Two Handed Melee Weapon, Trap or Crossbow
+FocusWand | ItemClasses=Foci (Focus) + Wands (Wand) | Text=Focus or Wand
+OneHandMeleeMartial | ItemClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Spears (Spear) + Daggers (Dagger) + Flails (Flail) | Text=One Handed Melee Weapon
+TwoHandMeleeMartial | ItemClasses=Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Talismans (Talisman) | Text=Two Handed Melee Weapon
+BowCrossbow | ItemClasses=Bows (Bow) + Crossbows (Crossbow) | Text=Bow or Crossbow
+GlovesQuiver | ItemClasses=Gloves + Quivers (Quiver) + One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Spears (Spear) + Bows (Bow) + Quarterstaves (Warstaff) + Daggers (Dagger) + Crossbows (Crossbow) + Flails (Flail) + Talismans (Talisman) + Traps (TrapTool) | Text=Martial Weapon, Gloves or Quiver
+Boots | ItemClasses=Boots | Text=Boots
+StaffWand | ItemClasses=Staves (Staff) + Wands (Wand) + Foci (Focus) | Text=Focus, Staff or Wand
+Helmet | ItemClasses=Helmets (Helmet) | Text=Helmet
+AmuletHelmet | ItemClasses=Amulets (Amulet) + Helmets (Helmet) | Text=Amulet or Helmet
+Quiver | ItemClasses=Quivers (Quiver) | Text=Quiver
+BeltBootsGlovesHelmetJewellery | ItemClasses=Belts (Belt) + Boots + Gloves + Helmets (Helmet) + Amulets (Amulet) + Rings (Ring) | Text=Belt, Boots, Gloves, Helmet or Jewellery
+FocusSceptreWandRingAmulet | ItemClasses=Foci (Focus) + Sceptres (Sceptre) + Wands (Wand) + Rings (Ring) + Amulets (Amulet) | Text=Focus, Sceptre, Wand or Jewellery
+Sceptre | ItemClasses=Sceptres (Sceptre) | Text=Sceptre
+Ring | ItemClasses=Rings (Ring) | Text=Ring
+Gloves | ItemClasses=Gloves | Text=Gloves
+Shield | ItemClasses=Tower Shields (TowerShield) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) | Text=Shield
+Focus | ItemClasses=Foci (Focus) | Text=Focus
+Wand | ItemClasses=Wands (Wand) | Text=Wand
+ShieldFocus | ItemClasses=Tower Shields (TowerShield) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) + Foci (Focus) | Text=Shield or Focus
+StaffWandNoFocus | ItemClasses=Staves (Staff) + Wands (Wand) | Text=Staff or Wand
+AllWeapons | ItemClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Swords (Two Hand Sword) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Spears (Spear) + Bows (Bow) + Quarterstaves (Warstaff) + Daggers (Dagger) + Crossbows (Crossbow) + Flails (Flail) + Talismans (Talisman) + Sceptres (Sceptre) + Staves (Staff) + Wands (Wand) + Traps (TrapTool) | Text=Weapons
+Maces | ItemClasses=One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) | Text=Mace
+Quarterstaff | ItemClasses=Quarterstaves (Warstaff) | Text=Quarterstaff
+Spear | ItemClasses=Spears (Spear) | Text=Spear
+Crossbow | ItemClasses=Crossbows (Crossbow) | Text=Crossbow
+Talisman | ItemClasses=Talismans (Talisman) | Text=Talisman
+Bow | ItemClasses=Bows (Bow) | Text=Bow
+RangedMartialWeapon | ItemClasses=Bows (Bow) + Crossbows (Crossbow) + Traps (TrapTool) | Text=Ranged Weapon

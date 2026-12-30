@@ -1,0 +1,177 @@
+0 | InputBaseItem=Lesser Desert Rune | OutputBaseItem=Desert Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+1 | InputBaseItem=Desert Rune | OutputBaseItem=Greater Desert Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+2 | InputBaseItem=Lesser Glacial Rune | OutputBaseItem=Glacial Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+3 | InputBaseItem=Glacial Rune | OutputBaseItem=Greater Glacial Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+4 | InputBaseItem=Lesser Storm Rune | OutputBaseItem=Storm Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+5 | InputBaseItem=Storm Rune | OutputBaseItem=Greater Storm Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+6 | InputBaseItem=Lesser Iron Rune | OutputBaseItem=Iron Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+7 | InputBaseItem=Iron Rune | OutputBaseItem=Greater Iron Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+8 | InputBaseItem=Lesser Body Rune | OutputBaseItem=Body Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+9 | InputBaseItem=Body Rune | OutputBaseItem=Greater Body Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+107 | InputBaseItem=Lesser Mind Rune | OutputBaseItem=Mind Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+106 | InputBaseItem=Mind Rune | OutputBaseItem=Greater Mind Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+105 | InputBaseItem=Lesser Rebirth Rune | OutputBaseItem=Rebirth Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+104 | InputBaseItem=Rebirth Rune | OutputBaseItem=Greater Rebirth Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+103 | InputBaseItem=Lesser Inspiration Rune | OutputBaseItem=Inspiration Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+102 | InputBaseItem=Inspiration Rune | OutputBaseItem=Greater Inspiration Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+101 | InputBaseItem=Lesser Stone Rune | OutputBaseItem=Stone Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+100 | InputBaseItem=Stone Rune | OutputBaseItem=Greater Stone Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+99 | InputBaseItem=Lesser Vision Rune | OutputBaseItem=Vision Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+98 | InputBaseItem=Vision Rune | OutputBaseItem=Greater Vision Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+115 | InputBaseItem=Lesser Robust Rune | OutputBaseItem=Robust Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+114 | InputBaseItem=Robust Rune | OutputBaseItem=Greater Robust Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+112 | InputBaseItem=Lesser Adept Rune | OutputBaseItem=Adept Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+111 | InputBaseItem=Adept Rune | OutputBaseItem=Greater Adept Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+109 | InputBaseItem=Lesser Resolve Rune | OutputBaseItem=Resolve Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+108 | InputBaseItem=Resolve Rune | OutputBaseItem=Greater Resolve Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+96 | InputBaseItem=Lesser Tempered Rune | OutputBaseItem=Tempered Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+95 | InputBaseItem=Tempered Rune | OutputBaseItem=Greater Tempered Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+181 | InputBaseItem=Lesser Ward Rune | OutputBaseItem=Ward Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+180 | InputBaseItem=Ward Rune | OutputBaseItem=Greater Ward Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+179 | InputBaseItem=Lesser Charging Rune | OutputBaseItem=Charging Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+178 | InputBaseItem=Charging Rune | OutputBaseItem=Greater Charging Rune | ?3=311 | UpgradableInStashes=SOCKETABLE
+125 | InputBaseItem=Lesser Essence of the Body | OutputBaseItem=Essence of the Body | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+124 | InputBaseItem=Lesser Essence of the Mind | OutputBaseItem=Essence of the Mind | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+123 | InputBaseItem=Lesser Essence of Enhancement | OutputBaseItem=Essence of Enhancement | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+122 | InputBaseItem=Lesser Essence of Abrasion | OutputBaseItem=Essence of Abrasion | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+121 | InputBaseItem=Lesser Essence of Flames | OutputBaseItem=Essence of Flames | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+120 | InputBaseItem=Lesser Essence of Ice | OutputBaseItem=Essence of Ice | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+119 | InputBaseItem=Lesser Essence of Electricity | OutputBaseItem=Essence of Electricity | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+118 | InputBaseItem=Lesser Essence of Ruin | OutputBaseItem=Essence of Ruin | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+117 | InputBaseItem=Lesser Essence of Battle | OutputBaseItem=Essence of Battle | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+116 | InputBaseItem=Lesser Essence of Sorcery | OutputBaseItem=Essence of Sorcery | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+113 | InputBaseItem=Lesser Essence of Haste | OutputBaseItem=Essence of Haste | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+110 | InputBaseItem=Lesser Essence of the Infinite | OutputBaseItem=Essence of the Infinite | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+10 | InputBaseItem=Essence of the Body | OutputBaseItem=Greater Essence of the Body | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+11 | InputBaseItem=Essence of the Mind | OutputBaseItem=Greater Essence of the Mind | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+12 | InputBaseItem=Essence of Enhancement | OutputBaseItem=Greater Essence of Enhancement | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+13 | InputBaseItem=Essence of Abrasion | OutputBaseItem=Greater Essence of Abrasion | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+14 | InputBaseItem=Essence of Flames | OutputBaseItem=Greater Essence of Flames | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+15 | InputBaseItem=Essence of Ice | OutputBaseItem=Greater Essence of Ice | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+16 | InputBaseItem=Essence of Electricity | OutputBaseItem=Greater Essence of Electricity | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+17 | InputBaseItem=Essence of Ruin | OutputBaseItem=Greater Essence of Ruin | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+18 | InputBaseItem=Essence of Battle | OutputBaseItem=Greater Essence of Battle | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+19 | InputBaseItem=Essence of Sorcery | OutputBaseItem=Greater Essence of Sorcery | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+20 | InputBaseItem=Essence of Haste | OutputBaseItem=Greater Essence of Haste | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+21 | InputBaseItem=Essence of the Infinite | OutputBaseItem=Greater Essence of the Infinite | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+22 | InputBaseItem=Greater Essence of the Body | ?3=311
+23 | InputBaseItem=Greater Essence of the Mind | ?3=311
+24 | InputBaseItem=Greater Essence of Enhancement | ?3=311
+25 | InputBaseItem=Greater Essence of Abrasion | ?3=311
+26 | InputBaseItem=Greater Essence of Flames | ?3=311
+27 | InputBaseItem=Greater Essence of Ice | ?3=311
+28 | InputBaseItem=Greater Essence of Electricity | ?3=311
+29 | InputBaseItem=Greater Essence of Ruin | ?3=311
+30 | InputBaseItem=Greater Essence of Battle | ?3=311
+31 | InputBaseItem=Greater Essence of Sorcery | ?3=311
+32 | InputBaseItem=Greater Essence of Haste | ?3=311
+33 | InputBaseItem=Greater Essence of the Infinite | ?3=311
+137 | InputBaseItem=Perfect Essence of the Body | ?3=311
+136 | InputBaseItem=Perfect Essence of the Mind | ?3=311
+135 | InputBaseItem=Perfect Essence of Enhancement | ?3=311
+134 | InputBaseItem=Perfect Essence of Abrasion | ?3=311
+133 | InputBaseItem=Perfect Essence of Flames | ?3=311
+132 | InputBaseItem=Perfect Essence of Ice | ?3=311
+131 | InputBaseItem=Perfect Essence of Electricity | ?3=311
+130 | InputBaseItem=Perfect Essence of Ruin | ?3=311
+129 | InputBaseItem=Perfect Essence of Battle | ?3=311
+128 | InputBaseItem=Perfect Essence of Sorcery | ?3=311
+127 | InputBaseItem=Perfect Essence of Haste | ?3=311
+126 | InputBaseItem=Perfect Essence of the Infinite | ?3=311
+141 | InputBaseItem=Lesser Essence of Seeking | OutputBaseItem=Essence of Seeking | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+140 | InputBaseItem=Essence of Seeking | OutputBaseItem=Greater Essence of Seeking | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+139 | InputBaseItem=Greater Essence of Seeking | ?3=311
+138 | InputBaseItem=Perfect Essence of Seeking | ?3=311
+161 | InputBaseItem=Lesser Essence of Insulation | OutputBaseItem=Essence of Insulation | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+160 | InputBaseItem=Essence of Insulation | OutputBaseItem=Greater Essence of Insulation | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+159 | InputBaseItem=Greater Essence of Insulation | ?3=311
+158 | InputBaseItem=Perfect Essence of Insulation | ?3=311
+157 | InputBaseItem=Lesser Essence of Thawing | OutputBaseItem=Essence of Thawing | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+156 | InputBaseItem=Essence of Thawing | OutputBaseItem=Greater Essence of Thawing | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+155 | InputBaseItem=Greater Essence of Thawing | ?3=311
+154 | InputBaseItem=Perfect Essence of Thawing | ?3=311
+153 | InputBaseItem=Lesser Essence of Grounding | OutputBaseItem=Essence of Grounding | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+152 | InputBaseItem=Essence of Grounding | OutputBaseItem=Greater Essence of Grounding | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+151 | InputBaseItem=Greater Essence of Grounding | ?3=311
+150 | InputBaseItem=Perfect Essence of Grounding | ?3=311
+149 | InputBaseItem=Lesser Essence of Alacrity | OutputBaseItem=Essence of Alacrity | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+148 | InputBaseItem=Essence of Alacrity | OutputBaseItem=Greater Essence of Alacrity | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+147 | InputBaseItem=Greater Essence of Alacrity | ?3=311
+146 | InputBaseItem=Perfect Essence of Alacrity | ?3=311
+145 | InputBaseItem=Lesser Essence of Opulence | OutputBaseItem=Essence of Opulence | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+144 | InputBaseItem=Essence of Opulence | OutputBaseItem=Greater Essence of Opulence | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+143 | InputBaseItem=Greater Essence of Opulence | ?3=311
+142 | InputBaseItem=Perfect Essence of Opulence | ?3=311
+165 | InputBaseItem=Lesser Essence of Command | OutputBaseItem=Essence of Command | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+164 | InputBaseItem=Essence of Command | OutputBaseItem=Greater Essence of Command | ?3=311 | UpgradableInStashes=ESSENCE + PC_BANG_ESSENCE
+163 | InputBaseItem=Greater Essence of Command | ?3=311
+162 | InputBaseItem=Perfect Essence of Command | ?3=311
+188 | InputBaseItem=Soul Core of Vizoma | ?3=311
+34 | InputBaseItem=Soul Core of Tacati | ?3=311
+35 | InputBaseItem=Soul Core of Opiloti | ?3=311
+36 | InputBaseItem=Soul Core of Jiquani | ?3=311
+37 | InputBaseItem=Soul Core of Zalatl | ?3=311
+38 | InputBaseItem=Soul Core of Citaqualotl | ?3=311
+39 | InputBaseItem=Soul Core of Puhuarte | ?3=311
+40 | InputBaseItem=Soul Core of Tzamoto | ?3=311
+41 | InputBaseItem=Soul Core of Xopec | ?3=311
+42 | InputBaseItem=Soul Core of Azcapa | ?3=311
+43 | InputBaseItem=Soul Core of Topotante | ?3=311
+44 | InputBaseItem=Soul Core of Quipolatl | ?3=311
+45 | InputBaseItem=Soul Core of Ticaba | ?3=311
+83 | InputBaseItem=Soul Core of Atmohua | ?3=311
+82 | InputBaseItem=Soul Core of Cholotl | ?3=311
+81 | InputBaseItem=Soul Core of Zantipi | ?3=311
+46 | InputBaseItem=Flesh Catalyst | ?3=311
+47 | InputBaseItem=Neural Catalyst | ?3=311
+48 | InputBaseItem=Carapace Catalyst | ?3=311
+49 | InputBaseItem=Uul-Netol's Catalyst | ?3=311
+50 | InputBaseItem=Xoph's Catalyst | ?3=311
+51 | InputBaseItem=Tul's Catalyst | ?3=311
+52 | InputBaseItem=Esh's Catalyst | ?3=311
+53 | InputBaseItem=Chayula's Catalyst | ?3=311
+54 | InputBaseItem=Reaver Catalyst | ?3=311
+55 | InputBaseItem=Sibilant Catalyst | ?3=311
+56 | InputBaseItem=Skittering Catalyst | ?3=311
+57 | InputBaseItem=Adaptive Catalyst | ?3=311
+186 | InputBaseItem=Necrotic Catalyst | ?3=311
+58 | InputBaseItem=Diluted Liquid Ire | OutputBaseItem=Diluted Liquid Guilt | ?3=311
+59 | InputBaseItem=Diluted Liquid Guilt | OutputBaseItem=Diluted Liquid Greed | ?3=311
+60 | InputBaseItem=Diluted Liquid Greed | OutputBaseItem=Liquid Paranoia | ?3=311
+61 | InputBaseItem=Liquid Paranoia | OutputBaseItem=Liquid Envy | ?3=311
+62 | InputBaseItem=Liquid Envy | OutputBaseItem=Liquid Disgust | ?3=311
+63 | InputBaseItem=Liquid Disgust | OutputBaseItem=Liquid Despair | ?3=311
+64 | InputBaseItem=Liquid Despair | OutputBaseItem=Concentrated Liquid Fear | ?3=311
+65 | InputBaseItem=Concentrated Liquid Fear | OutputBaseItem=Concentrated Liquid Suffering | ?3=311
+66 | InputBaseItem=Concentrated Liquid Suffering | OutputBaseItem=Concentrated Liquid Isolation | ?3=311
+67 | InputBaseItem=Waystone (Tier 1) | OutputBaseItem=Waystone (Tier 2) | ?3=311
+68 | InputBaseItem=Waystone (Tier 2) | OutputBaseItem=Waystone (Tier 3) | ?3=311
+69 | InputBaseItem=Waystone (Tier 3) | OutputBaseItem=Waystone (Tier 4) | ?3=311
+70 | InputBaseItem=Waystone (Tier 4) | OutputBaseItem=Waystone (Tier 5) | ?3=311
+71 | InputBaseItem=Waystone (Tier 5) | OutputBaseItem=Waystone (Tier 6) | ?3=311
+72 | InputBaseItem=Waystone (Tier 6) | OutputBaseItem=Waystone (Tier 7) | ?3=311
+73 | InputBaseItem=Waystone (Tier 7) | OutputBaseItem=Waystone (Tier 8) | ?3=311
+74 | InputBaseItem=Waystone (Tier 8) | OutputBaseItem=Waystone (Tier 9) | ?3=311
+75 | InputBaseItem=Waystone (Tier 9) | OutputBaseItem=Waystone (Tier 10) | ?3=311
+76 | InputBaseItem=Waystone (Tier 10) | OutputBaseItem=Waystone (Tier 11) | ?3=311
+77 | InputBaseItem=Waystone (Tier 11) | OutputBaseItem=Waystone (Tier 12) | ?3=311
+78 | InputBaseItem=Waystone (Tier 12) | OutputBaseItem=Waystone (Tier 13) | ?3=311
+79 | InputBaseItem=Waystone (Tier 13) | OutputBaseItem=Waystone (Tier 14) | ?3=311
+80 | InputBaseItem=Waystone (Tier 14) | OutputBaseItem=Waystone (Tier 15) | ?3=311
+166 | InputBaseItem=Refined Flesh Catalyst | ?3=311
+167 | InputBaseItem=Refined Neural Catalyst | ?3=311
+168 | InputBaseItem=Refined Carapace Catalyst | ?3=311
+169 | InputBaseItem=Refined Uul-Netol's Catalyst | ?3=311
+170 | InputBaseItem=Refined Xoph's Catalyst | ?3=311
+171 | InputBaseItem=Refined Tul's Catalyst | ?3=311
+172 | InputBaseItem=Refined Esh's Catalyst | ?3=311
+173 | InputBaseItem=Refined Chayula's Catalyst | ?3=311
+174 | InputBaseItem=Refined Reaver Catalyst | ?3=311
+175 | InputBaseItem=Refined Sibilant Catalyst | ?3=311
+176 | InputBaseItem=Refined Skittering Catalyst | ?3=311
+177 | InputBaseItem=Refined Adaptive Catalyst | ?3=311
+187 | InputBaseItem=Refined Necrotic Catalyst | ?3=311
+182 | InputBaseItem=Lavish Wombgift | ?3=311
+183 | InputBaseItem=Ornate Wombgift | ?3=311
+184 | InputBaseItem=Banded Wombgift | ?3=311
+185 | InputBaseItem=Signet Wombgift | ?3=311

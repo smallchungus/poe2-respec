@@ -1,0 +1,25 @@
+FourCharm1 | ?1=2684 | BuffTemplate=WildwoodEmpowermentThawing
+FourCharm2 | ?1=2685 | BuffTemplate=WildwoodEmpowermentStaunching
+FourCharm3 | ?1=2686 | BuffTemplate=WildwoodEmpowermentAntidote
+FourCharm4 | ?1=2687 | BuffTemplate=WildwoodEmpowermentDousing
+FourCharm5 | ?1=2688 | BuffTemplate=WildwoodEmpowermentGrounding
+FourCharm6 | ?1=2689 | BuffTemplate=WildwoodEmpowermentStone
+FourCharm7 | ?1=2690 | BuffTemplate=WildwoodEmpowermentSilver
+FourCharm8 | ?1=2691 | BuffTemplate=WildwoodEmpowermentRuby
+FourCharm9 | ?1=2692 | BuffTemplate=WildwoodEmpowermentSapphire
+FourCharm10 | ?1=2693 | BuffTemplate=WildwoodEmpowermentTopaz
+FourCharm11 | ?1=2694 | BuffTemplate=WildwoodEmpowermentAmethyst
+FourCharm12 | ?1=2695 | BuffTemplate=WildwoodEmpowermentGolden
+FourCharm13 | ?1=2696 | BuffTemplate=WildwoodEmpowermentCleansing
+FourUniqueCharm1 | ?1=2684 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentNascentHope
+FourUniqueCharm2 | ?1=2685 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentSanguisHeroum
+FourUniqueCharm3 | ?1=2686 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentArakaalisGift
+FourUniqueCharm4 | ?1=2687 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentBeirasAnguish
+FourUniqueCharm5 | ?1=2688 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentTheBlackCat
+FourUniqueCharm6 | ?1=2689 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentForUtopia
+FourUniqueCharm7 | ?1=2690 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentFallOfTheAxe
+FourUniqueCharm8 | ?1=2691 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentNgamahusChosen
+FourUniqueCharm9 | ?1=2692 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentBreathOfTheMountains
+FourUniqueCharm10 | ?1=2693 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentValakosRoar
+FourUniqueCharm11 | ?1=2694 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentForsakenBangle
+FourUniqueSpirit1 | ?1=2695 | Word=UNIQUE_ITEM | BuffTemplate=WildwoodEmpowermentRiteOfPassage

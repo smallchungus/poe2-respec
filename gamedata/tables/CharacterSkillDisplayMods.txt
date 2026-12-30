@@ -1,0 +1,7 @@
+SpearImplicitDisplaySpearThrow1 | Mod=SpearImplicitDisplaySpearThrow1 | SkillGem=Spear Throw
+ShieldImplicitDisplayRaiseShield1 | Mod=ShieldImplicitDisplayRaiseShield1 | SkillGem=Raise Shield
+BucklerImplicitDisplayParry1 | Mod=BucklerImplicitDisplayParry1 | SkillGem=Parry
+SwordImplicitDisplayOffHandParry1 | Mod=SwordImplicitDisplayOffHandParry1 | SkillGem=Parry | OffHandOnly=yes
+SwordImplicitGrantsTwoHandParry1 | Mod=SwordImplicitGrantsTwoHandParry1 | SkillGem=Parry
+DaggerImplicitGrantsOffHandParry1 | Mod=DaggerImplicitGrantsOffHandParry1 | SkillGem=Parry | OffHandOnly=yes
+TrapImplicitDisplayShrapnelTrap1 | Mod=TrapImplicitDisplayShrapnelTrap1 | SkillGem=Shrapnel Trap

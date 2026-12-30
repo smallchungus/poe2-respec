@@ -1,0 +1,4 @@
+HeavyStun | BuffCustomConsumption=heavy_stun
+Freeze | BuffCustomConsumption=freeze
+Electrocute | BuffCustomConsumption=electrocute
+Pin | BuffCustomConsumption=pin

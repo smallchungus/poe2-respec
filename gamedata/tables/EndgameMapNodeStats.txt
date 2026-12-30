@@ -1,0 +1,8 @@
+jank_custom_bits_are_map_endgame_fog_depth_and_fog_bank_id | Stat=jank_custom_bits_are_map_endgame_fog_depth_and_fog_bank_id | Mods=MapDeliriumFogBank | MapVisualIdentity=Delirium | Name=MapDeliriumFogBankName | Description=MapDeliriumFogBankDescription
+map_delirium_has_giga_mirror | Stat=map_delirium_has_giga_mirror | MiscAnimated=DeliriumAtlasMirrorAttachment | Mods=MapDeliriumGigaMirror | MapVisualIdentity=DeliriumGigaMirror | Name=MapDeliriumGigaMirrorName | Description=MapDeliriumGigaMirrorDescription | ?8=yes
+map_is_rite_of_the_nameless | Stat=map_is_rite_of_the_nameless | MiscAnimated=RiteOfTheNamelessAtlasAttachment | MapVisualIdentity=Ritual | Name=MapRiteOfTheNamelessName | Description=MapRiteOfTheNamelessDescription
+map_atlas_override_map_type | Stat=map_atlas_override_map_type | Mods=MapAtlasOverrideMapType | ?8=yes
+map_atlas_reveal_fog_radius | Stat=map_atlas_reveal_fog_radius | Mods=MapAtlasRevealFog | ?8=yes
+map_failed_simulacrum_fog_bank_id | Stat=map_failed_simulacrum_fog_bank_id | Mods=MapFailedSimulacrum | MapVisualIdentity=Simulacrum | Name=MapFailedSimulacrumName | Description=MapFailedSimulacrumDescription
+dummy_stat_display_nothing | Stat=dummy_stat_display_nothing | Mods=MapPlayerHideoutOrigin | ?8=yes
+dummy_stat_zarokhs_gift_jewel_slot | Stat=dummy_stat_zarokhs_gift_jewel_slot | Mods=MapPlayerHideoutMod | ?8=yes

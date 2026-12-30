@@ -1,0 +1,3 @@
+Small | Size=Small | Description=Small | Ratio=1.5
+Medium | Size=Medium | Description=Medium | Ratio=2
+Large | Size=Large | Description=Large | Ratio=4

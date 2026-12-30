@@ -1,0 +1,3 @@
+Kalandra | ?1=1
+Invisible | ?11=yes
+Sentinel | ?11=yes

@@ -1,0 +1,181 @@
+cast_on_damage_taken_% | Stat=cast_on_damage_taken_% | ?1=yes
+cast_on_any_damage_taken_% | Stat=cast_on_any_damage_taken_% | ?1=yes
+cast_on_death_% | Stat=cast_on_death_% | ?1=yes
+chance_to_cast_on_kill_% | Stat=chance_to_cast_on_kill_% | ?1=yes
+cast_on_stunned_% | Stat=cast_on_stunned_% | ?1=yes
+cast_spell_on_linked_attack_crit | Stat=cast_spell_on_linked_attack_crit | ?1=yes
+cast_linked_spells_on_attack_hit_% | Stat=cast_linked_spells_on_attack_hit_% | ?1=yes
+cast_spell_on_linked_melee_kill | Stat=cast_spell_on_linked_melee_kill | ?1=yes
+cast_on_crit_% | Stat=cast_on_crit_% | ?1=yes
+unique_spells_triggered_on_shocked_kill | Stat=unique_spells_triggered_on_shocked_kill | ?1=yes
+unique_mjolner_lightning_spells_triggered | Stat=unique_mjolner_lightning_spells_triggered | ?1=yes
+curse_triggered_by_hextouch | Stat=curse_triggered_by_hextouch | ?2=yes
+melee_counterattack_trigger_on_block_% | Stat=melee_counterattack_trigger_on_block_% | ?3=yes
+unique_bow_minion_spells_triggered | Stat=unique_bow_minion_spells_triggered | ?1=yes
+attack_trigger_when_critically_hit_% | Stat=attack_trigger_when_critically_hit_% | ?3=yes
+cast_when_critically_hit_% | Stat=cast_when_critically_hit_% | ?1=yes
+attack_trigger_on_hit_% | Stat=attack_trigger_on_hit_% | ?3=yes
+cast_on_hit_% | Stat=cast_on_hit_% | ?1=yes
+trigger_on_hit_against_rare_or_unique_if_no_marked_enemy | Stat=trigger_on_hit_against_rare_or_unique_if_no_marked_enemy | ?1=yes
+attack_trigger_on_kill_% | Stat=attack_trigger_on_kill_% | ?3=yes
+attack_trigger_on_hitting_bleeding_enemy_% | Stat=attack_trigger_on_hitting_bleeding_enemy_% | ?3=yes
+chance_to_counter_strike_when_hit_% | Stat=chance_to_counter_strike_when_hit_% | ?3=yes
+melee_counterattack_trigger_on_hit_% | Stat=melee_counterattack_trigger_on_hit_% | ?3=yes
+chance_to_cast_on_rampage_tier_% | Stat=chance_to_cast_on_rampage_tier_% | ?1=yes
+support_cast_on_mana_spent | Stat=support_cast_on_mana_spent | ?1=yes
+chance_to_cast_on_owned_kill_% | Stat=chance_to_cast_on_owned_kill_% | ?1=yes
+attack_trigger_on_melee_hit_% | Stat=attack_trigger_on_melee_hit_% | ?3=yes
+attack_trigger_on_melee_hit_with_atleast_150_strength_% | Stat=attack_trigger_on_melee_hit_with_atleast_150_strength_% | ?3=yes
+unique_cospris_malice_cold_spells_triggered | Stat=unique_cospris_malice_cold_spells_triggered | ?1=yes
+monster_cast_spell_%_on_attack_hit | Stat=monster_cast_spell_%_on_attack_hit | ?1=yes
+cast_on_gain_skill | Stat=cast_on_gain_skill | ?1=yes
+cast_spell_while_linked_skill_channelling | Stat=cast_spell_while_linked_skill_channelling | ?1=yes
+cast_on_cyclone_contact_% | Stat=cast_on_cyclone_contact_% | ?1=yes
+cast_when_hit_% | Stat=cast_when_hit_% | ?1=yes
+chance_to_cast_on_kill_%_target_self | Stat=chance_to_cast_on_kill_%_target_self | ?1=yes
+avarius_cast_on_charge_contact | Stat=avarius_cast_on_charge_contact | ?1=yes
+skill_has_trigger_from_unique_item | Stat=skill_has_trigger_from_unique_item | ?4=yes
+cast_when_cast_curse_% | Stat=cast_when_cast_curse_% | ?1=yes
+cast_on_skill_use_% | Stat=cast_on_skill_use_% | ?1=yes
+cast_on_attack_use_% | Stat=cast_on_attack_use_% | ?1=yes
+trigger_on_skill_use_%_if_you_have_a_spirit_charge | Stat=trigger_on_skill_use_%_if_you_have_a_spirit_charge | ?1=yes
+trigger_on_skill_use_from_chest_% | Stat=trigger_on_skill_use_from_chest_% | ?1=yes
+trigger_on_skill_use_%_if_you_have_a_void_arrow | Stat=trigger_on_skill_use_%_if_you_have_a_void_arrow | ?3=yes
+cast_on_gain_avians_flight_or_avians_might_% | Stat=cast_on_gain_avians_flight_or_avians_might_% | ?1=yes
+cast_on_lose_cats_stealth | Stat=cast_on_lose_cats_stealth
+chance_to_trigger_on_animate_guardian_kill_% | Stat=chance_to_trigger_on_animate_guardian_kill_% | ?1=yes
+chance_to_trigger_on_animate_weapon_kill_% | Stat=chance_to_trigger_on_animate_weapon_kill_% | ?1=yes
+cast_on_hit_if_cursed_% | Stat=cast_on_hit_if_cursed_% | ?1=yes
+trigger_after_spending_200_mana_%_chance | Stat=trigger_after_spending_200_mana_%_chance | ?1=yes
+triggered_by_item_buff | Stat=triggered_by_item_buff | ?1=yes
+skill_triggered_when_you_focus_chance_% | Stat=skill_triggered_when_you_focus_chance_% | ?1=yes
+apply_linked_curses_with_dark_ritual | Stat=apply_linked_curses_with_dark_ritual | ?2=yes
+chance_to_cast_when_your_trap_is_triggered_% | Stat=chance_to_cast_when_your_trap_is_triggered_% | ?1=yes
+trigger_on_bow_attack_% | Stat=trigger_on_bow_attack_% | ?3=yes
+triggered_by_shockwave_support | Stat=triggered_by_shockwave_support | ?3=yes
+skill_triggered_by_snipe | Stat=skill_triggered_by_snipe | ?3=yes
+triggered_by_brand_support | Stat=triggered_by_brand_support | ?1=yes
+cast_on_melee_hit_if_cursed_% | Stat=cast_on_melee_hit_if_cursed_% | ?1=yes
+triggered_by_infernal_cry | Stat=triggered_by_infernal_cry
+triggered_by_spiritual_cry | Stat=triggered_by_spiritual_cry
+trigger_on_slam_%_chance | Stat=trigger_on_slam_%_chance
+trigger_on_block_%_chance | Stat=trigger_on_block_%_chance | ?1=yes
+triggered_by_divine_cry | Stat=triggered_by_divine_cry | ?1=yes
+unique_curse_enemies_with_socketed_curse_on_hit_%_chance | Stat=unique_curse_enemies_with_socketed_curse_on_hit_%_chance | ?2=yes
+trigger_on_trigger_link_target_hit | Stat=trigger_on_trigger_link_target_hit | ?1=yes
+trigger_on_attack_hit_against_rare_or_unique | Stat=trigger_on_attack_hit_against_rare_or_unique | ?1=yes
+triggered_by_manaforged_arrows_support_%_chance | Stat=triggered_by_manaforged_arrows_support_%_chance
+triggered_prismatic_burst | Stat=triggered_prismatic_burst
+trigger_on_deal_knockback_%_chance | Stat=trigger_on_deal_knockback_%_chance | ?1=yes
+triggered_by_meta_minion | Stat=triggered_by_meta_minion
+skill_triggered_by_bear_warcry | Stat=skill_triggered_by_bear_warcry
+triggered_by_generic_ongoing_trigger | Stat=triggered_by_generic_ongoing_trigger
+triggered_by_charged_staff | Stat=triggered_by_charged_staff
+plague_burst_triggered_by_bursting_plague_death | Stat=plague_burst_triggered_by_bursting_plague_death
+triggered_by_supported_spell_consuming_ignite_freeze_shock_on_hit | Stat=triggered_by_supported_spell_consuming_ignite_freeze_shock_on_hit
+triggered_by_fiery_death_support_% | Stat=triggered_by_fiery_death_support_%
+triggered_by_staggering_palm_on_hit_with_other_skill | Stat=triggered_by_staggering_palm_on_hit_with_other_skill
+trigger_on_stunned_while_performing_supported_skill | Stat=trigger_on_stunned_while_performing_supported_skill
+chance_to_trigger_wind_dancer_on_taken_hit_% | Stat=chance_to_trigger_wind_dancer_on_taken_hit_%
+curse_supported_by_blasphemy | Stat=curse_supported_by_blasphemy | ?2=yes
+skill_triggered_by_cultural_banner_ezomyte | Stat=skill_triggered_by_cultural_banner_ezomyte | ?2=yes
+trigger_on_armour_break_%_chance | Stat=trigger_on_armour_break_%_chance
+trigger_on_X_units_travelled | Stat=trigger_on_X_units_travelled
+triggered_by_soulbreaker_support_% | Stat=triggered_by_soulbreaker_support_%
+triggered_by_hand_of_chayula | Stat=triggered_by_hand_of_chayula
+triggered_by_cross_slash | Stat=triggered_by_cross_slash
+triggered_by_freezing_word_bomb | Stat=triggered_by_freezing_word_bomb
+triggered_by_frozen_locus_destroy | Stat=triggered_by_frozen_locus_destroy
+triggered_by_burning_runes_support_% | Stat=triggered_by_burning_runes_support_%
+triggered_by_unique_weapon_main_hand_hit_% | Stat=triggered_by_unique_weapon_main_hand_hit_%
+triggered_by_unique_weapon_off_hand_hit_% | Stat=triggered_by_unique_weapon_off_hand_hit_%
+is_triggered_elemental_storm | Stat=is_triggered_elemental_storm
+chance_to_be_trigger_elemental_expression_% | Stat=chance_to_be_trigger_elemental_expression_%
+triggered_on_spell_cast_% | Stat=triggered_on_spell_cast_%
+triggered_on_killing_shocked_enemy_%_with_enemy_location_as_origin | Stat=triggered_on_killing_shocked_enemy_%_with_enemy_location_as_origin
+triggered_by_bone_shrapnel_support_% | Stat=triggered_by_bone_shrapnel_support_%
+chance_to_be_triggered_by_amazon_infusion_% | Stat=chance_to_be_triggered_by_amazon_infusion_%
+chance_to_be_triggered_by_chaos_spear_% | Stat=chance_to_be_triggered_by_chaos_spear_%
+triggered_on_critical_strike_% | Stat=triggered_on_critical_strike_%
+imbue_weapon_combust_trigger_chance_% | Stat=imbue_weapon_combust_trigger_chance_% | ?3=yes
+chance_to_trigger_titanic_arrow_on_impact | Stat=chance_to_trigger_titanic_arrow_on_impact
+stomping_ground_trigger_on_footstep_%_chance | Stat=stomping_ground_trigger_on_footstep_%_chance
+chance_to_trigger_volcanic_eruption | Stat=chance_to_trigger_volcanic_eruption
+triggered_by_spiked_gauntlets_support_% | Stat=triggered_by_spiked_gauntlets_support_%
+spell_has_trigger_from_crafted_item_mod | Stat=spell_has_trigger_from_crafted_item_mod | ?1=yes | ?4=yes
+trigger_toad_spawn_chance_% | Stat=trigger_toad_spawn_chance_%
+chance_to_trigger_hunters_mark_explosion_% | Stat=chance_to_trigger_hunters_mark_explosion_%
+chance_to_be_triggered_by_reload_infusion_% | Stat=chance_to_be_triggered_by_reload_infusion_%
+trigger_on_reaching_maximum_rage_in_presence_of_unique | Stat=trigger_on_reaching_maximum_rage_in_presence_of_unique
+trigger_ballistic_ice_chunk_on_hit_frozen_target | Stat=trigger_ballistic_ice_chunk_on_hit_frozen_target
+chance_to_trigger_haemocrystals_% | Stat=chance_to_trigger_haemocrystals_%
+ancestral_cry_projectile_triggered_by_empowered_skill_on_hit | Stat=ancestral_cry_projectile_triggered_by_empowered_skill_on_hit
+triggered_by_flame_pillar_support_% | Stat=triggered_by_flame_pillar_support_%
+triggered_on_death_% | Stat=triggered_on_death_%
+triggered_by_lingering_mirage | Stat=triggered_by_lingering_mirage
+triggered_by_lingering_illusion | Stat=triggered_by_lingering_illusion
+triggered_by_void_illusion | Stat=triggered_by_void_illusion
+triggered_by_shadow_illusion | Stat=triggered_by_shadow_illusion
+triggered_by_void_illusion_death | Stat=triggered_by_void_illusion_death
+triggered_by_shadow_illusion_death | Stat=triggered_by_shadow_illusion_death
+triggered_by_shadow_illusion_when_hit_while_sprinting | Stat=triggered_by_shadow_illusion_when_hit_while_sprinting
+mark_supported_by_deadeye_meta_gem | Stat=mark_supported_by_deadeye_meta_gem
+skill_triggered_manually_by_other_skill | Stat=skill_triggered_manually_by_other_skill
+triggered_by_lich_consuming_power | Stat=triggered_by_lich_consuming_power
+triggered_by_flame_pillar_unique_% | Stat=triggered_by_flame_pillar_unique_%
+skill_triggered_on_hit_while_have_vivid_stag_wisps | Stat=skill_triggered_on_hit_while_have_vivid_stag_wisps
+triggered_by_support_fan_the_flames_% | Stat=triggered_by_support_fan_the_flames_%
+triggered_by_unleash_the_elements | Stat=triggered_by_unleash_the_elements
+chance_to_trigger_shocked_ground_on_mark_activated_% | Stat=chance_to_trigger_shocked_ground_on_mark_activated_%
+triggered_by_support_electrocute_lineage_% | Stat=triggered_by_support_electrocute_lineage_%
+triggered_by_curse_zones_are_hazards_% | Stat=triggered_by_curse_zones_are_hazards_%
+dangerous_resolve_explosion_on_receive_hit_chance_% | Stat=dangerous_resolve_explosion_on_receive_hit_chance_%
+skill_triggered_by_support_which_grants_it | Stat=skill_triggered_by_support_which_grants_it
+triggered_by_escape_shot_% | Stat=triggered_by_escape_shot_%
+secondary_skill_triggered_by_primary_skill_of_gem | Stat=secondary_skill_triggered_by_primary_skill_of_gem
+triggered_by_walking_calamity | Stat=triggered_by_walking_calamity
+monster_skill_triggered_by_geal | Stat=monster_skill_triggered_by_geal
+skill_triggered_when_summoning_totem | Stat=skill_triggered_when_summoning_totem
+skill_triggered_by_owl_feathers | Stat=skill_triggered_by_owl_feathers
+skill_triggered_from_minion_death_location_with_context_life_and_size | Stat=skill_triggered_from_minion_death_location_with_context_life_and_size
+triggered_by_chaos_frog_explosion_chance_% | Stat=triggered_by_chaos_frog_explosion_chance_% | ?1=yes
+chance_to_trigger_carried_spectral_bell_shockwave_on_crit_% | Stat=chance_to_trigger_carried_spectral_bell_shockwave_on_crit_% | ?3=yes
+triggered_by_support_rune_forged_blades_% | Stat=triggered_by_support_rune_forged_blades_% | ?3=yes
+triggered_by_frozen_spite_support_% | Stat=triggered_by_frozen_spite_support_%
+triggered_by_fist_of_kalguur_support_% | Stat=triggered_by_fist_of_kalguur_support_% | ?3=yes
+triggered_rain_of_blades_% | Stat=triggered_rain_of_blades_%
+trigger_on_heavy_stun_% | Stat=trigger_on_heavy_stun_%
+triggered_by_lightless_eye | Stat=triggered_by_lightless_eye
+trigger_geyser_chance_% | Stat=trigger_geyser_chance_%
+trigger_anchor_drop_% | Stat=trigger_anchor_drop_%
+trigger_frostfire_% | Stat=trigger_frostfire_%
+chance_to_trigger_arctic_tomb_on_taken_hit_% | Stat=chance_to_trigger_arctic_tomb_on_taken_hit_%
+triggered_by_shattered_moon_unique_wand | Stat=triggered_by_shattered_moon_unique_wand | ?1=yes
+support_mana_flare_%_of_current_mana_consumed | Stat=support_mana_flare_%_of_current_mana_consumed
+skill_is_triggered_by_trap | Stat=skill_is_triggered_by_trap | ?3=yes
+skill_is_triggered_after_trap_from_same_weapon_set | Stat=skill_is_triggered_after_trap_from_same_weapon_set | ?3=yes
+skill_is_triggered_before_trap_from_same_weapon_set | Stat=skill_is_triggered_before_trap_from_same_weapon_set | ?3=yes
+triggered_on_reaching_max_valour | Stat=triggered_on_reaching_max_valour
+triggered_by_reprieve_support_on_skill_use | Stat=triggered_by_reprieve_support_on_skill_use
+trigger_eternal_screams_on_applying_pin_chance_% | Stat=trigger_eternal_screams_on_applying_pin_chance_%
+trigger_eternal_mana_tempest_chance_% | Stat=trigger_eternal_mana_tempest_chance_%
+trigger_chargedflame_% | Stat=trigger_chargedflame_%
+triggered_by_ascendancy_create_shade_when_hit | Stat=triggered_by_ascendancy_create_shade_when_hit
+triggered_on_siege_of_time_use | Stat=triggered_on_siege_of_time_use | ?1=yes
+engulfed_in_darkness_triggered_on_hit_with_chaos_skill | Stat=engulfed_in_darkness_triggered_on_hit_with_chaos_skill
+skill_is_triggered_when_your_hazard_triggers | Stat=skill_is_triggered_when_your_hazard_triggers | ?3=yes
+triggered_by_fidelio_unique_mark_activation | Stat=triggered_by_fidelio_unique_mark_activation
+is_triggered_sand_disk_blood_ground | Stat=is_triggered_sand_disk_blood_ground
+charged_bolts_projectile_triggered_by_empowered_skill_on_hit | Stat=charged_bolts_projectile_triggered_by_empowered_skill_on_hit
+skill_into_the_shadows_triggered_when_hit | Stat=skill_into_the_shadows_triggered_when_hit
+weaponmaster_trigger_buried_blade_on_slam | Stat=weaponmaster_trigger_buried_blade_on_slam | ?3=yes
+triggered_on_using_life_flask | Stat=triggered_on_using_life_flask
+triggered_on_poison | Stat=triggered_on_poison
+triggered_elemental_discharge_on_consume_ignite | Stat=triggered_elemental_discharge_on_consume_ignite
+triggered_on_pin | Stat=triggered_on_pin
+trigger_on_hit_vs_frozen_enemy_% | Stat=trigger_on_hit_vs_frozen_enemy_%
+triggered_on_drench | Stat=triggered_on_drench
+triggered_moonbeam_on_hit_from_power_charge_spent | Stat=triggered_moonbeam_on_hit_from_power_charge_spent
+triggered_crater_on_slam_landing_from_endurance_charge_spent | Stat=triggered_crater_on_slam_landing_from_endurance_charge_spent
+triggered_buried_blade_on_hit_from_frenzy_charge_spent | Stat=triggered_buried_blade_on_hit_from_frenzy_charge_spent
+weaponmaster_trigger_sand_disk_on_heavy_stun_%_chance | Stat=weaponmaster_trigger_sand_disk_on_heavy_stun_%_chance

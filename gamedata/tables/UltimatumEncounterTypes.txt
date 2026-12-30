@@ -1,0 +1,7 @@
+Slay all Monsters (Slay) | Name=Slay all Monsters | ?2=yes | QuestFlag=UtlimatumMonstersSpawned | NPCText=TrialmasterG3_EncounterKillAllMonsters_Random | ?6=yes | ?7=600 | ?8=400
+Survive | Name=Survive | ?3=yes | QuestFlag=UltimatumEncounterSurvive | NPCText=TrialmasterG3_EncounterSurviveTimer_Random | ?6=yes | ?7=800
+Implant the Soul Cores (Collect) | Name=Implant the Soul Cores | ?3=yes | QuestFlag=UltimatumEncounterCollect | NPCText=TrialmasterG3_EncounterPowerMonument_Random | ?6=yes | ?7=600 | ?8=400
+Escort the Statue (Escort) | Name=Escort the Statue | ?3=yes | QuestFlag=UltimatumEncounterEscort | NPCText=TrialmasterG3_EncounterEscortStoneIdol_Random | ?6=yes | ?7=600 | ?8=400
+Sacrifice Monsters (Sacrifice) | Name=Sacrifice Monsters | ?3=yes | QuestFlag=UltimatumEncounterSacrifice | NPCText=TrialmasterG3_EncounterKillInCircles_Random | ?6=yes | ?7=600 | ?8=400
+Destroy the Idols (Destroy) | Name=Destroy the Idols | ?3=yes | QuestFlag=UltimatumEncounterDestroy | NPCText=TrialmasterG3_EncounterKillAllIdols_Random | ?6=yes | ?7=600 | ?8=400
+Slay the Boss (Boss) | Name=Slay the Boss | ?2=yes | QuestFlag=UltimatumBossSpawned | ?6=yes | ?7=600 | ?8=400

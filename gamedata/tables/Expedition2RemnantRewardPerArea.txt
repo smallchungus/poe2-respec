@@ -1,0 +1,25 @@
+The Grelwood (G1_4) | Area=The Grelwood (G1_4) | Reward=Lesser Ward Rune | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_4
+The Grim Tangle (G1_6) | Area=The Grim Tangle (G1_6) | Reward=Uncut Skill Gem (Level 3) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_6
+Mausoleum of the Praetor (G1_8) | Area=Mausoleum of the Praetor (G1_8) | Reward=Regal Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_8
+Tomb of the Consort (G1_9) | Area=Tomb of the Consort (G1_9) | Reward=Artificer's Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_9
+Hunting Grounds (G1_11) | Area=Hunting Grounds (G1_11) | Reward=Exalted Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_11
+Freythorn (G1_12) | Area=Freythorn (G1_12) | Reward=Uncut Support Gem (Level 1) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_12
+Ogham Village (G1_13_2) | Area=Ogham Village (G1_13_2) | Reward=Runic Alloy | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_13_2
+The Manor Ramparts (G1_14) | Area=The Manor Ramparts (G1_14) | Reward=Uncut Skill Gem (Level 5) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_14
+Ogham Manor (G1_15) | Area=Ogham Manor (G1_15) | Reward=Orb of Alchemy | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G1_15
+Vastiri Outskirts (G2_1) | Area=Vastiri Outskirts (G2_1) | Reward=Uncut Spirit Gem (Level 5) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G2_1
+The Halani Gates (G2_3) | Area=The Halani Gates (G2_3) | Reward=Gemcutter's Prism | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G2_3
+Mastodon Badlands (G2_5_1) | Area=Mastodon Badlands (G2_5_1) | Reward=Lesser Jeweller's Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G2_5_1
+The Titan Grotto (G2_7) | Area=The Titan Grotto (G2_7) | Reward=Uncut Support Gem (Level 2) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G2_7
+Mawdun Mine (G2_10_2) | Area=Mawdun Mine (G2_10_2) | Reward=Exalted Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G2_10_2
+The Matlan Waterways (G3_2_2) | Area=The Matlan Waterways (G3_2_2) | Reward=Uncut Spirit Gem (Level 10) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_2_2
+Jungle Ruins (G3_3) | Area=Jungle Ruins (G3_3) | Reward=Uncut Support Gem (Level 3) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_3
+The Venom Crypts (G3_4) | Area=The Venom Crypts (G3_4) | Reward=Uncut Skill Gem (Level 9) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_4
+Jiquani's Machinarium (G3_6_1) | Area=Jiquani's Machinarium (G3_6_1) | Reward=Artificer's Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_6_1
+The Drowned City (G3_8) | Area=The Drowned City (G3_8) | Reward=Medved's Crest of the Circle | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_8
+Temple of Kopec (G3_12) | Area=Temple of Kopec (G3_12) | Reward=Uncut Spirit Gem (Level 11) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_12
+Aggorat (G3_16) | Area=Aggorat (G3_16) | Reward=Uncut Skill Gem (Level 11) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G3_16
+Isle of Kin (G4_1_1) | Area=Isle of Kin (G4_1_1) | Reward=Gemcutter's Prism | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G4_1_1
+Kedge Bay (G4_2_1) | Area=Kedge Bay (G4_2_1) | Reward=Uncut Support Gem (Level 4) | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G4_2_1
+Eye of Hinekora (G4_4_1) | Area=Eye of Hinekora (G4_4_1) | Reward=Chaos Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G4_4_1
+Ngakanu (G4_11_1b) | Area=Ngakanu (G4_11_1b) | Reward=Greater Jeweller's Orb | RewardCount=1 | QuestFlag=LeagueSpecificRewardExpedition2G4_11_1b

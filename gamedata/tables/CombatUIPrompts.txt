@@ -1,0 +1,8 @@
+NoMana | Description=Out Of Mana | SoundEffect=MobileUI_Click2Down
+OnCooldown | Description=On Cooldown | SoundEffect=MobileUI_Click2Down
+NoFlaskCharges | Description=Out Of Flasks | SoundEffect=FourUseFlaskEmpty
+NoSpirit | Description=Insufficent Spirit | SoundEffect=MobileUI_Click2Down
+InventoryFull | Description=Inventory Full
+PortalNotAllowed | Description=You Cannot Create a Portal Here | SoundEffect=MobileUI_Click2Down
+NoLife | Description=Out Of Life | SoundEffect=MobileUI_Click2Down
+CoopObjectOnePlayerAtATime | Description=Object is already in use | SoundEffect=GenericFail

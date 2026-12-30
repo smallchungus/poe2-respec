@@ -1,0 +1,61 @@
+SuicideExplode | AnimationAlternate=SuicideExplode | ?3=yes | ?4=yes | ?6=yes | ?8=yes
+1 | MiscAnimated=DischargeFire | ?4=yes | ?6=yes | ?8=yes
+2 | MiscAnimated=InsectJuicyExplode | AnimationAlternate=InsectPartsExplode | ?4=yes | ?6=yes | ?8=yes
+3 | MiscAnimated=SuicideExplodeNoGibs | AnimationAlternate=SuicideExplodeGibs | ?4=yes | ?6=yes | ?8=yes
+4 | ?4=yes | ?6=yes | ?8=yes
+5 | MiscAnimated=SuicideExplodeNoGibs | ?4=yes | ?6=yes | ?8=yes
+6 | MiscAnimated=SuicideExplodeNoGibs | ?3=yes | ?4=yes | ?6=yes | ?8=yes
+7 | MiscAnimated=VolatileCoreExplode | ?6=yes | ?8=yes
+8 | MiscAnimated=IncursionChaosSuicideExplode | ?5=yes | ?6=yes | ?8=yes
+9 | MiscAnimated=DelveVolatileExplode | ?5=yes | ?6=yes | ?8=yes
+10 | MiscAnimated=BetrayalZombieExplode | ?5=yes | ?6=yes | ?8=yes
+11 | MiscAnimated=BetrayalUnholyRelicExplode | ?6=yes | ?8=yes
+12 | MiscAnimated=SynthesisGolemVolatileExplode | ?6=yes | ?8=yes
+13 | MiscAnimated=SuicideExplodeNoGibs | ?4=yes | ?6=yes | ?8=yes
+14 | MiscAnimated=SuicideExplodeNoGibsFire | ?4=yes | ?6=yes | ?8=yes
+15 | MiscAnimated=SuicideExplodeNoGibsCold | ?4=yes | ?6=yes | ?8=yes
+16 | MiscAnimated=SuicideExplodeNoGibsLightning | ?4=yes | ?6=yes | ?8=yes
+17 | MiscAnimated=LegionKaruiVolatileExplode | ?6=yes | ?8=yes
+18 | MiscAnimated=BlightSuicideExplosion | ?6=yes | ?7=-100 | ?8=yes
+19 | MiscAnimated=LivingBombExplosionFire | AnimationAlternate=SuicideExplode | ?3=yes | ?6=yes | ?8=yes
+20 | MiscAnimated=MonsterExplodeOnDeathLightning | ?6=yes | ?8=yes
+25 | MiscAnimated=AfflictionVolatileExplosion | ?5=yes | ?6=yes | ?8=yes
+26 | MiscAnimated=HarvestSpitterExplosion | ?6=yes | ?8=yes
+27 | MiscAnimated=HarvestOshabiCyanBloomExplosion | ?6=yes | ?8=yes
+28 | MiscAnimated=HeistRobotSkitterSuicideExplosion | ?6=yes | ?8=yes
+29 | MiscAnimated=HeistFreidrichMinionExplode | ?3=yes | ?5=yes | ?6=yes | ?8=yes
+30 | MiscAnimated=StrongboxExplosion | ?4=yes | ?6=yes | ?8=yes
+31 | MiscAnimated=DjinnVolatileSplat | ?5=yes | ?6=yes | ?8=yes
+32 | MiscAnimated=MavenOrbVolatileExplosion | ?6=yes | ?8=yes
+33 | MiscAnimated=MavenBrainVolatileExplode | ?5=yes | ?6=yes | ?8=yes
+34 | MiscAnimated=MavenBrainVolatileExplodeEnraged | ?5=yes | ?6=yes | ?8=yes
+35 | MiscAnimated=MavenBrainDecelerationExplode | ?5=yes | ?6=yes | ?8=yes
+36 | MiscAnimated=UltimatumBloodApeSuicideExplosion | ?3=yes | ?4=yes | ?5=yes | ?6=yes | ?8=yes
+37 | MiscAnimated=UltimatumBloodApeSuicideExplosionRuin | ?3=yes | ?4=yes | ?5=yes | ?6=yes | ?8=yes
+38 | MiscAnimated=SuicideExplodeNoGibsCentered | ?4=yes | ?5=yes | ?6=yes | ?8=yes
+39 | MiscAnimated=ExpeditionVoranaVolatileExplode | ?6=yes | ?8=yes
+40 | MiscAnimated=ArchnemesisToxicVolatileExplosion | ?5=yes | ?6=yes | ?8=yes
+41 | MiscAnimated=ArchnemesisVolatileCoreExplosion | ?5=yes | ?6=yes | ?8=yes
+42 | MiscAnimated=ArchnemesisLivingCrystalExplosion | ?5=yes | ?6=yes | ?8=yes
+1000 | MiscAnimated=TitanGrottoWispSuicideExplode | ?5=yes | ?6=yes | ?8=yes
+44 | MiscAnimated=SanctumUnholyRelicExplode | ?6=yes | ?8=yes
+45 | MiscAnimated=SanctumReaperVolatileExplode | ?6=yes | ?8=yes
+1001 | MiscAnimated=TerracottaKamikazeSuicideExplode | ?5=yes | ?6=yes
+1002 | MiscAnimated=DjinnVolatileSplat | ?5=yes | ?6=yes | ?8=yes
+1003 | MiscAnimated=PaleWalkerWaterCloneExplode | ?6=yes | ?8=yes
+1004 | MiscAnimated=SkitterbotCorneredExplosion | ?4=yes | ?6=yes | ?8=yes
+1005 | MiscAnimated=JellyfishNettlerExplodeSmall | ?6=yes | ?8=yes
+1006 | MiscAnimated=MedicineWomanBlobExplode | ?6=yes | ?8=yes
+1007 | MiscAnimated=BogCorpseVolatileExplosion | ?5=yes | ?6=yes | ?8=yes
+1008 | MiscAnimated=FallGodMinionExplode | ?3=yes | ?6=yes | ?7=150 | ?8=yes
+1009 | MiscAnimated=CarnivorousPlantEaterVolatileTreeExplosion | ?6=yes | ?8=yes
+1010 | MiscAnimated=SkitterMineDetonate | ?5=yes | ?6=yes | ?8=yes
+1011 | MiscAnimated=UltimatumVolatileExplosion | ?6=yes | ?8=yes
+1012 | MiscAnimated=SanctumWispExplosion | ?5=yes | ?6=yes | ?8=yes
+1013 | MiscAnimated=ExpeditionVoranaVolatileExplode | ?6=yes | ?8=yes
+1014 | MiscAnimated=CorpseBeetleExplosion | ?5=yes | ?6=yes | ?8=yes
+1015 | MiscAnimated=BreachHandMageChaosOrbExplosion | ?6=yes | ?8=yes
+1016 | MiscAnimated=BreachHandMageLightningOrbExplosion | ?6=yes | ?8=yes
+1017 | ?3=yes | ?6=yes
+1018 | MiscAnimated=TwilightJudgeLightningWarpCorrupted | ?3=yes | ?6=yes | ?8=yes
+1019 | MiscAnimated=BeetleSwarmExplosion | ?5=yes | ?6=yes | ?8=yes

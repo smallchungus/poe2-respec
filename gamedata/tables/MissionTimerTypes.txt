@@ -1,0 +1,20 @@
+Generic | ?7=80 | ?8=80
+Incursion | ?7=80 | ?8=80
+Zana | ?7=80 | ?8=80
+Legion | ?7=80 | ?8=80
+Breach | ?7=80 | ?8=80
+Abyss | ?7=80 | ?8=80
+Affliction | ?7=80 | ?8=80
+Heist | ?7=80 | ?8=80
+Ultimatum | SoundEffects=UltimatumOutOfRing3Sec + UltimatumOutOfRing2Sec + UltimatumOutOfRing1Sec | ?4=3 + 2 + 1 | ?5=UltimatumOutOfRingStart | ?7=80 | ?8=80
+Royale | SoundEffects=RoyaleCountIn5 + RoyaleCountIn4 + RoyaleCountIn3 + RoyaleCountIn2 + RoyaleCountIn1 | ?4=5 + 4 + 3 + 2 + 1 | ?6=RoyaleEventStartSG | ?7=80 | ?8=80
+Hellscape | ?7=80 | ?8=80
+Kirac | ?7=80 | ?8=80
+HideoutPvp | SoundEffects=RoyaleCountIn3 + RoyaleCountIn2 + RoyaleCountIn1 + RoyaleCountIn0 | ?4=3 + 2 + 1 + 0 | ?6=RoyaleEventStartSG | ?7=80 | ?8=80
+Clock | ?7=80 | ?8=80
+POE2_Ultimatum | ?7=60 | ?8=80
+POE2_Sanctum | ?7=62 | ?8=80
+ActionFreeze | ?7=80 | ?8=80
+BrambleBash | SoundEffects=RoyaleCountIn3 + RoyaleCountIn2 + RoyaleCountIn1 + RoyaleCountIn0 | ?4=3 + 2 + 1 + 0 | ?6=RoyaleEventStartSG | ?7=80 | ?8=80
+HideoutMaze | SoundEffects=HideoutMazeCountIn5 + HideoutMazeCountIn4 + HideoutMazeCountIn3 + HideoutMazeCountIn2 + HideoutMazeCountIn1 + HideoutMazeCountIn0 | ?4=5 + 4 + 3 + 2 + 1 + 0 | ?6=HideoutMazeStartSG | ?7=80 | ?8=80
+EndgameCastleLock | ?7=80 | ?8=80

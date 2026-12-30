@@ -1,0 +1,254 @@
+Additional Item Chance (BrequelTreeCurrency11) | Passive=Additional Item Chance (BrequelTreeCurrency11) | Tree=Currency | ?2=100
+Additional Item Chance (BrequelTreeCurrency1) | Passive=Additional Item Chance (BrequelTreeCurrency1) | Tree=Currency | ?2=97
+Overgrown Greed (BrequelTreeCurrency2) | Passive=Overgrown Greed (BrequelTreeCurrency2) | Tree=Currency | ?2=96
+Additional Item Chance (BrequelTreeCurrency3) | Passive=Additional Item Chance (BrequelTreeCurrency3) | Tree=Currency | ?2=54
+Additional Item Chance (BrequelTreeCurrency4_) | Passive=Additional Item Chance (BrequelTreeCurrency4_) | Tree=Currency | ?2=52
+Additional Item Chance (BrequelTreeCurrency5_) | Passive=Additional Item Chance (BrequelTreeCurrency5_) | Tree=Currency | ?2=50
+Additional Item Chance (BrequelTreeCurrency6) | Passive=Additional Item Chance (BrequelTreeCurrency6) | Tree=Currency | ?2=48
+Additional Item Chance (BrequelTreeCurrency7) | Passive=Additional Item Chance (BrequelTreeCurrency7) | Tree=Currency | ?2=47
+Wild Growth (BrequelTreeCurrency8) | Passive=Wild Growth (BrequelTreeCurrency8) | Tree=Currency | ?2=49
+Curse of the Abyss (BrequelTreeCurrency9) | Passive=Curse of the Abyss (BrequelTreeCurrency9) | Tree=Currency | ?2=51
+Crystallised Form (BrequelTreeCurrency10) | Passive=Crystallised Form (BrequelTreeCurrency10) | Tree=Currency | ?2=53
+Additional Item Chance (BrequelTreeCurrency12) | Passive=Additional Item Chance (BrequelTreeCurrency12) | Tree=Currency | ?2=95
+Additional Item Chance (BrequelTreeCurrency13_) | Passive=Additional Item Chance (BrequelTreeCurrency13_) | Tree=Currency | ?2=91
+Additional Item Chance (BrequelTreeCurrency14) | Passive=Additional Item Chance (BrequelTreeCurrency14) | Tree=Currency | ?2=90
+Increased Jeweller's Orb Chance (BrequelTreeCurrency15) | Passive=Increased Jeweller's Orb Chance (BrequelTreeCurrency15) | Tree=Currency | ?2=94
+Increased Jeweller's Orb Chance (BrequelTreeCurrency16) | Passive=Increased Jeweller's Orb Chance (BrequelTreeCurrency16) | Tree=Currency | ?2=93
+Settle for Less (BrequelTreeCurrency17) | Passive=Settle for Less (BrequelTreeCurrency17) | Tree=Currency | ?2=92
+Increased Quality Currency Chance (BrequelTreeCurrency18) | Passive=Increased Quality Currency Chance (BrequelTreeCurrency18) | Tree=Currency | ?2=89
+Virtueless (BrequelTreeCurrency19_) | Passive=Virtueless (BrequelTreeCurrency19_) | Tree=Currency | ?2=85
+Increased Quality Currency Chance (BrequelTreeCurrency20) | Passive=Increased Quality Currency Chance (BrequelTreeCurrency20) | Tree=Currency | ?2=88
+Refined Tissue (BrequelTreeCurrency21) | Passive=Refined Tissue (BrequelTreeCurrency21) | Tree=Currency | ?2=87
+Increased Quality Currency Chance (BrequelTreeCurrency22) | Passive=Increased Quality Currency Chance (BrequelTreeCurrency22) | Tree=Currency | ?2=86
+Cut Off the Lesser (BrequelTreeCurrency23) | Passive=Cut Off the Lesser (BrequelTreeCurrency23) | Tree=Currency | ?2=46
+Increased Orb of Transmutation Chance (BrequelTreeCurrency24) | Passive=Increased Orb of Transmutation Chance (BrequelTreeCurrency24) | Tree=Currency
+Increased Orb of Transmutation Chance (BrequelTreeCurrency25) | Passive=Increased Orb of Transmutation Chance (BrequelTreeCurrency25) | Tree=Currency | ?2=45
+Increased Orb of Transmutation Chance (BrequelTreeCurrency26) | Passive=Increased Orb of Transmutation Chance (BrequelTreeCurrency26) | Tree=Currency | ?2=44
+Known Value (BrequelTreeCurrency27_) | Passive=Known Value (BrequelTreeCurrency27_) | Tree=Currency | ?2=43
+Increased Orb of Augmentation Chance (BrequelTreeCurrency28) | Passive=Increased Orb of Augmentation Chance (BrequelTreeCurrency28) | Tree=Currency
+Increased Orb of Augmentation Chance (BrequelTreeCurrency29) | Passive=Increased Orb of Augmentation Chance (BrequelTreeCurrency29) | Tree=Currency | ?2=42
+Refuse Emptiness (BrequelTreeCurrency30) | Passive=Refuse Emptiness (BrequelTreeCurrency30) | Tree=Currency | ?2=41
+Increased Orb of Augmentation Chance (BrequelTreeCurrency31) | Passive=Increased Orb of Augmentation Chance (BrequelTreeCurrency31) | Tree=Currency | ?2=40
+Catalyst Chance (BrequelTreeCurrency32) | Passive=Catalyst Chance (BrequelTreeCurrency32) | Tree=Currency | ?2=99
+Catalyst Chance (BrequelTreeCurrency33) | Passive=Catalyst Chance (BrequelTreeCurrency33) | Tree=Currency | ?2=98
+Additional Duplicate Catalyst Chance (BrequelTreeCurrency34) | Passive=Additional Duplicate Catalyst Chance (BrequelTreeCurrency34) | Tree=Currency | ?2=65
+Ignorant to Power (BrequelTreeCurrency35) | Passive=Ignorant to Power (BrequelTreeCurrency35) | Tree=Currency | ?2=64
+Additional Duplicate Catalyst Chance (BrequelTreeCurrency36) | Passive=Additional Duplicate Catalyst Chance (BrequelTreeCurrency36) | Tree=Currency | ?2=67
+Rejection of One (BrequelTreeCurrency37) | Passive=Rejection of One (BrequelTreeCurrency37) | Tree=Currency | ?2=66
+Additional Duplicate Catalyst Chance (BrequelTreeCurrency38) | Passive=Additional Duplicate Catalyst Chance (BrequelTreeCurrency38) | Tree=Currency | ?2=69
+Forgo the Flesh (BrequelTreeCurrency39) | Passive=Forgo the Flesh (BrequelTreeCurrency39) | Tree=Currency | ?2=68
+Catalyst Chance (BrequelTreeCurrency40) | Passive=Catalyst Chance (BrequelTreeCurrency40) | Tree=Currency | ?2=84
+Additional Different Catalyst Chance (BrequelTreeCurrency41) | Passive=Additional Different Catalyst Chance (BrequelTreeCurrency41) | Tree=Currency | ?2=58
+Additional Different Catalyst Chance (BrequelTreeCurrency42) | Passive=Additional Different Catalyst Chance (BrequelTreeCurrency42) | Tree=Currency | ?2=57
+Catalyst Chance (BrequelTreeCurrency43) | Passive=Catalyst Chance (BrequelTreeCurrency43) | Tree=Currency | ?2=83
+Additional Duplicate Catalyst Chance (BrequelTreeCurrency44) | Passive=Additional Duplicate Catalyst Chance (BrequelTreeCurrency44) | Tree=Currency | ?2=81
+Complete Refinement (BrequelTreeCurrency45) | Passive=Complete Refinement (BrequelTreeCurrency45) | Tree=Currency | ?2=82
+Jewel Catalyst Chance (BrequelTreeCurrency46) | Passive=Jewel Catalyst Chance (BrequelTreeCurrency46) | Tree=Currency
+Additional Duplicate Catalyst Chance (BrequelTreeCurrency47_) | Passive=Additional Duplicate Catalyst Chance (BrequelTreeCurrency47_) | Tree=Currency | ?2=80
+Jewel Catalyst Chance (BrequelTreeCurrency48) | Passive=Jewel Catalyst Chance (BrequelTreeCurrency48) | Tree=Currency | ?2=56
+Enhanced Creation (BrequelTreeCurrency49_) | Passive=Enhanced Creation (BrequelTreeCurrency49_) | Tree=Currency | ?2=55
+Scavenge the Remains (BrequelTreeCurrency50) | Passive=Scavenge the Remains (BrequelTreeCurrency50) | Tree=Currency | ?2=70
+Additional Breach Splinters (BrequelTreeCurrency51) | Passive=Additional Breach Splinters (BrequelTreeCurrency51) | Tree=Currency | ?2=30
+Additional Breach Splinters (BrequelTreeCurrency52) | Passive=Additional Breach Splinters (BrequelTreeCurrency52) | Tree=Currency | ?2=29
+Reappropriated Offspring (BrequelTreeCurrency53) | Passive=Reappropriated Offspring (BrequelTreeCurrency53) | Tree=Currency | ?2=28
+Additional Item Chance (BrequelTreeCurrency54_) | Passive=Additional Item Chance (BrequelTreeCurrency54_) | Tree=Currency | ?2=79
+Additional Item Chance (BrequelTreeCurrency55) | Passive=Additional Item Chance (BrequelTreeCurrency55) | Tree=Currency | ?2=75
+Additional Item Chance (BrequelTreeCurrency56_) | Passive=Additional Item Chance (BrequelTreeCurrency56_) | Tree=Currency | ?2=63
+Additional Item Chance (BrequelTreeCurrency57) | Passive=Additional Item Chance (BrequelTreeCurrency57) | Tree=Currency | ?2=39
+Additional Item Chance (BrequelTreeCurrency58) | Passive=Additional Item Chance (BrequelTreeCurrency58) | Tree=Currency | ?2=38
+Additional Item Chance (BrequelTreeCurrency59) | Passive=Additional Item Chance (BrequelTreeCurrency59) | Tree=Currency | ?2=27
+Increased Orb of Annulment Chance (BrequelTreeCurrency60_) | Passive=Increased Orb of Annulment Chance (BrequelTreeCurrency60_) | Tree=Currency | ?2=33
+Become Hollow (BrequelTreeCurrency61) | Passive=Become Hollow (BrequelTreeCurrency61) | Tree=Currency | ?2=31
+Increased Orb of Annulment Chance (BrequelTreeCurrency62) | Passive=Increased Orb of Annulment Chance (BrequelTreeCurrency62) | Tree=Currency | ?2=32
+Increased Divine Orb Chance (BrequelTreeCurrency63) | Passive=Increased Divine Orb Chance (BrequelTreeCurrency63) | Tree=Currency | ?2=25
+Increased Divine Orb Chance (BrequelTreeCurrency64) | Passive=Increased Divine Orb Chance (BrequelTreeCurrency64) | Tree=Currency | ?2=23
+Nurture Divinity (BrequelTreeCurrency65) | Passive=Nurture Divinity (BrequelTreeCurrency65) | Tree=Currency | ?2=24
+Rebirth (BrequelTreeCurrency66) | Passive=Rebirth (BrequelTreeCurrency66) | Tree=Currency | ?2=26
+Increased Chaos and Vaal Orb Chance (BrequelTreeCurrency67) | Passive=Increased Chaos and Vaal Orb Chance (BrequelTreeCurrency67) | Tree=Currency | ?2=37
+Increased Chaos and Vaal Orb Chance (BrequelTreeCurrency68) | Passive=Increased Chaos and Vaal Orb Chance (BrequelTreeCurrency68) | Tree=Currency | ?2=36
+Selectively Bred (BrequelTreeCurrency69) | Passive=Selectively Bred (BrequelTreeCurrency69) | Tree=Currency | ?2=35
+Unpredictable Production (BrequelTreeCurrency70) | Passive=Unpredictable Production (BrequelTreeCurrency70) | Tree=Currency | ?2=34
+Increased Orb of Alchemy Chance (BrequelTreeCurrency72) | Passive=Increased Orb of Alchemy Chance (BrequelTreeCurrency72) | Tree=Currency | ?2=78
+Known Destiny (BrequelTreeCurrency71) | Passive=Known Destiny (BrequelTreeCurrency71) | Tree=Currency | ?2=76
+Increased Orb of Alchemy Chance (BrequelTreeCurrency73) | Passive=Increased Orb of Alchemy Chance (BrequelTreeCurrency73) | Tree=Currency | ?2=77
+Twinned Fruit (BrequelTreeCurrency74) | Passive=Twinned Fruit (BrequelTreeCurrency74) | Tree=Currency | ?2=71
+Produce Double (BrequelTreeCurrency75) | Passive=Produce Double (BrequelTreeCurrency75) | Tree=Currency | ?2=72
+Increased Regal Orb Chance (BrequelTreeCurrency76) | Passive=Increased Regal Orb Chance (BrequelTreeCurrency76) | Tree=Currency | ?2=74
+Increased Regal Orb Chance (BrequelTreeCurrency77_) | Passive=Increased Regal Orb Chance (BrequelTreeCurrency77_) | Tree=Currency | ?2=73
+Increased Exalted Orb Chance (BrequelTreeCurrency78) | Passive=Increased Exalted Orb Chance (BrequelTreeCurrency78) | Tree=Currency | ?2=62
+Increased Exalted Orb Chance (BrequelTreeCurrency79) | Passive=Increased Exalted Orb Chance (BrequelTreeCurrency79) | Tree=Currency | ?2=61
+Riches Beget Riches (BrequelTreeCurrency81_) | Passive=Riches Beget Riches (BrequelTreeCurrency81_) | Tree=Currency | ?2=59
+For the Price of One (BrequelTreeCurrency80) | Passive=For the Price of One (BrequelTreeCurrency80) | Tree=Currency | ?2=60
+Modifier Level (BrequelTreeRings1) | Passive=Modifier Level (BrequelTreeRings1) | Tree=Rings | ?2=100
+Otherworldly Clutch (BrequelTreeRings2_) | Passive=Otherworldly Clutch (BrequelTreeRings2_) | Tree=Rings | ?2=99
+Modifier Level (BrequelTreeRings3) | Passive=Modifier Level (BrequelTreeRings3) | Tree=Rings | ?2=96
+Attribute Modifier Level (BrequelTreeRings4) | Passive=Attribute Modifier Level (BrequelTreeRings4) | Tree=Rings | ?2=95
+Resource Modifier Level (BrequelTreeRings5) | Passive=Resource Modifier Level (BrequelTreeRings5) | Tree=Rings | ?2=94
+Damage Modifier Level (BrequelTreeRings6) | Passive=Damage Modifier Level (BrequelTreeRings6) | Tree=Rings | ?2=93
+Resistance Modifier Level (BrequelTreeRings7_) | Passive=Resistance Modifier Level (BrequelTreeRings7_) | Tree=Rings | ?2=92
+Additional Item Chance (BrequelTreeRings8) | Passive=Additional Item Chance (BrequelTreeRings8) | Tree=Rings | ?2=68
+Refined Grip (BrequelTreeRings9) | Passive=Refined Grip (BrequelTreeRings9) | Tree=Rings | ?2=69
+Whimpering Echos (BrequelTreeRings10) | Passive=Whimpering Echos (BrequelTreeRings10) | Tree=Rings | ?2=67
+Additional Item Chance (BrequelTreeRings11) | Passive=Additional Item Chance (BrequelTreeRings11) | Tree=Rings | ?2=74
+Additional Item Chance (BrequelTreeRings12_) | Passive=Additional Item Chance (BrequelTreeRings12_) | Tree=Rings | ?2=73
+Additional Item Chance (BrequelTreeRings13) | Passive=Additional Item Chance (BrequelTreeRings13) | Tree=Rings | ?2=72
+Prime Appendages (BrequelTreeRings14) | Passive=Prime Appendages (BrequelTreeRings14) | Tree=Rings | ?2=69
+Beaten to a Pulp (BrequelTreeRings15) | Passive=Beaten to a Pulp (BrequelTreeRings15) | Tree=Rings | ?2=70
+Engorged (BrequelTreeRings16) | Passive=Engorged (BrequelTreeRings16) | Tree=Rings | ?2=71
+Additional Item Chance (BrequelTreeRings17) | Passive=Additional Item Chance (BrequelTreeRings17) | Tree=Rings | ?2=87
+Modifier Values (BrequelTreeRings18_) | Passive=Modifier Values (BrequelTreeRings18_) | Tree=Rings | ?2=86
+Additional Item Chance (BrequelTreeRings19) | Passive=Additional Item Chance (BrequelTreeRings19) | Tree=Rings | ?2=85
+Sever Inexperience (BrequelTreeRings20) | Passive=Sever Inexperience (BrequelTreeRings20) | Tree=Rings | ?2=84
+Elude the Storm (BrequelTreeRings21) | Passive=Elude the Storm (BrequelTreeRings21) | Tree=Rings | ?2=83
+Selective Sustenance (BrequelTreeRings22) | Passive=Selective Sustenance (BrequelTreeRings22) | Tree=Rings | ?2=82
+Hand in the Grave (BrequelTreeRings23) | Passive=Hand in the Grave (BrequelTreeRings23) | Tree=Rings | ?2=98
+Minion Modifier Level (BrequelTreeRings24) | Passive=Minion Modifier Level (BrequelTreeRings24) | Tree=Rings | ?2=66
+Corpse's Clutch (BrequelTreeRings25) | Passive=Corpse's Clutch (BrequelTreeRings25) | Tree=Rings | ?2=90
+Additional Item Chance (BrequelTreeRings26) | Passive=Additional Item Chance (BrequelTreeRings26) | Tree=Rings | ?2=91
+Minion Modifier Values (BrequelTreeRings27) | Passive=Minion Modifier Values (BrequelTreeRings27) | Tree=Rings | ?2=81
+Buried Alive (BrequelTreeRings28) | Passive=Buried Alive (BrequelTreeRings28) | Tree=Rings | ?2=80
+Legion from Beyond: Multitudes (BrequelTreeRings29) | Passive=Legion from Beyond: Multitudes (BrequelTreeRings29) | Tree=Rings | ?2=79
+DNT Unused (BrequelTreeRings29a_) | Passive=DNT Unused (BrequelTreeRings29a_) | Tree=Rings
+DNT Unused (BrequelTreeRings29b) | Passive=DNT Unused (BrequelTreeRings29b) | Tree=Rings
+Additional Item Chance (BrequelTreeRings30) | Passive=Additional Item Chance (BrequelTreeRings30) | Tree=Rings | ?2=65
+Augmented Effigies (BrequelTreeRings31) | Passive=Augmented Effigies (BrequelTreeRings31) | Tree=Rings | ?2=64
+Minion Damage Modifier Level (BrequelTreeRings32) | Passive=Minion Damage Modifier Level (BrequelTreeRings32) | Tree=Rings | ?2=63
+Additional Item Chance (BrequelTreeRings33) | Passive=Additional Item Chance (BrequelTreeRings33) | Tree=Rings | ?2=62
+Disciplined Pets (BrequelTreeRings34) | Passive=Disciplined Pets (BrequelTreeRings34) | Tree=Rings | ?2=61
+Minion Speed Modifier Level (BrequelTreeRings35) | Passive=Minion Speed Modifier Level (BrequelTreeRings35) | Tree=Rings | ?2=60
+Additional Item Chance (BrequelTreeRings36_) | Passive=Additional Item Chance (BrequelTreeRings36_) | Tree=Rings | ?2=59
+Under Their Skin (BrequelTreeRings37) | Passive=Under Their Skin (BrequelTreeRings37) | Tree=Rings | ?2=58
+Minion Resistance Modifier Level (BrequelTreeRings38_) | Passive=Minion Resistance Modifier Level (BrequelTreeRings38_) | Tree=Rings | ?2=57
+First Working (BrequelTreeRings39__) | Passive=First Working (BrequelTreeRings39__) | Tree=Rings | ?2=97
+Caster Modifier Level (BrequelTreeRings40) | Passive=Caster Modifier Level (BrequelTreeRings40) | Tree=Rings | ?2=78
+Additional Item Chance (BrequelTreeRings41) | Passive=Additional Item Chance (BrequelTreeRings41) | Tree=Rings | ?2=53
+Natural Weaving (BrequelTreeRings42) | Passive=Natural Weaving (BrequelTreeRings42) | Tree=Rings | ?2=88
+Caster Modifier Values (BrequelTreeRings43) | Passive=Caster Modifier Values (BrequelTreeRings43) | Tree=Rings | ?2=77
+Morbid Magic (BrequelTreeRings44) | Passive=Morbid Magic (BrequelTreeRings44) | Tree=Rings | ?2=76
+Overtaken by Power (BrequelTreeRings45) | Passive=Overtaken by Power (BrequelTreeRings45) | Tree=Rings | ?2=75
+Additional Item Chance (BrequelTreeRings46) | Passive=Additional Item Chance (BrequelTreeRings46) | Tree=Rings | ?2=50
+Beyond the Body (BrequelTreeRings47) | Passive=Beyond the Body (BrequelTreeRings47) | Tree=Rings | ?2=49
+Caster Speed Modifier Level (BrequelTreeRings48) | Passive=Caster Speed Modifier Level (BrequelTreeRings48) | Tree=Rings | ?2=48
+Caster Critical Modifier Level (BrequelTreeRings49) | Passive=Caster Critical Modifier Level (BrequelTreeRings49) | Tree=Rings
+Unrestrained (BrequelTreeRings50) | Passive=Unrestrained (BrequelTreeRings50) | Tree=Rings | ?2=51
+Caster Critical Modifier Level (BrequelTreeRings51) | Passive=Caster Critical Modifier Level (BrequelTreeRings51) | Tree=Rings | ?2=52
+Additional Item Chance (BrequelTreeRings52) | Passive=Additional Item Chance (BrequelTreeRings52) | Tree=Rings | ?2=56
+Additional Item Chance (BrequelTreeRings53) | Passive=Additional Item Chance (BrequelTreeRings53) | Tree=Rings | ?2=89
+Caster Prefix Modifier Level (BrequelTreeRings54) | Passive=Caster Prefix Modifier Level (BrequelTreeRings54) | Tree=Rings | ?2=55
+Master of One (BrequelTreeRings55) | Passive=Master of One (BrequelTreeRings55) | Tree=Rings | ?2=54
+DNT Unused (BrequelTreeRings56) | Passive=DNT Unused (BrequelTreeRings56) | Tree=Rings
+Modifier Level (BrequelTreeAmulets1_) | Passive=Modifier Level (BrequelTreeAmulets1_) | Tree=Amulets | ?2=100
+Suffix Modifier Values (BrequelTreeAmulets2) | Passive=Suffix Modifier Values (BrequelTreeAmulets2) | Tree=Amulets | ?2=99
+Suffix Modifier Level (BrequelTreeAmulets3) | Passive=Suffix Modifier Level (BrequelTreeAmulets3) | Tree=Amulets | ?2=96
+Attribute Modifier Level (BrequelTreeAmulets4) | Passive=Attribute Modifier Level (BrequelTreeAmulets4) | Tree=Amulets | ?2=73
+Traits Foretold (BrequelTreeAmulets5) | Passive=Traits Foretold (BrequelTreeAmulets5) | Tree=Amulets | ?2=71
+Additional Item Chance (BrequelTreeAmulets6) | Passive=Additional Item Chance (BrequelTreeAmulets6) | Tree=Amulets | ?2=70
+Strength Modifier Level (BrequelTreeAmulets7) | Passive=Strength Modifier Level (BrequelTreeAmulets7) | Tree=Amulets | ?2=69
+Intelligence Modifier Level (BrequelTreeAmulets8___) | Passive=Intelligence Modifier Level (BrequelTreeAmulets8___) | Tree=Amulets | ?2=68
+Dexterity Modifier Level (BrequelTreeAmulets9) | Passive=Dexterity Modifier Level (BrequelTreeAmulets9) | Tree=Amulets | ?2=67
+Suffix Modifier Values (BrequelTreeAmulets10) | Passive=Suffix Modifier Values (BrequelTreeAmulets10) | Tree=Amulets | ?2=60
+Lament No More (BrequelTreeAmulets11___) | Passive=Lament No More (BrequelTreeAmulets11___) | Tree=Amulets | ?2=59
+Suffix Modifier Values (BrequelTreeAmulets12) | Passive=Suffix Modifier Values (BrequelTreeAmulets12) | Tree=Amulets
+Premonition Fulfilled (BrequelTreeAmulets13) | Passive=Premonition Fulfilled (BrequelTreeAmulets13) | Tree=Amulets | ?2=58
+Resistance Modifier Level (BrequelTreeAmulets14_) | Passive=Resistance Modifier Level (BrequelTreeAmulets14_) | Tree=Amulets | ?2=86
+Scarred Flesh (BrequelTreeAmulets15) | Passive=Scarred Flesh (BrequelTreeAmulets15) | Tree=Amulets | ?2=85
+Chaos Resistance Modifier Level (BrequelTreeAmulets16) | Passive=Chaos Resistance Modifier Level (BrequelTreeAmulets16) | Tree=Amulets
+Chaos Resistance Modifier Level (BrequelTreeAmulets17) | Passive=Chaos Resistance Modifier Level (BrequelTreeAmulets17) | Tree=Amulets | ?2=84
+Additional Item Chance (BrequelTreeAmulets18) | Passive=Additional Item Chance (BrequelTreeAmulets18) | Tree=Amulets | ?2=83
+Imbue the Body (BrequelTreeAmulets19) | Passive=Imbue the Body (BrequelTreeAmulets19) | Tree=Amulets | ?2=79
+Fire Resistance Modifier Level (BrequelTreeAmulets20) | Passive=Fire Resistance Modifier Level (BrequelTreeAmulets20) | Tree=Amulets | ?2=80
+Cold Resistance Modifier Level (BrequelTreeAmulets21) | Passive=Cold Resistance Modifier Level (BrequelTreeAmulets21) | Tree=Amulets | ?2=81
+Lightning Resistance Modifier Level (BrequelTreeAmulets22) | Passive=Lightning Resistance Modifier Level (BrequelTreeAmulets22) | Tree=Amulets | ?2=82
+Inherited Talents (BrequelTreeAmulets23) | Passive=Inherited Talents (BrequelTreeAmulets23) | Tree=Amulets | ?2=72
+Prefix Modifier Values (BrequelTreeAmulets26) | Passive=Prefix Modifier Values (BrequelTreeAmulets26) | Tree=Amulets | ?2=97
+Prefix Modifier Level (BrequelTreeAmulets25) | Passive=Prefix Modifier Level (BrequelTreeAmulets25) | Tree=Amulets | ?2=95
+Prefix Modifier Values (BrequelTreeAmulets24) | Passive=Prefix Modifier Values (BrequelTreeAmulets24) | Tree=Amulets | ?2=57
+Additional Item Chance (BrequelTreeAmulets27) | Passive=Additional Item Chance (BrequelTreeAmulets27) | Tree=Amulets | ?2=98
+Additional Item Chance (BrequelTreeAmulets28) | Passive=Additional Item Chance (BrequelTreeAmulets28) | Tree=Amulets | ?2=54
+Additional Item Chance (BrequelTreeAmulets29) | Passive=Additional Item Chance (BrequelTreeAmulets29) | Tree=Amulets
+Additional Item Chance (BrequelTreeAmulets30) | Passive=Additional Item Chance (BrequelTreeAmulets30) | Tree=Amulets | ?2=51
+Reduced Hiveblood Consumed (BrequelTreeAmulets31_) | Passive=Reduced Hiveblood Consumed (BrequelTreeAmulets31_) | Tree=Amulets | ?2=49
+Forms Beyond Understanding (BrequelTreeAmulets32) | Passive=Forms Beyond Understanding (BrequelTreeAmulets32) | Tree=Amulets | ?2=47
+Increased Lament Amulet Chance (BrequelTreeAmulets33) | Passive=Increased Lament Amulet Chance (BrequelTreeAmulets33) | Tree=Amulets | ?2=46
+Increased Portent Amulet Chance (BrequelTreeAmulets34) | Passive=Increased Portent Amulet Chance (BrequelTreeAmulets34) | Tree=Amulets | ?2=45
+Increased Absent Amulet Chance (BrequelTreeAmulets35_) | Passive=Increased Absent Amulet Chance (BrequelTreeAmulets35_) | Tree=Amulets | ?2=44
+Bloodless (BrequelTreeAmulets36) | Passive=Bloodless (BrequelTreeAmulets36) | Tree=Amulets | ?2=48
+The Burden of Authority (BrequelTreeAmulets37) | Passive=The Burden of Authority (BrequelTreeAmulets37) | Tree=Amulets | ?2=50
+The Greatest Cost (BrequelTreeAmulets38) | Passive=The Greatest Cost (BrequelTreeAmulets38) | Tree=Amulets | ?2=53
+Potential Ignored (BrequelTreeAmulets39) | Passive=Potential Ignored (BrequelTreeAmulets39) | Tree=Amulets | ?2=52
+Burn the Harvest (BrequelTreeAmulets40) | Passive=Burn the Harvest (BrequelTreeAmulets40) | Tree=Amulets | ?2=94
+Additional Item Chance (BrequelTreeAmulets41) | Passive=Additional Item Chance (BrequelTreeAmulets41) | Tree=Amulets | ?2=93
+Reduced Hiveblood Consumed (BrequelTreeAmulets42) | Passive=Reduced Hiveblood Consumed (BrequelTreeAmulets42) | Tree=Amulets | ?2=91
+Additional Item Chance (BrequelTreeAmulets43) | Passive=Additional Item Chance (BrequelTreeAmulets43) | Tree=Amulets | ?2=89
+Additional Item Chance (BrequelTreeAmulets44) | Passive=Additional Item Chance (BrequelTreeAmulets44) | Tree=Amulets
+Jewel of the Lords (BrequelTreeAmulets45) | Passive=Jewel of the Lords (BrequelTreeAmulets45) | Tree=Amulets | ?2=87
+Spells Forbidden (BrequelTreeAmulets46) | Passive=Spells Forbidden (BrequelTreeAmulets46) | Tree=Amulets | ?2=88
+Ground Smooth (BrequelTreeAmulets47_) | Passive=Ground Smooth (BrequelTreeAmulets47_) | Tree=Amulets | ?2=90
+Disarmed (BrequelTreeAmulets48) | Passive=Disarmed (BrequelTreeAmulets48) | Tree=Amulets | ?2=92
+Full of Vigor (BrequelTreeAmulets49) | Passive=Full of Vigor (BrequelTreeAmulets49) | Tree=Amulets | ?2=78
+Additional Item Chance (BrequelTreeAmulets50) | Passive=Additional Item Chance (BrequelTreeAmulets50) | Tree=Amulets | ?2=77
+Resource Modifier Level (BrequelTreeAmulets51) | Passive=Resource Modifier Level (BrequelTreeAmulets51) | Tree=Amulets
+Mana Modifier Level (BrequelTreeAmulets52) | Passive=Mana Modifier Level (BrequelTreeAmulets52) | Tree=Amulets | ?2=75
+Mana Modifier Level (BrequelTreeAmulets53_) | Passive=Mana Modifier Level (BrequelTreeAmulets53_) | Tree=Amulets
+Form or Focus (BrequelTreeAmulets54) | Passive=Form or Focus (BrequelTreeAmulets54) | Tree=Amulets | ?2=74
+Life Modifier Level (BrequelTreeAmulets55) | Passive=Life Modifier Level (BrequelTreeAmulets55) | Tree=Amulets | ?2=76
+Prefix Modifier Values (BrequelTreeAmulets56) | Passive=Prefix Modifier Values (BrequelTreeAmulets56) | Tree=Amulets
+Empty Feeling (BrequelTreeAmulets57_) | Passive=Empty Feeling (BrequelTreeAmulets57_) | Tree=Amulets | ?2=56
+End of Mourning (BrequelTreeAmulets58) | Passive=End of Mourning (BrequelTreeAmulets58) | Tree=Amulets | ?2=55
+Innate Carapace (BrequelTreeAmulets59) | Passive=Innate Carapace (BrequelTreeAmulets59) | Tree=Amulets | ?2=65
+Evolved Hide (BrequelTreeAmulets60_) | Passive=Evolved Hide (BrequelTreeAmulets60_) | Tree=Amulets | ?2=63
+Defence Modifier Level (BrequelTreeAmulets61_) | Passive=Defence Modifier Level (BrequelTreeAmulets61_) | Tree=Amulets | ?2=66
+Additional Item Chance (BrequelTreeAmulets62) | Passive=Additional Item Chance (BrequelTreeAmulets62) | Tree=Amulets | ?2=64
+Armour Modifier Level (BrequelTreeAmulets63) | Passive=Armour Modifier Level (BrequelTreeAmulets63) | Tree=Amulets | ?2=63
+Evasion Modifier Level (BrequelTreeAmulets64) | Passive=Evasion Modifier Level (BrequelTreeAmulets64) | Tree=Amulets | ?2=62
+Energy Shield Modifier Level (BrequelTreeAmulets65) | Passive=Energy Shield Modifier Level (BrequelTreeAmulets65) | Tree=Amulets | ?2=61
+Modifier Level (BrequelTreeBelts1_) | Passive=Modifier Level (BrequelTreeBelts1_) | Tree=Belts | ?2=100
+Additional Item Chance (BrequelTreeBelts2) | Passive=Additional Item Chance (BrequelTreeBelts2) | Tree=Belts | ?2=97
+Additional Item Chance (BrequelTreeBelts3) | Passive=Additional Item Chance (BrequelTreeBelts3) | Tree=Belts | ?2=96
+Modifier Values (BrequelTreeBelts4) | Passive=Modifier Values (BrequelTreeBelts4) | Tree=Belts | ?2=95
+Additional Item Chance (BrequelTreeBelts5) | Passive=Additional Item Chance (BrequelTreeBelts5) | Tree=Belts | ?2=95
+Twisted Pursuit (BrequelTreeBelts6) | Passive=Twisted Pursuit (BrequelTreeBelts6) | Tree=Belts | ?2=68
+Muscular Amalgamation (BrequelTreeBelts7____) | Passive=Muscular Amalgamation (BrequelTreeBelts7____) | Tree=Belts | ?2=69
+Unexpected Finesse (BrequelTreeBelts8) | Passive=Unexpected Finesse (BrequelTreeBelts8) | Tree=Belts | ?2=70
+Surprise Spark (BrequelTreeBelts9) | Passive=Surprise Spark (BrequelTreeBelts9) | Tree=Belts | ?2=71
+Modifier Values (BrequelTreeBelts10) | Passive=Modifier Values (BrequelTreeBelts10) | Tree=Belts | ?2=95
+Modifier Level (BrequelTreeBelts11) | Passive=Modifier Level (BrequelTreeBelts11) | Tree=Belts | ?2=94
+Resistance Modifier Level (BrequelTreeBelts12) | Passive=Resistance Modifier Level (BrequelTreeBelts12) | Tree=Belts | ?2=93
+Resource Modifier Level (BrequelTreeBelts13) | Passive=Resource Modifier Level (BrequelTreeBelts13) | Tree=Belts | ?2=92
+Flask Modifier Level (BrequelTreeBelts14) | Passive=Flask Modifier Level (BrequelTreeBelts14) | Tree=Belts | ?2=91
+Charm Modifier Level (BrequelTreeBelts15) | Passive=Charm Modifier Level (BrequelTreeBelts15) | Tree=Belts | ?2=90
+Additional Item Chance (BrequelTreeBelts16) | Passive=Additional Item Chance (BrequelTreeBelts16) | Tree=Belts | ?2=85
+Additional Item Chance (BrequelTreeBelts17) | Passive=Additional Item Chance (BrequelTreeBelts17) | Tree=Belts | ?2=83
+Modifier Values (BrequelTreeBelts18) | Passive=Modifier Values (BrequelTreeBelts18) | Tree=Belts | ?2=81
+Additional Item Chance (BrequelTreeBelts19) | Passive=Additional Item Chance (BrequelTreeBelts19) | Tree=Belts | ?2=79
+Unfeeling (BrequelTreeBelts20) | Passive=Unfeeling (BrequelTreeBelts20) | Tree=Belts | ?2=84
+Hollow Wailing (BrequelTreeBelts21) | Passive=Hollow Wailing (BrequelTreeBelts21) | Tree=Belts | ?2=82
+Husk (BrequelTreeBelts22_) | Passive=Husk (BrequelTreeBelts22_) | Tree=Belts | ?2=80
+Severed Veins (BrequelTreeBelts23) | Passive=Severed Veins (BrequelTreeBelts23) | Tree=Belts | ?2=78
+Stench of Carrion (BrequelTreeBelts24) | Passive=Stench of Carrion (BrequelTreeBelts24) | Tree=Belts | ?2=99
+Minion Modifier Level (BrequelTreeBelts25) | Passive=Minion Modifier Level (BrequelTreeBelts25) | Tree=Belts | ?2=67
+Necrosis (BrequelTreeBelts26) | Passive=Necrosis (BrequelTreeBelts26) | Tree=Belts | ?2=88
+Minion Modifier Values (BrequelTreeBelts28) | Passive=Minion Modifier Values (BrequelTreeBelts28) | Tree=Belts | ?2=77
+Wrapped in Dread (BrequelTreeBelts29) | Passive=Wrapped in Dread (BrequelTreeBelts29) | Tree=Belts | ?2=76
+Beyond Death (BrequelTreeBelts30) | Passive=Beyond Death (BrequelTreeBelts30) | Tree=Belts | ?2=75
+Minion Prefix Modifier Level (BrequelTreeBelts31) | Passive=Minion Prefix Modifier Level (BrequelTreeBelts31) | Tree=Belts | ?2=66
+Additional Item Chance (BrequelTreeBelts32) | Passive=Additional Item Chance (BrequelTreeBelts32) | Tree=Belts | ?2=66
+Minion Prefix Modifier Level (BrequelTreeBelts33_) | Passive=Minion Prefix Modifier Level (BrequelTreeBelts33_) | Tree=Belts | ?2=65
+Strength of the Crypt (BrequelTreeBelts34) | Passive=Strength of the Crypt (BrequelTreeBelts34) | Tree=Belts | ?2=64
+Additional Item Chance (BrequelTreeBelts35) | Passive=Additional Item Chance (BrequelTreeBelts35) | Tree=Belts | ?2=89
+Additional Item Chance (BrequelTreeBelts36) | Passive=Additional Item Chance (BrequelTreeBelts36) | Tree=Belts | ?2=63
+Shepherd's Touch (BrequelTreeBelts37_) | Passive=Shepherd's Touch (BrequelTreeBelts37_) | Tree=Belts | ?2=61
+Minion Suffix Modifier Level (BrequelTreeBelts38) | Passive=Minion Suffix Modifier Level (BrequelTreeBelts38) | Tree=Belts | ?2=62
+Imperfect Sacrifice (BrequelTreeBelts47) | Passive=Imperfect Sacrifice (BrequelTreeBelts47) | Tree=Belts | ?2=98
+Additional Item Chance (BrequelTreeBelts46_) | Passive=Additional Item Chance (BrequelTreeBelts46_) | Tree=Belts | ?2=87
+Caster Modifier Level (BrequelTreeBelts40) | Passive=Caster Modifier Level (BrequelTreeBelts40) | Tree=Belts | ?2=60
+Additional Item Chance (BrequelTreeBelts39) | Passive=Additional Item Chance (BrequelTreeBelts39) | Tree=Belts | ?2=59
+Caster Prefix Modifier Level (BrequelTreeBelts41) | Passive=Caster Prefix Modifier Level (BrequelTreeBelts41) | Tree=Belts | ?2=58
+Extract the Elements (BrequelTreeBelts42) | Passive=Extract the Elements (BrequelTreeBelts42) | Tree=Belts | ?2=57
+Additional Item Chance (BrequelTreeBelts43) | Passive=Additional Item Chance (BrequelTreeBelts43) | Tree=Belts | ?2=56
+Abberant Power (BrequelTreeBelts44) | Passive=Abberant Power (BrequelTreeBelts44) | Tree=Belts | ?2=55
+Caster Suffix Modifier Level (BrequelTreeBelts45) | Passive=Caster Suffix Modifier Level (BrequelTreeBelts45) | Tree=Belts | ?2=54
+Sorcerer's Scar (BrequelTreeBelts48) | Passive=Sorcerer's Scar (BrequelTreeBelts48) | Tree=Belts | ?2=86
+Caster Modifier Values (BrequelTreeBelts49) | Passive=Caster Modifier Values (BrequelTreeBelts49) | Tree=Belts | ?2=74
+Branded With Hexes (BrequelTreeBelts50) | Passive=Branded With Hexes (BrequelTreeBelts50) | Tree=Belts | ?2=73
+Arcane Possession (BrequelTreeBelts51) | Passive=Arcane Possession (BrequelTreeBelts51) | Tree=Belts | ?2=72

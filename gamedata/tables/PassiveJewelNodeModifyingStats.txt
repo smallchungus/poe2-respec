@@ -1,0 +1,6 @@
+local_jewel_small_passives_in_radius_grant_physical_damage_reduction_rating_+% | JwelStat=local_jewel_small_passives_in_radius_grant_physical_damage_reduction_rating_+% | Stat=physical_damage_reduction_rating_+% | ?3=yes
+local_jewel_small_passives_in_radius_grant_evasion_rating_+% | JwelStat=local_jewel_small_passives_in_radius_grant_evasion_rating_+% | Stat=evasion_rating_+% | ?3=yes
+local_jewel_small_passives_in_radius_grant_maximum_energy_shield_+% | JwelStat=local_jewel_small_passives_in_radius_grant_maximum_energy_shield_+% | Stat=maximum_energy_shield_+% | ?3=yes
+local_jewel_notables_in_radius_grant_base_skill_area_of_effect_+% | JwelStat=local_jewel_notables_in_radius_grant_base_skill_area_of_effect_+% | Stat=base_skill_area_of_effect_+% | ?4=yes
+local_jewel_notables_in_radius_grant_base_projectile_speed_+% | JwelStat=local_jewel_notables_in_radius_grant_base_projectile_speed_+% | Stat=base_projectile_speed_+% | ?4=yes
+local_jewel_notables_in_radius_grant_curse_effect_+% | JwelStat=local_jewel_notables_in_radius_grant_curse_effect_+% | Stat=curse_effect_+% | ?4=yes

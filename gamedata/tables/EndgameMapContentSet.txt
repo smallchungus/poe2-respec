@@ -1,0 +1,8 @@
+DisallowAll | ?2=yes
+MovingPlatform | Content=Expedition + Overrun by the Abyssal (AbyssOverrun) + Abyss | ?2=yes
+IrradiatedOnly | Content=Irradiated
+IrradiatedAndPowerfulBossOnly | Content=Irradiated + Powerful Map Boss (PowerfulMapBoss)
+QuestAreaOnly | Content=Notable Location (QuestArea)
+ConquerorMissions | Content=Karui Castle Guards (ConquerorsKaruiCastleAttack) + Ezomyte Castle Guards (ConquerorsEzomyteCastleAttack) + Maraketh Castle Guards (ConquerorsMarakethCastleAttack)
+BasicContentOnly | Content=Powerful Map Boss (PowerfulMapBoss) + Breach + Expedition + Delirium + Ritual + Irradiated + Vaal Beacons (Incursion) + Abyss + DNT Breach City - Not Shown to Players (BreachCity) + Notable Location (QuestArea)
+FortressTower | Content=Powerful Map Boss (PowerfulMapBoss) + Breach + Expedition + Delirium + Ritual + Irradiated + Vaal Beacons (Incursion) + Abyss + DNT Breach City - Not Shown to Players (BreachCity) + Precursor Tower (FortressTower) + Notable Location (QuestArea)
