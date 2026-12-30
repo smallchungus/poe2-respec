@@ -1,0 +1,10 @@
+-- Is every line that a Shadow can get looked at? Goes through the whole passive tree, both Shadow ascendancies with every choice they give, and all of Prospero's Coins.
+-- A line has to be read by Path of Building, be in core.lua, or stand in skips.lua with a reason. Prints the ones that are none of these, and fails if there is one.
+-- Run: IN=<full path>/test_build.xml python -I pob.py pob test_lines.lua (ALL=1 also prints the reasons)
+dofile((LIB:gsub('lib.lua','core.lua'))) dofile(HERE.."/skips.lua")
+local seen,n,ours,left,open={},0,0,0,{} local function see(who,l,mods,extra) l=l:gsub("\n"," "):gsub("%((%-?[%d.]+)%-(%-?[%d.]+)%)","%1") if l=="" or seen[l] then return end seen[l]=true n=n+1 if condline(l) or impline(l) then ours=ours+1 return end
+  if mods==nil then mods,extra=modLib.parseMod(l) end if mods and not extra then return end local why=skipped(l) left=left+1 if not why then open[#open+1]=who..": "..l elseif os.getenv("ALL") then print("RES skip | "..who.." | "..l.." | "..why) end end
+for _,x in pairs(sp.tree.nodes) do if (x.type=="Notable" or x.type=="Normal" or x.type=="Keystone") and (not x.ascendancyName or x.ascendancyName=="Assassin" or x.ascendancyName=="Infiltrator") then
+  for _,l in ipairs(x.sd or {}) do see(x.dn,l) end if x.ascendancyName then for _,o in ipairs(x.options or {}) do for _,l in ipairs(o.sd or {}) do see(o.name,l) end end end end end
+for id,m in pairs(data.itemMods["Prospero's Coin"]) do local it=new("Item"):Item("Rarity: RARE\nTest\nProspero's Coin\n"..table.concat(m,"\n")) it:BuildModList() for _,l in ipairs(it.explicitModLines) do see("coin "..id,l.line,l.modList or false,l.extra) end end
+table.sort(open) for _,l in ipairs(open) do print("RES open | "..l) end print("RES "..(#open==0 and "ok" or "FAILED").." "..n.." different lines, "..ours.." read by this tool, "..left.." left out"..(#open>0 and ", "..#open.." of them without a reason" or " and each has a reason")) assert(#open==0 or os.getenv("SHOW"),"lines without a reason")
