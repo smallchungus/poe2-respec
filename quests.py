@@ -47,7 +47,9 @@ def find():
 LINE=re.compile(rb'^\S+ \S+ \d+ \w+ \[\w+ Client \d+\] (?:Generating level \d+ area "([^"]+)"|: (\S+) \([^)\r\n]*\) is now level (\d+)|: You have received (\d+) Passive Skill Points?\.)',re.M)
 class Log:
     """What the game wrote about you: the area, your level, and where you got passive points. Chat and everything else in there is skipped."""
-    def __init__(s,name=None,path=None): s.name,s.path,s.pos=name,path or find(),0; s.area=s.act=s.level=s.who=None; s.got=[]; s.whole=False
+    def __init__(s,name=None,path=None): s.name,s.path,s.pos=name,path or find(),0; s.area=s.level=s.who=None; s.acts=[]; s.got=[]; s.whole=False
+    @property
+    def act(s): return max((a for a in s.acts if min(r.level for r in ROWS if r.act==a)<=(s.level or 99)+8),default=None) # the furthest one, also while you are back in an older one. Far above your level it was another character
     @property
     def points(s): return sum(n for _,n in s.got) if s.whole else None # only when the log goes back to the start of this character
     def read(s):
@@ -61,13 +63,13 @@ class Log:
         for m in LINE.finditer(b):
             area,name,level,n=m.groups(); new=True
             if area:
-                s.area=area.decode(); a=re.match(r'G(\d)_',s.area); s.act=int(a[1]) if a else 7 if s.area.startswith('Map') else s.act
+                s.area=area.decode(); a=re.match(r'G(\d)_',s.area); s.acts+=[int(a[1])] if a else [7]*s.area.startswith('Map')
             elif name:
                 name=name.decode('utf8','replace')
                 if s.name and name!=s.name: continue # a build from a link has no name, then it is whoever levelled last
                 if name!=s.who: s.who,s.got,s.whole=name,[],False
                 s.level=int(level)
-                if s.level==2: s.got,s.whole=[],True
+                if s.level==2: s.got,s.whole,s.acts=[],True,s.acts[-1:]
             else: s.got.append((s.area,int(n))) # ponytail: points of another character played in between count too, the log does not say whose they are
         return new
 def left(have,asc,log,done=()):
@@ -93,9 +95,10 @@ if __name__=='__main__':
     f=tempfile.mktemp(); t='2026/12/25 15:37:32 1 a [%s Client 1] %s\n'; w=lambda *x:open(f,'ab').write(''.join(t%y for y in x).encode())
     w(('INFO',': Me (Shadow) is now level 2'),('DEBUG','Generating level 15 area "G1_town" with seed 1'),*[('INFO',': You have received 2 Passive Skill Points.')]*2,('INFO',': You have received 2 Weapon Set Passive Skill Points.'),('INFO',': Other (Witch) is now level 90'),('INFO','#You: : You have received 9 Passive Skill Points.'))
     l=Log('Me',f); assert l.read() and not l.read() and (l.points,l.level,l.act,l.area)==(4,2,1,'G1_town'); assert not [r for r in left({},0,l) if r.act==1 and r.gives=='book']
-    w(('DEBUG','Generating level 34 area "G3_3" with seed 1'),('INFO',': You have received 2 Passive Skill Points.')); assert l.read() and l.points==6 and l.act==3; n=[r.where for r in left({34570,17386,46213},2,l)]
+    w(('INFO',': Me (Shadow) is now level 34'),('DEBUG','Generating level 34 area "G3_3" with seed 1'),('INFO',': You have received 2 Passive Skill Points.')); assert l.read() and l.points==6 and l.act==3; n=[r.where for r in left({34570,17386,46213},2,l)]
     assert 'Jungle Ruins' not in n and 'Aggorat' in n and 'Clearfell' not in n and 'Trial of the Sekhemas' not in n and 'The Temple of Chaos' in n; assert len(left({34570},2,l,{'G3_16 book'}))==len(left({34570},2,l))-1; assert BOOKS==24
-    o=Log(None,f); o.read(); assert (o.who,o.level,o.points)==('Other',90,None)
+    w(('DEBUG','Generating level 21 area "G2_6" with seed 1'),('DEBUG','Generating level 65 area "MapX" with seed 1')); l.read(); assert l.act==3 and l.area=='MapX'
+    w(('INFO',': Other (Witch) is now level 90')); o=Log(None,f); o.read(); assert (o.who,o.level,o.points)==('Other',90,None)
     l.whole=False; l.got=[]; assert not [r for r in left({},0,l) if r.gives=='book' and r.act<3] and l.points is None
     a=dict(boss=[1,1],life=[1,1],stats=[['Stun threshold','600','700']],text='25% increased Stun Threshold'); b=dict(boss=[1,1],life=[1,1],stats=[['Mana back a second','10','11']],text='25% increased Mana Regeneration Rate'); c=dict(a,life=[1,1.1])
     assert pick([a,b])[0][0] is a and pick([a,b],True)[0][0] is b and pick([b,c],True)[0][0] is c; os.remove(f); print('ok')
