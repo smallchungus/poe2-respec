@@ -2,7 +2,7 @@
 You log in once in your browser. That login can only read characters, and the site ends it after 7 days. It is kept on this PC, locked to your Windows account.
 Every program needs its own client id from Grinding Gear Games for this. Put it in client.txt in the data folder. Without that file nothing here is used.
 python connect.py OUT.json "Character name" """
-import base64,ctypes,hashlib,http.server,json,os,secrets,sys,time,urllib.error,urllib.parse as up,urllib.request as ur,webbrowser
+import base64,ctypes,hashlib,http.server,json,os,re,secrets,sys,time,urllib.error,urllib.parse as up,urllib.request as ur,webbrowser
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); SITE='https://www.pathofexile.com/oauth/'; SCOPE='account:characters'; PORTS=49082,49083,49084 # the ports belong to the client id
 def client():
     try: return open(DATA+'/client.txt',encoding='utf8').read().split()[0]
@@ -41,18 +41,26 @@ def login(wait=300):
     srv.server_close()
     if 'code' not in got: raise SystemExit('No login. Press it again and allow it in your browser within five minutes.')
     return save(ask(SITE+'token',dict(client_id=client(),grant_type='authorization_code',code=got['code'],redirect_uri=back,scope=SCOPE,code_verifier=ver)),time.time()+7*86400)
-def key(new=False):
+def key(new=False,ask_you=True):
     t=None if new else saved()
     if t and t['until']<time.time()+60: # a login works for 10 hours, then it is swapped for a new one. Each can be swapped once
         try: t=save(ask(SITE+'token',dict(client_id=client(),grant_type='refresh_token',refresh_token=t['refresh'])),t['end'])
         except urllib.error.HTTPError: t=None
+    if not t and not ask_you: raise SystemExit('The login has ended.')
     return (t or login())['access']
-def character(name):
+def gist(c):
+    """What a plan depends on. Experience and the charges in your flasks change all the time and do not count."""
+    return {**{k:v for k,v in c.items() if k not in('experience','metadata')},'equipment':[{k:v for k,v in i.items() if k!='properties' or i.get('inventoryId')!='Flask'} for i in c.get('equipment',[])]}
+def gemlevel(c):
+    """The highest gem you cut or raised yourself. What a weapon brings along goes up by itself and says nothing about that."""
+    return max([int(re.match(r'\d+',str(p['values'][0][0]))[0]) for g in c.get('skills',[]) if g.get('inventoryId') not in(None,'DefaultAttackSkills') for p in g.get('properties',[]) if p['name']=='Level' and p['values']],default=0)
+def character(name,ask_you=True):
+    """Without ask_you it never opens your browser, and gives up instead."""
     u='https://api.pathofexile.com/character/poe2/'+up.quote(name,safe='')
     try:
-        try: q=ask(u,key=key())
+        try: q=ask(u,key=key(ask_you=ask_you))
         except urllib.error.HTTPError as e:
-            if e.code!=401: raise
+            if e.code!=401 or not ask_you: raise
             q=ask(u,key=key(True)) # the login was taken back on the site
     except urllib.error.HTTPError as e: raise SystemExit({404:'The site does not know that character. Was it renamed or deleted?',429:'The site says: too many requests. Wait a few minutes.'}.get(e.code,'The site did not give your character (error %d). Try again later.'%e.code))
     except urllib.error.URLError as e: raise SystemExit('Could not reach pathofexile.com (%s).'%e.reason)

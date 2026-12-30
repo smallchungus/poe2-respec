@@ -359,10 +359,11 @@ def main():
     a.add_argument('--fresh',action='store_true',help='get the character from pathofexile.com first'); a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(H+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
     os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); note=''
+    sys.path.insert(0,H); import connect
     if a.fresh and a.build.endswith('.json'):
-        sys.path.insert(0,H); import connect
         try: c=connect.character(json.load(open(a.build,encoding='utf8'))['name']); a.build=O+'/input.json'; json.dump(c,open(a.build+'.tmp','w',encoding='utf8')); os.replace(a.build+'.tmp',a.build)
         except SystemExit as e: note=str(e)+' This plan uses the character from last time.'
+    if a.gem and a.build.endswith('.json'): a.gem=max(a.gem,connect.gemlevel(json.load(open(a.build,encoding='utf8'))))
     IN=read(a.build,O)
     R=C=None; nxt=[]
     def put(**k):
