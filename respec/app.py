@@ -1,12 +1,12 @@
 """PoE2 Respec window: your last plan, and a box for a new build. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,time,tkinter as tk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,page; from paint import Paint,pill; from trees import placed,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,page; from paint import icon,pill; from trees import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); HINT='Paste a build link or code'
 def documents(): b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); return b.value
 class App(Look):
     def __init__(s,r):
         s.r,s.proc,s.out,s.plan=r,None,None,None; r.title('PoE2 Respec'); r.config(bg=BG); r.resizable(False,False); r.protocol('WM_DELETE_WINDOW',s.close); s.fonts(r); s.note=('',DIM); s.open=False
-        icon=Paint(32,32,BG); icon.disc(16,16,13,GOLD); icon.disc(16,16,6,BG); s.icon=icon.photo(); r.iconphoto(True,s.icon)
+        s.icon=[tk.PhotoImage(data=icon(n).png()) for n in(64,32,16)]; r.iconphoto(True,*s.icon)
         s.w,s.points,s.refund,s.gem,s.auto,s.free=.5,None,None,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.f=tk.Frame(r,bg=BG,padx=24,pady=20); s.f.pack()
         try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.last()
         except (OSError,ValueError,KeyError): s.state={}

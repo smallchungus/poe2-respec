@@ -27,10 +27,10 @@ for p in['python.exe','pythonw.exe','LICENSE.txt']+[os.path.basename(x) for x in
 for p in glob.glob(B+'/DLLs/*.dll'): os.path.basename(p)!='sqlite3.dll' and cp(p,A+'/py/DLLs/'+os.path.basename(p))
 cp(B+'/tcl',A+'/py/tcl','demos','tzdata','msgs','images','*.lib','*.sh','dde*','reg*','tix*','nmake','tdbc*','itcl*','sqlite*','thread*')
 # the two programs, and the icon they share
-sys.path.insert(0,'respec'); from paint import Paint
-def icon(n): p=Paint(n,n); p.disc(n/2,n/2,n*.42,'#ecc56c'); p.disc(n/2,n/2,n*.2,'#14161c'); return struct.pack('<IiiHHIIiiII',40,n,2*n,1,32,0,4*n*n,0,0,0,0)+p.flat()+bytes((n+31)//32*4*n)
-pics=[(n,icon(n)) for n in(16,24,32,48,64)]; at=6+16*len(pics); head=struct.pack('<HHH',0,1,len(pics))
-for n,b in pics: head+=struct.pack('<BBBBHHII',n,n,0,0,1,32,len(b),at); at+=len(b)
+sys.path.insert(0,'respec'); from paint import icon
+def bitmap(n): p=icon(n); return p.png() if n>99 else struct.pack('<IiiHHIIiiII',40,n,2*n,1,32,0,4*n*n,0,0,0,0)+p.flat()+bytes((n+31)//32*4*n)
+pics=[(n,bitmap(n)) for n in(16,20,24,32,40,48,64,256)]; at=6+16*len(pics); head=struct.pack('<HHH',0,1,len(pics))
+for n,b in pics: head+=struct.pack('<BBBBHHII',n%256,n%256,0,0,1,32,len(b),at); at+=len(b)
 open(O+'/app.ico','wb').write(head+b''.join(b for _,b in pics))
 open(O+'/version.cs','w').write('[assembly:System.Reflection.AssemblyTitle("PoE2 Respec")][assembly:System.Reflection.AssemblyProduct("PoE2 Respec")][assembly:System.Reflection.AssemblyVersion("%s.0")][assembly:System.Reflection.AssemblyInformationalVersion("%s")]'%(VERSION,VERSION))
 def program(out,*more): subprocess.run([os.environ['WINDIR']+'/Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/optimize','/target:winexe','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll','/r:Microsoft.CSharp.dll','/win32icon:'+os.path.abspath(O+'/app.ico'),'/out:'+out,*more,'tools\\app.cs',os.path.abspath(O+'/version.cs')],check=True)
