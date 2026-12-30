@@ -11,7 +11,7 @@ from advice import gearlist,gemlist,keys,trade
 from ask import ascend,better,buffs,grow,missing,names,packed,pick,priority,rewards,shopping,supports,worth
 from calc import CALCS,ROOT,lua,read,warm
 from report import report
-from search import Search,ids
+from search import Search,ids,moved
 from trees import buildfile,picture,placed,tree
 LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
 def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,hashlib.sha1(json.dumps(key).encode()).hexdigest()[:12]))
@@ -170,7 +170,7 @@ def main():
             find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result(); gifts=gifts.result()
         put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'quests':gifts,'steps':every,'busy':after}); buildfile(p,steps,T,O+'/plan.build')
         return O,IN,a,p,steps,each,nxt,C,gaps,walk,find,picture(p,steps,T,O+'/plan.svg')
-    try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(r.split(':')[0][1:] for r in Search.rows.split(';')) # what each passive did for the last plan
+    try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(moved(Search.rows)) # what each passive did for the last plan
     except (TypeError,OSError): pass
     if not a.auto: return report(*plan(IN,None,None))
     src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),12]

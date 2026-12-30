@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from time import time
 import calc
 class Search:
-    known=rows='' # the passives that did something in this run, and what they did in the last full look, or for the last plan
+    known=rows='' # the passives that did something in this run, with a minus if that was only for your defences, and what they did in the last full look, or for the last plan
     def __init__(s,n,**env):
         calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rounds=0; s.seen=s.part=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
         def start(i): calc.tell(s.P[i],'opt.lua',dict(env,SERVE=1)); return s.answer(i)
@@ -19,7 +19,7 @@ class Search:
     def values(s,plan,only=''):
         """What each passive does, seen from this plan. only: just these, the others keep what they had."""
         n=len(s.P); had=s.part if not only and s.seen==plan and s.part else ('','') # some just got their value
-        rows=';'.join(filter(None,[had[1],*(x[0] for x in s.all(lambda i:('VALUE',plan,i,n,Search.known,only,had[0])))])); s.part=(only,rows) if only else None; Search.known=','.join({*Search.known.split(','),*(r.split(':')[0][1:] for r in rows.split(';'))}-{''})
+        rows=';'.join(filter(None,[had[1],*(x[0] for x in s.all(lambda i:('VALUE',plan,i,n,Search.known,only,had[0])))])); s.part=(only,rows) if only else None; Search.known=','.join({*Search.known.split(','),*moved(rows)}-{''})
         if not only: Search.rows=rows
         s.use(plan,rows,only)
     def use(s,plan,rows,only=''): s.all(lambda i:('SET',plan,rows,only)); s.seen=plan; s.sure=not only
@@ -66,4 +66,7 @@ class Search:
             try: q.stdin.write(b'QUIT\n'); q.stdin.flush(); calc.back(q) if calc.hear(q,'END')[1] else calc.drop(q)
             except OSError: calc.drop(q) # it stopped by itself
         s.P=[]
+def moved(rows):
+    """The passives in what values() found. The last ten numbers of each are the defences and the like, the ones before are damage."""
+    return ['-'*(not any(float(v) for v in x.split(',')[:-10]))+k[1:] for k,x in (r.split(':') for r in rows.split(';') if r)]
 def ids(plan): return {int(x) for x in plan.split(',') if x}
