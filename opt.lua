@@ -1,5 +1,6 @@
 -- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, R max refunds, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs, SEED, SECS
--- GOAL: passives of a later tree, numbers split by commas. Then only those may be taken, and none of them refunded, so that no point is wasted on the way there.
+-- GOAL: passives of a later tree, numbers split by commas. None of them gets refunded, and any other one has to be worth the refund it costs you later.
+-- TAKE: passives to take, numbers split by commas. Then nothing is searched, and this plan is worked out.
 dofile((LIB:gsub('lib.lua','core.lua')))
 local E=function(k,d) return tonumber(os.getenv(k) or "") or d end
 local PTS,R,W,SEED,SECS=E("POINTS",0),E("R",10),E("W",.5),E("SEED",1),E("SECS",40) math.randomseed(SEED)
@@ -32,7 +33,7 @@ local ALL evals=0
 -- It is only used to search: every new best plan is scored again by the full calculator.
 local FAST={requirementsItems=true,requirementsGems=true,skills=true} local fcf={}
 local function calc(g,a,ov,skip,fast) pickskill(g,a) if not fast then return CF(ov,false,nil,skip) end
-  local k=g.."/"..a fcf[k]=fcf[k] or build.calcsTab:GetMiscCalculator() FAST.skipEHP=skip return fcf[k](ov,false,FAST) end
+  local k=g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip return fcf[k](ov,false,FAST) end
 local B,BF -- the starting build, scored in full and in fast mode
 local function score(set,fast) evals=evals+1
   local add,rem,flex={},{},0
@@ -41,7 +42,7 @@ local function score(set,fast) evals=evals+1
   local ov,r={addNodes=add,removeNodes=rem},{dmg={}}
   for i,s in ipairs(SKILLS) do local fast=fast and not s.slow
     local d,o=skilldmg(s,function(g,a,skip) return calc(g,a,ov,skip,fast) end,i>1,ov) r.dmg[i]=d
-    if i==1 then r.ehp=num(o.TotalEHP) r.hit=math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken))
+    if i==1 then r.ehp,r.hit=safe(o,s)
       r.need=0 for _,a in ipairs{"Str","Dex","Int"} do r.need=r.need+math.max(0,num(o["Req"..a])-num(o[a])) end r.need=math.max(0,r.need-5*flex)
       r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end end
   -- fast mode can be off by a fixed amount (it may count Spirit from granted skills twice), so measure from its own start
@@ -65,18 +66,27 @@ local function extra(n) return (n.extra or n.unknown) and (not SKILLS[1].parts o
 local dropped=unread
 -- standalone value of each node, and locks
 assert(N0>=size(all)*.5,"could not find where this tree starts")
-local val,why={},{}
-for n in pairs(ORIG) do local s=copy(ORIG) s[n]=nil local r=score(s,true) val[n]=math.max(0,-val0(r))
+local val,why,TAKE={},{},os.getenv("TAKE")
+-- Passives with the same text do the same, so each text is worked out once. ponytail: a jewel that changes passives around it breaks that
+-- RATE "1/6": only work out the first of six shares and print it. VALS: a file with all of those, so that several searches of the same build do not each start with this.
+local same,RATE,mine,turn={},os.getenv("RATE"),nil,0 local function text(n,sign) return sign..(n.isAttribute and "attribute" or table.concat(n.sd or {},"/")) end
+if RATE then local a,b=RATE:match("(%d+)/(%d+)") mine=function() turn=turn+1 return turn%tonumber(b)==tonumber(a)%tonumber(b) end elseif os.getenv("VALS") then for s,id,v,o in readfile(os.getenv("VALS")):gmatch("RATE|(.)(%d+)|(%S+)|(%S+)") do same[text(sp.nodes[tonumber(id)],s)]={tonumber(v),tonumber(o)} end end
+local function once(n,sign) local k=text(n,sign) if not same[k] then if mine and not mine() then same[k]={0,0} return 0,0 end local s=copy(ORIG) s[n]=sign=="+" or nil local r=score(s,true) same[k]={val0(r),obj(r)} if mine then print(string.format("RATE|%s%d|%.9g|%.9g",sign,n.id,unpack(same[k]))) end end return unpack(same[k]) end
+local function sorted(t) local l={} for n in pairs(t) do l[#l+1]=n end table.sort(l,function(a,b) return a.id<b.id end) return l end
+if not TAKE then for _,n in ipairs(sorted(ORIG)) do local v,o=once(n,"-") val[n]=math.max(0,-v)
   local k=not free(n) and "fixed" or (n.allocMode or 0)~=0 and "weapon set" or (extra(n) or dropped(n)) and "unreadable" or (os.getenv("FREE")==nil and not n.isAttribute and val[n]<5e-4) and "no effect seen" or nil
   if GOAL and GOAL[n.id] then k="later tree" elseif GOAL and k=="no effect seen" then k=nil end -- the later tree already judged those
-  val[n]=math.max(0,-obj(r)) -- losing a node that breaks a floor costs more than its damage and defence
-  if k then LOCK[n]=true why[n]=k end end
-local function ok(n) return (not GOAL or GOAL[n.id]) and free(n) and not extra(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
+  val[n]=math.max(0,-o) -- losing a node that breaks a floor costs more than its damage and defence
+  if k then LOCK[n]=true why[n]=k end end end
+-- a passive with a line that nobody reads may be taken for its other lines, but not if that line sounds like a price you pay
+local function price(n) for _,l in ipairs(n.sd or {}) do local x=l:lower() if (x:find("^lose ") or x:find("reflected back") or x:find("applied to you") or x:find("slower") or x:find("less effect")) and unread({sd={l}}) then return true end end end
+local function ok(n) return free(n) and not price(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end
 local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) do d[n]=0 q[#q+1]=n end for n in pairs(set) do if (n.allocMode or 0)==0 then d[n]=0 q[#q+1]=n end end
   while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
-for n,d in pairs((bfs(ORIG,7))) do if d>0 and #(n.sd or {})>0 then local s=copy(ORIG) s[n]=true val[n]=math.max(0,val0(score(s,true))) end end
+if not TAKE then local far=bfs(ORIG,7) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then val[n]=math.max(0,(once(n,"+"))) end end end if RATE then return end if os.getenv("TIMES") then print("TIMES|"..evals.."|"..os.clock().."|slow "..tostring(SKILLS[1].slow).." "..tostring(SKILLS[2] and SKILLS[2].slow)) end
 local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c+1 end end return c end
-local function pay(s) return .003*refunds(s) end -- a refund costs gold and clicks, so it has to earn something
+local function off(s) local c=0 for n in pairs(GOAL and s or {}) do if not ORIG[n] and not GOAL[n.id] then c=c+1 end end return c end
+local function pay(s) return .003*(refunds(s)+off(s)) end -- a refund costs gold and clicks, so it has to earn something
 local best,bs=copy(ORIG),0
 local t0,memo=os.clock(),{}
 local function try(s) local k={} for n in pairs(s) do if not ORIG[n] then k[#k+1]=n.id end end for n in pairs(ORIG) do if not s[n] then k[#k+1]=-n.id end end table.sort(k) k=table.concat(k,",")
@@ -99,7 +109,9 @@ local function fill(s,o,kick) local miss=0 -- kick: first take one path even if 
   return s,o end
 -- What a passive is worth depends on the rest of the plan: attack speed is worth little once cooldowns are the limit. So value the tree again on the best plan so far.
 local valued=0 local function revalue() valued=bs for n in pairs(val) do if (best[n] or ORIG[n]) and not LOCK[n] then local s,had=copy(best),best[n] s[n]=not had or nil local o,b=obj(score(s,true)),bs+pay(best) val[n]=math.max(0,had and b-o or o-b) end end end
-local cs,cv=fill(copy(ORIG),0)
+local cs,cv if TAKE then for id in TAKE:gmatch("%d+") do best[assert(sp.nodes[tonumber(id)],"no such passive")]=true end assert(conn(best) and size(best)<=BUDGET,"that plan does not hold together") SECS=0 else local s=copy(ORIG)
+  -- FIRST: what the last plan told you to take. Start from it, as far as it still fits
+  for id in (os.getenv("FIRST") or ""):gmatch("%d+") do local n=sp.nodes[tonumber(id)] if n and ok(n) and not s[n] and size(s)<BUDGET then s[n]=true end end if not conn(s) then s=copy(ORIG) end cs,cv=fill(s,try(s)) end
 while os.clock()-t0<SECS do if bs>valued then revalue() end local s,add=copy(cs),{} for n in pairs(cs) do if not ORIG[n] then add[#add+1]=n end end
   -- undo a random part of the plan, give back refunded nodes, then rebuild
   for _=1,math.random(1,math.max(1,#add)) do local i=math.random(math.max(1,#add)) local n=add[i] if n and s[n] then s[n]=nil if not conn(s) then s[n]=true end end end
@@ -111,6 +123,13 @@ end
 -- drop swaps that do not earn their refund: try undoing each added leaf for a refunded node
 local r=score(best) local take,ref={},{}
 for n in pairs(best) do if not ORIG[n] then take[#take+1]=n end end for n in pairs(ORIG) do if not best[n] then ref[#ref+1]=n end end
+-- With nothing to refund the plan can be taken in any order, so head for what gives the most for each point, with the passives on the way to it included.
+local TURN,TO={},{} if not TAKE and #ref==0 and #take>1 then local cur,at,k=copy(ORIG),0,0 while k<#take do local bv,bs,bp
+    for _,n in ipairs(take) do if not cur[n] then local from,q,h,hit={[n]=n},{n},1,nil -- the shortest way back to the tree so far
+      while q[h] and not hit do for _,m in ipairs(q[h].linked) do if cur[m] or ISROOT[m] then hit=q[h] break elseif best[m] and not from[m] then from[m]=q[h] q[#q+1]=m end end h=h+1 end
+      if hit then local path,s={hit},copy(cur) while path[#path]~=n do path[#path+1]=from[path[#path]] end for _,x in ipairs(path) do s[x]=true end
+        if conn(s) then local v=val0(score(s,true)) local per=(v-at)/#path-1e-5*#path if not bv or per>bv then bv,bs,bp=per,{s,v},path end end end end end
+    if not bp then TURN={} break end for _,x in ipairs(bp) do k=k+1 TURN[x]=k if x~=bp[#bp] then TO[x]=bp[#bp].dn end end cur,at=bs[1],bs[2] end end
 -- apply for real, choosing attributes for +5 nodes, then rescore from the changed build itself
 local function real() out() CF=build.calcsTab:GetMiscCalculator() local keep=ORIG ORIG=best local q=score(best) ORIG=keep return q end
 for _,n in ipairs(ref) do n.alloc=false sp.allocNodes[n.id]=nil end
@@ -128,7 +147,7 @@ local fin={} for id,n in pairs(sp.allocNodes) do if not ISROOT[n] and #n.linked>
 if unmute then unmute() end local OUT=os.getenv("OUT") local f=assert(io.open(OUT..".xml","wb")) f:write((build:SaveDB("b"))) f:close()
 -- plan file
 local function js(v) if type(v)=="table" then if v[1]~=nil or next(v)==nil then local t={} for _,x in ipairs(v) do t[#t+1]=js(x) end return "["..table.concat(t,",").."]" end local t={} for k,x in pairs(v) do t[#t+1]=js(tostring(k))..":"..js(x) end return "{"..table.concat(t,",").."}" elseif type(v)=="number" then return string.format("%.6g",v) elseif type(v)=="boolean" then return tostring(v) end return '"'..tostring(v):gsub('[%c"\\]',function(c) return string.format("\\u%04x",c:byte()) end)..'"' end
-local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id end return {id=n.id,name=attr[n.id] or n.dn,notable=n.type=="Notable",text=table.concat(n.sd or {}," / "),links=L,val=val[n] or 0,needs=(function() local t={} for _,id in ipairs(n.unlockConstraint and n.unlockConstraint.nodes or {}) do local x=sp.nodes[id] if x and not x.ascendancyName and (all[x] or not all[n]) then t[#t+1]=id end end return t end)()} end
+local function info(n) local L={} for _,m in ipairs(n.linked) do L[#L+1]=m.id end return {id=n.id,turn=TURN[n] or false,to=TO[n] or false,name=attr[n.id] or n.dn,notable=n.type=="Notable",text=table.concat(n.sd or {}," / "),links=L,val=val[n] or 0,needs=(function() local t={} for _,id in ipairs(n.unlockConstraint and n.unlockConstraint.nodes or {}) do local x=sp.nodes[id] if x and not x.ascendancyName and (all[x] or not all[n]) then t[#t+1]=id end end return t end)()} end
 local keep,T,Rf,lk={},{},{},{} for n in pairs(ORIG) do keep[#keep+1]=info(n) end for _,n in ipairs(take) do T[#T+1]=info(sp.nodes[n.id]) end for _,n in ipairs(ref) do Rf[#Rf+1]=info(n) end
 for n,k in pairs(why) do if k=="unreadable" or k=="no effect seen" then lk[#lk+1]={name=n.dn,why=k,text=table.concat(n.sd or {}," / ")} end end
 local sk={} for i,x in ipairs(SKILLS) do sk[i]={name=x.name,weight=x.w,before=B.dmg[i],after=q.dmg[i],limited=x.thr~=nil,kind=x.kind or ""} end

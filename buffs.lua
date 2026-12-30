@@ -5,7 +5,7 @@
 -- 3. With ORDER, which gem to get first. FINAL is the supports you should end up with, like SUP. UP levels, like "Skill=8|Skill=7". ADD new buffs, and OFF the ones that go when those come. Prints STEP|skill|sup, up or on|what|boss gain|pack gain|life gain, best next one first.
 dofile((LIB:gsub('lib.lua','core.lua')))
 local W,LV,GEM=tonumber(os.getenv("W") or "") or .5,build.characterLevel,tonumber(os.getenv("GEM") or "") or 20 local part,of=tonumber(os.getenv("PART") or 0),tonumber(os.getenv("OF") or 1)
-local function measure(ov,extra) local r={} for i,x in ipairs{{os.getenv("COMBO"),"boss"},{os.getenv("CLEAR"),"pack"}} do local text=extra and extra(x[1]) or x[1] local d,o=skilldmg(setcombo(text,x[2]),function(g,a,skip) pickskill(g,a) return CF(ov or {},false,nil,skip) end,i>1,ov or {}) r[i]=math.max(d,1e-9) if i==1 then r[3]=math.max(1,num(o.TotalEHP)) end end return r end
+local function measure(ov,extra) local r={} for i,x in ipairs{{os.getenv("COMBO"),"boss"},{os.getenv("CLEAR"),"pack"}} do local c=setcombo(extra and extra(x[1]) or x[1],x[2]) local d,o=skilldmg(c,function(g,a,skip) pickskill(g,a) return CF(ov or {},false,nil,skip) end,i>1,ov or {}) r[i]=math.max(d,1e-9) if i==1 then r[3]=math.max(1,(safe(o,c))) end end return r end
 local function gain(r,B) return W*.5*(math.log(r[1]/B[1])+math.log(r[2]/B[2]))+(1-W)*math.log(r[3]/B[3]) end
 if tonumber(os.getenv("ASC") or "") then edge() CF=build.calcsTab:GetMiscCalculator()
   local own,asc,left={},sp.curAscendClassName,tonumber(os.getenv("ASC")) for _,n in pairs(sp.allocNodes) do if n.ascendancyName==asc then own[n]=true if n.type~="AscendClassStart" then left=left-1 end end end

@@ -28,6 +28,9 @@ from optimize import gearlist,keys
 assert keys(['Fire Trap','Shroud','Lash','Stab','Ice Trap'],{'Fire Trap':'trap','Ice Trap':'trap','Shroud':'stealth','Stab':'melee'})==[['Left mouse','Stab'],['Right mouse','Lash'],['Q','Shroud'],['E','Fire Trap'],['R','Ice Trap']]
 r=lambda s,n,d,l,e=0:dict(slot=s,name=n,text='',v=d+l,dmg=d,life=l,empty=e); g=gearlist(dict(lines=[],uniques=[],runes=[r('Boots','Life',0,.1),r('Gloves','Life',0,.1),r('Helmet','Life',0,.1,1),r('Helmet','Small',0,.05,1),r('Weapon 1','Iron',.05,0),r('Weapon 1','Life',0,.1)]),32,None)['runes']
 assert [(x['name'],x['empty'],x['slots']) for x in g]==[('Life',['Helmet'],['Boots','Gloves','Main hand']),('Iron',[],['Main hand'])],g
+b=lambda s,n,v:dict(slot=s,name=n,level=33,v=v,dmg=v,life=0,why='it impales',boss=v,pack=0); shop=dict(lines=[],uniques=[],runes=[],bases=[b('Weapon 1 Swap','Spike Trap',.1),b('Weapon 1 Swap','Bladed Trap',.05),b('Weapon 1','Same',.004)]); k=gearlist(shop,34,'X')['bases']; assert [(x['name'],x['slot'],x['why']) for x in k]==[('Spike Trap','Second weapon set','it impales')] and k[0]['url'].startswith('https://www.pathofexile.com/trade2/'),k # the best of each slot, if it is worth it
+from optimize import lines,moved
+m=moved('1|1|1|1|10|11|Mana back a second=10=12;Mana=100=105|'.split('|'),'x','y'); assert list(lines('5% increased maximum Mana / +5 to Strength',m))==[('5% increased maximum Mana','100 \u2192 105'),('+5 to Strength','')]
 import connect
 assert connect.lock(connect.lock(b'secret'),True)==b'secret' and b'secret' not in connect.lock(b'secret')
 print('ok')
