@@ -48,6 +48,8 @@ jobs:
         shell: bash
         env:
           PYTHONUTF8: "1"
+          TEMP: ${{ runner.temp }}   # the usual one has a short name, RUNNER~1, and then setup does not find the open app
+          TMP: ${{ runner.temp }}
 
   # Merges the pull request once every test above has passed.
   # Never for forks (anyone can open one), drafts, or a pull request into another branch.
