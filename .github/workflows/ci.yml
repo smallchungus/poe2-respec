@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:   # test_overlay.py and test_app.py are not here: they need the finished plan of a real character
+          - name: math
+            run: python tests/test_math.py
+          - name: quick
+            run: |
+              choco install ffmpeg -y --no-progress | tail -1
+              python tests/test_optimize.py
+              python tests/test_damage.py
+              python tests/test_gamedata.py
+              python respec/paint.py
+          - name: setup
+            run: |
+              python tools/build_app.py ci-build --no-pictures
+              python tests/test_setup.py ci-build
+    name: test (${{ matrix.name }})
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: PathOfBuildingCommunity/PathOfBuilding-PoE2
+          ref: v0.28.0   # the version in README.md
+          path: pob
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: ${{ matrix.run }}
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+          TEMP: ${{ runner.temp }}   # the usual one has a short name, RUNNER~1, and then setup does not find the open app
+          TMP: ${{ runner.temp }}
+
+  # Merges the pull request once every test above has passed.
+  # Never for forks (anyone can open one), drafts, or a pull request into another branch.
+  merge:
+    needs: test
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.html_url }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Merge
+        run: |
+          for i in 1 2 3 4 5; do   # GitHub refuses while another merge is going through
+            gh pr merge "$PR" --merge --match-head-commit "$SHA" && exit 0
+            sleep 10
+          done
+          exit 1

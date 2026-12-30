@@ -3,7 +3,7 @@ import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
 import os,re,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports
-from calc import lua
+from calc import CALCS,lua
 from quests import ROWS
 from search import Search,ids
 from trees import tree as map_
@@ -53,7 +53,7 @@ def every(_): # nothing beats what the search finds: every single tree of up to 
     fits={k for k,n in N.items() if n.get('stats') and not any(n.get(x) for x in('isKeystone','isJewelSocket','ascendancyName','classesStart','isMultipleChoiceOption','isOnlyWeaponSet','isFreeAllocate'))}
     root=next(k for k,n in N.items() if 'Ranger' in n.get('classesStart',())); all=now={frozenset()}
     for _ in range(7): now={t|{b} for t in now for a in t|{root} for b in L[a]&fits-t}; all=all|now
-    S=Search(3,IN=ROOT+'/tests/build.xml',POINTS=7,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,mine=S.best(7,0,5); w,top=S.real([','.join(map(str,sorted(t))) for t in all],7,0); S.close()
+    S=Search(min(3,CALCS),IN=ROOT+'/tests/build.xml',POINTS=7,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,mine=S.best(7,0,5); w,top=S.real([','.join(map(str,sorted(t))) for t in all],7,0); S.close()
     assert len(all)>200 and v>=w-1e-6,(len(all),v,mine,w,top); return '%d trees one by one, and none beats the %.4f of the search'%(len(all),v)
 C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4',"Viper Strike, Viper's Bite, Dagger Stab"]
 if __name__=='__main__':
