@@ -4,11 +4,13 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 
 ## Windows app
 
-1. Download `PoE2-Respec-Windows.zip` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and unzip the whole folder.
-2. Open `PoE2 Respec.exe`, paste a build link and press "Make a plan". The first plan takes about a minute and a half. After that, "Update my plan" shows what to refund and take in about 15 to 20 seconds, and the rest in about 40.
+1. Download `PoE2-Respec-Setup.exe` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and double-click it. It asks nothing, needs no admin rights, and the app opens by itself.
+2. Paste a build link and press "Make a plan". The first plan takes about a minute and a half. After that, "Update my plan" shows what to refund and take in about 15 to 20 seconds, and the rest in about 40.
 3. "Open the overlay" shows the plan on top of the game, "Full plan" opens it in your browser, and "Add to Build Planner" saves it where the game looks for it.
 
-Nothing to install. It only goes online to fetch the link you paste, and to open the wiki and trade pages you click. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
+The setup puts an icon on your desktop and in the Start menu. Run a newer one any time to update, or the same one to repair: your plans stay. To remove it, use "Installed apps" in the Windows settings.
+
+It only goes online to fetch the link you paste, and to open the wiki and trade pages you click. The app is not signed, so Windows may say "Windows protected your PC" the first time: click "More info" and "Run anyway". If you would rather not run it, use the steps below, which run the same code.
 
 ## Combos
 
@@ -135,7 +137,7 @@ Needs Windows, Git and Python 3.9 or newer. No Python packages. Run in this fold
 
     git clone --depth 1 --branch v0.28.0 https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob
 
-That is the version this was tested with. `python respec/app.py` opens the window, `python tools/build_app.py` builds the app.
+That is the version this was tested with. `python respec/app.py` opens the window, `python tools/build_app.py` builds the app and its setup, and `python tests/test_setup.py dist` tries that setup on copies. For a release add `--no-pictures`, because the pictures of the tree belong to Grinding Gear Games.
 
 ## Use
 

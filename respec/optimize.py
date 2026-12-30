@@ -9,11 +9,10 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gains,gearlist,gemlist,keys,trade
 from ask import ascend,better,buffs,grow,missing,names,packed,packs,pick,priority,rewards,shopping,supports,worth
-from calc import ROOT,lua,read,warm
+from calc import CALCS,ROOT,lua,read,warm
 from report import report
 from search import Search,ids
 from trees import buildfile,picture,placed,tree
-CALCS=max(2,min(8,(os.cpu_count() or 4)//2)) # how many calculators look for a tree together
 LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
 def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,hashlib.sha1(json.dumps(key).encode()).hexdigest()[:12]))
 def kept(O,name,key,make):

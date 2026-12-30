@@ -33,6 +33,7 @@ class Paint:
         p=make('GdipCreatePath',0)
         for a,(i,j) in enumerate(((x,y),(x+w-2*r,y),(x+w-2*r,y+h-2*r),(x,y+h-2*r))): G.GdipAddPathArc(p,f(i),f(j),f(2*r),f(2*r),f(180+90*a),f(90))
         G.GdipClosePathFigure(p); s.fill(c,255,lambda b:G.GdipFillPath(s.g,b,p)); G.GdipDeletePath(p)
+    def flat(s): G.GdipFlush(s.g,1); b=s.raw.raw; return b''.join(b[y*s.w*4:(y+1)*s.w*4] for y in reversed(range(s.h))) # rows from the bottom up, as an icon file wants them
     def photo(s):
         G.GdipFlush(s.g,1); b=s.raw.raw; o=bytearray(s.w*s.h*3); o[0::3],o[1::3],o[2::3]=b[2::4],b[1::4],b[0::4]; return tk.PhotoImage(data=b'P6 %d %d 255 '%(s.w,s.h)+bytes(o))
 PILL={}
