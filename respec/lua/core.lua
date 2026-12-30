@@ -349,7 +349,7 @@ local function loop(s,get,ov) local B=tiers(s.B or impbonus(ov),false) local gap
   if s.wpay<1 then for _,p in ipairs(s.parts) do if p.boil and not s.paid then s.paid=s.wpay local d,m=loop(s,get,ov) s.paid=nil return d,m end end for _,p in ipairs(s.parts) do if p.wardcost>0 then dmg=dmg-p.use*(1-s.wpay)*(1+after)*ley end end end
   local pay=(FREEMANA or cost<=0) and 1 or math.min(1,(back+pool*(SHOT and 1 or T/RULE.long))/cost) s.pay=pay
   s.info={B=B,cowed=cowed*scary/RULE.intimidate*RULE.cowed,made=W.made/T,blind=W.blind/T,rotten=W.rotten/T,still=math.min(.9,(W.numbs*RULE.numb+(thaw>0 and T/thaw*RULE.freeze or 0))/T),cost=cost,back=back,lasts=not FREEMANA and cost>back and pool/(cost-back)*T or nil,time=T,busy=time,got=got,gap=gap,imp=imp/math.max(dmg,1),dmg=dmg,put=put,want=want,dot=dot/math.max(dot+dmg/T,1),thaw=thaw,after=after,sick=sick,poison=poison/math.max(dot+dmg/T,1),wound=wound,shards=shards/math.max(dmg,1),hidden=hidden,tally={math.min(5,math.floor(W.haz/T*8+.5)),math.min(10,math.floor(W.sick/T*4+.5))}} if SHOT then return (dmg+dot*T)*math.min(1,SHOT/T)*pay,main end return (dmg/T+dot)*pay,main end
--- Jagged Edge: every Impale you take out leaves a shard on your weapons for 8 seconds, and shards add physical damage to melee hits. SHARDS is how many the combo keeps up.
+-- Jagged Edge: every Impale you take out leaves a shard on your weapons for 8 seconds, and shards add physical damage to melee hits. SHARDS is how many the combo keeps up, and s.near a guess at that, which saves a second look when it is right.
 -- How many Impales come out does not depend on the shards, so the first round with all of them gives the number. ponytail: packs get none, they die before shards add up.
 -- Some buffs grow while you fight, and the calculator wants to be told how far they are. ponytail: a boss that stays close for the whole fight, and nothing on packs
 -- Wind Dancer gains a stage every so often and loses all of them when you are hit, so what counts is how many it has on average between two hits
@@ -365,8 +365,8 @@ local JAG,JAGTIME,ready=0,8,false function edge() look() growing() local db=buil
   if not ready then ready=true for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then local function many(k,var,c) for i=1,k do give(n.modList,modLib.createMod(var,"BASE",1,"Combo",when(c..i))) end end many(40,"Multiplier:JaggedEdgeShards","Shard") many(5,"Multiplier:HazardsTriggeredPast8s","Haz") many(10,"Multiplier:PoisonAppliedRecently","Pois")
     give(n.modList,modLib.createMod("LuckyHitsChance","BASE",100,"Combo",when("Lucky"))) for k,text in pairs(MOODS) do for _,m in ipairs(modLib.parseMod(text)) do m[#m+1]=when(k) give(n.modList,m) end end CF=build.calcsTab:GetMiscCalculator() break end end end end
 edge()
-local function sharded(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end SHARDS=JAG local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
-  if s.shards<JAG then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
+local function sharded(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end local n=s.near or JAG SHARDS=n local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
+  if s.shards~=n then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
 -- The first time a combo is played, its traps and Poisons are counted. From then on passives that need those get the number.
 function counting(s,play) TALLY=(USES or not MEMO) and s.tally or NONE local a,b,c=play() if not s.tally then s.tally=s.info and s.info.tally or c if USES then TALLY=s.tally a,b=play() end end TALLY=NONE return a,b end
 function loopdmg(s,get,ov) return counting(s,function() return sharded(s,get,ov) end) end

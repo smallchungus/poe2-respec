@@ -3,8 +3,9 @@
 -- SERVE: stay open and answer questions, one a line. search.py asks several of these at the same time. A plan is written like TAKE, and is always the difference with the build in IN.
 --   VALUE|plan|share|shares|known|only   what taking or losing each passive does to every number the score looks at, seen from this plan. known: the passives that did something last time. only: just these
 --   SET|plan|rows|only              search from this plan with those values. With only, the values of the others stay
---   SEARCH|seed|ms|points|refunds|hold   thousands of trees, scored by adding those values up. The best ones, small changes and big ones. With hold the plan itself stays as it is
+--   SEARCH|seed|ms|points|refunds|hold   thousands of trees, scored by adding those values up. The best ones, small changes and big ones, each with that score. With hold the plan itself stays as it is
 --   TRY|plan|plan...                the real score of each, if it keeps the rules, the points it needs, and its refunds
+--   GLANCE|plan|plan...             the same in half the time: how much a skill gains from Shroud and the like is taken from the plan the values belong to, if none of the passives between the two asks for that
 --   LEARN|plan:numbers;...          what TRY said about these trees, to guess better from now on
 --   DONE|plan|out                   works that plan out, writes it, and stops
 dofile((LIB:gsub('lib.lua','core.lua')))
@@ -55,7 +56,7 @@ local function score(set,fast,from,had) evals=evals+1
   local ov,r={addNodes=add,removeNodes=rem},{dmg={}} had=had or {} -- had: the boss fight and the pack fight ask for some of the same numbers
   for i,s in ipairs(SKILLS) do local fast=fast and not s.slow
     local function get(g,a,skip) local k=key(g,a,fast) local h=had[k] if not h or h[3] and not skip then h=known(from,g,a,skip,fast,get) if not h then h={calc(g,a,ov,skip,fast)} h[3]=skip end had[k]=h end return h[1],h[2] end
-    local d,o=skilldmg(s,get,i>1,ov) r.dmg[i]=d
+    local d,o=skilldmg(s,get,i>1,ov) r.dmg[i]=d s.near=s.shards
     if i==1 then r.ehp,r.hit=safe(o,s)
       r.need=0 for _,a in ipairs{"Str","Dex","Int"} do r.need=r.need+math.max(0,num(o["Req"..a])-num(o[a])) end r.need=math.max(0,r.need-5*flex)
       r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end end
@@ -106,12 +107,14 @@ local function near(x) local t={} for _,n in ipairs(sorted(x)) do t[#t+1]={n,"-"
 -- Most passives do nothing for a build: minions, bows, warcries. known: the ones that did something last time. All others are tried twelve at once, and one by one only if that moves a number. With a minus in known it only did something for your defences. skip: what already has a value for this plan.
 local MINDS={} local function minds(n) if not MINDS[n] then local c={} MINDS[n]=c local function see(m) for _,t in ipairs(m) do if t.var then c[t.var]=true end for _,v in ipairs(t.varList or {}) do c[v]=true end end if type(m.value)=="table" and m.value.mod then see(m.value.mod) end end for _,m in ipairs(n.modList or {}) do see(m) c.freeze=c.freeze or m.name:find("Freeze")~=nil end end return MINDS[n] end -- the conditions its lines ask for
 local function moods(l) local c={} for _,n in ipairs(l) do for k in pairs(minds(n)) do c[k]=true end end return c end
+-- A passive that already has a value, from the last plan or the last round, is only looked at again if it does something else now. Up to eight small ones are tried at once, and if together they do about what they did before, each keeps its value.
+local X,XF,D,LAST,HX -- the plan the values belong to, its numbers, the values, and what the calculator said about that plan
 local function value(x,share,shares,known,only,skip) local seen,out,s,jobs,open,HAD={},{},copy(x),{},{},{} local b=flat(score(x,true,nil,HAD))
-  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true local kind=not known or known[text(e[1],"")] or "none" if kind==true then jobs[#jobs+1]={e} else local g=open[kind] if not g or #g==12 then g={} open[kind]=g jobs[#jobs+1]=g end g[#g+1]=e end end end
-  local function with(g,light) local l={} for i,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil l[i]=e[1] end local c=moods(l) local f=flat(score(s,true,{had=HAD,minds=c,light=light and not c.freeze})) local any,safe=nil,true for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true safe=safe and i>ND-2 end end return any and f,safe end
-  for i,g in ipairs(jobs) do if i%shares==share then local any,safe=true,false if #g>1 then any,safe=with(g) end for _,e in ipairs(any and g or {}) do local f=with({e},safe) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
-local X,XF,D,LAST -- the plan the values belong to, its numbers, and the values
-local function set(x,rows,only) X=x if only then for k in pairs(only) do D["+"..k],D["-"..k]=nil,nil end else D={} end XF=flat(score(x,true)) for sign,id,v in rows:gmatch("([+-])(%d+):([^;]+)") do local t={} for d in v:gmatch("[^,]+") do t[#t+1]=tonumber(d) end local n=sp.nodes[tonumber(id)] if n and #t==#XF then D[text(n,sign)]=t end end
+  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true local d=D and D[k] if d then local size=0 for i=1,ND do size=size+math.abs(d[i]) end local g=open.old if not g or #g==8 or g.size+size>.15 then g={size=0,old=true} open.old=g jobs[#jobs+1]=g end g[#g+1]=e g.size=g.size+size else local kind=not known or known[text(e[1],"")] or "none" if kind==true then jobs[#jobs+1]={e} else local g=open[kind] if not g or #g==12 then g={} open[kind]=g jobs[#jobs+1]=g end g[#g+1]=e end end end end
+  local function with(g,light) local l={} for i,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil l[i]=e[1] end local c=moods(l) local f=flat(score(s,true,{had=HAD,minds=c,light=light and not c.freeze})) local any,safe=nil,true for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true safe=safe and i>ND-2 end end return any and f,safe,f end
+  local function same(g,f) for i=1,#f do local sum,all=0,0 for _,e in ipairs(g) do local v=D[text(e[1],e[2])][i] sum=sum+v all=all+math.abs(v) end if math.abs(f[i]-sum)>.25*all+(i<=ND and .004 or .02*LOW[ND-i]) then return false end end return true end
+  for i,g in ipairs(jobs) do if i%shares==share then local any,safe=true,false local f if g.old or #g>1 then any,safe,f=with(g) end if g.old and same(g,f) then for _,e in ipairs(g) do out[#out+1]=e[2]..e[1].id..":"..table.concat(D[text(e[1],e[2])],",") end any=nil elseif g.old then any=true end for _,e in ipairs(any and g or {}) do local f=with({e},safe) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
+local function set(x,rows,only) X=x if only then for k in pairs(only) do D["+"..k],D["-"..k]=nil,nil end else D={} end HX={} XF=flat(score(x,true,nil,HX)) for sign,id,v in rows:gmatch("([+-])(%d+):([^;]+)") do local t={} for d in v:gmatch("[^,]+") do t[#t+1]=tonumber(d) end local n=sp.nodes[tonumber(id)] if n and #t==#XF then D[text(n,sign)]=t end end
   local function with(d) local t={} for i=1,#XF do t[i]=XF[i]+d[i] end return unflat(t) end local r=unflat(XF) local v0,o0=val0(r),obj(r) val={}
   local first=not LAST LAST=true
   for _,e in ipairs(near(x)) do local n,sign=e[1],e[2] local d=D[text(n,sign)] local v,o=0,0 if d then local r=with(d) v,o=val0(r)-v0,obj(r)-o0 end
@@ -182,15 +185,15 @@ local MANY=40 local function search(seed,ms,hold) math.randomseed(seed) BASE=hol
       for _=1,#got>0 and rand(4) or 0 do local i=got[rand(#got)] for _=1,rand(5) do if t[i]==1 and FIX[i]==0 then t[i]=0 end local a=ADJ[i] if #a==0 then break end i=a[rand(#a)] end end n=join(t) if n and n>BUDGET then n=trim(t,n,-1) end end
     if t and n then local lost=NB for i=1,NN do if t[i]==1 then lost=lost-INB[i] end end if lost<=R then local s,c,o,d=fill(t,n,late,rand()<.3) if s then keep(s,c,o,d) if o>co or rand()<math.exp((o-co)/.004) then cs,cc,co=s,c,o end end end end
     if rand()<.05 then cs,co=best,bo cc=0 for i=1,NN do cc=cc+best[i] end end end
-  local function said(s) local t={} for i,n in ipairs(NODES) do if s[i]==1 and not ISROOT[n] then t[n]=true end end return plan(t) end
-  local t={said(best)} for _,x in pairs(by) do t[#t+1]=said(x[2]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2]) end return t,bo,rounds end
+  local function said(s,o) local t={} for i,n in ipairs(NODES) do if s[i]==1 and not ISROOT[n] then t[n]=true end end return plan(t)..string.format(":%.7g",o) end
+  local t={said(best,bo)} for _,x in pairs(by) do t[#t+1]=said(x[2],x[1]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2],x[1]) end return t,bo,rounds end
 local best=copy(ORIG) local bs=0
 if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",table.concat({...},"|"),"\n") io.stdout:flush() end say("READY",N0,#SKILLS)
   while true do local l=io.read("*l") if not l then os.exit(0) elseif l=="QUIT" then return end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
     if c[1]=="VALUE" then say("VAL",table.concat(value(parse(c[2]),tonumber(c[3]),tonumber(c[4]),texts(c[5]),texts(c[6]),texts(c[7])),";"),evals)
     elseif c[1]=="SET" then set(parse(c[2]),c[3],texts(c[4])) say("SET")
     elseif c[1]=="SEARCH" then BUDGET,R=N0+tonumber(c[4]),c[6]=="1" and 0 or tonumber(c[5]) local t,o,n=search(tonumber(c[2]),tonumber(c[3]),c[6]=="1") say("PLANS",table.concat(t,";"),o,n)
-    elseif c[1]=="TRY" then local t={} for i=2,#c do local s=parse(c[i]) local r=score(s,true) t[#t+1]=string.format("%.9g,%d,%d,%d",obj(r)-pay(s),conn(s) and legal(r) and 1 or 0,size(s)-N0,refunds(s)) local f=flat(r) for k=1,ND do t[#t]=t[#t]..string.format(",%.7g",f[k]) end end say("TRIED",table.concat(t,";"))
+    elseif c[1]=="TRY" or c[1]=="GLANCE" then local t={} for i=2,#c do local s=parse(c[i]) local l=c[1]=="GLANCE" and HX and {} if l then for n in pairs(s) do if not X[n] then l[#l+1]=n end end for n in pairs(X) do if not s[n] then l[#l+1]=n end end end local r=score(s,true,l and {had=HX,minds=moods(l)}) t[#t+1]=string.format("%.9g,%d,%d,%d",obj(r)-pay(s),conn(s) and legal(r) and 1 or 0,size(s)-N0,refunds(s)) local f=flat(r) for k=1,ND do t[#t]=t[#t]..string.format(",%.7g",f[k]) end end say("TRIED",table.concat(t,";"))
     elseif c[1]=="LEARN" then for x,f in c[2]:gmatch("([^:;]*):([^;]+)") do local b={s=flags(),f={}} for v in f:gmatch("[^,]+") do b.f[#b.f+1]=tonumber(v) end for n in pairs(parse(x)) do if IX[n] then b.s[IX[n]]=1 end end OBS[#OBS+1]=b end say("LEARN")
     elseif c[1]=="DONE" then best=parse(c[2]) OUT=c[3] break end end end
 if TAKE then best=parse(TAKE) end assert(conn(best),"that plan does not hold together") bs=obj(score(best))-pay(best)
