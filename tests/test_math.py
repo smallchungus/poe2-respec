@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports
 from calc import lua
 from quests import ROWS
+from search import Search,ids
 IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else ROOT+'/tests/build.xml'
 def rules(combo): lua(ROOT+'/tests/rules.lua',IN=ROOT+'/tests/build.xml',COMBO=combo); return 'rules hold for '+combo
 def agree(seed): # the formula against the same fight played with dice, once more with Jagged Edge on
@@ -41,12 +42,15 @@ def extras(_): # a buff that fits, ascendancy points in order, and runes, each w
     return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],[x['name'] for x in a],len(r))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
+def finds(_): # the search for a tree: what it says a plan is worth is what it is worth once applied, it keeps to the limits, and one that must be kept is kept
+    O=tempfile.mkdtemp(); S=Search(2,IN=ROOT+'/tests/build.xml',POINTS=6,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,plan=S.best(6,2,3); more,far=S.best(9,2,2,start=plan,hold=True); assert v>.02 and more>v and ids(plan)<ids(far) and len(ids(far))==len(ids(plan))+3,(v,plan,more,far)
+    p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.003*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
 C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4',"Viper Strike, Viper's Bite, Dagger Stab"]
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0),(finds,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

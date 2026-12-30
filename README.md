@@ -5,8 +5,8 @@ Give it any Path of Exile 2 build. It finds points worth refunding, where to put
 ## Windows app
 
 1. Download `PoE2-Respec-Windows.zip` from [Releases](https://github.com/smallchungus/poe2-respec/releases) and unzip the whole folder.
-2. Open `PoE2 Respec.exe`, paste a build link and press "Find a better tree". The first plan takes about four minutes, later ones about a minute and a half.
-3. The picture and steps open in your browser. "Add to in-game Build Planner" saves the plan where the game looks for it.
+2. Open `PoE2 Respec.exe`, paste a build link and press "Make a plan". The first plan takes about a minute and a half. After that, "Update my plan" shows what to refund and take in about 15 to 20 seconds, and the rest in about 40.
+3. "Open the overlay" shows the plan on top of the game, "Full plan" opens it in your browser, and "Add to Build Planner" saves it where the game looks for it.
 
 Nothing to install. It only goes online to fetch the link you paste, and to open the wiki and trade pages you click. The app is not signed, so Windows may show a warning. If you would rather not run it, use the steps below, which run the same code.
 
@@ -25,7 +25,7 @@ The app works out what to press by itself, one combo for bosses and one for pack
 
 Name the skills you want to play with, like `Shroud, Blade Vortex`, and the combos are built around those. One you are too low for becomes a goal for later. Channelling skills like Blade Vortex, totems and most Glory skills are not in the math yet, so they are never suggested.
 
-Untick the box, or leave out `--auto`, to have your own combos scored as they are.
+Pick "I type it" under Options, or leave out `--auto`, to have your own combos scored as they are.
 
 To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. It is scored over one whole boss fight of 60 seconds: every charge is ready at the start, then the combo repeats, and all damage is divided by all time. Passives are then picked for the combo and not for one skill.
 
@@ -67,6 +67,10 @@ It is played press by press: 6, 10 or 16 monsters of your level, tight or spread
 
 The monsters stand still, and curses and exposure you press are left out. Use the number to compare combos, not as a promise. The presses stay the same when a passive makes you faster, so a few percent up or down on packs means little.
 
+## How the tree is found
+
+One real score of a tree takes Path of Building about 20 milliseconds, so trying many thousands of trees that way would take minutes. Instead, several calculators first work out together what each passive within 10 steps changes, seen from the best tree so far. Those changes are added up for thousands of trees, which is quick, and only the best of them get a real score. The winner is where the next round starts, until two rounds in a row bring nothing. The plan you see always has a real score. On the build this was made with, it finds the same tree as the old search did in six runs of 60 seconds.
+
 ## How the math is checked
 
 There are many ways skills work together, so nothing here relies on one person remembering them all.
@@ -101,10 +105,10 @@ The game shows a damage number above the right end of a boss's life bar, yellow 
 
 ## Overlay for playing
 
-Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
+Press "Open the overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
 
 - **Combo**: what to press on a boss and on packs, in order, each with its key. Green is a gem you still need. "Change" opens the skills to build around, the level of your best uncut skill gem and your free passive points.
-- **Optimize** is always at the top. New combos show up in about 15 seconds after the first time, and the rest follows while you play. It uses the character from when you made the plan, unless you connected your account, see below.
+- **Optimize** is always at the top. What to refund and take shows up in about 15 to 20 seconds after the first time, and the rest follows while you play. When something changed since the last plan, like your level or a ring, it first plans for the same combo and then checks whether another one is better. It uses the character from when you made the plan, unless you connected your account, see below.
 - **Auto**, next to it, shows up once your account is connected. When you enter a town or your hideout, it imports your character, at most once in 5 minutes. If your level, gear, gems or passives changed, it makes a new plan in the background, at low priority, and your old plan stays on screen until that is done. Click it to turn it off.
 - **Tree**: the next respec step on a map with the pictures of the game. Red is the passive to refund, green the one to take, gold is what you have, and the corner shows where that is on your whole tree. A click makes the map bigger. The white ring is the big passive next to it, and "Copy name" copies its name for the search box of the passive tree, because many small ones share a name. "2 of 11" opens the list of all steps. After the respec come the points of your next levels. Each line of the passive has the number behind it for your character, like Life 683 to 717. "Not counted" means the math cannot read that line. At the bottom are your next ascendancy points.
 - **Gems** and **Gear**: what to cut, move, buy and look for. Gear also says when another kind of weapon would be better with the same lines as yours, and it has two buttons that copy a search text for vendors, one for weapons and one for armour and jewellery. Press Ctrl+V in the vendor's search box, and everything with a good roll of a line you want lights up. Where the build is going is in the full plan, linked at the bottom of Combo.
@@ -119,7 +123,7 @@ It sends nothing to the game. It reads three things from the game's log file, `l
 
 ## Connect your account
 
-With this, every press on "Optimize now" first gets your character from pathofexile.com. You log in once in your browser. The site ends such a login after 7 days, then it asks again.
+With this, every press on "Optimize" or "Update my plan" first gets your character from pathofexile.com. You log in once in your browser. The site ends such a login after 7 days, then it asks again.
 
 Grinding Gear Games wants every program to have its own client id for this, and this project does not have one yet. So it is off in the download. If you have an id, put it in `client.txt` in `%LOCALAPPDATA%\PoE2Respec`. Its return address must be `http://localhost` on port 49082, 49083 or 49084.
 
@@ -153,7 +157,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--fresh` | with a character file: gets that character from pathofexile.com first, see Connect your account | off |
 | `--quest N` | passive points from quests. With this the unspent points follow from your level | not used |
 | `--last FOLDER` | an earlier plan. It is kept unless a new one is more than 1% better, so the tree does not change its mind every level | none |
-| `--secs N`, `--seeds N` | search time and number of searches | 15, half your CPU threads (2 to 6, at most 3 with `--auto`) |
+| `--secs N` | longest time to look for a better tree. It stops earlier when two rounds in a row bring nothing | 8 |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
 Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).
@@ -166,7 +170,7 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 
 ## Limits
 
-- Results are good plans, not a proven best. Longer searches can find better ones.
+- Results are good plans, not a proven best.
 - Scores are only as good as the Configuration tab of the build. It warns when a gain depends on enemy resistance.
 - Some effects are only partly counted. Read "You give up" in `plan.md` before refunding. Bonuses that need full life count for half of the time, which is a guess.
 - The `.build` file has not been tested in game yet.
@@ -176,11 +180,11 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 
 The pictures on the map belong to Grinding Gear Games, so they are not in this repository. `node tools/icons.mjs` (Node 22.15 or newer) unpacks them from your copy of Path of Building. Without them the map shows plain dots.
 
-Check: `python tests/test_optimize.py`, `python tests/test_math.py`, `python tests/test_damage.py`, `python respec/paint.py`, and `python tests/test_overlay.py PLANFOLDER` with the folder of a finished plan.
+Check: `python tests/test_optimize.py`, `python tests/test_math.py`, `python tests/test_damage.py`, `python respec/paint.py`, and `python tests/test_overlay.py PLANFOLDER` and `python tests/test_app.py PLANFOLDER` with the folder of a finished plan. Those two click every button there is; `--press` makes real plans as well.
 
 ## What is where
 
-- `respec/`: the app. `app.py` is the window, `overlay.py` the overlay with `paint.py` for its pictures, `optimize.py` makes a plan with `ask.py` (questions for the calculator), `trees.py` (order, map), `advice.py` (gems, gear, shopping) and `report.py` (the page). `calc.py` starts the calculators.
+- `respec/`: the app. `app.py` is the window, `overlay.py` the overlay with `paint.py` for its pictures, `look.py` holds the colours and buttons of both, `optimize.py` makes a plan with `ask.py` (questions for the calculator), `search.py` (the best tree), `trees.py` (order, map), `advice.py` (gems, gear, shopping) and `report.py` (the page). `calc.py` starts the calculators.
 - `respec/lua/`: the math, which runs inside Path of Building. `rules.lua` is the rulebook, `core.lua` the formulas, `opt.lua` the search for a tree.
 - `tests/`: everything that checks the math, the plan and the buttons.
 - `tools/`: building the app, reading the game's files, and reading damage numbers from a recording.

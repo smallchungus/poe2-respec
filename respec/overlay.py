@@ -1,17 +1,17 @@
 """Small always-on-top panel for playing: what to press, the next respec step, gems, gear, and an item check after your own Ctrl+C in the game.
 It sends nothing to the game. It reads the area, your level and your quest points from the game's log file (see quests.py), and reads the clipboard once per copy, only while the game is the front window."""
 import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
-from tkinter import font as fonts
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from advice import changes,fits,lines
 from ask import names
 from calc import H,ROOT
 from trees import landmark,layout,tree
 import connect,quests as Q
-from paint import Paint,pill,roads
+from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,Look
+from paint import Paint,roads
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
-BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95a5','#ecc56c','#5fdc92','#ff8080'; MIX=GOLD
-WIDE=372; MW,MH,ZOOM=WIDE,270,.21 # map size, and pixels per tree unit. A click on the map doubles it
+MIX=GOLD
+MW,MH,ZOOM=WIDE,270,.21 # map size, and pixels per tree unit. A click on the map doubles it
 KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
 WIKI,TRADE='https://www.poe2wiki.net/index.php?search=','https://www.pathofexile.com/'
 def wiki(n): return WIKI+urllib.parse.quote_plus(n) # the wiki's search goes straight to a page with that name, and lists others if there is none
@@ -30,26 +30,16 @@ def verdict(d,life,hit,warn):
     return ('More damage, less defence' if d>0 else 'More defence, less damage'),MIX
 def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
-class Overlay:
+class Overlay(Look):
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
         s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.gifts=s.log=s.got=s.found=s.place=s.new=None; s.ticks=s.asked=0
-        w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.font=fonts.Font(root,font=('Segoe UI',10)); s.bold=fonts.Font(root,font=('Segoe UI Semibold',9))
+        w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.fonts(root)
         f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
         s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
         s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(10,0)); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(14,0))
         tk.Frame(foot,bg=CARD,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
         s.load(out); s.check(); w.title('PoE2 Respec overlay'); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)&~0x80|0x08000000); [ctypes.windll.dwmapi.DwmSetWindowAttribute(h,k,ctypes.byref(ctypes.c_int(v)),4) for k,v in((33,2),(34,int(LINE[5:7]+LINE[3:5]+LINE[1:3],16)))]; s.tick() # never takes focus from the game, and is not a tool window: OBS does not list those. 33 and 34: round corners and a thin edge, on Windows 11
-    # small pieces everything is made of
-    def say(s,at,text,size=10,fg=FG,bold=False,pady=0,wrap=WIDE,**k):
-        l=tk.Label(at,text=text,bg=at['bg'],fg=fg,font=('Segoe UI Semibold' if bold else 'Segoe UI',size),justify='left',anchor='w',wraplength=wrap,bd=0,padx=0,pady=0); l.pack(fill='x',pady=pady,**k); return l
-    def chip(s,at,text,fg,bg,cmd=None,key=None):
-        """A round button. key: what to press for it, on a darker spot in front."""
-        t,w,cap=s.size(text,key); face=lambda c:pill(w,28,c,at['bg'],cap)
-        l=tk.Label(at,text=t,image=face(bg),compound='center',bg=at['bg'],fg=fg,font=s.font,bd=0,padx=0,pady=0,cursor='hand2' if cmd else '')
-        if cmd: l.bind('<Button-1>',lambda e:cmd()); l.bind('<Enter>',lambda e:l.config(image=face({BG:CARD,CARD:LINE}.get(bg,bg)))); l.bind('<Leave>',lambda e:l.config(image=face(bg)))
-        return l
-    def size(s,text,key=None): n=s.font.measure; t=key+' '*(-(-18//n(' ')))+text if key else text; return t,n(t)+22,n(key)+14 if key else None
     def flow(s,chips):
         """Chips next to each other, on as many lines as they need."""
         left=0
@@ -57,7 +47,6 @@ class Overlay:
             n=s.size(k[0],k[4] if len(k)>4 else None)[1]+6
             if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE+6
             s.chip(row,*k).pack(side='left',padx=(0,6)); left-=n
-    def link(s,at,text,cmd,fg=GOLD,**k): l=s.say(at,text,9,fg,**k); l.config(cursor='hand2'); l.bind('<Button-1>',lambda e:cmd()); return l
     def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10,cmd=None):
         """Something on the left, a short word on the right, and maybe a place to buy it."""
         r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=pady)
