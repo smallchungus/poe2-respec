@@ -9,10 +9,10 @@
 dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
 local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=true end
 MEMO={} local T0=os.clock()-1 local kind=os.getenv("KIND")=="pack" and "pack" or "boss" local PACK=kind=="pack" local text=os.getenv(PACK and "CLEAR" or "COMBO") if text=="" then text=nil end local typed=text~=nil
--- skills you press: not the ones that are always on, that go off by themselves, or that are the second half of another skill. A Trap's hit counts as pressing the Trap.
+-- skills you press: not the ones that are always on, that packs() lets go by itself, that go off by themselves, or that are the second half of another skill. A Trap's hit counts as pressing the Trap.
 local can,seen={},{} for _,f in ipairs(ALL) do if not seen[f.name] then local k=G[f.g].displaySkillList[f.a] local t=k and k.skillTypes or {}
   local e=k and k.activeEffect local gd=e and e.srcInstance and e.srcInstance.gemData local half=gd and gd.grantedEffectId and gd.grantedEffectId~=e.grantedEffect.id and not t[SkillType.Trapped]
-  if k and not half and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then local s=PACK and setcombo(f.name,kind) if not PACK or not s.parts[1].still then seen[f.name]=true can[#can+1]=f.name end end end end
+  if k and not half and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then local s=PACK and setcombo(f.name,kind) if not PACK or not s.parts[1].still then seen[f.name]=true can[#can+1]=f.name end end end end
 if #can==0 and not typed then print("RES none") return end
 local strong for _,f in ipairs(ALL) do if seen[f.name] and (not strong or f.d>strong.d) then strong=f end end
 local base=setcombo(text or PACK and can[1] or strong.name.." x4",kind)

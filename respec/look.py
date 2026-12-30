@@ -6,7 +6,7 @@ BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95
 WIDE=372; VERSION='0.6.0'
 def doing(q,say,since):
     """What to show while a plan is being made, and its color. Nobody has to wait for what comes after the final list, so that is without the seconds."""
-    return ('Your list is final. Adding %s'%q['busy'],GOOD) if q.get('final') and q.get('busy') else ('%s... %d s'%(q.get('busy') or say,time.time()-since),GOLD)
+    return ('Your list is final. Adding %s'%q['busy'],GOOD) if q.get('sure') and q.get('busy') else ('%s... %d s'%(q.get('busy') or say,time.time()-since),GOLD)
 class Look:
     def fonts(s,root): s.font=fonts.Font(root,font=('Segoe UI',10)); s.bold=fonts.Font(root,font=('Segoe UI Semibold',9))
     def say(s,at,text,size=10,fg=FG,bold=False,pady=0,wrap=WIDE,**k):

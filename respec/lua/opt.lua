@@ -38,15 +38,24 @@ local ALL evals=0
 -- It is only used to search: every new best plan is scored again by the full calculator.
 local FAST={requirementsItems=true,requirementsGems=true,skills=true} local fcf={}
 local function calc(g,a,ov,skip,fast) pickskill(g,a) if not fast then return CF(ov,false,nil,skip) end
-  local k=g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip return fcf[k](ov,false,FAST) end
+  local k=g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip FAST.whole=g==SKILLS[1].g and a==SKILLS[1].a return fcf[k](ov,false,FAST) end -- whole: it also says how many attributes you need
 local B,BF -- the starting build, scored in full and in fast mode
-local function score(set,fast) evals=evals+1
+-- from: only for a guess, see value(). The numbers of the tree that this one is a small change of (from.had). A calculation that only says how much better a skill is while something holds
+-- is taken from there, unless the change has to do with that (from.minds). With from.light the change does nothing for damage, so only the full look at the main skill is needed.
+local TWICE={Shade="Ambushing",Whispers="Empowered"} local function sting(o) local t={} venom(t,o) return t.vd end
+local function key(g,a,fast) return g.."/"..a.."/"..SHARDS..tostring(fast) end
+local function known(from,g,a,skip,fast,get) if not from or not skip then return end local v=from.had[key(g,a,fast)] if not v then return end if from.light then return v end
+  local c=math.floor(a%1e6/1e4) local n=CONDS[c] if not n or n=="Venom" or from.minds[n] or from.minds[TWICE[n]] then return end
+  local was=from.had[key(g,a-c*1e4,fast)] if not was then return end local now=get(g,a-c*1e4,true) was=was[1]
+  return {{AverageDamage=one(v[1])*one(now)/math.max(one(was),1e-9),HitChance=now.HitChance,PoisonDuration=1,PoisonUnmitigatedDamage=sting(v[1])*sting(now)/math.max(sting(was),1e-9)},nil,true} end -- for Venom everything about the Poison is read, so that one is always worked out
+local function score(set,fast,from,had) evals=evals+1
   local add,rem,flex={},{},0
   for n in pairs(set) do if not ORIG[n] then add[n]=true if n.isAttribute then flex=flex+1 end end end
   for n in pairs(ORIG) do if not set[n] then rem[n]=true end end
-  local ov,r,had={addNodes=add,removeNodes=rem},{dmg={}},{} -- had: the boss fight and the pack fight ask for some of the same numbers
+  local ov,r={addNodes=add,removeNodes=rem},{dmg={}} had=had or {} -- had: the boss fight and the pack fight ask for some of the same numbers
   for i,s in ipairs(SKILLS) do local fast=fast and not s.slow
-    local d,o=skilldmg(s,function(g,a,skip) local k=g.."/"..a..tostring(fast) local h=had[k] if not h or h[3] and not skip then h={calc(g,a,ov,skip,fast)} h[3]=skip had[k]=h end return h[1],h[2] end,i>1,ov) r.dmg[i]=d
+    local function get(g,a,skip) local k=key(g,a,fast) local h=had[k] if not h or h[3] and not skip then h=known(from,g,a,skip,fast,get) if not h then h={calc(g,a,ov,skip,fast)} h[3]=skip end had[k]=h end return h[1],h[2] end
+    local d,o=skilldmg(s,get,i>1,ov) r.dmg[i]=d
     if i==1 then r.ehp,r.hit=safe(o,s)
       r.need=0 for _,a in ipairs{"Str","Dex","Int"} do r.need=r.need+math.max(0,num(o["Req"..a])-num(o[a])) end r.need=math.max(0,r.need-5*flex)
       r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end end
@@ -92,13 +101,15 @@ local function flat(r) local t={} for i,d in ipairs(r.dmg) do t[i]=math.log(math
 local PSEUDO={dmg={}} local function unflat(t) local r=PSEUDO for i=1,ND-2 do r.dmg[i]=math.exp(t[i]) end r.ehp,r.hit=math.exp(t[ND-1]),math.exp(t[ND]) for i,k in ipairs(ADDS) do r[k]=t[ND+i] end r.need=math.max(0,r.need) return r end
 -- Passives with the same text do the same, so each text is worked out once. ponytail: a jewel that changes passives around it breaks that
 local function text(n,sign) return sign..(n.isAttribute and "attribute" or table.concat(n.sd or {},"/")) end
-local function texts(l) if not l or l=="" then return end local t={} for id in l:gmatch("%d+") do local n=sp.nodes[tonumber(id)] if n then t[text(n,"")]=true end end return t end -- a list of numbers
+local function texts(l) if not l or l=="" then return end local t={} for sign,id in l:gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then local k=text(n,"") t[k]=sign=="" or t[k] or "safe" end end return t end -- a list of numbers
 local function near(x) local t={} for _,n in ipairs(sorted(x)) do t[#t+1]={n,"-"} end local far=bfs(x,REACH) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then t[#t+1]={n,"+"} end end return t end
--- Most passives do nothing for a build: minions, bows, warcries. known: the ones that did something last time. All others are tried twelve at once, and one by one only if that moves a number. skip: what already has a value for this plan.
-local function value(x,share,shares,known,only,skip) local seen,out,s,jobs,open={},{},copy(x),{} local b=flat(score(x,true))
-  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true if known and not known[text(e[1],"")] then if not open or #open==12 then open={} jobs[#jobs+1]=open end open[#open+1]=e else jobs[#jobs+1]={e} end end end
-  local function with(g) for _,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil end local f=flat(score(s,true)) local any for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true end end return any and f end
-  for i,g in ipairs(jobs) do if i%shares==share and (#g==1 or with(g)) then for _,e in ipairs(g) do local f=with({e}) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
+-- Most passives do nothing for a build: minions, bows, warcries. known: the ones that did something last time. All others are tried twelve at once, and one by one only if that moves a number. With a minus in known it only did something for your defences. skip: what already has a value for this plan.
+local MINDS={} local function minds(n) if not MINDS[n] then local c={} MINDS[n]=c local function see(m) for _,t in ipairs(m) do if t.var then c[t.var]=true end for _,v in ipairs(t.varList or {}) do c[v]=true end end if type(m.value)=="table" and m.value.mod then see(m.value.mod) end end for _,m in ipairs(n.modList or {}) do see(m) c.freeze=c.freeze or m.name:find("Freeze")~=nil end end return MINDS[n] end -- the conditions its lines ask for
+local function moods(l) local c={} for _,n in ipairs(l) do for k in pairs(minds(n)) do c[k]=true end end return c end
+local function value(x,share,shares,known,only,skip) local seen,out,s,jobs,open,HAD={},{},copy(x),{},{},{} local b=flat(score(x,true,nil,HAD))
+  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true local kind=not known or known[text(e[1],"")] or "none" if kind==true then jobs[#jobs+1]={e} else local g=open[kind] if not g or #g==12 then g={} open[kind]=g jobs[#jobs+1]=g end g[#g+1]=e end end end
+  local function with(g,light) local l={} for i,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil l[i]=e[1] end local c=moods(l) local f=flat(score(s,true,{had=HAD,minds=c,light=light and not c.freeze})) local any,safe=nil,true for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true safe=safe and i>ND-2 end end return any and f,safe end
+  for i,g in ipairs(jobs) do if i%shares==share then local any,safe=true,false if #g>1 then any,safe=with(g) end for _,e in ipairs(any and g or {}) do local f=with({e},safe) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
 local X,XF,D,LAST -- the plan the values belong to, its numbers, and the values
 local function set(x,rows,only) X=x if only then for k in pairs(only) do D["+"..k],D["-"..k]=nil,nil end else D={} end XF=flat(score(x,true)) for sign,id,v in rows:gmatch("([+-])(%d+):([^;]+)") do local t={} for d in v:gmatch("[^,]+") do t[#t+1]=tonumber(d) end local n=sp.nodes[tonumber(id)] if n and #t==#XF then D[text(n,sign)]=t end end
   local function with(d) local t={} for i=1,#XF do t[i]=XF[i]+d[i] end return unflat(t) end local r=unflat(XF) local v0,o0=val0(r),obj(r) val={}
@@ -187,11 +198,11 @@ if TAKE then best=parse(TAKE) end assert(conn(best),"that plan does not hold tog
 local r=score(best) local take,ref={},{}
 for n in pairs(best) do if not ORIG[n] then take[#take+1]=n end end for n in pairs(ORIG) do if not best[n] then ref[#ref+1]=n end end
 -- With nothing to refund the plan can be taken in any order, so head for what gives the most for each point, with the passives on the way to it included.
-local TURN,TO={},{} if os.getenv("TURN") and #ref==0 and #take>1 then local cur,at,k=copy(ORIG),0,0 while k<#take do local bv,bs,bp
+local TURN,TO={},{} if os.getenv("TURN") and #ref==0 and #take>1 then local cur,at,k=copy(ORIG),0,0 while k<#take do local bv,bs,bp local HAD={} score(cur,true,nil,HAD)
     for _,n in ipairs(take) do if not cur[n] then local from,q,h,hit={[n]=n},{n},1,nil -- the shortest way back to the tree so far
       while q[h] and not hit do for _,m in ipairs(q[h].linked) do if cur[m] or ISROOT[m] then hit=q[h] break elseif best[m] and not from[m] then from[m]=q[h] q[#q+1]=m end end h=h+1 end
       if hit then local path,s={hit},copy(cur) while path[#path]~=n do path[#path+1]=from[path[#path]] end for _,x in ipairs(path) do s[x]=true end
-        if conn(s) then local v=val0(score(s,true)) local per=(v-at)/#path-1e-5*#path if not bv or per>bv then bv,bs,bp=per,{s,v},path end end end end end
+        if conn(s) then local v=val0(score(s,true,{had=HAD,minds=moods(path)})) local per=(v-at)/#path-1e-5*#path if not bv or per>bv then bv,bs,bp=per,{s,v},path end end end end end
     if not bp then TURN={} break end for _,x in ipairs(bp) do k=k+1 TURN[x]=k if x~=bp[#bp] then TO[x]=bp[#bp].dn end end cur,at=bs[1],bs[2] end end
 -- apply for real, choosing attributes for +5 nodes, then rescore from the changed build itself
 local function real() out() CF=build.calcsTab:GetMiscCalculator() local keep=ORIG ORIG=best local q=score(best) ORIG=keep return q end

@@ -11,7 +11,7 @@ from advice import gearlist,gemlist,keys,trade
 from ask import ascend,better,buffs,grow,missing,names,packed,pick,priority,rewards,shopping,supports,worth
 from calc import CALCS,ROOT,lua,read,warm
 from report import report
-from search import Search,ids
+from search import Search,ids,moved
 from trees import buildfile,picture,placed,tree
 LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
 def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,hashlib.sha1(json.dumps(key).encode()).hexdigest()[:12]))
@@ -149,11 +149,9 @@ def main():
     def plan(IN,R,C,after='',first=()):
         """The tree, the next levels, and with R (a combo and gems from road) the items and all other advice, for one setup."""
         nxt=[]; p,text,S=seek(IN,a,O,a.free or R,first or [*before(a.last),*(R and R.get('loose') and [R['loose']] or [])]); T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
-        if R and p['refund']: put(**p,steps=clicks,each=[],busy='Next: your next levels and items') # with nothing to refund, the next levels decide where the free points go
-        def goods():
-            with ThreadPoolExecutor(2) as ex: shop,up=ex.submit(shopping,IN,a.combo,a.clear,a.weight),ex.submit(upgrade,src,a,R,league); return dict(gear=gearlist(shop.result(),R['level'],league),buy=up.result())
+        if R and p['refund']: put(**p,steps=clicks,each=[],busy='Next: your next levels') # with nothing to refund, the next levels decide where the free points go
         with ThreadPoolExecutor(8) as ex:
-            each=ex.submit(lambda:put(each=worth(IN,clicks,a.combo,a.clear))) if R and p['refund'] else None; far=ex.submit(ahead,IN,a,O,p,text,S) if R else None; g=ex.submit(goods) if R else None; gaps=ex.submit(missing,IN,a.combo,a.clear); gifts=ex.submit(rewards,IN,a.combo,a.clear)
+            each=ex.submit(lambda:put(each=worth(IN,clicks,a.combo,a.clear))) if R and p['refund'] else None; far=ex.submit(ahead,IN,a,O,p,text,S) if R else None
             find=ex.submit(better,IN,a.combo) if not R and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not R and (a.clear or not a.skill) else None
             far=far and far.result(); S.close(); each and each.result()
             if far: s,every=placed(far,T)
@@ -166,13 +164,19 @@ def main():
             elif far: nxt=[(n,x) for (_,n),x in zip(s,every)]
             to=[n.get('to') or '' for _,n in steps]+[n.get('to') or '' for n,_ in nxt]; nxt=[x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,(_,x) in enumerate(nxt,1)]; every=clicks+nxt
             each=[dict(d,to=t) for d,t in zip(worth(IN,every,a.combo,a.clear),to)] if a.combo or a.clear else []
-            if R: put(**p,steps=every,each=each); C.update(g.result()); put(coach=C)
-            find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result(); gifts=gifts.result()
-        put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'quests':gifts,'steps':every,'busy':after}); buildfile(p,steps,T,O+'/plan.build')
-        return O,IN,a,p,steps,each,nxt,C,gaps,walk,find,picture(p,steps,T,O+'/plan.svg')
-    try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(r.split(':')[0][1:] for r in Search.rows.split(';')) # what each passive did for the last plan
+            find=find and find.result(); walk=walk and walk.result()
+        put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'steps':every,'busy':after}); buildfile(p,steps,T,O+'/plan.build')
+        return O,IN,a,p,steps,each,nxt,C,[],walk,find,picture(p,steps,T,O+'/plan.svg')
+    def others(got,R=None):
+        """Everything that does not change the list: items, what the area gives, and lines the calculator cannot read. So it waits until the list is final."""
+        IN,C=got[1],got[7]
+        with ThreadPoolExecutor(4) as ex:
+            gaps,gifts=ex.submit(missing,IN,a.combo,a.clear),ex.submit(rewards,IN,a.combo,a.clear)
+            if R: shop,up=ex.submit(shopping,IN,a.combo,a.clear,a.weight),ex.submit(upgrade,src,a,R,league); C.update(gear=gearlist(shop.result(),R['level'],league),buy=up.result()); put(coach=C)
+            put(missing=gaps.result(),quests=gifts.result()); return (*got[:8],gaps.result(),*got[9:])
+    try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(moved(Search.rows)) # what each passive did for the last plan
     except (TypeError,OSError): pass
-    if not a.auto: return report(*plan(IN,None,None))
+    if not a.auto: return report(*others(plan(IN,None,None)))
     src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),12]
     def full(R,after,first=()):
         """The whole plan for the combo and the gems in R, which next.xml already has."""
@@ -197,8 +201,8 @@ def main():
         elif other: R=road(src,a,O,fixed=other[:2])
         R['tested']=True; json.dump(R,open(keep(O,'road',key),'w',encoding='utf8'))
         if other: open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,'',other[2:])
-    # both of these take a while the first time, and nothing above waits for them
-    C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,2]; put(final=True,busy='' if os.path.isfile(keep(O,'asc',key)) else 'your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
+    # these take a while the first time, and nothing above waits for them
+    put(sure=True,busy='items'); got=others(got,R); C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,2]; put(busy='' if os.path.isfile(keep(O,'asc',key)) else 'your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
     aim=goal(want,R); put(busy='' if os.path.isfile(keep(O,'late',aim)) else 'level %d'%LATE); q=kept(O,'late',aim,lambda:late(src,O,want,a.weight,aim[1]))
     C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Ascendancy by then',', '.join(q['asc']['plan'][-1]['big']).replace('Target: ','')]] if q['asc']['plan'] else [])+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put(coach=C,busy='')
     report(*got)
