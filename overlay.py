@@ -67,7 +67,7 @@ class Overlay:
         for t in have:
             f=tk.Frame(s.tabs,bg=BG); f.pack(side='left',padx=(0,18)); l=s.say(f,t,10,FG if t==s.tab else DIM,t==s.tab,(0,5)); l.config(cursor='hand2'); l.bind('<Button-1>',lambda e,t=t:s.open(t)); tk.Frame(f,bg=GOLD if t==s.tab else BG,height=2).pack(fill='x')
         here=s.here() if s.tab!='Quests' else []
-        if here: b=s.say(s.view,'Here: '+here[0].what.split('. ')[0].rstrip('.:')+', for '+s.prize(here[0])+'.',9,GOLD,pady=(0,10)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:s.open('Quests'))
+        if here: b=s.say(s.view,'Here: '+s.prize(here[0])+'. How: Quests tab.',9,GOLD,pady=(0,10)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:s.open('Quests'))
         getattr(s,s.tab.lower())()
         if s.job: s.go_.pack_forget()
         else: s.go_.pack(side='right',padx=(0,6))
@@ -86,7 +86,7 @@ class Overlay:
         if dry and dry<60: s.say(s.view,'Boss: your mana lasts about %d seconds. Then drink your mana flask.'%dry,9,MIX)
         if wait and wait>=.5: s.say(s.view,'Packs: short on mana by about %.0f second%s a pack. Drink your flask as you go.'%(wait,'' if round(wait)==1 else 's'),9,MIX)
         if any('Shroud' in x and 'Trap' in x for x in s.press.values()): s.say(s.view,'Shroud hides you. Your traps wait until your next hit.',9,DIM)
-        if any("Viper's Bite" in x for x in s.press.values()): s.say(s.view,"The serpent only comes if the enemy has fresh Poison. One Viper Strike feeds one Viper's Bite."+(' Right after a Viper Strike out of Shroud, the next few bites work too.' if any('Shroud' in x and 'Viper Strike' in x for x in s.press.values()) else ''),9,DIM)
+        if any("Viper's Bite" in x for x in s.press.values()): s.say(s.view,"A bite only calls the serpent on fresh Poison: one Viper Strike, one Viper's Bite."+(' Out of Shroud, one Strike feeds the next few bites.' if any('Shroud' in x and 'Viper Strike' in x for x in s.press.values()) else ''),9,DIM)
         if keys: s.head('KEYS'); s.flow([(k.replace(' mouse',' click')+'   '+n,FG,CARD) for k,n in keys])
         # which skills to build around
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; used=[n for n in names(*s.press.values()) if n in rest]
