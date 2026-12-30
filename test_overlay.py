@@ -15,6 +15,7 @@ V=p['coach'].get('gear',{}).get('search') or []; got=[]; copy,o.copy=o.copy,got.
 for w,t in V: next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==w).event_generate('<Button-1>'); r.update(); assert got[-1]==t and w+': copied' in words(o.view),(w,got)
 o.copy=copy
 o.open('Tree'); n=len(p['steps']); [o.go(1) for _ in range(n+3)]; assert o.at==n and 'All done.' in words(o.view); [o.go(-1) for _ in range(n+3)]; assert o.at==0==st['step']
+look=ctypes.windll.user32.GetWindowLongW(ctypes.c_void_p(int(o.w.frame(),16)),-20); assert look&0x08000000 and not look&0x80 and o.w.title()!=r.title(),hex(look) # OBS can record it, and it still never takes focus
 o.open('Combo'); r.update(); tall=o.w.winfo_height(); o.hide(); r.update(); assert o.w.winfo_height()<60; o.result(['ok','Ring 2','Old Ring','5','2','2','']); assert 'Better' in o.title.cget('text'); o.hide(); r.update(); assert o.w.winfo_height()>=tall
 # the log: a new area, a level and a quest book show up while you play
 import quests

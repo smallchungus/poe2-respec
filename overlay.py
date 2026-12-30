@@ -29,7 +29,7 @@ class Overlay:
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
         s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(8,0)); tk.Frame(s.body,bg=LINE,height=1).pack(fill='x'); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(12,0))
         tk.Frame(foot,bg=LINE,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
-        s.load(out); s.check(); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)|0x08000080); s.tick() # never takes focus from the game
+        s.load(out); s.check(); w.title('PoE2 Respec overlay'); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)&~0x80|0x08000000); s.tick() # never takes focus from the game, and is not a tool window: OBS does not list those
     # small pieces everything is made of
     def say(s,at,text,size=10,fg=FG,bold=False,pady=0,wrap=WIDE,**k):
         l=tk.Label(at,text=text,bg=at['bg'],fg=fg,font=('Segoe UI Semibold' if bold else 'Segoe UI',size),justify='left',anchor='w',wraplength=wrap,bd=0,padx=0,pady=0); l.pack(fill='x',pady=pady,**k); return l
