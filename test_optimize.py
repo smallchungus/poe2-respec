@@ -40,5 +40,6 @@ assert lit('Armour and jewellery','+45 to maximum Life') and not lit('Armour and
 from optimize import lines,moved
 m=moved('1|1|1|1|10|11|Mana back a second=10=12;Mana=100=105|'.split('|'),'x','y'); assert list(lines('5% increased maximum Mana / +5 to Strength',m))==[('5% increased maximum Mana','100 \u2192 105'),('+5 to Strength','')]
 import connect
+gem=lambda n,at:dict(inventoryId=at,properties=[dict(name='Level',values=[[n,0]])]); assert connect.gemlevel(dict(skills=[gem('9 (Max)','SkillGems'),gem('5','SkillGems'),gem('10','DefaultAttackSkills'),gem('25',None)]))==9 and connect.gemlevel({})==0 # not what a weapon brings along
 assert connect.lock(connect.lock(b'secret'),True)==b'secret' and b'secret' not in connect.lock(b'secret')
 print('ok')

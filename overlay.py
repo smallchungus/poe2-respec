@@ -22,10 +22,10 @@ def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay:
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=False; s.gifts=s.log=s.got=None; s.ticks=0
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=False; s.gifts=s.log=s.got=s.found=s.place=s.new=None; s.ticks=s.asked=0
         w=s.w=tk.Toplevel(root,bg=LINE); w.overrideredirect(True); w.attributes('-topmost',True,'-alpha',.97); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.font=fonts.Font(root,font=('Segoe UI',10))
         f=tk.Frame(w,bg=BG,padx=14,pady=10); f.pack(padx=1,pady=1); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
-        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize now',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
+        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize now',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
         s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(8,0)); tk.Frame(s.body,bg=LINE,height=1).pack(fill='x'); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(12,0))
         tk.Frame(foot,bg=LINE,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
@@ -55,7 +55,7 @@ class Overlay:
     # what is on screen
     def load(s,out):
         p=s.plan=json.load(open(out+'/plan.json',encoding='utf8')); s.out=out; s.at=s.state.get('step',0) if out==s.state.get('out') else 0; s.steps=p.get('steps') or []; c=p.get('coach'); s.coach=c if isinstance(c,dict) and 'gems' in c else {}
-        q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); s.state.setdefault('gem',(p.get('ask') or {}).get('gem')); s.note=p.get('note') or s.note; s.gifts=p.get('quests') or s.gifts
+        q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); g=(p.get('ask') or {}).get('gem'); s.state['gem']=max(g,s.state['gem']) if g and s.state.get('gem') else s.state.get('gem',g); s.note=p.get('note') or s.note; s.gifts=p.get('quests') or s.gifts
         f=out+'/input.json'; name=json.load(open(f,encoding='utf8')).get('name') if os.path.isfile(f) else None
         if s.log is None or s.log.name!=name: s.log=Q.Log(name); s.log.read()
         s.spare=s.free()
@@ -173,16 +173,28 @@ class Overlay:
         for k,(n,t) in enumerate(s.coach['later']): s.line(n,bold=True,link=n if n in (s.plan.get('wait') or {}) else None,pady=(10 if k else 0,2)); s.say(s.view,t,9,DIM)
         if os.path.isfile(s.out+'/plan.html'): b=s.say(s.view,'Open the full plan',9,GOLD,pady=(12,0)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:os.startfile(s.out+'/plan.html'))
     # a new plan, while this one stays on screen
-    def optimize(s):
+    def auto(s,flip=1):
+        """Imports your character by itself when you come to a town, and plans again if it has changed."""
+        s.state['auto']=bool(s.state.get('auto',True))^bool(flip); s.self_.config(fg=GOLD if s.state['auto'] else DIM); flip and s.save()
+    def fetch(s,name):
+        try: s.found=connect.character(name,False)
+        except (SystemExit,Exception): pass # no net, a busy site or an old login: the next town is another chance
+    def visit(s):
+        if s.log.area!=s.place: s.place,s.new=s.log.area,True
+        if s.new and re.search('town|hideout',s.place or '',re.I) and s.state.get('auto') and s.log.name and not s.job and time.time()-s.asked>300 and connect.client() and connect.saved(): s.new=False; s.asked=time.time(); threading.Thread(target=s.fetch,args=(s.log.name,),daemon=True).start()
+        c,s.found=s.found,None
+        if c and not s.job and connect.gist(c)!=connect.gist(json.load(open(s.out+'/input.json',encoding='utf8'))): s.optimize(c)
+    def optimize(s,c=None):
+        """With c, a character that was just imported, it works in the background: at low priority, so that the game goes first, and your plan stays on screen until the new one is done."""
         if s.job: return
         src=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),None); q=s.plan.get('ask') or {}; new=os.path.join(os.path.dirname(s.out),time.strftime('%Y%m%d-%H%M%S'))
         if not src: s.note='The character file of this plan is gone. Make a new plan in the app.'; return s.show()
-        os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); shutil.copy2(src,f); s.note=''; fresh=f.endswith('.json') and connect.client(); quest=q.get('quest')
-        k=dict(out=new,weight=s.state.get('w',.5),points=s.spare,quest=s.log.points if fresh and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('refund',10),want=', '.join(s.state['want']),gem=s.state['gem'])
-        s.job=dict(out=new,old=s.out,seen=0,t=time.time(),say='Allow it in your browser' if fresh and not connect.saved() else 'Trying every set of skills',log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto','--last='+s.out]+['--fresh']*bool(fresh)+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW)); s.show()
+        os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); json.dump(c,open(f,'w',encoding='utf8')) if c else shutil.copy2(src,f); s.note=''; fresh=not c and f.endswith('.json') and connect.client(); quest=q.get('quest')
+        k=dict(out=new,weight=s.state.get('w',.5),points=s.spare,quest=s.log.points if (fresh or c) and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('refund',10),want=', '.join(s.state['want']),gem=s.state['gem'])
+        s.job=dict(out=new,old=s.out,auto=c,seen=0,t=time.time(),say='Updating your plan' if c else 'Allow it in your browser' if fresh and not connect.saved() else 'Trying every set of skills',log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto','--last='+s.out]+['--fresh']*bool(fresh)+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW|(subprocess.BELOW_NORMAL_PRIORITY_CLASS if c else 0))); s.show()
     def watch(s):
         j=s.job; end=j['p'].poll() is not None; f=j['out']+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
-        if t!=j['seen']: j['seen']=t; s.load(j['out'])
+        if t!=j['seen'] and (end or not j['auto']): j['seen']=t; s.load(j['out'])
         if end:
             s.job=None
             if j['p'].returncode or not t:
@@ -222,6 +234,7 @@ class Overlay:
             if s.log.read():
                 if s.free()!=was: s.spare=s.free()
                 s.show()
+            s.visit()
         s.w.after(150,s.tick)
     def result(s,r):
         s.wear.pack_forget()
