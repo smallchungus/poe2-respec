@@ -38,7 +38,7 @@ local ALL evals=0
 -- It is only used to search: every new best plan is scored again by the full calculator.
 local FAST={requirementsItems=true,requirementsGems=true,skills=true} local fcf={}
 local function calc(g,a,ov,skip,fast) pickskill(g,a) if not fast then return CF(ov,false,nil,skip) end
-  local k=g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip return fcf[k](ov,false,FAST) end
+  local k=g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip FAST.whole=g==SKILLS[1].g and a==SKILLS[1].a return fcf[k](ov,false,FAST) end -- whole: it also says how many attributes you need
 local B,BF -- the starting build, scored in full and in fast mode
 local function score(set,fast) evals=evals+1
   local add,rem,flex={},{},0

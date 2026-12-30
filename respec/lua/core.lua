@@ -61,6 +61,12 @@ function out() build.buildFlag=true runCallback("OnFrame") return build.calcsTab
 -- A full refresh takes 100 ms, mostly for windows nobody sees and mana warnings. look() only works out the chosen skill (3 ms).
 -- The calculator reads the build again every time, so fresh() only has to forget old results.
 function look() local C=build.calcsTab C.mainEnv=C.calcs.initEnv(build,"MAIN") C.calcs.perform(C.mainEnv,true) C.mainOutput=C.mainEnv.player.output return C.mainOutput end
+-- Path of Building works out every skill you have for every number, and all of your other weapon set if a skill uses that. few() leaves out the ones that cannot change the chosen skill:
+-- not always on, and with nothing that reaches other skills, or with that switched off. Takes half the time. What it cannot tell is how many attributes your gems need
+function lasting(g) for _,k in ipairs(g.displaySkillList or {}) do if k.skillTypes[SkillType.Persistent] or k.skillTypes[SkillType.HasReservation] then return true end end end
+local function apart(g) if not g.displaySkillList or lasting(g) then return false end for _,x in ipairs(g.gemList) do if x.enableGlobal1 or x.enableGlobal2 then for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then return false end end end end return true end
+local function few(f,...) local main,off=G[build.mainSocketGroup],{} if main and not main.source and not lasting(main) then for _,g in ipairs(G) do if g~=main and g.enabled and apart(g) then off[g]=g.displaySkillList g.enabled=false end end end
+  local ok,o=pcall(f,...) for g,l in pairs(off) do g.enabled=true g.displaySkillList=l end if not ok then error(o,0) end return o end
 function fresh() wipeGlobalCache() CF=CF or build.calcsTab:GetMiscCalculator() end
 -- Throwing a trap makes a Hazard, but Path of Building only marks the throw as one, so "increased Hazard Damage" never reached the blast.
 for _,e in pairs(data.skills) do if e.skillTypes and e.skillTypes[SkillType.TriggeredByTrap] then e.skillTypes[SkillType.Hazard]=true end end
@@ -85,7 +91,8 @@ local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.m
 function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
 for _,n in pairs(sp.nodes) do tell(n) end
 do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=function(self) local f,base=make(self)
-    return function(ov,...) local c={NOW} if NOW=="Shade" then c[2]="Ambushing" elseif NOW=="Whispers" then c[2]="Empowered" end for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end for i=1,TALLY[1] do c[#c+1]="Haz"..i end for i=1,TALLY[2] do c[#c+1]="Pois"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end return f(ov,...) end,base end end
+    return function(ov,...) local c={NOW} if NOW=="Shade" then c[2]="Ambushing" elseif NOW=="Whispers" then c[2]="Empowered" end for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end for i=1,TALLY[1] do c[#c+1]="Haz"..i end for i=1,TALLY[2] do c[#c+1]="Pois"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end
+      local _,fast,skip=... if fast then skip=fast.skipEHP and not fast.whole end if skip then return few(f,ov,...) end return f(ov,...) end,base end end
 local AG=not ISJSON and build.mainSocketGroup or nil local AS=AG and G[AG] and G[AG].mainActiveSkill -- the skill the build's author picked
 -- Traps can only be thrown with a trap weapon. Path of Building does not know, and would throw them with the other weapon set.
 do local has={} for _,s in pairs(build.itemsTab.slots) do local it=s.weaponSet and build.itemsTab.items[s.selItemId] if it and it.type=="Trap" then has[s.weaponSet]=true end end
@@ -163,7 +170,7 @@ local PAT={{"(%d+)%% increased impale magnitude$","mag"},{"^impaling hits with t
   {"first trap: (%d+)%% chance for damage with hits to be lucky$","lk1"},{"second trap: (%d+)%% chance for damage with hits to be lucky$","lk2"},{"third trap: (%d+)%% chance for damage with hits to be lucky$","lk3"},
   {"skills which throw traps have %+(%d+) cooldown uses?$","trapuse"},{"non%-instant skills with cooldowns have %+(%d+) cooldown uses?$","use"},{"(%d+)%% chance per ailment on enemies you kill to gain a cooldown use of your traps$","catalyst"},
   {"(%d+)%% increased cooldown recovery rate$","cdr"},{"(%d+)%% increased cooldown recovery rate for throwing traps$","trapcdr"}} -- these two are for the cooldown of traps, which the calculator does not report
-function impline(l) l=clean(l) for _,p in ipairs(PAT) do local v=l:match("^"..p[1]) if v then return p[2],tonumber(v) or 1 end end end
+local LINES={} function impline(l) local x=LINES[l] if x==nil then x=false local s=clean(l) for _,p in ipairs(PAT) do local v=s:match("^"..p[1]) if v then x={p[2],tonumber(v) or 1} break end end LINES[l]=x end if x then return x[1],x[2] end end
 -- Is this line in the score of the current combo? nil: an ordinary line, ask Path of Building
 function counted(l) local x=condline(l) if x then local c=x[4] if x.streak then return true elseif not c then return nil end for _,s in pairs(SET) do if s.on[c] or s.on[c.."1"] then return true end end if c=="Trap1" then return STEALTH and TRAPS end return (c=="Ambushing" or c=="Shade" or c=="Sees") and STEALTH or false end
   local k=impline(l) if not k or k=="cdr" or k=="trapcdr" or k=="withermag" then return nil end
@@ -194,7 +201,7 @@ function kindle(on,dps,till,now,k,d,t) if on<=0 or till<=now then return k,d,now
 local function stronger(a,b) if a[2]~=b[2] then return a[2]>b[2] end return a[3]>b[3] end
 function infect(v,most,k,d,now,dur,kind,had) if k<=1e-9 or d<=0 then return end if kind=="gas" then for i=#v,1,-1 do if v[i][5]=="gas" then table.remove(v,i) end end end
   if v.one and not kind then local had=0 for _,x in ipairs(v) do if not x[5] and x[3]>now then had=had+x[1] end end k=math.min(1,k)*(1-math.min(1,had)) if k<=1e-9 then return end end
-  v[#v+1]={k,d,now+dur,dur,kind,had} if kind then return end table.sort(v,stronger) for i=1,#v do local x=v[i] if x and not x[5] then x[1]=math.min(x[1],most) most=most-x[1] end end for i=#v,1,-1 do if v[i][1]<=1e-9 then table.remove(v,i) end end end
+  v[#v+1]={k,d,now+dur,dur,kind,had} if kind then return end for i=2,#v do local x,j=v[i],i-1 while j>0 and stronger(x,v[j]) do v[j+1]=v[j] j=j-1 end v[j+1]=x end for i=1,#v do local x=v[i] if x and not x[5] then x[1]=math.min(x[1],most) most=most-x[1] end end for i=#v,1,-1 do if v[i][1]<=1e-9 then table.remove(v,i) end end end
 function ill(v,now) local q=1 for _,x in ipairs(v) do if x[3]>now then q=q*(1-math.min(1,x[1])) end end return 1-q end -- chance that it is Poisoned
 function bane(v,now,dt,look) local d,back=0,{} for i=#v,1,-1 do local x=v[i] d=d+x[1]*x[2]*math.max(0,math.min(dt,x[3]-now)) if x[3]<=now+dt then
     if v.re and not x[5] then local y={x[1]*v.re,x[2],x[3]+RULE.relapse,RULE.relapse,"necrotic"} d=d+y[1]*y[2]*(math.min(now+dt,y[3])-math.max(now,x[3])) if y[3]>now+dt then back[#back+1]=y end end
@@ -374,21 +381,24 @@ function safe(o,s) local ehp,hit=num(o.TotalEHP),math.min(num(o.PhysicalMaximumH
 function shadelife() local best=0 for _,g in ipairs(G) do for _,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do local e=k.activeEffect local ss=e.grantedEffect.statSets[1] for i,id in ipairs(ss.stats or {}) do if id=="skill_shade_base_maximum_life" then best=math.max(best,num(ss.levels[e.level] and ss.levels[e.level][i])) end end end end return best end
 -- The calculator's answer for one skill. combos.lua tries thousands of sets of the same skills, so with MEMO on an answer is kept for as long as
 -- the conditions, and the gems that change other skills, are switched the same way. Only for scripts that change nothing else.
-WIDEG={} local WIDE={} for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then WIDE[#WIDE+1]=x WIDEG[g]=true break end end end end
+local WIDE={} for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then WIDE[#WIDE+1]=x break end end end end
 -- CARE: the conditions that anything in this build asks for. With it set, two sets of skills that only differ in other conditions share their answers.
 function cares() look() local c,e={},build.calcsTab.mainEnv local function see(m) for _,t in ipairs(m) do if t.var then c[t.var]=true end for _,v in ipairs(t.varList or {}) do c[v]=true end end if type(m.value)=="table" and m.value.mod then see(m.value.mod) end end
   for _,db in ipairs{e.player.modDB,e.enemyDB} do for _,l in pairs(db.mods) do for _,m in ipairs(l) do see(m) end end end
   for _,k in ipairs(e.player.activeSkillList) do for _,l in ipairs{k.baseSkillModList,k.skillModList} do for _,m in ipairs(l) do see(m) end end end return c end
+-- The tree and the items stay as they are then too, so each skill has a calculator that keeps those
+local SAMETREE,quick={nodeAlloc=true,requirementsItems=true,skipEHP=true},{}
+local function again(g,a) local k=g+(a>=1e6 and 1e3 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
 function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end
   local t={} for k in pairs(ON) do if not CARE or CARE[k] then t[#t+1]=k end end table.sort(t) t[#t+1]=SHARDS t[#t+1]=TALLY[1] t[#t+1]=TALLY[2] for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
-  t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or CF({},false,nil,true) return MEMO[k] end
+  t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or again(g,a) return MEMO[k] end
 -- "Shrapnel Trap, Dagger Stab x4" -> one scored entry. May be called again with another combo.
 local FIRST=flags() function unmute() use("boss") setflags(FIRST) end
 local ADDED={} local function buff(cond,text) if ADDED[cond] then return end ADDED[cond]=true
   for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then for _,m in ipairs(modLib.parseMod(text) or {}) do m[#m+1]=when(cond) give(n.modList,m) end return end end end
 -- What the loop needs to know about one skill, read once from its own text and numbers
 READ={["cannot_extract_impale"]=true,["active_skill_impale_magnitude_+%_final"]=true} -- gem stats this file reads itself, for audit.lua
-KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) look() local env=build.calcsTab.mainEnv local k=env.player.mainSkill local e=k.activeEffect local id=e.grantedEffect.id local function is(t) return k.skillTypes[SkillType[t]] and true or false end
+KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) few(look) local env=build.calcsTab.mainEnv local k=env.player.mainSkill local e=k.activeEffect local id=e.grantedEffect.id local function is(t) return k.skillTypes[SkillType[t]] and true or false end
   p.id=id p.strikes=k.skillData.averageBurstHits or 1 p.fan=FAN[id] and RULE[FAN[id]] or 1 p.turns=TURNS[id] p.quiet=is"DoesNotBreakStealth" p.hands=k.skillData.doubleHitsWhenDualWielding and num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 and 2 or 1 p.time=num(e.grantedEffect.castTime) p.puts,p.inc,p.more,p.takes,p.spell=0,0,1,is"Attack" and 1 or 0,not is"Attack"
   p.attack,p.melee,p.trap,p.ismark,p.stealth,p.dark,p.less=is"Attack",is"Melee",is"Trapped" or is"ThrowsTrap",is"Mark",is"GrantsStealth",0,1 p.still=not(p.trap or p.ismark or p.stealth or is"UsableWhileMoving" or is"Travel")
   p.eclipse=id=="EclipsePlayer" p.cloud=CLOUD[id] p.deton=is"Detonator" p.firearea=is"Area" and is"Fire" and not is"Persistent" p.strike=is"Strike" p.dagger=e.grantedEffect.weaponTypes and e.grantedEffect.weaponTypes.Dagger or false p.blinds=id=="ShroudPlayer" p.prey=id=="BloodstalkerPlayer" p.darts=id=="ReleaseDartsPlayer" p.isspell=is"Spell" p.instant=is"Instant"
@@ -413,7 +423,7 @@ KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) look() local
   v=stat"support_ice_bite_buff_grant_%_added_cold_attack_damage" if v~=0 then buff("IceBite","Attacks Gain "..v.."% of Damage as Extra Cold Damage") table.insert(p.after,{IDX.IceBite,stat"support_ice_bite_base_buff_duration"/1000*(build.configTab.input.enemyIsBoss=="None" and 1 or 1+stat"support_ice_bite_vs_unique_buff_duration_+%_final"/100)}) end
   -- what matters for packs: charges, how fast you still walk, and how many enemies one use reaches
   p.chains=stat"number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target" p.proj=is"Projectile" and not p.trap p.chained=1+stat"support_chain_hit_damage_+%_final_after_chaining"/100 p.pierced=1+stat"support_pierce_projectile_damage_+%_final_if_pierced_enemy"/100 p.later=is"DetonatesAfterTime" p.wide=stat"pestilent_volley_explosion_radius_+_if_target_poisoned"/10 p.dash=p.stealth and stat"shadow_smoke_bomb_travel_distance"/10 or 0 p.resets=stat"skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill"~=0
-  p.hits0=num(env.player.output.AverageDamage)>0 p.cost=p.mark and num(env.player.output.ManaCost) or nil p.rearm=0 for _,f in ipairs(ALL) do if p.trap and f.g==g and f.a~=a%100 then pickskill(g,f.a+(a>=1e6 and 1e6 or 0)) look() local h=build.calcsTab.mainEnv.player.mainSkill if h.skillTypes[SkillType.ThrowsTrap] then k=h p.rearm=h.skillModList:Sum("BASE",h.skillCfg,"HazardRearmChance")
+  p.hits0=num(env.player.output.AverageDamage)>0 p.cost=p.mark and num(env.player.output.ManaCost) or nil p.rearm=0 for _,f in ipairs(ALL) do if p.trap and f.g==g and f.a~=a%100 then pickskill(g,f.a+(a>=1e6 and 1e6 or 0)) few(look) local h=build.calcsTab.mainEnv.player.mainSkill if h.skillTypes[SkillType.ThrowsTrap] then k=h p.rearm=h.skillModList:Sum("BASE",h.skillCfg,"HazardRearmChance")
       -- you pay for the throw. The calculator leaves out what the supports of the trap itself add to that. ponytail: passives that make traps cheaper are not seen when they are tried one by one
       local on={} for _,x in ipairs(h.effectList) do on[x.grantedEffect]=true end p.cost=num(build.calcsTab.mainEnv.player.output.ManaCostRaw) for _,x in ipairs(G[g].gemList) do local y=x.gemData and x.gemData.grantedEffect if y and y.support and not on[y] then p.cost=p.cost*(1+num(y.levels[1] and y.levels[1].manaMultiplier)/100) end end p.cost=math.floor(p.cost) end end end
   local o=build.calcsTab.mainEnv.player.output p.uses=math.max(1,num(o.StoredUses)) p.move=k.skillTypes[SkillType.UsableWhileMoving] and num(o.MovementSpeedWhileUsingSkill)/math.max(num(o.EffectiveMovementSpeedMod),.01) or 0
@@ -431,7 +441,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   local used={} for _,p in ipairs(parts) do used[p.g]=true end
   local function mute(g) for _,x in ipairs(g.gemList) do x.enableGlobal1=false x.enableGlobal2=false end end
   if kind=='pack' then used={} end -- ponytail: packs die before a curse or exposure you press has paid off, so those are left out there
-  for i,g in ipairs(G) do if not used[i] and g.enabled~=false then local on for _,k in ipairs(g.displaySkillList or {}) do on=on or k.skillTypes[SkillType.Persistent] or k.skillTypes[SkillType.HasReservation] end if not on then mute(g) end end end
+  for i,g in ipairs(G) do if not used[i] and g.enabled~=false then if not lasting(g) then mute(g) end end end
   fresh()
   local best,ail,redo,burns local after={} local emp,nova STEALTH,FREEZE,TRAPS,POISON,CLOUDY=false,false,false,false,false local casts,stabs=0,0
   for _,p in ipairs(parts) do local id=p.g.."/"..p.a if not KNOWN[id] then KNOWN[id]=facts(p.g,p.a) redo=true end for k,v in pairs(KNOWN[id]) do p[k]=v end for _,x in ipairs(p.after) do after[#after+1]=x end local o=ask(p.g,p.a) STEALTH=STEALTH or p.stealth or SHOT and p.eclipse emp=emp or p.emp nova=nova or p.nova TRAPS=TRAPS or p.trap CLOUDY=CLOUDY or p.cloud~=nil if not p.instant then casts,stabs=casts+(p.isspell and 1 or 0),stabs+(p.attack and 1 or 0) end
