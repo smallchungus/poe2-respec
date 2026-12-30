@@ -217,13 +217,16 @@ local function loop(s,get,ov) local B=s.B or impbonus(ov) local gap=s.gap or 0 l
   -- Freeze: 100% buildup, or 70% on a boss with Freezing Mark. A boss can be popped 3 times per Freeze.
   -- ponytail: buildup counts as 0 for 14 seconds after a Freeze, players report it is much slower then. Replace when the real rule is known.
   local ice=cold*(1+(mark or 0)/100)/T local thaw=ice>0 and (mark and RULE.marked or 100)/ice+RULE.frozenrest or 0 local most=build.configTab.input.enemyIsBoss=="None" and 1 or RULE.bosspops
+  -- Buffs that start with a Freeze. ponytail: measured on the main skill and given to all of them.
+  local after=0 if thaw>0 then after=math.min(1,(B.intim or 0)/thaw)*RULE.intimidate for _,x in ipairs(s.after or {}) do after=after+math.min(1,x[2]/thaw)*(one(get(mp.g,mp.a+1e4*x[1],false))/math.max(one(main),1)-1) end end
+  -- A pop always lands while those buffs are up, so it gets them in full. The division takes back the share that everything gets below.
+  local function popped(p) local a=p.a+100*p.pop.freeze local x=one(get(p.g,a,false)) local up=1+((B.intim or 0)>0 and RULE.intimidate or 0) for _,y in ipairs(s.after or {}) do up=up+one(get(p.g,a+1e4*y[1],false))/math.max(x,1)-1 end return x*up/(1+after) end
   local got=W.got local shards=0
   for i,p in ipairs(s.parts) do if p.pop then p.shatters=thaw>0 and math.min(p.n,T/thaw*math.min(most,p.n*math.max(1,RULE.freeze/T))) or 0
-      if p.pops>0 then p.use=p.use+p.pops*one(get(p.g,p.a+100*p.pop.ignite,false)) end if p.shatters>0 then p.use=p.use+p.shatters*one(get(p.g,p.a+100*p.pop.freeze,false)) end end
+      if p.pops>0 then p.use=p.use+p.pops*one(get(p.g,p.a+100*p.pop.ignite,false)) end if p.shatters>0 then p.use=p.use+p.shatters*popped(p) end end
     -- ponytail: Ice Fragments fly out in a cone, so one per trap is taken to hit
     if p.frag and p.got>0 then p.frags=math.min(p.hits,p.got) local x=p.frags*one(get(p.g,p.frag,false)) p.use=p.use+x shards=shards+x end dmg=dmg+p.use end
-  -- Buffs that start with a Freeze. ponytail: measured on the main skill and given to all of them.
-  local after=0 if thaw>0 then after=math.min(1,(B.intim or 0)/thaw)*RULE.intimidate for _,x in ipairs(s.after or {}) do after=after+math.min(1,x[2]/thaw)*(one(get(mp.g,mp.a+1e4*x[1],false))/math.max(one(main),1)-1) end end dmg=dmg*(1+after)
+  dmg=dmg*(1+after)
   -- Taking an Impale out of a Poisoned enemy also sets off a small explosion, and leaves a wound that makes Poison stronger.
   local sick=got>0 and W.pop/got or 0 local imp=W.imp dmg=dmg+imp+s.booms*(s.blast or 0)+(s.tox and s.toxes*s.tox.x.blast or 0)
   local wound=(SHOT and math.min(RULE.wounds,W.pop)/2 or math.min(RULE.wounds,W.pop/T*RULE.woundtime))*RULE.wound local poison=W.venom/T*(1+wound) dot=dot+poison+lit/T

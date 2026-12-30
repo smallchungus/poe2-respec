@@ -62,7 +62,7 @@ local function play(s,X,B,boss,log) local from,who=log and {},"" s.from=from
       taken=taken+(strike(m,x,w,times) or 0)
       if x.small then strike(m,x.small,w*x.p.extra.n*(boss and 1 or (x.small.r/x.r)^2),1,{}) end
       if x.ice2 and frozen then m.pops=m.pops-w if m.pops<=0 then m.ice_until=0 end for _,y in ipairs(near(m,x.ice2.r)) do strike(y,x.ice2,w,1,{}) end end
-      if x.fire2 and lit>0 and not (x.ice2 and frozen) then m.ig=lit*(1-w) for _,y in ipairs(boss and {m} or near(m,x.fire2.r)) do strike(y,x.fire2,w*lit,1,{}) end end end
+      if x.fire2 and lit>0 then m.ig=lit*(1-w) for _,y in ipairs(boss and {m} or near(m,x.fire2.r)) do strike(y,x.fire2,w*lit,1,{}) end end end
     if x.frag and taken>0 then local y=middle(x.frag.r) if y then for _,z in ipairs(near(y,x.frag.r)) do strike(z,x.frag,math.min(boss and w or 99,taken),1,{}) end end end end
   -- Pestilent Volley: a knife for each of the enemies closest to the thick of the pack. One in a Poisoned enemy makes a bigger blast and leaves a cloud, which spreads the Poison.
   -- ponytail: the cloud poisons who stands in it when it appears, and an enemy holds one cloud at a time
