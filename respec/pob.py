@@ -1,6 +1,7 @@
 import ctypes,sys,os
+# Path of Building reads every line of the game again when it sees CI, which GitHub sets, and that takes much longer
 repo,script=map(os.path.abspath,sys.argv[1:3])
-rt=repo+'/runtime'; os.add_dll_directory(rt); os.environ['PATH']=rt+';'+os.environ['PATH']
+rt=repo+'/runtime'; os.environ.pop('CI',None); os.add_dll_directory(rt); os.environ['PATH']=rt+';'+os.environ['PATH']
 os.environ['LUA_PATH']=(rt+'/lua/?.lua;'+rt+'/lua/?/init.lua;./?.lua').replace('\\','/'); os.environ['LUA_CPATH']=(rt+'/?.dll').replace('\\','/')
 L=ctypes.CDLL(rt+'/lua51.dll'); L.luaL_newstate.restype=ctypes.c_void_p; L.lua_tolstring.restype=ctypes.c_char_p
 v=ctypes.c_void_p; st=v(L.luaL_newstate()); L.luaL_openlibs(st); os.chdir(repo+'/src')
