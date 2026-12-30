@@ -5,7 +5,8 @@
 -- To go faster, several of these run side by side: PART n of OF gives its share of all sets of two and three skills a quick score, and works on from the best ones. CAP is when to stop, in seconds.
 -- Skills that change other skills, like Freezing Mark, make every answer different, so sets with the same ones of those go to the same process.
 -- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each.
-dofile((LIB:gsub('lib.lua','core.lua')))
+-- SAME: only look for a better order and better counts of the skills in the typed combo.
+dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
 local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=true end
 MEMO={} local T0=os.clock()-1 local kind=os.getenv("KIND")=="pack" and "pack" or "boss" local PACK=kind=="pack" local text=os.getenv(PACK and "CLEAR" or "COMBO") if text=="" then text=nil end local typed=text~=nil
 -- skills you press: not the ones that are always on, that go off by themselves, or that are the second half of another skill. A Trap's hit counts as pressing the Trap.
@@ -59,7 +60,7 @@ if PART then local list,i={},0 table.sort(can) local room=MANY-#WITH local funct
   table.sort(list,function(a,b) return a.o>b.o end) if PART>0 or not typed then best={o=-1e9,set={}} end
   for n,x in ipairs(list) do if n>12 or os.clock()-T0>CAP*.8 then break end local r=climb(x.set) if r.o>best.o then best=r end end if os.getenv("TIMES") then print(string.format("TIMES|%d|%d|%.1f",i,#list,os.clock()-T0-1)) end end
 -- like a chess program: a quick look at every change, and a proper one only at the best few, and at every added skill, since those need the counts to shift
-while true do local list,top={},best local function but(add,rem) local t,n={},0 for k in pairs(best.set) do if k~=rem then t[k]=true n=n+1 end end if add then t[add]=true n=n+1 end if os.clock()-T0>CAP or n<1 or n>MANY or not whole(t) then return end
+while not SAME do local list,top={},best local function but(add,rem) local t,n={},0 for k in pairs(best.set) do if k~=rem then t[k]=true n=n+1 end end if add then t[add]=true n=n+1 end if os.clock()-T0>CAP or n<1 or n>MANY or not whole(t) then return end
     local more={} if rem then local b={} for _,x in ipairs(best.b or {}) do if x[1]~=rem then b[#b+1]=x elseif add then b[#b+1]={add,x[2]} end end more[1]=b else for j=1,#(best.b or {})+1 do local b={unpack(best.b or {})} table.insert(b,j,{add,1}) more[j]=b end end
     local r=climb(t,nil,more) if r.b then r.first=add and not rem list[#list+1]=r end end
   for _,n in ipairs(can) do if best.set[n] then but(nil,n) else but(n) for m in pairs(best.set) do but(n,m) end end end table.sort(list,function(a,b) return a.o>b.o end)
@@ -71,7 +72,7 @@ print(string.format("COMBO|%s|%.6g|%.6g|%.3g|%.3g|%.3g|%.6g|%.6g",out1,typed and
 -- seconds until your mana is gone on a boss, or that you wait for it after each pack: what you press now, and this one. Nothing if it never runs out
 do local function low(x) return PACK and x.pack.wait or not PACK and x.info.lasts or "" end print("MANA|"..low(base).."|"..low(s)) end
 print(string.format("RANK|%.6g",best.o)) if PACK and s.pack.fill then print("FILL|"..s.pack.fill) end
-if not PART then for n in pairs(best.set) do local t={} for k in pairs(best.set) do if k~=n then t[k]=true end end local r=next(t) and climb(t) and climb(t,best.b) or {d=0} local d=r.d if d<best.d*.7 then for m in pairs(t) do local u={} for k in pairs(t) do if k~=m then u[k]=true end end if next(u) then d=math.max(d,climb(u).d) end end end print(string.format("ADDS|%s|%.3g",n,1-d/best.d)) end end
+if not PART and not SAME then for n in pairs(best.set) do local t={} for k in pairs(best.set) do if k~=n then t[k]=true end end local r=next(t) and climb(t) and climb(t,best.b) or {d=0} local d=r.d if d<best.d*.7 then for m in pairs(t) do local u={} for k in pairs(t) do if k~=m then u[k]=true end end if next(u) then d=math.max(d,climb(u).d) end end end print(string.format("ADDS|%s|%.3g",n,1-d/best.d)) end end
 -- every other set of skills that got a proper look and comes close
 do local t={} for _,r in pairs(memo) do if r.b and r.o>best.o*.7 then t[#t+1]=r end end table.sort(t,function(a,b) return a.o>b.o end) for i=1,math.min(#t,12) do print(string.format("LIST|%.6g|%.6g|%s",t[i].o,t[i].d,show(t[i].b))) end end
 print("TRIED|"..evals.."|"..table.concat(can,", ")) if os.getenv("TIMES") then print("DONE|"..os.clock()-T0-1) end

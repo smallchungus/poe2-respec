@@ -3,6 +3,7 @@ import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
 import os,re,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports
+import calc
 from calc import CALCS,lua
 from quests import ROWS
 from search import Search,ids
@@ -46,6 +47,15 @@ def wish(_): # skills you ask for are in the answer, and one only stays new if i
 def finds(_): # the search for a tree: what it says a plan is worth is what it is worth once applied, it keeps to the limits, and one that must be kept is kept
     O=tempfile.mkdtemp(); S=Search(2,IN=ROOT+'/tests/build.xml',POINTS=6,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,plan=S.best(6,2,3); more,far=S.best(9,2,2,start=plan,hold=True); assert v>.02 and more>v and ids(plan)<ids(far) and len(ids(far))==len(ids(plan))+3,(v,plan,more,far)
     p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.0003*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
+def used(_): # calculators answer one question after another. The answers have to be those of a new one, also when the last question was about another build
+    D=tempfile.mkdtemp(); A,B=ROOT+'/tests/build.xml',fit('Grants Skill: Level 9 Release Toxins',D+'/b.xml'); both=dict(COMBO='Shroud, Fire Trap, Dagger Stab x4',CLEAR='Fire Trap, Shroud',W=.5)
+    Q=[(s,dict(k,**both,IN=b)) for b in(A,B) for s,k in(('opt.lua',dict(TAKE='',POINTS=0,OUT=D+'/plan')),('gems.lua',dict(PART=1,OF=6,GEMS='all')),('buffs.lua',dict(PART=0,OF=3)),('grow.lua',dict(OUT=D+'/plan.xml',NEW='any',GEM=9,RAISE=1)))]
+    def one(p,q): calc.tell(p,*q); t,end=calc.hear(p,'END'); assert end,(q[0],t[-300:]); return re.sub(r'evals\S*','',t.split('READY')[-1]).strip(),open(D+'/plan.xml',encoding='utf8').read() if 'OUT' in q[1] else ''
+    new=[]
+    for q in Q: p=calc.start(); new.append(one(p,q)); calc.drop(p)
+    p=calc.start(); old={i:one(p,Q[i]) for i in(5,0,4,1,6,3,7,2)}; calc.drop(p); assert all(any(x) for x in new); bad=[Q[i][0] for i in old if old[i]!=new[i]]; assert not bad,bad; return 'a calculator that is used %d times still gives the answers of a new one'%len(Q)
+def few(_): # a computer with few cores has few calculators, and the search still answers after they all had something to work out
+    O=tempfile.mkdtemp(); S=Search(1,IN=ROOT+'/tests/build.xml',POINTS=2,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,plan=S.best(2,0,1); a,b=S.done(plan,O+'/a').result(),S.done(plan,O+'/b').result(); w,_=S.best(2,0,1,start=plan); S.close(); assert v>0 and w>=v-1e-9 and a['score']==b['score'],(v,w,a['score'],b['score']); return 'one calculator is enough'
 def every(_): # nothing beats what the search finds: every single tree of up to 7 passives gets a real score
     N={int(k):n for k,n in map_('Ranger')['nodes'].items()}; L={} # a file without a tree starts there
     for k,n in N.items():
@@ -60,7 +70,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0),(finds,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

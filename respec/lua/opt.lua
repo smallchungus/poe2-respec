@@ -94,9 +94,9 @@ local PSEUDO={dmg={}} local function unflat(t) local r=PSEUDO for i=1,ND-2 do r.
 local function text(n,sign) return sign..(n.isAttribute and "attribute" or table.concat(n.sd or {},"/")) end
 local function texts(l) if not l or l=="" then return end local t={} for id in l:gmatch("%d+") do local n=sp.nodes[tonumber(id)] if n then t[text(n,"")]=true end end return t end -- a list of numbers
 local function near(x) local t={} for _,n in ipairs(sorted(x)) do t[#t+1]={n,"-"} end local far=bfs(x,REACH) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then t[#t+1]={n,"+"} end end return t end
--- Most passives do nothing for a build: minions, bows, warcries. known: the ones that did something last time. All others are tried twelve at once, and one by one only if that moves a number.
-local function value(x,share,shares,known,only) local seen,out,s,jobs,open={},{},copy(x),{} local b=flat(score(x,true))
-  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) then seen[k]=true if known and not known[text(e[1],"")] then if not open or #open==12 then open={} jobs[#jobs+1]=open end open[#open+1]=e else jobs[#jobs+1]={e} end end end
+-- Most passives do nothing for a build: minions, bows, warcries. known: the ones that did something last time. All others are tried twelve at once, and one by one only if that moves a number. skip: what already has a value for this plan.
+local function value(x,share,shares,known,only,skip) local seen,out,s,jobs,open={},{},copy(x),{} local b=flat(score(x,true))
+  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true if known and not known[text(e[1],"")] then if not open or #open==12 then open={} jobs[#jobs+1]=open end open[#open+1]=e else jobs[#jobs+1]={e} end end end
   local function with(g) for _,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil end local f=flat(score(s,true)) local any for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true end end return any and f end
   for i,g in ipairs(jobs) do if i%shares==share and (#g==1 or with(g)) then for _,e in ipairs(g) do local f=with({e}) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
 local X,XF,D,LAST -- the plan the values belong to, its numbers, and the values
@@ -175,8 +175,8 @@ local MANY=40 local function search(seed,ms,hold) math.randomseed(seed) BASE=hol
   local t={said(best)} for _,x in pairs(by) do t[#t+1]=said(x[2]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2]) end return t,bo,rounds end
 local best=copy(ORIG) local bs=0
 if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",table.concat({...},"|"),"\n") io.stdout:flush() end say("READY",N0,#SKILLS)
-  while true do local l=io.read("*l") if not l then os.exit(0) end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
-    if c[1]=="VALUE" then say("VAL",table.concat(value(parse(c[2]),tonumber(c[3]),tonumber(c[4]),texts(c[5]),texts(c[6])),";"),evals)
+  while true do local l=io.read("*l") if not l then os.exit(0) elseif l=="QUIT" then return end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
+    if c[1]=="VALUE" then say("VAL",table.concat(value(parse(c[2]),tonumber(c[3]),tonumber(c[4]),texts(c[5]),texts(c[6]),texts(c[7])),";"),evals)
     elseif c[1]=="SET" then set(parse(c[2]),c[3],texts(c[4])) say("SET")
     elseif c[1]=="SEARCH" then BUDGET,R=N0+tonumber(c[4]),c[6]=="1" and 0 or tonumber(c[5]) local t,o,n=search(tonumber(c[2]),tonumber(c[3]),c[6]=="1") say("PLANS",table.concat(t,";"),o,n)
     elseif c[1]=="TRY" then local t={} for i=2,#c do local s=parse(c[i]) local r=score(s,true) t[#t+1]=string.format("%.9g,%d,%d,%d",obj(r)-pay(s),conn(s) and legal(r) and 1 or 0,size(s)-N0,refunds(s)) local f=flat(r) for k=1,ND do t[#t]=t[#t]..string.format(",%.7g",f[k]) end end say("TRIED",table.concat(t,";"))

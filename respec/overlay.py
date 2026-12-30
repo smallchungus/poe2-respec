@@ -7,7 +7,7 @@ from ask import names
 from calc import H,ROOT
 from trees import landmark,layout,tree
 import connect,quests as Q
-from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,Look
+from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,Look,doing
 from paint import Paint,roads
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
 MIX=GOLD
@@ -200,7 +200,7 @@ class Overlay(Look):
             if j['p'].returncode or not t:
                 e=open(j['log'],encoding='utf8',errors='replace').read().strip().splitlines(); s.note='That did not work. '+(e[-1][:200] if e else ''); return s.load(j['old'])
             s.state.update(out=j['out'],step=s.at,combo=s.press['boss'],clear=s.press['pack']); s.save(); s.check(); s.show()
-        else: s.title.config(text='%s... %d s'%(s.plan.get('busy') or j['say'] if j['seen'] else j['say'],time.time()-j['t']),fg=GOLD)
+        else: t,c=doing(s.plan if j['seen'] else {},j['say'],j['t']); s.title.config(text=t,fg=c)
     # the item check
     def check(s):
         b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget() # next.xml has the gems the plan told you to get
