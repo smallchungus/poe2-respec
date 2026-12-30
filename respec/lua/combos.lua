@@ -72,4 +72,6 @@ print(string.format("COMBO|%s|%.6g|%.6g|%.3g|%.3g|%.3g|%.6g|%.6g",out1,typed and
 do local function low(x) return PACK and x.pack.wait or not PACK and x.info.lasts or "" end print("MANA|"..low(base).."|"..low(s)) end
 print(string.format("RANK|%.6g",best.o)) if PACK and s.pack.fill then print("FILL|"..s.pack.fill) end
 if not PART then for n in pairs(best.set) do local t={} for k in pairs(best.set) do if k~=n then t[k]=true end end local r=next(t) and climb(t) and climb(t,best.b) or {d=0} local d=r.d if d<best.d*.7 then for m in pairs(t) do local u={} for k in pairs(t) do if k~=m then u[k]=true end end if next(u) then d=math.max(d,climb(u).d) end end end print(string.format("ADDS|%s|%.3g",n,1-d/best.d)) end end
+-- every other set of skills that got a proper look and comes close
+do local t={} for _,r in pairs(memo) do if r.b and r.o>best.o*.7 then t[#t+1]=r end end table.sort(t,function(a,b) return a.o>b.o end) for i=1,math.min(#t,12) do print(string.format("LIST|%.6g|%.6g|%s",t[i].o,t[i].d,show(t[i].b))) end end
 print("TRIED|"..evals.."|"..table.concat(can,", "))

@@ -1,4 +1,4 @@
--- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs
+-- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs, FLOOR
 -- TAKE: a plan, as the numbers of the passives to take, split by commas, with a minus in front of the ones to refund. It is worked out and written to OUT.
 -- SERVE: stay open and answer questions, one a line. search.py asks several of these at the same time. A plan is written like TAKE, and is always the difference with the build in IN.
 --   VALUE|plan|share|shares|known   what taking or losing each passive does to every number the score looks at, seen from this plan
@@ -56,8 +56,8 @@ B=score(ORIG) score(ORIG,true) BF=score(ORIG,true) -- the first fast call builds
 for i,d in ipairs(B.dmg) do if math.abs(BF.dmg[i]-d)>d*.001 then SKILLS[i].slow=true end end BF=nil BF=score(ORIG,true) -- fast mode cannot do some triggered skills
 local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
 local function parts(r) local d=0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.dmg[i],B.dmg[i]) end return d,.5*ln(r.ehp,B.ehp)+.5*ln(r.hit,B.hit) end
--- Floors: things the score ignores must not quietly get worse.
-local function short(r) local d,s=parts(r) local t=0 if #SKILLS>1 and SKILLS[1].parts then for i in ipairs(SKILLS) do local x=ln(r.dmg[i],B.dmg[i]) if x<-.03 then t=t-.03-x end end end local function need(v,floor,scale) if v<floor-1e-9 then t=t+(floor-v)/math.max(math.abs(scale or floor),1) end end
+-- Floors: things the score ignores must not quietly get worse. FLOOR is how much one of the two combos may lose.
+local FLOOR=E("FLOOR",.03) local function short(r) local d,s=parts(r) local t=0 if #SKILLS>1 and SKILLS[1].parts then for i in ipairs(SKILLS) do local x=ln(r.dmg[i],B.dmg[i]) if x<-FLOOR then t=t-FLOOR-x end end end local function need(v,floor,scale) if v<floor-1e-9 then t=t+(floor-v)/math.max(math.abs(scale or floor),1) end end
   if d<-.03 then t=t-.03-d end if s<-.03 then t=t-.03-s end
   need(r.stun,B.stun*.9) need(r.ail,B.ail*.9) need(-r.need,-B.need,50) need(r.spirit,math.min(0,B.spirit),50) need(r.mana,B.mana*.9) need(r.manafree,math.min(B.manafree,B.manafree*.85),B.mana) need(r.ms,B.ms-.001) need(r.rec,B.rec-math.abs(B.rec)*.1) return t end
 local function legal(r) return short(r)==0 end
@@ -78,8 +78,10 @@ local function parse(t) local s=copy(ORIG) for sign,id in t:gmatch("(%-?)(%d+)")
 local function price(n) for _,l in ipairs(n.sd or {}) do local x=l:lower() if (x:find("^lose ") or x:find("reflected back") or x:find("applied to you") or x:find("slower") or x:find("less effect")) and unread({sd={l}}) then return true end end end
 local OK={} local function ok(n) if OK[n]==nil then OK[n]=free(n) and not price(n) and (n.allocMode or 0)==0 and not n.isOnlyWeaponSet end return OK[n] end
 local REACH=10 -- how many points away a passive may be. With 7, a passive 8 points away that was worth 42% more damage was missed. ponytail: anything further is found once the plan has grown towards it
-local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) do d[n]=0 q[#q+1]=n end for n in pairs(set) do if (n.allocMode or 0)==0 then d[n]=0 q[#q+1]=n end end
-  while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
+-- How far every passive is from the tree, and the way there. Of two ways that are as short, the one with the better passives on it, give or take some luck. to: stop at the first of these
+local function bfs(set,maxd,to) local d,p,g,q,h={},{},{},{},1 for _,n in ipairs(ROOTS) do d[n]=0 g[n]=0 q[#q+1]=n end for n in pairs(set) do if (n.allocMode or 0)==0 then d[n]=0 g[n]=0 q[#q+1]=n end end
+  while h<=#q do local n=q[h] h=h+1 if to and to[n] then return d,p,n end if d[n]<maxd then local k=d[n]+1 for _,m in ipairs(n.linked) do if not set[m] and (d[m]==nil and (ok(m) or to and to[m]) or d[m]==k) then local v=g[n]+(val[m] or 0)*(.7+.6*math.random())
+    if d[m]==nil then d[m]=k p[m]=n g[m]=v q[#q+1]=m elseif v>g[m] then p[m]=n g[m]=v end end end end end return d,p end
 local function sorted(t) local l={} for n in pairs(t) do l[#l+1]=n end table.sort(l,function(a,b) return a.id<b.id end) return l end
 -- Every number the score looks at, in a form where the effects of passives add up well: damage and defence as logarithms, the rest as it is.
 local ADDS={"need","mana","ms","rec","spirit","manafree","stun","ail"} local ND=#SKILLS+2
@@ -109,6 +111,10 @@ local function trim(s,new) while size(s)>BUDGET do local full,t,done=lost(s)>=R,
     for n in pairs(s) do if not LOCK[n] and not new[n] and not (full and BASE[n]) then t[#t+1]={n,(val[n] or 0)*(.8+.4*math.random())+1e-5*math.random()} end end
     table.sort(t,function(a,b) return a[2]<b[2] end)
     for _,e in ipairs(t) do s[e[1]]=nil if conn(s) then done=true break end s[e[1]]=true end if not done then return false end end return lost(s)<=R end
+-- Takes a piece out of the middle of the tree and joins the rest up again another way. Returns nothing if there is no other way.
+local function reroute(s) local t={} for n in pairs(s) do if not LOCK[n] then t[#t+1]=n end end if #t==0 then return end local n,gone=t[math.random(#t)],{} for _=1,math.random(1,5) do gone[n]=true s[n]=nil local c={} for _,m in ipairs(n.linked) do if s[m] and not LOCK[m] then c[#c+1]=m end end if #c==0 then break end n=c[math.random(#c)] end
+  local new={} for _=1,4 do local seen,c=reach(s) if c==size(s) then return s,new end local on,off={},{} for x in pairs(s) do if seen[x] then on[x]=true else off[x]=true end end
+    local _,p,hit=bfs(on,REACH,off) if not hit then return end local m=p[hit] while m and not on[m] and not ISROOT[m] do s[m]=true new[m]=true m=p[m] end end end
 local function search(seed,ms,hold) math.randomseed(seed) for n in pairs(sp.nodes) do local x=sp.nodes[n] x.plus,x.minus=nil,nil end for n in pairs(val) do n.plus,n.minus=D[text(n,"+")],D[text(n,"-")] end
   BASE=hold and X or ORIG local t0,stop=os.clock(),ms/1000 local best,bs,memo,by=copy(X),guess(X),{},{} local size0=size(X)
   -- the best tree for every number of changes: a small change is guessed better than a big one
@@ -130,6 +136,7 @@ local function search(seed,ms,hold) math.randomseed(seed) for n in pairs(sp.node
     if #add>0 then for _=1,math.random(1,#add) do local n=add[math.random(#add)] if s[n] then s[n]=nil if not conn(s) then s[n]=true end end end end
     local back={} for n in pairs(BASE) do if not s[n] then back[#back+1]={n,(val[n] or 0)*(.5+math.random())} end end table.sort(back,function(a,b) return a[2]>b[2] end)
     local go=true while go and size(s)<BUDGET do go=false for _,e in ipairs(back) do if not s[e[1]] then s[e[1]]=true if conn(s) then go=true break end s[e[1]]=nil end end end
+    if math.random()<.4 then local t,new=reroute(copy(cs)) if t and (size(t)<=BUDGET or trim(t,new)) and lost(t)<=R then s=t end end
     local o s,o=fill(s,try(s),math.random()<.5) if o>cv or math.random()<math.exp((o-cv)/.004) then cs,cv=s,o end
     if math.random()<.1 then cs,cv=copy(best),bs end end
   local t={plan(best)} for _,x in pairs(by) do t[#t+1]=plan(x[2]) end return t,bs,rounds end

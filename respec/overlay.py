@@ -2,7 +2,7 @@
 It sends nothing to the game. It reads the area, your level and your quest points from the game's log file (see quests.py), and reads the clipboard once per copy, only while the game is the front window."""
 import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from advice import changes,fits,lines
+from advice import changes,fits,lines,rises
 from ask import names
 from calc import H,ROOT
 from trees import landmark,layout,tree
@@ -96,9 +96,9 @@ class Overlay(Look):
             r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(4,0)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
         if os.path.isfile(s.out+'/plan.html'): s.link(s.view,'Open the full plan in your browser',lambda:page(s.out+'/plan.html'),DIM,pady=(8,0))
     def tree(s):
-        s.steptree(); asc=[] if s.list else (s.coach.get('asc') or [])[:2]
-        if asc: s.head('Ascendancy next')
-        for d in asc: s.line(d['take'].replace('Target: ',''),max(d['gain'].split(', '),key=lambda t:float((re.findall(r'[\d.]+',t) or [0])[-1])),rfg=GOOD,size=9)
+        s.steptree(); asc=[] if s.list else rises(s.coach.get('asc'))[:3]
+        if asc: s.head('Ascendancy')
+        for t,take,g in asc: s.line('%s: %s'%(t,take),max(g.split(', '),key=lambda t:float((re.findall(r'[\d.]+',t) or [0])[-1])),rfg=GOOD,size=9)
     def steptree(s):
         n=len(s.steps)
         if not n: return s.say(s.view,s.plan.get('busy') and 'Still working on your tree.' or 'Your tree is already good. Nothing to change.',10,DIM)
@@ -189,7 +189,7 @@ class Overlay(Look):
         src=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),None); q=s.plan.get('ask') or {}; new=os.path.join(os.path.dirname(s.out),time.strftime('%Y%m%d-%H%M%S'))
         if not src: s.note='The character file of this plan is gone. Make a new plan in the app.'; return s.show()
         os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); json.dump(c,open(f,'w',encoding='utf8')) if c else shutil.copy2(src,f); s.note=''; fresh=not c and f.endswith('.json') and connect.client(); quest=q.get('quest')
-        k=dict(out=new,weight=s.state.get('w',.5),points=s.spare,quest=s.log.points if (fresh or c) and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('refund',10),want=', '.join(s.state['want']),gem=s.state['gem'])
+        k=dict(out=new,weight=s.state.get('w',.5),points=s.spare,quest=s.log.points if (fresh or c) and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('limit'),want=', '.join(s.state['want']),gem=s.state['gem'])
         s.job=dict(out=new,old=s.out,auto=c,seen=0,t=time.time(),say='Updating your plan' if c else 'Allow it in your browser' if fresh and not connect.saved() else 'Trying every set of skills',log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto','--last='+s.out]+['--fresh']*bool(fresh)+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW|(subprocess.BELOW_NORMAL_PRIORITY_CLASS if c else 0))); s.show()
     def watch(s):
         j=s.job; end=j['p'].poll() is not None; f=j['out']+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0

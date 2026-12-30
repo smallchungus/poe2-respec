@@ -6,6 +6,7 @@ from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports
 from calc import lua
 from quests import ROWS
 from search import Search,ids
+from trees import tree as map_
 IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else ROOT+'/tests/build.xml'
 def rules(combo): lua(ROOT+'/tests/rules.lua',IN=ROOT+'/tests/build.xml',COMBO=combo); return 'rules hold for '+combo
 def agree(seed): # the formula against the same fight played with dice, once more with Jagged Edge on
@@ -36,21 +37,30 @@ def extras(_): # a buff that fits, ascendancy points in order, and runes, each w
     x=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="" treeVersion="1_0"/></Tree>\n<Skills ',1).replace('<ItemSet ','<Item id="4">Rarity: RARE\nTest Gloves\nGauze Wraps\nImplicits: 0\n+10 to maximum Life</Item>\n<ItemSet ',1).replace('</ItemSet>','<Slot name="Gloves" itemId="4"/></ItemSet>',1); open(T,'w',encoding='utf8').write(x); b,_,more=buffs(T,2,GEM=8,**k); n=[y['skill'] for y in b]; assert 'Jagged Edge' in n and 'Withering Presence' in n,n # one before and one after the buffs that bring a second skill along
     e=priority(T,GEM=8,NEW='Jagged Edge',ADD='Jagged Edge',FINAL='Fire Trap=Magnified Area I',**k); assert sorted(y['kind'] for y in e)==['on','sup'] and max(y['boss'] for y in e)>.01,e
     a=ascend(T,**k); q=shopping(T,k['COMBO'],k['CLEAR'],.5,2); r=q['runes']; u=sorted(x['name'] for x in shopping(T,k['COMBO'],k['CLEAR'],.5,3)['uniques']); assert u and u==sorted(x['name'] for x in q['uniques']),'the shares do not see the same uniques'
-    assert b and all(max(x['boss'],x['pack'],x['life'])>0 for x in b) and sum(x['points'] for x in a)<=8 and a and a[0]['boss']+a[0]['pack']+a[0]['life']>0 and r and all(max(x['dmg'],x['life'])>0 for x in r),(b,a,r)
+    assert b and all(max(x['boss'],x['pack'],x['life'])>0 for x in b) and a['plan'] and all(x['points']<=8 and x['v']>0 for x in a['plan']) and r and all(max(x['dmg'],x['life'])>0 for x in r),(b,a,r)
     assert not [x for x in r if ' of ' in x['name'] or x['name'].startswith('Greater')],r # the practice build is too low for those to drop
     assert more is None or more['skill'] not in n,more
-    return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],[x['name'] for x in a],len(r))
+    return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],['%d: %s'%(x['for'],x['take']) for x in a['plan']],len(r))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 def finds(_): # the search for a tree: what it says a plan is worth is what it is worth once applied, it keeps to the limits, and one that must be kept is kept
     O=tempfile.mkdtemp(); S=Search(2,IN=ROOT+'/tests/build.xml',POINTS=6,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,plan=S.best(6,2,3); more,far=S.best(9,2,2,start=plan,hold=True); assert v>.02 and more>v and ids(plan)<ids(far) and len(ids(far))==len(ids(plan))+3,(v,plan,more,far)
     p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.003*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
+def every(_): # nothing beats what the search finds: every single tree of up to 7 passives gets a real score
+    N={int(k):n for k,n in map_('Ranger')['nodes'].items()}; L={} # a file without a tree starts there
+    for k,n in N.items():
+        for c in n.get('connections',[]): L.setdefault(k,set()).add(c['id']); L.setdefault(c['id'],set()).add(k)
+    fits={k for k,n in N.items() if n.get('stats') and not any(n.get(x) for x in('isKeystone','isJewelSocket','ascendancyName','classesStart','isMultipleChoiceOption','isOnlyWeaponSet','isFreeAllocate'))}
+    root=next(k for k,n in N.items() if 'Ranger' in n.get('classesStart',())); all=now={frozenset()}
+    for _ in range(7): now={t|{b} for t in now for a in t|{root} for b in L[a]&fits-t}; all=all|now
+    S=Search(3,IN=ROOT+'/tests/build.xml',POINTS=7,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,mine=S.best(7,0,5); w,top=S.real([','.join(map(str,sorted(t))) for t in all],7,0); S.close()
+    assert len(all)>200 and v>=w-1e-6,(len(all),v,mine,w,top); return '%d trees one by one, and none beats the %.4f of the search'%(len(all),v)
 C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap x2, Concussive Trap x2, Dagger Stab x4','Fire Trap, Dodge 1.5, Dagger Stab x4, dodge 1 sec','Dagger Stab x4, Dodge 2s','Fire Trap, Dagger Stab x20, Dodge 3s','Shroud, Fire Trap, Dagger Stab x4','Dagger Stab x4, Shroud','Shroud, Fire Trap x2, Dagger Stab x4','Pestilent Volley, Fire Trap, Dagger Stab x4',"Viper Strike, Viper's Bite, Dagger Stab"]
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0),(finds,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(gems,0),(extras,0),(audit,0),(gas,0),(lines,0),(quests,0),(finds,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

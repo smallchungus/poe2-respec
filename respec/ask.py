@@ -11,19 +11,17 @@ def better(IN,text,kind='boss'):
     c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
-def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,**k):
-    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better."""
+def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,**k):
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close."""
     def one(x):
         text,kind,i=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=parts,CAP=8 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
         m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M); low=[float(x) if x else None for x in re.search(r'^MANA\|(.*?)\|(.*?)\s*$',t,re.M).groups()] if m else [None]
+        L=[(float(v),c) for v,c in re.findall(r'^LIST\|(.*?)\|.*?\|(.*?)\s*$',t,re.M)] if near is not None and m else []
+        for v,c in L: near[kind,c]=max(v,near.get((kind,c),0))
         return (text or '',0,0,None) if not m else (text,float(m[2]),float(o[1])*float(m[2])/max(float(m[3]),1e-9),low[0]) if text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
     jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]+[(t,kind,-1) for t,kind in zip(was or (),('boss','pack')) if t]
     with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
     return tuple(max((g for j,g in got if j[1]==kind),key=lambda g,old=[g for j,g in got if j[1]==kind and j[2]<0]:g[2]*(1.02 if g in old else 1)) for kind in('boss','pack'))
-def packs(IN,want,n=4):
-    """The pack combos that several searches of this build end on, best first, each with its score."""
-    def one(i): t=lua('combos.lua',IN=IN,KIND='pack',WITH='|'.join(want),PART=i,OF=n,CAP=8); m=re.search(r'^COMBO\|(.*?)\|',t,re.M); return m and (float(re.search(r'^RANK\|(.*?)\s*$',t,re.M)[1]),m[1])
-    with ThreadPoolExecutor(n) as ex: return sorted({x for x in ex.map(one,range(n)) if x},reverse=True)
 def grow(IN,OUT,**k):
     """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
     t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
@@ -43,9 +41,22 @@ def buffs(IN,n=3,**k):
 def priority(IN,**k):
     """Which gem to get first: every support, level and buff that is still missing, the best next one on top of the others first."""
     return [dict(skill=m[1],kind=m[2],what=m[3],boss=float(m[4]),pack=float(m[5]),life=float(m[6])) for m in (x.strip().split('|') for x in lua('buffs.lua',IN=IN,ORDER=1,**k).splitlines() if x.startswith('STEP|'))]
-def ascend(IN,**k):
-    """The order for your ascendancy points, 8 in the end."""
-    return [dict(name=m[1],points=int(m[2]),take=m[3],boss=float(m[5]),pack=float(m[6]),life=float(m[7]),miss=m[8]) for m in (x.strip('\r\n').split('|') for x in lua('buffs.lua',IN=IN,ASC=8,**k).splitlines() if x.startswith('ASC|'))]
+def ascend(IN,n=6,**k):
+    """Where the ascendancy points belong, out of every set of big passives of every ascendancy of the class: your points now if they should move, the next two, and all 8.
+    "others" is the best that each other ascendancy could do, and "for" how many points a line is about."""
+    with ThreadPoolExecutor(n) as ex: rows=[x.strip('\r\n').split('|') for t in ex.map(lambda i:lua('buffs.lua',IN=IN,ASC=1,PART=i,OF=n,**k),range(n)) for x in t.splitlines()]
+    _,mine,used,own=next(x for x in rows if x[0]=='OWN'); used=int(used); own=[x for x in own.split(';') if x]; best={}
+    for x in rows:
+        if x[0]=='SET': d=dict(name=x[2],points=int(x[3]),big=x[4].split(';'),v=float(x[5]),boss=float(x[6]),pack=float(x[7]),life=float(x[8]),miss=x[9]); d['for']=int(x[1]); o=best.get((d['for'],x[2])); best[d['for'],x[2]]=max(o,d,key=lambda d:(d['v'],d['big'])) if o else d
+    if not best: return dict(used=used,plan=[],others=[])
+    last=max(s for s,_ in best); mine=mine if any(a==mine for _,a in best) else max((d for (s,_),d in best.items() if s==last),key=lambda d:d['v'])['name']; plan=[]; has=own
+    for s in sorted({s for s,_ in best}):
+        d=best[s,mine]; plain=[x.split(' (')[0] for x in d['big']]
+        if s==used and d['v']<.02: continue
+        d['take']=', '.join(x for x,p in zip(d['big'],plain) if s==last or p not in has and x not in has); gone=[x for x in has if x not in plain and x.split(' (')[0] not in plain]
+        if s!=last and gone: d['take']+=', instead of '+', '.join(gone)
+        if d['take']: plan.append(d); has=d['big']
+    return dict(used=used,plan=plan,others=[dict(d,gap=d['v']-(best[s,mine]['v'] if s!=used or best[s,mine]['v']>=.02 else 0)) for (s,a),d in sorted(best.items(),key=lambda x:x[0]) if a!=mine])
 def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list)) else x) for n,x in d.items())
 def shopping(IN,combo,clear,w,n=4):
     """Lines and uniques to look for, best first, per piece of gear."""

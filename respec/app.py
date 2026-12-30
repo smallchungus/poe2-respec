@@ -7,7 +7,7 @@ class App(Look):
     def __init__(s,r):
         s.r,s.proc,s.out,s.plan=r,None,None,None; r.title('PoE2 Respec'); r.config(bg=BG); r.resizable(False,False); r.protocol('WM_DELETE_WINDOW',s.close); s.fonts(r); s.note=('',DIM); s.open=False
         icon=Paint(32,32,BG); icon.disc(16,16,13,GOLD); icon.disc(16,16,6,BG); s.icon=icon.photo(); r.iconphoto(True,s.icon)
-        s.w,s.points,s.refund,s.gem,s.auto,s.free=.5,None,10,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.f=tk.Frame(r,bg=BG,padx=24,pady=20); s.f.pack()
+        s.w,s.points,s.refund,s.gem,s.auto,s.free=.5,None,None,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.f=tk.Frame(r,bg=BG,padx=24,pady=20); s.f.pack()
         try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.last()
         except (OSError,ValueError,KeyError): s.state={}
         s.show(); s.src.trace_add('write',lambda *_:s.buttons()); r.bind('<Return>',lambda e:s.start()); r.update_idletasks(); ctypes.windll.dwmapi.DwmSetWindowAttribute(ctypes.c_void_p(int(r.frame(),16)),20,ctypes.byref(ctypes.c_int(1)),4) # a dark title bar
@@ -51,7 +51,7 @@ class App(Look):
         def count(t,k,low,high,none=None):
             r=row(t); v=getattr(s,k); up=lambda d:s.set(k,low if v is None and d>0 else None if none and v is not None and v+d<low else v if v is None else max(low,min(high,v+d)))
             s.chip(r,'+',FG,CARD,lambda:up(1),wide=30).pack(side='right'); s.say(r,none if v is None else str(v),10,wrap=0,side='right',padx=10); s.chip(r,'\u2212',FG,CARD,lambda:up(-1),wide=30).pack(side='right')
-        pick('What matters more','w',(('Defence',.25),('Both',.5),('Damage',.75))); count('Refund at most','refund',0,60); count('Free passive points','points',0,130,'Auto' if s.plan and not s.src.get().strip() else 'None'); pick('Your combo','auto',(('Find it for me',True),('I type it',False)))
+        pick('What matters more','w',(('Defence',.25),('Both',.5),('Damage',.75))); count('Refund at most','refund',0,60,'No limit'); count('Free passive points','points',0,130,'Auto' if s.plan and not s.src.get().strip() else 'None'); pick('Your combo','auto',(('Find it for me',True),('I type it',False)))
         if s.auto: count('Best uncut skill gem','gem',1,20,'Any'); s.say(s.f,'Skills you want to play with',10,DIM,pady=(12,0)); s.field(s.f,s.want,hint='Like: Shroud, Blade Vortex')
         else:
             for t,v,h in(('On a boss',s.combo,'Like: Shroud, Dagger Stab x4, Dodge 2s'),('On packs',s.clear,'Like: Fire Trap x2, Cobra Lash')): s.say(s.f,t,10,DIM,pady=(12,0)); s.field(s.f,v,hint=h)
