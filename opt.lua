@@ -1,10 +1,8 @@
 -- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, R max refunds, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs, SEED, SECS
--- GOAL: passives of a later tree, numbers split by commas. None of them gets refunded, and any other one has to be worth the refund it costs you later.
 -- TAKE: passives to take, numbers split by commas. Then nothing is searched, and this plan is worked out.
 dofile((LIB:gsub('lib.lua','core.lua')))
 local E=function(k,d) return tonumber(os.getenv(k) or "") or d end
 local PTS,R,W,SEED,SECS=E("POINTS",0),E("R",10),E("W",.5),E("SEED",1),E("SECS",40) math.randomseed(SEED)
-local GOAL if os.getenv("GOAL") then GOAL={} for id in os.getenv("GOAL"):gmatch("%d+") do GOAL[tonumber(id)]=true end end
 local START for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then START=n end end
 -- jewels such as Split Personality let the tree also start at another class
 local ROOTS={START} for _,sl in pairs(build.itemsTab.sockets or {}) do local it=build.itemsTab.items[sl.selItemId] local c=it and it.jewelData and it.jewelData.alternateClassStart
@@ -75,7 +73,6 @@ local function once(n,sign) local k=text(n,sign) if not same[k] then if mine and
 local function sorted(t) local l={} for n in pairs(t) do l[#l+1]=n end table.sort(l,function(a,b) return a.id<b.id end) return l end
 if not TAKE then for _,n in ipairs(sorted(ORIG)) do local v,o=once(n,"-") val[n]=math.max(0,-v)
   local k=not free(n) and "fixed" or (n.allocMode or 0)~=0 and "weapon set" or (extra(n) or dropped(n)) and "unreadable" or (os.getenv("FREE")==nil and not n.isAttribute and val[n]<5e-4) and "no effect seen" or nil
-  if GOAL and GOAL[n.id] then k="later tree" elseif GOAL and k=="no effect seen" then k=nil end -- the later tree already judged those
   val[n]=math.max(0,-o) -- losing a node that breaks a floor costs more than its damage and defence
   if k then LOCK[n]=true why[n]=k end end end
 -- a passive with a line that nobody reads may be taken for its other lines, but not if that line sounds like a price you pay
@@ -86,8 +83,7 @@ local function bfs(set,maxd) local d,p,q,h={},{},{},1 for _,n in ipairs(ROOTS) d
   while h<=#q do local n=q[h] h=h+1 if d[n]<maxd then for _,m in ipairs(n.linked) do if d[m]==nil and not set[m] and ok(m) then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end end return d,p end
 if not TAKE then local far=bfs(ORIG,REACH) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then val[n]=math.max(0,(once(n,"+"))) end end end if RATE then return end if os.getenv("TIMES") then print("TIMES|"..evals.."|"..os.clock().."|slow "..tostring(SKILLS[1].slow).." "..tostring(SKILLS[2] and SKILLS[2].slow)) end
 local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c+1 end end return c end
-local function off(s) local c=0 for n in pairs(GOAL and s or {}) do if not ORIG[n] and not GOAL[n.id] then c=c+1 end end return c end
-local function pay(s) return .003*(refunds(s)+off(s)) end -- a refund costs gold and clicks, so it has to earn something
+local function pay(s) return .003*refunds(s) end -- a refund costs gold and clicks, so it has to earn something
 local best,bs=copy(ORIG),0
 local t0,memo=os.clock(),{}
 local function try(s) local k={} for n in pairs(s) do if not ORIG[n] then k[#k+1]=n.id end end for n in pairs(ORIG) do if not s[n] then k[#k+1]=-n.id end end table.sort(k) k=table.concat(k,",")
