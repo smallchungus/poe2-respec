@@ -17,7 +17,7 @@ The app works out what to press by itself, one combo for bosses and one for pack
 1. It lists every skill your level, weapons and uncut gems allow, not only the ones you have. Nothing you cannot get yet is shown.
 2. Each of those skills gets its best support gems first. A good skill is not passed over for coming without them.
 3. Every set of two and three skills gets a quick score, and the best ones are worked out in full. A skill you do not have yet must be worth at least 5%.
-4. It plans the same character at level 80, for a boss kill in about 4 seconds. The passives you take today are only ones that this later tree also has.
+4. It plans the tree for the character you are now. Refunding is cheap, so nothing is held back for a later build. A look at the same character at level 80 comes last and is only there to look forward to.
 5. It checks the support gems you already use too. One that adds nothing is marked as free to move, and a gem below your level is listed to be raised.
 6. It switches your own buffs off and tries every one your Spirit, level and attributes allow, yours included. The best ones are listed, with the level to raise them to. It also names the buff to get with your next 30 Spirit. It tries every common rune that drops at your level, and every ascendancy passive, and says how many percent each one adds. A Greater Body Rune can be used from level 30, for example, but only drops from level 57, so it is not suggested before that. Rare named runes, idols and soul cores are left out. An ascendancy line that the math cannot read is named.
 7. It puts all gem changes in order, the best next one first, each counted on top of the ones before it. One that costs more mana than it is worth is left out.
@@ -103,11 +103,11 @@ The game shows a damage number above the right end of a boss's life bar, yellow 
 
 Press "Play with overlay" after you have a plan. A small panel stays on top of the game. The game must run in windowed or borderless mode.
 
-- **Combo**: what to press on a boss and on packs, in order. Green is a gem you still need. Below that is a key for each skill, the skills to build around, the level of your best uncut skill gem and your free passive points.
-- **Optimize now** is always at the top. New combos show up in about 15 seconds after the first time, and the rest follows while you play. It uses the character from when you made the plan, unless you connected your account, see below.
+- **Combo**: what to press on a boss and on packs, in order, each with its key. Green is a gem you still need. "Change" opens the skills to build around, the level of your best uncut skill gem and your free passive points.
+- **Optimize** is always at the top. New combos show up in about 15 seconds after the first time, and the rest follows while you play. It uses the character from when you made the plan, unless you connected your account, see below.
 - **Auto**, next to it, shows up once your account is connected. When you enter a town or your hideout, it imports your character, at most once in 5 minutes. If your level, gear, gems or passives changed, it makes a new plan in the background, at low priority, and your old plan stays on screen until that is done. Click it to turn it off.
-- **Tree**: the next respec step with a small map. The ring is the exact passive to refund or take, gold is what you have, and the corner shows where that is on your whole tree. Many passives share a name, so it also says which big passive is next to it. "Copy name" copies that name for the search box of the passive tree. After the respec come the points of your next levels. Each line of the passive has the number behind it for your character, like Life 683 to 717, then what the step does to boss damage, packs and life. "Not counted" means the math cannot read that line. Below the map is the order for your ascendancy points.
-- **Gems**, **Gear** and **Later**: what to cut, move, buy and look for, and where the build is going. Gear also says when another kind of weapon would be better with the same lines as yours, and it has two buttons that copy a search text for vendors, one for weapons and one for armour and jewellery. Press Ctrl+V in the vendor's search box, and everything with a good roll of a line you want lights up.
+- **Tree**: the next respec step on a map with the pictures of the game. Red is the passive to refund, green the one to take, gold is what you have, and the corner shows where that is on your whole tree. A click makes the map bigger. The white ring is the big passive next to it, and "Copy name" copies its name for the search box of the passive tree, because many small ones share a name. "2 of 11" opens the list of all steps. After the respec come the points of your next levels. Each line of the passive has the number behind it for your character, like Life 683 to 717. "Not counted" means the math cannot read that line. At the bottom are your next ascendancy points.
+- **Gems** and **Gear**: what to cut, move, buy and look for. Gear also says when another kind of weapon would be better with the same lines as yours, and it has two buttons that copy a search text for vendors, one for weapons and one for armour and jewellery. Press Ctrl+V in the vendor's search box, and everything with a good roll of a line you want lights up. Where the build is going is in the full plan, linked at the bottom of Combo.
 - **Quests**: the campaign rewards you keep for good that you do not have yet, with the area, what to kill or do, and what each one gives your character. Where you have to pick one, like the Venom Draughts, it says which and why. What you missed in earlier acts is there too. When you enter an area that has one, a gold line says so on every tab. Click one you already have and it goes away.
 - A click on a skill opens its page on the [PoE2 wiki](https://www.poe2wiki.net). "Buy" opens the search on the official trade site, for things your level can use.
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
@@ -168,13 +168,15 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 
 - Results are good plans, not a proven best. Longer searches can find better ones.
 - Scores are only as good as the Configuration tab of the build. It warns when a gain depends on enemy resistance.
-- Some effects are only partly counted. Read "You give up" in `plan.md` before refunding.
+- Some effects are only partly counted. Read "You give up" in `plan.md` before refunding. Bonuses that need full life count for half of the time, which is a guess.
 - The `.build` file has not been tested in game yet.
 - Weapon set passive points are not planned, only the normal ones.
 - The places of quest rewards come from player guides for 1.0, not from the game's files. What they give does come from the game's files.
 - The log cannot tell characters apart when you get a quest point. If you play two at the same time, set your free points by hand.
 
-Check: `python test_optimize.py`, `python test_math.py`, `python test_damage.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
+The pictures on the map belong to Grinding Gear Games, so they are not in this repository. `node icons.mjs` (Node 22.15 or newer) unpacks them from your copy of Path of Building. Without them the map shows plain dots.
+
+Check: `python test_optimize.py`, `python test_math.py`, `python test_damage.py`, `python paint.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
 
 ## Credits
 

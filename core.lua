@@ -19,6 +19,8 @@ local LINES={{"(%d+)%% increased damage with ambushing skills$","Damage","INC","
   {"(%d+)%% increased damage against high alert enemies$","Damage","INC","Alert",but="Ambushing"},{"(%d+)%% increased critical damage bonus against high alert enemies$","CritMultiplier","INC","Alert",but="Ambushing"},
   -- ponytail: an enemy spends the last 35% of its life on Low Life, so a third of the bonus all the time
   {"(%d+)%% increased critical hit chance against targets that are on low life$",as="%d%% increased Critical Hit Chance",times=.35},
+  -- ponytail: you are on full life for a part of the fight, a guess in rules.lua
+  {"(%d+)%% increased attack damage while on full life$",as="%d%% increased Attack Damage",times=RULE.full},
   -- ponytail: one Tailwind half of the time, since a hit takes it away
   {"gain (%d+) tailwind when you enter stealth$","Speed","INC","StealthBrokenRecently",as={"%d%% increased Skill Speed","5%% increased Evasion Rating"}},
   {"gain (%d+) killstreak per power of slain enemies$",streak=true},

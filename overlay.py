@@ -4,9 +4,11 @@ import ctypes,json,os,queue,re,shutil,subprocess,sys,threading,time,tkinter as t
 from tkinter import font as fonts
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from optimize import changes,fits,landmark,layout,lines,names,tree
 import connect,quests as Q
+from paint import Paint,pill,roads
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
-BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#101217','#1d212b','#2e3440','#f2f0ea','#9196a4','#e6bd62','#4ade80','#ff7b7b'; MIX=GOLD
-WIDE=372; MW,MH,ZOOM=WIDE,250,.16 # map size, and pixels per tree unit. A click on the map doubles it
+BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95a5','#ecc56c','#5fdc92','#ff8080'; MIX=GOLD
+WIDE=372; MW,MH,ZOOM=WIDE,270,.21 # map size, and pixels per tree unit. A click on the map doubles it
+KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
 WIKI,TRADE='https://www.poe2wiki.net/wiki/','https://www.pathofexile.com/'
 def wiki(n): return WIKI+urllib.parse.quote(n.replace(' ','_'))
 def browse(u): u.startswith((WIKI,TRADE)) and os.startfile(u) # a plan is a file, so never open just anything it names
@@ -22,36 +24,40 @@ def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay:
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=False; s.gifts=s.log=s.got=s.found=s.place=s.new=None; s.ticks=s.asked=0
-        w=s.w=tk.Toplevel(root,bg=LINE); w.overrideredirect(True); w.attributes('-topmost',True,'-alpha',.97); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.font=fonts.Font(root,font=('Segoe UI',10))
-        f=tk.Frame(w,bg=BG,padx=14,pady=10); f.pack(padx=1,pady=1); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
-        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize now',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.gifts=s.log=s.got=s.found=s.place=s.new=None; s.ticks=s.asked=0
+        w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True,'-alpha',.97); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.font=fonts.Font(root,font=('Segoe UI',10)); s.bold=fonts.Font(root,font=('Segoe UI Semibold',9))
+        f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
+        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
-        s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(8,0)); tk.Frame(s.body,bg=LINE,height=1).pack(fill='x'); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(12,0))
-        tk.Frame(foot,bg=LINE,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
-        s.load(out); s.check(); w.title('PoE2 Respec overlay'); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)&~0x80|0x08000000); s.tick() # never takes focus from the game, and is not a tool window: OBS does not list those
+        s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(10,0)); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(14,0))
+        tk.Frame(foot,bg=CARD,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
+        s.load(out); s.check(); w.title('PoE2 Respec overlay'); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)&~0x80|0x08000000); [ctypes.windll.dwmapi.DwmSetWindowAttribute(h,k,ctypes.byref(ctypes.c_int(v)),4) for k,v in((33,2),(34,int(LINE[5:7]+LINE[3:5]+LINE[1:3],16)))]; s.tick() # never takes focus from the game, and is not a tool window: OBS does not list those. 33 and 34: round corners and a thin edge, on Windows 11
     # small pieces everything is made of
     def say(s,at,text,size=10,fg=FG,bold=False,pady=0,wrap=WIDE,**k):
         l=tk.Label(at,text=text,bg=at['bg'],fg=fg,font=('Segoe UI Semibold' if bold else 'Segoe UI',size),justify='left',anchor='w',wraplength=wrap,bd=0,padx=0,pady=0); l.pack(fill='x',pady=pady,**k); return l
-    def chip(s,at,text,fg,bg,cmd=None):
-        l=tk.Label(at,text=text,bg=bg,fg=fg,font=s.font,padx=10,pady=4,cursor='hand2' if cmd else '')
-        if cmd: l.bind('<Button-1>',lambda e:cmd()); l.bind('<Enter>',lambda e:l.config(bg=LINE if bg in(BG,CARD) else bg)); l.bind('<Leave>',lambda e:l.config(bg=bg))
+    def chip(s,at,text,fg,bg,cmd=None,key=None):
+        """A round button. key: what to press for it, on a darker spot in front."""
+        t,w,cap=s.size(text,key); face=lambda c:pill(w,28,c,at['bg'],cap)
+        l=tk.Label(at,text=t,image=face(bg),compound='center',bg=at['bg'],fg=fg,font=s.font,bd=0,padx=0,pady=0,cursor='hand2' if cmd else '')
+        if cmd: l.bind('<Button-1>',lambda e:cmd()); l.bind('<Enter>',lambda e:l.config(image=face({BG:CARD,CARD:LINE}.get(bg,bg)))); l.bind('<Leave>',lambda e:l.config(image=face(bg)))
         return l
+    def size(s,text,key=None): n=s.font.measure; t=key+' '*(-(-18//n(' ')))+text if key else text; return t,n(t)+22,n(key)+14 if key else None
     def flow(s,chips):
         """Chips next to each other, on as many lines as they need."""
         left=0
-        for t,*k in chips:
-            n=s.font.measure(t)+30
+        for k in chips:
+            n=s.size(k[0],k[4] if len(k)>4 else None)[1]+6
             if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE+6
-            s.chip(row,t,*k).pack(side='left',padx=(0,6)); left-=n
-    def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10):
+            s.chip(row,*k).pack(side='left',padx=(0,6)); left-=n
+    def link(s,at,text,cmd,fg=GOLD,**k): l=s.say(at,text,9,fg,**k); l.config(cursor='hand2'); l.bind('<Button-1>',lambda e:cmd()); return l
+    def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10,cmd=None):
         """Something on the left, a short word on the right, and maybe a place to buy it."""
         r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=pady)
-        if url: b=s.say(r,'Buy',9,GOLD,side='right',padx=(10,0)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:browse(url))
-        if right: s.say(r,right,9,rfg,side='right',padx=(10,0))
+        if url: s.link(r,'Buy',lambda:browse(url),side='right',padx=(10,0))
+        if right: s.link(r,right,cmd,rfg,side='right',padx=(10,0)) if cmd else s.say(r,right,9,rfg,side='right',padx=(10,0))
         l=s.say(r,left,size,fg,bold,wrap=WIDE-(s.font.measure(right)+14 if right else 0)-(40 if url else 0),side='left')
         if link: l.config(cursor='hand2'); l.bind('<Button-1>',lambda e:browse(wiki(link)))
-    def head(s,t,right='',first=False): s.line(t,right,DIM,GOLD,True,pady=(0 if first else 12,6),size=9)
+    def head(s,t,right='',cmd=None): s.line(t,right,DIM,GOLD,True,pady=(14 if s.view.winfo_children() else 0,5),size=9,cmd=cmd)
     # what is on screen
     def load(s,out):
         p=s.plan=json.load(open(out+'/plan.json',encoding='utf8')); s.out=out; s.at=s.state.get('step',0) if out==s.state.get('out') else 0; s.steps=p.get('steps') or []; c=p.get('coach'); s.coach=c if isinstance(c,dict) and 'gems' in c else {}
@@ -59,15 +65,14 @@ class Overlay:
         f=out+'/input.json'; name=json.load(open(f,encoding='utf8')).get('name') if os.path.isfile(f) else None
         if s.log is None or s.log.name!=name: s.log=Q.Log(name); s.log.read()
         s.spare=s.free()
-        if s.steps: s.T=tree(p['class'],p.get('ascendancy')); s.P,s.E=layout(s.T)
+        if s.steps: s.T=tree(p['class'],p.get('ascendancy')); s.P,s.E=layout(s.T); s.roads=roads(s.T,s.P)
         s.show()
     def show(s):
-        have=['Combo','Tree']+[t for t,k in(('Gems','gems'),('Gear','gear')) if s.coach.get(k)]+['Quests']*bool(s.gifts)+['Later']*bool(s.coach.get('later')); s.tab=s.tab if s.tab in have else 'Combo'
+        have=['Combo','Tree']+[t for t,k in(('Gems','gems'),('Gear','gear')) if s.coach.get(k)]+['Quests']*bool(s.gifts); s.tab=s.tab if s.tab in have else 'Combo'
         for x in s.tabs.winfo_children()+s.view.winfo_children(): x.destroy()
-        for t in have:
-            f=tk.Frame(s.tabs,bg=BG); f.pack(side='left',padx=(0,18)); l=s.say(f,t,10,FG if t==s.tab else DIM,t==s.tab,(0,5)); l.config(cursor='hand2'); l.bind('<Button-1>',lambda e,t=t:s.open(t)); tk.Frame(f,bg=GOLD if t==s.tab else BG,height=2).pack(fill='x')
+        for t in have: s.chip(s.tabs,t,FG if t==s.tab else DIM,CARD if t==s.tab else BG,lambda t=t:s.open(t)).pack(side='left',padx=(0,4))
         here=s.here() if s.tab!='Quests' else []
-        if here: b=s.say(s.view,'Here: '+s.prize(here[0])+'. How: Quests tab.',9,GOLD,pady=(0,10)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:s.open('Quests'))
+        if here: s.link(s.view,'Here: '+s.prize(here[0]),lambda:s.open('Quests'),pady=(0,10))
         getattr(s,s.tab.lower())()
         if s.job: s.go_.pack_forget()
         else: s.go_.pack(side='right',padx=(0,6))
@@ -75,74 +80,74 @@ class Overlay:
         if s.note and not s.job: s.say(s.view,s.note,9,BAD,pady=(10,0))
     def open(s,t): s.tab=t; s.show()
     def combo(s):
-        p=s.plan; g=(s.coach.get('gems') or {}).get('list') or []; need={d['skill'] for d in g if d['new']}; keys=p.get('keys') or []; done=[x.get('after') for x in p.get('skills') or [] if isinstance(x,dict)]; worth=done if len(done)==2 else p.get('worth') or [0,0]
-        for k,t,n,u in(('boss','BOSS',worth[0],'%s damage a second'),('pack','PACKS',worth[1],'%s packs a minute')):
-            if not s.press[k]: continue
-            s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else '',k=='boss'); L=[x.strip() for x in s.press[k].split(',')]
-            s.flow([(x.replace(' x',' \u00d7') if x.rsplit(' x',1)[-1].isdigit() else x,GOOD if names(x)[:1] and names(x)[0] in need else FG,CARD,(lambda u=wiki(names(x)[0]):browse(u)) if names(x) else None) for x in L])
-        if need: s.say(s.view,'Green: a gem you still need.',9,DIM)
-        dry,wait=(p.get('mana') or [None,None])[:2]; todo=(s.coach.get('gems') or {}).get('todo') or []
-        if any(d['gain']=='mana' or 'not mana' in d['note'] for d in todo): s.say(s.view,'Your mana runs out like this. The first steps in Gems fix that.',9,MIX)
-        if dry and dry<60: s.say(s.view,'Boss: your mana lasts about %d seconds. Then drink your mana flask.'%dry,9,MIX)
-        if wait and wait>=.5: s.say(s.view,'Packs: short on mana by about %.0f second%s a pack. Drink your flask as you go.'%(wait,'' if round(wait)==1 else 's'),9,MIX)
-        if any('Shroud' in x and 'Trap' in x for x in s.press.values()): s.say(s.view,'Shroud hides you. Your traps wait until your next hit.',9,DIM)
-        if any("Viper's Bite" in x for x in s.press.values()): s.say(s.view,"A bite only calls the serpent on fresh Poison: one Viper Strike, one Viper's Bite."+(' Out of Shroud, one Strike feeds the next few bites.' if any('Shroud' in x and 'Viper Strike' in x for x in s.press.values()) else ''),9,DIM)
-        if keys: s.head('KEYS'); s.flow([(k.replace(' mouse',' click')+'   '+n,FG,CARD) for k,n in keys])
+        p=s.plan; g=s.coach.get('gems') or {}; need={d['skill'] for d in g.get('list') or [] if d['new']}; keys={n:KEYS.get(k,k) for k,n in p.get('keys') or []}; done=[x.get('after') for x in p.get('skills') or [] if isinstance(x,dict)]; worth=done if len(done)==2 else p.get('worth') or [0,0]
+        dry,wait=(p.get('mana') or [None,None])[:2]; low=any(d['gain']=='mana' or 'not mana' in d['note'] for d in g.get('todo') or [])
+        mana=dict(boss='Low on mana. See Gems.' if low else 'Mana lasts about %d seconds.'%dry if dry and dry<60 else '',pack='' if low or not wait or wait<.5 else 'Short on mana. Drink your flask as you go.')
+        for k,t,n,u in(('boss','Boss',worth[0],'%s damage a second'),('pack','Packs',worth[1],'%s a minute')):
+            x=s.press[k]
+            if not x: continue
+            s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else ''); c=[]
+            for q in x.split(','): q=q.strip(); n=(names(q) or [None])[0]; c.append((q.replace(' x',' \u00d7') if q.rsplit(' x',1)[-1].isdigit() else q,GOOD if n in need else FG,CARD,n and (lambda n=n:browse(wiki(n))),keys.get(n)))
+            s.flow(c); tip=mana[k] or ("Each Viper's Bite needs a Viper Strike before it." if "Viper's Bite" in x and 'Viper Strike' in x else 'Traps you throw in Shroud wait for your next hit.' if 'Shroud' in x and 'Trap' in x else ''); tip and s.say(s.view,tip,9,DIM)
+        if need&set(names(*s.press.values())): s.say(s.view,'Green: get this gem first.',9,GOOD)
         # which skills to build around
-        want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; used=[n for n in names(*s.press.values()) if n in rest]
-        if want or rest:
-            s.head('BUILD AROUND'); flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
-            s.flow([(n+(' (level %d)'%wait[n] if n in wait else ''),BG,GOLD,lambda n=n:flip(n)) for n in want]+[(n,FG,CARD,lambda n=n:flip(n)) for n in (used+[n for n in rest if n not in used] if s.all else used)]+[('Fewer' if s.all else 'More',DIM,BG,lambda:(setattr(s,'all',not s.all),s.show()))]*(len(rest)>len(used)))
+        want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
+        if want or rest: s.head('Built around','Done' if s.all else 'Change',lambda:(setattr(s,'all',not s.all),s.show())); s.flow([(n+(', level %d'%wait[n] if n in wait else ''),GOLD,CARD,(lambda n=n:flip(n)) if s.all else lambda n=n:browse(wiki(n))) for n in want]+[(n,DIM,CARD,lambda n=n:flip(n)) for n in rest if s.all])
         def gem(d): s.state['gem']=max(1,min(20,(s.state['gem'] or 20)+d)); s.save(); s.show()
         def spare(d): s.spare=max(0,s.spare+d); s.show()
-        s.head('YOU HAVE')
-        for t,v,f in(('Best uncut skill gem',s.state['gem'] or 'any',gem),('Free passive points',s.spare,spare)):
-            r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,4)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
+        for t,v,f in(('Best uncut skill gem',s.state['gem'] or 'any',gem),('Free passive points',s.spare,spare)) if s.all else ():
+            r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(4,0)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
+        if os.path.isfile(s.out+'/plan.html'): s.link(s.view,'Full plan and level 80 look',lambda:os.startfile(s.out+'/plan.html'),DIM,pady=(8,0))
     def tree(s):
-        s.steptree(); asc=s.coach.get('asc') or []
-        if asc: s.head('ASCENDANCY, IN THIS ORDER')
-        for k,d in enumerate(asc): s.line('%d. %s'%(k+1,d['name'].replace('Target: ','')),d['gain'],rfg=GOOD,link=None,pady=(0,1)); s.say(s.view,d['take'].replace('Target: ',''),9,DIM,pady=(0,4))
+        s.steptree(); asc=[] if s.list else (s.coach.get('asc') or [])[:2]
+        if asc: s.head('Ascendancy next')
+        for d in asc: s.line(d['take'].replace('Target: ',''),max(d['gain'].split(', '),key=lambda t:float((re.findall(r'[\d.]+',t) or [0])[-1])),rfg=GOOD,size=9)
     def steptree(s):
         n=len(s.steps)
         if not n: return s.say(s.view,s.plan.get('busy') and 'Still working on your tree.' or 'Your tree is already good. Nothing to change.',10,DIM)
-        i=s.at=max(0,min(s.at,n)); r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,10)); now=sum(len(x)<6 for x in s.steps); now=min(n,now+max(0,s.spare-(s.plan.get('ask') or {}).get('points',s.spare)))
-        s.chip(r,'Back',FG if i else DIM,CARD,lambda:s.go(-1)).pack(side='left'); s.chip(r,'%d of %d'%(i+1,now) if i<now else 'Next levels' if i<n else 'Done',DIM,BG).pack(side='left')
-        if i==n: return s.say(s.view,'All done.',13,GOOD,True)
-        s.chip(r,'Next',BG,GOLD,lambda:s.go(1)).pack(side='left'); s.chip(r,'Copy name',FG,CARD,s.copy).pack(side='right')
-        a,name,text,_,*w=s.steps[i]; q=s.word(i); s.say(s.view,'%s %s'%(a.title(),name),13,GOOD if a=='take' else BAD,True); d=(s.plan.get('each') or [None]*(i+1))[i]
-        for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,2))
-        for t,v,k in changes(d) if d else (): s.line('%s  %s'%(t,v),'%+.1f%%'%k,rfg=GOOD if k>0 else BAD,pady=(3,0))
-        if d and not changes(d): s.say(s.view,'On the way to %s.'%d['to'] if d.get('to') else 'No change in the score by itself.',9,MIX,pady=(3,0))
-        s.say(s.view,'Search "%s"%s'%(q,', then look %sit'%w[0].split(q)[0] if w and w[0] and q!=name else ''),10,pady=(8,8))
-        s.map=tk.Canvas(s.view,bg='#0b0c10',highlightthickness=0,cursor='hand2'); s.map.pack(); s.map.bind('<Button-1>',lambda e:(s.state.update(big=not s.state.get('big')),s.save(),s.show())); s.draw(i)
+        i=s.at=max(0,min(s.at,n)); now=sum(len(x)<6 for x in s.steps); now=min(n,now+max(0,s.spare-(s.plan.get('ask') or {}).get('points',s.spare)))
+        if s.list: s.listed(now)
+        elif i==n: s.say(s.view,'All done.',13,GOOD,True,(0,10))
+        else:
+            a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title(),9,c,True,wrap=WIDE-60); s.say(r,name,13,FG,True,wrap=WIDE-60)
+            for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1))
+            if d: r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
+            s.map=tk.Canvas(s.view,bg=BG,highlightthickness=0,cursor='hand2'); s.map.pack(pady=(10,0)); s.map.bind('<Button-1>',lambda e:(s.state.update(big=not s.state.get('big')),s.save(),s.show())); s.draw(i)
+            if w and w[0]: s.say(s.view,w[0][:1].upper()+w[0][1:],9,DIM,pady=(8,0))
+        r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(8,0)); s.chip(r,'Back',FG if i else DIM,CARD,lambda:s.go(-1)).pack(side='left'); s.chip(r,'%d of %d'%(i+1,now) if i<now else 'Next levels' if i<n else 'List',DIM,BG,lambda:(setattr(s,'list',not s.list),s.show())).pack(side='left')
+        if i<n: s.chip(r,'Next',BG,GOLD,lambda:s.go(1)).pack(side='left'); s.chip(r,'Copy name',FG,CARD,s.copy).pack(side='right')
+    def listed(s,now):
+        """Every step on one page. A click opens it on the map."""
+        for k,(a,name,*_) in enumerate(s.steps):
+            if k==now: s.head('Next levels')
+            r=tk.Frame(s.view,bg=CARD if k==s.at else BG); r.pack(fill='x'); [(l.config(cursor='hand2'),l.bind('<Button-1>',lambda e,k=k:(setattr(s,'list',False),s.go(k-s.at)))) for l in(s.say(r,a.title(),9,GOOD if a=='take' else BAD,side='left',padx=(6,0)),s.say(r,name,9,FG if k>=s.at else DIM,side='left',padx=(10,0)))]; r.winfo_children()[0].config(width=7)
     def gems(s):
-        g=s.coach['gems']; every=g.get('todo') or []; todo=[d for d in every if d['gain']!='small']; small=[d['text'] for d in every if d['gain']=='small']; s.head('DO THESE IN ORDER' if todo else 'SUPPORTS: ALL GOOD',first=True)
-        for k,d in enumerate(todo[:7],1): s.line('%d.  %s'%(k,d['text']),d['gain'],bold=k==1,rfg=GOOD,url=d['url'],pady=(0,1 if d['note'] else 5)); d['note'] and s.say(s.view,'      '+d['note'],9,DIM,pady=(0,5))
-        if len(todo)>7: s.say(s.view,'%d more after these.'%(len(todo)-7),9,DIM)
-        if small: s.say(s.view,'Hardly matters: '+'. '.join(small)+'.',9,DIM)
+        g=s.coach['gems']; todo=[d for d in g.get('todo') or [] if d['gain']!='small']; s.head('Do next' if todo else 'All good. Nothing to change.')
+        for k,d in enumerate(todo[:5],1): s.line('%d.  %s'%(k,d['text']),d['gain'],bold=k==1,rfg=GOOD,url=d['url'],pady=(0,0 if d['note'] else 4)); d['note'] and s.say(s.view,'      '+d['note'],9,DIM,pady=(0,4))
+        if len(todo)>5: s.say(s.view,'%d more after these.'%(len(todo)-5),9,DIM)
         if g.get('buffs'):
-            s.head('KEEP THIS BUFF ON')
-            for d in g['buffs']: s.line(d['skill'],d['gain'],bold=True,rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'Uses %d of your %d Spirit. If the game shows free Spirit, it is off: turn it on in the Skills Panel. Leave its support socket empty: supports for buffs cost more Spirit.'%(d['spirit'],d.get('free',d['spirit'])),9,DIM)
+            s.head('Keep on')
+            for d in g['buffs']: s.line(d['skill'],d['gain'],rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'%d Spirit. Leave its support socket empty.'%d['spirit'],9,DIM)
             m=g.get('more'); r=m and next((r for r in s.rows() if 'Spirit' in s.prize(r)),None)
-            if m: s.line('Next: '+m['skill'],m['gain'],rfg=GOOD,link=m['skill'],pady=(5,0)); s.say(s.view,'Uncut spirit gem, level %d or higher, once you have 30 more Spirit.'%m['level']+(' %s in Act %d gives that.'%(r.where,r.act) if r else ''),9,DIM)
-        s.head('SUPPORTS WHEN DONE')
+            if m: s.line('Next: '+m['skill'],m['gain'],rfg=GOOD,link=m['skill'],pady=(5,0)); s.say(s.view,'Uncut spirit gem, level %d or higher, and 30 more Spirit%s.'%(m['level'],' from %s, Act %d'%(r.where,r.act) if r else ''),9,DIM)
+        s.head('Supports to end up with')
         for d in g['list']: s.line(d['skill'],', '.join(n for n,why in d['sup'] if why!='idle') or 'any',link=d['skill'],pady=(0,2),size=9)
-        if g['unused']: s.head('NOT NEEDED NOW'); s.say(s.view,', '.join(g['unused']),9,DIM)
-        if s.coach.get('buy'):
-            s.head('WORTH GETTING')
-            for d in s.coach['buy']: s.line(d['skill'],bold=True,url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
+        if g['unused']: s.say(s.view,'Not needed: '+', '.join(g['unused']),9,DIM,pady=(6,0))
+        if s.coach.get('buy'): s.head('Worth getting')
+        for d in s.coach.get('buy') or []: s.line(d['skill'],url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
     def gear(s):
         g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
-        if V: s.head('AT A VENDOR',first=True); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V]); s.say(s.view,"Click one, then press Ctrl+V in the vendor's search box. What lights up is worth a look.",9,DIM)
-        if B: s.head('BETTER WEAPON, SAME LINES AS YOURS',first=not V)
-        for d in B[:2]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],bold=True,rfg=GOOD,url=d['url'],link=d['name'],pady=0); d['why'] and s.say(s.view,d['why'],9,DIM,pady=(0,4))
-        for k,d in enumerate(g['lines'][:3 if B else 4],bool(B)):
-            s.head(d['slot'].upper(),first=not k and not V)
-            for t,v in d['want']: s.line(t,v,rfg=GOOD,size=9,pady=(0,1))
-        if g.get('runes'): s.head('RUNES THAT DROP AT YOUR LEVEL')
-        for d in (g.get('runes') or [])[:4 if B else 5]: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
-        if g['uniques']: s.head('UNIQUES YOU CAN WEAR')
-        for d in g['uniques'][:3 if B else 4]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e0915a',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
+        if V: s.head('Vendor search: click, then Ctrl+V in the shop'); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V])
+        if B or g['uniques']: s.head('Buy')
+        for d in B[:1]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=(0,4))
+        for d in g['uniques'][:3]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
+        if g['lines']: s.head('Look for')
+        for d in g['lines'][:4]:
+            s.say(s.view,d['slot'],10,pady=(0,1))
+            for t,v in d['want']: s.line(t,v,DIM,GOOD,size=9,pady=(0,1))
+            tk.Frame(s.view,bg=BG,height=5).pack()
+        if g.get('runes'): s.head('Runes')
+        for d in (g.get('runes') or [])[:3]: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
     # what the campaign gives for good
     def free(s):
         """Passive points you have not used in this plan's tree. The game's log knows the levels and quests since then."""
@@ -158,20 +163,17 @@ class Overlay:
         A=s.log.act or max(r.act for r in Q.ROWS if r.level<=max(2,s.plan.get('level',1))); rows=s.rows(); here=s.here(); now=[r for r in rows if r.act==A and r not in here]; old=[r for r in rows if r.act<A and r not in here]; first=True
         todo=(s.coach.get('gems') or {}).get('todo') or []; dry,wait=(s.plan.get('mana') or [None,None])[:2]; dry=bool(dry and dry<60 or wait and wait>=.5 or any(d['gain']=='mana' or 'mana' in d['note'].lower() for d in todo))
         def tick(r): s.state.setdefault('did',{}).setdefault(s.log.name or '',[]).append(Q.key(r)); s.save(); s.show()
-        for t,R in(('YOU ARE HERE',here),('YOU MISSED THESE',old),('DO NOT SKIP IN ACT %d'%A if A<7 else 'ENDGAME',now)):
-            if R: s.head(t,first=first); first=False
-            for r in R[:7]:
+        for t,R in(('You are here',here),('Missed',old),('Act %d'%A if A<7 else 'Endgame',now)):
+            if R: s.head(t); first=False
+            for r in R[:5]:
                 o=[d for d in s.gifts['list'] if d['id']==r.gives]; g=changes(o[0]) if len(o)==1 else []
                 s.line('%s (%d)'%(r.where,r.level),s.prize(r),bold=True,rfg=GOOD,pady=0); w=s.say(s.view,r.what+''.join(' %s %+.1f%%.'%(t,v) for t,_,v in g),9,DIM,pady=(0,1 if len(o)>1 else 5)); w.config(cursor='hand2'); w.bind('<Button-1>',lambda e,r=r:tick(r))
                 if len(o)>1:
                     o,why=Q.pick(o,dry)
                     for k,d in enumerate(o): v=', '.join('%s %+.1f%%'%(t.lower(),v) for t,_,v in changes(d)) or next((v for _,v in lines(d['text'],d) if v),''); s.line(('Take ' if not k and why is not None else 'Or ' if k else '')+d['name'],v,GOOD if not k and why is not None else DIM,GOOD if not k and why is not None else DIM,size=9,pady=0); s.say(s.view,d['text'].replace(' / ',', ')+('. '+why if not k and why else ''),8,DIM,pady=(0,3))
         if first: s.say(s.view,'Nothing left to get here.',10,GOOD)
-        if s.log.points is not None: s.head('PASSIVE POINTS FROM QUESTS','%d of %d'%(s.log.points,Q.BOOKS))
-        s.say(s.view,'Have one already? Click its text and it goes away.'+(' Area, level and points come from the log file of the game and stay on this PC.' if s.log.path else ''),8,DIM,pady=(6,0))
-    def later(s):
-        for k,(n,t) in enumerate(s.coach['later']): s.line(n,bold=True,link=n if n in (s.plan.get('wait') or {}) else None,pady=(10 if k else 0,2)); s.say(s.view,t,9,DIM)
-        if os.path.isfile(s.out+'/plan.html'): b=s.say(s.view,'Open the full plan',9,GOLD,pady=(12,0)); b.config(cursor='hand2'); b.bind('<Button-1>',lambda e:os.startfile(s.out+'/plan.html'))
+        if s.log.points is not None: s.head('Quest passive points','%d of %d'%(s.log.points,Q.BOOKS))
+        s.say(s.view,'Got one already? Click its text.',9,DIM,pady=(4,0))
     # a new plan, while this one stays on screen
     def auto(s,flip=1):
         """Imports your character by itself when you come to a town, and plans again if it has changed."""
@@ -249,30 +251,30 @@ class Overlay:
         """Down to the title bar and back. An item you check still shows up there."""
         s.small=not s.small; s.body.pack_forget() if s.small else s.body.pack(fill='x'); s.min.config(text='Show' if s.small else 'Hide'); s.title.config(text='PoE2 Respec',fg=DIM)
     def draw(s,i):
-        """The tree around this step, turned the same way as in the game, and the whole tree small in the corner."""
-        c=s.map; c.delete('all'); MW,MH=(2*x if s.state.get('big') else x for x in(globals()['MW'],globals()['MH'])); c.config(width=MW,height=MH)
+        """The tree around this step, with the game's own pictures and turned the same way, and the whole tree small in the corner."""
+        c=s.map; MW,MH=(2*x if s.state.get('big') else x for x in(globals()['MW'],globals()['MH'])); c.config(width=MW,height=MH)
         if s.steps[i][3] not in s.P: return c.pack_forget()
-        P,N=s.P,s.T['nodes']; t=s.steps[i][3]; ring=GOOD if s.steps[i][0]=='take' else BAD
-        own=s.own(i); mark=landmark(t,own,s.T,P)
-        k=ZOOM; X=lambda n:(MW/2+(P[n][0]-P[t][0])*k,MH/2+(P[n][1]-P[t][1])*k); see={n for n in P if abs(P[n][0]-P[t][0])*k<MW and abs(P[n][1]-P[t][1])*k<MH}
-        for a,b in sorted(s.E,key=lambda e:e[0] in own and e[1] in own):
-            if a in see and b in see: on=a in own and b in own; c.create_line(*X(a),*X(b),fill='#d8b45a' if on else '#39404f',width=3 if on else 1)
-        named=[(MW/2,MH/2+26)] # a name that would cover another one is left out
-        for n in sorted(see,key=lambda n:(n!=t,n!=mark,n not in own)):
-            x,y=X(n); q=N[str(n)]; r=9 if q.get('isNotable') else 5; c.create_oval(x-r,y-r,x+r,y+r,fill='#d8b45a' if n in own else '#2b303b',outline=BG)
-            if n==mark: c.create_oval(x-12,y-12,x+12,y+12,outline=FG,width=2)
-            at=(x,y+(-21 if n==mark else 16))
-            if q.get('isNotable') and n!=t and (n==mark or all(abs(x-a)>95 or abs(at[1]-b)>15 for a,b in named)): named.append(at); c.create_text(*at,tags='name',text=q['name'],fill=FG if n in own or n==mark else DIM,font=('Segoe UI',10,'bold') if n==mark else ('Segoe UI',8))
-        c.tag_raise('name')
-        c.create_oval(MW/2-15,MH/2-15,MW/2+15,MH/2+15,outline=ring,width=4); c.create_line(MW/2,MH/2-46,MW/2,MH/2-18,fill=ring,width=4,arrow='last'); c.create_text(MW/2,MH/2+26,text=s.steps[i][1],fill=ring,font=('Segoe UI',10,'bold')); c.create_text(6,MH-8,anchor='w',text='Click for a smaller map' if s.state.get('big') else 'Click for a bigger map',fill=DIM,font=('Segoe UI',8))
+        P,N=s.P,s.T['nodes']; t=s.steps[i][3]; ring=GOOD if s.steps[i][0]=='take' else BAD; own=s.own(i); mark=landmark(t,own,s.T,P); dark='#0c0e13'
+        p=Paint(MW,MH,BG); p.pill(0,0,MW-1,MH-1,10,dark); k=ZOOM; far=[P[mark][j]-P[t][j] if mark else 0 for j in(0,1)]; mid=[P[t][j]+max(-m,min(m,far[j]/2)) for j,m in((0,(MW/2-70)/k),(1,(MH/2-60)/k))]; x0,y0=MW/2-mid[0]*k,MH/2-mid[1]*k; X=lambda q:(q[0]*k+x0,q[1]*k+y0); near=lambda n,m=40:-m<P[n][0]*k+x0<MW+m and -m<P[n][1]*k+y0<MH+m; R=[e for e in s.roads if near(e[0],200) and near(e[1],200)]; see={n for a,b,_ in R for n in(a,b) if near(n)}|{t}
+        def road(e,c,w): a,b,q=e; p.arc(X(q[0]),q[3]*k,q[1],q[2],c,w) if q else p.line(X(P[a]),X(P[b]),c,w)
+        for on in(0,1):
+            for e in R:
+                if (e[0] in own and e[1] in own)==on: road(e,'#caa557' if on else '#3a4152',3 if on else 1.5)
+        for n in sorted(see,key=lambda n:(n==t,n in own)):
+            x,y=X(P[n]); q=N[str(n)]; r=18 if q.get('isKeystone') else 15 if q.get('isNotable') else 10; r+=4*(n==t); have=n in own; p.disc(x,y,r,CARD); p.pic(x,y,r,q.get('icon')); have or n==t or p.disc(x,y,r,dark,140); p.ring(x,y,r,ring if n==t else GOLD if have else '#4a5266',3 if n==t else 2 if have else 1.5)
+            if n==mark: p.ring(x,y,r+4,FG,1.5)
+        p.ring(*X(P[t]),(24 if N[str(t)].get('isNotable') else 19),ring,2,110)
         # the corner: your whole tree, and a dot for where this is
-        m=[P[n] for n in own if n in P]+[P[t]]; x0,y0=min(x for x,_ in m),min(y for _,y in m); z=88/max(max(x for x,_ in m)-x0,max(y for _,y in m)-y0,1); w=100; o=MW-w
-        c.create_rectangle(o,0,MW,w,fill=BG,outline='#39404f'); S=lambda n:(o+6+(P[n][0]-x0)*z,6+(P[n][1]-y0)*z)
-        for a,b in s.E:
-            if a in own and b in own: c.create_line(*S(a),*S(b),fill='#d8b45a')
-        for n in s.plan['starts'][:1]:
-            if n in P: x,y=S(n); c.create_oval(x-3,y-3,x+3,y+3,fill=FG); c.create_text(x,y+9,text='start',fill=FG,font=('Segoe UI',7))
-        x,y=S(t); c.create_oval(x-5,y-5,x+5,y+5,fill=ring,outline=FG)
+        m=[P[n] for n in own if n in P]+[P[t]]; a,b=min(x for x,_ in m),min(y for _,y in m); W=84; z=(W-16)/max(max(x for x,_ in m)-a,max(y for _,y in m)-b,1); o=MW-W-6; p.pill(o,6,W,W,8,BG); S=lambda n:(o+8+(P[n][0]-a)*z,14+(P[n][1]-b)*z)
+        for e in s.roads:
+            if e[0] in own and e[1] in own: p.line(S(e[0]),S(e[1]),'#caa557',1.2)
+        p.disc(*S(t),4,ring); tag=[]
+        for n,q,col in((t,s.steps[i][1],ring),(mark,mark and N[str(mark)]['name'],FG)):
+            if n is None or not near(n,0): continue
+            f=s.bold; w=f.measure(q)+14; x,y=X(P[n]); up=(n==mark)==(far[1]<0) and y>50 or y>MH-50; x=max(4+w/2,min(MW-4-w/2,x)); y+=-36 if up else 36; p.pill(x-w/2,y-10,w,20,6,dark); tag.append((x,y,q,col))
+        p.pill(6,MH-24,54,18,6,dark); s.pic=p.photo(); c.create_image(0,0,image=s.pic,anchor='nw')
+        for x,y,q,col in tag: c.create_text(x,y,text=q,fill=col,font=s.bold)
+        c.create_text(12,MH-15,anchor='w',text='Smaller' if s.state.get('big') else 'Bigger',fill=DIM,font=('Segoe UI',8))
     def own(s,i):
         own={n['id'] for n in s.plan['orig']}|set(s.plan['starts'])
         for a,_,_,n,*_ in s.steps[:i]: own.add(n) if a=='take' else own.discard(n)
