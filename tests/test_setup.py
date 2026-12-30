@@ -6,7 +6,7 @@ def files(d): return {os.path.relpath(p+'/'+x,d):os.path.getsize(p+'/'+x) for p,
 want=files(F+'/PoE2 Respec'); py=D+'\\app\\py\\python.exe'
 def whole(): assert files(D)==want and sorted(os.listdir(os.path.dirname(D)))==['PoE2 Respec'],'not the same files'
 def runs():
-    o=subprocess.run([py,'-I','-c','import sys;sys.path.insert(0,sys.argv[1]);import app,optimize,ssl;print("fine")',D+'\\app\\respec'],capture_output=True,text=True); assert 'fine' in o.stdout,o.stderr
+    o=subprocess.run([py,'-I','-c','import sys;sys.path.insert(0,sys.argv[1]);import app,optimize,socket,ssl,time;ssl.create_default_context();socket.getaddrinfo("localhost",443);time.strptime("2026","%Y");print("fine")',D+'\\app\\respec'],capture_output=True,text=True); assert 'fine' in o.stdout,o.stderr
 c,t=setup(); assert c==0; whole(); runs(); print('ok   a new install, %.0f s'%t)
 os.remove(D+'\\app\\respec\\optimize.py'); open(D+'\\app\\respec\\old.py','w').close(); c,t=setup(); assert c==0; whole(); print('ok   again over a damaged one, everything is back and nothing old stays')
 p=subprocess.Popen([py,'-c','import time;time.sleep(60)'],cwd=D); time.sleep(.5); c,t=setup(); assert c==0 and p.poll() is not None; whole(); print('ok   while the app is open')
