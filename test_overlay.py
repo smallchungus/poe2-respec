@@ -12,6 +12,7 @@ p=json.load(open(O+'/plan.json',encoding='utf8')); size=[]; run(60,lambda:o.item
 for t in('Combo','Tree','Gems','Gear','Later'): o.open(t); r.update(); size.append((o.w.winfo_width(),o.w.winfo_height())); assert o.tab==t and size[-1][1]<760,(t,size)
 assert len({w for w,_ in size})==1,size # it does not change width when you switch
 o.open('Tree'); n=len(p['steps']); [o.go(1) for _ in range(n+3)]; assert o.at==n and 'All done.' in words(o.view); [o.go(-1) for _ in range(n+3)]; assert o.at==0==st['step']
+look=ctypes.windll.user32.GetWindowLongW(ctypes.c_void_p(int(o.w.frame(),16)),-20); assert look&0x08000000 and not look&0x80 and o.w.title()!=r.title(),hex(look) # OBS can record it, and it still never takes focus
 o.open('Combo'); r.update(); tall=o.w.winfo_height(); o.hide(); r.update(); assert o.w.winfo_height()<60; o.result(['ok','Ring 2','Old Ring','5','2','2','']); assert 'Better' in o.title.cget('text'); o.hide(); r.update(); assert o.w.winfo_height()>=tall
 n=o.plan['could'][0]; before=list(st['want']); o.all=True; o.show(); r.update(); chip=next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==n) if n not in before else None
 if chip: chip.event_generate('<Button-1>'); r.update(); assert n in st['want']; st['want'].remove(n); o.show()

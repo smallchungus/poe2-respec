@@ -81,6 +81,7 @@ Press "Play with overlay" after you have a plan. A small panel stays on top of t
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
 - "I put it on" compares new items with that one until you close the overlay.
 - "Hide" leaves only the title bar. An item you check still shows up there.
+- To record it in OBS, add a Window Capture, pick "PoE2 Respec overlay" and set the match to "Window title must match". Capturing only the game window leaves it out.
 
 It sends nothing to the game. It looks at the clipboard once after you copy something, only while Path of Exile 2 is the front window. It knows the gear from when you made the plan, so make a new plan after big changes.
 
