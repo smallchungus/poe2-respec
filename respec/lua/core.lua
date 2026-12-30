@@ -66,6 +66,7 @@ function fresh() wipeGlobalCache() CF=CF or build.calcsTab:GetMiscCalculator() e
 for _,e in pairs(data.skills) do if e.skillTypes and e.skillTypes[SkillType.TriggeredByTrap] then e.skillTypes[SkillType.Hazard]=true end end
 if ISJSON then loadBuildFromJSON(readfile(IN)) else loadBuildFromXML(readfile(IN),"b") end
 runCallback("OnFrame")
+if __mainObject__.promptMsg then error("Path of Building could not open this build: "..__mainObject__.promptMsg,0) end -- it shows that in a window and goes on, with the build from before
 local I=build.configTab.input
 if ISJSON then I.enemyLevel=build.characterLevel I.enemyIsBoss="Boss" I.conditionHitRecently=true end
 if (look().CritChance or 0)>=10 then I.conditionCritRecently=true end -- stops "no recent crit" bonuses counting as always on
@@ -77,7 +78,9 @@ function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local funct
 if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then dofile(HERE.."/dress.lua") end
 -- The Grand Heist can give you Maligaro's Perfection, an arm to wear. The tree only has its name, the item has the line. ponytail: its own skill, Maligaro's Extraction, is not in the math
 for _,n in pairs(sp.tree.nodes) do for _,o in ipairs(n.options or {}) do if o.name=="Maligaro's Perfection" then o.sd={"Extract an additional Impale on Hit"} end end end for _,n in pairs(sp.nodes) do if n.dn=="Maligaro's Perfection" then n.sd={"Extract an additional Impale on Hit"} end end
-local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" n.modList:AddMod(m) end end end end
+-- adds a bonus to a list that belongs to the tree. The next question may be about another build, so again.lua cuts the lists back to how long they were
+modLib.added=modLib.added or {} local function give(l,m) modLib.added[l]=modLib.added[l] or #l l:AddMod(m) end
+local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" give(n.modList,m) end end end end
 -- a passive that lets you pick one of several: takes the i-th. Its list of effects is the same one every time, so what this adds to it is only added once
 function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
 for _,n in pairs(sp.nodes) do tell(n) end
@@ -344,8 +347,8 @@ local JAG,JAGTIME,ready=0,8,false function edge() look() growing() local db=buil
   if JAG>0 then for _,c in ipairs(data.skills.JaggedEdgePlayer.statSets[1].constantStats) do if c[1]=="skill_buff_grants_jagged_edge_base_buff_duration_ms" then JAGTIME=c[2]/1000 end end
     CF=build.calcsTab:GetMiscCalculator() end
   USES=false for _,n in pairs(sp.allocNodes) do for _,l in ipairs(n.sd or {}) do USES=USES or l:lower():find("hazard triggered in the") or l:find("Poison you have inflicted Recently") end end
-  if not ready then ready=true for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then local function many(k,var,c) for i=1,k do n.modList:AddMod(modLib.createMod(var,"BASE",1,"Combo",when(c..i))) end end many(40,"Multiplier:JaggedEdgeShards","Shard") many(5,"Multiplier:HazardsTriggeredPast8s","Haz") many(10,"Multiplier:PoisonAppliedRecently","Pois")
-    n.modList:AddMod(modLib.createMod("LuckyHitsChance","BASE",100,"Combo",when("Lucky"))) for k,text in pairs(MOODS) do for _,m in ipairs(modLib.parseMod(text)) do m[#m+1]=when(k) n.modList:AddMod(m) end end CF=build.calcsTab:GetMiscCalculator() break end end end end
+  if not ready then ready=true for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then local function many(k,var,c) for i=1,k do give(n.modList,modLib.createMod(var,"BASE",1,"Combo",when(c..i))) end end many(40,"Multiplier:JaggedEdgeShards","Shard") many(5,"Multiplier:HazardsTriggeredPast8s","Haz") many(10,"Multiplier:PoisonAppliedRecently","Pois")
+    give(n.modList,modLib.createMod("LuckyHitsChance","BASE",100,"Combo",when("Lucky"))) for k,text in pairs(MOODS) do for _,m in ipairs(modLib.parseMod(text)) do m[#m+1]=when(k) give(n.modList,m) end end CF=build.calcsTab:GetMiscCalculator() break end end end end
 edge()
 local function sharded(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end SHARDS=JAG local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
   if s.shards<JAG then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
@@ -379,7 +382,7 @@ function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) e
 -- "Shrapnel Trap, Dagger Stab x4" -> one scored entry. May be called again with another combo.
 local FIRST=flags() function unmute() use("boss") setflags(FIRST) end
 local ADDED={} local function buff(cond,text) if ADDED[cond] then return end ADDED[cond]=true
-  for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then for _,m in ipairs(modLib.parseMod(text) or {}) do m[#m+1]=when(cond) n.modList:AddMod(m) end return end end end
+  for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then for _,m in ipairs(modLib.parseMod(text) or {}) do m[#m+1]=when(cond) give(n.modList,m) end return end end end
 -- What the loop needs to know about one skill, read once from its own text and numbers
 READ={["cannot_extract_impale"]=true,["active_skill_impale_magnitude_+%_final"]=true} -- gem stats this file reads itself, for audit.lua
 KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) look() local env=build.calcsTab.mainEnv local k=env.player.mainSkill local e=k.activeEffect local id=e.grantedEffect.id local function is(t) return k.skillTypes[SkillType[t]] and true or false end
