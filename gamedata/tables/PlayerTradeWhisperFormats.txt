@@ -1,0 +1,4 @@
+ItemInLeague | Whisper=Hi, I would like to buy your ITEM in LEAGUE
+ItemInLeaguePriced | Whisper=Hi, I would like to buy your ITEM listed for PRICE in LEAGUE | IsPriced=yes
+ItemInLeagueInStash | Whisper=Hi, I would like to buy your ITEM in LEAGUE (stash tab "STASH"; position: left LEFT, top TOP) | InStash=yes
+ItemInLeaguePricedInStash | Whisper=Hi, I would like to buy your ITEM listed for PRICE in LEAGUE (stash tab "STASH"; position: left LEFT, top TOP) | InStash=yes | IsPriced=yes

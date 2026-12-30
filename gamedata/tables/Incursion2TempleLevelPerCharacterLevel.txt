@@ -1,0 +1,100 @@
+Incursion2TempleLevelPerCharacterLevel 0 | CharacterLevel=1 | AreaLevel=1
+Incursion2TempleLevelPerCharacterLevel 1 | CharacterLevel=2 | AreaLevel=2
+Incursion2TempleLevelPerCharacterLevel 2 | CharacterLevel=3 | AreaLevel=3
+Incursion2TempleLevelPerCharacterLevel 3 | CharacterLevel=4 | AreaLevel=4
+Incursion2TempleLevelPerCharacterLevel 4 | CharacterLevel=5 | AreaLevel=5
+Incursion2TempleLevelPerCharacterLevel 5 | CharacterLevel=6 | AreaLevel=6
+Incursion2TempleLevelPerCharacterLevel 6 | CharacterLevel=7 | AreaLevel=7
+Incursion2TempleLevelPerCharacterLevel 7 | CharacterLevel=8 | AreaLevel=8
+Incursion2TempleLevelPerCharacterLevel 8 | CharacterLevel=9 | AreaLevel=9
+Incursion2TempleLevelPerCharacterLevel 9 | CharacterLevel=10 | AreaLevel=10
+Incursion2TempleLevelPerCharacterLevel 10 | CharacterLevel=11 | AreaLevel=11
+Incursion2TempleLevelPerCharacterLevel 11 | CharacterLevel=12 | AreaLevel=12
+Incursion2TempleLevelPerCharacterLevel 12 | CharacterLevel=13 | AreaLevel=13
+Incursion2TempleLevelPerCharacterLevel 13 | CharacterLevel=14 | AreaLevel=14
+Incursion2TempleLevelPerCharacterLevel 14 | CharacterLevel=15 | AreaLevel=15
+Incursion2TempleLevelPerCharacterLevel 15 | CharacterLevel=16 | AreaLevel=16
+Incursion2TempleLevelPerCharacterLevel 16 | CharacterLevel=17 | AreaLevel=17
+Incursion2TempleLevelPerCharacterLevel 17 | CharacterLevel=18 | AreaLevel=18
+Incursion2TempleLevelPerCharacterLevel 18 | CharacterLevel=19 | AreaLevel=19 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 19 | CharacterLevel=20 | AreaLevel=20 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 20 | CharacterLevel=21 | AreaLevel=21 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 21 | CharacterLevel=22 | AreaLevel=22 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 22 | CharacterLevel=23 | AreaLevel=23 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 23 | CharacterLevel=24 | AreaLevel=24 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 24 | CharacterLevel=25 | AreaLevel=25 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 25 | CharacterLevel=26 | AreaLevel=26 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 26 | CharacterLevel=27 | AreaLevel=27 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 27 | CharacterLevel=28 | AreaLevel=28 | ?2=1
+Incursion2TempleLevelPerCharacterLevel 28 | CharacterLevel=29 | AreaLevel=29 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 29 | CharacterLevel=30 | AreaLevel=30 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 30 | CharacterLevel=31 | AreaLevel=31 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 31 | CharacterLevel=32 | AreaLevel=32 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 32 | CharacterLevel=33 | AreaLevel=33 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 33 | CharacterLevel=34 | AreaLevel=34 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 34 | CharacterLevel=35 | AreaLevel=35 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 35 | CharacterLevel=36 | AreaLevel=36 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 36 | CharacterLevel=37 | AreaLevel=37 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 37 | CharacterLevel=38 | AreaLevel=38 | ?2=2
+Incursion2TempleLevelPerCharacterLevel 38 | CharacterLevel=39 | AreaLevel=39 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 39 | CharacterLevel=40 | AreaLevel=40 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 40 | CharacterLevel=41 | AreaLevel=41 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 41 | CharacterLevel=42 | AreaLevel=42 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 42 | CharacterLevel=43 | AreaLevel=43 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 43 | CharacterLevel=44 | AreaLevel=44 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 44 | CharacterLevel=45 | AreaLevel=45 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 45 | CharacterLevel=46 | AreaLevel=46 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 46 | CharacterLevel=47 | AreaLevel=47 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 47 | CharacterLevel=48 | AreaLevel=48 | ?2=3
+Incursion2TempleLevelPerCharacterLevel 48 | CharacterLevel=49 | AreaLevel=49 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 49 | CharacterLevel=50 | AreaLevel=50 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 50 | CharacterLevel=51 | AreaLevel=51 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 51 | CharacterLevel=52 | AreaLevel=52 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 52 | CharacterLevel=53 | AreaLevel=53 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 53 | CharacterLevel=54 | AreaLevel=54 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 54 | CharacterLevel=55 | AreaLevel=55 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 55 | CharacterLevel=56 | AreaLevel=56 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 56 | CharacterLevel=57 | AreaLevel=57 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 57 | CharacterLevel=58 | AreaLevel=58 | ?2=4
+Incursion2TempleLevelPerCharacterLevel 58 | CharacterLevel=59 | AreaLevel=59 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 59 | CharacterLevel=60 | AreaLevel=60 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 60 | CharacterLevel=61 | AreaLevel=61 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 61 | CharacterLevel=62 | AreaLevel=62 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 62 | CharacterLevel=63 | AreaLevel=63 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 63 | CharacterLevel=64 | AreaLevel=64 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 64 | CharacterLevel=65 | AreaLevel=65 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 65 | CharacterLevel=66 | AreaLevel=65 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 66 | CharacterLevel=67 | AreaLevel=66 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 67 | CharacterLevel=68 | AreaLevel=67 | ?2=5
+Incursion2TempleLevelPerCharacterLevel 68 | CharacterLevel=69 | AreaLevel=68 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 69 | CharacterLevel=70 | AreaLevel=68 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 70 | CharacterLevel=71 | AreaLevel=69 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 71 | CharacterLevel=72 | AreaLevel=70 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 72 | CharacterLevel=73 | AreaLevel=71 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 73 | CharacterLevel=74 | AreaLevel=71 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 74 | CharacterLevel=75 | AreaLevel=72 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 75 | CharacterLevel=76 | AreaLevel=73 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 76 | CharacterLevel=77 | AreaLevel=74 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 77 | CharacterLevel=78 | AreaLevel=74 | ?2=6
+Incursion2TempleLevelPerCharacterLevel 78 | CharacterLevel=79 | AreaLevel=75 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 79 | CharacterLevel=80 | AreaLevel=76 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 80 | CharacterLevel=81 | AreaLevel=77 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 81 | CharacterLevel=82 | AreaLevel=77 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 82 | CharacterLevel=83 | AreaLevel=78 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 83 | CharacterLevel=84 | AreaLevel=79 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 84 | CharacterLevel=85 | AreaLevel=80 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 85 | CharacterLevel=86 | AreaLevel=80 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 86 | CharacterLevel=87 | AreaLevel=80 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 87 | CharacterLevel=88 | AreaLevel=80 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 88 | CharacterLevel=89 | AreaLevel=80 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 89 | CharacterLevel=90 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 90 | CharacterLevel=91 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 91 | CharacterLevel=92 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 92 | CharacterLevel=93 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 93 | CharacterLevel=94 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 94 | CharacterLevel=95 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 95 | CharacterLevel=96 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 96 | CharacterLevel=97 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 97 | CharacterLevel=98 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 98 | CharacterLevel=99 | AreaLevel=81 | ?2=7
+Incursion2TempleLevelPerCharacterLevel 99 | CharacterLevel=100 | AreaLevel=81 | ?2=7

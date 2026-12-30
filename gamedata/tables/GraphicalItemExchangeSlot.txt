@@ -1,0 +1,18 @@
+BereksTaming | Item=BereksTaming | Inventory=BereksTamingExchangeInput | ?5=1 | ?6=1 | ?7=56 | ?8=76 | ?9=74 | ?10=yes | ?11=yes | ItemCondition=FourUniqueRing26a | ?15=ring_1_placed
+BereksTaming | Item=BereksTaming | ?1=1 | Inventory=BereksTamingExchangeInput | ?3=1 | ?5=1 | ?6=1 | ?7=156 | ?8=76 | ?9=74 | ?10=yes | ?11=yes | ItemCondition=FourUniqueRing26b | ?15=ring_2_placed
+BereksTaming | Item=BereksTaming | ?1=2 | Inventory=BereksTamingExchangeInput | ?3=2 | ?5=1 | ?6=1 | ?7=106 | ?8=153 | ?9=73 | ?10=yes | ?11=yes | ItemCondition=FourUniqueRing26c | ?15=ring_3_placed
+BereksTaming | Item=BereksTaming | ?1=3 | Inventory=BereksTamingExchangeOutput | ?5=1 | ?6=1 | ?7=104 | ?8=264 | ?9=74 | ?10=yes | ?11=yes | ?14=1 | ?16=yes
+UniqueExchange2 | Item=UniqueExchange2 | Inventory=UniqueExchange2Input | ?5=1 | ?6=1 | ?7=201 | ?8=80 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange2Input1 | ?15=item_inserted
+UniqueExchange2 | Item=UniqueExchange2 | ?1=1 | Inventory=UniqueExchange2Output | ?5=1 | ?6=1 | ?7=201 | ?8=260 | ?9=78 | ?10=yes | ?11=yes | ?14=1 | ?16=yes
+UniqueExchange3 | Item=UniqueExchange3 | Inventory=UniqueExchange3Input | ?5=1 | ?6=1 | ?7=201 | ?8=65 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange3Input1 | ?15=item_inserted
+UniqueExchange3 | Item=UniqueExchange3 | ?1=1 | Inventory=UniqueExchange3Output | ?5=1 | ?6=1 | ?7=201 | ?8=235 | ?9=78 | ?10=yes | ?14=1 | ?16=yes
+UniqueExchange4 | Item=UniqueExchange4 | Inventory=UniqueExchange4Input | ?5=2 | ?6=4 | ?7=181 | ?8=359 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange4Input1 | ?15=item_inserted
+UniqueExchange4 | Item=UniqueExchange4 | ?1=1 | Inventory=UniqueExchange4Output | ?5=2 | ?6=4 | ?7=181 | ?8=359 | ?9=78 | ?10=yes | ?14=1 | ?16=yes
+UniqueExchange5 | Item=UniqueExchange5 | Inventory=UniqueExchange5Input | ?5=2 | ?6=3 | ?7=190 | ?8=176 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange5Input1 | ?15=item_inserted
+UniqueExchange5 | Item=UniqueExchange5 | ?1=1 | Inventory=UniqueExchange5Output | ?5=2 | ?6=4 | ?7=190 | ?8=137 | ?9=78 | ?10=yes | ?14=1 | ?16=yes
+UniqueExchange6 | Item=UniqueExchange6 | Inventory=UniqueExchange6Input | ?5=2 | ?6=3 | ?7=32 | ?8=240 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange6Input1 | ?15=item_1_inserted
+UniqueExchange6 | Item=UniqueExchange6 | ?1=1 | Inventory=UniqueExchange6Input | ?3=2 | ?5=2 | ?6=3 | ?7=228 | ?8=173 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange6Input2 | ?15=item_2_inserted
+UniqueExchange6 | Item=UniqueExchange6 | ?1=2 | Inventory=UniqueExchange6Input | ?3=4 | ?5=2 | ?6=3 | ?7=427 | ?8=240 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange6Input3 | ?15=item_3_inserted
+UniqueExchange6 | Item=UniqueExchange6 | ?1=3 | Inventory=UniqueExchange6Input | ?4=3 | ?5=2 | ?6=1 | ?7=228 | ?8=451 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange6Input4 | ?15=item_4_inserted
+UniqueExchange7 | Item=UniqueExchange7 | Inventory=UniqueExchange7Input | ?5=2 | ?6=3 | ?7=181 | ?8=359 | ?9=78 | ?10=yes | ItemCondition=UniqueExchange7Input1 | ?15=item_inserted
+UniqueExchange7 | Item=UniqueExchange7 | ?1=1 | Inventory=UniqueExchange7Output | ?5=2 | ?6=3 | ?7=181 | ?8=359 | ?9=78 | ?10=yes | ?14=1 | ?16=yes

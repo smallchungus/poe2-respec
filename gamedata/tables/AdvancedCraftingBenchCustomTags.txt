@@ -1,0 +1,10 @@
+Str | Tag=Str | ?2=1
+Dex | Tag=Dex | ?2=1
+Int | Tag=Int | ?2=1
+StrDex | Tag=Str/Dex | ?2=1
+StrInt | Tag=Str/Int | ?2=1
+DexInt | Tag=Dex/Int | ?2=1
+StrDexInt | Tag=Str/Dex/Int | ?2=1
+OneHanded | Tag=One-Handed | ?2=2
+TwoHanded | Tag=Two-Handed | ?2=2
+AttackWeapons | Tag=Attack Weapons

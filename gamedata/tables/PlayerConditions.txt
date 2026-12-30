@@ -1,0 +1,68 @@
+HasFority | BuffDefinitionsKeys=Fortification (fortification) | BuffStacks=1 | StatValue=1
+IsBurning | BuffStacks=1 | StatsKeys=is_burning | StatValue=1
+IsCoveredInSpiders | BuffDefinitionsKeys=Covered in Spiders (covered_in_spiders) | BuffStacks=1 | StatValue=1
+HasWebbedX5 | BuffDefinitionsKeys=Covered in Webs (spider_god_spiders) | BuffStacks=5 | StatValue=1
+IsWebbed | BuffDefinitionsKeys=Covered in Webs (spider_god_spiders) | BuffStacks=1 | StatValue=1
+HasGoddessBeam | BuffDefinitionsKeys=Goddess Beam (goddess_beam) | BuffStacks=1 | StatValue=1
+IsFirebombed | BuffDefinitionsKeys=Phoenix Fire Bomb (phoenix_firebomb) | BuffStacks=1 | StatValue=1
+HasGraspingVinesX10 | BuffDefinitionsKeys=Grasping Vines (grasping_vines_buff) | BuffStacks=10 | StatValue=1
+HasCorruptedBloodX5 | BuffStacks=1 | StatsKeys=current_corrupted_blood_stacks | StatValue=5
+HasPietysRage | BuffDefinitionsKeys=Piety's Rage (piety_fire_form_stacking_damage_taken) | BuffStacks=1 | StatValue=1
+IsJudged | BuffDefinitionsKeys=Offering of Judgement (offering_of_judgement_fire) + Offering of Judgement (offering_of_judgement_chaos) | BuffStacks=1 | StatValue=1
+HasEffluentX10 | BuffDefinitionsKeys=Red Effluent (doedre2_red_aura) + Green Effluent (doedre2_green_aura) + Purple Effluent (doedre2_purple_aura) | BuffStacks=10 | StatValue=1
+HasRampage | BuffStacks=1 | StatsKeys=current_rampage_stacks | StatValue=1
+HasShrineBuff | BuffStacks=1 | StatsKeys=has_shrine_effect | StatValue=1
+IsCursed | BuffStacks=1 | StatsKeys=curse_count | StatValue=1
+IsNotCursed | BuffStacks=1 | StatsKeys=curse_count | StatValue=0
+IsVulnerable | BuffDefinitionsKeys=Vulnerability (curse_vulnerability) | BuffStacks=1 | StatValue=1
+InSeaWitchBeam | BuffDefinitionsKeys=Lightning Beam (seawitch_lightning_beam) | BuffStacks=1 | StatValue=1
+HasTempleTempestBuff | BuffDefinitionsKeys=Enlarging Tempest (massive_storm) + Shrinking Tempest (tiny_storm) + Stinging Tempest (diamond_storm) + Restorative Tempest (replenishing_storm) + Resisting Tempest (status_immunity_storm) + Corrupting Tempest (corrupted_drops_storm) + Radiating Tempest (uber_rarity_storm) | BuffStacks=1 | StatValue=1
+HasTempleExposure | BuffDefinitionsKeys=Omnitect's Paralysis (omnitect_cone_debuff) | BuffStacks=1 | StatValue=1
+AffectedByHereticalFlare | BuffDefinitionsKeys=Heretical Flare (invisible_kitava_fire_debuff) | BuffStacks=1 | StatValue=1
+AffectedByDarkVortex | BuffDefinitionsKeys=Dark Vortex (ground_maelstrom_chill_lunaris) | BuffStacks=1 | StatValue=1
+AffectedByMonsterConsecratedGround | BuffDefinitionsKeys=Consecrated Ground (ground_consecration_enemy) | BuffStacks=1 | StatValue=1
+Rampage300 | BuffDefinitionsKeys=Killstreak (rampage_stack) | BuffStacks=299 | StatValue=1
+IsBleeding | BuffStacks=1 | StatsKeys=is_bleeding | StatValue=1
+HasQuicksandX10 | BuffDefinitionsKeys=Quicksand (quicksand_display_buff) | BuffStacks=10 | StatValue=1
+HasMortalCall | BuffDefinitionsKeys=Immortal Call (mortal_call) | BuffStacks=1 | StatValue=1
+HasSapphireRingEquipped | BuffStacks=1 | StatValue=1
+HasTopazRingEquipped | BuffStacks=1 | StatValue=1
+HasSapphireRingAndTopazRingEquipped | BuffStacks=1 | StatValue=1 | ?9=yes
+IsBlinded | BuffStacks=1 | StatsKeys=blinded | StatValue=1
+IsTaunted | BuffStacks=1 | StatsKeys=is_taunted | StatValue=1
+HasEmberstorm | BuffDefinitionsKeys=Emberstorm (heist_danai_volatile_attraction) | BuffStacks=1 | StatValue=1
+HasBoneRoil | BuffDefinitionsKeys=Bone Roil (talisman_degen) | BuffStacks=1 | StatValue=1
+HasDoedresTorment | BuffDefinitionsKeys=Doedre's Torment (doedre_pillar_red_aura) | BuffStacks=5 | StatValue=1
+HasDoedresWithering | BuffDefinitionsKeys=Doedre's Withering (doedre_pillar_green_aura) | BuffStacks=5 | StatValue=1
+HasDoedresSuffering | BuffDefinitionsKeys=Doedre's Suffering (doedre_pillar_purple_aura) | BuffStacks=5 | StatValue=1
+HasDivineShrine | BuffDefinitionsKeys=Divine Shrine (shrine_godmode) | BuffStacks=1 | StatValue=1
+HasCovetousShrine | BuffDefinitionsKeys=Covetous Shrine (shrine_greed) | BuffStacks=1 | StatValue=1
+HasTemporalChains | BuffDefinitionsKeys=Temporal Chains (curse_temporal_chains) | BuffStacks=1 | StatValue=1
+HasConductivity | BuffDefinitionsKeys=Conductivity (curse_lightning_weakness) | BuffStacks=1 | StatValue=1
+HasMoltenShell | BuffDefinitionsKeys=Molten Shell (molten_shell_damage_absorption) | BuffStacks=1 | StatValue=1
+HasTrialmasterTether | BuffDefinitionsKeys=Trialmaster's Tether (trialmaster_tether_debuff_display) | BuffStacks=1 | StatValue=1
+AffectedByBearTrap | BuffDefinitionsKeys=Bear Trap (beartrap_debuff) | BuffStacks=1 | StatValue=1
+AffectedByToxicSwamp | BuffDefinitionsKeys=behemoth_swamp_gas | BuffStacks=1 | StatValue=1
+AffectedByScreechX4 | BuffDefinitionsKeys=Screech (sea_witch_screech_debuff) | BuffStacks=1 | StatValue=1
+HasRighteousFire | BuffDefinitionsKeys=Righteous Fire (righteous_fire_aura) | BuffStacks=1 | StatValue=1
+HasGlimpseOfInfinity | BuffDefinitionsKeys=Star Touched (expedition_uhtred_reduced_action_speed) | BuffStacks=1 | StatValue=1
+HasIndifferenceOfTheCosmos | BuffDefinitionsKeys=Indifference of the Cosmos (expedition_uhtred_reduced_maximum_cold_resistance) | BuffStacks=1 | StatValue=1
+IsPoisoned | BuffStacks=1 | StatsKeys=is_poisoned | StatValue=1
+AffectedByTheBlackReaping | BuffDefinitionsKeys=The Black Reaping (expedition_vorana_storm) | BuffStacks=1 | StatValue=1
+AffectedByEnervation | BuffDefinitionsKeys=Enervation (olroth_ground_sap) | BuffStacks=1 | StatValue=1
+ActivatedEldritchAltarsWithWrathOfTheCosmosAllocatedX6 | BuffDefinitionsKeys=Wrath of the Cosmos (cleansing_fire_altar_debuff) | BuffStacks=6 | StatValue=1
+IsChilled | BuffStacks=1 | StatsKeys=is_chilled | StatValue=1
+HasAnnihilatingLightX30 | BuffDefinitionsKeys=Annihilating Light (blackstar_sunlight) | BuffStacks=30 | StatValue=1
+HasCrushingDarknessX30 | BuffDefinitionsKeys=Crushing Darkness (blackstar_moonlight) | BuffStacks=30 | StatValue=1
+HasMavensPunishment | BuffDefinitionsKeys=Maven's Punishment (maven_rotating_beam_debuff) + Maven's Punishment (maven_cutter_beam_debuff) | BuffStacks=1 | StatValue=1
+HasSearingRune | BuffDefinitionsKeys=Searing Rune (cleansing_fire_snake_debuff) | BuffStacks=1 | StatValue=1
+HasDesolationoftheAwakener | BuffDefinitionsKeys=Desolation of the Awakener (atlas_orion_meteor_ground) | BuffStacks=1 | StatValue=1
+HasDecayandVortex | BuffDefinitionsKeys=Vortex (vortex) + Eldritch Decay (elder_ground_spores) | ?2=yes | BuffStacks=1 | StatValue=1
+PlayerinBreach | BuffStacks=1 | StatsKeys=player_in_breach | StatValue=1
+HasShrineBuffX4 | BuffStacks=1 | StatsKeys=has_shrine_effect | StatValue=4
+IsPoe2Witch | BuffStacks=1 | CharactersKey=Witch (IntFour) | StatValue=1
+IsPoe2Ranger | BuffStacks=1 | CharactersKey=Ranger (DexFour) | StatValue=1
+IsPoe2Marauder | BuffStacks=1 | CharactersKey=Marauder (StrFour) | StatValue=1
+IsPoe2Templar | BuffStacks=1 | CharactersKey=Templar (StrIntFour) | StatValue=1
+IsPoe2Gladiator | BuffStacks=1 | CharactersKey=Duelist (StrDexFour) | StatValue=1
+IsPoe2Assassin | BuffStacks=1 | CharactersKey=Shadow (DexIntFour) | StatValue=1

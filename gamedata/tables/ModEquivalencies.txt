@@ -1,0 +1,8 @@
+Resist1 | ModsKey0=of the Whelpling (FireResist1) | ModsKey1=of the Seal (ColdResist1) | ModsKey2=of the Cloud (LightningResist1) | ?4=yes
+Resist2 | ModsKey0=of the Salamander (FireResist2) | ModsKey1=of the Penguin (ColdResist2) | ModsKey2=of the Squall (LightningResist2) | ?4=yes
+Resist3 | ModsKey0=of the Drake (FireResist3) | ModsKey1=of the Narwhal (ColdResist3) | ModsKey2=of the Storm (LightningResist3) | ?4=yes
+Resist4 | ModsKey0=of the Kiln (FireResist4) | ModsKey1=of the Yeti (ColdResist4) | ModsKey2=of the Thunderhead (LightningResist4) | ?4=yes
+Resist5 | ModsKey0=of the Furnace (FireResist5) | ModsKey1=of the Walrus (ColdResist5) | ModsKey2=of the Tempest (LightningResist5) | ?4=yes
+Resist6 | ModsKey0=of the Volcano (FireResist6) | ModsKey1=of the Polar Bear (ColdResist6) | ModsKey2=of the Maelstrom (LightningResist6) | ?4=yes
+Resist7 | ModsKey0=of Magma (FireResist7) | ModsKey1=of the Ice (ColdResist7) | ModsKey2=of the Lightning (LightningResist7) | ?4=yes
+Resist8 | ModsKey0=of Tzteosh (FireResist8) | ModsKey1=of Haast (ColdResist8) | ModsKey2=of Ephij (LightningResist8) | ?4=yes

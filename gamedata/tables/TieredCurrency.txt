@@ -1,0 +1,10 @@
+Greater Chaos Orb | BaseItemType=Greater Chaos Orb | Tier=2 | MinimumModLevel=35 | LowerTierBaseItemType=Chaos Orb
+Perfect Chaos Orb | BaseItemType=Perfect Chaos Orb | Tier=3 | MinimumModLevel=50 | LowerTierBaseItemType=Greater Chaos Orb
+Greater Orb of Transmutation | BaseItemType=Greater Orb of Transmutation | Tier=2 | MinimumModLevel=44 | LowerTierBaseItemType=Orb of Transmutation
+Perfect Orb of Transmutation | BaseItemType=Perfect Orb of Transmutation | Tier=3 | MinimumModLevel=70 | LowerTierBaseItemType=Greater Orb of Transmutation
+Greater Orb of Augmentation | BaseItemType=Greater Orb of Augmentation | Tier=2 | MinimumModLevel=44 | LowerTierBaseItemType=Orb of Augmentation
+Perfect Orb of Augmentation | BaseItemType=Perfect Orb of Augmentation | Tier=3 | MinimumModLevel=70 | LowerTierBaseItemType=Greater Orb of Augmentation
+Greater Exalted Orb | BaseItemType=Greater Exalted Orb | Tier=2 | MinimumModLevel=35 | LowerTierBaseItemType=Exalted Orb
+Perfect Exalted Orb | BaseItemType=Perfect Exalted Orb | Tier=3 | MinimumModLevel=50 | LowerTierBaseItemType=Greater Exalted Orb
+Greater Regal Orb | BaseItemType=Greater Regal Orb | Tier=2 | MinimumModLevel=35 | LowerTierBaseItemType=Regal Orb
+Perfect Regal Orb | BaseItemType=Perfect Regal Orb | Tier=3 | MinimumModLevel=50 | LowerTierBaseItemType=Greater Regal Orb

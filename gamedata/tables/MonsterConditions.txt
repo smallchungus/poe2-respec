@@ -1,0 +1,117 @@
+IsNormalMonster | Rarity=Normal | MinimumLevel=1 | MaximumLevel=100
+IsMagicMonster | Rarity=Magic | MinimumLevel=1 | MaximumLevel=100
+IsRareMonster | Rarity=Rare | MinimumLevel=1 | MaximumLevel=100
+IsUniqueMonster | Rarity=Unique | MinimumLevel=1 | MaximumLevel=100
+IsMapBoss | MapBoss=yes | MinimumLevel=1 | MaximumLevel=100
+IsNotUnique | NotRarity=Unique | MinimumLevel=1 | MaximumLevel=100
+IsBeyondMonster | Stat=monster_is_beyond_monster | MinimumLevel=1 | MaximumLevel=100
+IsInvasionBoss | Stat=monster_is_invasion_boss | MinimumLevel=1 | MaximumLevel=100
+IsTormentedSpirit | Stat=is_tormented_spirit | MinimumLevel=1 | MaximumLevel=100
+IsRogueExile | Stat=is_rogue_exile | MinimumLevel=1 | MaximumLevel=100
+IsRogueExileStrength | Stat=is_rogue_exile_strength | MinimumLevel=1 | MaximumLevel=100
+IsRogueExileDexterity | Stat=is_rogue_exile_dexterity | MinimumLevel=1 | MaximumLevel=100
+IsRogueExileIntelligence | Stat=is_rogue_exile_intelligence | MinimumLevel=1 | MaximumLevel=100
+IsIzaro | Stat=max_izaro_charges | MinimumLevel=1 | MaximumLevel=100
+IsNotIzaro | NotStat=max_izaro_charges | MinimumLevel=1 | MaximumLevel=100
+IsSynthesisedMonster | Tags=synthesised_monster | MinimumLevel=1 | MaximumLevel=100
+IsNotConvertingPhysicalDamage | NotStat=non_skill_physical_damage_%_to_convert_to_fire + non_skill_physical_damage_%_to_convert_to_cold + non_skill_physical_damage_%_to_convert_to_lightning + non_skill_physical_damage_%_to_convert_to_chaos | MinimumLevel=1 | MaximumLevel=100
+IsHarbinger | Stat=is_harbinger | MinimumLevel=1 | MaximumLevel=100
+IsFirst3Possessed | Stat=monster_is_possessed | ?9=3 | MinimumLevel=1 | MaximumLevel=100
+IsCorruptedVaal | Tags=corrupted_vaal | MinimumLevel=1 | MaximumLevel=100
+IsNotMapBoss | NotMapBoss=yes | MinimumLevel=1 | MaximumLevel=100
+ShouldNotDropSplinters | Stat=cannot_drop_splinters | MinimumLevel=1 | MaximumLevel=100
+IsWarband | Stat=is_warband_monster | MinimumLevel=1 | MaximumLevel=100
+IsElderPortal | Stat=is_elder_portal_monster | MinimumLevel=1 | MaximumLevel=100
+IsMapBossUnderling | Stat=is_map_boss_underling_monster | MinimumLevel=1 | MaximumLevel=100
+IsAfflictionWildBoss | Stat=is_affliction_wild_boss | MinimumLevel=1 | MaximumLevel=100
+IsWarbandLeader | Stat=is_warband_leader | MinimumLevel=1 | MaximumLevel=100
+IsNotWarbandLeader | NotStat=is_warband_leader | MinimumLevel=1 | MaximumLevel=100
+IsBetrayalTarget | Stat=is_betrayal_target | MinimumLevel=1 | MaximumLevel=100
+IsNotBetrayalTarget | NotStat=is_betrayal_target | MinimumLevel=1 | MaximumLevel=100
+IsBestiaryRedBeast | Stat=is_bestiary_red_beast | MinimumLevel=1 | MaximumLevel=100
+IsNotBestiaryRedBeast | NotStat=is_bestiary_red_beast | MinimumLevel=1 | MaximumLevel=100
+HeistGuard | Tags=heist_guard | MinimumLevel=1 | MaximumLevel=100
+IsNotRitualMonster | NotStat=is_ritual_respawned_monster | MinimumLevel=1 | MaximumLevel=100
+IsShaperMonster | Tags=shaper_monster | MinimumLevel=1 | MaximumLevel=100
+IsElderMonster | Tags=elder_monster | MinimumLevel=1 | MaximumLevel=100
+IsCrusaderMonster | Tags=crusader_monster | MinimumLevel=1 | MaximumLevel=100
+IsEyrieMonster | Tags=eyrie_monster | MinimumLevel=1 | MaximumLevel=100
+IsBasiliskMonster | Tags=basilisk_monster | MinimumLevel=1 | MaximumLevel=100
+IsAdjudicatorMonster | Tags=adjudicator_monster | MinimumLevel=1 | MaximumLevel=100
+IsBreachMonster | Stat=is_breach_monster | MinimumLevel=1 | MaximumLevel=100
+IsRitualRespawnedMapBoss | Stat=use_boss_incremental_stats | MinimumLevel=1 | MaximumLevel=100
+IsNotRitualRespawnedMapBoss | NotStat=use_boss_incremental_stats | MinimumLevel=1 | MaximumLevel=100
+IsAbyssMonster | Tags=abyssal | MinimumLevel=1 | MaximumLevel=100
+IsEssenceMonster | Stat=is_essence_monster | MinimumLevel=1 | MaximumLevel=100
+IsEssenceMinion | Stat=is_essence_monster_minion | MinimumLevel=1 | MaximumLevel=100
+IsInfluenceMonster | Tags=influence_monster | MinimumLevel=1 | MaximumLevel=100
+IsBlightBoss | Tags=blight_boss | MinimumLevel=1 | MaximumLevel=100
+Level4Plus | MinimumLevel=4 | MaximumLevel=100
+IsBreachCommander | Tags=breach_commander | MinimumLevel=1 | MaximumLevel=100
+IsDelveBoss | MinimumLevel=1 | MaximumLevel=100
+IsHellscapeMonster | MinimumLevel=1 | MaximumLevel=100
+IsTangleInfluencedMonster | MinimumLevel=1 | MaximumLevel=100
+IsCleansingFireInfluencedMonster | MinimumLevel=1 | MaximumLevel=100
+Level1to45Monster | MinimumLevel=1 | MaximumLevel=45
+Level46to67Monster | MinimumLevel=46 | MaximumLevel=67
+Level68to72Monster | MinimumLevel=68 | MaximumLevel=72
+Level73to77Monster | MinimumLevel=73 | MaximumLevel=77
+Level78to84Monster | MinimumLevel=78 | MaximumLevel=84
+Level81plusMonster | MinimumLevel=81 | MaximumLevel=100
+Level85plusMonster | MinimumLevel=85 | MaximumLevel=100
+IsBestiaryYellowBeast | Stat=is_bestiary_yellow_beast | MinimumLevel=1 | MaximumLevel=100
+IsMavenWitnessed | Stat=maven_map_boss_buffed | MinimumLevel=1 | MaximumLevel=100
+IsLastMapBoss | Stat=monster_drops_map_boss_rewards | MinimumLevel=1 | MaximumLevel=100
+IsSanctumFloorBoss | Stat=is_sanctum_floor_boss | MinimumLevel=1 | MaximumLevel=100
+IsSanctumGuard | Stat=is_sanctum_guard | MinimumLevel=1 | MaximumLevel=100
+IsSanctumBoss | Stat=is_sanctum_boss | MinimumLevel=1 | MaximumLevel=100
+IsBreachMonsterCold | Tags=breach_monster_cold | MinimumLevel=1 | MaximumLevel=100
+IsBreachMonsterFire | Tags=breach_monster_fire | MinimumLevel=1 | MaximumLevel=100
+IsBreachMonsterLightning | Tags=breach_monster_lightning | MinimumLevel=1 | MaximumLevel=100
+IsBreachMonsterPhysical | Tags=breach_monster_physical | MinimumLevel=1 | MaximumLevel=100
+IsBreachMonsterChaos | Tags=breach_monster_chaos | MinimumLevel=1 | MaximumLevel=100
+IsBlightMonster | Stat=is_blight_monster | MinimumLevel=1 | MaximumLevel=100
+IsAfflictionMonster | Stat=is_affliction_monster | MinimumLevel=1 | MaximumLevel=100
+IsSanctumFinalBoss | Stat=is_sanctum_final_boss | MinimumLevel=1 | MaximumLevel=100
+Level80OrBelowMonster | MinimumLevel=1 | MaximumLevel=80
+IsArbiterBoss | Stat=is_arbiter_boss | MinimumLevel=1 | MaximumLevel=100
+IsAfflictionDaemon | Tags=affliction_daemon | MinimumLevel=1 | MaximumLevel=100
+IsHumanoidMonster | Tags=humanoid | MinimumLevel=1 | MaximumLevel=100
+IsBeastMonster | Tags=beast | MinimumLevel=1 | MaximumLevel=100
+IsConstructMonster | Tags=construct | MinimumLevel=1 | MaximumLevel=100
+IsVaalMonster | Tags=vaal | MinimumLevel=1 | MaximumLevel=100
+IsKaruiMonster | Tags=karui | MinimumLevel=1 | MaximumLevel=100
+IsEzomyteMonster | Tags=ezomyte | MinimumLevel=1 | MaximumLevel=100
+IsFaridunMonster | Tags=faridun | MinimumLevel=1 | MaximumLevel=100
+IsMarakethMonster | Tags=maraketh | MinimumLevel=1 | MaximumLevel=100
+IsUndeadMonster | Tags=undead | MinimumLevel=1 | MaximumLevel=100
+IsEssenceMonsterCorrupted | Stat=is_essence_monster_from_corrupted_monolith | MinimumLevel=1 | MaximumLevel=100
+IsRareMonsterMinion | Tags=rare_monster_pack | MinimumLevel=1 | MaximumLevel=100
+IsSanctifiedMonster | Tags=sanctified_monster | MinimumLevel=1 | MaximumLevel=100
+IsPossessed | Stat=monster_is_possessed | MinimumLevel=1 | MaximumLevel=100
+IsTouched | Stat=monster_is_touched_by_ghost | MinimumLevel=1 | MaximumLevel=100
+IsNotDaemon | NotTags=is_daemon | MinimumLevel=1 | MaximumLevel=100
+OneRareMonster | Rarity=Rare | ?9=1 | MinimumLevel=1 | MaximumLevel=100
+IsIncursionMonster | Stat=monster_is_incursion_monster | MinimumLevel=1 | MaximumLevel=100
+IsRitualMonster | Stat=is_ritual_respawned_monster | MinimumLevel=1 | MaximumLevel=100
+IsExpeditionMonster | Stat=is_expedition_monster | MinimumLevel=1 | MaximumLevel=100
+IsExpeditionNonRemnantMonster | Stat=is_expedition_monster | NotStat=is_expedition2_remnant_monster | MinimumLevel=1 | MaximumLevel=100
+IsStoneCircleBoss | Stat=monster_is_stone_circle_boss | MinimumLevel=1 | MaximumLevel=100
+IsStoneCircleBossWithRareMod | Stat=monster_is_stone_circe_boss_with_rare_mod | MinimumLevel=1 | MaximumLevel=100
+InDeliriumFog | Stat=monster_affliction_depth | MinimumLevel=1 | MaximumLevel=100
+HasShrineMonsterBuff | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=is_shrine_monster
+IsStrongboxMonster | Tags=strongbox_monster | MinimumLevel=1 | MaximumLevel=100
+ShrineBossFire | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Meteoric Shrine (shrine_fire_2_boss)
+ShrineBossLightning | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Tempest Shrine (shrine_lightning_2_boss)
+ShrineBossCold | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Freezing Shrine (shrine_cold_2_boss)
+ShrineBossGloom | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Gloom Shrine (shrine_gloom_2_boss)
+ShrineBossAcceleration | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Acceleration Shrine (shrine_acceleration_2_boss)
+ShrineBossDivine | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Divine Shrine (shrine_godmode_2_boss)
+ShrineBossMagicFind | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Seeking Shrine (shrine_magicfind_2_boss)
+ShrineBossMassive | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Enduring Shrine (shrine_massive_2_boss)
+ShrineBossRegeneration | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Replenishing Shrine (shrine_regeneration_2_boss)
+ShrineBossExperience | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Enlightening Shrine (shrine_experience_2_boss)
+ShrineBossResistance | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Resistance Shrine (shrine_resistance_2_boss)
+ShrineBossDiamond | MinimumLevel=1 | MaximumLevel=100 | BuffDefinition=Diamond Shrine (shrine_critical_2_boss)
+IsRitualDaemon | Tags=ritual_daemon | MinimumLevel=1 | MaximumLevel=100
+IsBreachSkillDaemon | Tags=brequel_encounter_skill_daemon | MinimumLevel=1 | MaximumLevel=100

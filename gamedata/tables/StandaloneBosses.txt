@@ -1,0 +1,84 @@
+The Black Crow (CrowBellBossSTANDALONE) | Monster=The Black Crow (CrowBellBossSTANDALONE)
+Incarnation of Death (GuillotineExecutionerSTANDALONE) | Monster=Incarnation of Death (GuillotineExecutionerSTANDALONE)
+Tierney, the Hateful (SwollenMillerBossSTANDALONE) | Monster=Tierney, the Hateful (SwollenMillerBossSTANDALONE)
+Gorian, the Moving Earth (MudBurrowerHeadBossSTANDALONE) | Monster=Gorian, the Moving Earth (MudBurrowerHeadBossSTANDALONE)
+Connal, the Tormented (BitterGuyBossSTANDALONE) | Monster=Connal, the Tormented (BitterGuyBossSTANDALONE)
+Riona, Winter's Cackle (UrchinHagBossSTANDALONE) | Monster=Riona, Winter's Cackle (UrchinHagBossSTANDALONE)
+Gozen, Rebellious Rustlord (TheRustKingBossSTANDALONE) | Monster=Gozen, Rebellious Rustlord (TheRustKingBossSTANDALONE)
+Xilozoma, the Maw-Beast (ChimeraWetlandsBossSTANDALONE) | Monster=Xilozoma, the Maw-Beast (ChimeraWetlandsBossSTANDALONE)
+Hask, the Fallen Son (ForsakenSonSTANDALONE) | Monster=Hask, the Fallen Son (ForsakenSonSTANDALONE)
+Pirasha, the Forgotten Prisoner (BalbalaSTANDALONE_) | Monster=Pirasha, the Forgotten Prisoner (BalbalaSTANDALONE_)
+The Bone Colossus (MastodonBossSTANDALONE) | Monster=The Bone Colossus (MastodonBossSTANDALONE)
+Caedron, the Hyena Lord (RathbreakerBossSTANDALONE) | Monster=Caedron, the Hyena Lord (RathbreakerBossSTANDALONE)
+Manassa, the Serpent Queen (SerpentClanCasterBossSTANDALONE) | Monster=Manassa, the Serpent Queen (SerpentClanCasterBossSTANDALONE)
+Lord of the Pit (BoneCultist_NecromancerBossSTANDALONE) | Monster=Lord of the Pit (BoneCultist_NecromancerBossSTANDALONE)
+Zar Wali, the Bone Tyrant (GiantSkeletonSnakeBossSTANDALONE) | Monster=Zar Wali, the Bone Tyrant (GiantSkeletonSnakeBossSTANDALONE)
+Vorrik, The Infernal Engineer (RudjaDreadEngineerSTANDALONE) | Monster=Vorrik, The Infernal Engineer (RudjaDreadEngineerSTANDALONE)
+Grudgelash, Vile Thorn (DredgeFiendShamanBossSTANDALONE) | Monster=Grudgelash, Vile Thorn (DredgeFiendShamanBossSTANDALONE)
+Zekoa, the Headcrusher (QuadrillaBossSTANDALONE) | Monster=Zekoa, the Headcrusher (QuadrillaBossSTANDALONE)
+Oloton, the Remorseless (BlackJawSTANDALONE) | Monster=Oloton, the Remorseless (BlackJawSTANDALONE)
+Stormgore, the Guardian (BlackJawLightningSTANDALONE) | Monster=Stormgore, the Guardian (BlackJawLightningSTANDALONE)
+Brakka, the Withered Crone (IgnagdukBogWitchSTANDALONE) | Monster=Brakka, the Withered Crone (IgnagdukBogWitchSTANDALONE)
+Tonqui, Seer of the Sun (VaalSunWorshipperSTANDALONE) | Monster=Tonqui, Seer of the Sun (VaalSunWorshipperSTANDALONE)
+Yaota, the Loathsome (QueenofFilfthBossSTANDALONE) | Monster=Yaota, the Loathsome (QueenofFilfthBossSTANDALONE)
+Torrek of the Drowned Fleet (CaptainRothBossSTANDALONE) | Monster=Torrek of the Drowned Fleet (CaptainRothBossSTANDALONE)
+Gulzal, the Living Furnace (VaalForgemasterSTANDALONE_) | Monster=Gulzal, the Living Furnace (VaalForgemasterSTANDALONE_)
+Tetzcatl, the Blazing Guardian (VaalStatueBossSTANDALONE) | Monster=Tetzcatl, the Blazing Guardian (VaalStatueBossSTANDALONE)
+Meltwax, Mockery of Faith (ManorGargoyleBossSTANDALONE) | Monster=Meltwax, Mockery of Faith (ManorGargoyleBossSTANDALONE)
+Saphira, The Dread Consort (WifeMonsterSTANDALONE) | Monster=Saphira, The Dread Consort (WifeMonsterSTANDALONE)
+The Fungus Behemoth (FungusBehemothSTANDALONE) | Monster=The Fungus Behemoth (FungusBehemothSTANDALONE)
+Rootgrasp, the Hateful Forest (CarnivorousPlantEaterOldForestSTANDALONE) | Monster=Rootgrasp, the Hateful Forest (CarnivorousPlantEaterOldForestSTANDALONE)
+Karash, The Dune Dweller (ShakariSTANDALONE) | Monster=Karash, The Dune Dweller (ShakariSTANDALONE)
+Tycho, the Black Praetor (HusbandMonsterSTANDALONE) | Monster=Tycho, the Black Praetor (HusbandMonsterSTANDALONE)
+The Arbiter of Ash (DemonClawBossStandalone) | Monster=The Arbiter of Ash (DemonClawBossStandalone) | ?2=yes
+Zahmir, the Blade Sovereign (FaridunOlrothSTANDALONE) | Monster=Zahmir, the Blade Sovereign (FaridunOlrothSTANDALONE) | ?4=3
+Ytzara, Blood Oracle (VaalBloodPriestessBossSTANDALONE) | Monster=Ytzara, Blood Oracle (VaalBloodPriestessBossSTANDALONE) | ?4=3
+Maztli, Flesh-Shaper (VaalBloodPriestBossSTANDALONE) | Monster=Maztli, Flesh-Shaper (VaalBloodPriestBossSTANDALONE) | ?4=3
+The Trialmaster (TheTrialmasterSTANDALONE) | Monster=The Trialmaster (TheTrialmasterSTANDALONE) | ?2=yes
+Aurelian, the Grand Adjudicator (TwilightOrderOverlordSTANDALONE) | Monster=Aurelian, the Grand Adjudicator (TwilightOrderOverlordSTANDALONE) | ?2=yes
+Geonor, the Putrid Wolf (BaronBossCorruptedWolfFormStandaloneInvasion) | Monster=Geonor, the Putrid Wolf (BaronBossCorruptedWolfFormStandaloneInvasion) | ?3=88 | ?4=1
+Geonor, the Putrid Wolf (BaronBossCorruptedWolfFormStandaloneInvasion) | Monster=Geonor, the Putrid Wolf (BaronBossCorruptedWolfFormStandaloneInvasion) | ?1=1 | ?4=2
+Chetza, the Feathered Plague (MutantBird2Standalone) | Monster=Chetza, the Feathered Plague (MutantBird2Standalone)
+Plagueling (MutantBirdDog2_Standalone) | Monster=Plagueling (MutantBirdDog2_Standalone) | ?2=yes
+Bahlak, the Sky Seer (ChaosGodOwlBoss__Standalone) | Monster=Bahlak, the Sky Seer (ChaosGodOwlBoss__Standalone) | ?2=yes
+Serath, the Scaled One (CaptainSandstormSTANDALONE) | Monster=Serath, the Scaled One (CaptainSandstormSTANDALONE) | ?2=yes
+Morvak, the Infernal (FireBeastBossSTANDALONE) | Monster=Morvak, the Infernal (FireBeastBossSTANDALONE) | ?2=yes
+Vastweld, the Colossal Guardian (TitanBossSTANDALONE) | Monster=Vastweld, the Colossal Guardian (TitanBossSTANDALONE) | ?2=yes
+Diamora, the Song of Death (SirenBossSTANDALONE) | Monster=Diamora, the Song of Death (SirenBossSTANDALONE) | ?2=yes
+Yama The White (YamaBossSTANDALONE) | Monster=Yama The White (YamaBossSTANDALONE) | ?2=yes
+Avelyne, the Withered Rose (VampireQueenBossSTANDALONE) | Monster=Avelyne, the Withered Rose (VampireQueenBossSTANDALONE) | ?4=3
+Volkhar, the Emberborn (SaltGolemBossSTANDALONE) | Monster=Volkhar, the Emberborn (SaltGolemBossSTANDALONE) | ?2=yes
+Thariel, the Umbral Wraith (EzomyteReaperBossSTANDALONE) | Monster=Thariel, the Umbral Wraith (EzomyteReaperBossSTANDALONE)
+Rafiq of the Frozen Spring (SentinelMaceBossSTANDALONE) | Monster=Rafiq of the Frozen Spring (SentinelMaceBossSTANDALONE) | ?2=yes
+Hadi of the Flaming River (SentinelUnarmedBossSTANDALONE) | Monster=Hadi of the Flaming River (SentinelUnarmedBossSTANDALONE) | ?2=yes
+Sigbert of the Sullied Oath (SentinelMaceBossGothicSTANDALONE) | Monster=Sigbert of the Sullied Oath (SentinelMaceBossGothicSTANDALONE) | ?2=yes
+Godwin of the Shattered Creed (SentinelUnarmedBossGothicSTANDALONE) | Monster=Godwin of the Shattered Creed (SentinelUnarmedBossGothicSTANDALONE) | ?2=yes
+Vandroth, Blackblooded Enslaver (DoomBossSTANDALONE) | Monster=Vandroth, Blackblooded Enslaver (DoomBossSTANDALONE) | ?2=yes
+Tasgul, Swallower of Light (ConsumeBossSTANDALONE) | Monster=Tasgul, Swallower of Light (ConsumeBossSTANDALONE) | ?2=yes
+Thane Wulfric (BloodKnightBossSTANDALONE) | Monster=Thane Wulfric (BloodKnightBossSTANDALONE) | ?4=3
+Veynar, the Frostbane (FrozenOneBossSTANDALONE__) | Monster=Veynar, the Frostbane (FrozenOneBossSTANDALONE__) | ?2=yes
+Zarokh, the Temporal (SilentSpiresApparitionSTANDALONE) | Monster=Zarokh, the Temporal (SilentSpiresApparitionSTANDALONE) | ?2=yes
+Doryani's Triumph (DoryaniMechStandalone_Invasion) | Monster=Doryani's Triumph (DoryaniMechStandalone_Invasion) | ?3=89 | ?4=1
+Doryani's Triumph (DoryaniMechStandalone_Invasion) | Monster=Doryani's Triumph (DoryaniMechStandalone_Invasion) | ?1=1 | ?4=2
+The Ravenous Fang (ArenaBeastBossSTANDALONE) | Monster=The Ravenous Fang (ArenaBeastBossSTANDALONE) | ?2=yes
+Viper Napuatzi (ViperNapuatziSTANDALONE) | Monster=Viper Napuatzi (ViperNapuatziSTANDALONE) | ?2=yes
+Brakkus, the Juggernaut (TwilightOrderGuardBossSTANDALONE) | Monster=Brakkus, the Juggernaut (TwilightOrderGuardBossSTANDALONE) | ?2=yes
+The Sandstrider (GreatWhiteOneStandalone_) | Monster=The Sandstrider (GreatWhiteOneStandalone_) | ?2=yes
+Manoki, the Defiled (KaruiCaptainBoss_3Standalone) | Monster=Manoki, the Defiled (KaruiCaptainBoss_3Standalone) | ?4=3
+Jamanra, the Abomination (PerennialKingStandalone_Invasion) | Monster=Jamanra, the Abomination (PerennialKingStandalone_Invasion) | ?3=87 | ?4=1
+Jamanra, the Abomination (PerennialKingStandalone_Invasion) | Monster=Jamanra, the Abomination (PerennialKingStandalone_Invasion) | ?1=1 | ?4=2
+Ishtaroth, the Perennial (PerennialKingHumanBossStandalone) | Monster=Ishtaroth, the Perennial (PerennialKingHumanBossStandalone) | ?2=yes
+Gressor-Kul, the Apex (ChimeraUltimatumBossStandalone) | Monster=Gressor-Kul, the Apex (ChimeraUltimatumBossStandalone) | ?2=yes
+The King in the Mists (VoodooKingBoss3Standalone) | Monster=The King in the Mists (VoodooKingBoss3Standalone) | ?2=yes
+Brughor, the Insatiable (GoblinGiantBossStandalone_) | Monster=Brughor, the Insatiable (GoblinGiantBossStandalone_) | ?2=yes
+The Shackled Horror (PrisonerBossStandalone_) | Monster=The Shackled Horror (PrisonerBossStandalone_) | ?2=yes
+Remius, Auria's Chosen Son (FallenGodMinibossSTANDALONE) | Monster=Remius, Auria's Chosen Son (FallenGodMinibossSTANDALONE)
+Valentino, the Bohemian (DwarvenPipeBossSTANDALONE_) | Monster=Valentino, the Bohemian (DwarvenPipeBossSTANDALONE_)
+Raynor, the Subjugator (HarbourGuardBossSTANDALONE) | Monster=Raynor, the Subjugator (HarbourGuardBossSTANDALONE)
+The Heinous Violation (FountainStatueBossSTANDALONE) | Monster=The Heinous Violation (FountainStatueBossSTANDALONE)
+The Rabid King (RatKingSTANDALONE) | Monster=The Rabid King (RatKingSTANDALONE) | ?2=yes
+Margot, the Castrator (MidwifeBossSTANDALONE) | Monster=Margot, the Castrator (MidwifeBossSTANDALONE)
+Acheron, Priest of the Damned (TwilightOrderHighPriestBossSTANDALONE) | Monster=Acheron, Priest of the Damned (TwilightOrderHighPriestBossSTANDALONE)
+Netor, the Gem-Crusted (GemlingBossSTANDALONE) | Monster=Netor, the Gem-Crusted (GemlingBossSTANDALONE)
+Ravaging Blightfiend (PrimordialBlightBossSTANDALONE) | Monster=Ravaging Blightfiend (PrimordialBlightBossSTANDALONE) | ?2=yes
+Micata, the Remade (MechaQueenOfFilfthTierSTANDALONE) | Monster=Micata, the Remade (MechaQueenOfFilfthTierSTANDALONE)

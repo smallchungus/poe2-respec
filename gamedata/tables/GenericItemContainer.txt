@@ -1,0 +1,48 @@
+Cassius (CassiusTheWounded) | QuestFlag1=A5GladiatorTakenOffer1 | Name=Cassius | GenericItemContainerLayout=Paperdoll
+Chest (RewardChestPickOne) | ?3=yes | Name=Chest | ?6=1 | GenericItemContainerLayout=Stash
+Chest (RewardChestPickTwo) | ?3=yes | Name=Chest | ?6=2 | GenericItemContainerLayout=Stash
+Corpse (ConquerorsCaravanBoss) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+Corpse (ConquerorsHamletRare) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+Corpse (ConquerorsCarverPriest) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+Corpse (ConquerorsViper) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+Corpse (ConquerorsNecromancer) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+Corpse (ConquerorsUtula) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+Corpse (ConquerorsRareArcher) | Name=Corpse | GenericItemContainerLayout=Paperdoll
+War Provisions (ConquerorsRewardChestPickTwoRares) | Name=War Provisions | ?6=1 | GenericItemContainerLayout=ConquerorsRewardChest
+War Provisions (ConquerorsRewardChestPickOneRing) | Name=War Provisions | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Provisions (ConquerorsRewardChestPickTwoArmours) | Name=War Provisions | ?6=2 | GenericItemContainerLayout=ConquerorsRewardChest
+War Provisions (ConquerorsRewardChestPickOneRareWeapon) | Name=War Provisions | ?6=1 | GenericItemContainerLayout=ConquerorsRewardChest
+War Provisions (ConquerorsRewardChestPickOneLesserRune) | QuestFlag1=Conquerors_G1Q2_OppressedVillageSpecificReward2 | Name=War Provisions | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickOneMagicCurrency) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickTwoMagicCurrency) | Name=War Spoils | ?6=2 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickThreeMagicCurrency) | Name=War Spoils | ?6=3 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickOneRareCurrency) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickTwoRareCurrency) | Name=War Spoils | ?6=2 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickThreeRareCurrency) | Name=War Spoils | ?6=3 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrencyTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrencyTake2) | Name=War Spoils | ?6=2 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrencyTake3) | Name=War Spoils | ?6=3 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestGreaterRunesTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareWaystonesTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestMagicTabletsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestUniqueArmoursTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsRewardChest
+War Spoils (ConquerorsEndgameRewardChestUniqueWeaponsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsRewardChest
+War Spoils (ConquerorsEndgameRewardChestUniqueJewelleryTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrency3Take1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrency3Take2) | Name=War Spoils | ?6=2 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrency3Take3) | Name=War Spoils | ?6=3 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrency5Take1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrency5Take2) | Name=War Spoils | ?6=2 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCurrency5Take3) | Name=War Spoils | ?6=3 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestGreaterOrbsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestPerfectOrbsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareCorruptedWaystoneTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestRareTabletsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestUniqueTabletsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestSkillReservationJewellersTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestLineageSupportsTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsEndgameRewardChestMythicRunesTake1) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+Lumerius's Loot (LumeriusLoot) | QuestFlag1=LumeriusLootSeen | ?3=yes | Name=Lumerius's Loot | GenericItemContainerLayout=ConquerorsRewardChest
+The Beast's Loot (BeastLoot) | QuestFlag1=BeastLootSeen | ?3=yes | Name=The Beast's Loot | GenericItemContainerLayout=ConquerorsRewardChest
+War Spoils (ConquerorsRewardChestPickOneGreaterEssence) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories
+War Spoils (ConquerorsRewardChestPickOneArtificersVsJewellers) | Name=War Spoils | ?6=1 | GenericItemContainerLayout=ConquerorsChestAccessories

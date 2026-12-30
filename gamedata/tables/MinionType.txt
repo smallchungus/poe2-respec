@@ -1,0 +1,122 @@
+SpectreMinion | ActiveCountStat=number_of_active_spectres | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DominatedSpectre | LimitStat=number_of_dominated_spectres_allowed | ActiveCountStat=number_of_active_dominated_spectres | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DominatedNormalMinion | LimitStat=max_number_of_dominated_normal_monsters | ActiveCountStat=number_of_dominated_normal_monsters | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DominatedMagicMinion | LimitStat=max_number_of_dominated_magic_monsters | ActiveCountStat=number_of_dominated_magic_monsters | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DominatedRareMinion | LimitStat=max_number_of_dominated_rare_monsters | ActiveCountStat=number_of_dominated_rare_monsters | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+VaalDominatedMinion | LimitStat=max_number_of_vaal_dominated_monsters | ActiveCountStat=number_of_dominated_vaal_monsters | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+TotemMinion | LimitStat=number_of_totems_allowed | ActiveCountStat=number_of_active_totems | ?4=yes | ?8=yes | ?9=yes | ?15=yes | ?23=minion_duration
+ZombieMinion | LimitStat=number_of_zombies_allowed | ActiveCountStat=number_of_active_zombies | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+HuskMinion | LimitStat=number_of_husks_allowed | ActiveCountStat=number_of_active_husks | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+SkeletonMinion | ActiveCountStat=number_of_active_skeletons | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+VaalSkeletonMinion | LimitStat=number_of_skeletons_allowed | ActiveCountStat=number_of_active_skeletons | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+SupportGhostMinion | LimitStat=number_of_support_ghosts_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+IncaMinion | LimitStat=virtual_number_of_inca_minions_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+InsectMinion | LimitStat=virtual_number_of_insects_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+WaterElementalMinion | LimitStat=number_of_water_elementals_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+GenericUnlimitedMinion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+AxisSoldierMinion | ?3=yes | ?4=yes | ?6=yes | ?14=yes | ?15=yes | ?23=minion_duration
+AnimatedArmourMinion | ActiveCountStat=number_of_active_animated_armour | ?3=yes | ?4=yes | ?5=1 | ?7=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+AnimatedWeaponMinion | LimitStat=number_of_animated_weapons_allowed | ActiveCountStat=number_of_active_animated_weapons | ?3=yes | ?4=yes | ?7=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+RagingSpiritMinion | LimitStat=number_of_raging_spirits_allowed | ActiveCountStat=number_of_active_raging_spirits | ?3=yes | ?4=yes | ?8=yes | ?15=yes | ?20=yes | ?23=minion_duration
+AncestralRagingSpiritMinion | LimitStat=number_of_ancestral_raging_spirits_allowed | ActiveCountStat=number_of_active_ancestral_raging_spirits | ?4=yes | ?8=yes | ?15=yes | ?20=yes | ?23=skill_effect_duration
+SpiritOfSoleraiMinion | LimitStat=number_of_spirits_of_solerai_allowed | ActiveCountStat=number_of_active_spirits_of_solerai | ?4=yes | ?8=yes | ?15=yes | ?20=yes | Invulnerable=yes | ?23=skill_effect_duration
+DoubleMinion | LimitStat=maximum_number_of_summoned_doubles | ?4=yes | ?8=yes | ?9=yes | ?14=yes | ?15=yes | ?23=minion_duration
+GenericUnlimitedMinionWithDrops | ?3=yes | ?4=yes | ?6=yes | ?14=yes | ?15=yes | ?23=minion_duration
+TaniwhaTailMinion | LimitStat=virtual_number_of_taniwha_tails_allowed | ?3=yes | ?4=yes | ?8=yes | ?15=yes | ?23=minion_duration
+GolemMinion | LimitStat=number_of_golems_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+MissionFollower | ?6=yes | ?7=yes | ?14=yes | ?15=yes | ?23=minion_duration
+ManifestedUniqueWeaponMinion | ActiveCountStat=number_of_active_manifested_unique_weapons | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+RangedAnimatedWeaponMinion | LimitStat=virtual_number_of_ranged_animated_weapons_allowed | ?3=yes | ?4=yes | ?7=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+WolfMinion | LimitStat=virtual_number_of_wolves_allowed | ActiveCountStat=number_of_active_wolves | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+GenericUnlimitedNonMinion | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+EssenceSpiritMinion | LimitStat=number_of_essence_spirits_allowed | ActiveCountStat=number_of_active_essence_spirits | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+SpiderMinion | LimitStat=number_of_spider_minions_allowed | ActiveCountStat=number_of_active_spider_minions | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+BeastMinion | LimitStat=number_of_beast_minions_allowed | ActiveCountStat=number_of_active_beast_minions | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+GenericLimitedMinion | LimitStat=number_of_generic_limited_minions_allowed | ActiveCountStat=number_of_active_generic_limited_minions | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+Harbinger | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+MirageArcher | LimitStat=number_of_mirage_archers_allowed | ?8=yes | ?10=yes | ?11=yes | ?14=yes | ?15=yes | ?23=minion_duration
+Effigy | LimitStat=base_number_of_effigies_allowed | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+Clone | LimitStat=base_number_of_clones_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+HeraldScorpion | LimitStat=number_of_herald_scorpions_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+HeraldChampion | LimitStat=number_of_champions_of_light_allowed | ActiveCountStat=number_of_active_herald_of_light_minions | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+Relic | LimitStat=number_of_relics_allowed | ActiveCountStat=number_of_active_relics | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+ReplicateMinion | LimitStat=base_number_of_replicate_minions_allowed | ActiveCountStat=number_of_active_replicate_minions | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+BurrowingViperMinion | ?4=yes | ?6=yes | ?8=yes | ?9=yes | ?14=yes | ?15=yes | ?23=minion_duration
+MirageWarrior | LimitStat=maximum_number_of_mirage_warriors | ActiveCountStat=number_of_active_mirage_warriors | ?4=yes | ?8=yes | ?9=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DoubleCryWarrior | LimitStat=maximum_number_of_spiritual_cry_warriors | ActiveCountStat=number_of_active_spiritual_cry_warriors | ?4=yes | ?8=yes | ?9=yes | ?15=yes | ?23=minion_duration
+GenericLimitedTo3Minion | ?3=yes | ?4=yes | ?5=3 | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+MirageChieftain | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+GenericLimitedMinionWithDrops | LimitStat=number_of_generic_limited_minions_allowed | ?3=yes | ?4=yes | ?14=yes | ?15=yes | ?23=minion_duration
+TauntingContraption | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+AbsolutionSentinel | LimitStat=max_number_of_absolution_sentinels | ActiveCountStat=number_of_active_absolution_sentinels | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+VaalAbsolutionSentinel | LimitStat=max_number_of_vaal_absolution_sentinels | ActiveCountStat=number_of_active_vaal_absolution_sentinels | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+Reaper | LimitStat=number_of_reapers_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+ArbalistMinion | LimitStat=number_of_arbalists | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+Triggerbots | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+VaalAnimatedWeaponMinion | LimitStat=number_of_animated_weapons_allowed | ActiveCountStat=number_of_active_vaal_animated_weapons | ?3=yes | ?4=yes | ?7=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+VaalRangedAnimatedWeaponMinion | LimitStat=virtual_number_of_ranged_animated_weapons_allowed | ActiveCountStat=number_of_active_vaal_ranged_animated_weapons | ?3=yes | ?4=yes | ?7=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+VaalIceShotMirage | LimitStat=maximum_number_of_vaal_ice_shot_mirages | ?4=yes | ?8=yes | ?9=yes | ?15=yes | ?23=minion_duration
+MetaDemonCaster | ?3=yes | ?4=yes | ?6=yes | ?7=yes | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?22=used_by_demon_magus | ?23=minion_duration
+InfernalFamiliar | LimitStat=number_of_infernal_familiars_allowed | ActiveCountStat=number_of_active_infernal_familiars | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?23=minion_duration
+DjinnWater | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+DjinnFire | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+DjinnSand | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+CorpseBeetle | LimitStat=maximum_corpse_beetles_allowed | ActiveCountStat=number_of_active_corpse_beetles | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?23=minion_duration
+BeetleSwarmBeetle | LimitStat=maximum_beetle_swarm_beetles_allowed | ActiveCountStat=number_of_active_beetle_swarm_beetles | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?23=minion_duration
+IzaroSpiritMinion | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+WolfCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?18=yes | ?23=minion_duration
+LingeringIllusion | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+DominatedAuraNormalMinion | ?6=yes | ?8=yes | ?12=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DominatedAuraMagicMinion | ?6=yes | ?8=yes | ?12=yes | ?14=yes | ?15=yes | ?23=minion_duration
+DominatedAuraRareMinion | LimitStat=max_number_of_dominating_aura_rare_monsters | ActiveCountStat=number_of_dominating_aura_rare_monsters | ?8=yes | ?12=yes | ?14=yes | ?15=yes | ?23=minion_duration
+MercenaryCompanion | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?22=used_by_squire | ?23=minion_duration
+SkeletalConstruct | LimitStat=number_of_skeletal_constructs_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+RhoaMount | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?23=minion_duration
+BoneOfferingSpike | LimitStat=number_of_bone_offerings_allowed | ActiveCountStat=number_of_active_bone_offerings | ?3=yes | ?4=yes | ?8=yes | ?16=yes | ?23=minion_duration
+PainOfferingSpike | LimitStat=number_of_pain_offerings_allowed | ActiveCountStat=number_of_active_pain_offerings | ?3=yes | ?4=yes | ?8=yes | ?16=yes | ?23=minion_duration
+SoulOfferingSpike | LimitStat=number_of_soul_offerings_allowed | ActiveCountStat=number_of_active_soul_offerings | ?3=yes | ?4=yes | ?8=yes | ?16=yes | ?23=minion_duration
+DarkOfferingSpike | LimitStat=number_of_dark_offerings_allowed | ActiveCountStat=number_of_active_dark_offerings | ?3=yes | ?4=yes | ?8=yes | ?16=yes | ?23=minion_duration
+GraveOfferingSpike | LimitStat=number_of_grave_offerings_allowed | ActiveCountStat=number_of_active_grave_offerings | ?3=yes | ?4=yes | ?8=yes | ?16=yes | ?23=minion_duration
+PowerOfferingSpike | LimitStat=number_of_power_offerings_allowed | ActiveCountStat=number_of_active_power_offerings | ?3=yes | ?4=yes | ?8=yes | ?16=yes | ?23=minion_duration
+Hydra | ?4=yes | ?5=1 | ?8=yes | ?9=yes | ?10=yes | ?11=yes | ?14=yes | ?15=yes | ?23=minion_duration
+TotemDefender | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?17=yes | ?23=minion_duration
+BeastCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?19=2 | ?23=minion_duration
+ArtilleryDaemon | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?10=yes | ?11=yes | ?13=yes | ?14=yes | ?15=yes | Invulnerable=yes | ?23=minion_duration
+CompanionAnimatedWeapon | ?3=yes | ?4=yes | ?5=1 | ?7=yes | ?8=yes | ?10=yes | ?11=yes | ?14=yes | ?15=yes | ?17=yes | ?18=yes | ?23=minion_duration
+CompanionBear | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?18=yes | ?23=minion_duration
+FutureSelfIllusion | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+MirageIllusion | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+RavenousSwarm | LimitStat=virtual_ravenous_swarm_maximum_swarm_count | ?3=yes | ?4=yes | ?8=yes | ?10=yes | ?11=yes | ?15=yes | ?20=yes | Invulnerable=yes | ?23=minion_duration
+LivingLightning | LimitStat=number_of_living_lightning_allowed | ?4=yes | ?8=yes | ?14=yes | ?23=skill_effect_duration
+LightlessStalker | ?3=yes | ?4=yes | ?5=1 | ?6=yes | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+PhantasmalEye | LimitStat=maximum_phantasmal_eye_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+HatchingElemental | LimitStat=virtual_maximum_hatching_elementals_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?23=minion_duration
+VoidIllusion | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+UndeadCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?19=2 | ?23=minion_duration
+LichApparition | ?6=yes | ?8=yes | ?15=yes | ?17=yes | ?23=minion_duration
+TotemMinionSupportedByGreatwood | LimitStat=number_of_totems_allowed | ActiveCountStat=number_of_active_totems | ?4=yes | ?8=yes | ?9=yes | ?15=yes | ?23=minion_duration
+FeralInvocationClone | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+HyenaCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?18=yes | ?23=minion_duration
+TangmazuDaemon | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?11=yes | ?13=yes | ?14=yes | ?15=yes | Invulnerable=yes | ?23=minion_duration
+PackleaderCompanion | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?18=yes | ?23=minion_duration
+SpiritVesselCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?11=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?22=used_by_spirit_vessel | ?23=minion_duration
+AzmeriSwarmMinion | LimitStat=virtual_max_azmerian_swarms | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+MantraIllusion | ?6=yes | ?8=yes | ?10=yes | ?11=yes | ?15=yes | Invulnerable=yes | ?23=minion_duration
+FalseLife | ?6=yes | ?8=yes | ?10=yes | ?11=yes | ?15=yes | Invulnerable=yes | ?23=minion_duration
+MistRaven | ?3=yes | ?4=yes | ?5=1 | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?18=yes | Invulnerable=yes | ?23=minion_duration
+DoedresExplodingToad | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+MurkmawSpirit | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+VerisiumOctopusMinion | LimitStat=number_of_verisium_octopus_allowed | ?3=yes | ?4=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+FracturedSelf | ActiveCountStat=number_of_active_mimics | ?6=yes | ?8=yes | ?10=yes | ?11=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+VerisiumRunes | LimitStat=number_of_verisium_runes_allowed | ?3=yes | ?4=yes | ?8=yes | ?23=minion_duration
+WardboundMinion | LimitStat=number_of_wardbound_minions_allowed | ?3=yes | ?4=yes | ?8=yes | ?17=yes | ?23=minion_duration
+SandstormWaltzSandClone | ?6=yes | ?8=yes | ?10=yes | ?11=yes | ?15=yes | Invulnerable=yes | ?23=minion_duration
+ChayulaCloneCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?11=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?22=used_by_chayula_clone | ?23=minion_duration
+BloatflyMinion | ?6=yes | ?8=yes | ?15=yes | ?23=minion_duration
+AncestralWarriorMinion | ActiveCountStat=number_of_active_ancestral_warriors | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?23=minion_duration
+WerewolfCompanion | ?3=yes | ?4=yes | ?6=yes | ?8=yes | ?14=yes | ?15=yes | ?17=yes | ?18=yes | ?23=minion_duration
+SandMimic | ActiveCountStat=number_of_active_sand_mimics | ?6=yes | ?8=yes | ?10=yes | ?11=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+SentinelMinion | ?4=yes | ?5=1 | ?8=yes | ?10=yes | ?11=yes | ?14=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration
+DemonShade | ?6=yes | ?8=yes | ?9=yes | ?14=yes | ?15=yes | Invulnerable=yes | ?23=minion_duration
+DeadRinger | ?3=yes | ?4=yes | ?6=yes | ?7=yes | ?8=yes | ?13=yes | ?14=yes | ?15=yes | ?18=yes | ?23=minion_duration
+ReflectionProxy | ?5=1 | ?8=yes | ?9=yes | ?14=yes | ?15=yes | ?17=yes | Invulnerable=yes | ?23=minion_duration

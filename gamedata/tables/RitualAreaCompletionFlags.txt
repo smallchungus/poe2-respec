@@ -1,0 +1,27 @@
+The Red Vale (G1_5) | WorldArea=The Red Vale (G1_5) | QuestFlag=ForbiddenRitesAreaCompleteG1_5
+Hunting Grounds (G1_11) | WorldArea=Hunting Grounds (G1_11) | QuestFlag=ForbiddenRitesAreaCompleteG1_11
+Ogham Farmlands (G1_13_1) | WorldArea=Ogham Farmlands (G1_13_1) | QuestFlag=ForbiddenRitesAreaCompleteG1_13_1
+The Manor Ramparts (G1_14) | WorldArea=The Manor Ramparts (G1_14) | QuestFlag=ForbiddenRitesAreaCompleteG1_14
+Ogham Manor (G1_15) | WorldArea=Ogham Manor (G1_15) | QuestFlag=ForbiddenRitesAreaCompleteG1_15
+Keth (G2_4_1) | WorldArea=Keth (G2_4_1) | QuestFlag=ForbiddenRitesAreaCompleteG2_4_1
+The Lost City (G2_4_2) | WorldArea=The Lost City (G2_4_2) | QuestFlag=ForbiddenRitesAreaCompleteG2_4_2
+Mastodon Badlands (G2_5_1) | WorldArea=Mastodon Badlands (G2_5_1) | QuestFlag=ForbiddenRitesAreaCompleteG2_5_1
+Valley of the Titans (G2_6) | WorldArea=Valley of the Titans (G2_6) | QuestFlag=ForbiddenRitesAreaCompleteG2_6
+Deshar (G2_8) | WorldArea=Deshar (G2_8) | QuestFlag=ForbiddenRitesAreaCompleteG2_8
+The Spires of Deshar (G2_9_2) | WorldArea=The Spires of Deshar (G2_9_2) | QuestFlag=ForbiddenRitesAreaCompleteG2_9_2
+Mawdun Quarry (G2_10_1) | WorldArea=Mawdun Quarry (G2_10_1) | QuestFlag=ForbiddenRitesAreaCompleteG2_10_1
+Infested Barrens (G3_2_1) | WorldArea=Infested Barrens (G3_2_1) | QuestFlag=ForbiddenRitesAreaCompleteG3_2_1
+The Matlan Waterways (G3_2_2) | WorldArea=The Matlan Waterways (G3_2_2) | QuestFlag=ForbiddenRitesAreaCompleteG3_2_2
+The Venom Crypts (G3_4) | WorldArea=The Venom Crypts (G3_4) | QuestFlag=ForbiddenRitesAreaCompleteG3_4
+The Drowned City (G3_8) | WorldArea=The Drowned City (G3_8) | QuestFlag=ForbiddenRitesAreaCompleteG3_8
+The Molten Vault (G3_9) | WorldArea=The Molten Vault (G3_9) | QuestFlag=ForbiddenRitesAreaCompleteG3_9
+Utzaal (G3_14) | WorldArea=Utzaal (G3_14) | QuestFlag=ForbiddenRitesAreaCompleteG3_14
+Aggorat (G3_16) | WorldArea=Aggorat (G3_16) | QuestFlag=ForbiddenRitesAreaCompleteG3_16
+The Black Chambers (G3_17) | WorldArea=The Black Chambers (G3_17) | QuestFlag=ForbiddenRitesAreaCompleteG3_17
+Kedge Bay (G4_2_1) | WorldArea=Kedge Bay (G4_2_1) | QuestFlag=ForbiddenRitesAreaCompleteG4_2_1
+Eye of Hinekora (G4_4_1) | WorldArea=Eye of Hinekora (G4_4_1) | QuestFlag=ForbiddenRitesAreaCompleteG4_4_1
+Abandoned Prison (G4_5_1) | WorldArea=Abandoned Prison (G4_5_1) | QuestFlag=ForbiddenRitesAreaCompleteG4_5_1
+Arastas (G4_8b) | WorldArea=Arastas (G4_8b) | QuestFlag=ForbiddenRitesAreaCompleteG4_8b
+The Excavation (G4_10) | WorldArea=The Excavation (G4_10) | QuestFlag=ForbiddenRitesAreaCompleteG4_10
+Ngakanu (G4_11_1b) | WorldArea=Ngakanu (G4_11_1b) | QuestFlag=ForbiddenRitesAreaCompleteG4_11_1b
+Heart of the Tribe (G4_11_2) | WorldArea=Heart of the Tribe (G4_11_2) | QuestFlag=ForbiddenRitesAreaCompleteG4_11_2

@@ -1,0 +1,94 @@
+Essence Trove (EssenceOverrun) | MapContent=Essence Trove (EssenceOverrun) | Weighting=1000
+Monstrous Treasure (StrongboxMonsterousTreasure) | MapContent=Monstrous Treasure (StrongboxMonsterousTreasure) | Weighting=1000
+Spirit Guide (AzmeriSpiritGuide) | MapContent=Spirit Guide (AzmeriSpiritGuide) | Weighting=1000
+Arcane Hordes (MagicMonsters) | MapContent=Arcane Hordes (MagicMonsters) | Weighting=1000
+Hunting Grounds (RogueExileHuntingGrounds) | MapContent=Hunting Grounds (RogueExileHuntingGrounds) | Weighting=1000
+Nature Shrines (ShrinesReleaseSpirits) | MapContent=Nature Shrines (ShrinesReleaseSpirits) | Weighting=1000
+Crystalised Twinning (EssenceTwinned) | MapContent=Crystalised Twinning (EssenceTwinned) | Weighting=1000
+Indomitable Essence (EssenceTransfer) | MapContent=Indomitable Essence (EssenceTransfer) | Weighting=1000
+Azmeri Energisation (AzmeriSpiritHighPower) | MapContent=Azmeri Energisation (AzmeriSpiritHighPower) | Weighting=1000
+Spirit Migration (AzmeriMovingMaps) | MapContent=Spirit Migration (AzmeriMovingMaps) | Weighting=1000
+Ancient Trove (StrongboxUnique) | MapContent=Ancient Trove (StrongboxUnique) | Weighting=1000
+Twice-Locked Boxes (StrongboxOpenTwiceChance) | MapContent=Twice-Locked Boxes (StrongboxOpenTwiceChance) | Weighting=1000
+Power of Faith (ShrineEffect) | MapContent=Power of Faith (ShrineEffect) | Weighting=1000
+Large Congregation (ShrinePackSize) | MapContent=Large Congregation (ShrinePackSize) | Weighting=1000
+Zealous Reverence (ShrineElementalBonus) | MapContent=Zealous Reverence (ShrineElementalBonus) | Weighting=1000
+Persistent Devotion (ShrineExiry) | MapContent=Persistent Devotion (ShrineExiry) | Weighting=1000
+Rites of the Rogues (ShrineRogueExile) | MapContent=Rites of the Rogues (ShrineRogueExile) | Weighting=1000
+Surprising Alliances (RogueExileTwin) | MapContent=Surprising Alliances (RogueExileTwin) | Weighting=1000
+Azmeri Bloodline (RogueExilePossesOnSpiritDeath) | MapContent=Azmeri Bloodline (RogueExilePossesOnSpiritDeath) | Weighting=1000
+Twinned Terrors (StoneCircleDoubleBoss) | MapContent=Twinned Terrors (StoneCircleDoubleBoss) | Weighting=1000
+Scattered Stones (StoneCircleExtras) | MapContent=Scattered Stones (StoneCircleExtras) | Weighting=1000
+Chaotic Cacophony (OneOfAll) | MapContent=Chaotic Cacophony (OneOfAll) | Weighting=1000
+Affluent Armies (ItemRarity) | MapContent=Affluent Armies (ItemRarity) | Weighting=1000
+Behemoth's Bounty (BossUniqueItem) | MapContent=Behemoth's Bounty (BossUniqueItem) | Weighting=1000
+Trialmaster's Trainee (BossUltimarumKey) | MapContent=Trialmaster's Trainee (BossUltimarumKey) | Weighting=0
+Sekhema's Student (BossSanctumKey) | MapContent=Sekhema's Student (BossSanctumKey) | Weighting=0
+Azmeri Champion (AzmeriSpiritBossPossessed) | MapContent=Azmeri Champion (AzmeriSpiritBossPossessed) | Weighting=1000
+Gigantic Uprising (GiantMonsters) | MapContent=Gigantic Uprising (GiantMonsters) | Weighting=1000
+Glimmering Mutation (RareCurrencyOnly) | MapContent=Glimmering Mutation (RareCurrencyOnly) | Weighting=1000
+Stolen Power (StoneCircleBossEmpoweredPerEnemySlain) | MapContent=Stolen Power (StoneCircleBossEmpoweredPerEnemySlain) | Weighting=1000
+Headhunters (Headhunter) | MapContent=Headhunters (Headhunter) | Weighting=1000
+Swarming Spirits (AzmeriSpiritSwarm) | MapContent=Swarming Spirits (AzmeriSpiritSwarm) | Weighting=1000
+Power Struggle (MapBossesInArea) | MapContent=Power Struggle (MapBossesInArea) | Weighting=1000
+Corrupted Mirage (CorruptionRandomArea) | MapContent=Corrupted Mirage (CorruptionRandomArea) | Weighting=1000
+Energized Ley Lines (TabletDoubleEffect) | MapContent=Energized Ley Lines (TabletDoubleEffect) | Weighting=1000
+Exceptional Find (ExceptionalItemChance) | MapContent=Exceptional Find (ExceptionalItemChance) | Weighting=1000
+Water Influence (WaterBiome) | MapContent=Water Influence (WaterBiome) | MapBiome=Mountain + Grass + Forest + Swamp + Desert | Weighting=200 + 200 + 200 + 200 + 200
+Mountain Influence (MountainBiome) | MapContent=Mountain Influence (MountainBiome) | MapBiome=Water + Grass + Forest + Swamp + Desert | Weighting=200 + 200 + 200 + 200 + 200
+Grass Influence (GrassBiome) | MapContent=Grass Influence (GrassBiome) | MapBiome=Water + Mountain + Forest + Swamp + Desert | Weighting=200 + 200 + 200 + 200 + 200
+Forest Influence (ForestBiome) | MapContent=Forest Influence (ForestBiome) | MapBiome=Water + Mountain + Grass + Swamp + Desert | Weighting=200 + 200 + 200 + 200 + 200
+Swamp Influence (SwampBiome) | MapContent=Swamp Influence (SwampBiome) | MapBiome=Water + Mountain + Grass + Forest + Desert | Weighting=200 + 200 + 200 + 200 + 200
+Desert Influence (DesertBiome) | MapContent=Desert Influence (DesertBiome) | MapBiome=Water + Mountain + Grass + Forest + Swamp | Weighting=200 + 200 + 200 + 200 + 200
+Mirage of Riches (AllDropsNotEquipment) | MapContent=Mirage of Riches (AllDropsNotEquipment) | ?1=1 | Weighting=1000
+Wisdom's Teachings (ExperienceGain) | MapContent=Wisdom's Teachings (ExperienceGain) | ?1=1 | Weighting=1000
+Tight Pockets (AllDropsNotGold) | MapContent=Tight Pockets (AllDropsNotGold) | ?1=1 | Weighting=1000
+Fragment of Immortality (LivesAndEffectiveness) | MapContent=Fragment of Immortality (LivesAndEffectiveness) | ?1=1 | Weighting=1000
+Prosperous Populous (ItemRarityGreater) | MapContent=Prosperous Populous (ItemRarityGreater) | ?1=1 | Weighting=1000
+Echoes of Power (DuplicatedRares) | MapContent=Echoes of Power (DuplicatedRares) | ?1=1 | Weighting=1000
+Energized Ley Lines (TabletDoubleEffect) | MapContent=Energized Ley Lines (TabletDoubleEffect) | ?1=2 | Weighting=10
+Karui Militia (ConquerorsAdditionalPacksKarui) | MapContent=Karui Militia (ConquerorsAdditionalPacksKarui) | ?1=6 | MapBiome=Grass (KaruiCastle) | Weighting=0
+Ezomyte Militia (ConquerorsAdditionalPacksEzomyte) | MapContent=Ezomyte Militia (ConquerorsAdditionalPacksEzomyte) | ?1=6 | MapBiome=Forest (EzomyteCastle) | Weighting=0
+Maraketh Militia (ConquerorsAdditionalPacksMaraketh) | MapContent=Maraketh Militia (ConquerorsAdditionalPacksMaraketh) | ?1=6 | MapBiome=Desert (MarakethCastle) | Weighting=0
+Karui Scouts (ConquerorsAdditionalPacksKaruiInvaders) | MapContent=Karui Scouts (ConquerorsAdditionalPacksKaruiInvaders) | ?1=6 | MapBiome=Forest (EzomyteCastle) + Desert (MarakethCastle) | Weighting=0
+Ezomyte Scouts (ConquerorsAdditionalPacksEzomyteInvaders) | MapContent=Ezomyte Scouts (ConquerorsAdditionalPacksEzomyteInvaders) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) | Weighting=0
+Maraketh Scouts (ConquerorsAdditionalPacksMarakethInvaders) | MapContent=Maraketh Scouts (ConquerorsAdditionalPacksMarakethInvaders) | ?1=6 | MapBiome=Grass (KaruiCastle) + Forest (EzomyteCastle) | Weighting=0
+Karui Uprising (ConquerorsAdditionalPacksKaruiBoss) | MapContent=Karui Uprising (ConquerorsAdditionalPacksKaruiBoss) | ?1=6 | MapBiome=Grass (KaruiCastle) | Weighting=0
+Ezomyte Uprising (ConquerorsAdditionalPacksEzomyteBoss) | MapContent=Ezomyte Uprising (ConquerorsAdditionalPacksEzomyteBoss) | ?1=6 | MapBiome=Forest (EzomyteCastle) | Weighting=0
+Maraketh Uprising (ConquerorsAdditionalPacksMarakethBoss) | MapContent=Maraketh Uprising (ConquerorsAdditionalPacksMarakethBoss) | ?1=6 | MapBiome=Desert (MarakethCastle) | Weighting=0
+Karui Invasion (ConquerorsAdditionalPacksKaruiBossInvaders) | MapContent=Karui Invasion (ConquerorsAdditionalPacksKaruiBossInvaders) | ?1=6 | MapBiome=Forest (EzomyteCastle) + Desert (MarakethCastle) | Weighting=0
+Ezomyte Invasion (ConquerorsAdditionalPacksEzomyteBossInvaders) | MapContent=Ezomyte Invasion (ConquerorsAdditionalPacksEzomyteBossInvaders) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) | Weighting=0
+Maraketh Invasion (ConquerorsAdditionalPacksMarakethBossInvaders) | MapContent=Maraketh Invasion (ConquerorsAdditionalPacksMarakethBossInvaders) | ?1=6 | MapBiome=Grass (KaruiCastle) + Forest (EzomyteCastle) | Weighting=0
+Bloodbound Scouts (ConquerorsAdditionalPacksVampire) | MapContent=Bloodbound Scouts (ConquerorsAdditionalPacksVampire) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=0
+Bloodbound Invasion (ConquerorsAdditionalPacksVampireMore) | MapContent=Bloodbound Invasion (ConquerorsAdditionalPacksVampireMore) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=0
+Well Provisioned Army (ConquerorsGenericItemRarity) | MapContent=Well Provisioned Army (ConquerorsGenericItemRarity) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Envigorating Combat (ConquerorsGenericExperienceGain) | MapContent=Envigorating Combat (ConquerorsGenericExperienceGain) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Advanced Tutelage (ConquerorsGenericMapLevel) | MapContent=Advanced Tutelage (ConquerorsGenericMapLevel) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Expert Armies (ConquerorsGenericMonsterPotency) | MapContent=Expert Armies (ConquerorsGenericMonsterPotency) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Energized Military (ConquerorsGenericMagicMonsters) | MapContent=Energized Military (ConquerorsGenericMagicMonsters) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Battle Buddies (ConquerorsGenericDuplicatedRares) | MapContent=Battle Buddies (ConquerorsGenericDuplicatedRares) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Extra Technique (ConquerorsGenericAdditionalRareModifier) | MapContent=Extra Technique (ConquerorsGenericAdditionalRareModifier) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Fortified Field (ConquerorsGenericAdditionalMapModifiers) | MapContent=Fortified Field (ConquerorsGenericAdditionalMapModifiers) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=800
+Risen Sanguar (ConquerorsSpecialVampireBeyond) | MapContent=Risen Sanguar (ConquerorsSpecialVampireBeyond) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Bloodbound Rogues (ConquerorsSpecialVampireRogueExiles) | MapContent=Bloodbound Rogues (ConquerorsSpecialVampireRogueExiles) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Romira's Devoted (ConquerorsSpecialVampireShrines) | MapContent=Romira's Devoted (ConquerorsSpecialVampireShrines) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Bloodbound Feeder (ConquerorsSpecialVampireAzmeriSpirit) | MapContent=Bloodbound Feeder (ConquerorsSpecialVampireAzmeriSpirit) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Lattices of Blood (ConquerorsSpecialVampireEssence) | MapContent=Lattices of Blood (ConquerorsSpecialVampireEssence) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Blood Soaked Stones (ConquerorsSpecialVampireStoneCircle) | MapContent=Blood Soaked Stones (ConquerorsSpecialVampireStoneCircle) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Sanguine Stashes (ConquerorsSpecialVampireStrongbox) | MapContent=Sanguine Stashes (ConquerorsSpecialVampireStrongbox) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Sovereignty of the Bloodbound (ConquerorsSpecialVampireAllChance) | MapContent=Sovereignty of the Bloodbound (ConquerorsSpecialVampireAllChance) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=300
+Crimson Wildwood (ConquerorsSpecialVampireWildwood) | MapContent=Crimson Wildwood (ConquerorsSpecialVampireWildwood) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=150
+Domain of Brambles (ConquerorsAdditionalPacksCrowbell) | MapContent=Domain of Brambles (ConquerorsAdditionalPacksCrowbell) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of Vermin (ConquerorsAdditionalPacksMudburrowerhead) | MapContent=Domain of Vermin (ConquerorsAdditionalPacksMudburrowerhead) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of the Chimera (ConquerorsAdditionalPacksChimerawetlands) | MapContent=Domain of the Chimera (ConquerorsAdditionalPacksChimerawetlands) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of Hyenas (ConquerorsAdditionalPacksRathbreaker) | MapContent=Domain of Hyenas (ConquerorsAdditionalPacksRathbreaker) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of Great Apes (ConquerorsAdditionalPacksQuadrilla) | MapContent=Domain of Great Apes (ConquerorsAdditionalPacksQuadrilla) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of Plague (ConquerorsAdditionalPacksMutantbird2) | MapContent=Domain of Plague (ConquerorsAdditionalPacksMutantbird2) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of Arachnoids (ConquerorsAdditionalPacksShakari) | MapContent=Domain of Arachnoids (ConquerorsAdditionalPacksShakari) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Domain of Brine (ConquerorsAdditionalPacksGreatWhiteOne) | MapContent=Domain of Brine (ConquerorsAdditionalPacksGreatWhiteOne) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Found Strongboxes (ConquerorsAdditionalStrongbox) | MapContent=Found Strongboxes (ConquerorsAdditionalStrongbox) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Wild Azmeri Spirits (ConquerorsAdditionalAzmeriWisp) | MapContent=Wild Azmeri Spirits (ConquerorsAdditionalAzmeriWisp) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Scattered Essences (ConquerorsAdditionalEssence) | MapContent=Scattered Essences (ConquerorsAdditionalEssence) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Nature's Shrines (ConquerorsAdditionalShrines) | MapContent=Nature's Shrines (ConquerorsAdditionalShrines) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Scattering Stones (ConquerorsAdditionalSummoningCircles) | MapContent=Scattering Stones (ConquerorsAdditionalSummoningCircles) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000
+Poaching Rogues (ConquerorsAdditionalExiles) | MapContent=Poaching Rogues (ConquerorsAdditionalExiles) | ?1=6 | MapBiome=Grass (KaruiCastle) + Desert (MarakethCastle) + Forest (EzomyteCastle) | Weighting=1000

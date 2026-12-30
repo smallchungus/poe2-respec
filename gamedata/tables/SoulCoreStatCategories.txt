@@ -1,0 +1,37 @@
+All | Display=All Equipment | ItemClassFlag=8
+Martial Weapon | Display=Martial Weapon | ItemClassFlag=0
+Caster Weapon | TargetItemClasses=Wands (Wand) + Staves (Staff) + Sceptres (Sceptre) | Display=Caster Weapon | ItemClassFlag=8
+Wand or Staff | TargetItemClasses=Wands (Wand) + Staves (Staff) | Display=Wand or Staff | ItemClassFlag=8
+Armour | Display=Armour | ItemClassFlag=5
+Body Armour | TargetItemClasses=Body Armours (Body Armour) | ItemClassFlag=8
+Boots | TargetItemClasses=Boots | ItemClassFlag=8
+Bow | TargetItemClasses=Bows (Bow) | ItemClassFlag=8
+Focus | TargetItemClasses=Foci (Focus) | ItemClassFlag=8
+Gloves | TargetItemClasses=Gloves | ItemClassFlag=8
+Helmet | TargetItemClasses=Helmets (Helmet) | ItemClassFlag=8
+Sceptre | TargetItemClasses=Sceptres (Sceptre) | ItemClassFlag=8
+Shield | TargetItemClasses=Tower Shields (TowerShield) + Targes (Targe) + Crest Shields (CrestShield) + Bucklers (Buckler) | Display=Shields | ItemClassFlag=8
+Buckler | TargetItemClasses=Bucklers (Buckler) | ItemClassFlag=8
+Buckler or Targe | TargetItemClasses=Bucklers (Buckler) + Targes (Targe) | Display=Parrying Shields | ItemClassFlag=8
+Shield or Buckler | TargetItemClasses=Tower Shields (TowerShield) + Targes (Targe) + Crest Shields (CrestShield) + Bucklers (Buckler) | Display=Shields | ItemClassFlag=8
+Non-parrying Shields | TargetItemClasses=Tower Shields (TowerShield) + Crest Shields (CrestShield) | Display=Other Shields | ItemClassFlag=8
+Two Hand Mace | TargetItemClasses=Two Hand Maces (Two Hand Mace) | ItemClassFlag=8
+One Hand Mace | TargetItemClasses=One Hand Maces (One Hand Mace) | ItemClassFlag=8
+Crossbow | TargetItemClasses=Crossbows (Crossbow) | ItemClassFlag=8
+Spear | TargetItemClasses=Spears (Spear) | ItemClassFlag=8
+Quarterstaff | TargetItemClasses=Quarterstaves (Warstaff) | ItemClassFlag=8
+Wand | TargetItemClasses=Wands (Wand) | ItemClassFlag=8
+Staff | TargetItemClasses=Staves (Staff) | ItemClassFlag=8
+Talisman | TargetItemClasses=Talismans (Talisman) | ItemClassFlag=8
+Dagger | TargetItemClasses=Daggers (Dagger) | ItemClassFlag=8
+Sword | TargetItemClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) | Display=Sword | ItemClassFlag=8
+One Hand Sword | TargetItemClasses=One Hand Swords (One Hand Sword) | ItemClassFlag=8
+Two Hand Sword | TargetItemClasses=Two Hand Swords (Two Hand Sword) | ItemClassFlag=8
+Trap | TargetItemClasses=Traps (TrapTool) | ItemClassFlag=8
+Martial Or Caster Weapon | TargetItemClasses=Wands (Wand) + Staves (Staff) + Sceptres (Sceptre) | Display=Weapon | ItemClassFlag=0
+Martial Weapon Wand or Staff | TargetItemClasses=Wands (Wand) + Staves (Staff) | Display=Martial Weapon, Wand or Staff | ItemClassFlag=0
+Quarterstaff or Spear | TargetItemClasses=Quarterstaves (Warstaff) + Spears (Spear) | Display=Quarterstaff or Spear | ItemClassFlag=8
+Two Handed Weapon | TargetItemClasses=Quarterstaves (Warstaff) + Two Hand Maces (Two Hand Mace) + Talismans (Talisman) + Crossbows (Crossbow) + Bows (Bow) + Staves (Staff) | Display=Two Handed Weapon | ItemClassFlag=8
+Maces or Talisman | TargetItemClasses=One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Talismans (Talisman) | Display=One Hand Mace, Two Hand Mace or Talisman | ItemClassFlag=8
+Crossbow Bow or Spear | TargetItemClasses=Spears (Spear) + Crossbows (Crossbow) + Bows (Bow) | Display=Crossbow, Bow or Spear | ItemClassFlag=8
+One Hand Mace or Quarterstaff | TargetItemClasses=One Hand Maces (One Hand Mace) + Quarterstaves (Warstaff) | Display=One Hand Mace or Quarterstaff | ItemClassFlag=8

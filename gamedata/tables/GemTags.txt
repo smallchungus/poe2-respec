@@ -1,0 +1,69 @@
+Fire (fire) | Name=Fire | LocalLevelStat=fire_spell_skill_gem_level_+ | LocalQualityStat=fire_skill_gem_level_+ | GlobalSpellLevelStat=supported_fire_skill_gem_level_+
+Cold (cold) | Name=Cold | LocalLevelStat=cold_spell_skill_gem_level_+ | LocalQualityStat=cold_skill_gem_level_+ | GlobalSpellLevelStat=supported_cold_skill_gem_level_+
+Lightning (lightning) | Name=Lightning | LocalLevelStat=lightning_spell_skill_gem_level_+ | LocalQualityStat=lightning_skill_gem_level_+ | GlobalSpellLevelStat=supported_lightning_skill_gem_level_+
+Chaos (chaos) | Name=Chaos | LocalLevelStat=chaos_spell_skill_gem_level_+ | LocalQualityStat=chaos_skill_gem_level_+ | GlobalSpellLevelStat=supported_chaos_skill_gem_level_+
+Spell (spell) | Name=Spell | LocalQualityStat=spell_skill_gem_level_+
+Projectile (projectile) | Name=Projectile | LocalQualityStat=projectile_skill_gem_level_+
+Bow (bow) | Name=Bow | LocalQualityStat=bow_skill_gem_level_+
+Sword (sword) | Name=Sword | LocalQualityStat=sword_skill_gem_level_+
+Melee (melee) | Name=Melee | LocalQualityStat=melee_skill_gem_level_+
+Minion (minion) | Name=Minion | LocalQualityStat=minion_skill_gem_level_+ | GlobalSpellLevelStat=supported_minion_skill_gem_level_+
+strength | LocalQualityStat=strength_skill_gem_level_+
+dexterity | LocalQualityStat=dexterity_skill_gem_level_+
+intelligence | LocalQualityStat=intelligence_skill_gem_level_+
+Aura (aura) | Name=Aura | LocalQualityStat=aura_skill_gem_level_+ | GlobalSpellLevelStat=supported_aura_skill_gem_level_+
+Attack (attack) | Name=Attack | LocalQualityStat=attack_skill_gem_level_+
+AoE (area) | Name=AoE
+Duration (duration) | Name=Duration
+Support (support) | Name=Support
+Curse (curse) | Name=Curse | LocalQualityStat=curse_skill_gem_level_+ | GlobalSpellLevelStat=supported_curse_skill_gem_level_+
+Chaining (chaining) | Name=Chaining
+Totem (totem) | Name=Totem | LocalQualityStat=totem_skill_gem_level_+
+Trap (trap) | Name=Trap | LocalQualityStat=trap_skill_gem_level_+
+Cast (cast) | Name=Cast
+Vaal (vaal) | Name=Vaal | LocalQualityStat=vaal_skill_gem_level_+
+Trigger (trigger) | Name=Trigger
+Warcry (warcry) | Name=Warcry | LocalQualityStat=warcry_skill_gem_level_+
+Channelling (channelling) | Name=Channelling
+Herald (herald) | Name=Herald | LocalQualityStat=herald_skill_gem_level_+
+Physical (physical) | Name=Physical | LocalLevelStat=physical_spell_skill_gem_level_+ | LocalQualityStat=physical_skill_gem_level_+ | GlobalSpellLevelStat=supported_physical_skill_gem_level_+
+Travel (travel) | Name=Travel
+Strike (strike) | Name=Strike | LocalQualityStat=strike_skill_gem_level_+ | GlobalSpellLevelStat=supported_strike_skill_gem_level_+
+Nova (nova) | Name=Nova | LocalQualityStat=nova_skill_gem_level_+
+Banner (banner) | Name=Banner
+Slam (slam) | Name=Slam | LocalQualityStat=slam_skill_gem_level_+
+Mark (mark) | Name=Mark | LocalQualityStat=mark_skill_gem_level_+
+Orb (orb) | Name=Orb
+Exceptional (exceptional) | Name=Exceptional
+Link (link) | Name=Link | LocalQualityStat=link_skill_gem_level_+
+Meta (meta) | Name=Meta
+Crossbow (crossbow) | Name=Crossbow | LocalQualityStat=crossbow_skill_gem_level_+
+Shapeshift (shapeshift) | Name=Shapeshift
+Bear (bear) | Name=Bear
+Werewolf (wolf) | Name=Werewolf
+Wyvern (wyvern) | Name=Wyvern
+Detonator (detonator) | Name=Detonator
+Buff (buff) | Name=Buff
+Persistent (persistent) | Name=Persistent
+Ammunition (ammunition) | Name=Ammunition
+Sustained (sustained) | Name=Sustained
+Payoff (payoff) | Name=Payoff
+Grenade (grenade) | Name=Grenade | LocalQualityStat=grenade_skill_gem_level_+
+Command (command) | Name=Command
+Remnant (remnant) | Name=Remnant
+Staged (stages) | Name=Staged
+Conditional (conditional) | Name=Conditional
+Companion (companion) | Name=Companion
+Hazard (hazard) | Name=Hazard | LocalQualityStat=hazard_skill_gem_level_+
+Repeatable (repeatable) | Name=Repeatable
+Lineage (lineage) | Name=Lineage
+Merging (merging) | Name=Merging
+Invocation (invocation) | Name=Invocation
+Plant (plant) | Name=Plant | LocalQualityStat=plant_skill_gem_level_+
+Wind (wind) | Name=Wind | LocalQualityStat=wind_skill_gem_level_+
+Storm (storm) | Name=Storm | LocalQualityStat=storm_skill_gem_level_+
+Undead (undead) | Name=Undead
+Bone (bone) | Name=Bone
+Fragment (fragment) | Name=Fragment
+Pack (pack) | Name=Pack
+Blocking (active_blocking) | Name=Blocking

@@ -1,0 +1,11 @@
+RelicMinionSkillTrigger | StatsKeys=number_of_active_relics | ?2=yes
+HeraldOfLightChampion | StatsKeys=herald_of_light_summon_champion_on_unique_or_rare_enemy_hit_% | ?2=yes
+AzuriteDebuffOnHit | StatsKeys=apply_azurite_debuff_on_hit_ms | ?2=yes
+TaserDebuffOnHit | StatsKeys=apply_taser_debuff_action_speed_-%_on_hit | ?2=yes
+PreventVaalSoulsOnHit | StatsKeys=prevent_vaal_souls_on_hit | ?2=yes
+GainSoulGenerationOnHit | StatsKeys=gain_soul_regeneration_for_x_seconds_on_hit_every_500_ms | ?2=yes
+GrantVaalAttackSoulOnHit | StatsKeys=grant_vaal_attack_soul_on_hitting_rare_or_unique_with_non_vaal_skill_every_x_ms | ?2=yes
+EnduranceChargeOnHitVsBleedChance | StatsKeys=chance_to_gain_endurance_charge_on_hit_%_vs_bleeding_enemy | ?2=yes
+RandomChargeOnHitChance | StatsKeys=chance_to_gain_random_standard_charge_on_hit_% | ?2=yes
+NemesisVinesOnHit | StatsKeys=attach_vines_to_defender_on_hit_%_chance
+RavenousDebuffOnHit | StatsKeys=totems_apply_ravenous_on_hit_ms | ?2=yes

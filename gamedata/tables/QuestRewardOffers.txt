@@ -1,0 +1,141 @@
+TheMiller | QuestKey=Reaching Clearfell (TheMiller) | QuestFlag=MillerRewardTaken | ?3=5031
+MudBurrower | QuestKey=Treacherous Ground (MudBurrower) | QuestFlag=MudBurrowerQuestRewardTaken | ?3=5031 | ?14=100
+TreeOfSouls | QuestKey=Secrets in the Dark (TreeOfSouls) | ?3=5031 | ?6=yes
+UnaLute | QuestKey=The Lost Lute (UnaLute) | ?3=5031 | ?6=yes
+GraveyardFight | QuestKey=Sorrow Among Stones (GraveyardFight) | QuestFlag=GraveyardFightRewardTaken | ?3=5031
+TheOutcast | QuestKey=Ominous Altars (TheOutcast) | QuestFlag=OminousAltarsQuestRewardTaken | ?3=5031
+TheExecutioner | QuestKey=The Trail of Corruption (TheExecutioner) | QuestFlag=TheExecutionerRewardTaken | ?3=5031
+TheIronCount | QuestKey=The Mad Wolf of Ogham (TheIronCount) | QuestFlag=TheIronCountRewardTaken | ?3=5031
+FindTheSuicideNote | QuestKey=Tradition's Toll (FindTheSuicideNote) | ?3=5031 | ?6=yes
+AscentToPower | QuestKey=Ascent to Power (AscentToPower) | QuestFlag=SanctumFreeRelicTaken | ?3=5031
+AscentToPower2 | QuestKey=Ascent to Power (AscentToPower) | ?3=5031 | ?6=yes
+CaravanRescue | QuestKey=Earning Passage (CaravanRescue) | QuestFlag=MatriarchGatesRewardTaken | ?3=5031 | ?14=200
+OpenTheDesertGates | QuestKey=The Trail of Corruption (OpenTheDesertGates) | QuestFlag=OpenTheDesertGatesRewardTaken | ?3=5031
+PryTheFlameRuby | QuestKey=A Crown of Stone (PryTheFlameRuby) | QuestFlag=EyeOfTheTitanRewardTaken | ?3=5031 | ?14=400
+BurnTheWaterGoddess | QuestKey=The City of Seven Waters (BurnTheWaterGoddess) | QuestFlag=EssenceOfTheWaterGodRewardTaken | ?3=5031 | ?14=400
+StealTheMastodonTusks | QuestKey=A Theft of Ivory (StealTheMastodonTusks) | QuestFlag=MastodonTusksRewardTaken | ?3=5031 | ?14=400
+HornOfTheVastiri | QuestKey=The Trail of Corruption (OpenTheDesertGates) | ?3=5031 | ?6=yes
+Act4KillGoblinBeast | QuestKey=The Blind Beast (Act4KillGoblinBeast) | ?3=5031 | ?6=yes
+Act4ScourgeSkies | QuestKey=Shrike Island (Act4ScourgeSkies) | QuestFlag=G4_7-ScourgeSkiesTrophyQuestFinished | ?3=5031
+Act4KillSiren | QuestKey=Whakapanu Island (Act4KillSiren) | QuestFlag=Act4KillSirenRewardTaken | ?3=5031
+Act4KillPrisoner | QuestKey=Abandoned Prison (Act4KillPrisoner) | QuestFlag=Act4PrisonerRewardTaken | ?3=5031
+Act4RescueMedicineWoman | QuestKey=Tribal Medicine (Act4RescueMedicineWoman) | ?3=5031 | ?6=yes
+Act4DeliriumUnlock | QuestKey=Dark Mists (Act4DeliriumUnlock) | ?3=5031 | ?6=yes
+Act4DeliriumUnlockEmotions | QuestKey=Dark Mists (Act4DeliriumUnlockEmotions) | ?3=5031 | ?6=yes
+Act4DeliriumUnlockEmotions2 | QuestKey=Dark Mists (Act4DeliriumUnlockEmotions) | QuestFlag=Act4DeliriumUnlockRewardsTaken | ?3=5031 | ?14=7500
+JungleDepthsLandmark | QuestKey=JungleDepthsLandmark | QuestFlag=ServiWaterwaysRewardTaken | ?3=5031
+CleanseTheSnakePit | QuestKey=The Slithering Dead (CleanseTheSnakePit) | ?3=5031 | ?6=yes
+CleanseTheSnakePit2 | QuestKey=The Slithering Dead (CleanseTheSnakePit) | QuestFlag=CrazySnakeLadyArtificersOrbRewardTaken | ?3=5031
+RaidTheTreasureVault | QuestKey=Treasures of Utzaal (RaidTheTreasureVault) | QuestFlag=RaidTheTreasureVaultRewardTaken | ?3=5031 | ?14=1000
+RaidTheTreasureVault2 | QuestKey=Treasures of Utzaal (RaidTheTreasureVault) | QuestFlag=RaidTheTreasureVaultArtificersOrbRewardTaken | ?3=5031
+KillTheBogWitch | QuestKey=Tribal Vengeance (KillTheBogWitch) | QuestFlag=KillTheBogWitchRewardTaken | ?3=5031
+UltimatumQuestKey | QuestKey=The Trials of Chaos (Ultimatum) | ?3=5031 | ?6=yes
+SearchForTheVaalRepository | QuestKey=Legacy of the Vaal (SearchForTheVaalRepository) | ?3=224
+FindTheSpearPiecesBoatCharter | QuestKey=The Search (FindTheSpearPieces) | ?3=5031 | ?6=yes
+Act4GenericGemReward1 | QuestKey=The Blind Beast (Act4KillGoblinBeast) | QuestFlag=Act4GenericGemRewardTaken | ?3=5031
+Act4GenericGemReward2 | QuestKey=Shrike Island (Act4ScourgeSkies) | QuestFlag=Act4GenericGemRewardTaken | ?3=5031
+Act4GenericGemReward3 | QuestKey=Whakapanu Island (Act4KillSiren) | QuestFlag=Act4GenericGemRewardTaken | ?3=5031
+Act4GenericGemReward4 | QuestKey=Abandoned Prison (Act4KillPrisoner) | QuestFlag=Act4GenericGemRewardTaken | ?3=5031
+Act5EstatesRescueTibbsAndTullina | QuestKey=Pinned Down (Act5EstatesRescueTibbsAndTullina) | QuestFlag=Act5EstatesRescueTibbsAndTullinaRewardTaken | ?3=5031
+Act5IceCistern | QuestKey=Restoring the Supply (Act5WaterWheel) | ?3=5031 | ?6=yes
+Act5GladiatorArena | QuestKey=Dear Veronica (Act5TrarthanGladiator) | ?3=5031 | ?6=yes
+Act5BlightedCore | QuestKey=The Blighted (Act5BlightedGraveyard) | QuestFlag=Act5BlightedGraveyardRewardTaken | ?3=5031
+Act5DenOfPleasure | QuestKey=Pleasure and Pain (Act5DenOfPleasure) | QuestFlag=Act5DenOfPleasureRewardTaken | ?3=5031
+EndgameQuestlineTier1 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier2 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier3 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier4 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier5 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier6 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier7 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier8 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier9 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier10 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier11 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier12 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier13 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier14 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameQuestlineTier15 | QuestKey=Cataclysm's Wake (EndgameQuestline) | ?3=5031 | ?6=yes
+EndgameUniqueMaps1 | QuestKey=Endgame Unique Quest (EndgameUniqueMaps) | ?3=5031 | ?6=yes
+EndgameUniqueMaps2 | QuestKey=Endgame Unique Quest (EndgameUniqueMaps) | ?3=5031 | ?6=yes
+EndgameUniqueMaps3 | QuestKey=Endgame Unique Quest (EndgameUniqueMaps) | ?3=5031 | ?6=yes
+EndgameUniqueMaps4 | QuestKey=Endgame Unique Quest (EndgameUniqueMaps) | ?3=5031 | ?6=yes
+EndgameUniqueMaps5 | QuestKey=Endgame Unique Quest (EndgameUniqueMaps) | ?3=5031 | ?6=yes
+EndgameQuestInvestigateTower | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+EndgameLeagueDelirium1 | QuestKey=The Shadow Trickster (EndgameLeagueDelirium1) | ?3=4129
+EndgameLeagueDelirium2 | QuestKey=The Shadow Trickster (EndgameLeagueDelirium1) | ?3=5031 | ?6=yes
+EndgameLeagueRitual1 | QuestKey=Mysterious Altars (EndgameLeagueRitual1) | ?3=4136
+EndgameLeagueRitual2 | QuestKey=Mysterious Altars (EndgameLeagueRitual1) | ?3=5031 | ?6=yes
+EndgameLeagueExpedition1 | QuestKey=The Grand Quest (EndgameLeagueExpedition1) | ?3=4144
+EndgameLeagueExpedition2 | QuestKey=The Grand Quest (EndgameLeagueExpedition1) | ?3=5031 | ?6=yes
+EndgamePrecursorTower | QuestKey=Precursor Towers (EndgamePrecursorTower) | ?3=91
+EndgameBreachAtlasSkillBooks2 | QuestKey=Breach Atlas Skill Books (EndgameBreachAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameBreachAtlasSkillBooks3 | QuestKey=Breach Atlas Skill Books (EndgameBreachAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameBreachAtlasSkillBooks4 | QuestKey=Breach Atlas Skill Books (EndgameBreachAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameRitualAtlasSkillBooks2 | QuestKey=Ritual Atlas Skill Books (EndgameRitualAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameRitualAtlasSkillBooks3 | QuestKey=Ritual Atlas Skill Books (EndgameRitualAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameRitualAtlasSkillBooks4 | QuestKey=Ritual Atlas Skill Books (EndgameRitualAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameExpeditionAtlasSkillBooks2 | QuestKey=Expedition Atlas Skill Books (EndgameExpeditionAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameExpeditionAtlasSkillBooks3 | QuestKey=Expedition Atlas Skill Books (EndgameExpeditionAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameExpeditionAtlasSkillBooks4 | QuestKey=Expedition Atlas Skill Books (EndgameExpeditionAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameDeliriumAtlasSkillBooks2 | QuestKey=Delirium Atlas Skill Books (EndgameDeliriumAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameDeliriumAtlasSkillBooks3 | QuestKey=Delirium Atlas Skill Books (EndgameDeliriumAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameDeliriumAtlasSkillBooks4 | QuestKey=Delirium Atlas Skill Books (EndgameDeliriumAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameMapBossAtlasSkillBooks1 | QuestKey=Map Boss Atlas Skill Books (EndgameMapBossAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameMapBossAtlasSkillBooks2 | QuestKey=Map Boss Atlas Skill Books (EndgameMapBossAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameMapBossAtlasSkillBooks3 | QuestKey=Map Boss Atlas Skill Books (EndgameMapBossAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameMapBossAtlasSkillBooks4 | QuestKey=Map Boss Atlas Skill Books (EndgameMapBossAtlasSkillBooks) | ?3=5031 | ?6=yes
+EndgameMapBossAtlasSkillBooks5 | QuestKey=Map Boss Atlas Skill Books (EndgameMapBossAtlasSkillBooks) | ?3=5031 | ?6=yes
+BlankRuneQuest | QuestKey=Blank Runes (BlankRuneQuest) | QuestFlag=RuneBlankQuestUsed | ?3=5031
+GreaterBlankRuneQuest | QuestKey=Greater Blank Runes (GreaterBlankRuneQuest) | QuestFlag=GreaterRuneBlankQuestUsed | ?3=5031
+BlankRuneQuestConquerors | QuestKey=Blank Runes (BlankRuneQuestConquerors) | QuestFlag=RuneBlankQuestConquerorsUsed | ?3=5031
+HallsOfTheDeadBlankTattoo1 | QuestKey=Tawhoa's Test (HallsOfTheDeadBlankTattoo1) | ?3=5031 | ?6=yes
+HallsOfTheDeadBlankTattoo2 | QuestKey=Tasalio's Test (HallsOfTheDeadBlankTattoo2) | ?3=5031 | ?6=yes
+HallsOfTheDeadBlankTattoo3 | QuestKey=Ngamahu's Test (HallsOfTheDeadBlankTattoo3) | ?3=5031 | ?6=yes
+Act4SirenPearl | QuestKey=Siren Pearl (Act4SirenPearl) | QuestFlag=Act4SirenPearlRewardTaken | ?3=5031
+Act4KaruiElder | QuestKey=Trial of the Ancestors (Act4KaruiElder) | ?3=5031 | ?6=yes
+AbyssQuest | QuestKey=Cracks in the Earth (AbyssQuest) | QuestFlag=AbyssQuestRewardTaken | ?3=5031 | ?14=100
+EndgameLeagueBreach | QuestKey=Keepers of the Flame (EndgameLeagueBreach) | ?3=5031 | ?6=yes
+EndgameLeagueBreachSplinters | QuestKey=Keepers of the Flame (EndgameLeagueBreach) | ?3=4372
+EndgameLeagueBreachTablet | QuestKey=Keepers of the Flame (EndgameLeagueBreach) | ?3=4304
+EndgameLeagueBreachWombgift | QuestKey=Keepers of the Flame (EndgameLeagueBreach) | ?3=170
+EndgameLeagueBreachPinnacleKey | QuestKey=Keepers of the Flame (EndgameLeagueBreach) | ?3=5031 | ?6=yes
+DeliriumEndgameSplinters | QuestKey=Strange Reflection (EndgameLeagueDelirium) | ?3=4332
+DeliriumEndgameTablet | QuestKey=Strange Reflection (EndgameLeagueDelirium) | ?3=643
+DeliriumEndgameQuestEmotions | QuestKey=Strange Reflection (EndgameLeagueDelirium) | ?3=647 | ?5=yes
+DeliriumEndgameQuestAmulet | QuestKey=Strange Reflection (EndgameLeagueDelirium) | ?3=648
+DeliriumEndgameQuestPinnacleKey | QuestKey=Strange Reflection (EndgameLeagueDelirium) | ?3=5031 | ?6=yes
+Expedition2Act1Verisium | QuestKey=The Runeseeker (Expedition2Act1) | QuestFlag=ExpeditionAct1DungeonVerisiumCollected | ?3=5031
+Expedition2Act4Verisium | QuestKey=The Runeseeker (Act4TreasureMapExpedition) | QuestFlag=ExpeditionAct1DungeonVerisiumCollected | ?3=5031
+EndgameLeagueRitualEffigy1 | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameLeagueRitualEffigy2 | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameLeagueRitualEffigy3 | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameLeagueRitualEffigy4 | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameLeagueRitualEffigy5 | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameLeagueExpeditionFirstLogbook | QuestKey=The Grand Expedition (EndgameLeagueExpedition) | ?3=5031 | ?6=yes
+EndgameLeagueExpeditionSecondLogbook | QuestKey=The Grand Expedition (EndgameLeagueExpedition) | ?3=5031 | ?6=yes
+EndgameLeagueExpeditionThirdLogbook | QuestKey=The Grand Expedition (EndgameLeagueExpedition) | ?3=5031 | ?6=yes
+EndgameLeagueExpeditionFourthLogbook | QuestKey=The Grand Expedition (EndgameLeagueExpedition) | ?3=5031 | ?6=yes
+EndgameLeagueExpeditionPinnacleKeyShard | QuestKey=The Grand Expedition (EndgameLeagueExpedition) | ?3=5031 | ?6=yes
+EndgameLeagueExpeditionPinnacleKey | QuestKey=The Grand Expedition (EndgameLeagueExpedition) | ?3=5031 | ?6=yes
+EndgameLeagueRitualKingInTheMistsHead | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameBurningMonolithKey1 | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+EndgameBurningMonolithKey2 | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+EndgameBurningMonolithKey3 | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+EndgameMothersoulEggQuest | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+EndgameMothersoulEmbryoQuest | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+FarrowGivenInfusedManaRune | QuestKey=DNT Runeseeker's Pursuit (EndgameRuneseekersPursuit) | QuestFlag=RuneseekerWandTaken | ?3=5031
+EndgameLeagueRitualAudienceWithTheKing | QuestKey=Legacy of the Maji (EndgameLeagueRitual) | ?3=5031 | ?6=yes
+EndgameLeagueAbyssPinnacleKey | QuestKey=Abyssal Power (EndgameLeagueAbyss) | ?3=5031 | ?6=yes
+A6BeastQuest | QuestKey=Legacy of the Precursors (EndgameQuestInvestigateTower) | ?3=5031 | ?6=yes
+ConquerorsAct1 | QuestKey=A Call to Arms (ConquerorsAct1a) | QuestFlag=ConquerorsAct1RewardTaken | ?3=5031
+ConquerorsCrimsonIron | QuestKey=Forged in Blood (ConquerorsCrafting) | QuestFlag=ConquerorsAct1CrimsonCopperTaken | ?3=5031
+ConquerorsCraftingWeapon | QuestKey=Forged in Blood (ConquerorsCrafting) | QuestFlag=ConquerorsAct1WeaponRewardTaken | ?3=5031 | ?15=1
+ConquerorsPinnacleQuestKey1 | QuestKey=The Sovereign of Silas (EndgameLeagueConquerors) | ?3=5031 | ?6=yes
+ConquerorsPinnacleQuestKey2 | QuestKey=The Sovereign of Silas (EndgameLeagueConquerors) | ?3=5031 | ?6=yes
+ConquerorsPinnacleQuestKey3 | QuestKey=The Sovereign of Silas (EndgameLeagueConquerors) | ?3=5031 | ?6=yes
+ConquerorsCommanderTutorialMapKey | QuestKey=The Sovereign of Silas (EndgameLeagueConquerors) | ?3=5002
+ShadowProsperoOffer | QuestKey=Prospero's Offer (ShadowProsperoOffer) | QuestFlag=ShadowProsperoOfferTaken | ?3=5031
+ConquerorsPinnacleQuestReward | QuestKey=The Sovereign of Silas (EndgameLeagueConquerors) | ?3=4853
+A5LumeriusLoot | QuestKey=DNT Not a real quest (A5LumeriusLoot) | QuestFlag=LumeriusLootSeen | ?3=5031 | ?5=yes | ?15=1
+A6BeastLoot | QuestKey=DNT Not a real quest (A6BeastLoot) | QuestFlag=BeastLootSeen | ?3=5031 | ?5=yes | ?15=1

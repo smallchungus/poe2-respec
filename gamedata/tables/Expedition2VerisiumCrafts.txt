@@ -1,0 +1,838 @@
+Rusted Cuirass | OriginalBaseType=Rusted Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rusted Cuirass | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Fur Plate | OriginalBaseType=Fur Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Fur Plate | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Iron Cuirass | OriginalBaseType=Iron Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Iron Cuirass | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Raider Plate | OriginalBaseType=Raider Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Raider Plate | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Maraketh Cuirass | OriginalBaseType=Maraketh Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Maraketh Cuirass | CraftingItem=Verisium | CraftingItemCount=50 | ?5=4419 | ?7=3
+Steel Plate | OriginalBaseType=Steel Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Steel Plate | CraftingItem=Verisium | CraftingItemCount=75 | ?5=4419 | ?7=3
+Full Plate | OriginalBaseType=Full Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Full Plate | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Vaal Cuirass | OriginalBaseType=Vaal Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Cuirass | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Juggernaut Plate | OriginalBaseType=Juggernaut Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Juggernaut Plate | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Chieftain Cuirass | OriginalBaseType=Chieftain Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Chieftain Cuirass | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Colosseum Plate | OriginalBaseType=Colosseum Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Colosseum Plate | CraftingItem=Verisium | CraftingItemCount=240 | ?5=4419 | ?7=3
+Champion Cuirass | OriginalBaseType=Champion Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Champion Cuirass | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Glorious Plate | OriginalBaseType=Glorious Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Glorious Plate | CraftingItem=Verisium | CraftingItemCount=320 | ?5=4419 | ?7=3
+Conqueror Plate | OriginalBaseType=Conqueror Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Conqueror Plate | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Abyssal Cuirass | OriginalBaseType=Abyssal Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Abyssal Cuirass | CraftingItem=Verisium | CraftingItemCount=400 | ?5=4419 | ?7=3
+Leather Vest | OriginalBaseType=Leather Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Leather Vest | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Quilted Vest | OriginalBaseType=Quilted Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Quilted Vest | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Pathfinder Coat | OriginalBaseType=Pathfinder Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pathfinder Coat | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Shrouded Vest | OriginalBaseType=Shrouded Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shrouded Vest | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Rhoahide Coat | OriginalBaseType=Rhoahide Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rhoahide Coat | CraftingItem=Verisium | CraftingItemCount=50 | ?5=4419 | ?7=3
+Studded Vest | OriginalBaseType=Studded Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Studded Vest | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Scout's Vest | OriginalBaseType=Scout's Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Scout's Vest | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Serpentscale Coat | OriginalBaseType=Serpentscale Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Serpentscale Coat | CraftingItem=Verisium | CraftingItemCount=120 | ?5=4419 | ?7=3
+Corsair Vest | OriginalBaseType=Corsair Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Corsair Vest | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Smuggler Coat | OriginalBaseType=Smuggler Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Smuggler Coat | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Strider Vest | OriginalBaseType=Strider Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Strider Vest | CraftingItem=Verisium | CraftingItemCount=240 | ?5=4419 | ?7=3
+Hardleather Coat | OriginalBaseType=Hardleather Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hardleather Coat | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Exquisite Vest | OriginalBaseType=Exquisite Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Exquisite Vest | CraftingItem=Verisium | CraftingItemCount=320 | ?5=4419 | ?7=3
+Belted Coat | OriginalBaseType=Belted Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Belted Coat | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Adorned Coat | OriginalBaseType=Adorned Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Adorned Coat | CraftingItem=Verisium | CraftingItemCount=400 | ?5=4419 | ?7=3
+Tattered Robe | OriginalBaseType=Tattered Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tattered Robe | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Feathered Robe | OriginalBaseType=Feathered Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Feathered Robe | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Hexer's Robe | OriginalBaseType=Hexer's Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hexer's Robe | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Bone Raiment | OriginalBaseType=Bone Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bone Raiment | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Silk Robe | OriginalBaseType=Silk Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Silk Robe | CraftingItem=Verisium | CraftingItemCount=50 | ?5=4419 | ?7=3
+Keth Raiment | OriginalBaseType=Keth Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Keth Raiment | CraftingItem=Verisium | CraftingItemCount=80 | ?5=4419 | ?7=3
+Votive Raiment | OriginalBaseType=Votive Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Votive Raiment | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Altar Robe | OriginalBaseType=Altar Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Altar Robe | CraftingItem=Verisium | CraftingItemCount=145 | ?5=4419 | ?7=3
+Elementalist Robe | OriginalBaseType=Elementalist Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elementalist Robe | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Mystic Raiment | OriginalBaseType=Mystic Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Mystic Raiment | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Imperial Robe | OriginalBaseType=Imperial Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Imperial Robe | CraftingItem=Verisium | CraftingItemCount=240 | ?5=4419 | ?7=3
+Scholar's Raiment | OriginalBaseType=Scholar's Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Scholar's Raiment | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Havoc Raiment | OriginalBaseType=Havoc Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Havoc Raiment | CraftingItem=Verisium | CraftingItemCount=320 | ?5=4419 | ?7=3
+Arcane Raiment | OriginalBaseType=Arcane Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Arcane Raiment | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Enlightened Robe | OriginalBaseType=Enlightened Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Enlightened Robe | CraftingItem=Verisium | CraftingItemCount=400 | ?5=4419 | ?7=3
+Chain Mail | OriginalBaseType=Chain Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Chain Mail | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Rogue Armour | OriginalBaseType=Rogue Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rogue Armour | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Vagabond Armour | OriginalBaseType=Vagabond Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vagabond Armour | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Cloaked Mail | OriginalBaseType=Cloaked Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cloaked Mail | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Explorer Armour | OriginalBaseType=Explorer Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Explorer Armour | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Scale Mail | OriginalBaseType=Scale Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Scale Mail | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Knight Armour | OriginalBaseType=Knight Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Knight Armour | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Ancestral Mail | OriginalBaseType=Ancestral Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ancestral Mail | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Lamellar Mail | OriginalBaseType=Lamellar Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Lamellar Mail | CraftingItem=Verisium | CraftingItemCount=240 | ?5=4419 | ?7=3
+Gladiator Armour | OriginalBaseType=Gladiator Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gladiator Armour | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Heroic Armour | OriginalBaseType=Heroic Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Heroic Armour | CraftingItem=Verisium | CraftingItemCount=320 | ?5=4419 | ?7=3
+Tournament Mail | OriginalBaseType=Tournament Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tournament Mail | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Tournament Mail | OriginalBaseType=Tournament Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tournament Mail | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Tournament Mail | OriginalBaseType=Tournament Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tournament Mail | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Overclad Armour | OriginalBaseType=Overclad Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Overclad Armour | CraftingItem=Verisium | CraftingItemCount=400 | ?5=4419 | ?7=3
+Pilgrim Vestments | OriginalBaseType=Pilgrim Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pilgrim Vestments | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Pelt Mantle | OriginalBaseType=Pelt Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pelt Mantle | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Mail Vestments | OriginalBaseType=Mail Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Mail Vestments | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Shaman Mantle | OriginalBaseType=Shaman Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shaman Mantle | CraftingItem=Verisium | CraftingItemCount=80 | ?5=4419 | ?7=3
+Ironclad Vestments | OriginalBaseType=Ironclad Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ironclad Vestments | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Sacrificial Mantle | OriginalBaseType=Sacrificial Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacrificial Mantle | CraftingItem=Verisium | CraftingItemCount=120 | ?5=4419 | ?7=3
+Cleric Vestments | OriginalBaseType=Cleric Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cleric Vestments | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Tideseer Mantle | OriginalBaseType=Tideseer Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tideseer Mantle | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Gilded Vestments | OriginalBaseType=Gilded Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gilded Vestments | CraftingItem=Verisium | CraftingItemCount=240 | ?5=4419 | ?7=3
+Venerated Mantle | OriginalBaseType=Venerated Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Venerated Mantle | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Revered Vestments | OriginalBaseType=Revered Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Revered Vestments | CraftingItem=Verisium | CraftingItemCount=320 | ?5=4419 | ?7=3
+Corvus Mantle | OriginalBaseType=Corvus Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Corvus Mantle | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Zenith Vestments | OriginalBaseType=Zenith Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Zenith Vestments | CraftingItem=Verisium | CraftingItemCount=400 | ?5=4419 | ?7=3
+Hermit Garb | OriginalBaseType=Hermit Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hermit Garb | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Waxed Jacket | OriginalBaseType=Waxed Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Waxed Jacket | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Marabout Garb | OriginalBaseType=Marabout Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Marabout Garb | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Wayfarer Jacket | OriginalBaseType=Wayfarer Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wayfarer Jacket | CraftingItem=Verisium | CraftingItemCount=80 | ?5=4419 | ?7=3
+Anchorite Garb | OriginalBaseType=Anchorite Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Anchorite Garb | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Scalper's Jacket | OriginalBaseType=Scalper's Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Scalper's Jacket | CraftingItem=Verisium | CraftingItemCount=140 | ?5=4419 | ?7=3
+Scoundrel Jacket | OriginalBaseType=Scoundrel Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Scoundrel Jacket | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Ascetic Garb | OriginalBaseType=Ascetic Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ascetic Garb | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Clandestine Jacket | OriginalBaseType=Clandestine Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Clandestine Jacket | CraftingItem=Verisium | CraftingItemCount=240 | ?5=4419 | ?7=3
+Monastic Garb | OriginalBaseType=Monastic Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Monastic Garb | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Reckoner Jacket | OriginalBaseType=Reckoner Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Reckoner Jacket | CraftingItem=Verisium | CraftingItemCount=320 | ?5=4419 | ?7=3
+Umbral Garb | OriginalBaseType=Umbral Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Umbral Garb | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Assassin Garb | OriginalBaseType=Assassin Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Assassin Garb | CraftingItem=Verisium | CraftingItemCount=400 | ?5=4419 | ?7=3
+Elegant Plate | OriginalBaseType=Elegant Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elegant Plate | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Heavy Plate | OriginalBaseType=Heavy Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Heavy Plate | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Stone Cuirass | OriginalBaseType=Stone Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stone Cuirass | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Layered Vest | OriginalBaseType=Layered Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Layered Vest | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Runner Vest | OriginalBaseType=Runner Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Runner Vest | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Lizardscale Coat | OriginalBaseType=Lizardscale Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Lizardscale Coat | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+River Raiment | OriginalBaseType=River Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged River Raiment | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Adherent's Raiment | OriginalBaseType=Adherent's Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Adherent's Raiment | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Ceremonial Robe | OriginalBaseType=Ceremonial Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ceremonial Robe | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Mantled Mail | OriginalBaseType=Mantled Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Mantled Mail | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Trailblazer Armour | OriginalBaseType=Trailblazer Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Trailblazer Armour | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Golden Mail | OriginalBaseType=Golden Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Golden Mail | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Occultist Mantle | OriginalBaseType=Occultist Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Occultist Mantle | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Plated Vestments | OriginalBaseType=Plated Vestments | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Plated Vestments | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Heartcarver Mantle | OriginalBaseType=Heartcarver Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Heartcarver Mantle | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Itinerant Jacket | OriginalBaseType=Itinerant Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Itinerant Jacket | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Hatungo Garb | OriginalBaseType=Hatungo Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hatungo Garb | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Hawker's Jacket | OriginalBaseType=Hawker's Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hawker's Jacket | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Rusted Greathelm | OriginalBaseType=Rusted Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rusted Greathelm | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Soldier Greathelm | OriginalBaseType=Soldier Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Soldier Greathelm | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Wrapped Greathelm | OriginalBaseType=Wrapped Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wrapped Greathelm | CraftingItem=Verisium | CraftingItemCount=35 | ?5=4419 | ?7=3
+Spired Greathelm | OriginalBaseType=Spired Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spired Greathelm | CraftingItem=Verisium | CraftingItemCount=65 | ?5=4419 | ?7=3
+Elite Greathelm | OriginalBaseType=Elite Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elite Greathelm | CraftingItem=Verisium | CraftingItemCount=90 | ?5=4419 | ?7=3
+Warrior Greathelm | OriginalBaseType=Warrior Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Warrior Greathelm | CraftingItem=Verisium | CraftingItemCount=100 | ?5=4419 | ?7=3
+Commander Greathelm | OriginalBaseType=Commander Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Commander Greathelm | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Fierce Greathelm | OriginalBaseType=Fierce Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Fierce Greathelm | CraftingItem=Verisium | CraftingItemCount=195 | ?5=4419 | ?7=3
+Sentinel Greathelm | OriginalBaseType=Sentinel Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sentinel Greathelm | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Goliath Greathelm | OriginalBaseType=Goliath Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Goliath Greathelm | CraftingItem=Verisium | CraftingItemCount=250 | ?5=4419 | ?7=3
+Guardian Greathelm | OriginalBaseType=Guardian Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Guardian Greathelm | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Shabby Hood | OriginalBaseType=Shabby Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shabby Hood | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Felt Cap | OriginalBaseType=Felt Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Felt Cap | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Lace Hood | OriginalBaseType=Lace Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Lace Hood | CraftingItem=Verisium | CraftingItemCount=35 | ?5=4419 | ?7=3
+Swathed Cap | OriginalBaseType=Swathed Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Swathed Cap | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Hunter Hood | OriginalBaseType=Hunter Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hunter Hood | CraftingItem=Verisium | CraftingItemCount=90 | ?5=4419 | ?7=3
+Viper Cap | OriginalBaseType=Viper Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Viper Cap | CraftingItem=Verisium | CraftingItemCount=115 | ?5=4419 | ?7=3
+Corsair Cap | OriginalBaseType=Corsair Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Corsair Cap | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Leatherbound Hood | OriginalBaseType=Leatherbound Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Leatherbound Hood | CraftingItem=Verisium | CraftingItemCount=185 | ?5=4419 | ?7=3
+Velvet Cap | OriginalBaseType=Velvet Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Velvet Cap | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Covert Hood | OriginalBaseType=Covert Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Covert Hood | CraftingItem=Verisium | CraftingItemCount=250 | ?5=4419 | ?7=3
+Plumed Cap | OriginalBaseType=Plumed Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Plumed Cap | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Twig Circlet | OriginalBaseType=Twig Circlet | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Twig Circlet | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Wicker Tiara | OriginalBaseType=Wicker Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wicker Tiara | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Beaded Circlet | OriginalBaseType=Beaded Circlet | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Beaded Circlet | CraftingItem=Verisium | CraftingItemCount=35 | ?5=4419 | ?7=3
+Chain Tiara | OriginalBaseType=Chain Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Chain Tiara | CraftingItem=Verisium | CraftingItemCount=55 | ?5=4419 | ?7=3
+Feathered Tiara | OriginalBaseType=Feathered Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Feathered Tiara | CraftingItem=Verisium | CraftingItemCount=90 | ?5=4419 | ?7=3
+Gold Circlet | OriginalBaseType=Gold Circlet | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gold Circlet | CraftingItem=Verisium | CraftingItemCount=125 | ?5=4419 | ?7=3
+Vermeil Circlet | OriginalBaseType=Vermeil Circlet | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vermeil Circlet | CraftingItem=Verisium | CraftingItemCount=155 | ?5=4419 | ?7=3
+Jade Tiara | OriginalBaseType=Jade Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Jade Tiara | CraftingItem=Verisium | CraftingItemCount=190 | ?5=4419 | ?7=3
+Noble Circlet | OriginalBaseType=Noble Circlet | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Noble Circlet | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Twilight Tiara | OriginalBaseType=Twilight Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Twilight Tiara | CraftingItem=Verisium | CraftingItemCount=250 | ?5=4419 | ?7=3
+Magus Tiara | OriginalBaseType=Magus Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Magus Tiara | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Brimmed Helm | OriginalBaseType=Brimmed Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Brimmed Helm | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Guarded Helm | OriginalBaseType=Guarded Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Guarded Helm | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Visored Helm | OriginalBaseType=Visored Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Visored Helm | CraftingItem=Verisium | CraftingItemCount=35 | ?5=4419 | ?7=3
+Cowled Helm | OriginalBaseType=Cowled Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cowled Helm | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Shielded Helm | OriginalBaseType=Shielded Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shielded Helm | CraftingItem=Verisium | CraftingItemCount=90 | ?5=4419 | ?7=3
+Closed Helm | OriginalBaseType=Closed Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Closed Helm | CraftingItem=Verisium | CraftingItemCount=155 | ?5=4419 | ?7=3
+Decorated Helm | OriginalBaseType=Decorated Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Decorated Helm | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Gallant Helm | OriginalBaseType=Gallant Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gallant Helm | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Iron Crown | OriginalBaseType=Iron Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Iron Crown | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Horned Crown | OriginalBaseType=Horned Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Horned Crown | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Cultist Crown | OriginalBaseType=Cultist Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cultist Crown | CraftingItem=Verisium | CraftingItemCount=35 | ?5=4419 | ?7=3
+Martyr Crown | OriginalBaseType=Martyr Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Martyr Crown | CraftingItem=Verisium | CraftingItemCount=65 | ?5=4419 | ?7=3
+Heavy Crown | OriginalBaseType=Heavy Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Heavy Crown | CraftingItem=Verisium | CraftingItemCount=85 | ?5=4419 | ?7=3
+Spiritbone Crown | OriginalBaseType=Spiritbone Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spiritbone Crown | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Lavish Crown | OriginalBaseType=Lavish Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Lavish Crown | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Archon Crown | OriginalBaseType=Archon Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Archon Crown | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Hewn Mask | OriginalBaseType=Hewn Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hewn Mask | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Face Mask | OriginalBaseType=Face Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Face Mask | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Hooded Mask | OriginalBaseType=Hooded Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hooded Mask | CraftingItem=Verisium | CraftingItemCount=35 | ?5=4419 | ?7=3
+Veiled Mask | OriginalBaseType=Veiled Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Veiled Mask | CraftingItem=Verisium | CraftingItemCount=65 | ?5=4419 | ?7=3
+Tribal Mask | OriginalBaseType=Tribal Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tribal Mask | CraftingItem=Verisium | CraftingItemCount=90 | ?5=4419 | ?7=3
+Solid Mask | OriginalBaseType=Solid Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Solid Mask | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Shaded Mask | OriginalBaseType=Shaded Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shaded Mask | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Death Mask | OriginalBaseType=Death Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Death Mask | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Elegant Greathelm | OriginalBaseType=Elegant Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elegant Greathelm | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Noble Greathelm | OriginalBaseType=Noble Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Noble Greathelm | CraftingItem=Verisium | CraftingItemCount=245 | ?5=4419 | ?7=3
+Wrapped Cap | OriginalBaseType=Wrapped Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wrapped Cap | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Deerstalker Hood | OriginalBaseType=Deerstalker Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Deerstalker Hood | CraftingItem=Verisium | CraftingItemCount=260 | ?5=4419 | ?7=3
+Sandsworn Tiara | OriginalBaseType=Sandsworn Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sandsworn Tiara | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Jungle Tiara | OriginalBaseType=Jungle Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Jungle Tiara | CraftingItem=Verisium | CraftingItemCount=250 | ?5=4419 | ?7=3
+Cabalist Helm | OriginalBaseType=Cabalist Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cabalist Helm | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Cassis Helm | OriginalBaseType=Cassis Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gladiatorial Helm | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Hallowed Crown | OriginalBaseType=Hallowed Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hallowed Crown | CraftingItem=Verisium | CraftingItemCount=205 | ?5=4419 | ?7=3
+Inquisitor Crown | OriginalBaseType=Inquisitor Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Inquisitor Crown | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Pariah Mask | OriginalBaseType=Pariah Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pariah Mask | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Avian Mask | OriginalBaseType=Avian Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Avian Mask | CraftingItem=Verisium | CraftingItemCount=245 | ?5=4419 | ?7=3
+Stocky Mitts | OriginalBaseType=Stocky Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stocky Mitts | CraftingItem=Verisium | CraftingItemCount=10 | ?5=4419 | ?7=3
+Riveted Mitts | OriginalBaseType=Riveted Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Riveted Mitts | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Tempered Mitts | OriginalBaseType=Tempered Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tempered Mitts | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Bolstered Mitts | OriginalBaseType=Bolstered Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bolstered Mitts | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Moulded Mitts | OriginalBaseType=Moulded Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Moulded Mitts | CraftingItem=Verisium | CraftingItemCount=55 | ?5=4419 | ?7=3
+Detailed Mitts | OriginalBaseType=Detailed Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Detailed Mitts | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Titan Mitts | OriginalBaseType=Titan Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Titan Mitts | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Destroyer Mitts | OriginalBaseType=Destroyer Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Destroyer Mitts | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Suede Bracers | OriginalBaseType=Suede Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Suede Bracers | CraftingItem=Verisium | CraftingItemCount=10 | ?5=4419 | ?7=3
+Firm Bracers | OriginalBaseType=Firm Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Firm Bracers | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Bound Bracers | OriginalBaseType=Bound Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bound Bracers | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Sectioned Bracers | OriginalBaseType=Sectioned Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sectioned Bracers | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Spined Bracers | OriginalBaseType=Spined Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spined Bracers | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Fine Bracers | OriginalBaseType=Fine Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Fine Bracers | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Hardened Bracers | OriginalBaseType=Hardened Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hardened Bracers | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Engraved Bracers | OriginalBaseType=Engraved Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Engraved Bracers | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Torn Gloves | OriginalBaseType=Torn Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Torn Gloves | CraftingItem=Verisium | CraftingItemCount=10 | ?5=4419 | ?7=3
+Sombre Gloves | OriginalBaseType=Sombre Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sombre Gloves | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Stitched Gloves | OriginalBaseType=Stitched Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stitched Gloves | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Jewelled Gloves | OriginalBaseType=Jewelled Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Jewelled Gloves | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Intricate Gloves | OriginalBaseType=Intricate Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Intricate Gloves | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Pauascale Gloves | OriginalBaseType=Pauascale Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pauascale Gloves | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Embroidered Gloves | OriginalBaseType=Embroidered Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Embroidered Gloves | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Adorned Gloves | OriginalBaseType=Adorned Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Adorned Gloves | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Ringmail Gauntlets | OriginalBaseType=Ringmail Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ringmail Gauntlets | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Layered Gauntlets | OriginalBaseType=Layered Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Layered Gauntlets | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Doubled Gauntlets | OriginalBaseType=Doubled Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Doubled Gauntlets | CraftingItem=Verisium | CraftingItemCount=55 | ?5=4419 | ?7=3
+Plate Gauntlets | OriginalBaseType=Plate Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Plate Gauntlets | CraftingItem=Verisium | CraftingItemCount=100 | ?5=4419 | ?7=3
+Burnished Gauntlets | OriginalBaseType=Burnished Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Burnished Gauntlets | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Ornate Gauntlets | OriginalBaseType=Ornate Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Gauntlets | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Rope Cuffs | OriginalBaseType=Rope Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rope Cuffs | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Aged Cuffs | OriginalBaseType=Aged Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Aged Cuffs | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Goldcast Cuffs | OriginalBaseType=Goldcast Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Goldcast Cuffs | CraftingItem=Verisium | CraftingItemCount=55 | ?5=4419 | ?7=3
+Kalguuran Cuffs | OriginalBaseType=Kalguuran Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Kalguuran Cuffs | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Righteous Cuffs | OriginalBaseType=Righteous Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Righteous Cuffs | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Signet Cuffs | OriginalBaseType=Signet Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Signet Cuffs | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Gauze Wraps | OriginalBaseType=Gauze Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gauze Wraps | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Linen Wraps | OriginalBaseType=Linen Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Linen Wraps | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Spiral Wraps | OriginalBaseType=Spiral Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spiral Wraps | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Buckled Wraps | OriginalBaseType=Buckled Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Buckled Wraps | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Furtive Wraps | OriginalBaseType=Furtive Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Furtive Wraps | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Utility Wraps | OriginalBaseType=Utility Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Utility Wraps | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Ancient Mitts | OriginalBaseType=Ancient Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ancient Mitts | CraftingItem=Verisium | CraftingItemCount=140 | ?5=4419 | ?7=3
+Feathered Mitts | OriginalBaseType=Feathered Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Feathered Mitts | CraftingItem=Verisium | CraftingItemCount=170 | ?5=4419 | ?7=3
+Refined Bracers | OriginalBaseType=Refined Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Refined Bracers | CraftingItem=Verisium | CraftingItemCount=145 | ?5=4419 | ?7=3
+Spiked Bracers | OriginalBaseType=Spiked Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spiked Bracers | CraftingItem=Verisium | CraftingItemCount=155 | ?5=4419 | ?7=3
+Baroque Gloves | OriginalBaseType=Baroque Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Baroque Gloves | CraftingItem=Verisium | CraftingItemCount=135 | ?5=4419 | ?7=3
+Gold Gloves | OriginalBaseType=Gold Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gold Gloves | CraftingItem=Verisium | CraftingItemCount=165 | ?5=4419 | ?7=3
+Zealot Gauntlets | OriginalBaseType=Zealot Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Zealot Gauntlets | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Ornate Cuffs | OriginalBaseType=Ornate Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Cuffs | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Adorned Wraps | OriginalBaseType=Adorned Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Adorned Wraps | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Rough Greaves | OriginalBaseType=Rough Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rough Greaves | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Iron Greaves | OriginalBaseType=Iron Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Iron Greaves | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Bronze Greaves | OriginalBaseType=Bronze Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bronze Greaves | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Trimmed Greaves | OriginalBaseType=Trimmed Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Trimmed Greaves | CraftingItem=Verisium | CraftingItemCount=50 | ?5=4419 | ?7=3
+Stone Greaves | OriginalBaseType=Stone Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stone Greaves | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Reefsteel Greaves | OriginalBaseType=Reefsteel Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Reefsteel Greaves | CraftingItem=Verisium | CraftingItemCount=135 | ?5=4419 | ?7=3
+Monument Greaves | OriginalBaseType=Monument Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Monument Greaves | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Totemic Greaves | OriginalBaseType=Totemic Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Totemic Greaves | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Rawhide Boots | OriginalBaseType=Rawhide Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rawhide Boots | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Laced Boots | OriginalBaseType=Laced Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Laced Boots | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Embossed Boots | OriginalBaseType=Embossed Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Embossed Boots | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Studded Boots | OriginalBaseType=Studded Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Studded Boots | CraftingItem=Verisium | CraftingItemCount=55 | ?5=4419 | ?7=3
+Lizardscale Boots | OriginalBaseType=Lizardscale Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Lizardscale Boots | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Flared Boots | OriginalBaseType=Flared Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Flared Boots | CraftingItem=Verisium | CraftingItemCount=125 | ?5=4419 | ?7=3
+Leatherplate Boots | OriginalBaseType=Leatherplate Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Leatherplate Boots | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Embroidered Boots | OriginalBaseType=Embroidered Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Embroidered Boots | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Straw Sandals | OriginalBaseType=Straw Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Straw Sandals | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Wrapped Sandals | OriginalBaseType=Wrapped Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wrapped Sandals | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Lattice Sandals | OriginalBaseType=Lattice Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Lattice Sandals | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Silk Slippers | OriginalBaseType=Silk Slippers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Silk Slippers | CraftingItem=Verisium | CraftingItemCount=50 | ?5=4419 | ?7=3
+Feathered Sandals | OriginalBaseType=Feathered Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Feathered Sandals | CraftingItem=Verisium | CraftingItemCount=75 | ?5=4419 | ?7=3
+Flax Sandals | OriginalBaseType=Flax Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Flax Sandals | CraftingItem=Verisium | CraftingItemCount=125 | ?5=4419 | ?7=3
+Studded Sandals | OriginalBaseType=Studded Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Studded Sandals | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Elaborate Sandals | OriginalBaseType=Elaborate Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elaborate Sandals | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Mail Sabatons | OriginalBaseType=Mail Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Mail Sabatons | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Braced Sabatons | OriginalBaseType=Braced Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Braced Sabatons | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Stacked Sabatons | OriginalBaseType=Stacked Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stacked Sabatons | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Covered Sabatons | OriginalBaseType=Covered Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Covered Sabatons | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Flexile Sabatons | OriginalBaseType=Flexile Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Flexile Sabatons | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Bold Sabatons | OriginalBaseType=Bold Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bold Sabatons | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Padded Leggings | OriginalBaseType=Padded Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Padded Leggings | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Secured Leggings | OriginalBaseType=Secured Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Secured Leggings | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Pelt Leggings | OriginalBaseType=Pelt Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pelt Leggings | CraftingItem=Verisium | CraftingItemCount=75 | ?5=4419 | ?7=3
+Weaver Leggings | OriginalBaseType=Weaver Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Weaver Leggings | CraftingItem=Verisium | CraftingItemCount=125 | ?5=4419 | ?7=3
+Gilt Leggings | OriginalBaseType=Gilt Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gilt Leggings | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Pious Leggings | OriginalBaseType=Pious Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pious Leggings | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Frayed Shoes | OriginalBaseType=Frayed Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Frayed Shoes | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Threaded Shoes | OriginalBaseType=Threaded Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Threaded Shoes | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Hunting Shoes | OriginalBaseType=Hunting Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hunting Shoes | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Steelpoint Shoes | OriginalBaseType=Steelpoint Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Steelpoint Shoes | CraftingItem=Verisium | CraftingItemCount=130 | ?5=4419 | ?7=3
+Velour Shoes | OriginalBaseType=Velour Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Velour Shoes | CraftingItem=Verisium | CraftingItemCount=150 | ?5=4419 | ?7=3
+Bladed Shoes | OriginalBaseType=Bladed Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bladed Shoes | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Elegant Greaves | OriginalBaseType=Elegant Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elegant Greaves | CraftingItem=Verisium | CraftingItemCount=170 | ?5=4419 | ?7=3
+Carved Greaves | OriginalBaseType=Carved Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Carved Greaves | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Studded Boots | OriginalBaseType=Studded Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Studded Boots | CraftingItem=Verisium | CraftingItemCount=175 | ?5=4419 | ?7=3
+Serpentscale Boots | OriginalBaseType=Serpentscale Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Serpentscale Boots | CraftingItem=Verisium | CraftingItemCount=200 | ?5=4419 | ?7=3
+Elegant Slippers | OriginalBaseType=Elegant Slippers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elegant Slippers | CraftingItem=Verisium | CraftingItemCount=180 | ?5=4419 | ?7=3
+Dunerunner Sandals | OriginalBaseType=Dunerunner Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Dunerunner Sandals | CraftingItem=Verisium | CraftingItemCount=210 | ?5=4419 | ?7=3
+Bastion Sabatons | OriginalBaseType=Bastion Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bastion Sabatons | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Shamanistic Leggings | OriginalBaseType=Shamanistic Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shamanistic Leggings | CraftingItem=Verisium | CraftingItemCount=200 | ?5=4419 | ?7=3
+Treerunner Shoes | OriginalBaseType=Treerunner Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Treerunner Shoes | CraftingItem=Verisium | CraftingItemCount=205 | ?5=4419 | ?7=3
+Splintered Tower Shield | OriginalBaseType=Splintered Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Splintered Tower Shield | CraftingItem=Verisium | CraftingItemCount=15 | ?5=4419 | ?7=3
+Painted Tower Shield | OriginalBaseType=Painted Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Painted Tower Shield | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Braced Tower Shield | OriginalBaseType=Braced Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Braced Tower Shield | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Barricade Tower Shield | OriginalBaseType=Barricade Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Barricade Tower Shield | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Effigial Tower Shield | OriginalBaseType=Effigial Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Effigial Tower Shield | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Rampart Tower Shield | OriginalBaseType=Rampart Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rampart Tower Shield | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Heraldric Tower Shield | OriginalBaseType=Heraldric Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Heraldric Tower Shield | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Stone Tower Shield | OriginalBaseType=Stone Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stone Tower Shield | CraftingItem=Verisium | CraftingItemCount=110 | ?5=4419 | ?7=3
+Crucible Tower Shield | OriginalBaseType=Crucible Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Crucible Tower Shield | CraftingItem=Verisium | CraftingItemCount=155 | ?5=4419 | ?7=3
+Ancestor Tower Shield | OriginalBaseType=Ancestor Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ancestor Tower Shield | CraftingItem=Verisium | CraftingItemCount=195 | ?5=4419 | ?7=3
+Phalanx Tower Shield | OriginalBaseType=Phalanx Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Phalanx Tower Shield | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Defiant Tower Shield | OriginalBaseType=Defiant Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Defiant Tower Shield | CraftingItem=Verisium | CraftingItemCount=245 | ?5=4419 | ?7=3
+Blacksteel Tower Shield | OriginalBaseType=Blacksteel Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Blacksteel Tower Shield | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Hardwood Targe | OriginalBaseType=Hardwood Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hardwood Targe | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Pelage Targe | OriginalBaseType=Pelage Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pelage Targe | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Studded Targe | OriginalBaseType=Studded Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Studded Targe | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Crescent Targe | OriginalBaseType=Crescent Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Crescent Targe | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Chiseled Targe | OriginalBaseType=Chiseled Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Chiseled Targe | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Feathered Targe | OriginalBaseType=Feathered Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Feathered Targe | CraftingItem=Verisium | CraftingItemCount=120 | ?5=4419 | ?7=3
+Stratified Targe | OriginalBaseType=Stratified Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stratified Targe | CraftingItem=Verisium | CraftingItemCount=170 | ?5=4419 | ?7=3
+Carved Targe | OriginalBaseType=Carved Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Carved Targe | CraftingItem=Verisium | CraftingItemCount=200 | ?5=4419 | ?7=3
+Mosaic Targe | OriginalBaseType=Mosaic Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Mosaic Targe | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Aureate Targe | OriginalBaseType=Aureate Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Aureate Targe | CraftingItem=Verisium | CraftingItemCount=245 | ?5=4419 | ?7=3
+Grand Targe | OriginalBaseType=Grand Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grand Targe | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Blazon Crest Shield | OriginalBaseType=Blazon Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Blazon Crest Shield | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Sigil Crest Shield | OriginalBaseType=Sigil Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sigil Crest Shield | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Emblem Crest Shield | OriginalBaseType=Emblem Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Emblem Crest Shield | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Jingling Crest Shield | OriginalBaseType=Jingling Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Jingling Crest Shield | CraftingItem=Verisium | CraftingItemCount=70 | ?5=4419 | ?7=3
+Sectarian Crest Shield | OriginalBaseType=Sectarian Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sectarian Crest Shield | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Omen Crest Shield | OriginalBaseType=Omen Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Omen Crest Shield | CraftingItem=Verisium | CraftingItemCount=105 | ?5=4419 | ?7=3
+Wayward Crest Shield | OriginalBaseType=Wayward Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wayward Crest Shield | CraftingItem=Verisium | CraftingItemCount=155 | ?5=4419 | ?7=3
+Seer Crest Shield | OriginalBaseType=Seer Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Seer Crest Shield | CraftingItem=Verisium | CraftingItemCount=190 | ?5=4419 | ?7=3
+Stoic Crest Shield | OriginalBaseType=Stoic Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stoic Crest Shield | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Empyreal Crest Shield | OriginalBaseType=Empyreal Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Empyreal Crest Shield | CraftingItem=Verisium | CraftingItemCount=245 | ?5=4419 | ?7=3
+Deified Crest Shield | OriginalBaseType=Deified Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Deified Crest Shield | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Leather Buckler | OriginalBaseType=Leather Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Leather Buckler | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Wooden Buckler | OriginalBaseType=Wooden Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wooden Buckler | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Plated Buckler | OriginalBaseType=Plated Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Plated Buckler | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Iron Buckler | OriginalBaseType=Iron Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Iron Buckler | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Ridged Buckler | OriginalBaseType=Ridged Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ridged Buckler | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Spiked Buckler | OriginalBaseType=Spiked Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spiked Buckler | CraftingItem=Verisium | CraftingItemCount=65 | ?5=4419 | ?7=3
+Ringed Buckler | OriginalBaseType=Ringed Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ringed Buckler | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Edged Buckler | OriginalBaseType=Edged Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Edged Buckler | CraftingItem=Verisium | CraftingItemCount=125 | ?5=4419 | ?7=3
+Laminate Buckler | OriginalBaseType=Laminate Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Laminate Buckler | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Pearl Buckler | OriginalBaseType=Pearl Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Pearl Buckler | CraftingItem=Verisium | CraftingItemCount=195 | ?5=4419 | ?7=3
+Ornate Buckler | OriginalBaseType=Ornate Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Buckler | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Array Buckler | OriginalBaseType=Array Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Array Buckler | CraftingItem=Verisium | CraftingItemCount=245 | ?5=4419 | ?7=3
+Aegis Buckler | OriginalBaseType=Aegis Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Aegis Buckler | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Bulwark Tower Shield | OriginalBaseType=Bulwark Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bulwark Tower Shield | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Noble Tower Shield | OriginalBaseType=Noble Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Noble Tower Shield | CraftingItem=Verisium | CraftingItemCount=270 | ?5=4419 | ?7=3
+Goldworked Tower Shield | OriginalBaseType=Goldworked Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Goldworked Tower Shield | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Polished Targe | OriginalBaseType=Polished Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Polished Targe | CraftingItem=Verisium | CraftingItemCount=225 | ?5=4419 | ?7=3
+Stone Targe | OriginalBaseType=Stone Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stone Targe | CraftingItem=Verisium | CraftingItemCount=265 | ?5=4419 | ?7=3
+Avian Targe | OriginalBaseType=Avian Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Avian Targe | CraftingItem=Verisium | CraftingItemCount=305 | ?5=4419 | ?7=3
+Dekharan Crest Shield | OriginalBaseType=Dekharan Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Dekharan Crest Shield | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Quartered Crest Shield | OriginalBaseType=Quartered Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Quartered Crest Shield | CraftingItem=Verisium | CraftingItemCount=275 | ?5=4419 | ?7=3
+Glowering Crest Shield | OriginalBaseType=Glowering Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Glowering Crest Shield | CraftingItem=Verisium | CraftingItemCount=285 | ?5=4419 | ?7=3
+Spikeward Buckler | OriginalBaseType=Spikeward Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Spikeward Buckler | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Jingling Buckler | OriginalBaseType=Jingling Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Jingling Buckler | CraftingItem=Verisium | CraftingItemCount=275 | ?5=4419 | ?7=3
+Bladeguard Buckler | OriginalBaseType=Bladeguard Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bladeguard Buckler | CraftingItem=Verisium | CraftingItemCount=285 | ?5=4419 | ?7=3
+Twig Focus | OriginalBaseType=Twig Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Twig Focus | CraftingItem=Verisium | CraftingItemCount=20 | ?5=4419 | ?7=3
+Woven Focus | OriginalBaseType=Woven Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Woven Focus | CraftingItem=Verisium | CraftingItemCount=25 | ?5=4419 | ?7=3
+Antler Focus | OriginalBaseType=Antler Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Antler Focus | CraftingItem=Verisium | CraftingItemCount=30 | ?5=4419 | ?7=3
+Engraved Focus | OriginalBaseType=Engraved Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Engraved Focus | CraftingItem=Verisium | CraftingItemCount=40 | ?5=4419 | ?7=3
+Tonal Focus | OriginalBaseType=Tonal Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tonal Focus | CraftingItem=Verisium | CraftingItemCount=45 | ?5=4419 | ?7=3
+Crystal Focus | OriginalBaseType=Crystal Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Crystal Focus | CraftingItem=Verisium | CraftingItemCount=60 | ?5=4419 | ?7=3
+Voodoo Focus | OriginalBaseType=Voodoo Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Voodoo Focus | CraftingItem=Verisium | CraftingItemCount=95 | ?5=4419 | ?7=3
+Plumed Focus | OriginalBaseType=Plumed Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Plumed Focus | CraftingItem=Verisium | CraftingItemCount=115 | ?5=4419 | ?7=3
+Runed Focus | OriginalBaseType=Runed Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Runed Focus | CraftingItem=Verisium | CraftingItemCount=160 | ?5=4419 | ?7=3
+Whorl Focus | OriginalBaseType=Whorl Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Whorl Focus | CraftingItem=Verisium | CraftingItemCount=210 | ?5=4419 | ?7=3
+Attuned Focus | OriginalBaseType=Attuned Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elegant Focus | CraftingItem=Verisium | CraftingItemCount=230 | ?5=4419 | ?7=3
+Radiant Focus | OriginalBaseType=Radiant Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Attuned Focus | CraftingItem=Verisium | CraftingItemCount=275 | ?5=4419 | ?7=3
+Oracular Focus | OriginalBaseType=Oracular Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Magus Focus | CraftingItem=Verisium | CraftingItemCount=285 | ?5=4419 | ?7=3
+Arrayed Focus | OriginalBaseType=Arrayed Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Arrayed Focus | CraftingItem=Verisium | CraftingItemCount=235 | ?5=4419 | ?7=3
+Cultist Focus | OriginalBaseType=Cultist Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cultist Focus | CraftingItem=Verisium | CraftingItemCount=265 | ?5=4419 | ?7=3
+Hallowed Focus | OriginalBaseType=Hallowed Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Hallowed Focus | CraftingItem=Verisium | CraftingItemCount=290 | ?5=4419 | ?7=3
+Soldier Cuirass | OriginalBaseType=Soldier Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Soldier Cuirass | CraftingItem=Verisium | CraftingItemCount=405 | ?5=4419 | ?7=3
+Ornate Plate | OriginalBaseType=Ornate Plate | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Plate | CraftingItem=Verisium | CraftingItemCount=480 | ?5=4419 | ?7=3
+Utzaal Cuirass | OriginalBaseType=Utzaal Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Utzaal Cuirass | CraftingItem=Verisium | CraftingItemCount=460 | ?5=4419 | ?7=3
+Warlord Cuirass | OriginalBaseType=Warlord Cuirass | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Warlord Cuirass | CraftingItem=Verisium | CraftingItemCount=465 | ?5=4419 | ?7=3
+Swiftstalker Coat | OriginalBaseType=Swiftstalker Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Swiftstalker Coat | CraftingItem=Verisium | CraftingItemCount=405 | ?5=4419 | ?7=3
+Slipstrike Vest | OriginalBaseType=Slipstrike Vest | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Slipstrike Vest | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Wyrmscale Coat | OriginalBaseType=Wyrmscale Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wyrmscale Coat | CraftingItem=Verisium | CraftingItemCount=485 | ?5=4419 | ?7=3
+Corsair Coat | OriginalBaseType=Corsair Coat | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Corsair Coat | CraftingItem=Verisium | CraftingItemCount=470 | ?5=4419 | ?7=3
+Vile Robe | OriginalBaseType=Vile Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vile Robe | CraftingItem=Verisium | CraftingItemCount=390 | ?5=4419 | ?7=3
+Flowing Raiment | OriginalBaseType=Flowing Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Flowing Raiment | CraftingItem=Verisium | CraftingItemCount=490 | ?5=4419
+Sacramental Robe | OriginalBaseType=Sacramental Robe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacramental Robe | CraftingItem=Verisium | CraftingItemCount=485 | ?5=4419 | ?7=3
+Feathered Raiment | OriginalBaseType=Feathered Raiment | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Feathered Raiment | CraftingItem=Verisium | CraftingItemCount=480 | ?5=4419 | ?7=3
+Dastard Armour | OriginalBaseType=Dastard Armour | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Dastard Armour | CraftingItem=Verisium | CraftingItemCount=390 | ?5=4419 | ?7=3
+Shrouded Mail | OriginalBaseType=Shrouded Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shrouded Mail | CraftingItem=Verisium | CraftingItemCount=465 | ?5=4419 | ?7=3
+Shrouded Mail | OriginalBaseType=Shrouded Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shrouded Mail | CraftingItem=Verisium | CraftingItemCount=480 | ?5=4419 | ?7=3
+Shrouded Mail | OriginalBaseType=Shrouded Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Shrouded Mail | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Death Mail | OriginalBaseType=Death Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Death Mail | CraftingItem=Verisium | CraftingItemCount=485 | ?5=4419 | ?7=3
+Thane Mail | OriginalBaseType=Thane Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Thane Mail | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Wolfskin Mantle | OriginalBaseType=Wolfskin Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wolfskin Mantle | CraftingItem=Verisium | CraftingItemCount=390 | ?5=4419 | ?7=3
+Conjurer Mantle | OriginalBaseType=Conjurer Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Conjurer Mantle | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Death Mantle | OriginalBaseType=Death Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Death Mantle | CraftingItem=Verisium | CraftingItemCount=465 | ?5=4419 | ?7=3
+Seastorm Mantle | OriginalBaseType=Seastorm Mantle | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Seastorm Mantle | CraftingItem=Verisium | CraftingItemCount=470 | ?5=4419 | ?7=3
+Sleek Jacket | OriginalBaseType=Sleek Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sleek Jacket | CraftingItem=Verisium | CraftingItemCount=390 | ?5=4419 | ?7=3
+Rambler Jacket | OriginalBaseType=Rambler Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Rambler Jacket | CraftingItem=Verisium | CraftingItemCount=470 | ?5=4419 | ?7=3
+Falconer's Jacket | OriginalBaseType=Falconer's Jacket | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Falconer's Jacket | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Austere Garb | OriginalBaseType=Austere Garb | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Austere Garb | CraftingItem=Verisium | CraftingItemCount=470 | ?5=4419 | ?7=3
+Warmonger Greathelm | OriginalBaseType=Warmonger Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Warmonger Greathelm | CraftingItem=Verisium | CraftingItemCount=315 | ?5=4419 | ?7=3
+Masked Greathelm | OriginalBaseType=Masked Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Masked Greathelm | CraftingItem=Verisium | CraftingItemCount=380 | ?5=4419 | ?7=3
+Paragon Greathelm | OriginalBaseType=Paragon Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Paragon Greathelm | CraftingItem=Verisium | CraftingItemCount=420 | ?5=4419 | ?7=3
+Imperial Greathelm | OriginalBaseType=Imperial Greathelm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Imperial Greathelm | CraftingItem=Verisium | CraftingItemCount=460 | ?5=4419 | ?7=3
+Woven Cap | OriginalBaseType=Woven Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Woven Cap | CraftingItem=Verisium | CraftingItemCount=290 | ?5=4419 | ?7=3
+Desert Cap | OriginalBaseType=Desert Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Desert Cap | CraftingItem=Verisium | CraftingItemCount=375 | ?5=4419 | ?7=3
+Trapper Hood | OriginalBaseType=Trapper Hood | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Trapper Hood | CraftingItem=Verisium | CraftingItemCount=410 | ?5=4419 | ?7=3
+Freebooter Cap | OriginalBaseType=Freebooter Cap | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Freebooter Cap | CraftingItem=Verisium | CraftingItemCount=470 | ?5=4419 | ?7=3
+Skycrown Tiara | OriginalBaseType=Skycrown Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Skycrown Tiara | CraftingItem=Verisium | CraftingItemCount=300 | ?5=4419 | ?7=3
+Sorcerous Tiara | OriginalBaseType=Sorcerous Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sorcerous Tiara | CraftingItem=Verisium | CraftingItemCount=375 | ?5=4419 | ?7=3
+Kamasan Tiara | OriginalBaseType=Kamasan Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Kamasan Tiara | CraftingItem=Verisium | CraftingItemCount=410 | ?5=4419 | ?7=3
+Ancestral Tiara | OriginalBaseType=Ancestral Tiara | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ancestral Tiara | CraftingItem=Verisium | CraftingItemCount=495 | ?5=4419 | ?7=3
+Warded Helm | OriginalBaseType=Warded Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Warded Helm | CraftingItem=Verisium | CraftingItemCount=295 | ?5=4419 | ?7=3
+Cryptic Helm | OriginalBaseType=Cryptic Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cryptic Helm | CraftingItem=Verisium | CraftingItemCount=365 | ?5=4419 | ?7=3
+Champion Helm | OriginalBaseType=Champion Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Champion Helm | CraftingItem=Verisium | CraftingItemCount=415 | ?5=4419 | ?7=3
+Gladiatorial Helm | OriginalBaseType=Gladiatorial Helm | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gladiatorial Helm | CraftingItem=Verisium | CraftingItemCount=470 | ?5=4419 | ?7=3
+Druidic Crown | OriginalBaseType=Druidic Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Druidic Crown | CraftingItem=Verisium | CraftingItemCount=295 | ?5=4419 | ?7=3
+Saintly Crown | OriginalBaseType=Saintly Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Saintly Crown | CraftingItem=Verisium | CraftingItemCount=380 | ?5=4419 | ?7=3
+Divine Crown | OriginalBaseType=Divine Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Divine Crown | CraftingItem=Verisium | CraftingItemCount=415 | ?5=4419 | ?7=3
+Cryptic Crown | OriginalBaseType=Cryptic Crown | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cryptic Crown | CraftingItem=Verisium | CraftingItemCount=465 | ?5=4419 | ?7=3
+Brigand Mask | OriginalBaseType=Brigand Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Brigand Mask | CraftingItem=Verisium | CraftingItemCount=305 | ?5=4419 | ?7=3
+Faridun Mask | OriginalBaseType=Faridun Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Faridun Mask | CraftingItem=Verisium | CraftingItemCount=380 | ?5=4419 | ?7=3
+Soaring Mask | OriginalBaseType=Soaring Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Soaring Mask | CraftingItem=Verisium | CraftingItemCount=425 | ?5=4419 | ?7=3
+Grinning Mask | OriginalBaseType=Grinning Mask | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grinning Mask | CraftingItem=Verisium | CraftingItemCount=480 | ?5=4419 | ?7=3
+Knightly Mitts | OriginalBaseType=Knightly Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Knightly Mitts | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Ornate Mitts | OriginalBaseType=Ornate Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Mitts | CraftingItem=Verisium | CraftingItemCount=250 | ?5=4419 | ?7=3
+Vaal Mitts | OriginalBaseType=Vaal Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Mitts | CraftingItem=Verisium | CraftingItemCount=290 | ?5=4419 | ?7=3
+Massive Mitts | OriginalBaseType=Massive Mitts | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Massive Mitts | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Stalking Bracers | OriginalBaseType=Stalking Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Stalking Bracers | CraftingItem=Verisium | CraftingItemCount=220 | ?5=4419 | ?7=3
+Grand Bracers | OriginalBaseType=Grand Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grand Bracers | CraftingItem=Verisium | CraftingItemCount=275 | ?5=4419 | ?7=3
+Barbed Bracers | OriginalBaseType=Barbed Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Barbed Bracers | CraftingItem=Verisium | CraftingItemCount=295 | ?5=4419 | ?7=3
+Polished Bracers | OriginalBaseType=Polished Bracers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Polished Bracers | CraftingItem=Verisium | CraftingItemCount=335 | ?5=4419 | ?7=3
+Grim Gloves | OriginalBaseType=Grim Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grim Gloves | CraftingItem=Verisium | CraftingItemCount=225 | ?5=4419 | ?7=3
+Opulent Gloves | OriginalBaseType=Opulent Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Opulent Gloves | CraftingItem=Verisium | CraftingItemCount=265 | ?5=4419 | ?7=3
+Vaal Gloves | OriginalBaseType=Vaal Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Gloves | CraftingItem=Verisium | CraftingItemCount=305 | ?5=4419 | ?7=3
+Sirenscale Gloves | OriginalBaseType=Sirenscale Gloves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sirenscale Gloves | CraftingItem=Verisium | CraftingItemCount=335 | ?5=4419 | ?7=3
+Steelmail Gauntlets | OriginalBaseType=Steelmail Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Steelmail Gauntlets | CraftingItem=Verisium | CraftingItemCount=205 | ?5=4419 | ?7=3
+Commander Gauntlets | OriginalBaseType=Commander Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Commander Gauntlets | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Cultist Gauntlets | OriginalBaseType=Cultist Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cultist Gauntlets | CraftingItem=Verisium | CraftingItemCount=295 | ?5=4419 | ?7=3
+Blacksteel Gauntlets | OriginalBaseType=Blacksteel Gauntlets | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Blacksteel Gauntlets | CraftingItem=Verisium | CraftingItemCount=355 | ?5=4419 | ?7=3
+Bound Cuffs | OriginalBaseType=Bound Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bound Cuffs | CraftingItem=Verisium | CraftingItemCount=215 | ?5=4419 | ?7=3
+Ancient Cuffs | OriginalBaseType=Ancient Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ancient Cuffs | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Gleaming Cuffs | OriginalBaseType=Gleaming Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gleaming Cuffs | CraftingItem=Verisium | CraftingItemCount=295 | ?5=4419 | ?7=3
+Adherent Cuffs | OriginalBaseType=Adherent Cuffs | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Adherent Cuffs | CraftingItem=Verisium | CraftingItemCount=350 | ?5=4419 | ?7=3
+War Wraps | OriginalBaseType=War Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged War Wraps | CraftingItem=Verisium | CraftingItemCount=210 | ?5=4419 | ?7=3
+Elegant Wraps | OriginalBaseType=Elegant Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Elegant Wraps | CraftingItem=Verisium | CraftingItemCount=275 | ?5=4419 | ?7=3
+Vaal Wraps | OriginalBaseType=Vaal Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Wraps | CraftingItem=Verisium | CraftingItemCount=310 | ?5=4419 | ?7=3
+Secured Wraps | OriginalBaseType=Secured Wraps | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Secured Wraps | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Bulwark Greaves | OriginalBaseType=Bulwark Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bulwark Greaves | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Ornate Greaves | OriginalBaseType=Ornate Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Greaves | CraftingItem=Verisium | CraftingItemCount=325 | ?5=4419 | ?7=3
+Vaal Greaves | OriginalBaseType=Vaal Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Greaves | CraftingItem=Verisium | CraftingItemCount=365 | ?5=4419 | ?7=3
+Tasalian Greaves | OriginalBaseType=Tasalian Greaves | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tasalian Greaves | CraftingItem=Verisium | CraftingItemCount=430 | ?5=4419 | ?7=3
+Cinched Boots | OriginalBaseType=Cinched Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cinched Boots | CraftingItem=Verisium | CraftingItemCount=270 | ?5=4419 | ?7=3
+Cavalry Boots | OriginalBaseType=Cavalry Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cavalry Boots | CraftingItem=Verisium | CraftingItemCount=335 | ?5=4419 | ?7=3
+Dragonscale Boots | OriginalBaseType=Dragonscale Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Dragonscale Boots | CraftingItem=Verisium | CraftingItemCount=375 | ?5=4419 | ?7=3
+Drakeskin Boots | OriginalBaseType=Drakeskin Boots | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Drakeskin Boots | CraftingItem=Verisium | CraftingItemCount=415 | ?5=4419 | ?7=3
+Bound Sandals | OriginalBaseType=Bound Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Bound Sandals | CraftingItem=Verisium | CraftingItemCount=265 | ?5=4419 | ?7=3
+Luxurious Slippers | OriginalBaseType=Luxurious Slippers | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Luxurious Slippers | CraftingItem=Verisium | CraftingItemCount=325 | ?5=4419 | ?7=3
+Sandsworn Sandals | OriginalBaseType=Sandsworn Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sandsworn Sandals | CraftingItem=Verisium | CraftingItemCount=390 | ?5=4419 | ?7=3
+Sekhema Sandals | OriginalBaseType=Sekhema Sandals | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sekhema Sandals | CraftingItem=Verisium | CraftingItemCount=430 | ?5=4419 | ?7=3
+Veteran Sabatons | OriginalBaseType=Veteran Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Veteran Sabatons | CraftingItem=Verisium | CraftingItemCount=265 | ?5=4419 | ?7=3
+Noble Sabatons | OriginalBaseType=Noble Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Noble Sabatons | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Fortress Sabatons | OriginalBaseType=Fortress Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Fortress Sabatons | CraftingItem=Verisium | CraftingItemCount=370 | ?5=4419 | ?7=3
+Blacksteel Sabatons | OriginalBaseType=Blacksteel Sabatons | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Blacksteel Sabatons | CraftingItem=Verisium | CraftingItemCount=405 | ?5=4419 | ?7=3
+Faithful Leggings | OriginalBaseType=Faithful Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Faithful Leggings | CraftingItem=Verisium | CraftingItemCount=280 | ?5=4419 | ?7=3
+Apostle Leggings | OriginalBaseType=Apostle Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Apostle Leggings | CraftingItem=Verisium | CraftingItemCount=315 | ?5=4419 | ?7=3
+Warlock Leggings | OriginalBaseType=Warlock Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Warlock Leggings | CraftingItem=Verisium | CraftingItemCount=385 | ?5=4419 | ?7=3
+Cryptic Leggings | OriginalBaseType=Cryptic Leggings | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Cryptic Leggings | CraftingItem=Verisium | CraftingItemCount=405 | ?5=4419 | ?7=3
+Wanderer Shoes | OriginalBaseType=Wanderer Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Wanderer Shoes | CraftingItem=Verisium | CraftingItemCount=255 | ?5=4419 | ?7=3
+Charmed Shoes | OriginalBaseType=Charmed Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Charmed Shoes | CraftingItem=Verisium | CraftingItemCount=325 | ?5=4419 | ?7=3
+Quickslip Shoes | OriginalBaseType=Quickslip Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Quickslip Shoes | CraftingItem=Verisium | CraftingItemCount=365 | ?5=4419 | ?7=3
+Daggerfoot Shoes | OriginalBaseType=Daggerfoot Shoes | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Daggerfoot Shoes | CraftingItem=Verisium | CraftingItemCount=435 | ?5=4419 | ?7=3
+Royal Tower Shield | OriginalBaseType=Royal Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Royal Tower Shield | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Fortress Tower Shield | OriginalBaseType=Fortress Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Fortress Tower Shield | CraftingItem=Verisium | CraftingItemCount=365 | ?5=4419 | ?7=3
+Vaal Tower Shield | OriginalBaseType=Vaal Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Tower Shield | CraftingItem=Verisium | CraftingItemCount=435 | ?5=4419 | ?7=3
+Tawhoan Tower Shield | OriginalBaseType=Tawhoan Tower Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tawhoan Tower Shield | CraftingItem=Verisium | CraftingItemCount=465 | ?5=4419 | ?7=3
+Mammoth Targe | OriginalBaseType=Mammoth Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Mammoth Targe | CraftingItem=Verisium | CraftingItemCount=330 | ?5=4419 | ?7=3
+Baroque Targe | OriginalBaseType=Baroque Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Baroque Targe | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Soaring Targe | OriginalBaseType=Soaring Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Soaring Targe | CraftingItem=Verisium | CraftingItemCount=425 | ?5=4419 | ?7=3
+Golden Targe | OriginalBaseType=Golden Targe | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Golden Targe | CraftingItem=Verisium | CraftingItemCount=480 | ?5=4419 | ?7=3
+Intricate Crest Shield | OriginalBaseType=Intricate Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Intricate Crest Shield | CraftingItem=Verisium | CraftingItemCount=335 | ?5=4419 | ?7=3
+Sekheman Crest Shield | OriginalBaseType=Sekheman Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sekheman Crest Shield | CraftingItem=Verisium | CraftingItemCount=355 | ?5=4419 | ?7=3
+Vaal Crest Shield | OriginalBaseType=Vaal Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Vaal Crest Shield | CraftingItem=Verisium | CraftingItemCount=420 | ?5=4419 | ?7=3
+Blacksteel Crest Shield | OriginalBaseType=Blacksteel Crest Shield | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Blacksteel Crest Shield | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Ornate Buckler | OriginalBaseType=Ornate Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ornate Buckler | CraftingItem=Verisium | CraftingItemCount=325 | ?5=4419 | ?7=3
+Gutspike Buckler | OriginalBaseType=Gutspike Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Gutspike Buckler | CraftingItem=Verisium | CraftingItemCount=380 | ?5=4419 | ?7=3
+Ancient Buckler | OriginalBaseType=Ancient Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Ancient Buckler | CraftingItem=Verisium | CraftingItemCount=415 | ?5=4419 | ?7=3
+Desert Buckler | OriginalBaseType=Desert Buckler | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Desert Buckler | CraftingItem=Verisium | CraftingItemCount=490 | ?5=4419 | ?7=3
+Druidic Focus | OriginalBaseType=Druidic Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Druidic Focus | CraftingItem=Verisium | CraftingItemCount=335 | ?5=4419 | ?7=3
+Leyline Focus | OriginalBaseType=Leyline Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Leyline Focus | CraftingItem=Verisium | CraftingItemCount=360 | ?5=4419 | ?7=3
+Sacred Focus | OriginalBaseType=Sacred Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacred Focus | CraftingItem=Verisium | CraftingItemCount=410 | ?5=4419 | ?7=3
+Tasalian Focus | OriginalBaseType=Tasalian Focus | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Tasalian Focus | CraftingItem=Verisium | CraftingItemCount=475 | ?5=4419 | ?7=3
+Sacrificial Regalia | OriginalBaseType=Sacrificial Regalia | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacrificial Regalia | CraftingItem=Exceptional Verisium | CraftingItemCount=20 | ?5=4429 | ?7=3
+Sacrificial Regalia | OriginalBaseType=Sacrificial Regalia | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacrificial Regalia | CraftingItem=Exceptional Verisium | CraftingItemCount=20 | ?5=4429 | ?7=3
+Sacrificial Regalia | OriginalBaseType=Sacrificial Regalia | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacrificial Regalia | CraftingItem=Exceptional Verisium | CraftingItemCount=20 | ?5=4429 | ?7=3
+Sacrificial Regalia | OriginalBaseType=Sacrificial Regalia | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Sacrificial Regalia | CraftingItem=Exceptional Verisium | CraftingItemCount=20 | ?5=4429 | ?7=3
+Bastard Sword | OriginalBaseType=Bastard Sword | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Bastard Sword | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=330 + 1 | ?5=4429 | ?7=3
+Vampiric Longsword | OriginalBaseType=Vampiric Longsword | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vampiric Longsword | CraftingItem=Verisium + Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=4000 + 30 + 1 | ?5=4429 | ?7=3
+Vampiric Longsword | OriginalBaseType=Vampiric Longsword | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vampiric Longsword | CraftingItem=Verisium + Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=4000 + 30 + 1 | ?5=4429 | ?7=3
+Vampiric Longsword | OriginalBaseType=Vampiric Longsword | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vampiric Longsword | CraftingItem=Verisium + Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=4000 + 30 + 1 | ?5=4429 | ?7=3
+Vampiric Longsword | OriginalBaseType=Vampiric Longsword | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vampiric Longsword | CraftingItem=Verisium + Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=4000 + 30 + 1 | ?5=4429 | ?7=3
+Arced Blade | OriginalBaseType=Arced Blade | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Arced Blade | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1200 + 1 | ?5=4429 | ?7=3
+Arced Blade | OriginalBaseType=Arced Blade | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Arced Blade | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2500 + 1 | ?5=4429 | ?7=3
+Wooden Club | OriginalBaseType=Wooden Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Wooden Club | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=205 + 1 | ?5=4429 | ?7=3
+Runeforged Wooden Club | OriginalBaseType=Runeforged Wooden Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Wooden Club | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=460 + 1 | ?5=4429 | ?7=3
+Slim Mace | OriginalBaseType=Slim Mace | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Slim Mace | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=430 + 1 | ?5=4429 | ?7=3
+Spiked Club | OriginalBaseType=Spiked Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Spiked Club | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=550 + 1 | ?5=4429 | ?7=3
+Warpick | OriginalBaseType=Warpick | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Warpick | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Morning Star | OriginalBaseType=Morning Star | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Morning Star | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3 + 1 | ?5=4429 | ?7=3
+Kalguuran Forgehammer | OriginalBaseType=Kalguuran Forgehammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Kalguuran Forgehammer | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1500 + 1 | ?5=4429 | ?7=3
+Kalguuran Forgehammer | OriginalBaseType=Kalguuran Forgehammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Kalguuran Forgehammer | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1500 + 1 | ?5=4429 | ?7=3
+Kalguuran Forgehammer | OriginalBaseType=Kalguuran Forgehammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Kalguuran Forgehammer | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1500 + 1 | ?5=4429 | ?7=3
+Kalguuran Forgehammer | OriginalBaseType=Kalguuran Forgehammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Kalguuran Forgehammer | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1500 + 1 | ?5=4429 | ?7=3
+Felled Greatclub | OriginalBaseType=Felled Greatclub | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Felled Greatclub | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=210 + 1 | ?5=4429 | ?7=3
+Runeforged Felled Greatclub | OriginalBaseType=Runeforged Felled Greatclub | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Felled Greatclub | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=805 + 1 | ?5=4429 | ?7=3
+Oak Greathammer | OriginalBaseType=Oak Greathammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Oak Greathammer | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=215 + 1 | ?5=4429 | ?7=3
+Runeforged Oak Greathammer | OriginalBaseType=Runeforged Oak Greathammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Oak Greathammer | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=955 + 1 | ?5=4429 | ?7=3
+Forge Maul | OriginalBaseType=Forge Maul | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Forge Maul | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=475 + 1 | ?5=4429 | ?7=3
+Studded Greatclub | OriginalBaseType=Studded Greatclub | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Studded Greatclub | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=245 + 1 | ?5=4429 | ?7=3
+Runeforged Studded Greatclub | OriginalBaseType=Runeforged Studded Greatclub | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Studded Greatclub | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1835 + 1 | ?5=4429 | ?7=3
+Cultist Greathammer | OriginalBaseType=Cultist Greathammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Cultist Greathammer | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=295 + 1 | ?5=4429 | ?7=3
+Temple Maul | OriginalBaseType=Temple Maul | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Temple Maul | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1600 + 1 | ?5=4429 | ?7=3
+Leaden Greathammer | OriginalBaseType=Leaden Greathammer | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Leaden Greathammer | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=485 + 1 | ?5=4429 | ?7=3
+Crumbling Maul | OriginalBaseType=Crumbling Maul | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Crumbling Maul | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=435 + 1 | ?5=4429 | ?7=3
+Pointed Maul | OriginalBaseType=Pointed Maul | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Pointed Maul | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5000 + 1 | ?5=4429 | ?7=3
+Hardwood Spear | OriginalBaseType=Hardwood Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Hardwood Spear | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=35 + 1 | ?5=4429 | ?7=3
+Ironhead Spear | OriginalBaseType=Ironhead Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Ironhead Spear | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=225 + 1 | ?5=4429 | ?7=3
+Runeforged Ironhead Spear | OriginalBaseType=Runeforged Ironhead Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ironhead Spear | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=860 + 1 | ?5=4429 | ?7=3
+Hunting Spear | OriginalBaseType=Hunting Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Hunting Spear | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Winged Spear | OriginalBaseType=Winged Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Winged Spear | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=395 + 1 | ?5=4429 | ?7=3
+War Spear | OriginalBaseType=War Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged War Spear | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=295 + 1 | ?5=4429 | ?7=3
+Forked Spear | OriginalBaseType=Forked Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Forked Spear | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4429 | ?7=3
+Barbed Spear | OriginalBaseType=Barbed Spear | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Barbed Spear | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1600 + 1 | ?5=4429 | ?7=3
+Wrapped Quarterstaff | OriginalBaseType=Wrapped Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Wrapped Quarterstaff | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=225 + 1 | ?5=4429 | ?7=3
+Long Quarterstaff | OriginalBaseType=Long Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Long Quarterstaff | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=425 + 1 | ?5=4429 | ?7=3
+Runeforged Long Quarterstaff | OriginalBaseType=Runeforged Long Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Long Quarterstaff | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=10 + 1 | ?5=4429 | ?7=3
+Gothic Quarterstaff | OriginalBaseType=Gothic Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Gothic Quarterstaff | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=200 + 1 | ?5=4429 | ?7=3
+Runeforged Gothic Quarterstaff | OriginalBaseType=Runeforged Gothic Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Gothic Quarterstaff | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3500 + 1 | ?5=4429 | ?7=3
+Crescent Quarterstaff | OriginalBaseType=Crescent Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Crescent Quarterstaff | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=920 + 1 | ?5=4429 | ?7=3
+Steelpoint Quarterstaff | OriginalBaseType=Steelpoint Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Steelpoint Quarterstaff | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=320 + 1 | ?5=4429 | ?7=3
+Crude Bow | OriginalBaseType=Crude Bow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Crude Bow | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=15 + 1 | ?5=4429 | ?7=3
+Shortbow | OriginalBaseType=Shortbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Shortbow | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=200 + 1 | ?5=4429 | ?7=3
+Runeforged Shortbow | OriginalBaseType=Runeforged Shortbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Shortbow | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5 + 1 | ?5=4429 | ?7=3
+Warden Bow | OriginalBaseType=Warden Bow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Warden Bow | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=245 + 1 | ?5=4429 | ?7=3
+Recurve Bow | OriginalBaseType=Recurve Bow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Recurve Bow | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=205 + 1 | ?5=4429 | ?7=3
+Composite Bow | OriginalBaseType=Composite Bow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Composite Bow | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=20 + 1 | ?5=4429 | ?7=3
+Dualstring Bow | OriginalBaseType=Dualstring Bow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Dualstring Bow | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=570 + 1 | ?5=4429 | ?7=3
+Zealot Bow | OriginalBaseType=Zealot Bow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Zealot Bow | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=775 + 1 | ?5=4429 | ?7=3
+Makeshift Crossbow | OriginalBaseType=Makeshift Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Makeshift Crossbow | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=210 + 1 | ?5=4429 | ?7=3
+Tense Crossbow | OriginalBaseType=Tense Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Tense Crossbow | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=285 + 1 | ?5=4429 | ?7=3
+Runeforged Tense Crossbow | OriginalBaseType=Runeforged Tense Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tense Crossbow | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1845 + 5 + 1 | ?5=4429 | ?7=3
+Sturdy Crossbow | OriginalBaseType=Sturdy Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Sturdy Crossbow | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=360 + 1 | ?5=4429 | ?7=3
+Dyad Crossbow | OriginalBaseType=Dyad Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Dyad Crossbow | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=605 + 1 | ?5=4429 | ?7=3
+Runeforged Dyad Crossbow | OriginalBaseType=Runeforged Dyad Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Dyad Crossbow | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2000 + 1 | ?5=4429 | ?7=3
+Bombard Crossbow | OriginalBaseType=Bombard Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Bombard Crossbow | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1835 + 9 + 1 | ?5=4429 | ?7=3
+Piercing Crossbow | OriginalBaseType=Piercing Crossbow | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Piercing Crossbow | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=15 + 1 | ?5=4429 | ?7=3
+Changeling Talisman | OriginalBaseType=Changeling Talisman | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Changeling Talisman | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Nettle Talisman | OriginalBaseType=Nettle Talisman | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Nettle Talisman | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=210 + 1 | ?5=4429 | ?7=3
+Runeforged Nettle Talisman | OriginalBaseType=Runeforged Nettle Talisman | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Nettle Talisman | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1960 + 9 + 1 | ?5=4429 | ?7=3
+Familial Talisman | OriginalBaseType=Familial Talisman | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Familial Talisman | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=225 + 1 | ?5=4429 | ?7=3
+Runeforged Familial Talisman | OriginalBaseType=Runeforged Familial Talisman | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Familial Talisman | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1550 + 1 | ?5=4429
+Vicious Talisman | OriginalBaseType=Vicious Talisman | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Vicious Talisman | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4429 | ?7=3
+Shortsword | OriginalBaseType=Shortsword | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Shortsword | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=340 + 1 | ?5=4429 | ?7=3
+Shortsword | OriginalBaseType=Shortsword | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Shortsword | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=310 + 1 | ?5=4429 | ?7=3
+Sanctuary Sword | OriginalBaseType=Sanctuary Sword | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Sanctuary Sword | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1720 + 1 | ?5=4429 | ?7=3
+Glass Shank | OriginalBaseType=Glass Shank | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Glass Shank | CraftingItem=Verisium + Olroth's Crest of the Sun | CraftingItemCount=3000 + 1 | ?5=4429 | ?7=3
+Crone Knife | OriginalBaseType=Crone Knife | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Crone Knife | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=450 + 1 | ?5=4429 | ?7=3
+Bloodletting Dagger | OriginalBaseType=Bloodletting Dagger | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Bloodletting Dagger | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=820 + 1 | ?5=4429 | ?7=3
+Rusted Cuirass | OriginalBaseType=Rusted Cuirass | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rusted Cuirass | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Fur Plate | OriginalBaseType=Fur Plate | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Fur Plate | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=400 + 1 | ?5=4429 | ?7=3
+Iron Cuirass | OriginalBaseType=Iron Cuirass | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Iron Cuirass | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Raider Plate | OriginalBaseType=Raider Plate | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Raider Plate | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Maraketh Cuirass | OriginalBaseType=Maraketh Cuirass | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Maraketh Cuirass | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Steel Plate | OriginalBaseType=Steel Plate | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Steel Plate | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Full Plate | OriginalBaseType=Full Plate | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Full Plate | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=320 + 1 | ?5=4429 | ?7=3
+Vaal Cuirass | OriginalBaseType=Vaal Cuirass | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vaal Cuirass | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=820 + 1 | ?5=4429 | ?7=3
+Leather Vest | OriginalBaseType=Leather Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Leather Vest | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Quilted Vest | OriginalBaseType=Quilted Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Quilted Vest | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Pathfinder Coat | OriginalBaseType=Pathfinder Coat | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Pathfinder Coat | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Shrouded Vest | OriginalBaseType=Shrouded Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Shrouded Vest | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=450 + 1 | ?5=4429 | ?7=3
+Rhoahide Coat | OriginalBaseType=Rhoahide Coat | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rhoahide Coat | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=450 + 1 | ?5=4429 | ?7=3
+Studded Vest | OriginalBaseType=Studded Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Studded Vest | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Scout's Vest | OriginalBaseType=Scout's Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Scout's Vest | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=460 + 1 | ?5=4429 | ?7=3
+Serpentscale Coat | OriginalBaseType=Serpentscale Coat | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Serpentscale Coat | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3730 + 1 | ?5=4429 | ?7=3
+Smuggler Coat | OriginalBaseType=Smuggler Coat | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Smuggler Coat | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5000 + 1 | ?5=4429 | ?7=3
+Strider Vest | OriginalBaseType=Strider Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Strider Vest | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=9200 + 12 + 1 | ?5=4429 | ?7=3
+Exquisite Vest | OriginalBaseType=Exquisite Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Exquisite Vest | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1300 + 1 | ?5=4429 | ?7=3
+Adorned Coat | OriginalBaseType=Adorned Coat | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Adorned Coat | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=6760 + 5 + 1 | ?5=4429 | ?7=3
+Tattered Robe | OriginalBaseType=Tattered Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tattered Robe | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1810 + 1 | ?5=4429 | ?7=3
+Feathered Robe | OriginalBaseType=Feathered Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Feathered Robe | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=430 + 1 | ?5=4429 | ?7=3
+Hexer's Robe | OriginalBaseType=Hexer's Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hexer's Robe | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Bone Raiment | OriginalBaseType=Bone Raiment | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Bone Raiment | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Silk Robe | OriginalBaseType=Silk Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Silk Robe | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1820 + 1 + 1 | ?5=4429 | ?7=3
+Silk Robe | OriginalBaseType=Silk Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Silk Robe | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2500 + 1 + 1 | ?5=4429 | ?7=3
+Keth Raiment | OriginalBaseType=Keth Raiment | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Keth Raiment | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Votive Raiment | OriginalBaseType=Votive Raiment | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Votive Raiment | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=460 + 1 | ?5=4429 | ?7=3
+Altar Robe | OriginalBaseType=Altar Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Altar Robe | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3830 + 1 | ?5=4429 | ?7=3
+Elementalist Robe | OriginalBaseType=Elementalist Robe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Elementalist Robe | CraftingItem=Verisium + Exceptional Verisium + Medved's Crest of the Circle | CraftingItemCount=300 + 1 + 1 | ?5=4429 | ?7=3
+Scholar's Raiment | OriginalBaseType=Scholar's Raiment | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Scholar's Raiment | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1150 + 1 | ?5=4429 | ?7=3
+Havoc Raiment | OriginalBaseType=Havoc Raiment | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Havoc Raiment | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=6140 + 1 | ?5=4429 | ?7=3
+Arcane Raiment | OriginalBaseType=Arcane Raiment | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Arcane Raiment | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=55 + 1 | ?5=4429 | ?7=3
+Chain Mail | OriginalBaseType=Chain Mail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Chain Mail | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Rogue Armour | OriginalBaseType=Rogue Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rogue Armour | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Knight Armour | OriginalBaseType=Knight Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Knight Armour | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=840 + 1 | ?5=4429 | ?7=3
+Cloaked Mail | OriginalBaseType=Cloaked Mail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Cloaked Mail | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Explorer Armour | OriginalBaseType=Explorer Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Explorer Armour | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=810 + 1 | ?5=4429 | ?7=3
+Scale Mail | OriginalBaseType=Scale Mail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Scale Mail | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=830 + 1 | ?5=4429 | ?7=3
+Knight Armour | OriginalBaseType=Knight Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Knight Armour | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=830 + 1 | ?5=4429 | ?7=3
+Knight Armour | OriginalBaseType=Knight Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Knight Armour | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=750 + 1 | ?5=4429 | ?7=3
+Knight Armour | OriginalBaseType=Knight Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Knight Armour | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=600 + 1 | ?5=4429 | ?7=3
+Ancestral Mail | OriginalBaseType=Ancestral Mail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ancestral Mail | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1140 + 1 | ?5=4429 | ?7=3
+Heroic Armour | OriginalBaseType=Heroic Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heroic Armour | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=4920 + 1 + 1 | ?5=4429 | ?7=3
+Maji Platemail | OriginalBaseType=Maji Platemail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Maji Platemail | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2500 + 1 | ?5=4429 | ?7=3
+Pilgrim Vestments | OriginalBaseType=Pilgrim Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Pilgrim Vestments | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Mail Vestments | OriginalBaseType=Mail Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Mail Vestments | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Shaman Mantle | OriginalBaseType=Shaman Mantle | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Shaman Mantle | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=440 + 1 | ?5=4429 | ?7=3
+Plated Vestments | OriginalBaseType=Plated Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ironclad Vestments | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=820 + 1 | ?5=4429 | ?7=3
+Sacrificial Mantle | OriginalBaseType=Sacrificial Mantle | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Sacrificial Mantle | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=460 + 1 | ?5=4429 | ?7=3
+Cleric Vestments | OriginalBaseType=Cleric Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Cleric Vestments | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=470 + 1 | ?5=4429 | ?7=3
+Tideseer Mantle | OriginalBaseType=Tideseer Mantle | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tideseer Mantle | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1160 + 1 | ?5=4429 | ?7=3
+Gilded Vestments | OriginalBaseType=Gilded Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Gilded Vestments | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5360 + 1 | ?5=4429 | ?7=3
+Runemastered Revered Vestments | OriginalBaseType=Runemastered Revered Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Revered Vestments | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=7150 + 1 | ?5=4429 | ?7=3
+Corvus Mantle | OriginalBaseType=Corvus Mantle | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Corvus Mantle | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=24 + 1 | ?5=4429 | ?7=3
+Ornate Ringmail | OriginalBaseType=Ornate Ringmail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ornate Ringmail | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3740 + 1 | ?5=4429 | ?7=3
+Ancient Mail | OriginalBaseType=Ancient Mail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ancient Mail | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1300 + 1 | ?5=4429 | ?7=3
+Hermit Garb | OriginalBaseType=Hermit Garb | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hermit Garb | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Waxed Jacket | OriginalBaseType=Waxed Jacket | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Waxed Jacket | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Marabout Garb | OriginalBaseType=Marabout Garb | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Marabout Garb | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=450 + 1 | ?5=4429 | ?7=3
+Wayfarer Jacket | OriginalBaseType=Wayfarer Jacket | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Wayfarer Jacket | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Anchorite Garb | OriginalBaseType=Anchorite Garb | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Anchorite Garb | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=460 + 1 | ?5=4429 | ?7=3
+Reckoner Jacket | OriginalBaseType=Reckoner Jacket | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Reckoner Jacket | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3770 + 1 | ?5=4429 | ?7=3
+Assassin Garb | OriginalBaseType=Assassin Garb | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Assassin Garb | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=28 + 1 | ?5=4429 | ?7=3
+Primal Markings | OriginalBaseType=Primal Markings | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Primal Markings | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=7500 + 3 + 1 | ?5=4429 | ?7=3
+Garment | OriginalBaseType=Garment | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Garment | CraftingItem=Verisium + Olroth's Crest of the Sun | CraftingItemCount=50000 + 1 | ?5=4429 | ?7=3
+Garment | OriginalBaseType=Garment | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Garment | CraftingItem=Verisium + Olroth's Crest of the Sun | CraftingItemCount=25000 + 1 | ?5=4429 | ?7=3
+Grand Regalia | OriginalBaseType=Grand Regalia | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Grand Regalia | CraftingItem=Verisium + Exceptional Verisium + Vorana's Crest of the Scythe | CraftingItemCount=580 + 2 + 1 | ?5=4429 | ?7=3
+Sacrificial Regalia | OriginalBaseType=Sacrificial Regalia | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Sacrificial Regalia | CraftingItem=Verisium + Exceptional Verisium + Vorana's Crest of the Scythe | CraftingItemCount=560 + 2 + 1 | ?5=4429 | ?7=3
+Rusted Greathelm | OriginalBaseType=Rusted Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rusted Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=160 + 1 | ?5=4429 | ?7=3
+Rusted Greathelm | OriginalBaseType=Rusted Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rusted Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=170 + 1 | ?5=4429 | ?7=3
+Soldier Greathelm | OriginalBaseType=Soldier Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Soldier Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Wrapped Greathelm | OriginalBaseType=Wrapped Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Wrapped Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Spired Greathelm | OriginalBaseType=Spired Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spired Greathelm | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1110 + 1 | ?5=4429 | ?7=3
+Elite Greathelm | OriginalBaseType=Elite Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Elite Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=330 + 1 | ?5=4429 | ?7=3
+Warrior Greathelm | OriginalBaseType=Warrior Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Warrior Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=320 + 1 | ?5=4429 | ?7=3
+Fierce Greathelm | OriginalBaseType=Fierce Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Fierce Greathelm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=170 + 1 | ?5=4429 | ?7=3
+Shabby Hood | OriginalBaseType=Shabby Hood | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Shabby Hood | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Felt Cap | OriginalBaseType=Felt Cap | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Felt Cap | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=320 + 1 | ?5=4429 | ?7=3
+Lace Hood | OriginalBaseType=Lace Hood | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Lace Hood | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=590 + 1 | ?5=4429 | ?7=3
+Hunter Hood | OriginalBaseType=Hunter Hood | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hunter Hood | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=330 + 1 | ?5=4429 | ?7=3
+Viper Cap | OriginalBaseType=Viper Cap | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Viper Cap | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3710 + 1 | ?5=4429 | ?7=3
+Corsair Cap | OriginalBaseType=Corsair Cap | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Corsair Cap | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3760 + 1 | ?5=4429 | ?7=3
+Leatherbound Hood | OriginalBaseType=Leatherbound Hood | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Leatherbound Hood | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2760 + 1 | ?5=4429 | ?7=3
+Velvet Cap | OriginalBaseType=Velvet Cap | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Velvet Cap | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3860 + 1 | ?5=4429 | ?7=3
+Covert Hood | OriginalBaseType=Covert Hood | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Covert Hood | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=600 + 1 | ?5=4429 | ?7=3
+Plumed Cap | OriginalBaseType=Plumed Cap | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Plumed Cap | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3710 + 1 | ?5=4429 | ?7=3
+Twig Circlet | OriginalBaseType=Twig Circlet | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Twig Circlet | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=190 + 1 | ?5=4429 | ?7=3
+Wicker Tiara | OriginalBaseType=Wicker Tiara | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Wicker Tiara | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Beaded Circlet | OriginalBaseType=Beaded Circlet | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Beaded Circlet | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Chain Tiara | OriginalBaseType=Chain Tiara | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Chain Tiara | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1450 + 1 | ?5=4429 | ?7=3
+Feathered Tiara | OriginalBaseType=Feathered Tiara | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Feathered Tiara | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=330 + 1 | ?5=4429 | ?7=3
+Gold Circlet | OriginalBaseType=Gold Circlet | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Gold Circlet | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3860 + 1 | ?5=4429 | ?7=3
+Vermeil Circlet | OriginalBaseType=Vermeil Circlet | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vermeil Circlet | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=840 + 1 | ?5=4429 | ?7=3
+Jade Tiara | OriginalBaseType=Jade Tiara | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Jade Tiara | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=620 + 1 | ?5=4429 | ?7=3
+Twilight Tiara | OriginalBaseType=Twilight Tiara | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Twilight Tiara | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1250 + 1 | ?5=4429 | ?7=3
+Magus Tiara | OriginalBaseType=Magus Tiara | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Magus Tiara | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1180 + 1 + 1 | ?5=4429 | ?7=3
+Brimmed Helm | OriginalBaseType=Brimmed Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Brimmed Helm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Guarded Helm | OriginalBaseType=Guarded Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Guarded Helm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Visored Helm | OriginalBaseType=Visored Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Visored Helm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=320 + 1 | ?5=4429 | ?7=3
+Cowled Helm | OriginalBaseType=Cowled Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Cowled Helm | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=530 + 1 | ?5=4429 | ?7=3
+Shielded Helm | OriginalBaseType=Shielded Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Shielded Helm | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=450 + 1 | ?5=4429 | ?7=3
+Decorated Helm | OriginalBaseType=Decorated Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Decorated Helm | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=4890 + 10 + 1 | ?5=4429 | ?7=3
+Ancient Visor | OriginalBaseType=Ancient Visor | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ancient Visor | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=300 + 1 | ?5=4429 | ?7=3
+Grand Visage | OriginalBaseType=Grand Visage | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Grand Visage | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=4840 + 1 | ?5=4429 | ?7=3
+Iron Crown | OriginalBaseType=Iron Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Iron Crown | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=330 + 1 | ?5=4429 | ?7=3
+Horned Crown | OriginalBaseType=Horned Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Horned Crown | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Cultist Crown | OriginalBaseType=Cultist Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Cultist Crown | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=310 + 1 | ?5=4429 | ?7=3
+Martyr Crown | OriginalBaseType=Martyr Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Martyr Crown | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=830 + 1 | ?5=4429 | ?7=3
+Heavy Crown | OriginalBaseType=Heavy Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heavy Crown | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=440 + 1 | ?5=4429 | ?7=3
+Tenebrous Crown | OriginalBaseType=Tenebrous Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tenebrous Crown | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=300 + 1 | ?5=4429 | ?7=3
+Hewn Mask | OriginalBaseType=Hewn Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hewn Mask | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=330 + 1 | ?5=4429 | ?7=3
+Face Mask | OriginalBaseType=Face Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Face Mask | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=170 + 1 | ?5=4429 | ?7=3
+Hooded Mask | OriginalBaseType=Hooded Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hooded Mask | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=170 + 1 | ?5=4429 | ?7=3
+Veiled Mask | OriginalBaseType=Veiled Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Veiled Mask | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=180 + 1 | ?5=4429 | ?7=3
+Tribal Mask | OriginalBaseType=Tribal Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tribal Mask | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=590 + 1 | ?5=4429 | ?7=3
+Tribal Mask | OriginalBaseType=Tribal Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tribal Mask | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=590 + 1 | ?5=4429 | ?7=3
+Solid Mask | OriginalBaseType=Solid Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Solid Mask | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=590 + 1 | ?5=4429 | ?7=3
+Death Mask | OriginalBaseType=Death Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Death Mask | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3370 + 3 + 1 | ?5=4429 | ?7=3
+Stocky Mitts | OriginalBaseType=Stocky Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Stocky Mitts | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Riveted Mitts | OriginalBaseType=Riveted Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Riveted Mitts | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Tempered Mitts | OriginalBaseType=Tempered Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tempered Mitts | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=150 + 1 | ?5=4429 | ?7=3
+Bolstered Mitts | OriginalBaseType=Bolstered Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Bolstered Mitts | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=150 + 1 | ?5=4429 | ?7=3
+Moulded Mitts | OriginalBaseType=Moulded Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Moulded Mitts | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=400 + 1 | ?5=4429 | ?7=3
+Moulded Mitts | OriginalBaseType=Moulded Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Moulded Mitts | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=400 + 1 | ?5=4429 | ?7=3
+Titan Mitts | OriginalBaseType=Titan Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Titan Mitts | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=400 + 1 | ?5=4429 | ?7=3
+Titan Mitts | OriginalBaseType=Titan Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Titan Mitts | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=450 + 1 | ?5=4429 | ?7=3
+Suede Bracers | OriginalBaseType=Suede Bracers | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Suede Bracers | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=420 + 1 | ?5=4429 | ?7=3
+Firm Bracers | OriginalBaseType=Firm Bracers | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Firm Bracers | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=140 + 1 | ?5=4429 | ?7=3
+Sectioned Bracers | OriginalBaseType=Sectioned Bracers | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Sectioned Bracers | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=150 + 1 | ?5=4429 | ?7=3
+Spined Bracers | OriginalBaseType=Spined Bracers | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spined Bracers | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=490 + 1 | ?5=4429 | ?7=3
+Fine Bracers | OriginalBaseType=Fine Bracers | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Fine Bracers | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1740 + 2 + 1 | ?5=4429 | ?7=3
+Runeforged Engraved Bracers | OriginalBaseType=Runeforged Engraved Bracers | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Engraved Bracers | CraftingItem=Verisium + Exceptional Verisium + Vorana's Crest of the Scythe | CraftingItemCount=330 + 1 + 1 | ?5=4429 | ?7=3
+Torn Gloves | OriginalBaseType=Torn Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torn Gloves | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Sombre Gloves | OriginalBaseType=Sombre Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Sombre Gloves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=140 + 1 | ?5=4429 | ?7=3
+Stitched Gloves | OriginalBaseType=Stitched Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Stitched Gloves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=150 + 1 | ?5=4429 | ?7=3
+Jewelled Gloves | OriginalBaseType=Jewelled Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Jewelled Gloves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=140 + 1 | ?5=4429 | ?7=3
+Intricate Gloves | OriginalBaseType=Intricate Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Intricate Gloves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Pauascale Gloves | OriginalBaseType=Pauascale Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Pauascale Gloves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Embroidered Gloves | OriginalBaseType=Embroidered Gloves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Embroidered Gloves | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1900 + 1 | ?5=4429 | ?7=3
+Ringmail Gauntlets | OriginalBaseType=Ringmail Gauntlets | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ringmail Gauntlets | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=140 + 1 | ?5=4429 | ?7=3
+Layered Gauntlets | OriginalBaseType=Layered Gauntlets | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Layered Gauntlets | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=140 + 1 | ?5=4429 | ?7=3
+Doubled Gauntlets | OriginalBaseType=Doubled Gauntlets | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Doubled Gauntlets | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Plate Gauntlets | OriginalBaseType=Plate Gauntlets | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Plate Gauntlets | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Burnished Gauntlets | OriginalBaseType=Burnished Gauntlets | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Burnished Gauntlets | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Rope Cuffs | OriginalBaseType=Rope Cuffs | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rope Cuffs | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=130 + 1 | ?5=4429 | ?7=3
+Aged Cuffs | OriginalBaseType=Aged Cuffs | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Aged Cuffs | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=150 + 1 | ?5=4429 | ?7=3
+Goldcast Cuffs | OriginalBaseType=Goldcast Cuffs | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Goldcast Cuffs | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Kalguuran Cuffs | OriginalBaseType=Kalguuran Cuffs | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Verisium Cuffs | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=260 + 1 | ?5=4429 | ?7=3
+Gauze Wraps | OriginalBaseType=Gauze Wraps | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Gauze Wraps | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Spiral Wraps | OriginalBaseType=Spiral Wraps | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spiral Wraps | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=500 + 1 | ?5=4429 | ?7=3
+Buckled Wraps | OriginalBaseType=Buckled Wraps | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Buckled Wraps | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=640 + 1 | ?5=4429 | ?7=3
+Furtive Wraps | OriginalBaseType=Furtive Wraps | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Furtive Wraps | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1960 + 1 + 1 | ?5=4429 | ?7=3
+Utility Wraps | OriginalBaseType=Utility Wraps | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Utility Wraps | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2750 + 1 + 1 | ?5=4429 | ?7=3
+Grand Manchettes | OriginalBaseType=Grand Manchettes | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Grand Manchettes | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=4420 + 1 | ?5=4429 | ?7=3
+Rough Greaves | OriginalBaseType=Rough Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rough Greaves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=360 + 1 | ?5=4429 | ?7=3
+Iron Greaves | OriginalBaseType=Iron Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Iron Greaves | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=370 + 1 | ?5=4429 | ?7=3
+Bronze Greaves | OriginalBaseType=Bronze Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Bronze Greaves | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2000 + 1 | ?5=4429 | ?7=3
+Trimmed Greaves | OriginalBaseType=Trimmed Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Trimmed Greaves | CraftingItem=Verisium + Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=5600 + 20 + 1 | ?5=4429 | ?7=3
+Stone Greaves | OriginalBaseType=Stone Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Stone Greaves | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=400 + 1 | ?5=4429 | ?7=3
+Laced Boots | OriginalBaseType=Laced Boots | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Laced Boots | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=710 + 1 | ?5=4429 | ?7=3
+Embossed Boots | OriginalBaseType=Embossed Boots | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Embossed Boots | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=720 + 1 | ?5=4429 | ?7=3
+Studded Boots | OriginalBaseType=Studded Boots | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Studded Boots | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=700 + 1 | ?5=4429 | ?7=3
+Lizardscale Boots | OriginalBaseType=Lizardscale Boots | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Lizardscale Boots | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Cinched Boots | OriginalBaseType=Cinched Boots | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Cinched Boots | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=530 + 1 | ?5=4429 | ?7=3
+Straw Sandals | OriginalBaseType=Straw Sandals | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Straw Sandals | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=200 + 1 | ?5=4429 | ?7=3
+Wrapped Sandals | OriginalBaseType=Wrapped Sandals | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Wrapped Sandals | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=370 + 1 | ?5=4429 | ?7=3
+Lattice Sandals | OriginalBaseType=Lattice Sandals | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Lattice Sandals | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1690 + 1 | ?5=4429 | ?7=3
+Silk Slippers | OriginalBaseType=Silk Slippers | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Silk Slippers | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Feathered Sandals | OriginalBaseType=Feathered Sandals | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Feathered Sandals | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Mail Sabatons | OriginalBaseType=Mail Sabatons | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Mail Sabatons | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=200 + 1 | ?5=4429 | ?7=3
+Braced Sabatons | OriginalBaseType=Braced Sabatons | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Braced Sabatons | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=370 + 1 | ?5=4429 | ?7=3
+Stacked Sabatons | OriginalBaseType=Stacked Sabatons | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Stacked Sabatons | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=390 + 1 | ?5=4429 | ?7=3
+Covered Sabatons | OriginalBaseType=Covered Sabatons | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Covered Sabatons | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=700 + 1 | ?5=4429 | ?7=3
+Secured Leggings | OriginalBaseType=Secured Leggings | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Secured Leggings | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1680 + 1 | ?5=4429 | ?7=3
+Ancient Leggings | OriginalBaseType=Ancient Leggings | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ancient Leggings | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=960 + 1 | ?5=4429 | ?7=3
+Threaded Shoes | OriginalBaseType=Threaded Shoes | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Threaded Shoes | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Hunting Shoes | OriginalBaseType=Hunting Shoes | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hunting Shoes | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Threaded Shoes | OriginalBaseType=Threaded Shoes | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Threaded Shoes | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=520 + 1 | ?5=4429 | ?7=3
+Grand Cuisses | OriginalBaseType=Grand Cuisses | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Grand Cuisses | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5500 + 1 | ?5=4429 | ?7=3
+Splintered Tower Shield | OriginalBaseType=Splintered Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Splintered Tower Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Painted Tower Shield | OriginalBaseType=Painted Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Painted Tower Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Braced Tower Shield | OriginalBaseType=Braced Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Braced Tower Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Barricade Tower Shield | OriginalBaseType=Barricade Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Barricade Tower Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Effigial Tower Shield | OriginalBaseType=Effigial Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Effigial Tower Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Rampart Tower Shield | OriginalBaseType=Rampart Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Rampart Tower Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Heraldric Tower Shield | OriginalBaseType=Heraldric Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heraldric Tower Shield | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2400 + 1 | ?5=4429 | ?7=3
+Glacial Fortress | OriginalBaseType=Glacial Fortress | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Glacial Fortress | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5500 + 2 + 1 | ?5=4429 | ?7=3
+Vaal Tower Shield | OriginalBaseType=Vaal Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Vaal Tower Shield | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=6500 + 1 | ?5=4429 | ?7=3
+Blacksteel Tower Shield | OriginalBaseType=Blacksteel Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Blacksteel Tower Shield | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=5000 + 1 | ?5=4429 | ?7=3
+Hardwood Targe | OriginalBaseType=Hardwood Targe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Hardwood Targe | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Crescent Targe | OriginalBaseType=Crescent Targe | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Crescent Targe | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Blazon Crest Shield | OriginalBaseType=Blazon Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Blazon Crest Shield | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=380 + 1 | ?5=4429 | ?7=3
+Sigil Crest Shield | OriginalBaseType=Sigil Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Sigil Crest Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=230 + 1 | ?5=4429 | ?7=3
+Emblem Crest Shield | OriginalBaseType=Emblem Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Emblem Crest Shield | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=420 + 1 | ?5=4429 | ?7=3
+Jingling Crest Shield | OriginalBaseType=Jingling Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Jingling Crest Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Intricate Crest Shield | OriginalBaseType=Intricate Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Intricate Crest Shield | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3500 + 1 | ?5=4429 | ?7=3
+Omen Crest Shield | OriginalBaseType=Omen Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Omen Crest Shield | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Leather Buckler | OriginalBaseType=Leather Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Leather Buckler | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Wooden Buckler | OriginalBaseType=Wooden Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Wooden Buckler | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Plated Buckler | OriginalBaseType=Plated Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Plated Buckler | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Iron Buckler | OriginalBaseType=Iron Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Iron Buckler | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Ridged Buckler | OriginalBaseType=Ridged Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ridged Buckler | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Spiked Buckler | OriginalBaseType=Spiked Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spiked Buckler | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=430 + 1 | ?5=4429 | ?7=3
+Ornate Buckler | OriginalBaseType=Ornate Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ornate Buckler | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1000 + 1 | ?5=4429 | ?7=3
+Array Buckler | OriginalBaseType=Array Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Array Buckler | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1500 + 1 | ?5=4429 | ?7=3
+Twig Focus | OriginalBaseType=Twig Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Twig Focus | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=220 + 1 | ?5=4429 | ?7=3
+Woven Focus | OriginalBaseType=Woven Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Woven Focus | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=400 + 1 | ?5=4429 | ?7=3
+Antler Focus | OriginalBaseType=Antler Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Antler Focus | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=790 + 1 | ?5=4429 | ?7=3
+Engraved Focus | OriginalBaseType=Engraved Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Engraved Focus | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Tonal Focus | OriginalBaseType=Tonal Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Tonal Focus | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=250 + 1 | ?5=4429 | ?7=3
+Crystal Focus | OriginalBaseType=Crystal Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Crystal Focus | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=240 + 1 | ?5=4429 | ?7=3
+Voodoo Focus | OriginalBaseType=Voodoo Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Voodoo Focus | CraftingItem=Verisium + Medved's Crest of the Circle | CraftingItemCount=420 + 1 | ?5=4429 | ?7=3
+Sacred Focus | OriginalBaseType=Sacred Focus | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Plumed Focus | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2500 + 10 + 1 | ?5=4429 | ?7=3
+Champion Cuirass | OriginalBaseType=Champion Cuirass | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Champion Cuirass | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=39 + 1 | ?5=4429 | ?7=3
+Conqueror Plate | OriginalBaseType=Conqueror Plate | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Conqueror Plate | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=759 + 1 | ?5=4429 | ?7=3
+Venerable Starlit Ore | OriginalBaseType=Venerable Starlit Ore | UniqueName=ITEM_PREFIX | NewBaseType=Venerable Defender | ?5=4429 | NewUniqueName=UNIQUE_ITEM
+Revered Starlit Ore | OriginalBaseType=Revered Starlit Ore | UniqueName=ITEM_PREFIX | NewBaseType=Revered Vestments | ?5=4429 | NewUniqueName=UNIQUE_ITEM
+Veridical Starlit Ore | OriginalBaseType=Veridical Starlit Ore | UniqueName=ITEM_PREFIX | NewBaseType=Veridical Chain | ?5=4429 | NewUniqueName=UNIQUE_ITEM
+Warding Starlit Ore | OriginalBaseType=Warding Starlit Ore | UniqueName=ITEM_PREFIX | NewBaseType=Warding Quarterstaff | ?5=4429 | NewUniqueName=UNIQUE_ITEM
+Starlit Ore | OriginalBaseType=Starlit Ore | UniqueName=ITEM_PREFIX | NewBaseType=Kalguuran Forgehammer | ?5=4429 | NewUniqueName=UNIQUE_ITEM
+Shattered Triskelion | OriginalBaseType=Shattered Triskelion | UniqueName=ITEM_PREFIX | NewBaseType=The Triskelion Reforged | ?5=4429 | ?7=3
+Shattered Triskelion | OriginalBaseType=Shattered Triskelion | UniqueName=ITEM_PREFIX | NewBaseType=The Triskelion Reforged | ?5=4429 | ?7=3
+Crucible Tower Shield | OriginalBaseType=Crucible Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Crucible Tower Shield | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Crucible Tower Shield | OriginalBaseType=Crucible Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Crucible Tower Shield | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Crucible Tower Shield | OriginalBaseType=Crucible Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Crucible Tower Shield | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Crucible Tower Shield | OriginalBaseType=Crucible Tower Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Crucible Tower Shield | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Spiritbone Crown | OriginalBaseType=Spiritbone Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spiritbone Crown | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Spiritbone Crown | OriginalBaseType=Spiritbone Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spiritbone Crown | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Spiritbone Crown | OriginalBaseType=Spiritbone Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spiritbone Crown | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4776 | ?7=3
+Torment Club | OriginalBaseType=Torment Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torment Club | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=15 + 1 | ?5=4775 | ?7=3
+Torment Club | OriginalBaseType=Torment Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torment Club | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=15 + 1 | ?5=4775 | ?7=3
+Torment Club | OriginalBaseType=Torment Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torment Club | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=15 + 1 | ?5=4775 | ?7=3
+Heavy Belt | OriginalBaseType=Heavy Belt | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heavy Belt | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4777 | ?7=3
+Heavy Belt | OriginalBaseType=Heavy Belt | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heavy Belt | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4777 | ?7=3
+Heavy Belt | OriginalBaseType=Heavy Belt | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heavy Belt | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4777 | ?7=3
+Heavy Belt | OriginalBaseType=Heavy Belt | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Heavy Belt | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=25 + 1 | ?5=4777 | ?7=3
+Marching Mace | OriginalBaseType=Marching Mace | UniqueName=UNIQUE_ITEM | NewBaseType=Runeforged Marching Mace | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1140 + 5 + 1 | ?5=4429 | ?7=3
+Torment Club | OriginalBaseType=Torment Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torment Club | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4775 | ?7=3
+Torment Club | OriginalBaseType=Torment Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torment Club | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4775 | ?7=3
+Torment Club | OriginalBaseType=Torment Club | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Torment Club | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4775 | ?7=3
+Aberrant Sledge | OriginalBaseType=Aberrant Sledge | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Aberrant Sledge | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4775 | ?7=3
+Aberrant Sledge | OriginalBaseType=Aberrant Sledge | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Aberrant Sledge | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4775 | ?7=3
+Aberrant Sledge | OriginalBaseType=Aberrant Sledge | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Aberrant Sledge | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4775 | ?7=3
+Aberrant Sledge | OriginalBaseType=Aberrant Sledge | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Aberrant Sledge | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4775 | ?7=3
+Venerable Defender | OriginalBaseType=Venerable Defender | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Venerable Defender | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1800 + 1 + 1 | ?5=4776 | ?7=3
+Venerable Defender | OriginalBaseType=Venerable Defender | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Venerable Defender | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1800 + 1 + 1 | ?5=4776 | ?7=3
+Venerable Defender | OriginalBaseType=Venerable Defender | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Venerable Defender | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1800 + 1 + 1 | ?5=4776 | ?7=3
+Revered Vestments | OriginalBaseType=Revered Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Revered Vestments | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4776 | ?7=3
+Revered Vestments | OriginalBaseType=Revered Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Revered Vestments | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4776 | ?7=3
+Revered Vestments | OriginalBaseType=Revered Vestments | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Revered Vestments | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4776 | ?7=3
+Veridical Chain | OriginalBaseType=Veridical Chain | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Veridical Chain | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4777 | ?7=3
+Veridical Chain | OriginalBaseType=Veridical Chain | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Veridical Chain | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4777 | ?7=3
+Veridical Chain | OriginalBaseType=Veridical Chain | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Veridical Chain | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4777
+Warding Quarterstaff | OriginalBaseType=Warding Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Warding Quarterstaff | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=20 + 1 | ?5=4775 | ?7=3
+Warding Quarterstaff | OriginalBaseType=Warding Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Warding Quarterstaff | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=20 + 1 | ?5=4775 | ?7=3
+Warding Quarterstaff | OriginalBaseType=Warding Quarterstaff | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Warding Quarterstaff | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=20 + 1 | ?5=4775 | ?7=3
+Runic Fork | OriginalBaseType=Runic Fork | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Runic Fork | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=50 + 1 | ?5=4775 | ?7=3
+Runic Fork | OriginalBaseType=Runic Fork | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Runic Fork | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=50 + 1 | ?5=4775 | ?7=3
+Runic Fork | OriginalBaseType=Runic Fork | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Runic Fork | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=50 + 1 | ?5=4775 | ?7=3
+Grasping Mail | OriginalBaseType=Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=5 | ?7=3
+Grasping Mail | OriginalBaseType=Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=5 | ?7=3
+Grasping Mail | OriginalBaseType=Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=5 | ?7=3
+Grasping Mail | OriginalBaseType=Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runeforged Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=5 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runeforged Grasping Mail | OriginalBaseType=Runeforged Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runemastered Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=10 | ?7=3
+Runemastered Grasping Mail | OriginalBaseType=Runemastered Grasping Mail | UniqueName=ITEM_PREFIX | NewBaseType=Runefather's Grasping Mail | CraftingItem=Exceptional Verisium | CraftingItemCount=20 | ?7=3
+Chieftain Cuirass | OriginalBaseType=Chieftain Cuirass | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Chieftain Cuirass | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=20 + 1 | ?5=4429 | ?7=3
+Leather Vest | OriginalBaseType=Leather Vest | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Leather Vest | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3000 + 1 | ?5=4429 | ?7=3
+Lamellar Mail | OriginalBaseType=Lamellar Mail | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Lamellar Mail | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=40 + 1 | ?5=4429 | ?7=3
+Gladiator Armour | OriginalBaseType=Gladiator Armour | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Gladiator Armour | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1100 + 1 | ?5=4429 | ?7=3
+Ascetic Garb | OriginalBaseType=Ascetic Garb | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Ascetic Garb | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=1500 + 1 | ?5=4429 | ?7=3
+Goliath Greathelm | OriginalBaseType=Goliath Greathelm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Goliath Greathelm | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1900 + 1 | ?5=4429 | ?7=3
+Closed Helm | OriginalBaseType=Closed Helm | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Closed Helm | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=30 + 1 | ?5=4429 | ?7=3
+Lavish Crown | OriginalBaseType=Lavish Crown | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Lavish Crown | CraftingItem=Verisium + Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1000 + 10 + 1 | ?5=4429 | ?7=3
+Shaded Mask | OriginalBaseType=Shaded Mask | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Shaded Mask | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=870 + 1 | ?5=4429 | ?7=3
+Destroyer Mitts | OriginalBaseType=Destroyer Mitts | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Destroyer Mitts | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=20 + 1 | ?5=4429 | ?7=3
+Spiral Wraps | OriginalBaseType=Spiral Wraps | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Spiral Wraps | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=1000 + 1 | ?5=4429 | ?7=3
+Reefsteel Greaves | OriginalBaseType=Reefsteel Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Reefsteel Greaves | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=850 + 1 | ?5=4429 | ?7=3
+Monument Greaves | OriginalBaseType=Monument Greaves | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Monument Greaves | CraftingItem=Exceptional Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=20 + 1 | ?5=4429 | ?7=3
+Featherweight Boots | OriginalBaseType=Featherweight Boots | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Featherweight Boots | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=40 + 1 | ?5=4429 | ?7=3
+Bold Sabatons | OriginalBaseType=Bold Sabatons | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Bold Sabatons | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=2800 + 1 | ?5=4429 | ?7=3
+Frayed Shoes | OriginalBaseType=Frayed Shoes | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Frayed Shoes | CraftingItem=Verisium + Uhtred's Crest of the Chalice | CraftingItemCount=3500 + 1 | ?5=4429 | ?7=3
+Deified Crest Shield | OriginalBaseType=Deified Crest Shield | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Deified Crest Shield | CraftingItem=Exceptional Verisium + Olroth's Crest of the Sun | CraftingItemCount=30 + 1 | ?5=4429 | ?7=3
+Laminate Buckler | OriginalBaseType=Laminate Buckler | UniqueName=UNIQUE_ITEM | NewBaseType=Runemastered Laminate Buckler | CraftingItem=Verisium + Vorana's Crest of the Scythe | CraftingItemCount=870 + 1 | ?5=4429 | ?7=3

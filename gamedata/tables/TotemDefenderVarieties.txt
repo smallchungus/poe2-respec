@@ -1,0 +1,4 @@
+Ancestral Spirit Turtle (AncestralTurtleTotemSpirit) | Monster=Ancestral Spirit Turtle (AncestralTurtleTotemSpirit) | ?1=50
+Ancestral Jade Hulk (AncestralJadeHulkTotemSpirit) | Monster=Ancestral Jade Hulk (AncestralJadeHulkTotemSpirit) | ?1=100
+Ancestral Jadecaster (AncestralSpiritCasterTotemSpirit) | Monster=Ancestral Jadecaster (AncestralSpiritCasterTotemSpirit) | ?1=100
+Ancestral Warhorn (AncestralKaruiHornTotemSpirit) | Monster=Ancestral Warhorn (AncestralKaruiHornTotemSpirit) | ?1=100

@@ -1,0 +1,1 @@
+LeagueChallengesCompleted | QuestFlag=LeagueChallengesCompleted | CompletionString=LeagueProgressQuestFlagTrophyAllChallengesComplete | Boss=AllChallengesComplete

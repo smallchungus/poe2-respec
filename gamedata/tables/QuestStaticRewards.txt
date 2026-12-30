@@ -1,0 +1,123 @@
+AscendancyPoints1 | QuestFlag=AscendancyPoints1 | WeaponPassives=0 | ?5=2
+AscendancyPoints2 | QuestFlag=AscendancyPoints2 | WeaponPassives=0 | ?5=2 | CompletionNotification=AscendancyPointsGained
+AscendancyPoints3 | QuestFlag=AscendancyPoints3 | WeaponPassives=0 | ?5=2 | CompletionNotification=AscendancyPointsGained
+AscendancyPoints4 | QuestFlag=AscendancyPoints4 | WeaponPassives=0 | ?5=2 | CompletionNotification=AscendancyPointsGained
+FinnPotionUsed | QuestFlag=FinnPotionUsed | WeaponPassives=0 | RewardStats=base_maximum_life | RewardStatsValues=10 | QuestKey=Ominous Altars (TheOutcast)
+FinalLetterSkillBookUsed | QuestFlag=FinalLetterSkillBookUsed | WeaponPassives=2 | QuestKey=Tradition's Toll (FindTheSuicideNote) | ?7=2
+ManorGargoyleUsed | QuestFlag=ManorGargoyleUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+CroneDropUsed | QuestFlag=CroneDropUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+CrowbellSkillBookUsed | QuestFlag=CrowbellSkillBookUsed | WeaponPassives=2 | RewardStats=number_of_broken_faces | RewardStatsValues=1 | ?7=2
+UnaSkillBookUsed | QuestFlag=UnaSkillBookUsed | WeaponPassives=2 | QuestKey=The Lost Lute (UnaLute) | ?7=2
+SoulCoreConsumableUsed | QuestFlag=SoulCoreConsumableUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+UsedBlindBeastSkillBook | QuestFlag=UsedBlindBeastSkillBook | WeaponPassives=0 | QuestKey=The Blind Beast (Act4KillGoblinBeast)
+PoEM_ACT3_CutsceneComplete | QuestFlag=PoEM_ACT3_CutsceneComplete | WeaponPassives=0 | RewardStats=base_resist_all_elements_% + base_chaos_damage_resistance_% | RewardStatsValues=-30 + -30 | Message=KitavaWeaken1
+ScarecrowDropUsed | QuestFlag=ScarecrowDropUsed | WeaponPassives=0 | RewardStats=base_skill_area_of_effect_+% | RewardStatsValues=10
+SpiritDraught1Used | QuestFlag=SpiritDraught1Used | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+SpiritDraught2Used | QuestFlag=SpiritDraught2Used | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+GuillotineExecutionerDropUsed | QuestFlag=GuillotineExecutionerDropUsed | WeaponPassives=0
+GargoyleGolemDropUsed | QuestFlag=GargoyleGolemDropUsed | WeaponPassives=0
+SerpentClanCasterBossDropUsed | QuestFlag=SerpentClanCasterBossDropUsed | WeaponPassives=2 | RewardStats=number_of_broken_faces | RewardStatsValues=1 | ?7=2
+BoneCultistShieldBossDropUsed | QuestFlag=BoneCultistShieldBossDropUsed | WeaponPassives=0
+DredgeFiendShamanBossDropUsed | QuestFlag=DredgeFiendShamanBossDropUsed | WeaponPassives=0
+QuadrillaBossDropUsed | QuestFlag=QuadrillaBossDropUsed | WeaponPassives=0 | RewardStats=additional_strength | RewardStatsValues=10
+QuadrillaBossSkillBookUsed | QuestFlag=QuadrillaBossSkillBookUsed | WeaponPassives=2 | RewardStats=number_of_broken_faces | RewardStatsValues=1 | ?7=2
+EelMonsterBossDropUsed | QuestFlag=EelMonsterBossDropUsed | WeaponPassives=0
+VaalSunWorshipperBossDropUsed | QuestFlag=VaalSunWorshipperBossDropUsed | WeaponPassives=0
+ViperNapuatziDropUsed | QuestFlag=ViperNapuatziDropUsed | WeaponPassives=0
+VaalBloodPriestessBossDropUsed | QuestFlag=VaalBloodPriestessBossDropUsed | WeaponPassives=0
+ShipwreckBossDropUsed | QuestFlag=ShipwreckBossDropUsed | WeaponPassives=0
+GreatWhiteOneDropUsed | QuestFlag=GreatWhiteOneDropUsed | WeaponPassives=0
+MedicineWomanConsumableUsed | QuestFlag=MedicineWomanConsumableUsed | WeaponPassives=0 | RewardStats=maximum_life_+% | RewardStatsValues=5
+SudokuBossDropUsed | QuestFlag=SudokuBossDropUsed | WeaponPassives=0
+YamaBossDropUsed | QuestFlag=YamaBossDropUsed | WeaponPassives=0
+ChattersawDropUsed | QuestFlag=ChattersawDropUsed | WeaponPassives=0
+TwilightOrderGuardBossUsed | QuestFlag=TwilightOrderGuardBossUsed | WeaponPassives=0
+FountainStatueBossDropUsed | QuestFlag=FountainStatueBossDropUsed | WeaponPassives=0
+FallenGodMinibossDropUsed | QuestFlag=FallenGodMinibossDropUsed | WeaponPassives=0
+ImperialGraveyardKnightDropUsed | QuestFlag=ImperialGraveyardKnightDropUsed | WeaponPassives=0
+SplitPointsTestFlag | QuestFlag=SplitPointsTestFlag | WeaponPassives=0 | ?7=30
+SplitPassiveTestFlagOne | QuestFlag=SplitPassiveTestFlagOne | WeaponPassives=0 | ?7=6
+SacrificialHeartDestroyed | QuestFlag=SacrificialHeartDestroyed | WeaponPassives=2 | ?7=2
+A4BlindBeastSkillBookUsed | QuestFlag=A4BlindBeastSkillBookUsed | WeaponPassives=2 | ?7=2
+A4Tattoo4Used | QuestFlag=A4Tattoo4Used | WeaponPassives=2 | ?7=2
+CyclopsBoss-InterludePart1SkillBookUsed | QuestFlag=CyclopsBoss-InterludePart1SkillBookUsed | WeaponPassives=2 | ?7=2
+DwarvenPipeBoss-InterludePart2SkillBookUsed | QuestFlag=DwarvenPipeBoss-InterludePart2SkillBookUsed | WeaponPassives=2 | ?7=2
+Oriana-InterludePart3SkillBookUsed | QuestFlag=Oriana-InterludePart3SkillBookUsed | WeaponPassives=2 | ?7=2
+BeastKilled-InterludeFinalSkillBookUsed | QuestFlag=BeastKilled-InterludeFinalSkillBookUsed | WeaponPassives=2 | ?7=2
+QimahBoon1_New | QuestFlag=QimahBoon1_New | WeaponPassives=0 | RewardStats=base_resist_all_elements_% | RewardStatsValues=5
+QimahBoon2_New | QuestFlag=QimahBoon2_New | WeaponPassives=0 | RewardStats=base_movement_velocity_+% | RewardStatsValues=3
+QimahBoon3_New | QuestFlag=QimahBoon3_New | WeaponPassives=0 | RewardStats=global_armour_evasion_energy_shield_+% | RewardStatsValues=15
+QimahBoon4_New | QuestFlag=QimahBoon4_New | WeaponPassives=0 | RewardStats=presence_area_+% | RewardStatsValues=20
+QimahBoon5_New | QuestFlag=QimahBoon5_New | WeaponPassives=0 | RewardStats=base_cooldown_speed_+% | RewardStatsValues=12
+QimahBoon6_New | QuestFlag=QimahBoon6_New | WeaponPassives=0 | RewardStats=base_all_attributes | RewardStatsValues=5
+QimahBoon7_New | QuestFlag=QimahBoon7_New | WeaponPassives=0 | RewardStats=experience_gain_+% + base_resist_all_elements_% + base_movement_velocity_+% + global_armour_evasion_energy_shield_+% + presence_area_+% + base_cooldown_speed_+% + all_attributes_+% | RewardStatsValues=5 + -5 + -3 + -15 + -20 + -12 + -5
+DominusEstateLibraryBookUsed | QuestFlag=DominusEstateLibraryBookUsed | WeaponPassives=0 | RewardStats=base_chaos_damage_resistance_% | RewardStatsValues=5
+LogbookQuestRune1Used | QuestFlag=LogbookQuestRune1Used | WeaponPassives=1 | ?7=1
+MillerDefeated | QuestFlag=MillerDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+MudBurrowerQuestDefeatedMudBurrower | QuestFlag=MudBurrowerQuestDefeatedMudBurrower | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+OldForestBossSupportGemAcquired | QuestFlag=OldForestBossSupportGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+RustKingUncutSkillGemAcquired | QuestFlag=RustKingUncutSkillGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+GrimTangleBossSupportGemAcquired | QuestFlag=GrimTangleBossSupportGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+BitterGuyUncutSupportGemAcquired | QuestFlag=BitterGuyUncutSupportGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+BitterGuyHusbandDefeated | QuestFlag=BitterGuyHusbandDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+BitterGuyWifeDefeated | QuestFlag=BitterGuyWifeDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+OghamVillageExecutionerSupportGemPickedUp | QuestFlag=OghamVillageExecutionerSupportGemPickedUp | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+IronCountKilled | QuestFlag=IronCountKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+RathbreakerDefeated | QuestFlag=RathbreakerDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+BalbalaSkillGemPickedUp | QuestFlag=BalbalaSkillGemPickedUp | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+OpenTheDesertGatesKilledBoss | QuestFlag=OpenTheDesertGatesKilledBoss | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+EssenceOfTheWaterGodUsed | QuestFlag=EssenceOfTheWaterGodUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+MastodonTusksUnavailable | QuestFlag=MastodonTusksUnavailable | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+EyeOfTheTitanUsed | QuestFlag=EyeOfTheTitanUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+GiantSkeletonSnakeBossGemPickedUp | QuestFlag=GiantSkeletonSnakeBossGemPickedUp | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+FoundryBossGemPickedUp | QuestFlag=FoundryBossGemPickedUp | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+A2PerennialKingSlain | QuestFlag=A2PerennialKingSlain | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+RootEdgeBossGemAcquired | QuestFlag=RootEdgeBossGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+ChimeralWetlandsBossGemAcquired | QuestFlag=ChimeralWetlandsBossGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+MachinariumBossGemAcquired | QuestFlag=MachinariumBossGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+TreasureVaultHamerDelivered | QuestFlag=TreasureVaultHamerDelivered | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+QueenOfFilthDefeated | QuestFlag=QueenOfFilthDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+KaazuliGemAcquired | QuestFlag=KaazuliGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+ViperNapuatziGemAcquired | QuestFlag=ViperNapuatziGemAcquired | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+DoryaniDefeated | QuestFlag=DoryaniDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+GreaterRuneBlankQuestUsed | QuestFlag=GreaterRuneBlankQuestUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_1_2GoblinGiantBossKilled | QuestFlag=G4_1_2GoblinGiantBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_2_2CaptainRothBossKilled | QuestFlag=G4_2_2CaptainRothBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_3_1GreatWhiteOneKilled | QuestFlag=G4_3_1GreatWhiteOneKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_3_2SirenBossKilled | QuestFlag=G4_3_2SirenBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_4_2YamaKilled | QuestFlag=G4_4_2YamaKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_5_2PrisonerBossKilled | QuestFlag=G4_5_2PrisonerBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_7ScourgeKilled | QuestFlag=G4_7ScourgeKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_8bTwilightOrderBossKilled | QuestFlag=G4_8bTwilightOrderBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+G4_10TwilightOverseerBossKilled | QuestFlag=G4_10TwilightOverseerBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act4BossDefeated | QuestFlag=Act4BossDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+P1_1BossesDefeated | QuestFlag=P1_1BossesDefeated | WeaponPassives=0
+PartOneInterludeReaperBossKilled | QuestFlag=PartOneInterludeReaperBossKilled | WeaponPassives=0
+P1_4SentinelsKilled | QuestFlag=P1_4SentinelsKilled | WeaponPassives=0
+PartOneInterludeBaronBaronessBossKilled | QuestFlag=PartOneInterludeBaronBaronessBossKilled | WeaponPassives=0
+PartTwoInterludeSerpentClanBossKilled | QuestFlag=PartTwoInterludeSerpentClanBossKilled | WeaponPassives=0
+PartTwoInterludeFireBeastBossKilled | QuestFlag=PartTwoInterludeFireBeastBossKilled | WeaponPassives=0
+PartTwoInterludeFaridunSwordmasterBossKilled | QuestFlag=PartTwoInterludeFaridunSwordmasterBossKilled | WeaponPassives=0
+P3_3BossDefeated | QuestFlag=P3_3BossDefeated | WeaponPassives=0
+P3_6BossDefeated | QuestFlag=P3_6BossDefeated | WeaponPassives=0
+P3_7BossDefeated | QuestFlag=P3_7BossDefeated | WeaponPassives=0
+G5_6_7_FishCaught | QuestFlag=G5_6_7_FishCaught | WeaponPassives=1
+TwilightOrderBossBruteKilled | QuestFlag=TwilightOrderBossBruteKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+SlumsBossDefeated | QuestFlag=SlumsBossDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+CisternRatKingDefeated | QuestFlag=CisternRatKingDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act5CradleLibraryScrollUsed | QuestFlag=Act5CradleLibraryScrollUsed | WeaponPassives=0 | RewardStats=dummy_stat_display_nothing | RewardStatsValues=1 | Message=CradleScrollGainStatDescription
+G5_5FountainBossKilled | QuestFlag=G5_5FountainBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+TemplesBossKilled | QuestFlag=TemplesBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+BlightedCryptCompleteAndRewardUsed | QuestFlag=BlightedCryptCompleteAndRewardUsed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act5GemlingMinibossKilled | QuestFlag=Act5GemlingMinibossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act5CradleBossKilled | QuestFlag=Act5CradleBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+ProcessionBossDefeated | QuestFlag=ProcessionBossDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+NobleTerracesBossDefeated | QuestFlag=NobleTerracesBossDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act5BossDefeated | QuestFlag=Act5BossDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+AsalasNightmareBossKilled | QuestFlag=AsalasNightmareBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+DoryaniNightmareBossKilled | QuestFlag=DoryaniNightmareBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+TavakaiNightmareBossKilled | QuestFlag=TavakaiNightmareBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act6OrianaBossDefeated | QuestFlag=Act6OrianaBossDefeated | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Beast_Killed | QuestFlag=Beast_Killed | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act5DenOfPleasureBossKilled | QuestFlag=Act5DenOfPleasureBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1
+Act5GladiatorArenaBossKilled | QuestFlag=Act5GladiatorArenaBossKilled | WeaponPassives=0 | RewardStats=number_of_broken_faces | RewardStatsValues=1

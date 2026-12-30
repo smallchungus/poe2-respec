@@ -1,0 +1,21 @@
+CurrencyAddEquipmentSocket | BaseItemType=Artificer's Orb | Count=20 | DisplayText=20 Artificer's Orbs
+CurrencyUpgradeToRare | BaseItemType=Orb of Alchemy | Count=10 | DisplayText=10 Orbs of Alchemy
+CurrencyUpgradeMagicToRare | BaseItemType=Regal Orb | Count=20 | DisplayText=20 Regal Orbs
+CurrencyUpgradeMagicToRare2 | BaseItemType=Greater Regal Orb | Count=10 | DisplayText=10 Greater Regal Orbs
+CurrencyUpgradeMagicToRare3 | BaseItemType=Perfect Regal Orb | Count=3 | DisplayText=3 Perfect Regal Orbs
+CurrencyRerollRare | BaseItemType=Chaos Orb | Count=10 | DisplayText=10 Chaos Orbs
+CurrencyRerollRare2 | BaseItemType=Greater Chaos Orb | Count=5 | DisplayText=5 Greater Chaos Orbs
+CurrencyRerollRare3 | BaseItemType=Perfect Chaos Orb | Count=3 | DisplayText=3 Perfect Chaos Orbs
+CurrencyCorrupt | BaseItemType=Vaal Orb | Count=10 | DisplayText=10 Vaal Orbs
+CurrencyAddModToRare | BaseItemType=Exalted Orb | Count=20 | DisplayText=20 Exalted Orbs
+CurrencyAddModToRare2 | BaseItemType=Greater Exalted Orb | Count=10 | DisplayText=10 Greater Exalted Orbs
+CurrencyAddModToRare3 | BaseItemType=Perfect Exalted Orb | Count=3 | DisplayText=3 Perfect Exalted Orbs
+CurrencyModValues | BaseItemType=Divine Orb | Count=2 | DisplayText=2 Divine Orbs
+CurrencyModValues2 | BaseItemType=Divine Orb | Count=5 | DisplayText=5 Divine Orbs
+CurrencyRemoveMod | BaseItemType=Orb of Annulment | Count=3 | DisplayText=3 Orb of Annulments
+CurrencyUpgradeRandomly | BaseItemType=Orb of Chance | Count=3 | DisplayText=3 Orbs of Chance
+CurrencyArmourQuality | BaseItemType=Armourer's Scrap | Count=20 | DisplayText=20 Armourer's Scraps
+CurrencyWeaponQuality | BaseItemType=Blacksmith's Whetstone | Count=20 | DisplayText=20 Blacksmith's Whetstones
+CurrencyMagicQuality | BaseItemType=Arcanist's Etcher | Count=20 | DisplayText=20 Arcanist's Etchers
+CurrencyFlaskQuality | BaseItemType=Glassblower's Bauble | Count=20 | DisplayText=20 Glassblower's Baubles
+CurrencyGemQuality | BaseItemType=Gemcutter's Prism | Count=10 | DisplayText=10 Gemcutter's Prisms

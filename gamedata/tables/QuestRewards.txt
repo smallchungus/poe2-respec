@@ -1,0 +1,216 @@
+TheMiller | RewardOffer=TheMiller | RewardOrder=0 | Reward=Uncut Skill Gem (Level 1) | RewardLevel=1 | RewardStack=1 | ?13=5031 | ?21=yes
+MudBurrower | RewardOffer=MudBurrower | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=4 | RewardStack=1 | ?13=5031 | ?21=yes
+TreeOfSouls | RewardOffer=TreeOfSouls | RewardOrder=0 | Reward=Runed Spikes | RewardLevel=1 | RewardStack=1 | ?13=5031
+UnaLute | RewardOffer=UnaLute | RewardOrder=0 | Reward=Book of Specialisation | RewardLevel=1 | RewardStack=1 | ?13=5031
+GraveyardFight | RewardOffer=GraveyardFight | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=8 | RewardStack=1 | ?13=5031 | ?21=yes
+TheOutcast | RewardOffer=TheOutcast | RewardOrder=0 | Reward=Ruby Charm | RewardLevel=11 | RewardRarity=Normal | RewardStack=1 | ?13=5031
+TheOutcast | RewardOffer=TheOutcast | RewardOrder=1 | Reward=Sapphire Charm | RewardLevel=11 | RewardRarity=Normal | RewardStack=1 | ?13=5031
+TheOutcast | RewardOffer=TheOutcast | RewardOrder=2 | Reward=Topaz Charm | RewardLevel=11 | RewardRarity=Normal | RewardStack=1 | ?13=5031
+BlankRuneQuest | RewardOffer=BlankRuneQuest | RewardOrder=0 | Reward=Lesser Desert Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuest | RewardOffer=BlankRuneQuest | RewardOrder=1 | Reward=Lesser Glacial Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuest | RewardOffer=BlankRuneQuest | RewardOrder=2 | Reward=Lesser Storm Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuest | RewardOffer=BlankRuneQuest | RewardOrder=3 | Reward=Lesser Iron Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+GreaterBlankRuneQuest | RewardOffer=GreaterBlankRuneQuest | RewardOrder=0 | Reward=Greater Desert Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+GreaterBlankRuneQuest | RewardOffer=GreaterBlankRuneQuest | RewardOrder=1 | Reward=Greater Glacial Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+GreaterBlankRuneQuest | RewardOffer=GreaterBlankRuneQuest | RewardOrder=2 | Reward=Greater Storm Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+GreaterBlankRuneQuest | RewardOffer=GreaterBlankRuneQuest | RewardOrder=3 | Reward=Greater Iron Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+GreaterBlankRuneQuest | RewardOffer=GreaterBlankRuneQuest | RewardOrder=4 | Reward=Greater Body Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+GreaterBlankRuneQuest | RewardOffer=GreaterBlankRuneQuest | RewardOrder=5 | Reward=Greater Mind Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuestConquerors | RewardOffer=BlankRuneQuestConquerors | RewardOrder=0 | Reward=Lesser Desert Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuestConquerors | RewardOffer=BlankRuneQuestConquerors | RewardOrder=1 | Reward=Lesser Glacial Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuestConquerors | RewardOffer=BlankRuneQuestConquerors | RewardOrder=2 | Reward=Lesser Storm Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+BlankRuneQuestConquerors | RewardOffer=BlankRuneQuestConquerors | RewardOrder=3 | Reward=Lesser Iron Rune | RewardLevel=1 | RewardStack=1 | ?13=5031
+TheExecutioner | RewardOffer=TheExecutioner | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=15 | RewardStack=1 | ?13=5031 | ?21=yes
+TheIronCount | RewardOffer=TheIronCount | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=15 | RewardStack=1 | ?13=5031 | ?21=yes
+CaravanRescue | RewardOffer=CaravanRescue | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=16 | RewardStack=1 | ?13=5031 | ?21=yes
+OpenTheDesertGates | RewardOffer=OpenTheDesertGates | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=23 | RewardStack=1 | ?13=5031 | ?21=yes
+HornOfTheVastiri | RewardOffer=HornOfTheVastiri | RewardOrder=0 | Reward=The Horn of the Vastiri | RewardLevel=1 | RewardStack=1 | ?13=5031
+FindTheSuicideNote | RewardOffer=FindTheSuicideNote | RewardOrder=0 | Reward=Book of Specialisation | RewardLevel=1 | RewardStack=1 | ?13=5031
+AscentToPower | RewardOffer=AscentToPower | RewardOrder=0 | Reward=Urn Relic | RewardLevel=22 | RewardRarity=Magic | RewardStack=1 | ?11=yes | ?13=5031
+AscentToPower2 | RewardOffer=AscentToPower2 | RewardOrder=0 | Reward=Balbala's Barya | RewardLevel=1 | RewardRarity=Normal | RewardStack=1 | ?13=5031
+PryTheFlameRuby | RewardOffer=PryTheFlameRuby | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=21 | RewardStack=1 | ?13=5031 | ?21=yes
+BurnTheWaterGoddess | RewardOffer=BurnTheWaterGoddess | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=20 | RewardStack=1 | ?13=5031 | ?21=yes
+StealTheMastodonTusks | RewardOffer=StealTheMastodonTusks | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=20 | RewardStack=1 | ?13=5031 | ?21=yes
+Act4KillGoblinBeast | RewardOffer=Act4KillGoblinBeast | RewardOrder=0 | Reward=Sulphite Potion | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act4ScourgeSkies | RewardOffer=Act4ScourgeSkies | RewardOrder=0 | Reward=Ruby Ring | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4ScourgeSkies | RewardOffer=Act4ScourgeSkies | RewardOrder=1 | Reward=Sapphire Ring | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4ScourgeSkies | RewardOffer=Act4ScourgeSkies | RewardOrder=2 | Reward=Topaz Ring | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4ScourgeSkies | RewardOffer=Act4ScourgeSkies | RewardOrder=3 | Reward=Amethyst Ring | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4KillSiren | RewardOffer=Act4KillSiren | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=48 | RewardStack=1 | ?13=5031 | ?21=yes
+Act4KillPrisoner | RewardOffer=Act4KillPrisoner | RewardOrder=0 | Reward=Amber Amulet | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4KillPrisoner | RewardOffer=Act4KillPrisoner | RewardOrder=1 | Reward=Jade Amulet | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4KillPrisoner | RewardOffer=Act4KillPrisoner | RewardOrder=2 | Reward=Lapis Amulet | RewardLevel=45 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act4RescueMedicineWoman | RewardOffer=Act4RescueMedicineWoman | RewardOrder=0 | Reward=Kaom's Lesson | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act4RescueMedicineWoman | RewardOffer=Act4RescueMedicineWoman | RewardOrder=1 | Reward=Rakiata's Lesson | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act4DeliriumUnlock | RewardOffer=Act4DeliriumUnlock | RewardOrder=0 | Reward=Verisium Spikes | RewardLevel=1 | RewardStack=1 | ?13=5031
+JungleDepthsLandmark | RewardOffer=JungleDepthsLandmark | RewardOrder=0 | Reward=Rawhide Belt | RewardLevel=39 | RewardRarity=Rare | RewardStack=1 | ?13=5031
+JungleDepthsLandmark | RewardOffer=JungleDepthsLandmark | RewardOrder=1 | Reward=Linen Belt | RewardLevel=39 | RewardRarity=Rare | RewardStack=1 | ?13=5031
+CleanseTheSnakePit | RewardOffer=CleanseTheSnakePit | RewardOrder=0 | Reward=Venom Draught of Stone | RewardLevel=1 | RewardStack=1 | ?13=5031
+CleanseTheSnakePit | RewardOffer=CleanseTheSnakePit | RewardOrder=1 | Reward=Venom Draught of the Veil | RewardLevel=1 | RewardStack=1 | ?13=5031
+CleanseTheSnakePit | RewardOffer=CleanseTheSnakePit | RewardOrder=2 | Reward=Venom Draught of Clarity | RewardLevel=1 | RewardStack=1 | ?13=5031
+CleanseTheSnakePit2 | RewardOffer=CleanseTheSnakePit2 | RewardOrder=0 | Reward=Artificer's Orb | RewardLevel=1 | RewardStack=1 | ?13=5031
+RaidTheTreasureVault | RewardOffer=RaidTheTreasureVault | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=41 | RewardStack=1 | ?13=5031 | ?21=yes
+RaidTheTreasureVault2 | RewardOffer=RaidTheTreasureVault2 | RewardOrder=0 | Reward=Artificer's Orb | RewardLevel=1 | RewardStack=1 | ?13=5031
+KillTheBogWitch | RewardOffer=KillTheBogWitch | RewardOrder=0 | Reward=Thawing Charm | RewardLevel=38 | RewardRarity=Magic | RewardStack=1 | ?11=yes | ?13=5031
+KillTheBogWitch | RewardOffer=KillTheBogWitch | RewardOrder=1 | Reward=Staunching Charm | RewardLevel=38 | RewardRarity=Magic | RewardStack=1 | ?11=yes | ?13=5031
+KillTheBogWitch | RewardOffer=KillTheBogWitch | RewardOrder=2 | Reward=Antidote Charm | RewardLevel=38 | RewardRarity=Magic | RewardStack=1 | ?11=yes | ?13=5031
+KillTheBogWitch | RewardOffer=KillTheBogWitch | RewardOrder=3 | Reward=Dousing Charm | RewardLevel=38 | RewardRarity=Magic | RewardStack=1 | ?11=yes | ?13=5031
+KillTheBogWitch | RewardOffer=KillTheBogWitch | RewardOrder=4 | Reward=Grounding Charm | RewardLevel=38 | RewardRarity=Magic | RewardStack=1 | ?11=yes | ?13=5031
+UltimatumQuestKey | RewardOffer=UltimatumQuestKey | RewardOrder=0 | Reward=Chimeral Inscribed Ultimatum | RewardLevel=1 | RewardRarity=Normal | RewardStack=1 | ?13=5031
+SearchForTheVaalRepository | RewardOffer=SearchForTheVaalRepository | RewardOrder=0 | Reward=Waystone (Tier 1) | RewardLevel=65 | RewardRarity=Normal | RewardStack=1 | ?13=5031 | ?21=yes
+FindTheSpearPiecesBoatCharter | RewardOffer=FindTheSpearPiecesBoatCharter | RewardOrder=0 | Reward=Boat Charter | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act4GenericGemReward1 | RewardOffer=Act4GenericGemReward1 | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=48 | RewardStack=1 | ?13=5031 | ?21=yes
+Act4GenericGemReward2 | RewardOffer=Act4GenericGemReward2 | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=48 | RewardStack=1 | ?13=5031 | ?21=yes
+Act4GenericGemReward3 | RewardOffer=Act4GenericGemReward3 | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=48 | RewardStack=1 | ?13=5031 | ?21=yes
+Act4GenericGemReward4 | RewardOffer=Act4GenericGemReward4 | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=48 | RewardStack=1 | ?13=5031 | ?21=yes
+HallsOfTheDeadBlankTattoo1 | RewardOffer=HallsOfTheDeadBlankTattoo1 | RewardOrder=0 | Reward=Dexterity Tattoo of Tawhoa | RewardLevel=1 | RewardStack=1 | ?13=5031
+HallsOfTheDeadBlankTattoo1 | RewardOffer=HallsOfTheDeadBlankTattoo1 | RewardOrder=1 | Reward=Lightning Tattoo of Tawhoa | RewardLevel=1 | RewardStack=1 | ?13=5031
+HallsOfTheDeadBlankTattoo2 | RewardOffer=HallsOfTheDeadBlankTattoo2 | RewardOrder=0 | Reward=Intelligence Tattoo of Tasalio | RewardLevel=1 | RewardStack=1 | ?13=5031
+HallsOfTheDeadBlankTattoo2 | RewardOffer=HallsOfTheDeadBlankTattoo2 | RewardOrder=1 | Reward=Cold Tattoo of Tasalio | RewardLevel=1 | RewardStack=1 | ?13=5031
+HallsOfTheDeadBlankTattoo3 | RewardOffer=HallsOfTheDeadBlankTattoo3 | RewardOrder=0 | Reward=Strength Tattoo of Ngamahu | RewardLevel=1 | RewardStack=1 | ?13=5031
+HallsOfTheDeadBlankTattoo3 | RewardOffer=HallsOfTheDeadBlankTattoo3 | RewardOrder=1 | Reward=Fire Tattoo of Ngamahu | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act5EstatesRescueTibbsAndTullina | RewardOffer=Act5EstatesRescueTibbsAndTullina | RewardOrder=0 | Reward=Reefsteel Greaves | RewardLevel=44 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act5EstatesRescueTibbsAndTullina | RewardOffer=Act5EstatesRescueTibbsAndTullina | RewardOrder=1 | Reward=Flared Boots | RewardLevel=44 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act5EstatesRescueTibbsAndTullina | RewardOffer=Act5EstatesRescueTibbsAndTullina | RewardOrder=2 | Reward=Flax Sandals | RewardLevel=44 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act5EstatesRescueTibbsAndTullina | RewardOffer=Act5EstatesRescueTibbsAndTullina | RewardOrder=3 | Reward=Covered Sabatons | RewardLevel=44 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act5EstatesRescueTibbsAndTullina | RewardOffer=Act5EstatesRescueTibbsAndTullina | RewardOrder=4 | Reward=Weaver Leggings | RewardLevel=44 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act5EstatesRescueTibbsAndTullina | RewardOffer=Act5EstatesRescueTibbsAndTullina | RewardOrder=5 | Reward=Steelpoint Shoes | RewardLevel=44 | RewardRarity=Magic | RewardStack=1 | ?13=5031
+Act5IceCistern | RewardOffer=Act5IceCistern | RewardOrder=0 | Reward=Mysterious Vial | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act5GladiatorArena | RewardOffer=Act5GladiatorArena | RewardOrder=0 | Reward=Book of Specialisation | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act5BlightedCore | RewardOffer=Act5BlightedCore | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=58 | RewardStack=1 | ?13=5031 | ?21=yes
+Act5DenOfPleasure | RewardOffer=Act5DenOfPleasure | RewardOrder=0 | Reward=Rogue's Marker | RewardLevel=1 | RewardStack=5 | ?13=5031
+EndgameQuestlineTier1 | RewardOffer=EndgameQuestlineTier1 | RewardOrder=0 | Reward=Crystalline Core of Knowledge I | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier2 | RewardOffer=EndgameQuestlineTier2 | RewardOrder=0 | Reward=Crystalline Core of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier3 | RewardOffer=EndgameQuestlineTier3 | RewardOrder=0 | Reward=Crystalline Core of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier4 | RewardOffer=EndgameQuestlineTier4 | RewardOrder=0 | Reward=Crystalline Core of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier5 | RewardOffer=EndgameQuestlineTier5 | RewardOrder=0 | Reward=Crystalline Core of Knowledge V | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier6 | RewardOffer=EndgameQuestlineTier6 | RewardOrder=0 | Reward=Crystalline Core of Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier7 | RewardOffer=EndgameQuestlineTier7 | RewardOrder=0 | Reward=Crystalline Core of Knowledge VII | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier8 | RewardOffer=EndgameQuestlineTier8 | RewardOrder=0 | Reward=Crystalline Core of Knowledge VIII | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier9 | RewardOffer=EndgameQuestlineTier9 | RewardOrder=0 | Reward=Crystalline Core of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier10 | RewardOffer=EndgameQuestlineTier10 | RewardOrder=0 | Reward=Crystalline Core of Knowledge X | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier11 | RewardOffer=EndgameQuestlineTier11 | RewardOrder=0 | Reward=Crystalline Core of Knowledge XI | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier12 | RewardOffer=EndgameQuestlineTier12 | RewardOrder=0 | Reward=Crystalline Core of Knowledge V | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier13 | RewardOffer=EndgameQuestlineTier13 | RewardOrder=0 | Reward=Crystalline Core of Knowledge XIII | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier14 | RewardOffer=EndgameQuestlineTier14 | RewardOrder=0 | Reward=Crystalline Core of Knowledge XIV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestlineTier15 | RewardOffer=EndgameQuestlineTier15 | RewardOrder=0 | Reward=Crystalline Core of Knowledge VI | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameUniqueMaps1 | RewardOffer=EndgameUniqueMaps1 | RewardOrder=0 | Reward=Book of Unique Knowledge I | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameUniqueMaps2 | RewardOffer=EndgameUniqueMaps2 | RewardOrder=0 | Reward=Book of Unique Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameUniqueMaps3 | RewardOffer=EndgameUniqueMaps3 | RewardOrder=0 | Reward=Book of Unique Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameUniqueMaps4 | RewardOffer=EndgameUniqueMaps4 | RewardOrder=0 | Reward=Book of Unique Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameUniqueMaps5 | RewardOffer=EndgameUniqueMaps5 | RewardOrder=0 | Reward=Book of Unique Knowledge V | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameQuestInvestigateTower | RewardOffer=EndgameQuestInvestigateTower | RewardOrder=0 | Reward=Vanquisher's Book of Knowledge V | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueDelirium1 | RewardOffer=EndgameLeagueDelirium1 | RewardOrder=0 | Reward=Delirium Tablet | RewardLevel=70 | RewardStack=1 | ?13=5031
+EndgameLeagueDelirium2 | RewardOffer=EndgameLeagueDelirium2 | RewardOrder=0 | Reward=Deranging Book of Knowledge I | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueRitual1 | RewardOffer=EndgameLeagueRitual1 | RewardOrder=0 | Reward=Ritual Tablet | RewardLevel=70 | RewardStack=1 | ?13=5031
+EndgameLeagueRitual2 | RewardOffer=EndgameLeagueRitual2 | RewardOrder=0 | Reward=Ritualistic Book of Knowledge I | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueExpedition1 | RewardOffer=EndgameLeagueExpedition1 | RewardOrder=0 | Reward=Expedition Tablet | RewardLevel=70 | RewardStack=1 | ?13=5031
+EndgameLeagueExpedition2 | RewardOffer=EndgameLeagueExpedition2 | RewardOrder=0 | Reward=Runic Book of Knowledge I | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgamePrecursorTower | RewardOffer=EndgamePrecursorTower | RewardOrder=0 | Reward=Irradiated Tablet | RewardLevel=70 | RewardStack=1 | ?13=5031
+EndgameBreachAtlasSkillBooks2 | RewardOffer=EndgameBreachAtlasSkillBooks2 | RewardOrder=0 | Reward=Otherworldly Book of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameBreachAtlasSkillBooks3 | RewardOffer=EndgameBreachAtlasSkillBooks3 | RewardOrder=0 | Reward=Otherworldly Book of Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameBreachAtlasSkillBooks4 | RewardOffer=EndgameBreachAtlasSkillBooks4 | RewardOrder=0 | Reward=Otherworldly Book of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameRitualAtlasSkillBooks2 | RewardOffer=EndgameRitualAtlasSkillBooks2 | RewardOrder=0 | Reward=Ritualistic Book of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameRitualAtlasSkillBooks3 | RewardOffer=EndgameRitualAtlasSkillBooks3 | RewardOrder=0 | Reward=Ritualistic Book of Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameRitualAtlasSkillBooks4 | RewardOffer=EndgameRitualAtlasSkillBooks4 | RewardOrder=0 | Reward=Ritualistic Book of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameExpeditionAtlasSkillBooks2 | RewardOffer=EndgameExpeditionAtlasSkillBooks2 | RewardOrder=0 | Reward=Runic Book of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameExpeditionAtlasSkillBooks3 | RewardOffer=EndgameExpeditionAtlasSkillBooks3 | RewardOrder=0 | Reward=Runic Book of Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameExpeditionAtlasSkillBooks4 | RewardOffer=EndgameExpeditionAtlasSkillBooks4 | RewardOrder=0 | Reward=Runic Book of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameDeliriumAtlasSkillBooks2 | RewardOffer=EndgameDeliriumAtlasSkillBooks2 | RewardOrder=0 | Reward=Deranging Book of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameDeliriumAtlasSkillBooks3 | RewardOffer=EndgameDeliriumAtlasSkillBooks3 | RewardOrder=0 | Reward=Deranging Book of Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameDeliriumAtlasSkillBooks4 | RewardOffer=EndgameDeliriumAtlasSkillBooks4 | RewardOrder=0 | Reward=Deranging Book of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMapBossAtlasSkillBooks1 | RewardOffer=EndgameMapBossAtlasSkillBooks1 | RewardOrder=0 | Reward=Vanquisher's Book of Knowledge I | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMapBossAtlasSkillBooks2 | RewardOffer=EndgameMapBossAtlasSkillBooks2 | RewardOrder=0 | Reward=Vanquisher's Book of Knowledge II | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMapBossAtlasSkillBooks3 | RewardOffer=EndgameMapBossAtlasSkillBooks3 | RewardOrder=0 | Reward=Vanquisher's Book of Knowledge III | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMapBossAtlasSkillBooks4 | RewardOffer=EndgameMapBossAtlasSkillBooks4 | RewardOrder=0 | Reward=Vanquisher's Book of Knowledge IV | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMapBossAtlasSkillBooks5 | RewardOffer=EndgameMapBossAtlasSkillBooks5 | RewardOrder=0 | Reward=Vanquisher's Book of Knowledge V | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act4SirenPearl | RewardOffer=Act4SirenPearl | RewardOrder=0 | Reward=Pearlescent Amulet | RewardLevel=46 | RewardRarity=Rare | RewardStack=1 | ?13=5031 | ?21=yes
+Act4KaruiElder | RewardOffer=Act4KaruiElder | RewardOrder=0 | Reward=Tattoo of Hinekora | RewardLevel=1 | RewardStack=1 | ?13=5031
+AbyssQuest | RewardOffer=AbyssQuest | RewardOrder=0 | Reward=Uncut Support Gem | RewardLevel=4 | RewardStack=1 | ?13=5031 | ?21=yes
+Act4DeliriumUnlockEmotions | RewardOffer=Act4DeliriumUnlockEmotions | RewardOrder=0 | Reward=Mist-shrouded Tome | RewardLevel=1 | RewardStack=1 | ?13=5031
+Act4DeliriumUnlockEmotions2 | RewardOffer=Act4DeliriumUnlockEmotions2 | RewardOrder=0 | Reward=Uncut Skill Gem | RewardLevel=55 | RewardStack=1 | ?13=5031 | ?21=yes
+EndgameLeagueBreach | RewardOffer=EndgameLeagueBreach | RewardOrder=0 | Reward=Breachstone | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueBreachSplinters | RewardOffer=EndgameLeagueBreachSplinters | RewardOrder=0 | Reward=Breach Splinter | RewardLevel=1 | RewardStack=5 | ?13=5031
+EndgameLeagueBreachTablet | RewardOffer=EndgameLeagueBreachTablet | RewardOrder=0 | Reward=Breach Tablet | RewardLevel=70 | RewardStack=1 | ?13=5031
+EndgameLeagueBreachWombgift | RewardOffer=EndgameLeagueBreachWombgift | RewardOrder=0 | Reward=Lavish Wombgift | RewardLevel=65 | RewardStack=1 | ?13=5031 | ?21=yes
+EndgameLeagueBreachPinnacleKey | RewardOffer=EndgameLeagueBreachPinnacleKey | RewardOrder=0 | Reward=Breachlord Sac | RewardLevel=1 | RewardStack=1 | ?13=5031
+DeliriumEndgameSplinters | RewardOffer=DeliriumEndgameSplinters | RewardOrder=0 | Reward=Simulacrum Splinter | RewardLevel=1 | RewardStack=5 | ?13=5031
+DeliriumEndgameTablet | RewardOffer=DeliriumEndgameTablet | RewardOrder=0 | Reward=Delirium Tablet | RewardLevel=1 | RewardStack=1 | ?13=5031 | ?21=yes
+DeliriumEndgameQuestEmotions | RewardOffer=DeliriumEndgameQuestEmotions | RewardOrder=0 | Reward=Diluted Liquid Ire | RewardLevel=1 | RewardStack=1 | ?13=5031
+DeliriumEndgameQuestEmotions | RewardOffer=DeliriumEndgameQuestEmotions | RewardOrder=1 | Reward=Diluted Liquid Guilt | RewardLevel=1 | RewardStack=1 | ?13=5031
+DeliriumEndgameQuestEmotions | RewardOffer=DeliriumEndgameQuestEmotions | RewardOrder=2 | Reward=Diluted Liquid Greed | RewardLevel=1 | RewardStack=1 | ?13=5031
+DeliriumEndgameQuestEmotions | RewardOffer=DeliriumEndgameQuestEmotions | RewardOrder=3 | Reward=Liquid Paranoia | RewardLevel=1 | RewardStack=1 | ?13=5031
+DeliriumEndgameQuestEmotions | RewardOffer=DeliriumEndgameQuestEmotions | RewardOrder=4 | Reward=Liquid Envy | RewardLevel=1 | RewardStack=1 | ?13=5031
+DeliriumEndgameQuestAmulet | RewardOffer=DeliriumEndgameQuestAmulet | RewardOrder=0 | Reward=Amber Amulet | RewardLevel=71 | RewardRarity=Normal | RewardStack=1 | ?13=5031 | ?21=yes
+DeliriumEndgameQuestAmulet | RewardOffer=DeliriumEndgameQuestAmulet | RewardOrder=1 | Reward=Jade Amulet | RewardLevel=71 | RewardRarity=Normal | RewardStack=1 | ?13=5031 | ?21=yes
+DeliriumEndgameQuestAmulet | RewardOffer=DeliriumEndgameQuestAmulet | RewardOrder=2 | Reward=Lapis Amulet | RewardLevel=71 | RewardRarity=Normal | RewardStack=1 | ?13=5031 | ?21=yes
+DeliriumEndgameQuestPinnacleKey | RewardOffer=DeliriumEndgameQuestPinnacleKey | RewardOrder=0 | Reward=Raven's Reflection | RewardLevel=1 | RewardStack=1 | ?13=5031
+Expedition2Act1Verisium | RewardOffer=Expedition2Act1Verisium | RewardOrder=0 | Reward=Verisium | RewardLevel=1 | RewardStack=30 | ?13=5031
+Expedition2Act4Verisium | RewardOffer=Expedition2Act4Verisium | RewardOrder=0 | Reward=Verisium | RewardLevel=1 | RewardStack=300 | ?13=5031
+EndgameLeagueRitualEffigy1 | RewardOffer=EndgameLeagueRitualEffigy1 | RewardOrder=0 | Reward=Tangled Torso | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueRitualEffigy2 | RewardOffer=EndgameLeagueRitualEffigy2 | RewardOrder=0 | Reward=Mossy Arm | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueRitualEffigy3 | RewardOffer=EndgameLeagueRitualEffigy3 | RewardOrder=0 | Reward=Frayed Cloth | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueRitualEffigy4 | RewardOffer=EndgameLeagueRitualEffigy4 | RewardOrder=0 | Reward=Brittle Arm | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueRitualEffigy5 | RewardOffer=EndgameLeagueRitualEffigy5 | RewardOrder=0 | Reward=Ragged Cloth | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueExpeditionFirstLogbook | RewardOffer=EndgameLeagueExpeditionFirstLogbook | RewardOrder=0 | Reward=Makoru's Logbook | RewardLevel=65 | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+EndgameLeagueExpeditionSecondLogbook | RewardOffer=EndgameLeagueExpeditionSecondLogbook | RewardOrder=0 | Reward=Vorana's Logbook | RewardLevel=65 | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+EndgameLeagueExpeditionThirdLogbook | RewardOffer=EndgameLeagueExpeditionThirdLogbook | RewardOrder=0 | Reward=Uhtred's Logbook | RewardLevel=65 | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+EndgameLeagueExpeditionFourthLogbook | RewardOffer=EndgameLeagueExpeditionFourthLogbook | RewardOrder=0 | Reward=Olroth's Logbook | RewardLevel=65 | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+EndgameLeagueExpeditionPinnacleKeyShard | RewardOffer=EndgameLeagueExpeditionPinnacleKeyShard | RewardOrder=0 | Reward=Shattered Triskelion | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueExpeditionPinnacleKey | RewardOffer=EndgameLeagueExpeditionPinnacleKey | RewardOrder=0 | Reward=The Triskelion Reforged | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueRitualKingInTheMistsHead | RewardOffer=EndgameLeagueRitualKingInTheMistsHead | RewardOrder=0 | Reward=Head of the King | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameBurningMonolithKey1 | RewardOffer=EndgameBurningMonolithKey1 | RewardOrder=0 | Reward=Ancient Crisis Fragment | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameBurningMonolithKey2 | RewardOffer=EndgameBurningMonolithKey2 | RewardOrder=0 | Reward=Faded Crisis Fragment | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameBurningMonolithKey3 | RewardOffer=EndgameBurningMonolithKey3 | RewardOrder=0 | Reward=Weathered Crisis Fragment | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMothersoulEggQuest | RewardOffer=EndgameMothersoulEggQuest | RewardOrder=0 | Reward=Origin Cradle | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameMothersoulEmbryoQuest | RewardOffer=EndgameMothersoulEmbryoQuest | RewardOrder=0 | Reward=Origin Spark | RewardLevel=1 | RewardStack=1 | ?13=5031
+FarrowGivenInfusedManaRune | RewardOffer=FarrowGivenInfusedManaRune | RewardOrder=0 | Reward=Runic Fork | RewardLevel=86 | RewardRarity=Unique | RewardStack=1 | ?13=5031 | ?17=704
+EndgameLeagueRitualAudienceWithTheKing | RewardOffer=EndgameLeagueRitualAudienceWithTheKing | RewardOrder=0 | Reward=An Audience with the King | RewardLevel=1 | RewardStack=1 | ?13=5031
+EndgameLeagueAbyssPinnacleKey | RewardOffer=EndgameLeagueAbyssPinnacleKey | RewardOrder=0 | Reward=Kulemak's Invitation | RewardLevel=1 | RewardStack=1 | ?13=5031
+A6BeastQuest | RewardOffer=A6BeastQuest | RewardOrder=0 | Reward=Book of Specialisation | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsAct1 | RewardOffer=ConquerorsAct1 | RewardOrder=0 | Reward=Sanguar Resin | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsAct1 | RewardOffer=ConquerorsAct1 | RewardOrder=1 | Reward=Sanguar Thread | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsCrimsonIron | RewardOffer=ConquerorsCrimsonIron | RewardOrder=0 | Reward=Sanguar Resin | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=0 | Reward=Bone Wand | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=1 | Reward=Shortbow | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=2 | Reward=Clay Trap | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=3 | Reward=Crone Knife | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=4 | Reward=Broadsword | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=5 | Reward=Bastard Sword | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=6 | Reward=Tense Crossbow | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=7 | Reward=Smithing Hammer | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=8 | Reward=Oak Greathammer | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=9 | Reward=Long Quarterstaff | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=10 | Reward=Ironhead Spear | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=11 | Reward=Nettle Talisman | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsCraftingWeapon | RewardOffer=ConquerorsCraftingWeapon | RewardOrder=12 | Reward=Gelid Staff | RewardLevel=8 | RewardRarity=Rare | RewardStack=1 | ?11=yes | ?13=5031
+ConquerorsPinnacleQuestKey1 | RewardOffer=ConquerorsPinnacleQuestKey1 | RewardOrder=0 | Reward=Sevira's First Signet | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsPinnacleQuestKey2 | RewardOffer=ConquerorsPinnacleQuestKey2 | RewardOrder=0 | Reward=Sevira's Second Signet | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsPinnacleQuestKey3 | RewardOffer=ConquerorsPinnacleQuestKey3 | RewardOrder=0 | Reward=Sevira's Third Signet | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsCommanderTutorialMapKey | RewardOffer=ConquerorsCommanderTutorialMapKey | RewardOrder=0 | Reward=Waystone (Tier 5) | RewardLevel=69 | RewardRarity=Normal | RewardStack=1 | ?13=5031 | ?21=yes
+ShadowProsperoOffer | RewardOffer=ShadowProsperoOffer | RewardOrder=0 | Reward=Prospero's Coin | RewardLevel=22 | RewardRarity=Magic | ?8=AssassinCoinPrefixAttackDamage1 + - Back Stab (AssassinCoinBackStabs1) | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+ShadowProsperoOffer | RewardOffer=ShadowProsperoOffer | RewardOrder=1 | Reward=Prospero's Coin | RewardLevel=22 | RewardRarity=Magic | ?8=AssassinCoinPrefixAllDefences1 + - Slink Away (AssassinCoinSlinkAway1) | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+ShadowProsperoOffer | RewardOffer=ShadowProsperoOffer | RewardOrder=2 | Reward=Prospero's Coin | RewardLevel=22 | RewardRarity=Magic | ?8=AssassinCoinPrefixMovementSpeedWhileStealth1 + - Lurk in the Shadows (AssassinCoinLurkInTheShadows1) | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes
+ConquerorsPinnacleQuestReward | RewardOffer=ConquerorsPinnacleQuestReward | RewardOrder=0 | Reward=Sovereign Iron | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsPinnacleQuestReward | RewardOffer=ConquerorsPinnacleQuestReward | RewardOrder=1 | Reward=Undying Hide | RewardLevel=1 | RewardStack=1 | ?13=5031
+ConquerorsPinnacleQuestReward | RewardOffer=ConquerorsPinnacleQuestReward | RewardOrder=2 | Reward=Eternal Gold | RewardLevel=1 | RewardStack=1 | ?13=5031
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=0 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=1 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=2 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=3 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=4 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=5 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=6 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=7 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=8 | RewardLevel=62 | RewardStack=1 | ?13=5031 | ?21=yes
+A5LumeriusLoot | RewardOffer=A5LumeriusLoot | RewardOrder=9 | Reward=Prospero's Coin | RewardLevel=62 | RewardRarity=Magic | ?8=AssassinCoinPrefixGloryGeneration1 + - Running Assault (AssassinCoinRunningAssault1) | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes | QuestFlag=HasAssassinContracts
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=0 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=1 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=2 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=3 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=4 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=5 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=6 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=7 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=8 | RewardLevel=66 | RewardStack=1 | ?13=5031 | ?21=yes
+A6BeastLoot | RewardOffer=A6BeastLoot | RewardOrder=9 | Reward=Prospero's Coin | RewardLevel=66 | RewardRarity=Magic | ?8=AssassinCoinPrefixChaosResistance2 + - Reaper (AssassinCoinReaper1) | RewardStack=1 | ?11=yes | ?13=5031 | ?21=yes | QuestFlag=HasAssassinContracts

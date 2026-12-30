@@ -1,0 +1,183 @@
+563 | MonsterVarietiesKey=Apparition Orb (ApparitionExpeditionOrb) | GameObjectRegisterKey=172 | ?5=yes | ?12=yes | ?14=voidzone | ?15=yes | ?16=yes
+564 | MonsterVarietiesKey=Unearthed Berserker (ExpeditionZombieLargeExplodeOnDeath) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+567 | GameObjectRegisterKey=121 | ?4=yes | ?5=yes | ?8=yes | ?12=yes | ?14=temp_minion | ?15=yes | ?16=yes
+572 | MonsterVarietiesKey=Creeping Fire (OlrothRelicLaserDaemon) | GameObjectRegisterKey=172 | ?5=yes | ?7=8 | ?8=yes | ?14=my_laser | ?16=yes
+573 | MonsterVarietiesKey=Vorana Volatile (VolatileOrb) | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?16=yes
+576 | MonsterVarietiesKey=Invisible (HellscapeFleshGiantTentacleSlam) | GameObjectRegisterKey=172 | ?16=yes
+577 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+578 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=15 | ?16=yes
+580 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=10 | ?16=yes
+581 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=15 | ?16=yes
+582 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=15 | ?16=yes
+583 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=10 | ?16=yes
+584 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=10 | ?16=yes
+585 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=10 | ?16=yes
+586 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=10 | ?16=yes
+587 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=10 | ?16=yes
+588 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=15 | ?16=yes
+592 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?13=15 | ?16=yes
+593 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+594 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+595 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+596 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+597 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+599 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=voodoo_doll | ?16=yes
+600 | MonsterVarietiesKey=Living Crystal (LivingCrystals) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?8=yes | ?12=yes | ?14=crystals | ?15=yes | ?16=yes
+601 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+609 | GameObjectRegisterKey=172 | ?4=yes | ?16=yes
+612 | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+632 | MonsterVarietiesKey=Daemon (FungusBehemothVine) | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?16=yes
+1000 | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1001 | GameObjectRegisterKey=137 | ?4=yes | ?5=yes | ?16=yes
+1002 | GameObjectRegisterKey=172 | SummonEffect=BloodCourtesanMinionSummon | ?4=yes | ?5=yes | ?16=yes
+1003 | MonsterVarietiesKey=Flesh Larva (HuhuGrubLarvaeEmergeSummoned1_) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1004 | MonsterVarietiesKey=Daemon (BitterGuyWifeChasingDaemon) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1005 | MonsterVarietiesKey=Daemon (BitterGuyWifeChasingDaemon) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1006 | MonsterVarietiesKey=Daemon (BitterGuyWifeChasingDaemon) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1007 | MonsterVarietiesKey=Isabel, Mourning Wife (BitterGuyWifeSurge) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1008 | MonsterVarietiesKey=Rotten Wolf (RottenWolfHagSummoned) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1009 | GameObjectRegisterKey=137 | ?16=yes
+1011 | GameObjectRegisterKey=138 | ?16=yes
+1013 | MonsterVarietiesKey=Spirit of Balbala (BalbalaClone_) | GameObjectRegisterKey=172 | ?5=yes | ?14=clones | ?15=yes | ?16=yes
+1014 | MonsterVarietiesKey=Cart Wheel (RamGiantWheel) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1016 | GameObjectRegisterKey=139 | SummonEffect=BoneCultNecroSpawn | ?4=yes | ?5=yes | ?16=yes
+1018 | MonsterVarietiesKey=Vile Idol (PerennialKingCorruptionTotem) | GameObjectRegisterKey=172 | ?5=yes | ?14=totems | ?15=yes | ?16=yes
+1019 | MonsterVarietiesKey=Bogfelled Commoner (BogCorpseOffensiveSummon) | GameObjectRegisterKey=172 | ?4=yes | ?14=offense_squad | ?15=yes
+1020 | MonsterVarietiesKey=Bogfelled Commoner (BogCorpseDefensiveSummon) | GameObjectRegisterKey=172 | ?4=yes | ?14=defense_squad | ?15=yes | ?16=yes
+1021 | MonsterVarietiesKey=Nettle Ant (NettleAntSummoned) | GameObjectRegisterKey=172 | ?16=yes
+1022 | MonsterVarietiesKey=DNT-UNUSED Just A Rock (QuadrillaRock) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1023 | MonsterVarietiesKey=Bone Wall (SavageBoneWall) | GameObjectRegisterKey=172 | ?4=yes | ?16=yes
+1024 | GameObjectRegisterKey=172 | ?4=yes | ?8=yes | ?14=snake_storm_snakes | ?15=yes | ?16=yes
+1025 | GameObjectRegisterKey=172 | ?4=yes | ?8=yes | ?14=snake_storm_snakes | ?15=yes | ?16=yes
+1026 | MonsterVarietiesKey=Jaguar Familiar (VaalJaguarMinion) | GameObjectRegisterKey=172 | ?4=yes | ?8=yes | ?14=jaguar_minion | ?15=yes | ?16=yes
+1027 | MonsterVarietiesKey=Daemon (DrowningOrb) | GameObjectRegisterKey=172 | ?4=yes | ?14=orb | ?15=yes
+1028 | MonsterVarietiesKey=Daemon (SunWorshipperBossBlackhole) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?7=-20 | ?12=yes | ?14=blackhole | ?15=yes | ?16=yes
+1029 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?14=sun | ?15=yes | ?16=yes
+1030 | MonsterVarietiesKey=DNT-UNUSED Liquid Elemental Blood (LiquidElementalBloodBoss) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1031 | MonsterVarietiesKey=Crone's Curse (CroneAuraVulnerability) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1032 | MonsterVarietiesKey=Crone's Curse (CroneAuraDespair) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1033 | MonsterVarietiesKey=Crone's Curse (CroneAuraEnfeeble) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1034 | MonsterVarietiesKey=Crone's Curse (CroneAuraTempChains) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1035 | GameObjectRegisterKey=141 | ?4=yes | ?5=yes | ?16=yes
+1036 | MonsterVarietiesKey=Luminous Jellyfish (JellyfishNettlerFlying) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_jellyfish | ?15=yes | ?16=yes
+1037 | MonsterVarietiesKey=Ancestral Mask (KaruiSpiritSummon) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=spirits | ?15=yes | ?16=yes
+1039 | MonsterVarietiesKey=Mycelial Roots (RootedBarrier) | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?14=root_prison | ?15=yes | ?16=yes
+1040 | GameObjectRegisterKey=172 | ?14=ice_wall | ?15=yes | ?16=yes
+1041 | MonsterVarietiesKey=DNT-UNUSED Frost Wall (ScientistIceWall) | GameObjectRegisterKey=172 | ?4=yes | ?14=ice_wall | ?15=yes | ?16=yes
+649 | GameObjectRegisterKey=172 | SummonEffect=AvariusTeleportOut | ?4=yes | ?5=yes | ?16=yes
+1042 | MonsterVarietiesKey=Iktab, the Deathlord (BoneCultist_NecromancerBossSoulOrb) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=soul_orb | ?15=yes | ?16=yes
+1043 | MonsterVarietiesKey=Iktab, the Deathlord (BoneCultist_NecromancerBossSoulOrbLarge) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=soul_orb | ?15=yes | ?16=yes
+1044 | MonsterVarietiesKey=Iktab, the Deathlord (BoneCultist_NecromancerBossSoulOrbVolatile_) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=soul_orb | ?15=yes | ?16=yes
+1045 | MonsterVarietiesKey=Ghost Cannon (CaptainRothBossCannon) | GameObjectRegisterKey=172 | ?5=yes | ?14=cannon_barrage | ?15=yes | ?16=yes
+1046 | GameObjectRegisterKey=143 | ?4=yes | ?5=yes | ?16=yes
+1047 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?16=yes
+1048 | GameObjectRegisterKey=145 | ?4=yes | ?8=yes | ?14=tentacle | ?15=yes | ?16=yes
+1049 | MonsterVarietiesKey=Tentacle (TentacleLarge_) | GameObjectRegisterKey=172 | ?4=yes | ?8=yes | ?14=tentacle_large | ?15=yes | ?16=yes
+1050 | MonsterVarietiesKey=Risen Rattler (GraveSkeletonUnarmedStance2) | GameObjectRegisterKey=172 | SummonEffect=SkelemancerGhostflameSummonSkele | ?4=yes | ?5=yes | ?16=yes
+1051 | MonsterVarietiesKey=Rotten Wolf (RottenWolfHagSummonedDead) | GameObjectRegisterKey=172 | ?5=yes | ?14=wolves | ?15=yes | ?16=yes
+1052 | MonsterVarietiesKey=Bone Wall (WifeMonsterBoneWall) | GameObjectRegisterKey=172 | ?4=yes | ?14=bone_wall | ?15=yes | ?16=yes
+1053 | MonsterVarietiesKey=Flesh Larva (HuhuGrubLarvaeEmergeSummoned1_) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1054 | MonsterVarietiesKey=Queen of Filth's Curse (QueenOfFilthAuraVulnerability) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1055 | MonsterVarietiesKey=Queen of Filth's Curse (QueenOfFilthAuraEnfeeble) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1056 | MonsterVarietiesKey=Risen Maraketh (MarakethSkeletonUnarmedSnakeBossMinion) | GameObjectRegisterKey=172 | ?5=yes | ?12=yes | ?14=skeleton_minions | ?15=yes | ?16=yes
+1057 | MonsterVarietiesKey=Daemon (FungusBehemothVine) | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?16=yes
+1058 | MonsterVarietiesKey=Raging Spirit (RagingSpirit) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?8=yes | ?12=yes | ?14=raging_spirits | ?15=yes | ?16=yes
+1059 | MonsterVarietiesKey=DNT-UNUSED Serpent Clan's Curse (SerpentClanAuraVulnerability) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1060 | MonsterVarietiesKey=Volatile Core (DeliriumVomitile) | GameObjectRegisterKey=172
+1061 | GameObjectRegisterKey=172 | ?5=yes
+1062 | GameObjectRegisterKey=148 | ?5=yes | ?16=yes
+1063 | MonsterVarietiesKey=Volatile Core (DeliriumVolatile) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1064 | GameObjectRegisterKey=151 | ?5=yes | ?16=yes
+1065 | GameObjectRegisterKey=149 | ?5=yes | ?16=yes
+1066 | GameObjectRegisterKey=150 | ?5=yes | ?16=yes
+1067 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterLightningBolt) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1068 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterFireSnap__) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1069 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterFrostOrbs) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1070 | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1071 | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1072 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterPackTeleport___) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1073 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterSlamma__) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1074 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterCorpseDegen_) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1075 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterCorpseProjectile) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1076 | MonsterVarietiesKey=Manifested Demon (DeliriumSkillDaemonMonsterCorpseSpawnMonster__) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1077 | MonsterVarietiesKey=Invisible (InvisibleFireDeliriumCorpseDegen) | GameObjectRegisterKey=172 | ?16=yes
+1078 | GameObjectRegisterKey=172 | ?5=yes
+1079 | MonsterVarietiesKey=Queen of Filth's Curse (QueenOfFilthAuraTempChains) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1080 | MonsterVarietiesKey=Daemon (StormcallerRune) | GameObjectRegisterKey=172 | ?5=yes | ?14=runes | ?15=yes | ?16=yes
+1081 | MonsterVarietiesKey=Volatile Core (UltimatumVolatile) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1082 | MonsterVarietiesKey=Volatile Core (UltimatumVolatileRare) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1083 | MonsterVarietiesKey=Volatile Scarab (MediumEtchedBeetleSummon) | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?16=yes
+1084 | MonsterVarietiesKey=Risen Rattler (EssenceSkeletonCasterFire) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=essence_skeletons | ?15=yes | ?16=yes
+1085 | MonsterVarietiesKey=Risen Rattler (EssenceSkeletonCasterCold) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=essence_skeletons | ?15=yes | ?16=yes
+1086 | MonsterVarietiesKey=Risen Rattler (EssenceSkeletonCasterLightning) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=essence_skeletons | ?15=yes | ?16=yes
+1087 | MonsterVarietiesKey=Stone Wall (SaltGolemSanctumTrialRockWall) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?16=yes
+1088 | MonsterVarietiesKey=Bone Wall (EssenceBoneWall) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?14=bone_walls | ?15=yes | ?16=yes
+1089 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?14=essence_caster | ?15=yes | ?16=yes
+1090 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?14=time_portals | ?15=yes | ?16=yes
+1091 | MonsterVarietiesKey=Raging Fire Spirit (RagingFireSpirit) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?14=raging_fire | ?15=yes | ?16=yes
+1092 | GameObjectRegisterKey=153 | SummonEffect=GuillotineExecutionerMinionSpawnInSTANDALONE | ?4=yes | ?5=yes | ?14=executioner_minions | ?15=yes | ?16=yes
+1093 | MonsterVarietiesKey=Daemon (HysteriaExplodingOrbDaemon) | GameObjectRegisterKey=172 | ?5=yes | ?14=hysteria_orbs | ?15=yes | ?16=yes
+1094 | MonsterVarietiesKey=Bloodshaped Volatile (HellscapeFleshElite1BloodOrb) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?12=yes | ?14=my_orb | ?15=yes | ?16=yes
+1095 | MonsterVarietiesKey=Primate Chieftain Spirit (PrimateChieftain) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=proxy_chieftain | ?15=yes | ?16=yes
+1096 | MonsterVarietiesKey=Primate Spirit (PrimateSpirit) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=monkey_business | ?15=yes | ?16=yes
+1097 | MonsterVarietiesKey=Spirit Of The Bear (TormentedSpiritBearProxySlam_) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1098 | MonsterVarietiesKey=Volatile Spirit Boar (ExplodingSpiritBoar) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1099 | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?14=charging_ox | ?15=yes | ?16=yes
+1100 | MonsterVarietiesKey=Spirit Of The Cat (SpiritOfTheCat) | GameObjectRegisterKey=172 | ?5=yes | ?14=my_cat | ?15=yes | ?16=yes
+1101 | GameObjectRegisterKey=154 | ?5=yes | ?12=yes | ?14=my_demons | ?15=yes | ?16=yes
+1102 | MonsterVarietiesKey=Spirit Of The Owl (SpiritoftheOwl) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1103 | MonsterVarietiesKey=Stag Spirit (SpiritStag) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1104 | MonsterVarietiesKey=Fettered Hook (SanctifiedFloppyMinion) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1105 | MonsterVarietiesKey=Spirit of Pirasha (BalbalaCloneMAP) | GameObjectRegisterKey=172 | ?5=yes | ?14=clones | ?15=yes | ?16=yes
+1106 | MonsterVarietiesKey=Essence of Horror (HorrorReaperBoss) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=reaper | ?16=yes
+1107 | GameObjectRegisterKey=155 | ?5=yes | ?14=minions | ?15=yes | ?16=yes
+1108 | GameObjectRegisterKey=156 | ?5=yes | ?14=minions | ?15=yes | ?16=yes
+1109 | GameObjectRegisterKey=157 | ?5=yes | ?14=minions | ?15=yes | ?16=yes
+1110 | MonsterVarietiesKey=Spirit Of The Owl (SpiritoftheOwlPlayer) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1111 | MonsterVarietiesKey=Bone Wall (VampireQueenBoneWall) | GameObjectRegisterKey=172 | ?4=yes | ?14=bone_wall | ?15=yes | ?16=yes
+1112 | MonsterVarietiesKey=Shackled Wraith (VolatileOrb) | GameObjectRegisterKey=172 | ?5=yes | ?8=yes | ?12=yes | ?14=my_orbs | ?15=yes | ?16=yes
+1113 | MonsterVarietiesKey=Invisible (TwilightOrderGuardBossSkyBeam) | GameObjectRegisterKey=172 | ?5=yes | ?14=sky_beam | ?15=yes | ?16=yes
+1114 | MonsterVarietiesKey=Skeletal Cobra (SandSkeletonSnake) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1115 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?8=yes | ?12=yes | ?14=raging_spirits | ?15=yes | ?16=yes
+1116 | MonsterVarietiesKey=Blood-fevered Pustule (BloodFeverBlob) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?6=3 | ?7=-6 | ?12=yes | ?14=my_blob | ?15=yes | ?16=yes
+1117 | GameObjectRegisterKey=172 | ?5=yes | ?12=yes | ?16=yes
+1118 | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1119 | GameObjectRegisterKey=158 | ?5=yes | ?8=yes | ?12=yes | ?14=my_wisps | ?15=yes | ?16=yes
+1120 | GameObjectRegisterKey=159 | ?5=yes | ?8=yes | ?12=yes | ?14=my_wisps | ?15=yes | ?16=yes
+1121 | GameObjectRegisterKey=160 | ?5=yes | ?8=yes | ?12=yes | ?14=my_wisps | ?15=yes | ?16=yes
+1122 | MonsterVarietiesKey=Daemon (Scientist1_OrbOfStorms) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1123 | MonsterVarietiesKey=Plague Swarm (PlagueSwarm) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_bugs | ?15=yes | ?16=yes
+1124 | MonsterVarietiesKey=Plague Swarm (PlagueSwarm) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_minions | ?15=yes | ?16=yes
+1125 | MonsterVarietiesKey=Plague Swarm (PlagueSwarm) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_minions | ?15=yes | ?16=yes
+1126 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_minions | ?15=yes | ?16=yes
+1127 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_volatiles | ?15=yes | ?16=yes
+1128 | MonsterVarietiesKey=Daemon (OrbOfStorms) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1129 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1130 | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+156 | GameObjectRegisterKey=161 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+157 | GameObjectRegisterKey=162 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+158 | GameObjectRegisterKey=163 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+159 | GameObjectRegisterKey=164 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+160 | GameObjectRegisterKey=165 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+161 | GameObjectRegisterKey=166 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+162 | GameObjectRegisterKey=167 | ?5=yes | ?14=generic_monster_pack | ?15=yes | ?16=yes
+1131 | MonsterVarietiesKey=Volatile Core (Volatile) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1132 | MonsterVarietiesKey=Primate Chieftain Spirit (PrimateChieftainPlayer) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=proxy_chieftain | ?15=yes | ?16=yes
+1133 | MonsterVarietiesKey=Primate Spirit (PrimateSpiritPlayer) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=monkey_business | ?15=yes | ?16=yes
+1134 | MonsterVarietiesKey=Spirit Of The Bear (TormentedSpiritBearProxySlamPlayer) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1135 | MonsterVarietiesKey=Volatile Spirit Boar (ExplodingSpiritBoarPlayer) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1136 | MonsterVarietiesKey=Stag Spirit (SpiritStagPlayer) | GameObjectRegisterKey=172 | ?5=yes | ?16=yes
+1137 | MonsterVarietiesKey=Spirit Of The Cat (SpiritOfTheCatPlayer) | GameObjectRegisterKey=172 | ?5=yes | ?14=my_cat | ?15=yes | ?16=yes
+1138 | MonsterVarietiesKey=Restless Rook (TwilightOrderBird) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_birds | ?15=yes | ?16=yes
+1139 | MonsterVarietiesKey=Daemon (Watcher) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=watchers | ?15=yes | ?16=yes
+1140 | GameObjectRegisterKey=170 | ?4=yes | ?5=yes | ?16=yes
+1141 | MonsterVarietiesKey=Daemon (Infestation) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=swarm | ?15=yes | ?16=yes
+1142 | MonsterVarietiesKey=Blighted Firefly (PrimordialMonster1VolatileFireFly) | GameObjectRegisterKey=172 | ?5=yes | ?14=my_fireflies | ?15=yes | ?16=yes
+1143 | GameObjectRegisterKey=169 | ?4=yes | ?5=yes | ?16=yes
+1144 | MonsterVarietiesKey=Volatile Spirit (JadeAncestorVolatileDaemon) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_volatiles | ?15=yes | ?16=yes
+1145 | MonsterVarietiesKey=Daemon (FarudinLocustWarlockSwarm) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=swarms | ?15=yes | ?16=yes
+1146 | MonsterVarietiesKey=Daemon (LocustMasterDaemonLANDMARK) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?16=yes
+1147 | MonsterVarietiesKey=Frost Werewolf (WerewolfProwlerLANDMARKMinion) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_minions | ?15=yes | ?16=yes
+1148 | MonsterVarietiesKey=Emergent Scrutiny (BeastEyeMonsterSpawned) | GameObjectRegisterKey=172 | ?4=yes | ?16=yes
+1149 | GameObjectRegisterKey=171 | ?4=yes | ?5=yes | ?16=yes
+1150 | MonsterVarietiesKey=N/A (TheBeastPhase1TentacleShield) | GameObjectRegisterKey=172 | ?4=yes | ?5=yes | ?14=my_walls | ?15=yes | ?16=yes

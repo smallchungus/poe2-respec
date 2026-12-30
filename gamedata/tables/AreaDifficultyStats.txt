@@ -1,0 +1,5 @@
+map_simulacrum_difficulty_+ | Area=Simulacrum of Delusion (Delirium_Act1Town) + Garukhan's Tomb (Delirium_Act2Reveal) + Sunken Pyramid (Delirium_Act3Town) + DNT-UNUSED Vastiri Outpost (Delirium_VastiriOutskirts)
+map_voodoo_king_difficulty_+ | Area=Crux of Nothingness (RitualLeagueBoss)
+map_breach_domain_difficulty_+ | Area=Twisted Domain (BreachDomain_01)
+map_bossing_difficulty_+ | Stat=map_contains_powerful_map_boss
+map_pinnacle_boss_difficulty_+ | Area=The Burning Monolith (MapUberBoss_Monolith)

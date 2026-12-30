@@ -1,0 +1,22 @@
+Default | QuestFlagsEnd=NEVER_SET | ?3=Default | Act=1
+Clearfell | ?0=1 | QuestFlagsStart=Visited-G1_town | ?3=Clearfell | Act=1
+Vastiri Outskirts | ?0=2 | QuestFlagsStart=Visited-G2_1 + Visited-G2_town | QuestFlagsEnd=Visited-G2_10 | ?3=Vastiri Outskirts | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master.tsi | ?6=112
+Quarry | ?0=3 | QuestFlagsStart=Visited-G2_10 | QuestFlagsEnd=DefectorTalkedToAtGates | ?3=Quarry | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_10.tsi | ?6=111
+Dreadnought's Wake | ?0=4 | QuestFlagsStart=Visited-G2_11 | QuestFlagsEnd=A2DreadnoughtsWakeCompleted | ?3=Dreadnought's Wake | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_11.tsi | ?6=110
+Generic Desert | ?0=5 | QuestFlagsStart=DefectorTalkedToAtGates | QuestFlagsEnd=Visited-G2_8 | ?3=Generic Desert | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_MarakethDesert.tsi | ?6=109
+Gates | ?0=6 | QuestFlagsStart=Visited-G2_2 + Visited-G2_3 | QuestFlagsEnd=Visited-G2_4 + Visited-G2_5_1 + Visited-G2_6 | ?3=Gates | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_3.tsi | ?6=108
+Keth | ?0=7 | QuestFlagsStart=Visited-G2_4 + Visited-G2_4_1 + Visited-G2_4_2 + Visited-G2_4_3 | QuestFlagsEnd=WaterGoddessBurned + WaterGoddessSeen | ?3=Keth | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_4.tsi | ?6=107
+Mastodon Badlands | ?0=8 | QuestFlagsStart=Visited-G2_5_1 | QuestFlagsEnd=MastodonTusksBossKilled | ?3=Mastodon Badlands | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_5.tsi | ?6=106
+Valley of Titans | ?0=9 | QuestFlagsStart=Visited-G2_6 + Visited-G2_7 | QuestFlagsEnd=TitanQuestBossKilled | ?3=Valley of Titans | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_6.tsi | ?6=105
+Spires | ?0=10 | QuestFlagsStart=Visited-G2_8 + Visited-G2_9_1 | QuestFlagsEnd=BuriedInTheSkyBossKilled | ?3=Spires | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_8.tsi | ?6=104
+White Sand Desert | ?0=11 | QuestFlagsStart=BuriedInTheSkyBossKilled | QuestFlagsEnd=Visited-G2_12_2 | ?3=White Sand Desert | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_WhiteSandDesert.tsi | ?6=103
+Dreadnought | ?0=12 | QuestFlagsStart=Visited-G2_12_2 | QuestFlagsEnd=A2PerennialKingSlain | ?3=Dreadnought | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_12.tsi | ?6=102
+Sin Reveal | ?0=13 | QuestFlagsStart=A2PerennialKingSlain | QuestFlagsEnd=Visited-G3_1 | ?3=Sin Reveal | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_Worship.tsi | ?6=101
+Generic Desert (2) | ?0=14 | QuestFlagsStart=Visited-G3_1 | ?3=Generic Desert (2) | Act=2 | TSIFile=Metadata/Terrain/Gallows/Act2/2_town/master_MarakethDesert.tsi | ?6=100
+Town water raised | ?0=15 | QuestFlagsStart=Visited-G3_1 + Visited-G3_town | QuestFlagsEnd=WaterLevelLowered | ?3=Town water raised | Act=3 | TSIFile=Metadata/Terrain/Gallows/Act3/3_town/tiles.tst | ?6=99
+Town water lowered | ?0=16 | QuestFlagsStart=WaterLevelLowered | QuestFlagsEnd=G3_12KilledBoss | ?3=Town water lowered | Act=3 | ?6=98
+Town water lowered and stairs enabled | ?0=17 | QuestFlagsStart=G3_12KilledBoss | ?3=Town water lowered and stairs enabled | Act=3 | ?6=97
+Boat in town | ?0=18 | QuestFlagsStart=Visited-G4_Town | ?3=Boat in town | Act=4 | ?6=96
+Rampart | ?0=19 | QuestFlagsStart=Visited-G5_Town | ?3=Rampart | Act=5 | ?6=95
+Beast | ?0=20 | QuestFlagsStart=Visited-G6_Town | ?3=Beast | Act=6
+Endgame | ?0=24 | QuestFlagsStart=Visited-G_Endgame_Town | ?3=Endgame | Act=10

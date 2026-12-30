@@ -1,0 +1,34 @@
+Texas (US) (America) | Name=Texas (US) | Server=dal01.login.pathofexile.com | IsEnabled=yes | ShortName=US | ?6=California (US) (SanJose) + Washington, D.C. (US) (WashingtonDC) + Canada (East) (Canada) | SpeedtestUrl=us.speedtest.pathofexile.com
+Amsterdam (EU) (Europe) | Name=Amsterdam (EU) | Server=ams01.login.pathofexile.com | IsEnabled=yes | ShortName=EU | ?6=London (EU) (London) + Frankfurt (EU) (Frankfurt) + Paris (EU) (Paris) + Stockholm | ?7=Amsterdam (EU) (Europe) | ?8=3 | SpeedtestUrl=eu.speedtest.pathofexile.com
+Singapore | Name=Singapore | Server=sng01.login.pathofexile.com | IsEnabled=yes | ShortName=SG | ?6=Japan + Australia + California (US) (SanJose) + Texas (US) (America) | ?8=7 | SpeedtestUrl=sg.speedtest.pathofexile.com
+Australia | Name=Australia | Server=mel01.login.pathofexile.com | IsEnabled=yes | ShortName=AU | ?6=Auckland (NZ) (Aotearoa) + Singapore + Japan + California (US) (SanJose) | ?8=8 | SpeedtestUrl=au.speedtest.pathofexile.com
+Singapore/Malaysia (SingaporeGA) | Name=Singapore/Malaysia | Server2=sg + my + singapore + malaysia + singapore/malaysia | ShortName=SG | ?7=Singapore/Malaysia (SingaporeGA) | ?8=9
+Philippines (PhilippinesGA) | Name=Philippines | Server2=ph + philippines | ShortName=PH | ?7=Philippines (PhilippinesGA) | ?8=10
+Taiwan (TaiwanGA) | Name=Taiwan | Server2=tw + taiwan | ShortName=TW | ?7=Taiwan (TaiwanGA) | ?8=11
+Thailand (ThailandGA) | Name=Thailand | Server2=th + thailand | ShortName=TH | ?7=Thailand (ThailandGA) | ?8=12
+Moscow (RussiaGA) | Name=Moscow | Server2=ru + russia | ShortName=RU | ?7=Moscow (RussiaGA) | ?8=13
+London (EU) (London) | Name=London (EU) | Server=lon01.login.pathofexile.com | IsEnabled=yes | ShortName=LON | ?6=Paris (EU) (Paris) + Amsterdam (EU) (Europe) + Frankfurt (EU) (Frankfurt) + Stockholm | ?7=Amsterdam (EU) (Europe) | ?8=4 | SpeedtestUrl=lon.speedtest.pathofexile.com
+Frankfurt (EU) (Frankfurt) | Name=Frankfurt (EU) | Server=fra01.login.pathofexile.com | IsEnabled=yes | ShortName=FRA | ?6=Amsterdam (EU) (Europe) + Paris (EU) (Paris) + London (EU) (London) + Stockholm | ?7=Amsterdam (EU) (Europe) | ?8=5 | SpeedtestUrl=fra.speedtest.pathofexile.com
+Washington, D.C. (US) (WashingtonDC) | Name=Washington, D.C. (US) | Server=wdc01.login.pathofexile.com | IsEnabled=yes | ShortName=WDC | ?6=Texas (US) (America) + Canada (East) (Canada) + California (US) (SanJose) | ?8=1 | SpeedtestUrl=wdc.speedtest.pathofexile.com
+California (US) (SanJose) | Name=California (US) | Server=sjc01.login.pathofexile.com | IsEnabled=yes | ShortName=SJC | ?6=Texas (US) (America) + Washington, D.C. (US) (WashingtonDC) + Canada (East) (Canada) | ?8=2 | SpeedtestUrl=sjc.speedtest.pathofexile.com
+Stockholm | Name=Stockholm | Server=sto01.login.pathofexile.com | IsEnabled=yes | ShortName=STO | ?6=Frankfurt (EU) (Frankfurt) + Amsterdam (EU) (Europe) + London (EU) (London) + Paris (EU) (Paris) | ?7=Amsterdam (EU) (Europe) | ?8=14 | SpeedtestUrl=sto.speedtest.pathofexile.com
+Vladivostok (RussiaVL) | Name=Vladivostok | ShortName=RUVL | ?7=Moscow (RussiaGA) | ?8=15
+Almaty (RussiaAL) | Name=Almaty | ShortName=RUAL | ?7=Moscow (RussiaGA) | ?8=16
+Milan (EU) (Milan) | Name=Milan (EU) | Server=mil01.login.pathofexile.com | IsEnabled=yes | ShortName=MIL | ?6=Paris (EU) (Paris) + Frankfurt (EU) (Frankfurt) + Amsterdam (EU) (Europe) + London (EU) (London) + Stockholm | ?7=Amsterdam (EU) (Europe) | ?8=6 | SpeedtestUrl=mil.speedtest.pathofexile.com
+Sao Paulo (BR) (Brazil) | Name=Sao Paulo (BR) | Server=sao01.login.pathofexile.com | IsEnabled=yes | ShortName=BR | ?6=Texas (US) (America) + Washington, D.C. (US) (WashingtonDC) + California (US) (SanJose) + Canada (East) (Canada) | ?8=17 | SpeedtestUrl=br.speedtest.pathofexile.com
+Paris (EU) (Paris) | Name=Paris (EU) | Server=par01.login.pathofexile.com | IsEnabled=yes | ShortName=PAR | ?6=London (EU) (London) + Amsterdam (EU) (Europe) + Frankfurt (EU) (Frankfurt) + Stockholm | ?7=Amsterdam (EU) (Europe) | ?8=18 | SpeedtestUrl=par.speedtest.pathofexile.com
+Miami (US) (Miami) | Name=Miami (US) | Server=mia.login.pathofexile.com | ?6=Texas (US) (America) | ?8=19 | SpeedtestUrl=mia.speedtest.pathofexile.com
+Moscow (RU) (Russia) | Name=Moscow (RU) | Server=mos01.login.pathofexile.com | IsEnabled=yes | ShortName=RU | ?6=Stockholm + Japan | ?7=Amsterdam (EU) (Europe) | ?8=20 | SpeedtestUrl=mo.speedtest.pathofexile.com
+Auckland (NZ) (Aotearoa) | Name=Auckland (NZ) | Server=akl01.login.pathofexile.com | IsEnabled=yes | ShortName=NZ | ?6=Australia + Singapore + Japan + California (US) (SanJose) | ?8=21 | SpeedtestUrl=nz.speedtest.pathofexile.com
+Singapore (SingaporeGamma) | Name=Singapore | Server=sg.gamma.pathofexile.com | IsEnabled=yes | ShortName=SGG | ?6=California (SanJoseGamma) | ?8=100 | IsGammaRealm=yes
+California (SanJoseGamma) | Name=California | Server=sjc.gamma.pathofexile.com | IsEnabled=yes | ShortName=SJCG | ?6=Singapore (SingaporeGamma) | ?8=101 | IsGammaRealm=yes
+London (LondonGamma) | Name=London | Server=lon.gamma.pathofexile.com | IsEnabled=yes | ShortName=LONG | ?6=California (SanJoseGamma) | ?8=102 | IsGammaRealm=yes
+Australia (AustraliaGamma) | Name=Australia | Server=au.gamma.pathofexile.com | IsEnabled=yes | ShortName=AUG | ?6=California (SanJoseGamma) | ?8=103 | IsGammaRealm=yes
+Japan | Name=Japan | Server=tok01.login.pathofexile.com | IsEnabled=yes | ShortName=JPN | ?6=Singapore + Australia + California (US) (SanJose) + Texas (US) (America) | ?8=22 | SpeedtestUrl=jp.speedtest.pathofexile.com
+Seoul (KR) (Korea) | Name=Seoul (KR) | Server=seo01.login.pathofexile.com | IsEnabled=yes | ShortName=KR | ?6=Japan + Singapore + Australia + California (US) (SanJose) | ?7=Seoul (KR) (Korea) | ?8=23 | SpeedtestUrl=kr.speedtest.pathofexile.com
+Canada (East) (Canada) | Name=Canada (East) | Server=tor01.login.pathofexile.com | IsEnabled=yes | ShortName=TOR | ?6=Washington, D.C. (US) (WashingtonDC) + Texas (US) (America) + California (US) (SanJose) | ?8=24 | SpeedtestUrl=tor.speedtest.pathofexile.com
+South Africa (SouthAfrica) | Name=South Africa | Server=zaf01.login.pathofexile.com | IsEnabled=yes | ShortName=ZA | ?6=Paris (EU) (Paris) + Frankfurt (EU) (Frankfurt) + London (EU) (London) | ?7=Amsterdam (EU) (Europe) | ?8=25 | SpeedtestUrl=zaf-m.speedtest.pathofexile.com
+Hong Kong (HongKong) | Name=Hong Kong | Server=hkg01.login.pathofexile.com | ShortName=HK | ?6=Singapore + Japan + Australia | ?8=26 | SpeedtestUrl=hkg.speedtest.pathofexile.com
+Test Realm 1 (TestOne) | Name=Test Realm 1 | Server=tst1.login.pathofexile.com | ShortName=TST1 | ?8=27
+Test Realm 2 (TestTwo) | Name=Test Realm 2 | Server=tst2.login.pathofexile.com | ShortName=TST2 | ?8=28
+Test Realm 3 (TestThree) | Name=Test Realm 3 | Server=tst3.login.pathofexile.com | ShortName=TST3 | ?8=29

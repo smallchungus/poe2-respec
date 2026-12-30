@@ -1,0 +1,249 @@
+Hidden | Text=Hidden | SkillDescription=yes
+Shown | Text=Shown | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Melee | Text=Melee | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Projectile | Text=Projectile | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Impact | Text=Impact | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Explosion | Text=Explosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FirstForm | Text=First Form | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SecondForm | Text=Second Form | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+InitialStrike | Text=Initial Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FinalStrike | Text=Final Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+DamageOverTime | Text=Damage over Time | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Beam | Text=Beam | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Base | Text=Base | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ThirdStrike | Text=Third Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FinalSpike | Text=Final Burst | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Wave | Text=Wave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+JaggedGroundEruption | Text=Jagged Ground Eruption | Show=yes | SkillDescription=yes
+FreezeConsumption | Text=Vs Frozen | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Aftershock | Text=Aftershock | Show=yes | SkillDescription=yes
+Armed | Text=When Armed | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SecondProjectile | Text=Second Projectile | Show=yes | SkillDescription=yes
+FireTrail | Text=Fire Trail | Show=yes | SkillDescription=yes
+DSFirstImpact | Text=First Slam | Show=yes | SkillDescription=yes
+DSSecondImpact | Text=Second Slam | Show=yes | SkillDescription=yes
+Shockwave | Text=Shockwave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Storm | Text=Storm | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Stormhunt | Text=Stormhunt | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Stormshroud | Text=Stormshroud | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+WhenSlammed | Text=When Slammed | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Minion | Text=Minion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Bolt | Text=Bolt | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Arrow | Text=Arrow | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Firebolts | Text=Firebolts | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+CastOnFrostbolt | Text=Cast on Frostbolt | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Nova | Text=Nova | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+NormalStrike | Text=Normal Strikes | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+PerfectStrike | Text=Perfect Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Collision | Text=Collision | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Vines | Text=Vines | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Support | Text=Support | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AoE | Text=Area of Effect | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Buff | Text=Buff | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+HowlBuff | Text=Howl Buff | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Hoofbeat | Text=DNT-UNUSED Hoofbeat | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Crystal | Text=Crystal | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FireRain | Text=Fire Rain | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ChaosRain | Text=Chaos Rain | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Slam | Text=Slam | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Swing | Text=Swing | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Screech | Text=Screech | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Pulse | Text=Pulse | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+StaggeringPalmStaffProjectile | Text=Projectile (Quarterstaff) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+StaggeringPalmUnarmedProjectile | Text=Projectile (Unarmed) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ExplosionStatSuppress | Text=Explosion | Show=yes | SkillDescription=yes
+StarFall | Text=Star Fall | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FourthStrike | Text=Fourth Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Curses | Text=Curses | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Banners | Text=Banners | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Illusion | Text=Illusion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+VoidIllusion | Text=Void Illusion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ShadowIllusion | Text=Shadow Illusion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Shrapnel | Text=Shrapnel | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+GroundEffect | Text=Ground Surface | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ProjectileHideDescription | Text=Projectile | Show=yes | PrimaryStatSetStats=yes
+ImpactHideDescription | Text=Impact | Show=yes | PrimaryStatSetStats=yes
+Mark | Text=Mark | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+EternalHunt | Text=Eternal Hunt | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Wall | Text=Wall | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Shard | Text=Shard | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+GasCloud | Text=Gas Cloud | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+GasCloudExplosion | Text=Gas Explosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Footsteps | Text=Footsteps | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ExplosionNoStats | Text=Explosion | Show=yes | SkillDescription=yes
+Shards | Text=Shards | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FrozenShards | Text=Frozen Shards | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+WildStrikeFire | Text=Fiery Explosion | Show=yes | SkillDescription=yes
+WildStrikeCold | Text=Icy Wave | Show=yes | SkillDescription=yes
+WildStrikeLightning | Text=Arcing Bolt | Show=yes | SkillDescription=yes
+Strike | Text=Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+BoltsNoDescription | Text=Bolts | Show=yes | PrimaryStatSetStats=yes
+ArtilleryNoDescription | Text=Artillery | Show=yes | PrimaryStatSetStats=yes
+Ballista | Text=Ballista | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Hands | Text=Hands | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+CrushingVacuum | Text=Crushing Vacuum | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Tornado | Text=Tornado | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LargeSquall | Text=Large Squall | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SmallSquall | Text=Small Squall | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+PrimaryGrenade | Text=Primary Grenade | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MiniGrenades | Text=Mini Grenades | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ArmourBroken | Text=Vs Armour Broken | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+IgnitedGround | Text=Ignited Ground | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Totem | Text=Totem | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Ammo | Text=Ammunition | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MinionInfo | Text=Minion Info | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MinionInfoHidden | Text=Minion Info | PrimaryStatSetStats=yes | SkillDescription=yes
+Swoop | Text=Swoop | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MirrorBreaker | Text=Mirror Breaker | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Firestorm | Text=Firestorm | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ImprovedBolt | Text=Improved Bolt | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+NormalDash | Text=Normal Dash | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+PerfectDash | Text=Perfect Dash | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ChilledGround | Text=Chilled Ground | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Command | Text=Command | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Tear | Text=Tear | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Dash | Text=Dash | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Lunge | Text=Lunge | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Fire | Text=Fire | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Lightning | Text=Lightning | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Cold | Text=Cold | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LingeringIgnite | Text=Lingering Ignite | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Heal | Text=Heal | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+PoisonBurst | Text=Poison Burst | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Ignite | Text=Ignite | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LightningBolts | Text=Lightning Bolts | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Spin | Text=Spin | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Stab | Text=Stab | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SecondSlash | Text=Second Slash | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Whirlwind | Text=Whirlwind | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+StrongExplosion | Text=Strong Explosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Fireball | Text=Fireball | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Wall1 | Text=Wall 1 | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Wall2 | Text=Wall 2 | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Wall3 | Text=Wall 3 | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FireWave | Text=Fire Wave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+HeavyStun | Text=Heavy Stun | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Spear | Text=Spear | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Detonation | Text=Detonation | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FireSurge | Text=Fire Surge | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ColdSurge | Text=Cold Surge | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LightningSurge | Text=Lightning Surge | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+DeathFromAbove | Text=Death From Above | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LodgedSpear | Text=Lodged Spear | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+InfusedSpear | Text=Infused Spear | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Thrust | Text=Thrust | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Serpent | Text=Serpent | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+EmpoweredSpear | Text=Empowered Spear | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FrenzyCharged | Text=Frenzy-Charged | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Spirits | Text=Spirits | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Tendrils | Text=Tendrils | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ProjectileDamage | Text=Projectile Damage | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AnimatedWeaponSpearLunge | Text=Lunge (Spear) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AnimatedWeaponMaceSlam | Text=Slam (Mace) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AnimatedWeaponStaffSpin | Text=Sweep (Quarterstaff) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AnimatedWeaponTalismanRake | Text=Rake (Talisman) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AnimatedWeaponSwordEcho | Text=Echo Slash (Sword) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AnimatedWeaponDaggerStab | Text=Defile (Dagger) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Pustules | Text=Pustules | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Enraged | Text=Enraged | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Orb | Text=Orb | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Eruption | Text=Eruption | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Flare | Text=Flare | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+IcyBlast | Text=Icy Blast | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Roots | Text=Roots | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Requiem | Text=Requiem | Show=yes | PrimaryStatSetStats=yes
+Empowered | Text=Empowered | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Mirage | Text=Mirage | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Cascade | Text=DNT-UNUSED Knife Cascade | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Warcry | Text=Warcry | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ToxicDomainBloom | Text=Toxic Bloom | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ToxicDomainPustuleExplosion | Text=Pustule Explosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+IceFragment | Text=Ice Fragment | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Fissures | Text=Fissures | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+TawhoasVengeance | Text=Tawhoa's Vengeance | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Mortar | Text=Mortar | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+IceChunk | Text=Ice Chunk | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+IceBolts | Text=Ice Bolts | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+HeavyStunExplosion | Text=Heavy Blast | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Dazed | Text=Vs Dazed | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FireInfused | Text=Fire-Infused | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ColdInfused | Text=Cold-Infused | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LightningInfused | Text=Lightning-Infused | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+VerisiumInfused | Text=Verisium-Infused | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Flask | Text=Flask | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AcidicBurst | Text=Acidic Burst | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MiniFlask | Text=Mini Flasks | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Core | Text=Core | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FieryReclamation | Text=Fiery Reclamation | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Projectiles | Text=Projectiles | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+VsMarked | Text=Vs Marked | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Blast | Text=Blast | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+AtzirisCall | Text=Atziri's Call | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LightningCharged | Text=Lightning-Charged | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LeapSlam | Text=Leap Slam | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Leap | Text=Leap | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ApocalypseFire | Text=Meteor | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ApocalypseCold | Text=Hailstorm | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ApocalypseLightningPulse | Text=Crash Lightning | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ApocalypseLightningFinalStrike | Text=Final Strike | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Charge | Text=Charge | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+HolyBlastWave | Text=Holy Blast Wave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SocketedWarcry | Text=Socketed Warcry | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SmallMeteor | Text=Small Meteor | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LargeMeteor | Text=Large Meteor | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SmallComet | Text=Small Star | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+LargeComet | Text=Large Star | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FastStrikes | Text=Fast Strikes | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+FinalPulse | Text=Final Pulse | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+PoisonSporesToxicPustules | Text=Toxic Pustule | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Mushroom | Text=Mushroom | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Cackle | Text=Cackle | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Rune | Text=Rune | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Emergence | Text=Emergence | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+OilGround | Text=Oil Ground | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ChargedMark | Text=Charged Mark | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Bash | Text=Bash | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Throw | Text=Throw | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+BloodEnhanced | Text=Blood-Enhanced | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SandEnhanced | Text=Sand-Enhanced | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SandDisk | Text=Sand Disk | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SandDisks | Text=Sand Disks | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Physical | Text=Physical | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Chaos | Text=Chaos | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Readied | Text=Readied | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+NonReadied | Text=Base | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Bells | Text=Bells | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+RunicShockwave | Text=Runic Shockwave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ParryDashBash | Text=Non-Dazed | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Drill | Text=Drill | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+IceBurst | Text=Ice Burst | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+RepulsionWave | Text=Repulsion Wave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+VolatileIce | Text=Volatile Ice | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+TempestShockwave | Text=Tempest Shockwave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SocketedSkills | Text=Socketed Skills | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Pillars | Text=Pillars | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Implosion | Text=Implosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+BloodWaves | Text=Blood Waves | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ChargedSlashReadiedSpin | Text=Readied Spin | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Strikes | Text=Strikes | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+ChargedBlades | Text=Charged Blades | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+BloodWave | Text=Blood Wave | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+BloodGround | Text=Blood Ground | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Standard | Text=Standard | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+PrimaryExplosion | Text=Primary Explosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SmallExplosions | Text=Small Explosions | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Stealth | Text=Stealth | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+VolatileSparks | Text=Volatile Sparks | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Active | Text=Active | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Ambushing | Text=Ambushing | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Embers | Text=Embers | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Shade | Text=Shade | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Trap | Text=Trap | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Blades | Text=Blades | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Anvil | Text=Anvil | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MoltenForgeSlam | Text=Forge Slam | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+Extraction | Text=Extraction | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+SecondaryExplosion | Text=Secondary Explosion | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+BladeVortexSpecialBehaviourDisplay | Text=Enhanced Blades | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MalignantGrowthSpell | Text=Malignant Growth (S) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes
+MalignantGrowthAttack | Text=Malignant Growth (A) | Show=yes | PrimaryStatSetStats=yes | SkillDescription=yes

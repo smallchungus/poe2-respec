@@ -1,0 +1,21 @@
+TrialMasterDoor | GraphicalItemReceptacle=TrialMasterDoor | Key=0 | ?3=4076 | BaseItemType=Cowardly Fate | SoundEffect=TrialmasterDoorInsertFirst | ?8=key_1_used
+TrialMasterDoor | GraphicalItemReceptacle=TrialMasterDoor | Key=1 | ?3=4077 | BaseItemType=Deadly Fate | SoundEffect=TrialmasterDoorInsertSecond | ?8=key_2_used
+TrialMasterDoor | GraphicalItemReceptacle=TrialMasterDoor | Key=2 | ?3=4078 | BaseItemType=Victorious Fate | SoundEffect=TrialmasterDoorInsertThird | ?8=key_3_used
+SacredFlameDoor | GraphicalItemReceptacle=SacredFlameDoor | Key=0 | ?3=4093 | BaseItemType=Ancient Crisis Fragment + Ancient Crisis Fragment | SoundEffect=PrecursorFlameDoorInsertFirst | ?8=left_key
+SacredFlameDoor | GraphicalItemReceptacle=SacredFlameDoor | Key=1 | ?3=4094 | BaseItemType=Faded Crisis Fragment + Faded Crisis Fragment | SoundEffect=PrecursorFlameDoorInsertSecond | ?8=right_key
+SacredFlameDoor | GraphicalItemReceptacle=SacredFlameDoor | Key=2 | ?3=4095 | BaseItemType=Weathered Crisis Fragment + Weathered Crisis Fragment | SoundEffect=PrecursorFlameDoorInsertThird | ?8=top_key
+RitualPinnacleEffigy | GraphicalItemReceptacle=RitualPinnacleEffigy | Key=0 | ?3=161 | BaseItemType=Call of the Shadows + Tangled Torso | SoundEffect=RitualPinnacleDoorInsertFirst | ?8=bones_1
+RitualPinnacleEffigy | GraphicalItemReceptacle=RitualPinnacleEffigy | Key=1 | ?3=162 | BaseItemType=Call of the Shadows + Mossy Arm | SoundEffect=RitualPinnacleDoorInsertSecond | ?8=bones_2
+RitualPinnacleEffigy | GraphicalItemReceptacle=RitualPinnacleEffigy | Key=2 | ?3=163 | BaseItemType=Call of the Shadows + Frayed Cloth | SoundEffect=RitualPinnacleDoorInsertThird | ?8=bones_3
+RitualPinnacleEffigy | GraphicalItemReceptacle=RitualPinnacleEffigy | Key=3 | ?3=164 | BaseItemType=Call of the Shadows + Brittle Arm | SoundEffect=RitualPinnacleDoorInsertFourth | ?8=bones_4
+RitualPinnacleEffigy | GraphicalItemReceptacle=RitualPinnacleEffigy | Key=4 | ?3=165 | BaseItemType=Call of the Shadows + Ragged Cloth | SoundEffect=RitualPinnacleDoorInsertFifth | ?8=bones_5
+ChayulaTree | GraphicalItemReceptacle=ChayulaTree | Key=0 | ?3=141 | BaseItemType=Breachlord Sac + Breachlord Sac | SoundEffect=ChayulaTreeInsert | ?8=filled
+DeliriumPinnacleMirror | GraphicalItemReceptacle=DeliriumPinnacleMirror | Key=0 | ?3=4431 | BaseItemType=Raven's Reflection + Raven's Reflection | SoundEffect=DeliriumPinnacleKeySocketed | ?8=filled
+ExpeditionDoor | GraphicalItemReceptacle=ExpeditionDoor | Key=0 | ?3=4757 | BaseItemType=The Triskelion Reforged + The Triskelion Reforged | SoundEffect=ExpeditionPinnacleKeySocketed | ?8=bones_1
+ArbiterOfDivinityMicrowave | GraphicalItemReceptacle=ArbiterOfDivinityMicrowave | Key=0 | ?3=4457 | BaseItemType=Origin Cradle + Origin Cradle | SoundEffect=ArbiterOfDivinityMicrowaveEggInserted | ?8=egg
+ArbiterOfDivinityMicrowave | GraphicalItemReceptacle=ArbiterOfDivinityMicrowave | Key=1 | ?3=4458 | BaseItemType=Origin Spark + Origin Spark | SoundEffect=ArbiterOfDivinityMicrowaveSeedInserted | ?8=seed
+ArbiterOfDivinityMicrowave2 | GraphicalItemReceptacle=ArbiterOfDivinityMicrowave2 | Key=0 | ?3=5029 | BaseItemType=Coalesced Essence | SoundEffect=ArbiterOfDivinityMicrowaveEggInserted | ?8=lump
+ArbiterOfDivinityMicrowave2 | GraphicalItemReceptacle=ArbiterOfDivinityMicrowave2 | Key=1 | ?3=5030 | BaseItemType=Origin Spark + Origin Spark | SoundEffect=ArbiterOfDivinityMicrowaveSeedInserted | ?8=seed
+ConquerorsVampireDoor | GraphicalItemReceptacle=ConquerorsVampireDoor | Key=0 | ?3=4841 | BaseItemType=Sevira's First Signet + Sevira's First Signet | SoundEffect=PrecursorFlameDoorInsertFirst | ?8=left_key
+ConquerorsVampireDoor | GraphicalItemReceptacle=ConquerorsVampireDoor | Key=1 | ?3=4842 | BaseItemType=Sevira's Second Signet + Sevira's Second Signet | SoundEffect=PrecursorFlameDoorInsertSecond | ?8=right_key
+ConquerorsVampireDoor | GraphicalItemReceptacle=ConquerorsVampireDoor | Key=2 | ?3=4843 | BaseItemType=Sevira's Third Signet + Sevira's Third Signet | SoundEffect=PrecursorFlameDoorInsertThird | ?8=top_key

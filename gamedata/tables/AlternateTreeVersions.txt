@@ -1,0 +1,8 @@
+None | ConquerorType=None | SmallAttributePassiveSkillAdditions=0 + 0 | NotableAdditions=0 + 0 | SmallNormalPassiveSkillAdditions=0 + 0 | NotableReplacementSpawnWeight=0
+Vaal | ConquerorType=Vaal | SmallAttributeReplaced=yes | SmallNormalPassiveReplaced=yes | SmallAttributePassiveSkillAdditions=0 + 0 | NotableAdditions=0 + 0 | SmallNormalPassiveSkillAdditions=0 + 0 | NotableReplacementSpawnWeight=100
+Karui | ConquerorType=Karui | SmallAttributePassiveSkillAdditions=1 + 1 | NotableAdditions=1 + 1 | SmallNormalPassiveSkillAdditions=1 + 1 | NotableReplacementSpawnWeight=0
+Maraketh | ConquerorType=Maraketh | SmallAttributePassiveSkillAdditions=1 + 1 | NotableAdditions=1 + 1 | SmallNormalPassiveSkillAdditions=1 + 1 | NotableReplacementSpawnWeight=0
+Templar | ConquerorType=Templar | SmallAttributeReplaced=yes | SmallAttributePassiveSkillAdditions=0 + 0 | NotableAdditions=1 + 1 | SmallNormalPassiveSkillAdditions=1 + 1 | NotableReplacementSpawnWeight=20
+Eternal | ConquerorType=Eternal | SmallAttributeReplaced=yes | SmallNormalPassiveReplaced=yes | SmallAttributePassiveSkillAdditions=0 + 0 | NotableAdditions=0 + 0 | SmallNormalPassiveSkillAdditions=0 + 0 | NotableReplacementSpawnWeight=100
+Kalguuran | ConquerorType=Kalguuran | SmallAttributePassiveSkillAdditions=0 + 0 | NotableAdditions=0 + 0 | SmallNormalPassiveSkillAdditions=0 + 0 | NotableReplacementSpawnWeight=100
+Abyss | ConquerorType=Abyss | SmallNormalPassiveReplaced=yes | SmallAttributePassiveSkillAdditions=1 + 1 | NotableAdditions=0 + 0 | SmallNormalPassiveSkillAdditions=0 + 0 | NotableReplacementSpawnWeight=100

@@ -1,0 +1,500 @@
+Currency | FleshgraftLevel=1 | Reward=Currency | GraftbloodStorage=8
+Currency | FleshgraftLevel=2 | Reward=Currency | GraftbloodStorage=8
+Currency | FleshgraftLevel=3 | Reward=Currency | GraftbloodStorage=8
+Currency | FleshgraftLevel=4 | Reward=Currency | GraftbloodStorage=8
+Currency | FleshgraftLevel=5 | Reward=Currency | GraftbloodStorage=9
+Currency | FleshgraftLevel=6 | Reward=Currency | GraftbloodStorage=9
+Currency | FleshgraftLevel=7 | Reward=Currency | GraftbloodStorage=10
+Currency | FleshgraftLevel=8 | Reward=Currency | GraftbloodStorage=11
+Currency | FleshgraftLevel=9 | Reward=Currency | GraftbloodStorage=11
+Currency | FleshgraftLevel=10 | Reward=Currency | GraftbloodStorage=14
+Currency | FleshgraftLevel=11 | Reward=Currency | GraftbloodStorage=14
+Currency | FleshgraftLevel=12 | Reward=Currency | GraftbloodStorage=16
+Currency | FleshgraftLevel=13 | Reward=Currency | GraftbloodStorage=19
+Currency | FleshgraftLevel=14 | Reward=Currency | GraftbloodStorage=21
+Currency | FleshgraftLevel=15 | Reward=Currency | GraftbloodStorage=21
+Currency | FleshgraftLevel=16 | Reward=Currency | GraftbloodStorage=22
+Currency | FleshgraftLevel=17 | Reward=Currency | GraftbloodStorage=22
+Currency | FleshgraftLevel=18 | Reward=Currency | GraftbloodStorage=25
+Currency | FleshgraftLevel=19 | Reward=Currency | GraftbloodStorage=25
+Currency | FleshgraftLevel=20 | Reward=Currency | GraftbloodStorage=25
+Currency | FleshgraftLevel=21 | Reward=Currency | GraftbloodStorage=27
+Currency | FleshgraftLevel=22 | Reward=Currency | GraftbloodStorage=27
+Currency | FleshgraftLevel=23 | Reward=Currency | GraftbloodStorage=28
+Currency | FleshgraftLevel=24 | Reward=Currency | GraftbloodStorage=32
+Currency | FleshgraftLevel=25 | Reward=Currency | GraftbloodStorage=32
+Currency | FleshgraftLevel=26 | Reward=Currency | GraftbloodStorage=35
+Currency | FleshgraftLevel=27 | Reward=Currency | GraftbloodStorage=36
+Currency | FleshgraftLevel=28 | Reward=Currency | GraftbloodStorage=36
+Currency | FleshgraftLevel=29 | Reward=Currency | GraftbloodStorage=36
+Currency | FleshgraftLevel=30 | Reward=Currency | GraftbloodStorage=36
+Currency | FleshgraftLevel=31 | Reward=Currency | GraftbloodStorage=37
+Currency | FleshgraftLevel=32 | Reward=Currency | GraftbloodStorage=45
+Currency | FleshgraftLevel=33 | Reward=Currency | GraftbloodStorage=45
+Currency | FleshgraftLevel=34 | Reward=Currency | GraftbloodStorage=45
+Currency | FleshgraftLevel=35 | Reward=Currency | GraftbloodStorage=46
+Currency | FleshgraftLevel=36 | Reward=Currency | GraftbloodStorage=46
+Currency | FleshgraftLevel=37 | Reward=Currency | GraftbloodStorage=49
+Currency | FleshgraftLevel=38 | Reward=Currency | GraftbloodStorage=49
+Currency | FleshgraftLevel=39 | Reward=Currency | GraftbloodStorage=49
+Currency | FleshgraftLevel=40 | Reward=Currency | GraftbloodStorage=59
+Currency | FleshgraftLevel=41 | Reward=Currency | GraftbloodStorage=59
+Currency | FleshgraftLevel=42 | Reward=Currency | GraftbloodStorage=63
+Currency | FleshgraftLevel=43 | Reward=Currency | GraftbloodStorage=63
+Currency | FleshgraftLevel=44 | Reward=Currency | GraftbloodStorage=76
+Currency | FleshgraftLevel=45 | Reward=Currency | GraftbloodStorage=85
+Currency | FleshgraftLevel=46 | Reward=Currency | GraftbloodStorage=88
+Currency | FleshgraftLevel=47 | Reward=Currency | GraftbloodStorage=88
+Currency | FleshgraftLevel=48 | Reward=Currency | GraftbloodStorage=88
+Currency | FleshgraftLevel=49 | Reward=Currency | GraftbloodStorage=93
+Currency | FleshgraftLevel=50 | Reward=Currency | GraftbloodStorage=93
+Currency | FleshgraftLevel=51 | Reward=Currency | GraftbloodStorage=106
+Currency | FleshgraftLevel=52 | Reward=Currency | GraftbloodStorage=106
+Currency | FleshgraftLevel=53 | Reward=Currency | GraftbloodStorage=106
+Currency | FleshgraftLevel=54 | Reward=Currency | GraftbloodStorage=112
+Currency | FleshgraftLevel=55 | Reward=Currency | GraftbloodStorage=112
+Currency | FleshgraftLevel=56 | Reward=Currency | GraftbloodStorage=117
+Currency | FleshgraftLevel=57 | Reward=Currency | GraftbloodStorage=117
+Currency | FleshgraftLevel=58 | Reward=Currency | GraftbloodStorage=118
+Currency | FleshgraftLevel=59 | Reward=Currency | GraftbloodStorage=120
+Currency | FleshgraftLevel=60 | Reward=Currency | GraftbloodStorage=126
+Currency | FleshgraftLevel=61 | Reward=Currency | GraftbloodStorage=136
+Currency | FleshgraftLevel=62 | Reward=Currency | GraftbloodStorage=149
+Currency | FleshgraftLevel=63 | Reward=Currency | GraftbloodStorage=157
+Currency | FleshgraftLevel=64 | Reward=Currency | GraftbloodStorage=172
+Currency | FleshgraftLevel=65 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=66 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=67 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=68 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=69 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=70 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=71 | Reward=Currency | GraftbloodStorage=210
+Currency | FleshgraftLevel=72 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=73 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=74 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=75 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=76 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=77 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=78 | Reward=Currency | GraftbloodStorage=437
+Currency | FleshgraftLevel=79 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=80 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=81 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=82 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=83 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=84 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=85 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=86 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=87 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=88 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=89 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=90 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=91 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=92 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=93 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=94 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=95 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=96 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=97 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=98 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=99 | Reward=Currency | GraftbloodStorage=745
+Currency | FleshgraftLevel=100 | Reward=Currency | GraftbloodStorage=745
+Ring (Rings) | FleshgraftLevel=1 | Reward=Ring (Rings) | GraftbloodStorage=8
+Ring (Rings) | FleshgraftLevel=2 | Reward=Ring (Rings) | GraftbloodStorage=8
+Ring (Rings) | FleshgraftLevel=3 | Reward=Ring (Rings) | GraftbloodStorage=8
+Ring (Rings) | FleshgraftLevel=4 | Reward=Ring (Rings) | GraftbloodStorage=8
+Ring (Rings) | FleshgraftLevel=5 | Reward=Ring (Rings) | GraftbloodStorage=9
+Ring (Rings) | FleshgraftLevel=6 | Reward=Ring (Rings) | GraftbloodStorage=9
+Ring (Rings) | FleshgraftLevel=7 | Reward=Ring (Rings) | GraftbloodStorage=10
+Ring (Rings) | FleshgraftLevel=8 | Reward=Ring (Rings) | GraftbloodStorage=11
+Ring (Rings) | FleshgraftLevel=9 | Reward=Ring (Rings) | GraftbloodStorage=11
+Ring (Rings) | FleshgraftLevel=10 | Reward=Ring (Rings) | GraftbloodStorage=14
+Ring (Rings) | FleshgraftLevel=11 | Reward=Ring (Rings) | GraftbloodStorage=14
+Ring (Rings) | FleshgraftLevel=12 | Reward=Ring (Rings) | GraftbloodStorage=16
+Ring (Rings) | FleshgraftLevel=13 | Reward=Ring (Rings) | GraftbloodStorage=19
+Ring (Rings) | FleshgraftLevel=14 | Reward=Ring (Rings) | GraftbloodStorage=21
+Ring (Rings) | FleshgraftLevel=15 | Reward=Ring (Rings) | GraftbloodStorage=21
+Ring (Rings) | FleshgraftLevel=16 | Reward=Ring (Rings) | GraftbloodStorage=22
+Ring (Rings) | FleshgraftLevel=17 | Reward=Ring (Rings) | GraftbloodStorage=22
+Ring (Rings) | FleshgraftLevel=18 | Reward=Ring (Rings) | GraftbloodStorage=25
+Ring (Rings) | FleshgraftLevel=19 | Reward=Ring (Rings) | GraftbloodStorage=25
+Ring (Rings) | FleshgraftLevel=20 | Reward=Ring (Rings) | GraftbloodStorage=25
+Ring (Rings) | FleshgraftLevel=21 | Reward=Ring (Rings) | GraftbloodStorage=27
+Ring (Rings) | FleshgraftLevel=22 | Reward=Ring (Rings) | GraftbloodStorage=27
+Ring (Rings) | FleshgraftLevel=23 | Reward=Ring (Rings) | GraftbloodStorage=28
+Ring (Rings) | FleshgraftLevel=24 | Reward=Ring (Rings) | GraftbloodStorage=32
+Ring (Rings) | FleshgraftLevel=25 | Reward=Ring (Rings) | GraftbloodStorage=32
+Ring (Rings) | FleshgraftLevel=26 | Reward=Ring (Rings) | GraftbloodStorage=35
+Ring (Rings) | FleshgraftLevel=27 | Reward=Ring (Rings) | GraftbloodStorage=36
+Ring (Rings) | FleshgraftLevel=28 | Reward=Ring (Rings) | GraftbloodStorage=36
+Ring (Rings) | FleshgraftLevel=29 | Reward=Ring (Rings) | GraftbloodStorage=36
+Ring (Rings) | FleshgraftLevel=30 | Reward=Ring (Rings) | GraftbloodStorage=36
+Ring (Rings) | FleshgraftLevel=31 | Reward=Ring (Rings) | GraftbloodStorage=37
+Ring (Rings) | FleshgraftLevel=32 | Reward=Ring (Rings) | GraftbloodStorage=45
+Ring (Rings) | FleshgraftLevel=33 | Reward=Ring (Rings) | GraftbloodStorage=45
+Ring (Rings) | FleshgraftLevel=34 | Reward=Ring (Rings) | GraftbloodStorage=45
+Ring (Rings) | FleshgraftLevel=35 | Reward=Ring (Rings) | GraftbloodStorage=46
+Ring (Rings) | FleshgraftLevel=36 | Reward=Ring (Rings) | GraftbloodStorage=46
+Ring (Rings) | FleshgraftLevel=37 | Reward=Ring (Rings) | GraftbloodStorage=49
+Ring (Rings) | FleshgraftLevel=38 | Reward=Ring (Rings) | GraftbloodStorage=49
+Ring (Rings) | FleshgraftLevel=39 | Reward=Ring (Rings) | GraftbloodStorage=49
+Ring (Rings) | FleshgraftLevel=40 | Reward=Ring (Rings) | GraftbloodStorage=59
+Ring (Rings) | FleshgraftLevel=41 | Reward=Ring (Rings) | GraftbloodStorage=59
+Ring (Rings) | FleshgraftLevel=42 | Reward=Ring (Rings) | GraftbloodStorage=63
+Ring (Rings) | FleshgraftLevel=43 | Reward=Ring (Rings) | GraftbloodStorage=63
+Ring (Rings) | FleshgraftLevel=44 | Reward=Ring (Rings) | GraftbloodStorage=76
+Ring (Rings) | FleshgraftLevel=45 | Reward=Ring (Rings) | GraftbloodStorage=85
+Ring (Rings) | FleshgraftLevel=46 | Reward=Ring (Rings) | GraftbloodStorage=88
+Ring (Rings) | FleshgraftLevel=47 | Reward=Ring (Rings) | GraftbloodStorage=88
+Ring (Rings) | FleshgraftLevel=48 | Reward=Ring (Rings) | GraftbloodStorage=88
+Ring (Rings) | FleshgraftLevel=49 | Reward=Ring (Rings) | GraftbloodStorage=93
+Ring (Rings) | FleshgraftLevel=50 | Reward=Ring (Rings) | GraftbloodStorage=93
+Ring (Rings) | FleshgraftLevel=51 | Reward=Ring (Rings) | GraftbloodStorage=106
+Ring (Rings) | FleshgraftLevel=52 | Reward=Ring (Rings) | GraftbloodStorage=106
+Ring (Rings) | FleshgraftLevel=53 | Reward=Ring (Rings) | GraftbloodStorage=106
+Ring (Rings) | FleshgraftLevel=54 | Reward=Ring (Rings) | GraftbloodStorage=112
+Ring (Rings) | FleshgraftLevel=55 | Reward=Ring (Rings) | GraftbloodStorage=112
+Ring (Rings) | FleshgraftLevel=56 | Reward=Ring (Rings) | GraftbloodStorage=117
+Ring (Rings) | FleshgraftLevel=57 | Reward=Ring (Rings) | GraftbloodStorage=117
+Ring (Rings) | FleshgraftLevel=58 | Reward=Ring (Rings) | GraftbloodStorage=118
+Ring (Rings) | FleshgraftLevel=59 | Reward=Ring (Rings) | GraftbloodStorage=120
+Ring (Rings) | FleshgraftLevel=60 | Reward=Ring (Rings) | GraftbloodStorage=126
+Ring (Rings) | FleshgraftLevel=61 | Reward=Ring (Rings) | GraftbloodStorage=126
+Ring (Rings) | FleshgraftLevel=62 | Reward=Ring (Rings) | GraftbloodStorage=126
+Ring (Rings) | FleshgraftLevel=63 | Reward=Ring (Rings) | GraftbloodStorage=127
+Ring (Rings) | FleshgraftLevel=64 | Reward=Ring (Rings) | GraftbloodStorage=132
+Ring (Rings) | FleshgraftLevel=65 | Reward=Ring (Rings) | GraftbloodStorage=135
+Ring (Rings) | FleshgraftLevel=66 | Reward=Ring (Rings) | GraftbloodStorage=135
+Ring (Rings) | FleshgraftLevel=67 | Reward=Ring (Rings) | GraftbloodStorage=136
+Ring (Rings) | FleshgraftLevel=68 | Reward=Ring (Rings) | GraftbloodStorage=210
+Ring (Rings) | FleshgraftLevel=69 | Reward=Ring (Rings) | GraftbloodStorage=286
+Ring (Rings) | FleshgraftLevel=70 | Reward=Ring (Rings) | GraftbloodStorage=361
+Ring (Rings) | FleshgraftLevel=71 | Reward=Ring (Rings) | GraftbloodStorage=437
+Ring (Rings) | FleshgraftLevel=72 | Reward=Ring (Rings) | GraftbloodStorage=514
+Ring (Rings) | FleshgraftLevel=73 | Reward=Ring (Rings) | GraftbloodStorage=590
+Ring (Rings) | FleshgraftLevel=74 | Reward=Ring (Rings) | GraftbloodStorage=667
+Ring (Rings) | FleshgraftLevel=75 | Reward=Ring (Rings) | GraftbloodStorage=745
+Ring (Rings) | FleshgraftLevel=76 | Reward=Ring (Rings) | GraftbloodStorage=822
+Ring (Rings) | FleshgraftLevel=77 | Reward=Ring (Rings) | GraftbloodStorage=900
+Ring (Rings) | FleshgraftLevel=78 | Reward=Ring (Rings) | GraftbloodStorage=979
+Ring (Rings) | FleshgraftLevel=79 | Reward=Ring (Rings) | GraftbloodStorage=1058
+Ring (Rings) | FleshgraftLevel=80 | Reward=Ring (Rings) | GraftbloodStorage=1137
+Ring (Rings) | FleshgraftLevel=81 | Reward=Ring (Rings) | GraftbloodStorage=1217
+Ring (Rings) | FleshgraftLevel=82 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=83 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=84 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=85 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=86 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=87 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=88 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=89 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=90 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=91 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=92 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=93 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=94 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=95 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=96 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=97 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=98 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=99 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Ring (Rings) | FleshgraftLevel=100 | Reward=Ring (Rings) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=1 | Reward=Amulet (Amulets) | GraftbloodStorage=8
+Amulet (Amulets) | FleshgraftLevel=2 | Reward=Amulet (Amulets) | GraftbloodStorage=8
+Amulet (Amulets) | FleshgraftLevel=3 | Reward=Amulet (Amulets) | GraftbloodStorage=8
+Amulet (Amulets) | FleshgraftLevel=4 | Reward=Amulet (Amulets) | GraftbloodStorage=8
+Amulet (Amulets) | FleshgraftLevel=5 | Reward=Amulet (Amulets) | GraftbloodStorage=9
+Amulet (Amulets) | FleshgraftLevel=6 | Reward=Amulet (Amulets) | GraftbloodStorage=9
+Amulet (Amulets) | FleshgraftLevel=7 | Reward=Amulet (Amulets) | GraftbloodStorage=10
+Amulet (Amulets) | FleshgraftLevel=8 | Reward=Amulet (Amulets) | GraftbloodStorage=11
+Amulet (Amulets) | FleshgraftLevel=9 | Reward=Amulet (Amulets) | GraftbloodStorage=11
+Amulet (Amulets) | FleshgraftLevel=10 | Reward=Amulet (Amulets) | GraftbloodStorage=14
+Amulet (Amulets) | FleshgraftLevel=11 | Reward=Amulet (Amulets) | GraftbloodStorage=14
+Amulet (Amulets) | FleshgraftLevel=12 | Reward=Amulet (Amulets) | GraftbloodStorage=16
+Amulet (Amulets) | FleshgraftLevel=13 | Reward=Amulet (Amulets) | GraftbloodStorage=19
+Amulet (Amulets) | FleshgraftLevel=14 | Reward=Amulet (Amulets) | GraftbloodStorage=21
+Amulet (Amulets) | FleshgraftLevel=15 | Reward=Amulet (Amulets) | GraftbloodStorage=21
+Amulet (Amulets) | FleshgraftLevel=16 | Reward=Amulet (Amulets) | GraftbloodStorage=22
+Amulet (Amulets) | FleshgraftLevel=17 | Reward=Amulet (Amulets) | GraftbloodStorage=22
+Amulet (Amulets) | FleshgraftLevel=18 | Reward=Amulet (Amulets) | GraftbloodStorage=25
+Amulet (Amulets) | FleshgraftLevel=19 | Reward=Amulet (Amulets) | GraftbloodStorage=25
+Amulet (Amulets) | FleshgraftLevel=20 | Reward=Amulet (Amulets) | GraftbloodStorage=25
+Amulet (Amulets) | FleshgraftLevel=21 | Reward=Amulet (Amulets) | GraftbloodStorage=27
+Amulet (Amulets) | FleshgraftLevel=22 | Reward=Amulet (Amulets) | GraftbloodStorage=27
+Amulet (Amulets) | FleshgraftLevel=23 | Reward=Amulet (Amulets) | GraftbloodStorage=28
+Amulet (Amulets) | FleshgraftLevel=24 | Reward=Amulet (Amulets) | GraftbloodStorage=32
+Amulet (Amulets) | FleshgraftLevel=25 | Reward=Amulet (Amulets) | GraftbloodStorage=32
+Amulet (Amulets) | FleshgraftLevel=26 | Reward=Amulet (Amulets) | GraftbloodStorage=35
+Amulet (Amulets) | FleshgraftLevel=27 | Reward=Amulet (Amulets) | GraftbloodStorage=36
+Amulet (Amulets) | FleshgraftLevel=28 | Reward=Amulet (Amulets) | GraftbloodStorage=36
+Amulet (Amulets) | FleshgraftLevel=29 | Reward=Amulet (Amulets) | GraftbloodStorage=36
+Amulet (Amulets) | FleshgraftLevel=30 | Reward=Amulet (Amulets) | GraftbloodStorage=36
+Amulet (Amulets) | FleshgraftLevel=31 | Reward=Amulet (Amulets) | GraftbloodStorage=37
+Amulet (Amulets) | FleshgraftLevel=32 | Reward=Amulet (Amulets) | GraftbloodStorage=45
+Amulet (Amulets) | FleshgraftLevel=33 | Reward=Amulet (Amulets) | GraftbloodStorage=45
+Amulet (Amulets) | FleshgraftLevel=34 | Reward=Amulet (Amulets) | GraftbloodStorage=45
+Amulet (Amulets) | FleshgraftLevel=35 | Reward=Amulet (Amulets) | GraftbloodStorage=46
+Amulet (Amulets) | FleshgraftLevel=36 | Reward=Amulet (Amulets) | GraftbloodStorage=46
+Amulet (Amulets) | FleshgraftLevel=37 | Reward=Amulet (Amulets) | GraftbloodStorage=49
+Amulet (Amulets) | FleshgraftLevel=38 | Reward=Amulet (Amulets) | GraftbloodStorage=49
+Amulet (Amulets) | FleshgraftLevel=39 | Reward=Amulet (Amulets) | GraftbloodStorage=49
+Amulet (Amulets) | FleshgraftLevel=40 | Reward=Amulet (Amulets) | GraftbloodStorage=59
+Amulet (Amulets) | FleshgraftLevel=41 | Reward=Amulet (Amulets) | GraftbloodStorage=59
+Amulet (Amulets) | FleshgraftLevel=42 | Reward=Amulet (Amulets) | GraftbloodStorage=63
+Amulet (Amulets) | FleshgraftLevel=43 | Reward=Amulet (Amulets) | GraftbloodStorage=63
+Amulet (Amulets) | FleshgraftLevel=44 | Reward=Amulet (Amulets) | GraftbloodStorage=76
+Amulet (Amulets) | FleshgraftLevel=45 | Reward=Amulet (Amulets) | GraftbloodStorage=85
+Amulet (Amulets) | FleshgraftLevel=46 | Reward=Amulet (Amulets) | GraftbloodStorage=88
+Amulet (Amulets) | FleshgraftLevel=47 | Reward=Amulet (Amulets) | GraftbloodStorage=88
+Amulet (Amulets) | FleshgraftLevel=48 | Reward=Amulet (Amulets) | GraftbloodStorage=88
+Amulet (Amulets) | FleshgraftLevel=49 | Reward=Amulet (Amulets) | GraftbloodStorage=93
+Amulet (Amulets) | FleshgraftLevel=50 | Reward=Amulet (Amulets) | GraftbloodStorage=93
+Amulet (Amulets) | FleshgraftLevel=51 | Reward=Amulet (Amulets) | GraftbloodStorage=106
+Amulet (Amulets) | FleshgraftLevel=52 | Reward=Amulet (Amulets) | GraftbloodStorage=106
+Amulet (Amulets) | FleshgraftLevel=53 | Reward=Amulet (Amulets) | GraftbloodStorage=106
+Amulet (Amulets) | FleshgraftLevel=54 | Reward=Amulet (Amulets) | GraftbloodStorage=112
+Amulet (Amulets) | FleshgraftLevel=55 | Reward=Amulet (Amulets) | GraftbloodStorage=112
+Amulet (Amulets) | FleshgraftLevel=56 | Reward=Amulet (Amulets) | GraftbloodStorage=117
+Amulet (Amulets) | FleshgraftLevel=57 | Reward=Amulet (Amulets) | GraftbloodStorage=117
+Amulet (Amulets) | FleshgraftLevel=58 | Reward=Amulet (Amulets) | GraftbloodStorage=118
+Amulet (Amulets) | FleshgraftLevel=59 | Reward=Amulet (Amulets) | GraftbloodStorage=120
+Amulet (Amulets) | FleshgraftLevel=60 | Reward=Amulet (Amulets) | GraftbloodStorage=126
+Amulet (Amulets) | FleshgraftLevel=61 | Reward=Amulet (Amulets) | GraftbloodStorage=126
+Amulet (Amulets) | FleshgraftLevel=62 | Reward=Amulet (Amulets) | GraftbloodStorage=126
+Amulet (Amulets) | FleshgraftLevel=63 | Reward=Amulet (Amulets) | GraftbloodStorage=127
+Amulet (Amulets) | FleshgraftLevel=64 | Reward=Amulet (Amulets) | GraftbloodStorage=132
+Amulet (Amulets) | FleshgraftLevel=65 | Reward=Amulet (Amulets) | GraftbloodStorage=135
+Amulet (Amulets) | FleshgraftLevel=66 | Reward=Amulet (Amulets) | GraftbloodStorage=135
+Amulet (Amulets) | FleshgraftLevel=67 | Reward=Amulet (Amulets) | GraftbloodStorage=136
+Amulet (Amulets) | FleshgraftLevel=68 | Reward=Amulet (Amulets) | GraftbloodStorage=210
+Amulet (Amulets) | FleshgraftLevel=69 | Reward=Amulet (Amulets) | GraftbloodStorage=286
+Amulet (Amulets) | FleshgraftLevel=70 | Reward=Amulet (Amulets) | GraftbloodStorage=361
+Amulet (Amulets) | FleshgraftLevel=71 | Reward=Amulet (Amulets) | GraftbloodStorage=437
+Amulet (Amulets) | FleshgraftLevel=72 | Reward=Amulet (Amulets) | GraftbloodStorage=514
+Amulet (Amulets) | FleshgraftLevel=73 | Reward=Amulet (Amulets) | GraftbloodStorage=590
+Amulet (Amulets) | FleshgraftLevel=74 | Reward=Amulet (Amulets) | GraftbloodStorage=667
+Amulet (Amulets) | FleshgraftLevel=75 | Reward=Amulet (Amulets) | GraftbloodStorage=745
+Amulet (Amulets) | FleshgraftLevel=76 | Reward=Amulet (Amulets) | GraftbloodStorage=822
+Amulet (Amulets) | FleshgraftLevel=77 | Reward=Amulet (Amulets) | GraftbloodStorage=900
+Amulet (Amulets) | FleshgraftLevel=78 | Reward=Amulet (Amulets) | GraftbloodStorage=979
+Amulet (Amulets) | FleshgraftLevel=79 | Reward=Amulet (Amulets) | GraftbloodStorage=1058
+Amulet (Amulets) | FleshgraftLevel=80 | Reward=Amulet (Amulets) | GraftbloodStorage=1137
+Amulet (Amulets) | FleshgraftLevel=81 | Reward=Amulet (Amulets) | GraftbloodStorage=1217
+Amulet (Amulets) | FleshgraftLevel=82 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=83 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=84 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=85 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=86 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=87 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=88 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=89 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=90 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=91 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=92 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=93 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=94 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=95 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=96 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=97 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=98 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=99 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Amulet (Amulets) | FleshgraftLevel=100 | Reward=Amulet (Amulets) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=1 | Reward=Belt (Belts) | GraftbloodStorage=8
+Belt (Belts) | FleshgraftLevel=2 | Reward=Belt (Belts) | GraftbloodStorage=8
+Belt (Belts) | FleshgraftLevel=3 | Reward=Belt (Belts) | GraftbloodStorage=8
+Belt (Belts) | FleshgraftLevel=4 | Reward=Belt (Belts) | GraftbloodStorage=8
+Belt (Belts) | FleshgraftLevel=5 | Reward=Belt (Belts) | GraftbloodStorage=9
+Belt (Belts) | FleshgraftLevel=6 | Reward=Belt (Belts) | GraftbloodStorage=9
+Belt (Belts) | FleshgraftLevel=7 | Reward=Belt (Belts) | GraftbloodStorage=10
+Belt (Belts) | FleshgraftLevel=8 | Reward=Belt (Belts) | GraftbloodStorage=11
+Belt (Belts) | FleshgraftLevel=9 | Reward=Belt (Belts) | GraftbloodStorage=11
+Belt (Belts) | FleshgraftLevel=10 | Reward=Belt (Belts) | GraftbloodStorage=14
+Belt (Belts) | FleshgraftLevel=11 | Reward=Belt (Belts) | GraftbloodStorage=14
+Belt (Belts) | FleshgraftLevel=12 | Reward=Belt (Belts) | GraftbloodStorage=16
+Belt (Belts) | FleshgraftLevel=13 | Reward=Belt (Belts) | GraftbloodStorage=19
+Belt (Belts) | FleshgraftLevel=14 | Reward=Belt (Belts) | GraftbloodStorage=21
+Belt (Belts) | FleshgraftLevel=15 | Reward=Belt (Belts) | GraftbloodStorage=21
+Belt (Belts) | FleshgraftLevel=16 | Reward=Belt (Belts) | GraftbloodStorage=22
+Belt (Belts) | FleshgraftLevel=17 | Reward=Belt (Belts) | GraftbloodStorage=22
+Belt (Belts) | FleshgraftLevel=18 | Reward=Belt (Belts) | GraftbloodStorage=25
+Belt (Belts) | FleshgraftLevel=19 | Reward=Belt (Belts) | GraftbloodStorage=25
+Belt (Belts) | FleshgraftLevel=20 | Reward=Belt (Belts) | GraftbloodStorage=25
+Belt (Belts) | FleshgraftLevel=21 | Reward=Belt (Belts) | GraftbloodStorage=27
+Belt (Belts) | FleshgraftLevel=22 | Reward=Belt (Belts) | GraftbloodStorage=27
+Belt (Belts) | FleshgraftLevel=23 | Reward=Belt (Belts) | GraftbloodStorage=28
+Belt (Belts) | FleshgraftLevel=24 | Reward=Belt (Belts) | GraftbloodStorage=32
+Belt (Belts) | FleshgraftLevel=25 | Reward=Belt (Belts) | GraftbloodStorage=32
+Belt (Belts) | FleshgraftLevel=26 | Reward=Belt (Belts) | GraftbloodStorage=35
+Belt (Belts) | FleshgraftLevel=27 | Reward=Belt (Belts) | GraftbloodStorage=36
+Belt (Belts) | FleshgraftLevel=28 | Reward=Belt (Belts) | GraftbloodStorage=36
+Belt (Belts) | FleshgraftLevel=29 | Reward=Belt (Belts) | GraftbloodStorage=36
+Belt (Belts) | FleshgraftLevel=30 | Reward=Belt (Belts) | GraftbloodStorage=36
+Belt (Belts) | FleshgraftLevel=31 | Reward=Belt (Belts) | GraftbloodStorage=37
+Belt (Belts) | FleshgraftLevel=32 | Reward=Belt (Belts) | GraftbloodStorage=45
+Belt (Belts) | FleshgraftLevel=33 | Reward=Belt (Belts) | GraftbloodStorage=45
+Belt (Belts) | FleshgraftLevel=34 | Reward=Belt (Belts) | GraftbloodStorage=45
+Belt (Belts) | FleshgraftLevel=35 | Reward=Belt (Belts) | GraftbloodStorage=46
+Belt (Belts) | FleshgraftLevel=36 | Reward=Belt (Belts) | GraftbloodStorage=46
+Belt (Belts) | FleshgraftLevel=37 | Reward=Belt (Belts) | GraftbloodStorage=49
+Belt (Belts) | FleshgraftLevel=38 | Reward=Belt (Belts) | GraftbloodStorage=49
+Belt (Belts) | FleshgraftLevel=39 | Reward=Belt (Belts) | GraftbloodStorage=49
+Belt (Belts) | FleshgraftLevel=40 | Reward=Belt (Belts) | GraftbloodStorage=59
+Belt (Belts) | FleshgraftLevel=41 | Reward=Belt (Belts) | GraftbloodStorage=59
+Belt (Belts) | FleshgraftLevel=42 | Reward=Belt (Belts) | GraftbloodStorage=63
+Belt (Belts) | FleshgraftLevel=43 | Reward=Belt (Belts) | GraftbloodStorage=63
+Belt (Belts) | FleshgraftLevel=44 | Reward=Belt (Belts) | GraftbloodStorage=76
+Belt (Belts) | FleshgraftLevel=45 | Reward=Belt (Belts) | GraftbloodStorage=85
+Belt (Belts) | FleshgraftLevel=46 | Reward=Belt (Belts) | GraftbloodStorage=88
+Belt (Belts) | FleshgraftLevel=47 | Reward=Belt (Belts) | GraftbloodStorage=88
+Belt (Belts) | FleshgraftLevel=48 | Reward=Belt (Belts) | GraftbloodStorage=88
+Belt (Belts) | FleshgraftLevel=49 | Reward=Belt (Belts) | GraftbloodStorage=93
+Belt (Belts) | FleshgraftLevel=50 | Reward=Belt (Belts) | GraftbloodStorage=93
+Belt (Belts) | FleshgraftLevel=51 | Reward=Belt (Belts) | GraftbloodStorage=106
+Belt (Belts) | FleshgraftLevel=52 | Reward=Belt (Belts) | GraftbloodStorage=106
+Belt (Belts) | FleshgraftLevel=53 | Reward=Belt (Belts) | GraftbloodStorage=106
+Belt (Belts) | FleshgraftLevel=54 | Reward=Belt (Belts) | GraftbloodStorage=112
+Belt (Belts) | FleshgraftLevel=55 | Reward=Belt (Belts) | GraftbloodStorage=112
+Belt (Belts) | FleshgraftLevel=56 | Reward=Belt (Belts) | GraftbloodStorage=117
+Belt (Belts) | FleshgraftLevel=57 | Reward=Belt (Belts) | GraftbloodStorage=117
+Belt (Belts) | FleshgraftLevel=58 | Reward=Belt (Belts) | GraftbloodStorage=118
+Belt (Belts) | FleshgraftLevel=59 | Reward=Belt (Belts) | GraftbloodStorage=120
+Belt (Belts) | FleshgraftLevel=60 | Reward=Belt (Belts) | GraftbloodStorage=126
+Belt (Belts) | FleshgraftLevel=61 | Reward=Belt (Belts) | GraftbloodStorage=126
+Belt (Belts) | FleshgraftLevel=62 | Reward=Belt (Belts) | GraftbloodStorage=126
+Belt (Belts) | FleshgraftLevel=63 | Reward=Belt (Belts) | GraftbloodStorage=127
+Belt (Belts) | FleshgraftLevel=64 | Reward=Belt (Belts) | GraftbloodStorage=132
+Belt (Belts) | FleshgraftLevel=65 | Reward=Belt (Belts) | GraftbloodStorage=135
+Belt (Belts) | FleshgraftLevel=66 | Reward=Belt (Belts) | GraftbloodStorage=135
+Belt (Belts) | FleshgraftLevel=67 | Reward=Belt (Belts) | GraftbloodStorage=136
+Belt (Belts) | FleshgraftLevel=68 | Reward=Belt (Belts) | GraftbloodStorage=210
+Belt (Belts) | FleshgraftLevel=69 | Reward=Belt (Belts) | GraftbloodStorage=286
+Belt (Belts) | FleshgraftLevel=70 | Reward=Belt (Belts) | GraftbloodStorage=361
+Belt (Belts) | FleshgraftLevel=71 | Reward=Belt (Belts) | GraftbloodStorage=437
+Belt (Belts) | FleshgraftLevel=72 | Reward=Belt (Belts) | GraftbloodStorage=514
+Belt (Belts) | FleshgraftLevel=73 | Reward=Belt (Belts) | GraftbloodStorage=590
+Belt (Belts) | FleshgraftLevel=74 | Reward=Belt (Belts) | GraftbloodStorage=667
+Belt (Belts) | FleshgraftLevel=75 | Reward=Belt (Belts) | GraftbloodStorage=745
+Belt (Belts) | FleshgraftLevel=76 | Reward=Belt (Belts) | GraftbloodStorage=822
+Belt (Belts) | FleshgraftLevel=77 | Reward=Belt (Belts) | GraftbloodStorage=900
+Belt (Belts) | FleshgraftLevel=78 | Reward=Belt (Belts) | GraftbloodStorage=979
+Belt (Belts) | FleshgraftLevel=79 | Reward=Belt (Belts) | GraftbloodStorage=1058
+Belt (Belts) | FleshgraftLevel=80 | Reward=Belt (Belts) | GraftbloodStorage=1137
+Belt (Belts) | FleshgraftLevel=81 | Reward=Belt (Belts) | GraftbloodStorage=1217
+Belt (Belts) | FleshgraftLevel=82 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=83 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=84 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=85 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=86 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=87 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=88 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=89 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=90 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=91 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=92 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=93 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=94 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=95 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=96 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=97 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=98 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=99 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Belt (Belts) | FleshgraftLevel=100 | Reward=Belt (Belts) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=1 | Reward=Breachstone (Breachstones) | GraftbloodStorage=8
+Breachstone (Breachstones) | FleshgraftLevel=2 | Reward=Breachstone (Breachstones) | GraftbloodStorage=8
+Breachstone (Breachstones) | FleshgraftLevel=3 | Reward=Breachstone (Breachstones) | GraftbloodStorage=8
+Breachstone (Breachstones) | FleshgraftLevel=4 | Reward=Breachstone (Breachstones) | GraftbloodStorage=8
+Breachstone (Breachstones) | FleshgraftLevel=5 | Reward=Breachstone (Breachstones) | GraftbloodStorage=9
+Breachstone (Breachstones) | FleshgraftLevel=6 | Reward=Breachstone (Breachstones) | GraftbloodStorage=9
+Breachstone (Breachstones) | FleshgraftLevel=7 | Reward=Breachstone (Breachstones) | GraftbloodStorage=10
+Breachstone (Breachstones) | FleshgraftLevel=8 | Reward=Breachstone (Breachstones) | GraftbloodStorage=11
+Breachstone (Breachstones) | FleshgraftLevel=9 | Reward=Breachstone (Breachstones) | GraftbloodStorage=11
+Breachstone (Breachstones) | FleshgraftLevel=10 | Reward=Breachstone (Breachstones) | GraftbloodStorage=14
+Breachstone (Breachstones) | FleshgraftLevel=11 | Reward=Breachstone (Breachstones) | GraftbloodStorage=14
+Breachstone (Breachstones) | FleshgraftLevel=12 | Reward=Breachstone (Breachstones) | GraftbloodStorage=16
+Breachstone (Breachstones) | FleshgraftLevel=13 | Reward=Breachstone (Breachstones) | GraftbloodStorage=19
+Breachstone (Breachstones) | FleshgraftLevel=14 | Reward=Breachstone (Breachstones) | GraftbloodStorage=21
+Breachstone (Breachstones) | FleshgraftLevel=15 | Reward=Breachstone (Breachstones) | GraftbloodStorage=21
+Breachstone (Breachstones) | FleshgraftLevel=16 | Reward=Breachstone (Breachstones) | GraftbloodStorage=22
+Breachstone (Breachstones) | FleshgraftLevel=17 | Reward=Breachstone (Breachstones) | GraftbloodStorage=22
+Breachstone (Breachstones) | FleshgraftLevel=18 | Reward=Breachstone (Breachstones) | GraftbloodStorage=25
+Breachstone (Breachstones) | FleshgraftLevel=19 | Reward=Breachstone (Breachstones) | GraftbloodStorage=25
+Breachstone (Breachstones) | FleshgraftLevel=20 | Reward=Breachstone (Breachstones) | GraftbloodStorage=25
+Breachstone (Breachstones) | FleshgraftLevel=21 | Reward=Breachstone (Breachstones) | GraftbloodStorage=27
+Breachstone (Breachstones) | FleshgraftLevel=22 | Reward=Breachstone (Breachstones) | GraftbloodStorage=27
+Breachstone (Breachstones) | FleshgraftLevel=23 | Reward=Breachstone (Breachstones) | GraftbloodStorage=28
+Breachstone (Breachstones) | FleshgraftLevel=24 | Reward=Breachstone (Breachstones) | GraftbloodStorage=32
+Breachstone (Breachstones) | FleshgraftLevel=25 | Reward=Breachstone (Breachstones) | GraftbloodStorage=32
+Breachstone (Breachstones) | FleshgraftLevel=26 | Reward=Breachstone (Breachstones) | GraftbloodStorage=35
+Breachstone (Breachstones) | FleshgraftLevel=27 | Reward=Breachstone (Breachstones) | GraftbloodStorage=36
+Breachstone (Breachstones) | FleshgraftLevel=28 | Reward=Breachstone (Breachstones) | GraftbloodStorage=36
+Breachstone (Breachstones) | FleshgraftLevel=29 | Reward=Breachstone (Breachstones) | GraftbloodStorage=36
+Breachstone (Breachstones) | FleshgraftLevel=30 | Reward=Breachstone (Breachstones) | GraftbloodStorage=36
+Breachstone (Breachstones) | FleshgraftLevel=31 | Reward=Breachstone (Breachstones) | GraftbloodStorage=37
+Breachstone (Breachstones) | FleshgraftLevel=32 | Reward=Breachstone (Breachstones) | GraftbloodStorage=45
+Breachstone (Breachstones) | FleshgraftLevel=33 | Reward=Breachstone (Breachstones) | GraftbloodStorage=45
+Breachstone (Breachstones) | FleshgraftLevel=34 | Reward=Breachstone (Breachstones) | GraftbloodStorage=45
+Breachstone (Breachstones) | FleshgraftLevel=35 | Reward=Breachstone (Breachstones) | GraftbloodStorage=46
+Breachstone (Breachstones) | FleshgraftLevel=36 | Reward=Breachstone (Breachstones) | GraftbloodStorage=46
+Breachstone (Breachstones) | FleshgraftLevel=37 | Reward=Breachstone (Breachstones) | GraftbloodStorage=49
+Breachstone (Breachstones) | FleshgraftLevel=38 | Reward=Breachstone (Breachstones) | GraftbloodStorage=49
+Breachstone (Breachstones) | FleshgraftLevel=39 | Reward=Breachstone (Breachstones) | GraftbloodStorage=49
+Breachstone (Breachstones) | FleshgraftLevel=40 | Reward=Breachstone (Breachstones) | GraftbloodStorage=59
+Breachstone (Breachstones) | FleshgraftLevel=41 | Reward=Breachstone (Breachstones) | GraftbloodStorage=59
+Breachstone (Breachstones) | FleshgraftLevel=42 | Reward=Breachstone (Breachstones) | GraftbloodStorage=63
+Breachstone (Breachstones) | FleshgraftLevel=43 | Reward=Breachstone (Breachstones) | GraftbloodStorage=63
+Breachstone (Breachstones) | FleshgraftLevel=44 | Reward=Breachstone (Breachstones) | GraftbloodStorage=76
+Breachstone (Breachstones) | FleshgraftLevel=45 | Reward=Breachstone (Breachstones) | GraftbloodStorage=85
+Breachstone (Breachstones) | FleshgraftLevel=46 | Reward=Breachstone (Breachstones) | GraftbloodStorage=88
+Breachstone (Breachstones) | FleshgraftLevel=47 | Reward=Breachstone (Breachstones) | GraftbloodStorage=88
+Breachstone (Breachstones) | FleshgraftLevel=48 | Reward=Breachstone (Breachstones) | GraftbloodStorage=88
+Breachstone (Breachstones) | FleshgraftLevel=49 | Reward=Breachstone (Breachstones) | GraftbloodStorage=93
+Breachstone (Breachstones) | FleshgraftLevel=50 | Reward=Breachstone (Breachstones) | GraftbloodStorage=93
+Breachstone (Breachstones) | FleshgraftLevel=51 | Reward=Breachstone (Breachstones) | GraftbloodStorage=106
+Breachstone (Breachstones) | FleshgraftLevel=52 | Reward=Breachstone (Breachstones) | GraftbloodStorage=106
+Breachstone (Breachstones) | FleshgraftLevel=53 | Reward=Breachstone (Breachstones) | GraftbloodStorage=106
+Breachstone (Breachstones) | FleshgraftLevel=54 | Reward=Breachstone (Breachstones) | GraftbloodStorage=112
+Breachstone (Breachstones) | FleshgraftLevel=55 | Reward=Breachstone (Breachstones) | GraftbloodStorage=112
+Breachstone (Breachstones) | FleshgraftLevel=56 | Reward=Breachstone (Breachstones) | GraftbloodStorage=117
+Breachstone (Breachstones) | FleshgraftLevel=57 | Reward=Breachstone (Breachstones) | GraftbloodStorage=117
+Breachstone (Breachstones) | FleshgraftLevel=58 | Reward=Breachstone (Breachstones) | GraftbloodStorage=118
+Breachstone (Breachstones) | FleshgraftLevel=59 | Reward=Breachstone (Breachstones) | GraftbloodStorage=120
+Breachstone (Breachstones) | FleshgraftLevel=60 | Reward=Breachstone (Breachstones) | GraftbloodStorage=126
+Breachstone (Breachstones) | FleshgraftLevel=61 | Reward=Breachstone (Breachstones) | GraftbloodStorage=126
+Breachstone (Breachstones) | FleshgraftLevel=62 | Reward=Breachstone (Breachstones) | GraftbloodStorage=126
+Breachstone (Breachstones) | FleshgraftLevel=63 | Reward=Breachstone (Breachstones) | GraftbloodStorage=127
+Breachstone (Breachstones) | FleshgraftLevel=64 | Reward=Breachstone (Breachstones) | GraftbloodStorage=132
+Breachstone (Breachstones) | FleshgraftLevel=65 | Reward=Breachstone (Breachstones) | GraftbloodStorage=135
+Breachstone (Breachstones) | FleshgraftLevel=66 | Reward=Breachstone (Breachstones) | GraftbloodStorage=135
+Breachstone (Breachstones) | FleshgraftLevel=67 | Reward=Breachstone (Breachstones) | GraftbloodStorage=136
+Breachstone (Breachstones) | FleshgraftLevel=68 | Reward=Breachstone (Breachstones) | GraftbloodStorage=210
+Breachstone (Breachstones) | FleshgraftLevel=69 | Reward=Breachstone (Breachstones) | GraftbloodStorage=286
+Breachstone (Breachstones) | FleshgraftLevel=70 | Reward=Breachstone (Breachstones) | GraftbloodStorage=361
+Breachstone (Breachstones) | FleshgraftLevel=71 | Reward=Breachstone (Breachstones) | GraftbloodStorage=437
+Breachstone (Breachstones) | FleshgraftLevel=72 | Reward=Breachstone (Breachstones) | GraftbloodStorage=514
+Breachstone (Breachstones) | FleshgraftLevel=73 | Reward=Breachstone (Breachstones) | GraftbloodStorage=590
+Breachstone (Breachstones) | FleshgraftLevel=74 | Reward=Breachstone (Breachstones) | GraftbloodStorage=667
+Breachstone (Breachstones) | FleshgraftLevel=75 | Reward=Breachstone (Breachstones) | GraftbloodStorage=745
+Breachstone (Breachstones) | FleshgraftLevel=76 | Reward=Breachstone (Breachstones) | GraftbloodStorage=822
+Breachstone (Breachstones) | FleshgraftLevel=77 | Reward=Breachstone (Breachstones) | GraftbloodStorage=900
+Breachstone (Breachstones) | FleshgraftLevel=78 | Reward=Breachstone (Breachstones) | GraftbloodStorage=979
+Breachstone (Breachstones) | FleshgraftLevel=79 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1058
+Breachstone (Breachstones) | FleshgraftLevel=80 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1137
+Breachstone (Breachstones) | FleshgraftLevel=81 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1217
+Breachstone (Breachstones) | FleshgraftLevel=82 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=83 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=84 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=85 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=86 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=87 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=88 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=89 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=90 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=91 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=92 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=93 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=94 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=95 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=96 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=97 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=98 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=99 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297
+Breachstone (Breachstones) | FleshgraftLevel=100 | Reward=Breachstone (Breachstones) | GraftbloodStorage=1297

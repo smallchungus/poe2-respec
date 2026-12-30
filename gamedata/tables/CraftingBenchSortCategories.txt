@@ -1,0 +1,7 @@
+CannotBeGenerated | Name=UnifiedCraftingCategoryCannotBeGenerated
+Prefix | Name=UnifiedCraftingCategoryPrefix | IsVisible=yes
+Suffix | Name=UnifiedCraftingCategorySuffix | IsVisible=yes
+Other | Name=UnifiedCraftingCategoryOther | IsVisible=yes
+Enchant | Name=UnifiedCraftingCategoryEnchant | IsVisible=yes
+Undiscovered | Name=UnifiedCraftingCategoryUndiscovered | IsVisible=yes
+Veiled | Name=UnifiedCraftingCategoryVeiled | IsVisible=yes

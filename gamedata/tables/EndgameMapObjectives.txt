@@ -1,0 +1,20 @@
+MapBoss | ObjectiveText=Defeat the Map Boss | CompletionText=Map Boss Defeated
+CorruptedNexus | ObjectiveText=Defeat the Corrupted Boss | CompletionText=Corrupted Nexus Cleansed
+Checkpoints | ObjectiveText=Activate all Checkpoints | CompletionText=All Checkpoints Activated
+RareMonsters | ObjectiveText=Defeat all Rare Monsters | CompletionText=All Rare Monsters Defeated
+Breach | ObjectiveText=Open all Unstable Breaches | CompletionText=All Unstable Breaches Opened | MiniMapIcon=Breach
+Expedition | ObjectiveText=Complete the Kalguuran Expedition | CompletionText=Expedition Complete | MiniMapIcon=ExpeditionDetonator
+Delirium | ObjectiveText=Activate the Delirium Mirror | CompletionText=Delirium Mirror Activated | MiniMapIcon=AfflictionInitiator
+Ritual | ObjectiveText=Complete all Ritual Altars | CompletionText=All Rituals Complete | MiniMapIcon=RitualRune
+Abyss | ObjectiveText=Complete all Abysses | CompletionText=All Abysses Complete | MiniMapIcon=AbyssPitActive
+AbyssDepths | ObjectiveText=Complete the Abyssal Depths | CompletionText=Abyssal Depths Complete
+Shrines | ObjectiveText=Activate all Shrines | CompletionText=All Shrines Activated | MiniMapIcon=Shrine
+Strongboxes | ObjectiveText=Open all Strongboxes | CompletionText=All Strongboxes Opened | MiniMapIcon=Strongbox
+Essences | ObjectiveText=Free all Essence Monsters | CompletionText=All Essence Monsters Freed | MiniMapIcon=Essence
+RogueExiles | ObjectiveText=Defeat all Rogue Exiles | CompletionText=All Rogue Exiles Defeated | MiniMapIcon=RogueExile
+AzmeriSpirits | ObjectiveText=Complete all Azmeri Spirits | CompletionText=All Azmeri Spirits Completed | MiniMapIcon=SpiritActivated
+StoneCircles | ObjectiveText=Complete all Summoning Circles | CompletionText=All Summoning Circles Completed | MiniMapIcon=RuneMarkersActive
+Incursion | ObjectiveText=Energise the Vaal Beacons | CompletionText=Vaal Beacons Energised | MiniMapIcon=IncursionArchitectUpgrade
+Expedition2 | ObjectiveText=Collect the Verisium Remnants | CompletionText=All Verisium Remnants Collected
+Breach2 | ObjectiveText=Complete all Breach Hives | CompletionText=All Breach Hives Completed
+Conquerors | ObjectiveText=Open all Supply Chests | CompletionText=All Supply Chests Opened | MiniMapIcon=ConquerorsEncounter

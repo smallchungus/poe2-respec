@@ -1,0 +1,9 @@
+ShipGraveyardChest1 | ?6=1 | ?13=1 | ?14=1
+ShipGraveyardChest2 | ?6=1 | ?13=1 | ?14=2
+ShipGraveyardChest3 | ?6=1 | ?13=2 | ?14=4
+ShipGraveyardChest4 | ?6=1 | ?13=3 | ?14=4
+ShipGraveyardChest5 | ?6=1 | ?13=4 | ?14=4
+CryptChest1 | ?6=1 | ?13=1 | ?14=1
+CryptChest2 | ?6=1 | ?13=1 | ?14=1
+CryptChest3 | ?6=1 | ?13=1 | ?14=1
+CryptChest4 | ?6=1 | ?13=1 | ?14=1

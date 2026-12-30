@@ -1,0 +1,16 @@
+UnboundAvatarPlayer | GrantedEffect=UnboundAvatarPlayer | BuffDefinition=Unbound Fury (ailment_bearer_activation_buff) | ?2=2 | ?3=3 | Stat=ailment_bearer_required_stacks_to_use
+ChargedStaffPlayer | GrantedEffect=ChargedStaffPlayer | BuffDefinition=Power Charges (power_charge) | ?2=1 | Stat=active_skill_requires_X_power_charges
+WindSerpentsFuryPlayer | GrantedEffect=WindSerpentsFuryPlayer | BuffDefinition=Frenzy Charges (frenzy_charge) | ?2=1 | Stat=active_skill_requires_X_frenzy_charges
+SupportAncestralAidPlayer | GrantedEffect=SupportAncestralAidPlayer | BuffDefinition=support_ancestral_aid_number_of_times_blocked | ?2=2 | ?3=1 | Stat=ancestral_aid_required_count_of_recent_blocks | ?7=yes
+SupportCatharsisPlayer | GrantedEffect=SupportCatharsisPlayer | BuffDefinition=Detonation Imminent (instability_fuse) | ?2=1 | Stat=skill_conditional_requires_X_volatility
+SupportHitAndRunPlayer | GrantedEffect=SupportHitAndRunPlayer | BuffDefinition=skill_instance_unusable_until_moved_X_distance | ?2=1 | Stat=skill_unusable_until_moved_X_distance | ?7=yes
+SupportDauntlessPlayer | GrantedEffect=SupportDauntlessPlayer | BuffDefinition=Dauntless (support_unmoving) | ?2=1 | Stat=skill_cannot_be_used_unless_stationary_for_X_ms
+PinnacleOfPowerPlayer | GrantedEffect=PinnacleOfPowerPlayer | BuffDefinition=Power Charges (power_charge) | ?2=1 | Stat=virtual_maximum_power_charges
+CrossbowRequiemAmmoPlayer | GrantedEffect=CrossbowRequiemAmmoPlayer | BuffDefinition=requiem_stages | ?2=1 | Stat=rapidshot_requiem_base_buff_count_requirement | ?7=yes | ?10=yes
+AncestralWarriorTotemPlayer | GrantedEffect=AncestralWarriorTotemPlayer | BuffDefinition=Endurance Charges (endurance_charge) | ?2=3 | Stat=active_skill_requires_X_endurance_charges
+TheFlawedEdictPlayer | GrantedEffect=TheFlawedEdictPlayer | BuffDefinition=DNT-UNUSED Edict Declaration (edict_declaration) | ?2=3 | Stat=the_flawed_edict_required_declaration | ?8=yes
+SupportEchoingCryPlayer | GrantedEffect=SupportEchoingCryPlayer | BuffDefinition=skill_instance_unusable_until_moved_X_distance | ?2=1 | Stat=skill_unusable_until_moved_X_distance | ?7=yes
+SlicingWindsPlayer | GrantedEffect=SlicingWindsPlayer | BuffDefinition=Frenzy Charges (frenzy_charge) | ?2=1 | Stat=active_skill_requires_X_frenzy_charges
+ViridisWrathPlayer | GrantedEffect=ViridisWrathPlayer | BuffDefinition=Frenzy Charges (frenzy_charge) | ?2=1 | Stat=active_skill_requires_X_frenzy_charges
+EvisceratePlayer | GrantedEffect=EvisceratePlayer | BuffDefinition=Frenzy Charges (frenzy_charge) | ?2=1 | Stat=active_skill_requires_X_frenzy_charges
+EchoingStrikesPlayer | GrantedEffect=EchoingStrikesPlayer | BuffDefinition=Frenzy Charges (frenzy_charge) | ?2=1 | Stat=active_skill_requires_X_frenzy_charges

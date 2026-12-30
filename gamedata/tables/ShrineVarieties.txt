@@ -1,0 +1,14 @@
+karui_shrine | Tag=karui_shrine | BuffVisual=shrine_karui_monster_affected
+twilight_order_shrine | Tag=twilight_order_shrine | BuffVisual=shrine_twilight_monster_affected
+carver_shrine | Tag=carver_shrine
+lost_men_shrine | Tag=lost_men_shrine | BuffVisual=shrine_badlands_monster_affected
+ezomyte_shrine | Tag=ezomyte_shrine | BuffVisual=shrine_ezomyte_monster_affected
+faridun_shrine | Tag=faridun_shrine | BuffVisual=shrine_faridun_monster_affected
+maraketh_shrine | Tag=maraketh_shrine | BuffVisual=shrine_keth_monster_affected
+vaal_shrine | Tag=vaal_shrine | BuffVisual=shrine_vaal_monster_affected
+frost_shrine | Tag=frost_shrine | BuffVisual=shrine_frost_monster_affected
+precursor_shrine | Tag=precursor_shrine
+oriathan_shrine | Tag=oriathan_shrine
+logbook_digsite_shrine | Tag=logbook_digsite_shrine
+logbook_wastes_shrine | Tag=logbook_wastes_shrine
+beast_shrine | Tag=beast_shrine

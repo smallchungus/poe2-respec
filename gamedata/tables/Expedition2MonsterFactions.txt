@@ -1,0 +1,11 @@
+Ant | MonsterPack=expedition2-faction-ant | ?2=1 | ?3=1 | ?4=12
+Arachnid | MonsterPack=expedition2-faction-arachnid | ?2=1 | ?3=1 | ?4=12
+Crustacean | MonsterPack=expedition2-faction-crustacean | ?2=1
+Parasite | MonsterPack=expedition2-faction-parasite | ?2=1
+AntBigger | MonsterPack=expedition2-faction-ant-bigger + expedition2-faction-ant | ?2=1 | ?3=13 | ?4=100
+ArachnidBigger | MonsterPack=expedition2-faction-arachnid-bigger + expedition2-faction-arachnid | ?2=1 | ?3=13 | ?4=100
+CrustaceanBigger | MonsterPack=expedition2-faction-crustacean-bigger + expedition2-faction-crustacean | ?2=1 | ?3=13 | ?4=100
+ParasiteBigger | MonsterPack=expedition2-faction-parasite-bigger + expedition2-faction-parasite | ?2=1 | ?3=13 | ?4=100
+FodderPlaguemorphs | MonsterPack=expedition2-faction-fodder-plaguemorphs | ?3=1 | ?4=100
+FodderPlaguebringers | MonsterPack=expedition2-faction-fodder-plaguebringers | ?3=13 | ?4=100
+FodderTumourStatues | MonsterPack=expedition2-faction-fodder-tumourstatues | ?3=1 | ?4=100

@@ -1,0 +1,4 @@
+HealingFountain | ?1=110 | ?2=yes | Description=SanctumFountainDescription
+BoonFountain | ?1=110 | ?2=yes | Description=SanctumFountainBoonDescription
+AfflictedFountain | ?1=220 | ?2=yes | Description=SanctumFountainAfflictedDescription
+RainbowFountain | ?1=220 | ?2=yes | Description=SanctumFountainRainbowDescription

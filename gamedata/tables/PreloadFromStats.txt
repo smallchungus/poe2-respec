@@ -1,0 +1,61 @@
+smite_static_strike_killing_blow_consumes_corpse_restore_%_life | Stat=smite_static_strike_killing_blow_consumes_corpse_restore_%_life | BuffVisual=killing_blow_corpse_remove | ?5=3
+necromancer_damage_+%_final_for_you_and_allies_with_nearby_corpse | Stat=necromancer_damage_+%_final_for_you_and_allies_with_nearby_corpse | BuffVisual=necromancer_plaguebringer_buff | ?5=3
+necromancer_damage_+%_for_nearby_enemies_with_nearby_corpse | Stat=necromancer_damage_+%_for_nearby_enemies_with_nearby_corpse | BuffVisual=necromancer_damage_debuff | ?5=3
+totem_aura_enemy_damage_+%_final | Stat=totem_aura_enemy_damage_+%_final | BuffVisual=chieftain_totem_aura | ?5=3
+gain_cannot_be_stunned_aura_for_4_seconds_on_block_radius | Stat=gain_cannot_be_stunned_aura_for_4_seconds_on_block_radius | BuffVisual=guardian_stun_aura | ?5=3
+gain_convergence_on_hitting_unique_enemy | Stat=gain_convergence_on_hitting_unique_enemy | BuffVisual=elementalist_convergence | ?5=3
+tailwind_if_have_crit_recently | Stat=tailwind_if_have_crit_recently | BuffVisual=tailwind | ?5=3
+consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life | Stat=consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life | Animation=FeastOfFleshCorpseEffect | ?5=3
+mtx_clockwork_pickup_task | Stat=mtx_clockwork_pickup_task | EffectPack=MTXClockworkPickupHologram + MTXClockworkBuildComplete | ?5=3
+explode_burning_enemies_for_10%_life_as_fire_on_kill_chance_% | Stat=explode_burning_enemies_for_10%_life_as_fire_on_kill_chance_% | Animation=RainExplosionFire | ?5=3
+mtx_thrillsteel_alt_onslaught | Stat=mtx_thrillsteel_alt_onslaught | BuffVisual=thrillsteel_alt_onslaught | ?5=3
+virtual_freezing_enemy_chills_enemies_in_radius | Stat=virtual_freezing_enemy_chills_enemies_in_radius | Animation=SpreadingFrostChillWave | ?5=3
+smoke_cloud_while_stationary_radius | Stat=smoke_cloud_while_stationary_radius | ?5=3 | GroundEffect=Smoke
+is_berserking | Stat=is_berserking | BuffVisual=rage_berserk_override | ?5=3
+use_unique_blackflame_ignite_effect | Stat=use_unique_blackflame_ignite_effect | BuffVisual=ignite_unique_blackflame | ?5=3
+charm_ignite_ground_as_though_dealing_fire_damage_equal_to_x%_of_your_maximum_life_when_used | Stat=charm_ignite_ground_as_though_dealing_fire_damage_equal_to_x%_of_your_maximum_life_when_used | EffectPack=UniqueCharmIgnitePlayer + UniqueCharmIgniteMonster | ?5=3
+player_flying_enabled | Stat=player_flying_enabled | EffectPack=HideoutFlyingBiscuit | ?5=1
+visual_use_power_charges_elemental_epk | Stat=visual_use_power_charges_elemental_epk | EffectPack=ElementalPowerCharge | ?5=1
+enable_lioneyes_glow_task | Stat=enable_lioneyes_glow_task | Animation=LioneyeGlareMuzzle | EffectPack=LioneyeGlareQuiver + LioneyeGlareArrow | ?5=1
+enable_grand_design_clip_handling | Stat=enable_grand_design_clip_handling | Animation=GrandDesignBeam | EffectPack=GrandDesignFlash | ?5=1
+gain_shrine_buff_every_10_seconds | Stat=gain_shrine_buff_every_10_seconds | EffectPack=HammerOfFaithShrineGain | ?5=1
+corpses_in_your_area_of_effect_explode_dealing_%_maximum_life_physical_damage_on_warcry | Stat=corpses_in_your_area_of_effect_explode_dealing_%_maximum_life_physical_damage_on_warcry | Animation=WarbringerCorpseExplosion | EffectPack=DetonateDeadTelegraphEffect | ?5=3
+tactician_grants_aura_to_deployed_totems | Stat=tactician_grants_aura_to_deployed_totems | Animation=TacticianTotemAura | ?5=1
+explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_% | Stat=explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_% | Animation=ChaosCorpseExplode | EffectPack=ChaosCorpseExplode | ?5=3
+explode_cursed_enemies_for_25%_life_as_physical_on_kill_chance_% | Stat=explode_cursed_enemies_for_25%_life_as_physical_on_kill_chance_% | Animation=AbyssalCorpseExplode | EffectPack=AbyssalCorpseExplode | ?5=3
+enemies_dying_while_afflicted_by_abyssal_wasting_have_x%_chance_to_explode_on_death_for_10%_of_maximum_life | Stat=enemies_dying_while_afflicted_by_abyssal_wasting_have_x%_chance_to_explode_on_death_for_10%_of_maximum_life | Animation=AbyssalCorpseExplode | EffectPack=AbyssalCorpseExplode | ?5=3
+ghostflame_on_hit_duration_ms | Stat=ghostflame_on_hit_duration_ms | Animation=GhostflameBlast | EffectPack=Ghostflame | ?5=1
+max_adaptations | Stat=max_adaptations | Animation=ColdAdaptation + FireAdaptation + LightningAdaptation | ?5=1
+has_wyvern_skill | Stat=has_wyvern_skill | Animation=WyvernShapeshiftBurp + WyvernShapeshiftGroundDust + WyvernShapeshiftScreamoEmitter | ?5=1
+apply_ancients_challenge_in_front_facing_radius_on_raise_shield | Stat=apply_ancients_challenge_in_front_facing_radius_on_raise_shield | Animation=AncientsChallengeActiveBlockShout | EffectPack=AncientsChallengeActiveBlockShield | ?5=3
+using_mana_flask_grants_%_recovery_amount_as_guard_for_4s | Stat=using_mana_flask_grants_%_recovery_amount_as_guard_for_4s | BuffVisual=glowswarm_guard | ?5=3
+gain_stack_of_disorderly_conduct_every_x_grenade_skills_used | Stat=gain_stack_of_disorderly_conduct_every_x_grenade_skills_used | Animation=DisorderlyConductMuzzleflashOverride + BedlamMuzzleflashOverride | ?5=3
+support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed | Stat=support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed | Animation=VruunsWarhornWarcyEffect | ?5=3
+grant_elemental_archon_to_minions_for_x_ms_when_they_revive | Stat=grant_elemental_archon_to_minions_for_x_ms_when_they_revive | BuffVisual=archon_elemental_minion | ?5=3
+redbeak_sword_glows_red | Stat=redbeak_sword_glows_red | EffectPack=RedbeakLowlifeSurge | ?5=1
+bluetongue_sword_glows_blue | Stat=bluetongue_sword_glows_blue | EffectPack=BluetongueLowManaSurge | ?5=1
+always_coated_in_blood | Stat=always_coated_in_blood | EffectPack=CoatedInBloodCharge | ?5=1
+always_coated_in_sand | Stat=always_coated_in_sand | EffectPack=CoatedInSandCharge | ?5=1
+gain_magic_barrier_when_you_inflict_parried | Stat=gain_magic_barrier_when_you_inflict_parried | Animation=MageGuardStackSpent | EffectPack=MagicBarrierShieldEPK | ?5=3
+virtual_main_hand_weapon_purifies_corpse_on_killing_blow_chance_% | Stat=virtual_main_hand_weapon_purifies_corpse_on_killing_blow_chance_% | Animation=PurifiedCorpseDestroy + PurifiedCorpseExplode | ?5=3
+virtual_off_hand_weapon_purifies_corpse_on_killing_blow_chance_% | Stat=virtual_off_hand_weapon_purifies_corpse_on_killing_blow_chance_% | Animation=PurifiedCorpseDestroy + PurifiedCorpseExplode | ?5=3
+support_vampiric_strikes_empower_after_x_ms | Stat=support_vampiric_strikes_empower_after_x_ms | Animation=VampiricallyBoostedSurge + VampiricallyBoostedTrail | ?5=1
+main_hand_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms | Stat=main_hand_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms | Animation=VampiricallyBoostedSurge + VampiricallyBoostedTrail | ?5=1
+off_hand_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms | Stat=off_hand_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms | Animation=VampiricallyBoostedSurge + VampiricallyBoostedTrail | ?5=1
+your_strikes_are_vampirically_boosted | Stat=your_strikes_are_vampirically_boosted | Animation=VampiricallyBoostedSurge + VampiricallyBoostedTrail | ?5=1
+ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms | Stat=ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms | Animation=VampiricallyBoostedSurge + VampiricallyBoostedTrail | ?5=1
+assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec | Stat=assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec | Animation=VampiricallyBoostedSurge + VampiricallyBoostedTrail | ?5=1
+ambushing_strikes_are_lunaris_boosted | Stat=ambushing_strikes_are_lunaris_boosted | Animation=LunarisBoostedSurge + LunarisBoostedTrail | ?5=1
+support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms | Stat=support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms | Animation=LunarisBoostedSurge + LunarisBoostedTrail | ?5=1
+main_hand_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms | Stat=main_hand_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms | Animation=HolyflameBoostedSurge + HolyflameBoostedTrail | ?5=1
+off_hand_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms | Stat=off_hand_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms | Animation=HolyflameBoostedSurge + HolyflameBoostedTrail | ?5=1
+unique_shield_redblade_banner_ferocity_duration_ms | Stat=unique_shield_redblade_banner_ferocity_duration_ms | ?5=1 | ?7=RedbladeFerocity
+has_alternating_damage_taken_+%_final | Stat=has_alternating_damage_taken_+%_final | BuffVisual=keeper_of_the_arc_buff_hit_damage + keeper_of_the_arc_buff_dot_damage | ?5=3
+spotlight_marked_targets_and_self_while_not_in_stealth | Stat=spotlight_marked_targets_and_self_while_not_in_stealth | Animation=FidelioMonsterSpotlight + FidelioPlayerSpotlight + FidelioSmokeBomb | ?5=1
+has_ascendancy_assassin_contracts | Stat=has_ascendancy_assassin_contracts | Animation=AssassinCoinMonsterMarker + AssassinCoinDrop | ?5=1
+virtual_player_gain_rampage_stacks | Stat=virtual_player_gain_rampage_stacks | EffectPack=AssassinKillstreakThresholdReached | ?5=1
+sand_disks_are_vampiric | Stat=sand_disks_are_vampiric | Animation=VampiricSandDisc | ?5=1
+unique_vaal_werewolf_effects_visuals | Stat=unique_vaal_werewolf_effects_visuals | EffectPack=VaalWerewolfAmbientFxEPK | ?5=1
+sword_skills_used_from_readied_stance_gain_additional_echoing_strike_chance_% | Stat=sword_skills_used_from_readied_stance_gain_additional_echoing_strike_chance_% | ?5=3 | ?8=0
+virtual_slams_destroy_corpses_for_blood_ground_dealing_%_life_per_minute | Stat=virtual_slams_destroy_corpses_for_blood_ground_dealing_%_life_per_minute | Animation=WarbringerCorpseExplosion | ?5=3 | GroundEffect=Blood
+hand_of_chayula_additional_echoing_strikes_per_curse_on_self | Stat=hand_of_chayula_additional_echoing_strikes_per_curse_on_self | ?5=3 | ?8=0

@@ -1,0 +1,52 @@
+Blacksmith's Strongbox (MartialStrongbox) | ChestsKey=Blacksmith's Strongbox (MartialStrongbox) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200
+Blacksmith's Strongbox (MartialStrongboxLow) | ChestsKey=Blacksmith's Strongbox (MartialStrongboxLow) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200
+Blacksmith's Strongbox (MartialStrongboxHigh) | ChestsKey=Blacksmith's Strongbox (MartialStrongboxHigh) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200
+Blacksmith's Strongbox (MartialStrongboxExpedition) | ChestsKey=Blacksmith's Strongbox (MartialStrongboxExpedition) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200 | ?10=yes
+Arcane Strongbox (CasterStrongbox) | ChestsKey=Arcane Strongbox (CasterStrongbox) | SpawnWeight=50 | ?2=5 | ?4=yes | SpawnWeightHardmode=50
+Arcane Strongbox (CasterStrongboxLow) | ChestsKey=Arcane Strongbox (CasterStrongboxLow) | SpawnWeight=50 | ?2=5 | ?4=yes | SpawnWeightHardmode=50
+Arcane Strongbox (CasterStrongboxHigh) | ChestsKey=Arcane Strongbox (CasterStrongboxHigh) | SpawnWeight=50 | ?2=5 | ?4=yes | SpawnWeightHardmode=50
+Arcane Strongbox (CasterStrongboxExpedition) | ChestsKey=Arcane Strongbox (CasterStrongboxExpedition) | SpawnWeight=50 | ?2=5 | ?4=yes | SpawnWeightHardmode=50 | ?10=yes
+Armourer's Strongbox (ArmourerStrongbox) | ChestsKey=Armourer's Strongbox (ArmourerStrongbox) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200
+Armourer's Strongbox (ArmourerStrongboxLow) | ChestsKey=Armourer's Strongbox (ArmourerStrongboxLow) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200
+Armourer's Strongbox (ArmourerStrongboxHigh) | ChestsKey=Armourer's Strongbox (ArmourerStrongboxHigh) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200
+Armourer's Strongbox (ArmourerStrongboxExpedition) | ChestsKey=Armourer's Strongbox (ArmourerStrongboxExpedition) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightHardmode=200 | ?10=yes
+Jeweller's Strongbox (JewellerStrongbox) | ChestsKey=Jeweller's Strongbox (JewellerStrongbox) | SpawnWeight=10 | ?2=5 | ?4=yes | SpawnWeightHardmode=10
+Jeweller's Strongbox (JewellerStrongboxLow) | ChestsKey=Jeweller's Strongbox (JewellerStrongboxLow) | SpawnWeight=10 | ?2=5 | ?4=yes | SpawnWeightHardmode=10
+Jeweller's Strongbox (JewellerStrongboxHigh) | ChestsKey=Jeweller's Strongbox (JewellerStrongboxHigh) | SpawnWeight=10 | ?2=5 | ?4=yes | SpawnWeightHardmode=10
+Jeweller's Strongbox (JewellerStrongboxExpedition) | ChestsKey=Jeweller's Strongbox (JewellerStrongboxExpedition) | SpawnWeight=10 | ?2=5 | ?4=yes | SpawnWeightHardmode=10 | ?10=yes
+Researcher's Strongbox (ResearchStrongbox) | ChestsKey=Researcher's Strongbox (ResearchStrongbox) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_researchers | SpawnWeightHardmode=200
+Researcher's Strongbox (ResearchStrongboxLow) | ChestsKey=Researcher's Strongbox (ResearchStrongboxLow) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_researchers | SpawnWeightHardmode=200
+Researcher's Strongbox (ResearchStrongboxHigh) | ChestsKey=Researcher's Strongbox (ResearchStrongboxHigh) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_researchers | SpawnWeightHardmode=200
+Researcher's Strongbox (ResearchStrongboxExpedition) | ChestsKey=Researcher's Strongbox (ResearchStrongboxExpedition) | SpawnWeight=200 | ?2=5 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_researchers | SpawnWeightHardmode=200 | ?10=yes
+Cartographer's Strongbox (MapStrongbox) | ChestsKey=Cartographer's Strongbox (MapStrongbox) | SpawnWeight=10 | ?2=5 | ?3=yes | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_cartographers | SpawnWeightHardmode=10
+Cartographer's Strongbox (MapStrongboxExpedition) | ChestsKey=Cartographer's Strongbox (MapStrongboxExpedition) | SpawnWeight=10 | ?2=5 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_cartographers | SpawnWeightHardmode=10 | ?10=yes
+Large Strongbox (LargeStrongbox) | ChestsKey=Large Strongbox (LargeStrongbox) | SpawnWeight=100 | ?2=12 | ?4=yes | SpawnWeightHardmode=100
+Large Strongbox (LargeStrongboxLow) | ChestsKey=Large Strongbox (LargeStrongboxLow) | SpawnWeight=100 | ?2=12 | ?4=yes | SpawnWeightHardmode=100
+Large Strongbox (LargeStrongboxHigh) | ChestsKey=Large Strongbox (LargeStrongboxHigh) | SpawnWeight=100 | ?2=12 | ?4=yes | SpawnWeightHardmode=100
+Large Strongbox (LargeStrongboxExpedition) | ChestsKey=Large Strongbox (LargeStrongboxExpedition) | SpawnWeight=100 | ?2=12 | ?4=yes | SpawnWeightHardmode=100 | ?10=yes
+Strongbox (BasicStrongbox) | ChestsKey=Strongbox (BasicStrongbox) | SpawnWeight=300 | ?2=7 | ?4=yes | SpawnWeightHardmode=300 | BasicSpawnChanceStat=map_strongboxes_+%_chance_to_be_basic_final
+Strongbox (BasicStrongboxLow) | ChestsKey=Strongbox (BasicStrongboxLow) | SpawnWeight=300 | ?2=7 | ?4=yes | SpawnWeightHardmode=300 | BasicSpawnChanceStat=map_strongboxes_+%_chance_to_be_basic_final
+Strongbox (BasicStrongboxHigh) | ChestsKey=Strongbox (BasicStrongboxHigh) | SpawnWeight=300 | ?2=7 | ?4=yes | SpawnWeightHardmode=300 | BasicSpawnChanceStat=map_strongboxes_+%_chance_to_be_basic_final
+Strongbox (BasicStrongboxExpedition) | ChestsKey=Strongbox (BasicStrongboxExpedition) | SpawnWeight=300 | ?2=7 | ?4=yes | SpawnWeightHardmode=300 | BasicSpawnChanceStat=map_strongboxes_+%_chance_to_be_basic_final | ?10=yes
+Strongbox (BasicStrongboxStaticSpawns) | ChestsKey=Strongbox (BasicStrongboxStaticSpawns) | SpawnWeight=0 | ?2=7 | ?4=yes | SpawnWeightHardmode=0
+Ornate Strongbox (OrnateStrongbox) | ChestsKey=Ornate Strongbox (OrnateStrongbox) | SpawnWeight=100 | ?2=7 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_ornate | SpawnWeightHardmode=100
+Ornate Strongbox (OrnateStrongboxLow) | ChestsKey=Ornate Strongbox (OrnateStrongboxLow) | SpawnWeight=100 | ?2=7 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_ornate | SpawnWeightHardmode=100
+Ornate Strongbox (OrnateStrongboxHigh) | ChestsKey=Ornate Strongbox (OrnateStrongboxHigh) | SpawnWeight=100 | ?2=7 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_ornate | SpawnWeightHardmode=100
+Ornate Strongbox (OrnateStrongboxExpedition) | ChestsKey=Ornate Strongbox (OrnateStrongboxExpedition) | SpawnWeight=100 | ?2=7 | ?4=yes | SpawnWeightIncrease=map_strongboxes_+%_chance_to_be_ornate | SpawnWeightHardmode=100 | ?10=yes
+Solidified Corruption (GemStrongbox) | ChestsKey=Solidified Corruption (GemStrongbox) | SpawnWeight=0 | ?2=5 | ?3=yes | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P1_4LandmarkStrongbox1) | ChestsKey=Strongbox (P1_4LandmarkStrongbox1) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P1_4LandmarkStrongbox2) | ChestsKey=Strongbox (P1_4LandmarkStrongbox2) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (4_5_1LandmarkStrongbox) | ChestsKey=Strongbox (4_5_1LandmarkStrongbox) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (4_5_2LandmarkStrongbox) | ChestsKey=Strongbox (4_5_2LandmarkStrongbox) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P2_6LandmarkStrongbox1) | ChestsKey=Strongbox (P2_6LandmarkStrongbox1) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P2_6LandmarkStrongbox2) | ChestsKey=Strongbox (P2_6LandmarkStrongbox2) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P2_6LandmarkStrongbox3) | ChestsKey=Strongbox (P2_6LandmarkStrongbox3) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P2_6LandmarkStrongbox4) | ChestsKey=Strongbox (P2_6LandmarkStrongbox4) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (P2_6LandmarkStrongbox5) | ChestsKey=Strongbox (P2_6LandmarkStrongbox5) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Abyssal Coffer Strongbox (AbyssStrongboxCurrency) | ChestsKey=Abyssal Coffer Strongbox (AbyssStrongboxCurrency) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Abyssal Arsenal Strongbox (AbyssStrongboxWeapons) | ChestsKey=Abyssal Arsenal Strongbox (AbyssStrongboxWeapons) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Abyssal Armoury Strongbox (AbyssStrongboxArmour) | ChestsKey=Abyssal Armoury Strongbox (AbyssStrongboxArmour) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Abyssal Cache Strongbox (AbyssStrongboxJewellery) | ChestsKey=Abyssal Cache Strongbox (AbyssStrongboxJewellery) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Abyssal Trove Strongbox (AbyssStrongboxGeneric) | ChestsKey=Abyssal Trove Strongbox (AbyssStrongboxGeneric) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (6_6_2LandmarkStrongbox1) | ChestsKey=Strongbox (6_6_2LandmarkStrongbox1) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0
+Strongbox (6_6_2LandmarkStrongbox2) | ChestsKey=Strongbox (6_6_2LandmarkStrongbox2) | SpawnWeight=0 | ?2=5 | ?4=yes | SpawnWeightHardmode=0

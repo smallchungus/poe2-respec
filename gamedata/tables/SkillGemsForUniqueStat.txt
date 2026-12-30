@@ -1,0 +1,301 @@
+SkillGemsForUniqueStat 0 | Index=1 | SkillGems=Cast on Critical
+SkillGemsForUniqueStat 1 | Index=2 | SkillGems=Cast on Dodge
+SkillGemsForUniqueStat 2 | Index=3 | SkillGems=Blink
+SkillGemsForUniqueStat 3 | Index=4 | SkillGems=Dread Banner
+SkillGemsForUniqueStat 4 | Index=5 | SkillGems=Attrition
+SkillGemsForUniqueStat 5 | Index=6 | SkillGems=Elemental Conflux
+SkillGemsForUniqueStat 6 | Index=7 | SkillGems=Charge Regulation
+SkillGemsForUniqueStat 7 | Index=8 | SkillGems=Alchemist's Boon
+SkillGemsForUniqueStat 8 | Index=9 | SkillGems=Reaper's Invocation
+SkillGemsForUniqueStat 9 | Index=10 | SkillGems=Sacrifice
+SkillGemsForUniqueStat 10 | Index=11 | SkillGems=Archmage
+SkillGemsForUniqueStat 11 | Index=12 | SkillGems=Berserk
+SkillGemsForUniqueStat 12 | Index=13 | SkillGems=Flicker Strike
+SkillGemsForUniqueStat 13 | Index=14 | SkillGems=Temporal Chains
+SkillGemsForUniqueStat 14 | Index=15 | SkillGems=Flameblast
+SkillGemsForUniqueStat 15 | Index=16 | SkillGems=Skeletal Brute
+SkillGemsForUniqueStat 16 | Index=17 | SkillGems=Skeletal Cleric
+SkillGemsForUniqueStat 17 | Index=18 | SkillGems=Eye of Winter
+SkillGemsForUniqueStat 18 | Index=19 | SkillGems=Lightning Conduit
+SkillGemsForUniqueStat 19 | Index=20 | SkillGems=Spiral Volley
+SkillGemsForUniqueStat 20 | Index=21 | SkillGems=Ancestral Warrior Totem
+SkillGemsForUniqueStat 21 | Index=22 | SkillGems=Soul Offering
+SkillGemsForUniqueStat 22 | Index=23 | SkillGems=Hammer of the Gods
+SkillGemsForUniqueStat 23 | Index=24 | SkillGems=Siege Cascade
+SkillGemsForUniqueStat 24 | Index=25 | SkillGems=Plasma Blast
+SkillGemsForUniqueStat 25 | Index=26 | SkillGems=Cluster Grenade
+SkillGemsForUniqueStat 26 | Index=27 | SkillGems=Magnetic Salvo
+SkillGemsForUniqueStat 27 | Index=28 | SkillGems=Gathering Storm
+SkillGemsForUniqueStat 28 | Index=29 | SkillGems=Firestorm
+SkillGemsForUniqueStat 29 | Index=30 | SkillGems=Ball Lightning
+SkillGemsForUniqueStat 30 | Index=31 | SkillGems=Bone Offering
+SkillGemsForUniqueStat 31 | Index=32 | SkillGems=Skeletal Storm Mage
+SkillGemsForUniqueStat 32 | Index=33 | SkillGems=Seismic Cry
+SkillGemsForUniqueStat 33 | Index=34 | SkillGems=Hexblast
+SkillGemsForUniqueStat 34 | Index=35 | SkillGems=Whirling Assault
+SkillGemsForUniqueStat 35 | Index=36 | SkillGems=Supercharged Slam
+SkillGemsForUniqueStat 36 | Index=37 | SkillGems=Comet
+SkillGemsForUniqueStat 37 | Index=38 | SkillGems=Shattering Palm
+SkillGemsForUniqueStat 38 | Index=39 | SkillGems=Stampede
+SkillGemsForUniqueStat 39 | Index=40 | SkillGems=Hailstorm Rounds
+SkillGemsForUniqueStat 40 | Index=41 | SkillGems=Galvanic Rounds
+SkillGemsForUniqueStat 41 | Index=42 | SkillGems=Shockchain Arrow
+SkillGemsForUniqueStat 42 | Index=43 | SkillGems=Emergency Reload
+SkillGemsForUniqueStat 43 | Index=44 | SkillGems=Tornado Shot
+SkillGemsForUniqueStat 44 | Index=45 | SkillGems=Frost Wall
+SkillGemsForUniqueStat 45 | Index=46 | SkillGems=Despair
+SkillGemsForUniqueStat 46 | Index=47 | SkillGems=Lightning Warp
+SkillGemsForUniqueStat 47 | Index=48 | SkillGems=Rain of Arrows
+SkillGemsForUniqueStat 48 | Index=49 | SkillGems=Sunder
+SkillGemsForUniqueStat 49 | Index=50 | SkillGems=Skeletal Reaver
+SkillGemsForUniqueStat 50 | Index=51 | SkillGems=Siege Ballista
+SkillGemsForUniqueStat 51 | Index=52 | SkillGems=Volcanic Fissure
+SkillGemsForUniqueStat 52 | Index=53 | SkillGems=Mana Tempest
+SkillGemsForUniqueStat 53 | Index=54 | SkillGems=Oil Grenade
+SkillGemsForUniqueStat 54 | Index=55 | SkillGems=Charged Staff
+SkillGemsForUniqueStat 55 | Index=56 | SkillGems=Detonating Arrow
+SkillGemsForUniqueStat 56 | Index=57 | SkillGems=Fireball
+SkillGemsForUniqueStat 57 | Index=58 | SkillGems=Dark Effigy
+SkillGemsForUniqueStat 58 | Index=59 | SkillGems=Stormblast Bolts
+SkillGemsForUniqueStat 59 | Index=60 | SkillGems=Mantra of Destruction
+SkillGemsForUniqueStat 60 | Index=61 | SkillGems=Ice Shot
+SkillGemsForUniqueStat 61 | Index=62 | SkillGems=Hand of Chayula
+SkillGemsForUniqueStat 62 | Index=63 | SkillGems=Blasphemy
+SkillGemsForUniqueStat 63 | Index=64 | SkillGems=Cast on Shock
+SkillGemsForUniqueStat 64 | Index=65 | SkillGems=Cast on Freeze
+SkillGemsForUniqueStat 65 | Index=66 | SkillGems=Cast on Ignite
+SkillGemsForUniqueStat 66 | Index=67 | SkillGems=Barrier Invocation
+SkillGemsForUniqueStat 67 | Index=68 | SkillGems=Lingering Illusion
+SkillGemsForUniqueStat 68 | Index=69 | SkillGems=Cast on Minion Death
+SkillGemsForUniqueStat 69 | Index=70 | SkillGems=Defiance Banner
+SkillGemsForUniqueStat 70 | Index=71 | SkillGems=Time of Need
+SkillGemsForUniqueStat 71 | Index=72 | SkillGems=Elemental Invocation
+SkillGemsForUniqueStat 72 | Index=73 | SkillGems=Shard Scavenger
+SkillGemsForUniqueStat 73 | Index=74 | SkillGems=Overwhelming Presence
+SkillGemsForUniqueStat 74 | Index=75 | SkillGems=Herald of Plague
+SkillGemsForUniqueStat 75 | Index=76 | SkillGems=Combat Frenzy
+SkillGemsForUniqueStat 76 | Index=77 | SkillGems=Leap Slam
+SkillGemsForUniqueStat 77 | Index=78 | SkillGems=Detonate Dead
+SkillGemsForUniqueStat 78 | Index=79 | SkillGems=Sniper's Mark
+SkillGemsForUniqueStat 79 | Index=80 | SkillGems=Flammability
+SkillGemsForUniqueStat 80 | Index=81 | SkillGems=Hypothermia
+SkillGemsForUniqueStat 81 | Index=82 | SkillGems=Conductivity
+SkillGemsForUniqueStat 82 | Index=83 | SkillGems=Vulnerability
+SkillGemsForUniqueStat 83 | Index=84 | SkillGems=Earthshatter
+SkillGemsForUniqueStat 84 | Index=85 | SkillGems=Wave of Frost
+SkillGemsForUniqueStat 85 | Index=86 | SkillGems=Artillery Ballista
+SkillGemsForUniqueStat 86 | Index=87 | SkillGems=Voltaic Grenade
+SkillGemsForUniqueStat 87 | Index=88 | SkillGems=Siphoning Strike
+SkillGemsForUniqueStat 88 | Index=89 | SkillGems=Gas Arrow
+SkillGemsForUniqueStat 89 | Index=90 | SkillGems=Profane Ritual
+SkillGemsForUniqueStat 90 | Index=91 | SkillGems=Shield Wall
+SkillGemsForUniqueStat 91 | Index=92 | SkillGems=Explosive Shot
+SkillGemsForUniqueStat 92 | Index=93 | SkillGems=Glacial Bolt
+SkillGemsForUniqueStat 93 | Index=94 | SkillGems=Storm Wave
+SkillGemsForUniqueStat 94 | Index=95 | SkillGems=Freezing Mark
+SkillGemsForUniqueStat 95 | Index=96 | SkillGems=Voltaic Mark
+SkillGemsForUniqueStat 96 | Index=97 | SkillGems=Raise Zombie
+SkillGemsForUniqueStat 97 | Index=98 | SkillGems=Arc
+SkillGemsForUniqueStat 98 | Index=99 | SkillGems=Incinerate
+SkillGemsForUniqueStat 99 | Index=100 | SkillGems=Barrage
+SkillGemsForUniqueStat 100 | Index=101 | SkillGems=Skeletal Frost Mage
+SkillGemsForUniqueStat 101 | Index=102 | SkillGems=Wind Blast
+SkillGemsForUniqueStat 102 | Index=103 | SkillGems=Ice Strike
+SkillGemsForUniqueStat 103 | Index=104 | SkillGems=Gas Grenade
+SkillGemsForUniqueStat 104 | Index=105 | SkillGems=Pain Offering
+SkillGemsForUniqueStat 105 | Index=106 | SkillGems=Tempest Flurry
+SkillGemsForUniqueStat 106 | Index=107 | SkillGems=Bonestorm
+SkillGemsForUniqueStat 107 | Index=108 | SkillGems=Toxic Growth
+SkillGemsForUniqueStat 108 | Index=109 | SkillGems=Solar Orb
+SkillGemsForUniqueStat 109 | Index=110 | SkillGems=Electrocuting Arrow
+SkillGemsForUniqueStat 110 | Index=111 | SkillGems=Snap
+SkillGemsForUniqueStat 111 | Index=112 | SkillGems=Perfect Strike
+SkillGemsForUniqueStat 112 | Index=113 | SkillGems=Resonating Shield
+SkillGemsForUniqueStat 113 | Index=114 | SkillGems=Molten Blast
+SkillGemsForUniqueStat 114 | Index=115 | SkillGems=Rapid Shot
+SkillGemsForUniqueStat 115 | Index=116 | SkillGems=Ice Shards
+SkillGemsForUniqueStat 116 | Index=117 | SkillGems=Shockburst Shards
+SkillGemsForUniqueStat 117 | Index=118 | SkillGems=Freezing Salvo
+SkillGemsForUniqueStat 118 | Index=119 | SkillGems=Arctic Armour
+SkillGemsForUniqueStat 119 | Index=120 | SkillGems=Herald of Ash
+SkillGemsForUniqueStat 120 | Index=121 | SkillGems=Herald of Ice
+SkillGemsForUniqueStat 121 | Index=122 | SkillGems=Herald of Thunder
+SkillGemsForUniqueStat 122 | Index=123 | SkillGems=Plague Bearer
+SkillGemsForUniqueStat 123 | Index=124 | SkillGems=Ghost Dance
+SkillGemsForUniqueStat 124 | Index=125 | SkillGems=Mana Remnants
+SkillGemsForUniqueStat 125 | Index=126 | SkillGems=Magma Barrier
+SkillGemsForUniqueStat 126 | Index=127 | SkillGems=Raging Spirits
+SkillGemsForUniqueStat 127 | Index=128 | SkillGems=Wind Dancer
+SkillGemsForUniqueStat 128 | Index=129 | SkillGems=Grim Feast
+SkillGemsForUniqueStat 129 | Index=130 | SkillGems=Scavenged Plating
+SkillGemsForUniqueStat 130 | Index=131 | SkillGems=War Banner
+SkillGemsForUniqueStat 131 | Index=132 | SkillGems=Withering Presence
+SkillGemsForUniqueStat 132 | Index=133 | SkillGems=Shield Charge
+SkillGemsForUniqueStat 133 | Index=134 | SkillGems=Enfeeble
+SkillGemsForUniqueStat 134 | Index=135 | SkillGems=Armour Breaker
+SkillGemsForUniqueStat 135 | Index=136 | SkillGems=Shockwave Totem
+SkillGemsForUniqueStat 136 | Index=137 | SkillGems=Infernal Cry
+SkillGemsForUniqueStat 137 | Index=138 | SkillGems=Orb of Storms
+SkillGemsForUniqueStat 138 | Index=139 | SkillGems=Essence Drain
+SkillGemsForUniqueStat 139 | Index=140 | SkillGems=Frostbolt
+SkillGemsForUniqueStat 140 | Index=141 | SkillGems=Skeletal Arsonist
+SkillGemsForUniqueStat 141 | Index=142 | SkillGems=Flash Grenade
+SkillGemsForUniqueStat 142 | Index=143 | SkillGems=Staggering Palm
+SkillGemsForUniqueStat 143 | Index=144 | SkillGems=Tempest Bell
+SkillGemsForUniqueStat 144 | Index=145 | SkillGems=Bone Cage
+SkillGemsForUniqueStat 145 | Index=146 | SkillGems=Stormcaller Arrow
+SkillGemsForUniqueStat 146 | Index=147 | SkillGems=Snipe
+SkillGemsForUniqueStat 147 | Index=148 | SkillGems=Vine Arrow
+SkillGemsForUniqueStat 148 | Index=149 | SkillGems=Ember Fusillade
+SkillGemsForUniqueStat 149 | Index=150 | SkillGems=High Velocity Rounds
+SkillGemsForUniqueStat 150 | Index=151 | SkillGems=Incendiary Shot
+SkillGemsForUniqueStat 151 | Index=152 | SkillGems=Vaulting Impact
+SkillGemsForUniqueStat 152 | Index=153 | SkillGems=Ice Nova
+SkillGemsForUniqueStat 153 | Index=154 | SkillGems=Spark
+SkillGemsForUniqueStat 154 | Index=155 | SkillGems=Falling Thunder
+SkillGemsForUniqueStat 155 | Index=156 | SkillGems=Lightning Arrow
+SkillGemsForUniqueStat 156 | Index=157 | SkillGems=Frost Bomb
+SkillGemsForUniqueStat 157 | Index=158 | SkillGems=Earthquake
+SkillGemsForUniqueStat 158 | Index=159 | SkillGems=Contagion
+SkillGemsForUniqueStat 159 | Index=160 | SkillGems=Skeletal Sniper
+SkillGemsForUniqueStat 160 | Index=161 | SkillGems=Skeletal Sniper
+SkillGemsForUniqueStat 161 | Index=162 | SkillGems=Flame Wall
+SkillGemsForUniqueStat 162 | Index=163 | SkillGems=Boneshatter
+SkillGemsForUniqueStat 163 | Index=164 | SkillGems=Rolling Slam
+SkillGemsForUniqueStat 164 | Index=165 | SkillGems=Escape Shot
+SkillGemsForUniqueStat 165 | Index=166 | SkillGems=Glacial Cascade
+SkillGemsForUniqueStat 166 | Index=167 | SkillGems=Killing Palm
+SkillGemsForUniqueStat 167 | Index=168 | SkillGems=Explosive Grenade
+SkillGemsForUniqueStat 168 | Index=169 | SkillGems=Frozen Locus
+SkillGemsForUniqueStat 169 | Index=170 | SkillGems=Unearth
+SkillGemsForUniqueStat 170 | Index=171 | SkillGems=Poisonburst Arrow
+SkillGemsForUniqueStat 171 | Index=172 | SkillGems=Lightning Rod
+SkillGemsForUniqueStat 172 | Index=173 | SkillGems=Fragmentation Rounds
+SkillGemsForUniqueStat 173 | Index=174 | SkillGems=Armour Piercing Rounds
+SkillGemsForUniqueStat 174 | Index=175 | SkillGems=Permafrost Bolts
+SkillGemsForUniqueStat 175 | Index=176 | SkillGems=Rapid Assault
+SkillGemsForUniqueStat 176 | Index=177 | SkillGems=Disengage
+SkillGemsForUniqueStat 177 | Index=178 | SkillGems=Blood Hunt
+SkillGemsForUniqueStat 178 | Index=179 | SkillGems=Whirling Slash
+SkillGemsForUniqueStat 179 | Index=180 | SkillGems=Spearfield
+SkillGemsForUniqueStat 180 | Index=181 | SkillGems=Lightning Spear
+SkillGemsForUniqueStat 181 | Index=182 | SkillGems=Glacial Lance
+SkillGemsForUniqueStat 182 | Index=183 | SkillGems=Twister
+SkillGemsForUniqueStat 183 | Index=184 | SkillGems=Explosive Spear
+SkillGemsForUniqueStat 184 | Index=185 | SkillGems=Thunderous Leap
+SkillGemsForUniqueStat 185 | Index=186 | SkillGems=Herald of Blood
+SkillGemsForUniqueStat 186 | Index=187 | SkillGems=Whirlwind Lance
+SkillGemsForUniqueStat 187 | Index=188 | SkillGems=Primal Strikes
+SkillGemsForUniqueStat 188 | Index=189 | SkillGems=Fangs of Frost
+SkillGemsForUniqueStat 189 | Index=190 | SkillGems=Wind Serpent's Fury
+SkillGemsForUniqueStat 190 | Index=191 | SkillGems=Rake
+SkillGemsForUniqueStat 191 | Index=192 | SkillGems=Bloodhound's Mark
+Tamed Companion | Index=193 | SkillGems=Companion: 0 | ?3=Tamed Companion
+SkillGemsForUniqueStat 193 | Index=194 | SkillGems=Spear of Solaris
+SkillGemsForUniqueStat 194 | Index=195 | SkillGems=Storm Lance
+SkillGemsForUniqueStat 195 | Index=196 | SkillGems=Elemental Sundering
+SkillGemsForUniqueStat 196 | Index=197 | SkillGems=Trinity
+SkillGemsForUniqueStat 197 | Index=198 | SkillGems=Trail of Caltrops
+SkillGemsForUniqueStat 198 | Index=199 | SkillGems=Herald of Blood
+Summon Spectre | Index=200 | SkillGems=Spectre: 0 | ?3=Summon Spectre
+Tamed Companion | Index=201 | SkillGems=Companion: 0 | ?3=Tamed Companion
+SkillGemsForUniqueStat 201 | Index=202 | SkillGems=Convalescence
+SkillGemsForUniqueStat 202 | Index=203 | SkillGems=Cull The Weak
+SkillGemsForUniqueStat 203 | Index=204 | SkillGems=Ravenous Swarm
+SkillGemsForUniqueStat 204 | Index=205 | SkillGems=Iron Ward
+SkillGemsForUniqueStat 205 | Index=206 | SkillGems=Fortifying Cry
+SkillGemsForUniqueStat 206 | Index=207 | SkillGems=Forge Hammer
+SkillGemsForUniqueStat 207 | Index=208 | SkillGems=Ancestral Cry
+SkillGemsForUniqueStat 208 | Index=209 | SkillGems=Toxic Domain
+SkillGemsForUniqueStat 209 | Index=210 | SkillGems=Ice-Tipped Arrows
+SkillGemsForUniqueStat 210 | Index=211 | SkillGems=Frost Darts
+SkillGemsForUniqueStat 211 | Index=212 | SkillGems=Mortar Cannon
+SkillGemsForUniqueStat 212 | Index=213 | SkillGems=Projected Mirage
+SkillGemsForUniqueStat 213 | Index=214 | SkillGems=Siphon Elements
+SkillGemsForUniqueStat 214 | Index=215 | SkillGems=Cast on Elemental Ailment
+SkillGemsForUniqueStat 215 | Index=216 | SkillGems=Elemental Weakness
+SkillGemsForUniqueStat 216 | Index=217 | SkillGems=Rolling Magma
+SkillGemsForUniqueStat 217 | Index=218 | SkillGems=Tornado
+SkillGemsForUniqueStat 218 | Index=219 | SkillGems=Volcano
+SkillGemsForUniqueStat 219 | Index=220 | SkillGems=Wolf Pack
+SkillGemsForUniqueStat 220 | Index=221 | SkillGems=Pounce
+SkillGemsForUniqueStat 221 | Index=222 | SkillGems=Rampage
+SkillGemsForUniqueStat 222 | Index=223 | SkillGems=Thunderstorm
+SkillGemsForUniqueStat 223 | Index=224 | SkillGems=Furious Slam
+SkillGemsForUniqueStat 224 | Index=225 | SkillGems=Ferocious Roar
+SkillGemsForUniqueStat 225 | Index=226 | SkillGems=Spell Totem
+SkillGemsForUniqueStat 226 | Index=227 | SkillGems=Wing Blast
+SkillGemsForUniqueStat 227 | Index=228 | SkillGems=Oil Barrage
+SkillGemsForUniqueStat 228 | Index=229 | SkillGems=Flame Breath
+SkillGemsForUniqueStat 229 | Index=230 | SkillGems=Entangle
+SkillGemsForUniqueStat 230 | Index=231 | SkillGems=Fury of the Mountain
+SkillGemsForUniqueStat 231 | Index=232 | SkillGems=Cross Slash
+SkillGemsForUniqueStat 232 | Index=233 | SkillGems=Lunar Assault
+SkillGemsForUniqueStat 233 | Index=234 | SkillGems=Devour
+SkillGemsForUniqueStat 234 | Index=235 | SkillGems=Thrashing Vines
+SkillGemsForUniqueStat 235 | Index=236 | SkillGems=Lunar Blessing
+SkillGemsForUniqueStat 236 | Index=237 | SkillGems=Arctic Howl
+SkillGemsForUniqueStat 237 | Index=238 | SkillGems=Briarpatch
+SkillGemsForUniqueStat 238 | Index=239 | SkillGems=Eternal Rage
+SkillGemsForUniqueStat 239 | Index=240 | SkillGems=Savage Fury
+SkillGemsForUniqueStat 240 | Index=241 | SkillGems=Walking Calamity
+SkillGemsForUniqueStat 241 | Index=242 | SkillGems=Barkskin
+SkillGemsForUniqueStat 242 | Index=243 | SkillGems=Feral Invocation
+SkillGemsForUniqueStat 243 | Index=244 | SkillGems=Living Bomb
+SkillGemsForUniqueStat 244 | Index=245 | SkillGems=Soul Extraction
+SkillGemsForUniqueStat 245 | Index=246 | SkillGems=Viper Strike
+SkillGemsForUniqueStat 246 | Index=247 | SkillGems=Earthrend
+SkillGemsForUniqueStat 247 | Index=248 | SkillGems=Blade Plunge
+SkillGemsForUniqueStat 248 | Index=249 | SkillGems=Arcane Parry
+SkillGemsForUniqueStat 249 | Index=250 | SkillGems=Bloodied Blade
+SkillGemsForUniqueStat 250 | Index=251 | SkillGems=Sand Scour
+SkillGemsForUniqueStat 251 | Index=252 | SkillGems=Cyclone
+SkillGemsForUniqueStat 252 | Index=253 | SkillGems=Engage
+SkillGemsForUniqueStat 253 | Index=254 | SkillGems=Rending Dash
+SkillGemsForUniqueStat 254 | Index=255 | SkillGems=Perforate
+SkillGemsForUniqueStat 255 | Index=256 | SkillGems=Charged Slash
+SkillGemsForUniqueStat 256 | Index=257 | SkillGems=Haemorrhage
+SkillGemsForUniqueStat 257 | Index=258 | SkillGems=Echoing Strikes
+SkillGemsForUniqueStat 258 | Index=259 | SkillGems=Worldcutter
+SkillGemsForUniqueStat 259 | Index=260 | SkillGems=Slicing Winds
+SkillGemsForUniqueStat 260 | Index=261 | SkillGems=Eviscerate
+SkillGemsForUniqueStat 261 | Index=262 | SkillGems=Rain of Steel
+SkillGemsForUniqueStat 262 | Index=263 | SkillGems=Intimidate
+SkillGemsForUniqueStat 263 | Index=264 | SkillGems=Seething Metal
+SkillGemsForUniqueStat 264 | Index=265 | SkillGems=Blade Conduit
+SkillGemsForUniqueStat 265 | Index=266 | SkillGems=Shroud
+SkillGemsForUniqueStat 266 | Index=267 | SkillGems=Poison Trap
+SkillGemsForUniqueStat 267 | Index=268 | SkillGems=Fire Trap
+SkillGemsForUniqueStat 268 | Index=269 | SkillGems=Concussive Trap
+SkillGemsForUniqueStat 269 | Index=270 | SkillGems=Freezing Trap
+SkillGemsForUniqueStat 270 | Index=271 | SkillGems=Electrocution Trap
+SkillGemsForUniqueStat 271 | Index=272 | SkillGems=Blood Rage
+SkillGemsForUniqueStat 272 | Index=273 | SkillGems=Detonate
+SkillGemsForUniqueStat 273 | Index=274 | SkillGems=Ethereal Knives
+SkillGemsForUniqueStat 274 | Index=275 | SkillGems=Pestilent Volley
+SkillGemsForUniqueStat 275 | Index=276 | SkillGems=Blade of Night
+SkillGemsForUniqueStat 276 | Index=277 | SkillGems=Shadow Assault
+SkillGemsForUniqueStat 277 | Index=278 | SkillGems=Shadow Extraction
+SkillGemsForUniqueStat 278 | Index=279 | SkillGems=Whirling Blades
+SkillGemsForUniqueStat 279 | Index=280 | SkillGems=Null Trap
+SkillGemsForUniqueStat 280 | Index=281 | SkillGems=Cluster Trap
+SkillGemsForUniqueStat 281 | Index=282 | SkillGems=Whispers of the Damned
+SkillGemsForUniqueStat 282 | Index=283 | SkillGems=Contingency Plan
+SkillGemsForUniqueStat 283 | Index=284 | SkillGems=Blade Vortex
+SkillGemsForUniqueStat 284 | Index=285 | SkillGems=Viper's Bite
+SkillGemsForUniqueStat 285 | Index=286 | SkillGems=Cobra Lash
+SkillGemsForUniqueStat 286 | Index=287 | SkillGems=Scrap Collector
+SkillGemsForUniqueStat 287 | Index=288 | SkillGems=Grim Bargain
+SkillGemsForUniqueStat 288 | Index=289 | SkillGems=Cloak of Darkness
+SkillGemsForUniqueStat 289 | Index=290 | SkillGems=Eclipse
+SkillGemsForUniqueStat 290 | Index=291 | SkillGems=Jagged Edge
+SkillGemsForUniqueStat 291 | Index=292 | SkillGems=Nightmare
+SkillGemsForUniqueStat 292 | Index=293 | SkillGems=Duplicity
+SkillGemsForUniqueStat 293 | Index=294 | SkillGems=Gladiator's Prowess
+SkillGemsForUniqueStat 294 | Index=295 | SkillGems=Skewer
+SkillGemsForUniqueStat 295 | Index=296 | SkillGems=Shock and Awe
+SkillGemsForUniqueStat 296 | Index=297 | SkillGems=Sandblast
+SkillGemsForUniqueStat 297 | Index=298 | SkillGems=Spirits of Solerai
+SkillGemsForUniqueStat 298 | Index=299 | SkillGems=Rhoa Mount
+SkillGemsForUniqueStat 299 | Index=300 | SkillGems=Molten Forge
+SkillGemsForUniqueStat 300 | Index=301 | SkillGems=Weaver's Trap

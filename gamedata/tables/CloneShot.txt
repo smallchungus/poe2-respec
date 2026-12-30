@@ -1,0 +1,1 @@
+21 | MiscAnimated1=ElderGuardianChaosCloneShotArrow | MiscAnimated2=ElderGuardianChaosCloneShotImpact | MiscAnimated3=ElderGuardianChaosCloneShotDeath

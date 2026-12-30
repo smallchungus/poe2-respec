@@ -1,0 +1,5 @@
+Lavish Wombgift | BaseItemType=Lavish Wombgift | Reward=Currency | ?2=75
+Ornate Wombgift | BaseItemType=Ornate Wombgift | Reward=Amulet (Amulets) | ?2=120
+Banded Wombgift | BaseItemType=Banded Wombgift | Reward=Belt (Belts) | ?2=80
+Signet Wombgift | BaseItemType=Signet Wombgift | Reward=Ring (Rings) | ?2=90
+Revelatory Wombgift | BaseItemType=Revelatory Wombgift | Reward=Breachstone (Breachstones) | ?2=300

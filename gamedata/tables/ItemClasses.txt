@@ -1,0 +1,124 @@
+Life Flasks (LifeFlask) | Name=Life Flasks | ItemClassCategory=Flask | ?10=5031 | CanBeCorrupted=yes | CanHaveAspects=yes | ?20=yes | ItemClassFlags=4 | CanBeFractured=yes | ?26=yes | ?27=yes
+Mana Flasks (ManaFlask) | Name=Mana Flasks | ItemClassCategory=Flask | ?10=5031 | CanBeCorrupted=yes | CanHaveAspects=yes | ?20=yes | ItemClassFlags=4 | CanBeFractured=yes | ?26=yes | ?27=yes
+DONOTUSE5 | ?10=5031 | ?27=yes
+Currency | Name=Currency | ItemClassCategory=Currency | AlwaysAllocate=yes | ?10=5031 | ItemClassFlags=7 | ?27=yes
+Amulets (Amulet) | Name=Amulets | ItemClassCategory=Amulet | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=6 | CanBeFractured=yes | ?26=yes | ?27=yes
+Rings (Ring) | Name=Rings | ItemClassCategory=Ring | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=6 | CanBeFractured=yes | ?26=yes | ?27=yes
+Claws (Claw) | Name=Claws | ItemClassCategory=Claw | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Claw | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes
+Daggers (Dagger) | Name=Daggers | ItemClassCategory=Dagger | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Dagger | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Wands (Wand) | Name=Wands | ItemClassCategory=Wand | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Wand | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 | CanBeFractured=yes | ?26=yes | ?27=yes
+One Hand Swords (One Hand Sword) | Name=One Hand Swords | ItemClassCategory=One Hand Sword | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=OneHandSword | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+DONOTUSE6 | ?10=5031 | ?27=yes
+One Hand Axes (One Hand Axe) | Name=One Hand Axes | ItemClassCategory=One Hand Axe | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=OneHandSword | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+One Hand Maces (One Hand Mace) | Name=One Hand Maces | ItemClassCategory=One Hand Mace | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=OneHandSword | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Bows (Bow) | Name=Bows | ItemClassCategory=Bow | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Bow | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Staves (Staff) | Name=Staves | ItemClassCategory=Staff | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Staff | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | CanBeFractured=yes | ?26=yes | ?27=yes
+Two Hand Swords (Two Hand Sword) | Name=Two Hand Swords | ItemClassCategory=Two Hand Sword | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=TwoHandSword | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Two Hand Axes (Two Hand Axe) | Name=Two Hand Axes | ItemClassCategory=Two Hand Axe | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=TwoHandMace | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Two Hand Maces (Two Hand Mace) | Name=Two Hand Maces | ItemClassCategory=Two Hand Mace | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=TwoHandMace | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Skill Gems (Active Skill Gem) | Name=Skill Gems | ItemClassCategory=Active Skill Gem | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | ?27=yes
+Support Gems (Support Skill Gem) | Name=Support Gems | ItemClassCategory=Support Skill Gem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Quivers (Quiver) | Name=Quivers | ItemClassCategory=Quiver | CanHaveVeiledMods=yes | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Quiver | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=3 | CanBeFractured=yes | ?27=yes
+Belts (Belt) | Name=Belts | ItemClassCategory=Belt | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=6 | CanBeFractured=yes | ?27=yes
+Gloves | Name=Gloves | ItemClassCategory=Gloves | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Boots | Name=Boots | ItemClassCategory=Boots | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Body Armours (Body Armour) | Name=Body Armours | ItemClassCategory=Body Armour | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Helmets (Helmet) | Name=Helmets | ItemClassCategory=Helmet | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Tower Shields (TowerShield) | Name=Tower Shields | ItemClassCategory=Shield | CanHaveVeiledMods=yes | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Shield | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=3 + 5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Small Relics (SmallRelic) | Name=Small Relics | ?10=5031 | ?20=yes | ?27=yes
+Medium Relics (MediumRelic) | Name=Medium Relics | ?10=5031 | ?20=yes | ?27=yes
+Large Relics (LargeRelic) | Name=Large Relics | ?10=5031 | ?20=yes | ?27=yes
+Stackable Currency (StackableCurrency) | Name=Stackable Currency | ItemClassCategory=Currency | AlwaysAllocate=yes | ?10=5031 | ItemClassFlags=7 | ?27=yes
+Quest Items (QuestItem) | Name=Quest Items | ItemClassCategory=QuestItem | ?10=5031 | AlwaysShow=yes | ?27=yes
+Sceptres (Sceptre) | Name=Sceptres | ItemClassCategory=Sceptre | CanHaveVeiledMods=yes | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Sceptre | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 | CanBeFractured=yes | ?26=yes | ?27=yes
+Charms (UtilityFlask) | Name=Charms | ItemClassCategory=Charm | ?10=5031 | CanBeCorrupted=yes | CanHaveAspects=yes | ?20=yes | ItemClassFlags=4 | CanBeFractured=yes | ?26=yes | ?27=yes
+DONOTUSE7 | ?10=5031 | ?27=yes
+Waystones (Map) | Name=Waystones | ItemClassCategory=Map | AlwaysAllocate=yes | PickedUpQuest=PickedUpMapItem | ?10=5031 | CanBeCorrupted=yes | CanHaveInfluence=yes | CanScourge=yes | ?20=yes | CanBeFractured=yes | UsableInMapDevice=yes | ?27=yes
+Unarmed | ItemClassCategory=Unarmed | ?10=5031 | CanHaveAspects=yes | ItemClassFlags=1 + 2 | ?27=yes
+Fishing Rods (FishingRod) | Name=Fishing Rods | ItemClassCategory=FishingRod | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=TwoHandSword | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | CanBeFractured=yes | ?26=yes | ?27=yes
+Map Fragments (MapFragment) | Name=Map Fragments | ItemClassCategory=MapFragment | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | UsableInMapDevice=yes | ?27=yes
+Map Fragments (AtlasCurrency) | Name=Map Fragments | ItemClassCategory=MapFragment | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | UsableInMapDevice=yes | ?27=yes
+Hideout Doodads (HideoutDoodad) | Name=Hideout Doodads | ?10=5031 | ?27=yes
+Microtransactions (Microtransaction) | Name=Microtransactions | ?10=5031 | ?27=yes
+Jewels (Jewel) | Name=Jewels | ItemClassCategory=Jewel | AlwaysAllocate=yes | PickedUpQuest=PickedUpJewel | ?10=5031 | CanBeCorrupted=yes | CanHaveInfluence=yes | ?20=yes | CanBeFractured=yes | ?26=yes | ?27=yes
+Divination Cards (DivinationCard) | Name=Divination Cards | ItemClassCategory=DivinationCard | AlwaysAllocate=yes | PickedUpQuest=PickedUpDivinationCard | ?10=5031 | ?27=yes
+DONOTUSE8 | ?10=5031 | ?27=yes
+DONOTUSE9 | ?10=5031 | ?27=yes
+DONOTUSE10 | ?10=5031 | ?27=yes
+Misc Map Items (MiscMapItem) | Name=Misc Map Items | ItemClassCategory=MiscMapItem | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | UsableInMapDevice=yes | ?27=yes
+Leaguestones (Leaguestone) | Name=Leaguestones | ItemClassCategory=Leaguestone | AlwaysAllocate=yes | ?10=5031 | ?20=yes | ?27=yes
+Pantheon Souls (PantheonSoul) | Name=Pantheon Souls | ItemClassCategory=PantheonSoul | ?10=5031 | AlwaysShow=yes | UsableInMapDevice=yes | ?27=yes
+Pieces (UniqueFragment) | Name=Pieces | ItemClassCategory=UniqueFragment | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | ?20=yes | ?27=yes
+Abyss Jewels (AbyssJewel) | Name=Abyss Jewels | ItemClassCategory=AbyssJewel | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | ?20=yes | CanBeFractured=yes | ?26=yes | ?27=yes
+Incursion Items (IncursionItem) | Name=Incursion Items | ItemClassCategory=IncursionItem | RemovedIfLeavesArea=yes | AllocateToMapOwner=yes | ?10=5031 | AlwaysShow=yes | ?27=yes
+Delve Socketable Currency (DelveSocketableCurrency) | Name=Delve Socketable Currency | ItemClassCategory=DelveSocketableCurrency | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Incubators (Incubator) | Name=Incubators | ItemClassCategory=Incubator | AlwaysAllocate=yes | ?10=5031 | ?20=yes | ?27=yes
+Shards (UniqueShard) | Name=Shards | ?10=5031 | ?20=yes | ?27=yes
+Shard Hearts (UniqueShardBase) | Name=Shard Hearts | ?10=5031 | ?20=yes | ?27=yes
+DONOTUSE11 | ?10=5031 | ?27=yes
+Quarterstaves (Warstaff) | Name=Quarterstaves | ItemClassCategory=Warstaff | CanHaveVeiledMods=yes | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Staff | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Delve Stackable Socketable Currency (DelveStackableSocketableCurrency) | Name=Delve Stackable Socketable Currency | ItemClassCategory=DelveSocketableCurrency | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Atlas Upgrade Items (AtlasUpgradeItem) | Name=Atlas Upgrade Items | ItemClassCategory=AtlasUpgradeItem | ?10=607 | ?20=yes | ?27=yes
+DONOTUSE4 | ?10=5031 | ?27=yes
+Hidden Items (HiddenItem) | Name=Hidden Items | ?10=5031 | ?27=yes
+DONOTUSE1 | ?10=5031 | ?27=yes
+DONOTUSE2 | ?10=5031 | ?27=yes
+DONOTUSE3 | ?10=5031 | ?27=yes
+Contracts (HeistContract) | Name=Contracts | ItemClassCategory=HeistContract | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | ?20=yes | CanBeFractured=yes | ?27=yes
+Heist Gear (HeistEquipmentWeapon) | Name=Heist Gear | ItemClassCategory=HeistEquipmentWeapon | ?10=5031 | CanHaveAspects=yes | ?20=yes | CanBeFractured=yes | ?27=yes
+Heist Tools (HeistEquipmentTool) | Name=Heist Tools | ItemClassCategory=HeistEquipmentTool | ?10=5031 | CanHaveAspects=yes | ?20=yes | CanBeFractured=yes | ?27=yes
+Heist Cloaks (HeistEquipmentUtility) | Name=Heist Cloaks | ItemClassCategory=HeistEquipmentUtility | ?10=5031 | CanHaveAspects=yes | ?20=yes | CanBeFractured=yes | ?27=yes
+Heist Brooches (HeistEquipmentReward) | Name=Heist Brooches | ItemClassCategory=HeistEquipmentReward | ?10=5031 | CanHaveAspects=yes | ?20=yes | CanBeFractured=yes | ?27=yes
+Blueprints (HeistBlueprint) | Name=Blueprints | ItemClassCategory=HeistBlueprint | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | ?20=yes | CanBeFractured=yes | ?27=yes
+Trinkets (Trinket) | Name=Trinkets | ItemClassCategory=Trinket | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | ?20=yes | ?27=yes
+Heist Targets (HeistObjective) | Name=Heist Targets | ItemClassCategory=HeistObjective | ?10=5031 | AlwaysShow=yes | ?27=yes
+Expedition Logbooks (ExpeditionLogbook) | Name=Expedition Logbooks | ItemClassCategory=ExpeditionLogbook | PickedUpQuest=LogbookHeldBefore | ?10=4141 | ?27=yes
+Expedition Logbook (Expedition2Logbooks) | Name=Expedition Logbook | ItemClassCategory=MapFragment | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | UsableInMapDevice=yes | ?27=yes
+Incubators (IncubatorStackable) | Name=Incubators | ItemClassCategory=Incubator | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Archnemesis Mods (ArchnemesisMod) | Name=Archnemesis Mods | AlwaysAllocate=yes | ?10=5031 | AlwaysShow=yes | ?27=yes
+Meta Skill Gem | ItemClassCategory=MetaSkillGem | ?10=5031 | CanBeCorrupted=yes | ?27=yes
+Spears (Spear) | Name=Spears | ItemClassCategory=Spear | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Spear | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Crossbows (Crossbow) | Name=Crossbows | ItemClassCategory=Crossbow | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Crossbow | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Foci (Focus) | Name=Foci | ItemClassCategory=Focus | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=SpiritShield | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=3 + 5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Instance Local Items (InstanceLocalItem) | Name=Instance Local Items | ItemClassCategory=InstanceLocalItem | RemovedIfLeavesArea=yes | ?10=5031 | AlwaysShow=yes | ?27=yes
+Sentinels (SentinelDrone) | Name=Sentinels | ItemClassCategory=SentinelDrone | ?10=5031 | CanBeCorrupted=yes | Unmodfiable=yes | ?27=yes
+Memories (MemoryLine) | Name=Memories | ItemClassCategory=MemoryLine | ?10=5031 | Unmodfiable=yes | ?27=yes
+Flails (Flail) | Name=Flails | ItemClassCategory=Flail | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Flail | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=1 + 2 + 0 | CanBeFractured=yes | ?26=yes
+Relics (Relic) | Name=Relics | ItemClassCategory=Relic | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Sanctified Relics (SanctumSpecialRelic) | Name=Sanctified Relics | ItemClassCategory=Relic | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | Unmodfiable=yes | ?27=yes
+Breachstones (Breachstone) | Name=Breachstones | ItemClassCategory=Breachstone | AllocateToMapOwner=yes | AlwaysAllocate=yes | PickedUpQuest=BreachstoneHeldBefore | ?10=4121 | UsableInMapDevice=yes | ?27=yes
+GiftBox | ?10=5031 | AlwaysShow=yes | ?27=yes
+Vault Keys (VaultKey) | Name=Vault Keys | ItemClassCategory=VaultKey | AlwaysAllocate=yes | ?10=5031 | AlwaysShow=yes | UsableInMapDevice=yes | ?27=yes
+Trial Coins (ItemisedSanctum) | Name=Trial Coins | ItemClassCategory=MiscMapItem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Any | ?10=5031 | ?27=yes
+UncutSkillGem_OLD | ItemClassCategory=UncutSkillGem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Bucklers (Buckler) | Name=Bucklers | ItemClassCategory=Buckler | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Buckler | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=3 + 5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Thrown One Hand Axe | ?10=5031 | ItemStance=ThrownOneHandAxe | ?27=yes
+Thrown Two Hand Axe | ?10=5031 | ItemStance=ThrownTwoHandAxe | ?27=yes
+ConventionTreasure | AlwaysAllocate=yes | ?10=5031 | AlwaysShow=yes | ?27=yes
+Traps (TrapTool) | Name=Traps | ItemClassCategory=TrapTool | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Trap | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Crossbow Attachment REMOVE | ?10=5031 | ?27=yes
+Currency (SkillGemToken) | Name=Currency | ItemClassCategory=Currency | AlwaysAllocate=yes | ?10=5031 | ItemClassFlags=7 | ?27=yes
+Nothing | ?10=5031 | CanHaveAspects=yes | ?27=yes
+Inscribed Ultimatum (UltimatumKey) | Name=Inscribed Ultimatum | ItemClassCategory=MiscMapItem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+UncutSupportGem_OLD | ItemClassCategory=UncutSkillGem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+UncutReservationGem_OLD | ItemClassCategory=UncutSkillGem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Thrown Shield | ?10=5031 | ItemStance=ThrownShield | ?27=yes
+Augment (SoulCore) | Name=Augment | ItemClassCategory=SoulCore | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Tablet (TowerAugmentation) | Name=Tablet | ItemClassCategory=TowerAugment | AlwaysAllocate=yes | ?10=4177 | ?27=yes
+Omen | Name=Omen | ItemClassCategory=Omen | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+PinnacleKey_OLD | ItemClassCategory=PinnacleKey | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Talismans (Talisman) | Name=Talismans | ItemClassCategory=Talisman | PickedUpQuest=FirstTalismanPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveInfluence=yes | CanHaveAspects=yes | ItemStance=Talisman | CanUpgradeRarity=yes | ItemClassFlags=2 + 0 | CanBeFractured=yes | ?26=yes | ?27=yes
+Uncut Skill Gems (UncutSkillGemStackable) | Name=Uncut Skill Gems | ItemClassCategory=UncutSkillGem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Uncut Support Gems (UncutSupportGemStackable) | Name=Uncut Support Gems | ItemClassCategory=UncutSkillGem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Uncut Spirit Gems (UncutReservationGemStackable) | Name=Uncut Spirit Gems | ItemClassCategory=UncutSkillGem | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Transcendent Arm (IncursionArm) | Name=Transcendent Arm | ItemClassCategory=IncursionLimb | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Transcendent Leg (IncursionLeg) | Name=Transcendent Leg | ItemClassCategory=IncursionLimb | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Targes (Targe) | Name=Targes | ItemClassCategory=Targe | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Shield | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=3 + 5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Crest Shields (CrestShield) | Name=Crest Shields | ItemClassCategory=CrestShield | PickedUpQuest=FirstOffhandPickedUp | ?10=5031 | CanBeCorrupted=yes | CanHaveIncubators=yes | CanHaveInfluence=yes | CanBeDoubleCorrupted=yes | CanHaveAspects=yes | ItemStance=Shield | CanScourge=yes | CanUpgradeRarity=yes | ?20=yes | ItemClassFlags=3 + 5 | CanBeFractured=yes | ?26=yes | ?27=yes
+Wombgifts (BrequelFruit) | Name=Wombgifts | ItemClassCategory=BrequelFruit | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+Pinnacle Keys (PinnacleKeyStackable) | Name=Pinnacle Keys | ItemClassCategory=PinnacleKey | AllocateToMapOwner=yes | AlwaysAllocate=yes | ?10=5031 | ?27=yes
+VisualBowArrow | ?10=5031 | ?27=yes
+VisualCrossbowBolt | ?10=5031 | ?27=yes
+Coin (AssassinCoin) | Name=Coin | ItemClassCategory=AssassinCoin | AlwaysAllocate=yes | ?10=5031 | CanBeCorrupted=yes | ?27=yes
+VisualTrapDetonator | ?10=5031 | ?27=yes

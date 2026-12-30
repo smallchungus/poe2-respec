@@ -1,0 +1,7 @@
+1 | LeagueName=Standard
+51 | LeagueName=DawnOfTheHunt
+52 | LeagueName=RiseOfTheAbyssal
+53 | LeagueName=FateOfTheVaal
+54 | LeagueName=RunesofAldur
+56 | LeagueName=ForbiddenRites
+57 | LeagueName=ConquerorsOfWraeclast

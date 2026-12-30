@@ -1,0 +1,1 @@
+RitualPinnacleEffigy | Receptacle=RitualPinnacleEffigy | Instructions=RitualPinnacleEffigyRestartRiteButton | ?3=-70 | BaseItemType=Head of the King | ?6=182 | ?7=yes | ?8=450 | ?9=70

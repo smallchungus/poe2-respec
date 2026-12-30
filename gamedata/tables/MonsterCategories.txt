@@ -1,0 +1,6 @@
+Eldritch | Tag=eldritch | Name=Eldritch | ?3=144
+Demon | Tag=demon | Name=Demon | ?3=145
+Construct | Tag=construct | Name=Construct | ?3=146
+Undead | Tag=undead | Name=Undead | ?3=147
+Beast | Tag=beast | Name=Beast | ?3=148
+Humanoid | Tag=humanoid | Name=Humanoid | ?3=149

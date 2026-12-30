@@ -1,0 +1,5 @@
+heavy_stun | ?1=0 + 0 + 0 + 0
+freeze | ?1=1 + 1 + 2 + 3 | Stat1=freeze_consumptions_+_vs_rare_enemies | Stat2=freeze_consumptions_+_vs_unique_enemies | Stat3=surpassing_chance_%_per_monster_power_for_freeze_consumptions_+ | Stat4=freeze_consumptions_+
+electrocute | ?1=1 + 1 + 2 + 3 | Stat1=electrocute_consumptions_+_vs_rare_enemies | Stat2=electrocute_consumptions_+_vs_unique_enemies | Stat3=surpassing_chance_%_per_monster_power_for_electrocute_consumptions_+
+pin | ?1=1 + 1 + 2 + 3 | Stat1=pinned_consumptions_+_vs_rare_enemies | Stat2=pinned_consumptions_+_vs_unique_enemies | Stat3=surpassing_chance_%_per_monster_power_for_pinned_consumptions_+
+engulfed_in_darkness | ?1=1 + 1 + 2 + 3

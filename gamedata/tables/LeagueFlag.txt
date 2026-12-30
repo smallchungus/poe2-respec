@@ -1,0 +1,114 @@
+HardcoreFlag | IsHC=yes
+AnarchyFlag | IsHC=yes
+EventLargeHardcore | IsHC=yes
+NemesisFlag | IsHC=yes
+InvasionFlag | IsHC=yes
+BeyondFlag | IsHC=yes
+BloodlinesFlag | IsHC=yes
+TempestFlag | IsHC=yes
+TalismanHardcore | IsHC=yes
+PerandusHardcore | IsHC=yes
+ProphecyHardcore | IsHC=yes
+EssenceHardcore | IsHC=yes
+BreachHardcore | IsHC=yes
+ClassicHardcore | IsHC=yes
+ClassicStandardSSF | IsSSF=yes
+ClassicHardcoreSSF | IsHC=yes | IsSSF=yes
+StandardSSF | IsSSF=yes
+HardcoreSSF | IsHC=yes | IsSSF=yes
+HarbingerHardcore | IsHC=yes
+HarbingerStandardSSF | IsSSF=yes
+HarbingerHardcoreSSF | IsHC=yes | IsSSF=yes
+AbyssHardcore | IsHC=yes
+AbyssStandardSSF | IsSSF=yes
+AbyssHardcoreSSF | IsHC=yes | IsSSF=yes
+BestiaryHardcore | IsHC=yes
+BestiaryStandardSSF | IsSSF=yes
+BestiaryHardcoreSSF | IsHC=yes | IsSSF=yes
+IncursionHardcore | IsHC=yes
+IncursionStandardSSF | IsSSF=yes
+IncursionHardcoreSSF | IsHC=yes | IsSSF=yes
+DelveHardcore | IsHC=yes
+DelveStandardSSF | IsSSF=yes
+DelveHardcoreSSF | IsHC=yes | IsSSF=yes
+BetrayalHardcore | IsHC=yes
+BetrayalStandardSSF | IsSSF=yes
+BetrayalHardcoreSSF | IsHC=yes | IsSSF=yes
+SynthesisHardcore | IsHC=yes
+SynthesisStandardSSF | IsSSF=yes
+SynthesisHardcoreSSF | IsHC=yes | IsSSF=yes
+LegionHardcore | IsHC=yes
+LegionStandardSSF | IsSSF=yes
+LegionHardcoreSSF | IsHC=yes | IsSSF=yes
+BlightHardcore | IsHC=yes
+BlightStandardSSF | IsSSF=yes
+BlightHardcoreSSF | IsHC=yes | IsSSF=yes
+MetamorphosisHardcore | IsHC=yes
+MetamorphosisStandardSSF | IsSSF=yes
+MetamorphosisHardcoreSSF | IsHC=yes | IsSSF=yes
+DeliriumHardcore | IsHC=yes
+DeliriumStandardSSF | IsSSF=yes
+DeliriumHardcoreSSF | IsHC=yes | IsSSF=yes
+HarvestHardcore | IsHC=yes
+HarvestStandardSSF | IsSSF=yes
+HarvestHardcoreSSF | IsHC=yes | IsSSF=yes
+HeistHardcore | IsHC=yes
+HeistStandardSSF | IsSSF=yes
+HeistHardcoreSSF | IsHC=yes | IsSSF=yes
+RitualHardcore | IsHC=yes
+RitualStandardSSF | IsSSF=yes
+RitualHardcoreSSF | IsHC=yes | IsSSF=yes
+UltimatumHardcore | IsHC=yes
+UltimatumStandardSSF | IsSSF=yes
+UltimatumHardcoreSSF | IsHC=yes | IsSSF=yes
+ExpeditionHardcore | IsHC=yes
+ExpeditionStandardSSF | IsSSF=yes
+ExpeditionHardcoreSSF | IsHC=yes | IsSSF=yes
+HellscapeHardcore | IsHC=yes
+HellscapeStandardSSF | IsSSF=yes
+HellscapeHardcoreSSF | IsHC=yes | IsSSF=yes
+ArchnemesisHardcore | IsHC=yes
+ArchnemesisStandardSSF | IsSSF=yes
+ArchnemesisHardcoreSSF | IsHC=yes | IsSSF=yes
+SentinelHardcore | IsHC=yes
+SentinelStandardSSF | IsSSF=yes
+SentinelHardcoreSSF | IsHC=yes | IsSSF=yes
+LakeHardcore | IsHC=yes
+LakeStandardSSF | IsSSF=yes
+LakeHardcoreSSF | IsHC=yes | IsSSF=yes
+SanctumHardcore | IsHC=yes
+SanctumStandardSSF | IsSSF=yes
+SanctumHardcoreSSF | IsHC=yes | IsSSF=yes
+Hardmode | IsRuthless=yes
+HardmodeSSF | IsSSF=yes | IsRuthless=yes
+HardmodeHardcore | IsHC=yes | IsRuthless=yes
+HardmodeHardcoreSSF | IsHC=yes | IsSSF=yes | IsRuthless=yes
+SanctumHardmodeStandard | IsRuthless=yes
+SanctumHardmodeHardcore | IsHC=yes | IsRuthless=yes
+SanctumHardmodeStandardSSF | IsSSF=yes | IsRuthless=yes
+SanctumHardmodeHardcoreSSF | IsHC=yes | IsSSF=yes | IsRuthless=yes
+CrucibleHardcore | IsHC=yes
+CrucibleStandardSSF | IsSSF=yes
+CrucibleHardcoreSSF | IsHC=yes | IsSSF=yes
+CrucibleHardmodeStandard | IsRuthless=yes
+CrucibleHardmodeHardcore | IsHC=yes | IsRuthless=yes
+CrucibleHardmodeStandardSSF | IsSSF=yes | IsRuthless=yes
+CrucibleHardmodeHardcoreSSF | IsHC=yes | IsSSF=yes | IsRuthless=yes
+DawnOfTheHuntHardcore | IsHC=yes
+DawnOfTheHuntStandardSSF | IsSSF=yes
+DawnOfTheHuntHardcoreSSF | IsHC=yes | IsSSF=yes
+RiseOfTheAbyssalHardcore | IsHC=yes
+RiseOfTheAbyssalStandardSSF | IsSSF=yes
+RiseOfTheAbyssalHardcoreSSF | IsHC=yes | IsSSF=yes
+IncursionTwoHardcore | IsHC=yes
+IncursionTwoStandardSSF | IsSSF=yes
+IncursionTwoHardcoreSSF | IsHC=yes | IsSSF=yes
+Expedition2Hardcore | IsHC=yes
+Expedition2StandardSSF | IsSSF=yes
+Expedition2HardcoreSSF | IsHC=yes | IsSSF=yes
+RitualGroupsHardcore | IsHC=yes
+RitualGroupsStandardSSF | IsSSF=yes
+RitualGroupsHardcoreSSF | IsHC=yes | IsSSF=yes
+ConquerorsHardcore | IsHC=yes
+ConquerorsStandardSSF | IsSSF=yes
+ConquerorsHardcoreSSF | IsHC=yes | IsSSF=yes

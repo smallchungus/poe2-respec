@@ -1,0 +1,2 @@
+FreeForAll | Ruleset=FreeForAllRules
+Royale | Ruleset=RoyaleRules

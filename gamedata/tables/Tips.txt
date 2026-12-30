@@ -1,0 +1,89 @@
+ProxyKey1 | Text=Remember to use flasks (1-2 on the keyboard). | TextXBox=Select Rebind Menu on the radial menu to assign skills and action to button slots. | ?3=1 | ?4=100 | ?8=58
+ProxyKey2 | Text=Boss Checkpoints and Waypoints will refill your flasks as well as replenishing your life, energy shield, and mana. | ?3=1 | ?4=100 | ?8=58
+ProxyKey3 | Text=Dying in an area will send you back to your most recent checkpoint, respawning all enemies. | ?3=1 | ?4=100 | ?8=58
+ProxyKey4 | Text=Flask Charges are recovered in combat by slaying Enemies. Magic, Rare and Unique enemies grant progressively more Charges. | ?3=1 | ?4=100 | ?8=58
+ProxyKey5 | Text=Instances reset after being empty for 8-15 minutes, destroying any connected Portals. | ?3=1 | ?4=100 | ?8=58
+ProxyKey6 | Text=The more modifiers an item has, the more Gold it will sell for. | ?3=1 | ?4=100 | ?8=58
+ProxyKey7 | Text=Players in the same party will join the same areas. | ?3=1 | ?4=100 | ?8=58
+ProxyKey8 | Text=Press Spacebar to Dodge Roll. | TextXBox=Press to Dodge Roll. | ?3=1 | ?4=100 | ?8=58
+ProxyKey9 | Text=You can assign your skills to a specific weapon set in the Skills Panel (G). | TextXBox=Open Skill Options to assign a skill to use a specific weapon set in the Skills tab of the Character menu. | ?3=1 | ?4=100 | ?8=58
+ProxyKey10 | Text=Hold Shift to attack from your current location. | TextXBox=Press and hold on a skill in the Skill Binds Menu to assign alternative targeting methods in Skill Options | ?3=1 | ?4=100 | ?8=58
+ProxyKey11 | Text=Waypoints can be used to travel quickly between some areas. | ?3=1 | ?4=100 | ?8=58
+ProxyKey12 | Text=Flasks on your belt refill when you kill Monsters, refilling more from more powerful Monsters. | ?3=1 | ?4=100 | ?8=58
+ProxyKey13 | Text=To use a scroll or orb, right click it then left click the target item. | TextXBox=To use a scroll or orb, press on it then on the target item. | ?3=1 | ?4=100 | ?8=58
+ProxyKey14 | Text=Hold Shift and click a stack of items to unstack them. | TextXBox=Press and hold on a stack of items to unstack them. | ?3=1 | ?4=100 | ?8=58
+ProxyKey15 | Text=Never tell anyone your password. | TextXBox=Never give away your account credentials to anyone or tell them your password. | ?3=1 | ?4=100 | ?8=58
+ProxyKey17 | Text=Skill Gems can be leveled up with the use of an Uncut Skill Gem. | TextXBox=Use an Uncut Skill Gem to craft or level-up Skill Gems | ?3=1 | ?4=100 | ?8=58
+ProxyKey18 | Text=Remember to return to a Well to refill your flasks and replenish your Life and Mana. | TextXBox=Remember to use a Well to refill your flasks and replenish your Charms, Life and Mana. | ?3=1 | ?4=100 | ?8=58
+ProxyKey19 | Text=Partying with other players makes enemies harder and gives more rewards. | TextXBox=Co-op and party play makes enemies tougher, but gives greater rewards. | ?3=1 | ?4=100 | ?8=58
+ProxyKey20 | Text=You can change your key bindings in the Options menu. | TextXBox=Press and hold and select Skill Binds to customise your Actions and Skills. | ?3=1 | ?4=100 | ?8=58
+ProxyKey21 | Text=You can move the overlay map around using the arrow keys. | TextXBox=Pressing on a new skillgem in your inventory will equip and bind the skill in a single action. | ?3=1 | ?4=100 | ?8=58
+ProxyKey22 | Text=Use the mouse wheel to zoom in and out. | TextXBox=Press and hold to assign Split Set Points for each weapon set when spending passive points. | ?3=1 | ?4=100 | ?8=58
+ProxyKey23 | Text=The Hooded One can help you by identifying your items. | ?3=1 | ?4=100 | ?8=58
+ProxyKey24 | Text=Monsters that deal cold damage can freeze you. | TextXBox=Monsters that deal cold damage can freeze you. | ?3=1 | ?4=100 | ?8=58
+ProxyKey25 | Text=Lightning damage can shock you, increasing damage taken. | TextXBox=Lightning damage can shock you, increasing damage taken. | ?3=1 | ?4=100 | ?8=58
+ProxyKey26 | Text=Fire damage can ignite targets, causing them to burn for extra damage. | TextXBox=Fire damage can ignite targets, causing them to burn for extra damage. | ?3=1 | ?4=100 | ?8=58
+ProxyKey27 | Text=Holding your highlight key (default: Alt) will show items on the ground, and pressing Z will toggle always displaying items. | TextXBox=Use the to target item drops within range. | ?3=1 | ?4=100 | ?8=58
+ProxyKey28 | Text=Activating a new Waypoint is a way of saving your exploration through Wraeclast. | ?3=1 | ?4=100 | ?8=58
+ProxyKey29 | Text=Track your current quests in the world map by pressing U. | TextXBox=Track your current quests in the Quests tab within the Character menu. | ?3=1 | ?4=100 | ?8=58
+ProxyKey30 | Text=Hold Alt while viewing items in your inventory to compare them with their equipped counterpart. | TextXBox=Use in the inventory to compare equipable items, or Press to pickup and hover the item over the equip slot. | ?3=1 | ?4=100 | ?8=58
+ProxyKey31 | Text=Hold Ctrl and click area transitions and waypoint icons to forcibly create new instances of areas. | TextXBox=Press and hold on area transitions or a selected waypoint icon to open the areas instance manager. | ?3=1 | ?4=100 | ?8=58
+ProxyKey33 | Text=Dodge Rolling can be done during almost any other action. | TextXBox=Evade attacks using the Dodge Roll action, it can interrupt most active actions. | ?3=1 | ?4=100 | ?8=58
+ProxyKey34 | Text=After being Stunned or Frozen, both you and enemies are more resistant to being Stunned or Frozen again. | ?3=1 | ?4=100 | ?8=58
+ProxyKey35 | Text=Some items can grant you specific skills when wielded. | ?3=1 | ?4=100 | ?8=58
+ProxyKey36 | Text=Repeatedly damaging enemies can cause them to be Stunned. | ?3=1 | ?4=100 | ?8=58
+ProxyKey37 | Text=Culling strike will instantly kill Normal, Magic, Rare and Unique enemies below 35%, 20%, 10% and 5% Maximum Life respectively. | TextXBox=Culling Strike will instantly kill Normal, Magic, Rare and Unique enemies below 35%, 20%, 10% and 5% Maximum Life respectively. | ?3=1 | ?4=100 | ?8=58
+ProxyKey38 | Text=Vendors will have new items when you gain a level, be sure to check them. | ?3=1 | ?4=100 | ?8=58
+ProxyKey39 | Text=Many Unique bosses can grant permanent buffs for defeating them. | ?3=1 | ?4=100 | ?8=58
+ProxyKey40 | Text=Larger enemies can push you around if you get in their way. | ?3=1 | ?4=100 | ?8=58
+ProxyKey41 | Text=Once you have set up an Item Filter, you can press Z to view all items. | TextXBox=Once you have set up an Item Filter. Toggle to display info of filtered items on the ground. | ?3=1 | ?4=100 | ?8=58
+ProxyKey42 | Text=Many melee attacks will gap-close to nearby enemies if you're not quite close enough. | ?3=1 | ?4=100 | ?8=58
+ProxyKey43 | Text=Energy Shield will begin recharging after 4 seconds without taking damage. | ?3=1 | ?4=100 | ?8=58
+ProxyKey45 | Text=Herald skills are a kind of Spirit reservation that grant various bonuses to Attack skills. | ?3=1 | ?4=100 | ?8=58
+ProxyKey46 | Text=Right-click a Skill Gem to open the Skill Gems panel. | TextXBox=Press to access the Character menu and use or to cycle between tabs. | ?3=1 | ?4=100 | ?8=58
+ProxyKey47 | Text=Uncut Skill Gems can be used to either upgrade existing socketed Skill Gems or create new ones. | TextXBox=Use Uncut Skill Gems to either upgrade existing socketed Skill Gems or create new ones. | ?3=1 | ?4=100 | ?8=58
+ProxyKey48 | Text=Attribute Requirements for your Support Gems are separate from those of your Skill Gems and Equipment. | ?3=1 | ?4=100 | ?8=58
+ProxyKey49 | Text=Items can be Disenchanted at some Vendors in Town, granting Currency Shards in return. | ?3=1 | ?4=100 | ?8=58
+ProxyKey51 | Text=You can customise key bindings via the Input tab in the options menu. | TextXBox=Press and hold to open a radial menu for direct access to the rebind menu and Character menu tabs. | ?3=1 | ?4=100 | ?8=58
+ProxyKey52 | Text=Gold is useful in shops and also to respec your character. | ?3=1 | ?4=100 | ?8=58
+ProxyKey53 | Text=Right-click an Uncut Skill Gem to craft it in a Skill Gems panel. | TextXBox=Press on an Uncut Gem in your inventory to craft it via the Skill Gem Crafting panel. | ?3=1 | ?4=100 | ?8=58
+ProxyKey54 | Text=Spend your skill points in the Passive Skill Tree to improve your character's chance of survival. | TextXBox=Press and hold to access the Passives and Skills tabs directly via the radial menu. | ?3=1 | ?4=100 | ?8=58
+ProxyKey55 | Text=You can allocate Spirit reserves via the Skills menu to activate Auras and spawn Minions. | TextXBox=You can allocate Spirit reserves via the Bind Screen to activate Auras and spawn Minions. | ?3=1 | ?4=100 | ?8=58
+ProxyKey56 | Text=Spirit reserves can be allocated per weapon set via the Advanced Info panel for an equipped skillgem. | TextXBox=Spirit reserves can be allocated per weapon set via the Bind Screen reservation panel. | ?3=1 | ?4=100 | ?8=58
+ProxyKey57 | TextXBox=You can set targeting modes via the rebind menu between Automatic, Melee and Ranged. | ?3=1 | ?4=100 | ?8=58
+ProxyKey58 | TextXBox=Automatic targeting mode switches between Melee and Ranged targeting depending on the skill being used. | ?3=1 | ?4=100 | ?8=58
+ProxyKey59 | TextXBox=Set your targeting mode to Melee or Ranged to forces all weapon sets and skills to target with this method. | ?3=1 | ?4=100 | ?8=58
+ProxyKey60 | TextXBox=Melee or Ranged preferences can be edited via the Options menu and also impacts Automatic targeting mode. | ?3=1 | ?4=100 | ?8=58
+ProxyKey61 | TextXBox=Press and hold the Map Button and use to pan the full map. | ?3=1 | ?4=100 | ?8=58
+ProxyKey62 | TextXBox=Use a Scroll of Wisdom to identify Magic, Rare and Unique items. | ?3=1 | ?4=100 | ?8=58
+ProxyKey63 | TextXBox=Use a Blacksmith's Whetstone to improve the base physical damage of a martial weapon. | ?3=1 | ?4=100 | ?8=58
+ProxyKey64 | TextXBox=Use an Armourer's Scrap to improve the base defensive quality of armour. | ?3=1 | ?4=100 | ?8=58
+ProxyKey65 | TextXBox=Use an Orb of Transmutation to upgrade a Normal item to a Magic item with 1 modifier. | ?3=1 | ?4=100 | ?8=58
+ProxyKey66 | TextXBox=Use an Orb of Augmentation to augment a Magic item with a new random modifier. | ?3=1 | ?4=100 | ?8=58
+ProxyKey67 | TextXBox=Use an Orb of Alchemy to upgrade a Normal item to a Rare item with 4 modifiers. | ?3=1 | ?4=100 | ?8=58
+ProxyKey68 | TextXBox=Use an Exalted Orb to augment a Rare item with a new random modifier. | ?3=1 | ?4=100 | ?8=58
+ProxyKey69 | TextXBox=Use a Regal Orb to upgrade a Magic item to a Rare item with 1 additional modifier. | ?3=1 | ?4=100 | ?8=58
+ProxyKey70 | TextXBox=Use a Chaos Orb on a Rare item to replace a random existing modifier with a new random modifer. | ?3=1 | ?4=100 | ?8=58
+ProxyKey71 | Text=Assign your purchased skill cosmetics from your Skills menu using Ctrl + Shift Left-click on an assign skill. | TextXBox=Assign your purchased skill cosmetics from your Skills tab of the Character menu. | ?3=1 | ?4=100 | ?8=58
+ProxyKey72 | TextXBox=Assign Stash Affinities to a tab via the Edit Tab Settings to force item by category to quick stash to the selected tab. | ?3=1 | ?4=100 | ?8=58
+ProxyKey73 | TextXBox=Create Folders in your stash via the Edit Tab Settings to help organise them or cursor over a tab and press to quickly reorder them. | ?3=1 | ?4=100 | ?8=58
+ProxyKey74 | Text=Talk to Ange in Kingsmarch or your hideout to trade items. | ?3=1 | ?4=100 | ?5=4 | ?6=4 | ?8=58
+ProxyKey75 | TextXBox=Skills can be bound to multiple slots in the Skill Binds Menu to allow multiple targeting setups | ?3=1 | ?4=100 | ?8=58
+ProxyKey76 | TextXBox=Assign Stash Affinities to a tab via the Edit Tab Settings to force item by category to quick stash to the selected tab. | ?3=1 | ?4=100 | ?8=58
+ProxyKey77 | Text=Hold Spacebar after Dodge Rolling to go into a Sprint! | ?3=1 | ?4=100 | ?8=58
+ProxyKey78 | Text=Only one copy of any given Skill Gem can be socketed at a time. | ?3=1 | ?4=100 | ?8=58
+ProxyKey79 | Text=Desecrated items can be Revealed at the Well of Souls in Act Two. | ?3=1 | ?4=100 | ?8=52
+ProxyKey80 | Text=Rogue Exiles defeated near an Abyss will be revived with powerful modifiers! | ?3=55 | ?4=100 | ?8=52
+ProxyKey81 | Text=Right click on the weapon set numerals to use the same weapon in both weapon sets. | TextXBox=Select your equipped weapon and hold to use the same weapon in both weapon sets. | ?3=1 | ?4=100 | ?8=58
+ProxyKey82 | Text=Elemental Resistances are vital to your survival. Don't neglect them! | ?3=1 | ?4=100 | ?8=58
+ProxyKey83 | Text=Each animal form provides passive benefits, detailed in their keywords. | ?3=1 | ?4=100 | ?8=58
+ProxyKey84 | Text=Characters wanting to mix Attacks and Spells will benefit greatly from Weapon Set Passive Skill Points. | ?3=10 | ?4=100 | ?8=58
+ProxyKey85 | Text=Shapeshifting into an animal form requires a Talisman, but can be done on any character class. | ?3=1 | ?4=100 | ?8=58
+ProxyKey86 | Text=Cutting a level 3 or higher Skill Gem will unlock the ability to shapeshift into a Wyvern using a Talisman. | ?3=1 | ?4=100 | ?8=58
+ProxyKey87 | TextXBox=Softlocked targets will maintain its target lock whilst continuous attack is maintained. | ?3=1 | ?4=100 | ?8=58
+ProxyKey88 | TextXBox=Press and hold at an area transition to open the Instance Manager for the destination. | ?3=1 | ?4=100 | ?8=58
+ProxyKey89 | TextXBox=Press and hold on a Waypoint node in the Teleport Menu to open a New Instance. | ?3=1 | ?4=100 | ?8=58
+ProxyKey90 | TextXBox=You can bypass Stash Affinities by using + when stashing items from your inventory. | ?3=1 | ?4=100 | ?8=58
+ProxyKey91 | TextXBox=Press and hold when interacting with your Stash to open the Stash Tab Settings. | ?3=1 | ?4=100 | ?8=58
+ProxyKey92 | TextXBox=Assign Stash Affinities to a Stash Tab to force specific item types of the selected affinity. | ?3=1 | ?4=100 | ?8=58
+ProxyKey93 | TextXBox=Stash Affinities can only be bound to a single Stash Tab, assigning it again removes it from the previous Tab. | ?3=1 | ?4=100 | ?8=58

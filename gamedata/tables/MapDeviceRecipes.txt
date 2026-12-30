@@ -1,0 +1,14 @@
+ReliquaryWorldDrop | RecipeItems=Twilight Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryBreach | RecipeItems=Xesht's Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryUltimatum | RecipeItems=The Trialmaster's Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryRitual | RecipeItems=Ritualistic Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryDelirium | RecipeItems=Tangmazu's Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryExpedition | RecipeItems=Olroth's Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryPinnacle | RecipeItems=The Arbiter's Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquarySanctumBase | RecipeItems=Zarokh's Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquarySanctumRelic2 | RecipeItems=Zarokh's Reliquary Key: Against the Darkness | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquarySanctumRelic3 | RecipeItems=Zarokh's Reliquary Key: Sandstorm Visage | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquarySanctumRelic4 | RecipeItems=Zarokh's Reliquary Key: Blessed Bonds | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquarySanctumRelic5 | RecipeItems=Zarokh's Reliquary Key: Sekhema's Resolve | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquarySanctumRelic6 | RecipeItems=Zarokh's Reliquary Key: Temporalis | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes
+ReliquaryAzmeriSpirits | RecipeItems=Azmeri Reliquary Key | WorldAreas=The Reliquary Vault (MapVoidReliquary) | AreaLevel=0 | ?7=yes | ?14=yes

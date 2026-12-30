@@ -1,0 +1,13 @@
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=407 | ?2=312 | ?3=78 | ?4=yes | ?5=2 | ?6=3 | GenericItemContainerSlotId=BodyArmour
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=101 | ?2=156 | ?3=78 | ?4=yes | ?5=2 | ?6=4 | ?7=2 | GenericItemContainerSlotId=Weapon
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=713 | ?2=156 | ?3=78 | ?4=yes | ?5=2 | ?6=4 | ?7=4 | GenericItemContainerSlotId=OffHand
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=407 | ?2=136 | ?3=78 | ?4=yes | ?5=2 | ?6=2 | ?7=6 | GenericItemContainerSlotId=Helmet
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=599 | ?2=292 | ?3=78 | ?4=yes | ?5=1 | ?6=1 | ?7=6 | ?8=2 | GenericItemContainerSlotId=Amulet
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=293 | ?2=389 | ?3=78 | ?4=yes | ?5=1 | ?6=1 | ?7=6 | ?8=3 | GenericItemContainerSlotId=Ring1
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=599 | ?2=389 | ?3=78 | ?4=yes | ?5=1 | ?6=1 | ?7=7 | ?8=3 | GenericItemContainerSlotId=Ring2
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=407 | ?2=564 | ?3=78 | ?4=yes | ?5=2 | ?6=1 | ?7=6 | ?8=4 | GenericItemContainerSlotId=Belt
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=215 | ?2=486 | ?3=78 | ?4=yes | ?5=2 | ?6=2 | ?7=8 | GenericItemContainerSlotId=Gloves
+Paperdoll | GenericItemContainerLayout=Paperdoll | ?1=599 | ?2=486 | ?3=78 | ?4=yes | ?5=2 | ?6=2 | ?7=8 | ?8=2 | GenericItemContainerSlotId=Boots
+Stash | GenericItemContainerLayout=Stash | ?1=16 | ?2=160 | ?3=78 | ?5=12 | ?6=12 | GenericItemContainerSlotId=Generic
+ConquerorsRewardChest | GenericItemContainerLayout=ConquerorsRewardChest | ?1=25 | ?2=23 | ?3=78 | ?5=12 | ?6=12 | GenericItemContainerSlotId=Generic
+ConquerorsChestAccessories | GenericItemContainerLayout=ConquerorsChestAccessories | ?1=25 | ?2=23 | ?3=78 | ?5=8 | ?6=5 | GenericItemContainerSlotId=Generic

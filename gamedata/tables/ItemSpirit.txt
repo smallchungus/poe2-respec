@@ -1,0 +1,16 @@
+Rattling Sceptre | BaseItemType=Rattling Sceptre | SpiritGranted=100
+Stoic Sceptre | BaseItemType=Stoic Sceptre | SpiritGranted=100
+Lupine Sceptre | BaseItemType=Lupine Sceptre | SpiritGranted=100
+Omen Sceptre | BaseItemType=Omen Sceptre | SpiritGranted=100
+Ochre Sceptre | BaseItemType=Ochre Sceptre | SpiritGranted=100
+Shrine Sceptre | BaseItemType=Shrine Sceptre | SpiritGranted=100
+Shrine Sceptre | BaseItemType=Shrine Sceptre | SpiritGranted=100
+Shrine Sceptre | BaseItemType=Shrine Sceptre | SpiritGranted=100
+Devouring Sceptre | BaseItemType=Devouring Sceptre | SpiritGranted=100
+Clasped Sceptre | BaseItemType=Clasped Sceptre | SpiritGranted=100
+Devotional Sceptre | BaseItemType=Devotional Sceptre | SpiritGranted=100
+Wrath Sceptre | BaseItemType=Wrath Sceptre | SpiritGranted=100
+Aromatic Sceptre | BaseItemType=Aromatic Sceptre | SpiritGranted=100
+Chronal Sceptre | BaseItemType=Chronal Sceptre | SpiritGranted=100
+Hallowed Sceptre | BaseItemType=Hallowed Sceptre | SpiritGranted=100
+Shrine Sceptre | BaseItemType=Shrine Sceptre | SpiritGranted=100

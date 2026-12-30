@@ -1,0 +1,38 @@
+jewellery_life_quality | Stat=jewellery_life_quality | Tags=life | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_caster_quality | Stat=jewellery_caster_quality | Tags=caster | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_attack_quality | Stat=jewellery_attack_quality | Tags=attack | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_defense_quality | Stat=jewellery_defense_quality | Tags=defences | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_mana_quality | Stat=jewellery_mana_quality | Tags=mana | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_fire_quality | Stat=jewellery_fire_quality | Tags=fire | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_attribute_quality | Stat=jewellery_attribute_quality | Tags=attribute | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_physical_quality | Stat=jewellery_physical_quality | Tags=physical | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_speed_quality | Stat=jewellery_speed_quality | Tags=speed | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_chaos_quality | Stat=jewellery_chaos_quality | Tags=chaos | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_cold_quality | Stat=jewellery_cold_quality | Tags=cold | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_lightning_quality | Stat=jewellery_lightning_quality | Tags=lightning | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+jewellery_minion_quality | Stat=jewellery_minion_quality | Tags=minion | ApplyToExplicit=yes | ApplyToImplicit=yes | Multiplier=35
+item_generation_cannot_roll_attack_affixes | Stat=item_generation_cannot_roll_attack_affixes | Tags=attack | ?3=1 | Multiplier=35
+item_generation_cannot_roll_caster_affixes | Stat=item_generation_cannot_roll_caster_affixes | Tags=caster | ?3=1 | Multiplier=35
+heist_enchantment_physical_mod_effect_+% | Stat=heist_enchantment_physical_mod_effect_+% | Tags=physical | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_fire_mod_effect_+% | Stat=heist_enchantment_fire_mod_effect_+% | Tags=fire | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_lightning_mod_effect_+% | Stat=heist_enchantment_lightning_mod_effect_+% | Tags=lightning | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_cold_mod_effect_+% | Stat=heist_enchantment_cold_mod_effect_+% | Tags=cold | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_chaos_mod_effect_+% | Stat=heist_enchantment_chaos_mod_effect_+% | Tags=chaos | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_casterdamage_mod_effect_+% | Stat=heist_enchantment_casterdamage_mod_effect_+% | Tags=caster_damage | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_mana_mod_effect_+% | Stat=heist_enchantment_mana_mod_effect_+% | Tags=mana | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_speed_mod_effect_+% | Stat=heist_enchantment_speed_mod_effect_+% | Tags=speed | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_critical_mod_effect_+% | Stat=heist_enchantment_critical_mod_effect_+% | Tags=critical | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_attribute_mod_effect_+% | Stat=heist_enchantment_attribute_mod_effect_+% | Tags=attribute | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_ailment_mod_effect_+% | Stat=heist_enchantment_ailment_mod_effect_+% | Tags=ailment | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_damage_mod_effect_+% | Stat=heist_enchantment_damage_mod_effect_+% | Tags=damage | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_life_mod_effect_+% | Stat=heist_enchantment_life_mod_effect_+% | Tags=life | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_defence_mod_effect_+% | Stat=heist_enchantment_defence_mod_effect_+% | Tags=defences | ApplyToExplicit=yes | Multiplier=35
+heist_enchantment_resistance_mod_effect_+% | Stat=heist_enchantment_resistance_mod_effect_+% | Tags=resistance | ApplyToExplicit=yes | Multiplier=35
+local_explicit_mod_effect_+% | Stat=local_explicit_mod_effect_+% | ApplyToExplicit=yes | Multiplier=35
+unveiled_mod_effect_+% | Stat=unveiled_mod_effect_+% | Tags=unveiled_mod | ApplyToExplicit=yes | Multiplier=35
+local_explicit_minion_mod_effect_+% | Stat=local_explicit_minion_mod_effect_+% | Tags=minion | ApplyToExplicit=yes | Multiplier=35
+local_explicit_elemental_damage_mod_effect_+% | Stat=local_explicit_elemental_damage_mod_effect_+% | Tags=elemental_damage | ApplyToExplicit=yes | Multiplier=35
+local_explicit_physical_and_chaos_damage_mod_effect_+% | Stat=local_explicit_physical_and_chaos_damage_mod_effect_+% | Tags=physical_damage + chaos_damage | ApplyToExplicit=yes | Multiplier=35
+local_implicit_stat_magnitude_+% | Stat=local_implicit_stat_magnitude_+% | ApplyToImplicit=yes | Multiplier=35
+local_non_unique_item_explicit_prefix_mod_magnitudes_+% | Stat=local_non_unique_item_explicit_prefix_mod_magnitudes_+% | ApplyToExplicit=yes | Multiplier=1
+local_non_unique_item_explicit_suffix_mod_magnitudes_+% | Stat=local_non_unique_item_explicit_suffix_mod_magnitudes_+% | ApplyToExplicit=yes | Multiplier=2

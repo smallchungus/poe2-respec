@@ -1,0 +1,7 @@
+Artillery Ballista (artillery_ballista) | ActiveSkill=Artillery Ballista (artillery_ballista) | BuffTemplate=PlayerTacticianRipwireAura
+Siege Ballista (siege_ballista) | ActiveSkill=Siege Ballista (siege_ballista) | BuffTemplate=PlayerTacticianArtilleryAura
+Mortar Cannon (mortar_cannon) | ActiveSkill=Mortar Cannon (mortar_cannon) | BuffTemplate=PlayerTacticianGrenadeAura
+Shockwave Totem (shockwave_totem) | ActiveSkill=Shockwave Totem (shockwave_totem) | BuffTemplate=PlayerTacticianShockwaveAura
+Ancestral Warrior Totem (ancestral_warrior_totem) | ActiveSkill=Ancestral Warrior Totem (ancestral_warrior_totem) | BuffTemplate=PlayerTacticianWarriorAura
+Dark Effigy (dark_effigy) | ActiveSkill=Dark Effigy (dark_effigy) | BuffTemplate=PlayerTacticianDarkAura
+Spell Totem (summon_meta_totem_spell) | ActiveSkill=Spell Totem (summon_meta_totem_spell) | BuffTemplate=PlayerTacticianSpellAura

@@ -1,0 +1,3 @@
+1 | Stat=map_enfeeble_curse_zones | MonsterVariety=Daemon (MapModEnfeebleDaemon) | ?3=8 | ?4=30 | ?5=60 | ?6=1 | ?8=1
+2 | Stat=map_temporal_chains_curse_zones | MonsterVariety=Daemon (MapModTemporalChainsDaemon) | ?3=8 | ?4=30 | ?5=60 | ?6=1 | ?8=1
+3 | Stat=map_elemental_weakness_curse_zones | MonsterVariety=Daemon (MapModElementalWeaknessDaemon) | ?3=8 | ?4=30 | ?5=60 | ?6=1 | ?8=1

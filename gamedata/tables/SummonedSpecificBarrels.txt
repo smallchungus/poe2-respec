@@ -1,0 +1,5 @@
+Barrel1 | ?2=349
+BarrelExplode | ?2=349
+BarrelTar | ?2=349
+ArchnemesisWealthUrn | ?5=barrels
+ArchnemesisWealthUrnEmpty | ?5=barrels

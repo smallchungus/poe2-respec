@@ -1,0 +1,14 @@
+ExplosiveShotTest | ?1=aux_front_01 | EffectPack=MTXSoulWeaponTrailFadeOut
+ToxicDomainArrow | ?1=aux_front_01 | EffectPack=ToxicDomainArrowAttachment
+ShatteringConcoctionProjectile | ?1=jntBnd_botle
+ExplosiveConcoctionProjectile | ?1=jntBnd_botle
+FulminatingConcoctionProjectile | ?1=jntBnd_botle
+BleedingConcoctionProjectile | ?1=jntBnd_botle
+PoisonousConcoctionProjectile | ?1=jntBnd_botle
+MirrorOfRefractionMod | EffectPack=MirrorOfRefractionProjectileEffect
+ToxicDomainArrowNightLotus | ?1=aux_front_01 | EffectPack=ToxicDomainArrowAttachmentNightLotus
+ToxicDomainArrowBlight | ?1=aux_front_01 | EffectPack=ToxicDomainArrowAttachmentBlight
+AncestrallyBoostedSpell | ?1=pfx_bone | EffectPack=AncestrallyBoostedSpellProjectileEPK
+VoltaicBarrierProjectileBoost | EffectPack=VoltaicBarrierProjectileBoost
+FlameTornadoNova | ?1=aux_front_01 | EffectPack=BlazingVortexFlameArrow
+MutewindTempestMod | ?1=aux_front_01 | EffectPack=MutewindTempestProj

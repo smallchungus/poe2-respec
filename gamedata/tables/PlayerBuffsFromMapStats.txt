@@ -1,0 +1,1 @@
+map_uber_map_player_damage_cycle | Stat=map_uber_map_player_damage_cycle | BuffTemplate=PlayerDebuffDealNoDamageFor3SecondEvery10Seconds

@@ -1,0 +1,4 @@
+GenericLimit1 | Limit=1
+GenericLimit2 | Limit=2
+AncientAugment | Limit=1 | Text=0 Ancient Augment | ?3=yes
+AldursLegacyLimit1 | Limit=1 | Text=0 Aldur's Legacy | ?3=yes

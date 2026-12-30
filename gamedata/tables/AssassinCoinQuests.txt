@@ -1,0 +1,89 @@
+The Devourer (MudBurrowerHeadBoss) | MonsterVariety=The Devourer (MudBurrowerHeadBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestTheDevourer
+Beira of the Rotten Pack (UrchinHagBoss) | MonsterVariety=Beira of the Rotten Pack (UrchinHagBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestBeira
+The Brambleghast (CarnivorousPlantEaterOldForest_) | MonsterVariety=The Brambleghast (CarnivorousPlantEaterOldForest_) | ?1=5921 | QuestFlag=AssassinCoinQuestBrambleGhast
+The Rust King (TheRustKingBoss) | MonsterVariety=The Rust King (TheRustKingBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestRustKing
+The Rotten Druid (FungusBehemoth) | MonsterVariety=The Rotten Druid (FungusBehemoth) | ?1=5921 | QuestFlag=AssassinCoinQuestRottenDruid
+Lachlann of Endless Lament (BitterGuyBoss) | MonsterVariety=Lachlann of Endless Lament (BitterGuyBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestLachlann
+Draven, the Eternal Praetor (HusbandMonster) | MonsterVariety=Draven, the Eternal Praetor (HusbandMonster) | ?1=5921 | QuestFlag=AssassinCoinQuestDraven
+Asinia, the Praetor's Consort (WifeMonster) | MonsterVariety=Asinia, the Praetor's Consort (WifeMonster) | ?1=5921 | QuestFlag=AssassinCoinQuestAsinia
+The Crowbell (CrowBellBoss_) | MonsterVariety=The Crowbell (CrowBellBoss_) | ?1=5921 | QuestFlag=AssassinCoinQuestCrowbell
+The Executioner (GuillotineExecutioner) | MonsterVariety=The Executioner (GuillotineExecutioner) | ?1=5921 | QuestFlag=AssassinCoinQuestExecutioner
+Candlemass, the Living Rite (ManorGargoyleBoss) | MonsterVariety=Candlemass, the Living Rite (ManorGargoyleBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestCandlemass
+Geonor, the Putrid Wolf (BaronBossCorruptedWolfForm) | MonsterVariety=Geonor, the Putrid Wolf (BaronBossCorruptedWolfForm) | ?1=5921 | QuestFlag=AssassinCoinQuestGeonor
+Rathbreaker (RathbreakerBoss) | MonsterVariety=Rathbreaker (RathbreakerBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestRathbreaker
+Balbala, the Traitor (Balbala) | MonsterVariety=Balbala, the Traitor (Balbala) | ?1=5921 | QuestFlag=AssassinCoinQuestBalbala
+Jamanra, the Risen King (PerennialKingHumanBoss) | MonsterVariety=Jamanra, the Risen King (PerennialKingHumanBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestJamanraRisen
+Kabala, Constrictor Queen (SerpentClanCasterBoss) | MonsterVariety=Kabala, Constrictor Queen (SerpentClanCasterBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestKabala
+Azarian, the Forsaken Son (ForsakenSon) | MonsterVariety=Azarian, the Forsaken Son (ForsakenSon) | ?1=5921 | QuestFlag=AssassinCoinQuestAzarian
+Ekbab, Ancient Steed (MastodonBoss) | MonsterVariety=Ekbab, Ancient Steed (MastodonBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestMastodonOrIktab
+Iktab, the Deathlord (BoneCultist_NecromancerBoss) | MonsterVariety=Iktab, the Deathlord (BoneCultist_NecromancerBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestMastodonOrIktab
+Zalmarath, the Colossus (TitanBoss) | MonsterVariety=Zalmarath, the Colossus (TitanBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestColossus
+Tor Gul, the Defiler (GiantSkeletonSnakeBoss_) | MonsterVariety=Tor Gul, the Defiler (GiantSkeletonSnakeBoss_) | ?1=5921 | QuestFlag=AssassinCoinQuestTorGul
+Rudja, the Dread Engineer (RudjaDreadEngineer) | MonsterVariety=Rudja, the Dread Engineer (RudjaDreadEngineer) | ?1=5921 | QuestFlag=AssassinCoinQuestRudja
+Jamanra, the Abomination (PerennialKing) | MonsterVariety=Jamanra, the Abomination (PerennialKing) | ?1=5921 | QuestFlag=AssassinCoinQuestJamanraAbomination
+Rootdredge (DredgeFiendShamanBoss) | MonsterVariety=Rootdredge (DredgeFiendShamanBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestRootdredge
+Mighty Silverfist (QuadrillaBoss) | MonsterVariety=Mighty Silverfist (QuadrillaBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestStonefist
+Xyclucian, the Chimera (ChimeraWetlandsBoss) | MonsterVariety=Xyclucian, the Chimera (ChimeraWetlandsBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestChimera
+Blackjaw, the Remnant (BlackJaw) | MonsterVariety=Blackjaw, the Remnant (BlackJaw) | ?1=5921 | QuestFlag=AssassinCoinQuestBlackjaw
+Zicoatl, Warden of the Core (VaalStatueBoss) | MonsterVariety=Zicoatl, Warden of the Core (VaalStatueBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestZicoatl
+Ignagduk, the Bog Witch (IgnagdukBogWitch) | MonsterVariety=Ignagduk, the Bog Witch (IgnagdukBogWitch) | ?1=5921 | QuestFlag=AssassinCoinQuestBogwitch
+Mektul, the Forgemaster (VaalForgemaster) | MonsterVariety=Mektul, the Forgemaster (VaalForgemaster) | ?1=5921 | QuestFlag=AssassinCoinQuestForgemaster
+The Queen of Filth (QueenofFilfthBoss_) | MonsterVariety=The Queen of Filth (QueenofFilfthBoss_) | ?1=5921 | QuestFlag=AssassinCoinQuestQueenOfFilth
+Ketzuli, High Priest of the Sun (VaalSunWorshipperBoss) | MonsterVariety=Ketzuli, High Priest of the Sun (VaalSunWorshipperBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestSunWorshipper
+Viper Napuatzi (ViperNapuatzi) | MonsterVariety=Viper Napuatzi (ViperNapuatzi) | ?1=5921 | QuestFlag=AssassinCoinQuestViper
+Doryani's Triumph (DoryaniMech) | MonsterVariety=Doryani's Triumph (DoryaniMech) | ?1=5921 | QuestFlag=AssassinCoinQuestDoryani
+The Blind Beast (ArenaBeastBoss) | MonsterVariety=The Blind Beast (ArenaBeastBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestBlindBeast
+Krutog, Lord of Kin (GoblinGiantBoss) | MonsterVariety=Krutog, Lord of Kin (GoblinGiantBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestKrutog
+Captain Hartlin (CaptainRothBoss) | MonsterVariety=Captain Hartlin (CaptainRothBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestCaptainHartlin
+Great White One (GreatWhiteOne) | MonsterVariety=Great White One (GreatWhiteOne) | ?1=5921 | QuestFlag=AssassinCoinQuestGreatWhiteOne
+Diamora, the Song of Death (SirenBoss) | MonsterVariety=Diamora, the Song of Death (SirenBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestSiren
+Yama The White (YamaBoss) | MonsterVariety=Yama The White (YamaBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestYama
+The Prisoner (PrisonerBoss) | MonsterVariety=The Prisoner (PrisonerBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestPrisoner
+Scourge of the Skies (MutantBird2NOUltimatum) | MonsterVariety=Scourge of the Skies (MutantBird2NOUltimatum) | ?1=5921 | QuestFlag=AssassinCoinQuestScourgeOfTheSkies
+Torvian, Hand of the Saviour (TwilightOrderGuardBoss) | MonsterVariety=Torvian, Hand of the Saviour (TwilightOrderGuardBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestTorvian
+Benedictus, First Herald of Utopia (TwilightOrderOverlord) | MonsterVariety=Benedictus, First Herald of Utopia (TwilightOrderOverlord) | ?1=5921 | QuestFlag=AssassinCoinQuestExacationBoss
+Tavakai, the Consumed (KaruiCaptainBoss_3) | MonsterVariety=Tavakai, the Consumed (KaruiCaptainBoss_3) | ?1=5921 | QuestFlag=AssassinCoinQuestTavakai
+Odyg, the Watch Sergeant (HarbourGuardBoss) | MonsterVariety=Odyg, the Watch Sergeant (HarbourGuardBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestOdyg
+Ursea, Matron of the Slumborn (MidwifeBoss) | MonsterVariety=Ursea, Matron of the Slumborn (MidwifeBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestMatron
+The Vermin Lord (RatKing) | MonsterVariety=The Vermin Lord (RatKing) | ?1=5921 | QuestFlag=AssassinCoinQuestRatKing
+DNT-UNUSED Ice Wendigo (IceWendigo) | MonsterVariety=DNT-UNUSED Ice Wendigo (IceWendigo) | ?1=5921 | QuestFlag=AssassinCoinQuestIceWendigo
+Armando, the Showman (DwarvenPipeBoss) | MonsterVariety=Armando, the Showman (DwarvenPipeBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestArmando
+The Profane Colossus (FountainStatueBoss) | MonsterVariety=The Profane Colossus (FountainStatueBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestFountainStatueBoss
+Thrax, Cyclops of Trarthus (CyclopsBoss_) | MonsterVariety=Thrax, Cyclops of Trarthus (CyclopsBoss_) | ?1=5921 | QuestFlag=AssassinCoinQuestCyclopsBoss
+Phanos, Last Disciple of Auria (FallenGodMiniboss_) | MonsterVariety=Phanos, Last Disciple of Auria (FallenGodMiniboss_) | ?1=5921 | QuestFlag=AssassinCoinQuestPhanos
+Caelus, Blighted Knight (ImperialGraveyardKnight) | MonsterVariety=Caelus, Blighted Knight (ImperialGraveyardKnight) | ?1=5921 | QuestFlag=AssassinCoinQuestCaelus
+Blighted Revulsion (PrimordialBlightBoss) | MonsterVariety=Blighted Revulsion (PrimordialBlightBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestHeartOfTheBlight
+Siro, the Tortured Beast (GemlingBoss) | MonsterVariety=Siro, the Tortured Beast (GemlingBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestGemlingBoss
+Paulius, Protector of the Nine (EssiePaulius_Paulius) | MonsterVariety=Paulius, Protector of the Nine (EssiePaulius_Paulius) | ?1=5921 | QuestFlag=AssassinCoinQuestPaulius
+Nero, Pontifex of Utopia (TwilightOrderHighPriestBoss) | MonsterVariety=Nero, Pontifex of Utopia (TwilightOrderHighPriestBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestNero
+Magnus, Gavel of the Saviour (TwilightOrderTenderizer) | MonsterVariety=Magnus, Gavel of the Saviour (TwilightOrderTenderizer) | ?1=5921 | QuestFlag=AssassinCoinQuestMagnus
+Asala, the Divine Sekhema (AsalaDreamBoss) | MonsterVariety=Asala, the Divine Sekhema (AsalaDreamBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestAsalaDream
+Doryani, the Prodigium (DreamDoryani) | MonsterVariety=Doryani, the Prodigium (DreamDoryani) | ?1=5921 | QuestFlag=AssassinCoinQuestDoryaniDream
+Tavakai, the Ngakuramakoi (TavakaiDreamBoss) | MonsterVariety=Tavakai, the Ngakuramakoi (TavakaiDreamBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestTavakaiDream
+Oriana, the Fractured (CountessDreamBoss) | MonsterVariety=Oriana, the Fractured (CountessDreamBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestCountressDream
+The Trialmaster (TheTrialmaster_) | MonsterVariety=The Trialmaster (TheTrialmaster_) | ?1=5921 | QuestFlag=AssassinCoinQuestTrialmaster
+Zarokh, the Temporal (SilentSpiresApparition) | MonsterVariety=Zarokh, the Temporal (SilentSpiresApparition) | ?1=5921 | QuestFlag=AssassinCoinQuestZarokh
+Phya, Sentinel of the Cradle (GeneticsScientistFemale) | MonsterVariety=Phya, Sentinel of the Cradle (GeneticsScientistFemale) | ?1=5921 | QuestFlag=AssassinCoinQuestMatriarch
+Phyx, Sentinel of the Spark (GeneticsScientistMale__) | MonsterVariety=Phyx, Sentinel of the Spark (GeneticsScientistMale__) | ?1=5921 | QuestFlag=AssassinCoinQuestPatriarch
+The Arbiter of Ash (DemonClawBoss) | MonsterVariety=The Arbiter of Ash (DemonClawBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestArbiterOfAsh
+The Arbiter of Divinity (ArbiterofDivinity_) | MonsterVariety=The Arbiter of Divinity (ArbiterofDivinity_) | ?1=5921 | QuestFlag=AssassinCoinQuestArbiterOfDivinity
+The Aberration (CyclopsSpiderBoss) | MonsterVariety=The Aberration (CyclopsSpiderBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestAbberation
+Uhtred, the Stardrinker (UhtredBoss) | MonsterVariety=Uhtred, the Stardrinker (UhtredBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestUhtred
+Medved, the Fallen Seer (MedvedBoss) | MonsterVariety=Medved, the Fallen Seer (MedvedBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestMedved
+Vorana, Last to Fall (Vorana) | MonsterVariety=Vorana, Last to Fall (Vorana) | ?1=5921 | QuestFlag=AssassinCoinQuestVorana
+The Bodach (RitualWendigoBoss) | MonsterVariety=The Bodach (RitualWendigoBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestBodach
+The King in the Mists (VoodooKingBoss2) | MonsterVariety=The King in the Mists (VoodooKingBoss2) | ?1=5921 | QuestFlag=AssassinCoinQuestKingInTheMists
+The King in the Mists (VoodooKingBoss3) | MonsterVariety=The King in the Mists (VoodooKingBoss3) | ?1=5921 | QuestFlag=AssassinCoinQuestKingInTheMistsCopy
+It That Was Tul (FallenKnight) | MonsterVariety=It That Was Tul (FallenKnight) | ?1=5921 | QuestFlag=AssassinCoinQuestTul
+It That Was Esh (HandMage) | MonsterVariety=It That Was Esh (HandMage) | ?1=5921 | QuestFlag=AssassinCoinQuestEsh
+Xesht, We That Are One (ItThatReturned) | MonsterVariety=Xesht, We That Are One (ItThatReturned) | ?1=5921 | QuestFlag=AssassinCoinQuestXesht
+The Raven Trickster (TangmazuBoss) | MonsterVariety=The Raven Trickster (TangmazuBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestTangmazu
+Tasgul, Swallower of Light (ConsumeBoss) | MonsterVariety=Tasgul, Swallower of Light (ConsumeBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestTazgul
+Vandroth, Blackblooded Enslaver (DoomBoss) | MonsterVariety=Vandroth, Blackblooded Enslaver (DoomBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestVandroth
+Vessel of Kulemak (KulemakBoss) | MonsterVariety=Vessel of Kulemak (KulemakBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestKulemak
+Xipocado, Royal Architect (TheArchitect) | MonsterVariety=Xipocado, Royal Architect (TheArchitect) | ?1=5921 | QuestFlag=AssassinCoinQuestArchitect
+Atziri, the Fell Serpent (AtziriBossPhaseTwo______) | MonsterVariety=Atziri, the Fell Serpent (AtziriBossPhaseTwo______) | ?1=5921 | QuestFlag=AssassinCoinQuestAtziri
+Eldra, Warlord of Rathmire (CountessDreamBossConquerors) | MonsterVariety=Eldra, Warlord of Rathmire (CountessDreamBossConquerors) | ?1=5921 | QuestFlag=AssassinCoinQuestCountessConquerors
+Laukoto, Warlord of Morukoa (TavakaiDreamBossConquerors) | MonsterVariety=Laukoto, Warlord of Morukoa (TavakaiDreamBossConquerors) | ?1=5921 | QuestFlag=AssassinCoinQuestTavakaiConquerors
+Rithva, Warlord of Lazarin (AsalaDreamBossConquerors) | MonsterVariety=Rithva, Warlord of Lazarin (AsalaDreamBossConquerors) | ?1=5921 | QuestFlag=AssassinCoinQuestAsalaConquerors
+Lady Elswyth (VampireQueenBoss) | MonsterVariety=Lady Elswyth (VampireQueenBoss) | ?1=5921 | QuestFlag=AssassinCoinQuestSevira

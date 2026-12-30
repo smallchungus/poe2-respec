@@ -1,0 +1,29 @@
+OneHandMelee | ItemClasses=Daggers (Dagger) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + One Hand Swords (One Hand Sword) + Claws (Claw) + Sceptres (Sceptre) | ?2=1HandedMelee | Text=One Hand Melee
+TwoHandMelee | ItemClasses=Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Two Hand Swords (Two Hand Sword) + Staves (Staff) + Quarterstaves (Warstaff) + Spears (Spear) + Flails (Flail) + Fishing Rods (FishingRod) + Talismans (Talisman) | ?2=2HandedMelee | Text=Two Hand Melee
+OneHandRanged | ItemClasses=Wands (Wand) | ?2=1HandedRange | Text=One Hand Ranged
+TwoHandRanged | ItemClasses=Bows (Bow) + Crossbows (Crossbow) | ?2=2HandedRange | Text=Two Hand Ranged
+Shield | ItemClasses=Tower Shields (TowerShield) + Foci (Focus) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) | ?2=Shield | Text=DNT-UNUSED Shield-likes
+Helmet | ItemClasses=Helmets (Helmet) | ?2=Helmet | Text=Helmet
+BodyArmour | ItemClasses=Body Armours (Body Armour) | ?2=Armour | Text=Body Armour
+Gloves | ItemClasses=Gloves | ?2=Gloves | Text=Gloves
+Boots | ItemClasses=Boots | ?2=Boots | Text=Boots
+Ring | ItemClasses=Rings (Ring) | ?2=Ring | Text=Ring
+Amulet | ItemClasses=Amulets (Amulet) | ?2=Amulet | Text=Amulet
+Belt | ItemClasses=Belts (Belt) | ?2=Belt | Text=Belt
+Flask | ItemClasses=Life Flasks (LifeFlask) + Mana Flasks (ManaFlask) + Charms (UtilityFlask) | ?2=Flask | Text=Flask
+Quiver | ItemClasses=Quivers (Quiver) | ?2=Quiver | Text=Quiver
+Map | ItemClasses=Waystones (Map) | Text=Map
+MapFragment | ItemClasses=Map Fragments (MapFragment) | Text=Map Fragment
+Jewel | ItemClasses=Jewels (Jewel) + Abyss Jewels (AbyssJewel) | Text=Jewel
+Breachstone | ItemClasses=Breachstones (Breachstone) | Text=Breachstone
+Weapon | ItemClasses=Daggers (Dagger) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + One Hand Swords (One Hand Sword) + Claws (Claw) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Two Hand Swords (Two Hand Sword) + Quarterstaves (Warstaff) + Spears (Spear) + Flails (Flail) + Fishing Rods (FishingRod) + Talismans (Talisman) + Bows (Bow) + Crossbows (Crossbow) + Staves (Staff) + Wands (Wand) + Sceptres (Sceptre)
+MartialWeapon | ItemClasses=Daggers (Dagger) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + One Hand Swords (One Hand Sword) + Claws (Claw) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Two Hand Swords (Two Hand Sword) + Quarterstaves (Warstaff) + Spears (Spear) + Flails (Flail) + Fishing Rods (FishingRod) + Talismans (Talisman) + Bows (Bow) + Crossbows (Crossbow) | Text=Martial Weapon
+CasterWeapon | ItemClasses=Staves (Staff) + Wands (Wand) | Text=Caster Weapon
+Staff | ItemClasses=Staves (Staff) | Text=Staff
+Wand | ItemClasses=Wands (Wand) | Text=Wand
+Sceptre | ItemClasses=Sceptres (Sceptre) | Text=Sceptre
+Focus | ItemClasses=Foci (Focus) | Text=Focus
+Buckler | ItemClasses=Bucklers (Buckler) | Text=Buckler
+ActiveSkillGem | ItemClasses=Skill Gems (Active Skill Gem) | Text=DNT-UNUSED Active Skill Gem
+UncutSkillGem | ItemClasses=Uncut Skill Gems (UncutSkillGemStackable) | Text=DNT-UNUSED Uncut Skill Gem
+UncutReservationGem | ItemClasses=Uncut Spirit Gems (UncutReservationGemStackable) | Text=DNT-UNUSED Uncut Reservation Gem

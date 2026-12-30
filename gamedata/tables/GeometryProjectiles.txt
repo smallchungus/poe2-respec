@@ -1,0 +1,195 @@
+BetrayalBlackguardShard | Projectile=BetrayalBlackguardShard | ?2=yes | ?3=9 | ?4=yes | ?5=4 | ?6=7 | ?7=yes | ?8=1000 | ?9=5 | ?10=10 | ?11=yes | ?23=start | ?24=loop
+1 | Projectile=BetrayalCameriaIceShard | ?2=yes | ?3=19 | ?5=2 | ?6=4 | ?7=yes | ?9=20 | ?10=60 | ?11=yes | ?23=start | ?24=loop
+2 | Projectile=BetrayalRikerJumpArrow | ?2=yes | ?3=6 | ?5=2 | ?6=4 | ?7=yes | ?9=15 | ?10=45 | ?11=yes | ?23=start | ?24=loop
+3 | Projectile=BetrayalRikerSmokeMortar | ?2=yes | ?3=4 | ?5=2 | ?6=4 | ?7=yes | ?9=20 | ?10=60 | ?11=yes | ?23=start | ?24=loop
+4 | Projectile=BetrayalCatarinaUnearth | ?2=yes | ?3=3 | ?4=yes | ?5=2 | ?6=7 | ?7=yes | ?9=20 | ?10=60 | ?11=yes | ?23=start | ?24=loop
+5 | Projectile=SynthesisGuardianProjectile1 | ?2=yes | ?3=2 | ?4=yes | ?5=2 | ?6=7 | ?7=yes | ?9=20 | ?10=60 | ?11=yes | ?23=start | ?24=loop
+6 | Projectile=SynthesisGuardianProjectile2 | ?3=4 | ?5=4 | ?6=2 | ?23=start | ?24=loop
+7 | Projectile=SynthesisGuardianProjectile2 | ?5=4 | ?6=2 | ?23=start | ?24=loop
+8 | Projectile=SynthesisGuardianProjectile2 | ?3=3 | ?5=4 | ?6=2 | ?23=start | ?24=loop
+9 | Projectile=SynthesisGolemVTurretProjectile | ?5=4 | ?6=6 | ?23=start | ?24=loop
+10 | Projectile=LegionTemplarDeceleratingShieldShard | ?3=14 | ?5=4 | ?6=7 | ?8=2600 | ?23=start | ?24=loop
+11 | Projectile=LegionTemplarDeceleratingShieldEpicShard | ?5=4 | ?6=7 | ?13=220 | ?23=start | ?24=loop
+14 | Projectile=LegionVaalViperSnakeProjectile | ?2=yes | ?3=6 | ?4=yes | ?5=2 | ?6=7 | ?7=yes | ?9=30 | ?10=60 | ?11=yes | ?23=start | ?24=loop
+15 | Projectile=LegionKaruiHyrriSplittingSmall | ?3=1 | ?4=yes | ?5=4 | ?6=2 | ?7=yes | ?12=90 | ?23=start | ?24=loop
+16 | Projectile=LegionKaruiHyrriSplittingSmall2 | ?3=1 | ?4=yes | ?5=4 | ?6=2 | ?7=yes | ?23=start | ?24=loop
+17 | Projectile=LegionKaruiHyrriSplittingSmall3 | ?3=1 | ?4=yes | ?5=4 | ?6=2 | ?7=yes | ?23=start | ?24=loop
+18 | Projectile=LegionHyrriRocketJumpProjectile | ?2=yes | ?5=3 | ?6=7 | ?7=yes | ?9=5 | ?10=30 | ?11=yes | ?23=start | ?24=loop
+19 | Projectile=FemaleDemonRangedGeometryProjectile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+20 | Projectile=FemaleDemonRangedGeometryProjectile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+21 | Projectile=FemaleDemonRangedGeometryProjectile | ?5=3 | ?6=4 | ?12=20 | ?23=start | ?24=loop
+22 | Projectile=FemaleDemonRangedGeometryProjectile | ?5=3 | ?6=4 | ?12=-20 | ?23=start | ?24=loop
+23 | Projectile=LegionVaalViperMassProjectile2 | ?3=7 | ?4=yes | ?5=2 | ?6=7 | ?8=200 | ?23=start | ?24=loop
+24 | Projectile=LegionMarakethGeneralTornadoProjectiles | ?3=5 | ?4=yes | ?5=3 | ?6=7 | ?7=yes | ?23=start | ?24=loop
+25 | Projectile=FrostSentinelIceSpear | ?2=yes | ?3=9 | ?5=2 | ?6=4 | ?7=yes | ?9=20 | ?10=60 | ?11=yes | ?13=45 | ?23=start | ?24=loop
+26 | Projectile=BlightNecroballMini | ?3=10 | ?4=yes | ?5=4 | ?6=7 | ?23=start | ?24=loop
+27 | Projectile=AtlasExileBlackguardShard | ?2=yes | ?3=16 | ?4=yes | ?5=4 | ?6=7 | ?7=yes | ?8=1000 | ?9=5 | ?10=20 | ?11=yes | ?23=start | ?24=loop
+28 | Projectile=FireballHoly | ?3=5 | ?5=2 | ?6=6 | ?8=500 | ?13=15 | ?23=start | ?24=loop
+29 | Projectile=AtlasExileAdjudicatorRocks | ?5=2 | ?6=7 | ?13=15 | ?23=start | ?24=loop
+30 | Projectile=AtlasEyrieArcherShatterProjectile | ?3=10 | ?5=4 | ?6=2 | ?12=180 | ?13=220 | ?23=start | ?24=loop
+31 | Projectile=AtlasEyrieKiwethMortarShards | ?3=7 | ?4=yes | ?5=4 | ?6=7 | ?23=start | ?24=loop
+32 | Projectile=AtlasExileAdjudicatorRocks2 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+33 | Projectile=AtlasExileAdjudicatorRocks3 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+34 | Projectile=AtlasExileAdjudicatorRocks4 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+35 | Projectile=AtlasExileAdjudicatorRocks5 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+36 | Projectile=AtlasExileAdjudicatorRocks6 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+37 | Projectile=AtlasExileAdjudicatorRocks7 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+38 | Projectile=AtlasExileAdjudicatorRocks8 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+39 | Projectile=AtlasExileAdjudicatorRocks9 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+40 | Projectile=AtlasExileAdjudicatorRocks10 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+41 | Projectile=AtlasExileAdjudicatorRocks11 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+42 | Projectile=AtlasExileAdjudicatorRocks12 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+43 | Projectile=AtlasExileAdjudicatorRocks13 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+44 | Projectile=AtlasExileAdjudicatorRocks14 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+45 | Projectile=AtlasExileAdjudicatorRocks15 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+46 | Projectile=AtlasExileAdjudicatorRocks16 | ?5=2 | ?6=7 | ?13=25 | ?23=start | ?24=loop
+47 | Projectile=TornadoShotSecondaryArrow | ?2=yes | ?3=40 | ?5=4 | ?6=7 | ?8=8000 | ?9=10 | ?10=40 | ?11=yes | ?23=start | ?24=loop
+48 | Projectile=AtlasBasiliskFlyingWyvern | ?2=yes | ?5=4 | ?6=6 | ?7=yes | ?9=95 | ?10=100 | ?11=yes | ?23=start | ?24=loop
+49 | Projectile=AfflictionDemonColdIceSpike | ?5=4 | ?6=9 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+50 | Projectile=AfflictionMinionDeathSpike | ?2=yes | ?3=19 | ?4=yes | ?5=3 | ?6=7 | ?7=yes | ?8=100 | ?9=10 | ?10=30 | ?11=yes | ?17=yes | ?23=start | ?24=loop
+51 | Projectile=AfflictionMinionVomitChunk | ?2=yes | ?3=4 | ?5=3 | ?6=7 | ?7=yes | ?8=500 | ?9=20 | ?10=60 | ?11=yes | ?13=20 | ?23=start | ?24=loop
+52 | Projectile=HarvestOshabiNotFrozenOrbShard | ?3=15 | ?4=yes | ?5=2 | ?6=7 | ?23=start | ?24=loop
+53 | Projectile=HeistTemplarRangedSnipe | ?5=3 | ?6=6 | ?7=yes | GeometryChannel=GPHeistTemplarRangedSnipe | ?23=start | ?24=loop
+54 | Projectile=HeistThugRangedExplosiveArrow | ?5=3 | ?6=4 | GeometryChannel=HeistThugRangedExplosiveArrow | ?23=start | ?24=loop
+55 | Projectile=HeistThugFlamingShieldShards | ?3=7 | ?4=yes | ?5=4 | ?6=7 | ?9=19 | ?10=20 | ?23=start | ?24=loop
+56 | Projectile=HeistRobotAutomatonDoomProjectile | ?2=yes | ?5=2 | ?6=4 | ?7=yes | ?9=10 | ?14=yes | ?23=start | ?24=loop
+57 | Projectile=IceSaplingIcePrisonSpike | ?2=yes | ?5=4 | ?6=5 | ?9=25 | ?14=yes | ?15=1200 | ?23=start | ?24=loop
+58 | Projectile=Tree | ?2=yes | ?5=5 | ?6=4 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+59 | Projectile=IceSaplingIcePrisonSpikeOrb | ?5=4 | ?6=2 | ?7=yes | ?12=90 | ?13=5 | ?14=yes | ?15=2000 | ?23=start | ?24=loop
+60 | Projectile=RigwaldWolfBarrageStandalone | ?5=3 | ?6=7 | ?7=yes | ?13=45 | ?23=start | ?24=loop
+61 | Projectile=MavenCannonColdProjectile | ?5=3 | ?6=4 | ?7=yes | ?23=start | ?24=loop
+62 | Projectile=MavenSuperFireProjectile | ?5=3 | ?6=6 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+63 | Projectile=MavenBrainSmallProjectileBarrage | ?5=3 | ?6=7 | ?9=120 | ?10=160 | ?11=yes | ?13=90 | ?19=yes | ?23=start | ?24=loop
+64 | Projectile=TrialmasterThrownWeapon | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=40 | ?19=yes | ?23=start | ?24=loop
+65 | Projectile=ExpeditionBoneCultistOrbProjectile | ?2=yes | ?3=2 | ?5=2 | ?6=4 | ?7=yes | ?9=40 | ?10=80 | ?11=yes | ?23=start | ?24=loop
+66 | Projectile=ExpeditionApparitionBossOrbProjectile | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=10 | ?14=yes | ?23=start | ?24=loop
+67 | Projectile=ExpeditionOlrothThrownSwordBack | ?5=4 | ?6=2 | ?7=yes | ?23=start | ?24=loop
+68 | Projectile=MedvedBossThrownWeapon | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=40 | ?19=yes | ?23=start | ?24=loop
+69 | Projectile=MedvedBossThrownWeapon | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=40 | ?19=yes | ?23=start | ?24=loop
+70 | Projectile=MedvedBossThrownWeapon | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=40 | ?19=yes | ?23=start | ?24=loop
+71 | Projectile=MedvedBossThrownBoulder | ?5=3 | ?6=6 | ?23=start | ?24=loop
+72 | Projectile=ExpeditionRatBossSpray | ?3=6 | ?5=3 | ?6=4 | ?8=1000 | ?13=35 | ?23=start | ?24=loop
+73 | Projectile=ExpeditionVoranaVolatile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+74 | Projectile=ExpeditionVaalWraithSummonBall | ?2=yes | ?5=2 | ?6=2 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+76 | Projectile=HeraldOfAgonyMinionSpineDemonic | ?2=yes | ?5=3 | ?6=4 | ?8=333 | ?9=15 | ?10=100 | ?11=yes | ?12=-80 | ?13=33 | ?23=start | ?24=loop
+78 | Projectile=BlackStarFodder1Sun | ?5=2 | ?6=6 | ?14=yes | ?23=start | ?24=loop
+79 | ?2=yes | ?5=3 | ?6=4 | ?9=10 | ?20=191 | ?23=start | ?24=loop
+80 | Projectile=OtherworldlyThrallProjectile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+81 | Projectile=OtherworldlyThrallProjectile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+82 | Projectile=OtherworldlyThrallProjectile | ?5=3 | ?6=4 | ?12=20 | ?23=start | ?24=loop
+83 | Projectile=OtherworldlyThrallProjectile | ?5=3 | ?6=4 | ?12=-20 | ?23=start | ?24=loop
+84 | ?2=yes | ?5=3 | ?6=4 | ?9=10 | ?20=193 | ?23=start | ?24=loop
+85 | Projectile=IceSaplingIcePrisonSpikeOrb | ?5=12 | ?6=4 | ?7=yes | ?13=10 | ?14=yes | ?15=1300 | ?23=start | ?24=loop
+86 | Projectile=IceSaplingIcePrisonSpikeOrb | ?5=12 | ?6=4 | ?7=yes | ?13=10 | ?14=yes | ?15=1300 | ?23=start | ?24=loop
+87 | Projectile=IceSaplingIcePrisonSpike | ?2=yes | ?5=4 | ?6=6 | ?9=20 | ?10=60 | ?14=yes | ?15=1200 | ?23=start | ?24=loop
+88 | Projectile=SanctumGuardVoranaVolatile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+89 | Projectile=SanctumSentinelBloodProjectile | ?5=4 | ?6=2 | ?23=start | ?24=loop
+94 | Projectile=SanctumSentinelBloodProjectile | ?5=4 | ?6=2 | ?23=start | ?24=loop
+1000 | Projectile=QuillCrabSpike | ?3=4 | ?5=2 | ?6=4 | ?8=500 | ?9=25 | ?10=50 | ?13=30 | ?23=start | ?24=loop
+1001 | Projectile=CourtesanBloodSpear | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=33 | ?10=33 | ?23=start | ?24=loop
+1002 | Projectile=CourtesanBloodSpear | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=46 | ?10=46 | ?23=start | ?24=loop
+1003 | Projectile=CourtesanBloodSpear | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=70 | ?10=70 | ?23=start | ?24=loop
+1004 | Projectile=SpikerSpike | ?2=yes | ?3=24 | ?4=yes | ?5=3 | ?6=7 | ?7=yes | ?9=10 | ?10=50 | ?11=yes | ?17=yes | ?23=start | ?24=loop
+1005 | Projectile=SpikerSpikeChrome | ?2=yes | ?3=24 | ?4=yes | ?5=3 | ?6=7 | ?7=yes | ?9=10 | ?10=50 | ?11=yes | ?17=yes | ?23=start | ?24=loop
+1006 | Projectile=MundaneMagiMortar | ?2=yes | ?5=4 | ?6=7 | ?9=10 | ?10=25 | ?11=yes | ?23=start | ?24=loop
+1007 | ?2=yes | ?3=10 | ?5=5 | ?6=6 | ?7=yes | ?9=7 | ?10=25 | ?11=yes | ?17=yes | ?20=226 | ?23=start | ?24=loop
+1008 | Projectile=CaveDwellerSuperProjectile | ?5=3 | ?6=4 | ?14=yes | ?15=1000 | ?23=start | ?24=loop
+1009 | Projectile=MastodonNecroBossBall | ?3=8 | ?4=yes | ?5=12 | ?6=7 | ?23=start | ?24=loop
+1010 | Projectile=KinahraShuriken | ?5=3 | ?6=4 | ?9=20 | ?10=50 | ?23=start | ?24=loop
+1011 | Projectile=QuadrillaRock | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=10 | ?10=40 | ?23=start | ?24=loop
+1012 | Projectile=VaalSkitterbotGrenade | ?5=10 | ?6=3 | ?9=5 | ?23=start | ?24=loop
+1013 | Projectile=IgnagdukFireSpray | ?5=10 | ?6=3 | ?7=yes | ?9=49 | ?10=50 | ?23=start | ?24=loop
+1014 | ?5=3 | ?6=4 | ?9=15 | ?10=25 | ?11=yes | ?13=60 | ?20=247 | ?23=start | ?24=loop
+1015 | ?2=yes | ?5=3 | ?6=4 | ?9=10 | ?20=255 | ?23=start | ?24=loop
+1016 | ?2=yes | ?5=3 | ?6=4 | ?9=10 | ?20=256 | ?23=start | ?24=loop
+1017 | Projectile=QueenOfFilthCorpseBall | ?2=yes | ?5=5 | ?6=4 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+1018 | ?2=yes | ?5=2 | ?6=3 | ?9=5 | ?20=260 | ?23=start | ?24=loop
+1019 | Projectile=ShipwreckBossBackSword | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?14=yes | ?17=yes | ?23=start | ?24=loop
+1020 | Projectile=PaleWalkerWave | ?5=2 | ?6=4 | ?7=yes | ?9=10 | ?14=yes | ?23=start | ?24=loop
+1021 | Projectile=KaruiSpiritMinionProjectile | ?5=12 | ?6=4 | ?7=yes | ?14=yes | ?15=750 | ?23=start | ?24=loop
+1022 | Projectile=IceHermitSpiderProj | ?2=yes | ?5=10 | ?6=3 | ?7=yes | ?21=20 | ?23=start | ?24=loop
+1023 | Projectile=TwilightKaruiVolcanicPopcorn | ?5=3 | ?6=4 | ?9=10 | ?10=50 | ?14=yes | ?15=750 | ?16=yes | ?23=start | ?24=loop
+1024 | Projectile=RootedSporeProjectile | ?2=yes | ?5=3 | ?6=5 | ?7=yes | ?14=yes | ?15=1000 | ?16=yes | ?22=800 | ?23=start | ?24=idle
+1025 | Projectile=CactusSpikeShotsOnDeath | ?2=yes | ?3=2 | ?4=yes | ?5=3 | ?6=7 | ?8=250 | ?9=30 | ?10=45 | ?11=yes | ?23=start | ?24=loop
+1026 | Projectile=CaptainHartlinWave | ?5=2 | ?6=4 | ?7=yes | ?9=70 | ?10=80 | ?11=yes | ?14=yes | ?23=start | ?24=loop
+1028 | Projectile=TwilightOrderOverseerRock | ?5=2 | ?6=6 | ?14=yes | ?23=start | ?24=loop
+1029 | Projectile=TwilightOrderOverseerLightning | ?5=2 | ?6=6 | ?14=yes | ?23=start | ?24=loop
+1030 | Projectile=EssieBasicProj | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?14=yes | ?15=1000 | ?16=yes | ?21=10 | ?22=700 | ?23=start | ?24=loop
+1031 | Projectile=HellscapeFleshEliteBloodSpike | ?2=yes | ?5=3 | ?6=4 | ?9=10 | ?14=yes | ?16=yes | ?21=25 | ?23=start | ?24=loop
+1032 | Projectile=BalbalaHoverKnife | ?5=3 | ?6=5 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1033 | Projectile=CourtGuardFireball | ?5=3 | ?6=4 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1034 | Projectile=PerennialKingObsidianSpear | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?21=-10 | ?23=start | ?24=loop
+1035 | Projectile=PerennialKingObsidianSpearMulti | ?2=yes | ?5=3 | ?6=4 | ?7=yes | ?9=30 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1036 | Projectile=RustKingShards | ?5=3 | ?6=6 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+1037 | Projectile=WingedCreatureBallLightning | ?5=3 | ?6=4 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+1038 | Projectile=TitanBossRocks | ?5=10 | ?6=3 | ?9=45 | ?10=100 | ?11=yes | ?13=60 | ?23=start | ?24=loop
+1039 | Projectile=SunWorshipperBossMiniSun | ?5=12 | ?6=4 | ?14=yes | ?15=3000 | ?23=start | ?24=loop
+1040 | Projectile=FungusBehemothRock | ?2=yes | ?5=5 | ?6=4 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+1041 | Projectile=BugBomb | ?2=yes | ?5=2 | ?6=4 | ?7=yes | ?9=10 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1042 | Projectile=SunWorshipperStarSwarm | ?2=yes | ?5=3 | ?6=5 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1043 | Projectile=ChaosGodOwlBossFeatherSpray | ?5=3 | ?6=9 | ?14=yes | ?23=start | ?24=loop
+1044 | Projectile=BreachEliteCorruptedEliteGuardBoneProjectile | ?5=3 | ?6=4 | ?14=yes | ?23=start | ?24=loop
+1045 | Projectile=BreachFodderHellscapeDemonElite2DelayedFireballs | ?5=3 | ?6=6 | ?14=yes | ?23=start | ?24=loop
+1046 | Projectile=TheTrialmasterThrownWeapon | ?2=yes | ?5=10 | ?6=3 | ?7=yes | ?9=45 | ?14=yes | ?15=300 | ?16=yes | ?19=yes | ?23=start | ?24=loop
+1047 | Projectile=DemonClawBossMegaball | ?5=10 | ?6=3 | ?14=yes | ?23=start | ?24=loop
+1048 | Projectile=DeliriumDemonIceSpear | ?5=10 | ?6=3 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+1049 | Projectile=RitualBloodProjectile | ?5=12 | ?6=4 | ?14=yes | ?15=1500 | ?16=yes | ?23=start | ?24=loop
+1050 | Projectile=MarakethSanctumSentinelsStatueDaemonIceBarrage | ?2=yes | ?5=12 | ?6=3 | ?14=yes | ?15=1000 | ?23=start | ?24=loop
+1051 | Projectile=IgnagdukBoneSpear | ?5=12 | ?6=6 | ?14=yes | ?23=start | ?24=loop
+1052 | Projectile=IgnagdukBoneSpearBig | ?5=12 | ?6=4 | ?14=yes | ?23=start | ?24=loop
+1053 | Projectile=BreachBossHeadFireball | ?5=10 | ?6=3 | ?14=yes | ?16=yes | ?21=-15 | ?23=start | ?24=loop
+1054 | Projectile=RitualRatTornado | ?2=yes | ?5=12 | ?6=3 | ?14=yes | ?15=1000 | ?23=start | ?24=loop
+1055 | ?2=yes | ?3=10 | ?4=yes | ?5=5 | ?6=6 | ?7=yes | ?9=7 | ?10=25 | ?17=yes | ?20=275 | ?23=start | ?24=loop
+1056 | Projectile=SanctumVaseMonsterProjectile | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?10=100 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1057 | Projectile=ColdEssenceProjectileNova | ?3=29 | ?4=yes | ?5=12 | ?6=3 | ?9=10 | ?10=100 | ?14=yes | ?15=1000 | ?23=start | ?24=loop
+1058 | Projectile=HellscapeFleshEliteBloodSpike | ?2=yes | ?5=3 | ?6=4 | ?9=44 | ?10=44 | ?23=start | ?24=loop
+1059 | Projectile=HellscapeFleshEliteBloodSpike | ?2=yes | ?5=3 | ?6=4 | ?9=51 | ?10=51 | ?23=start | ?24=loop
+1060 | Projectile=HellscapeFleshEliteBloodSpike | ?2=yes | ?5=3 | ?6=4 | ?9=58 | ?10=58 | ?23=start | ?24=loop
+1061 | Projectile=HellscapeFleshEliteBloodSpike | ?2=yes | ?5=3 | ?6=4 | ?9=65 | ?10=65 | ?23=start | ?24=loop
+1062 | Projectile=HellscapeFleshEliteBloodSpike | ?2=yes | ?5=3 | ?6=4 | ?9=72 | ?10=72 | ?23=start | ?24=loop
+1063 | Projectile=RustKingShards | ?3=5 | ?4=yes | ?5=2 | ?6=7 | ?7=yes | ?14=yes | ?15=3000 | ?23=start | ?24=loop
+1064 | Projectile=KaruiChieftainCrystalShatterShards | ?2=yes | ?3=99 | ?4=yes | ?5=12 | ?6=7 | ?8=125 | ?9=10 | ?10=60 | ?11=yes | ?13=340 | ?23=start | ?24=loop
+1065 | Projectile=IceOwlBossIceSpray | ?5=3 | ?6=9 | ?14=yes | ?23=start | ?24=loop
+1066 | Projectile=EzomyteReaperChaos | ?5=3 | ?6=4 | ?23=start | ?24=loop
+1067 | Projectile=EzomyteReaperLightning | ?5=3 | ?6=4 | ?23=start | ?24=loop
+1068 | Projectile=TwilightOrderOverlordRock | ?2=yes | ?5=3 | ?6=4 | ?14=yes | ?21=20 | ?23=start | ?24=loop
+1069 | Projectile=TwilightOrderExcavatorsMaulRocks | ?2=yes | ?5=4 | ?6=3 | ?9=50 | ?10=80 | ?14=yes | ?23=start | ?24=loop
+1070 | Projectile=KaruiChieftainBoulderToss | ?5=10 | ?6=3 | ?14=yes | ?23=start | ?24=loop
+1071 | Projectile=TwilightOrderOverseerRock | ?2=yes | ?5=3 | ?6=4 | ?14=yes | ?15=1000 | ?21=20 | ?23=start | ?24=loop
+1072 | Projectile=GemlingBossGemProjectile | ?2=yes | ?3=99 | ?4=yes | ?5=3 | ?6=7 | ?8=100 | ?9=40 | ?10=70 | ?11=yes | ?23=start | ?24=loop
+1073 | Projectile=DerliriumMinionMaliceSpikes | ?2=yes | ?5=3 | ?6=5 | ?14=yes | ?15=1500 | ?16=yes | ?21=15 | ?23=start | ?24=loop
+1074 | Projectile=GemlingBossSpearProjectile | ?3=7 | ?4=yes | ?5=12 | ?6=7 | ?7=yes | ?14=yes | ?15=1500 | ?23=start | ?24=loop
+1075 | Projectile=RitualWendigoHeadGeyser | ?5=12 | ?6=4 | ?14=yes | ?15=2000 | ?23=start | ?24=loop
+1076 | Projectile=BreachHandMageChaosProjectile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+1077 | Projectile=BreachHandMageLightningProjectile | ?5=3 | ?6=4 | ?23=start | ?24=loop
+1078 | Projectile=AtziriBloodSpear | ?2=yes | ?5=3 | ?6=4 | ?9=20 | ?10=40 | ?11=yes | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1079 | Projectile=GPSAoDP1_OrbitTotemOrbiter | ?5=3 | ?6=9 | ?14=yes | ?15=5000 | ?23=start | ?24=loop
+1080 | Projectile=CentipedeReactorGuardianFireProj | ?5=3 | ?6=6 | ?14=yes | ?15=700 | ?23=start | ?24=loop
+1081 | Projectile=CentipedeReactorGuardianLightningProj | ?5=3 | ?6=6 | ?14=yes | ?15=700 | ?23=start | ?24=loop
+1082 | Projectile=CorruptionProcessorRock | ?5=3 | ?6=6 | ?14=yes | ?15=1400 | ?23=start | ?24=loop
+1083 | Projectile=FungusZombieRunemarkedRock | ?2=yes | ?5=5 | ?6=4 | ?7=yes | ?14=yes | ?23=start | ?24=loop
+1084 | Projectile=ProcessedVerisium | ?2=yes | ?5=12 | ?6=5 | ?14=yes | ?15=1000 | ?16=yes | ?21=15 | ?23=start | ?24=loop
+1085 | Projectile=StarfallKnightBossConjuredSword | ?2=yes | ?5=12 | ?6=5 | ?14=yes | ?16=yes | ?21=10 | ?23=start | ?24=loop
+1086 | Projectile=StarfallKnightBossConjuredSwordMinigun | ?5=12 | ?6=6 | ?23=start | ?24=loop
+1087 | Projectile=DerliriumMaliceSpikes | ?2=yes | ?5=3 | ?6=5 | ?14=yes | ?15=1500 | ?16=yes | ?21=15 | ?23=start | ?24=loop
+1088 | Projectile=CyclopsSpiderRipSlamProjectile | ?2=yes | ?5=3 | ?6=5 | ?14=yes | ?15=1500 | ?16=yes | ?21=10 | ?23=start | ?24=loop
+1089 | Projectile=HeadmasterHolyProjectile | ?5=3 | ?6=4 | ?13=30 | ?14=yes | ?21=20 | ?23=start | ?24=loop
+1090 | Projectile=EssieBasicProj | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?14=yes | ?15=1000 | ?16=yes | ?21=10 | ?22=900 | ?23=start | ?24=loop
+1091 | Projectile=GPSLumeriusBossP2DescryClapRealityTear | ?5=12 | ?6=4 | ?7=yes | ?14=yes | ?15=5000 | ?23=start | ?24=loop
+1092 | Projectile=AsalaGuardEliteWorshipperIceSpikeSmall | ?2=yes | ?5=3 | ?6=4 | ?19=yes | ?21=10 | ?23=start | ?24=loop
+1093 | Projectile=DwarvenPipeBossBloodWhipProj | ?2=yes | ?5=12 | ?6=4 | ?14=yes | ?15=100 | ?23=start | ?24=loop
+1094 | Projectile=LumeriusBossAntiGravSnipeProjectile | ?2=yes | ?5=12 | ?6=5 | ?14=yes | ?15=2000 | ?16=yes | ?22=2000 | ?23=start | ?24=loop | ?25=surge
+1095 | Projectile=ProcessionAssassinKnife | ?5=3 | ?6=5 | ?14=yes | ?16=yes | ?22=600 | ?23=dagger_start | ?24=dagger_loop
+1096 | Projectile=CyclopsBeastSpiderBloodProjectile | ?5=3 | ?6=4 | ?14=yes | ?15=1000 | ?23=emerge | ?24=projectile
+1097 | Projectile=HeadBombHead1 | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?10=60 | ?14=yes | ?15=250 | ?19=yes | ?21=10 | ?23=start | ?24=idle_01
+1098 | Projectile=HeadBombHead2 | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?10=60 | ?14=yes | ?15=500 | ?16=yes | ?19=yes | ?21=10 | ?22=250 | ?23=start | ?24=idle_01
+1099 | Projectile=HeadBombHead3 | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?10=60 | ?14=yes | ?15=750 | ?16=yes | ?19=yes | ?21=10 | ?22=500 | ?23=start | ?24=idle_01
+1100 | Projectile=HeadBombHead4 | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?10=60 | ?14=yes | ?15=1000 | ?16=yes | ?19=yes | ?21=10 | ?22=750 | ?23=start | ?24=idle_01
+1101 | Projectile=TheBeastStoneFleshBall | ?2=yes | ?5=12 | ?6=5 | ?7=yes | ?14=yes | ?15=2500 | ?16=yes | ?23=start_01 | ?24=loop_01
+1102 | Projectile=LocustMasterBugBomb | ?2=yes | ?5=2 | ?6=4 | ?7=yes | ?9=10 | ?14=yes | ?16=yes | ?23=start | ?24=loop
+1103 | Projectile=TheBeastStoneFleshBall | ?5=12 | ?6=5 | ?7=yes | ?14=yes | ?15=2500 | ?16=yes | ?23=start_01 | ?24=loop_01
+1104 | Projectile=EssieBasicProj | ?2=yes | ?5=3 | ?6=5 | ?9=10 | ?14=yes | ?16=yes | ?21=10 | ?23=start | ?24=loop
+1105 | Projectile=NecromancerBossConquerorsBloodBall | ?2=yes | ?5=3 | ?6=4 | ?9=30 | ?10=80 | ?19=yes | ?21=20 | ?23=start | ?24=loop
+1106 | Projectile=NecromancerBossConquerorsBonestormProjectile | ?2=yes | ?5=12 | ?6=4 | ?10=80 | ?19=yes | ?21=15 | ?23=start | ?24=loop
+1107 | Projectile=GPSConqVampiricModBloodFusillade | ?2=yes | ?5=12 | ?6=5 | ?14=yes | ?15=1500 | ?16=yes | ?19=yes | ?21=50 | ?22=1250 | ?23=emerge | ?24=idle
+1108 | Projectile=GPSConqVampiricModCorpseDetonator | ?2=yes | ?5=12 | ?6=5 | ?10=80 | ?14=yes | ?15=1000 | ?16=yes | ?22=1000 | ?23=emerge | ?24=projectile

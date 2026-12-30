@@ -1,0 +1,134 @@
+IsMagic | StatsKey=map_rarity | StatMin=1 | StatMax=1
+IsRare | StatsKey=map_rarity | StatMin=2 | StatMax=2
+IsUnique | StatsKey=map_rarity | StatMin=3 | StatMax=3
+IsTwinned | StatsKey=map_spawn_two_bosses | ?2=yes | StatMin=1 | StatMax=1
+IsUnidentified | StatsKey=map_is_unidentified | ?2=yes | StatMin=1 | StatMax=1
+IsCorrupted | StatsKey=map_is_corrupted | ?2=yes | StatMin=1 | StatMax=1
+Has4ExplicitMods | StatsKey=map_number_of_explicit_mods | ?2=yes | StatMin=4 | StatMax=4
+Has5ExplicitMods | StatsKey=map_number_of_explicit_mods | ?2=yes | StatMin=5 | StatMax=5
+Has8ExplicitMods | StatsKey=map_number_of_explicit_mods | ?2=yes | StatMin=8 | StatMax=8
+Has10TotalMods | StatsKey=total_number_of_map_mods | ?2=yes | StatMin=10 | StatMax=10
+Has3Leaguestones | StatsKey=map_num_leaguestones_active | ?2=yes | StatMin=3 | StatMax=3
+HasZanaMod | StatsKey=map_is_zana_map | ?2=yes | StatMin=1 | StatMax=1
+HasCraftedMods | StatsKey=map_num_zana_mods | ?2=yes | StatMin=1 | StatMax=1
+HasShaperInfluence | StatsKey=map_atlas_influence_type | StatMin=1 | StatMax=1
+HasElderInfluence | StatsKey=map_atlas_influence_type | StatMin=2 | StatMax=2
+HasShaperOrElderInfluence | StatsKey=map_atlas_influence_type | StatMin=1 | StatMax=2
+IsWhiteTier | StatsKey=map_tier | StatMin=1 | StatMax=5
+IsYellowTier | StatsKey=map_tier | StatMin=6 | StatMax=10
+IsRedTier | StatsKey=map_tier | StatMin=11 | StatMax=16
+IsTier15 | StatsKey=map_tier | StatMin=15 | StatMax=15
+IsTier16 | StatsKey=map_tier | StatMin=16 | StatMax=16
+HasSextantMod | StatsKey=map_num_sextant_mods | ?2=yes | StatMin=1 | StatMax=1
+HasNemesisSextant | StatsKey=map_nemesis_dropped_items_+ | ?2=yes | StatMin=1 | StatMax=1
+HasGroundHasteSextant | StatsKey=map_ground_haste_effect_patches_per_100_tiles | ?2=yes | StatMin=1 | StatMax=1
+HasNoReflectSextant | StatsKey=map_players_cannot_take_reflected_damage | ?2=yes | StatMin=1 | StatMax=1
+HasExtraTeamMonstersSextant | StatsKey=map_contains_x_additional_packs_on_their_own_team | ?2=yes | StatMin=1 | StatMax=1
+HasBodyguardsSextant | StatsKey=map_boss_accompanied_by_bodyguards | ?2=yes | StatMin=1 | StatMax=1
+HasBarrelSextant1 | StatsKey=map_area_contains_x_additional_clusters_of_explosive_barrels | ?2=yes | StatMin=1 | StatMax=1
+HasBarrelSextant2 | StatsKey=map_area_contains_x_additional_clusters_of_wealthy_barrels | ?2=yes | StatMin=1 | StatMax=1
+HasBarrelSextant3 | StatsKey=map_area_contains_x_additional_clusters_of_volatile_barrels | ?2=yes | StatMin=1 | StatMax=1
+HasBarrelSextant4 | StatsKey=map_area_contains_x_additional_clusters_of_bloodworm_barrels | ?2=yes | StatMin=1 | StatMax=1
+HasBarrelSextant5 | StatsKey=map_area_contains_x_additional_clusters_of_parasite_barrels | ?2=yes | StatMin=1 | StatMax=1
+HasBarrelSextant6 | StatsKey=map_area_contains_x_additional_clusters_of_beacon_barrels | ?2=yes | StatMin=1 | StatMax=1
+HasConvertOnDeathSextant | StatsKey=map_contains_x_additional_packs_that_convert_on_death | ?2=yes | StatMin=1 | StatMax=1
+HasOnslaughtIfHitRecentlySextant | StatsKey=map_players_and_monsters_have_onslaught_if_hit_recently | ?2=yes | StatMin=1 | StatMax=1
+HasQualityAffectsRaritySextant | StatsKey=map_item_drop_quality_also_applies_to_map_item_drop_rarity | ?2=yes | StatMin=1 | StatMax=1
+HasCorruptedDropsSextant | StatsKey=map_unique_monsters_drop_corrupted_items | ?2=yes | StatMin=1 | StatMax=1
+HasMinStrongboxRaritySextant | StatsKey=map_strongboxes_minimum_rarity | ?2=yes | StatMin=1 | StatMax=1
+HasPossessedRustedScarabSextant | StatsKey=map_possessed_monsters_drop_rusted_scarab_chance_% | ?2=yes | StatMin=1 | StatMax=1
+HasPossessedPolishedScarabSextant | StatsKey=map_possessed_monsters_drop_polished_scarab_chance_% | ?2=yes | StatMin=1 | StatMax=1
+HasPossessedGildedScarabSextant | StatsKey=map_possessed_monsters_drop_gilded_scarab_chance_% | ?2=yes | StatMin=1 | StatMax=1
+HasPossessedWingedScarabSextant | StatsKey=map_possessed_monsters_drop_winged_scarab_chance_% | ?2=yes | StatMin=1 | StatMax=1
+HasPossessedUniqueDropSextant | StatsKey=map_possessed_monsters_drop_unique_chance_% | ?2=yes | StatMin=1 | StatMax=1
+HasPossessedMapDropSextant | StatsKey=map_possessed_monsters_drop_map_chance_% | ?2=yes | StatMin=1 | StatMax=1
+HasShrineDurationSextant | StatsKey=map_player_shrine_effect_duration_+% | ?2=yes | StatMin=1 | StatMax=1
+HasCurrencyShardSextant | StatsKey=map_boss_drops_additional_currency_shards | ?2=yes | StatMin=1 | StatMax=1
+HasVaalMonstersSextant | StatsKey=map_contains_additional_packs_of_vaal_monsters | ?2=yes | StatMin=1 | StatMax=1
+HasBeyondSextant | StatsKey=map_beyond_portal_spawn_additional_demon_%_chance | ?2=yes | StatMin=1 | StatMax=1
+HasTormentBetrayersSextant | StatsKey=map_contains_additional_tormented_betrayers | ?2=yes | StatMin=1 | StatMax=1
+HasTormentHereticsSextant | StatsKey=map_contains_additional_tormented_heretics | ?2=yes | StatMin=1 | StatMax=1
+HasTormentGraverobbersSextant | StatsKey=map_contains_additional_tormented_graverobbers | ?2=yes | StatMin=1 | StatMax=1
+HasCorruptEssenceSextant | StatsKey=map_essence_monolith_contains_essence_of_corruption_% | ?2=yes | StatMin=1 | StatMax=1
+HasTempests | StatsKey=map_summon_exploding_buff_storms | ?2=yes | StatMin=1 | StatMax=1
+HasLegionSextant | StatsKey=map_legion_league_extra_spawns | ?2=yes | StatMin=1 | StatMax=1
+HasQuality | StatsKey=map_has_x%_quality | ?2=yes | StatMin=20 | StatMax=20
+IsDeliriumMap | StatsKey=map_endgame_fog_depth | ?2=yes | StatMin=1 | StatMax=1
+IsMaximumDelirium | StatsKey=map_endgame_fog_depth | ?2=yes | StatMin=100 | StatMax=100
+AwakeningLevel8 | StatsKey=map_awakening_level | ?2=yes | StatMin=8 | StatMax=8
+ContainsElderGuardian | StatsKey=map_elder_boss_variation | ?2=yes | StatMin=1 | StatMax=1
+IsBlightedMap | StatsKey=is_blighted_map | ?2=yes | StatMin=1 | StatMax=1
+IsUberBlightedMap | StatsKey=is_uber_blighted_map | ?2=yes | StatMin=1 | StatMax=1
+IsT10PlusHellscapeMap | StatsKey=map_hellscape_tier | ?2=yes | StatMin=10 | StatMax=10
+HasIncreasedAreaOfEffect | StatsKey=map_monsters_area_of_effect_+% | ?2=yes | StatMin=1 | StatMax=1
+HasMinusMaxResistances | StatsKey=map_additional_player_maximum_resistances_% | StatMin=-1 | StatMax=-1 | ?5=yes
+HasAdditionalProjectiles | StatsKey=map_monsters_additional_number_of_projecitles | ?2=yes | StatMin=1 | StatMax=1
+HasAttackSpeed | StatsKey=map_monsters_attack_speed_+% | ?2=yes | StatMin=1 | StatMax=1
+HasCastSpeed | StatsKey=map_monsters_cast_speed_+% | ?2=yes | StatMin=1 | StatMax=1
+HasMovementSpeed | StatsKey=map_monsters_movement_speed_+% | ?2=yes | StatMin=1 | StatMax=1
+Has4SextantMods | StatsKey=map_num_sextant_mods | ?2=yes | StatMin=4 | StatMax=4
+HasTangleInfluence | StatsKey=map_atlas_primordial_boss_influence | StatMin=1 | StatMax=1
+HasCleansingFireInfluence | StatsKey=map_atlas_primordial_boss_influence | StatMin=2 | StatMax=2
+HasHeightOfHubrisAffectingArea | StatsKey=atlas_keystone_height_of_hubris | ?2=yes | StatMin=1 | StatMax=1
+Has70PercentBossAoE | StatsKey=map_boss_area_of_effect_+% | ?2=yes | StatMin=70 | StatMax=70
+IsTier14Plus | StatsKey=map_tier | ?2=yes | StatMin=14 | StatMax=14
+Expedition5Remnants | StatsKey=expedition_num_affecting_relics | ?2=yes | StatMin=5 | StatMax=5
+Expedition15Remnants | StatsKey=expedition_num_affecting_relics | ?2=yes | StatMin=15 | StatMax=15
+IsLastMapOfAMemoryLine | StatsKey=memory_line_is_last_map_in_line | ?2=yes | StatMin=1 | StatMax=1
+IsFirstMapOfMemoryLineTier14Plus | StatsKey=memory_line_tier_of_first_map_in_line | ?2=yes | StatMin=14 | StatMax=14
+IsAnyMemoryLine | StatsKey=memory_line_atlas_line_type | ?2=yes | StatMin=1 | StatMax=1
+IsAbyssMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=1 | StatMax=1
+IsAmbushMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=2 | StatMax=2
+IsAnarchyMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=3 | StatMax=3
+IsBestiaryMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=4 | StatMax=4
+IsBetrayalMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=5 | StatMax=5
+IsBlightMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=6 | StatMax=6
+IsBreachMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=7 | StatMax=7
+IsDeliriumMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=8 | StatMax=8
+IsDominationMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=9 | StatMax=9
+IsEssenceMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=10 | StatMax=10
+IsExpeditionMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=11 | StatMax=11
+IsHarvestMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=12 | StatMax=12
+IsHeistMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=13 | StatMax=13
+IsIncursionMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=14 | StatMax=14
+IsLegionMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=15 | StatMax=15
+IsMetamorphMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=16 | StatMax=16
+IsRitualMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=17 | StatMax=17
+IsTormentMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=18 | StatMax=18
+IsHarbingerMemoryLine | StatsKey=memory_line_atlas_line_type | StatMin=19 | StatMax=19
+AtLeast100Quantity | StatsKey=map_item_drop_quantity_+% | ?2=yes | StatMin=100 | StatMax=100
+AtLeast80Quantity | StatsKey=map_item_drop_quantity_+% | ?2=yes | StatMin=80 | StatMax=80
+SextantMinimumRarity | StatsKey=map_strongboxes_minimum_rarity | ?2=yes | StatMin=2 | StatMax=2
+SextantEnragedStrongbox | StatsKey=map_strongbox_monsters_movement_velocity_+% | ?2=yes | StatMin=25 | StatMax=25
+SextantBossHarbinger | StatsKey=map_boss_accompanied_by_harbinger | ?2=yes | StatMin=1 | StatMax=1
+SextantBossBodyguards | StatsKey=map_boss_accompanied_by_bodyguards | ?2=yes | StatMin=1 | StatMax=1
+SextantHealingPacks | StatsKey=map_contains_x_additional_healing_packs | ?2=yes | StatMin=4 | StatMax=4
+SextantConvertPacks | StatsKey=map_contains_x_additional_packs_that_convert_on_death | ?2=yes | StatMin=4 | StatMax=4
+SextantHereticGhost | StatsKey=map_contains_additional_tormented_heretics | ?2=yes | StatMin=1 | StatMax=1
+SextantBetrayerGhost | StatsKey=map_contains_additional_tormented_betrayers | ?2=yes | StatMin=1 | StatMax=1
+SextantGraverobberGhost | StatsKey=map_contains_additional_tormented_graverobbers | ?2=yes | StatMin=1 | StatMax=1
+SextantGloomShrine | StatsKey=map_num_extra_gloom_shrines | ?2=yes | StatMin=1 | StatMax=1
+SextantResonatingShrine | StatsKey=map_num_extra_resonating_shrines | ?2=yes | StatMin=1 | StatMax=1
+IsAlvaMemoryLine | StatsKey=memory_line_npcmaster_type | StatMin=3 | StatMax=3
+IsNikoMemoryLine | StatsKey=memory_line_npcmaster_type | StatMin=5 | StatMax=5
+IsEinharMemoryLine | StatsKey=memory_line_npcmaster_type | StatMin=2 | StatMax=2
+IsKiracMemoryLine | StatsKey=memory_line_npcmaster_type | StatMin=7 | StatMax=7
+Tier1 | StatsKey=map_tier | StatMin=1 | StatMax=1
+Tier2 | StatsKey=map_tier | StatMin=2 | StatMax=2
+Tier3 | StatsKey=map_tier | StatMin=3 | StatMax=3
+Tier4 | StatsKey=map_tier | StatMin=4 | StatMax=4
+Tier5 | StatsKey=map_tier | StatMin=5 | StatMax=5
+Tier6 | StatsKey=map_tier | StatMin=6 | StatMax=6
+Tier7 | StatsKey=map_tier | StatMin=7 | StatMax=7
+Tier8 | StatsKey=map_tier | StatMin=8 | StatMax=8
+Tier9 | StatsKey=map_tier | StatMin=9 | StatMax=9
+Tier10 | StatsKey=map_tier | StatMin=10 | StatMax=10
+Tier11 | StatsKey=map_tier | StatMin=11 | StatMax=11
+Tier12 | StatsKey=map_tier | StatMin=12 | StatMax=12
+Tier13 | StatsKey=map_tier | StatMin=13 | StatMax=13
+Tier14 | StatsKey=map_tier | StatMin=14 | StatMax=14
+Tier15 | StatsKey=map_tier | StatMin=15 | StatMax=15
+Tier16 | StatsKey=map_tier | StatMin=16 | StatMax=16
+Ritual_RiteofNamelessMap | StatsKey=map_is_rite_of_the_nameless | ?2=yes | StatMin=1 | StatMax=1
+Expedition_GrandExpeditionMap | StatsKey=map_expedition_is_logbook_area | ?2=yes | StatMin=1 | StatMax=1
+IsAreaLevel75orHigher | StatsKey=map_area_level | ?2=yes | StatMin=75 | StatMax=75

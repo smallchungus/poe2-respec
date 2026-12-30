@@ -1,0 +1,153 @@
+Reaching Clearfell (TheMiller) | Act=1 | Name=Reaching Clearfell | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Uncut Skill Gem (UncutSkillGem)
+Treacherous Ground (MudBurrower) | Act=1 | Name=Treacherous Ground | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Uncut Support Gem (UncutSupportGem) + Gold (GoldReward)
+Secrets in the Dark (TreeOfSouls) | Act=1 | Name=Secrets in the Dark | QuestId=0 | Type=Normal | ?8=58
+Secrets in the Dark (TreeOfSouls2) | Act=1 | Name=Secrets in the Dark | QuestId=0 | Type=Normal | ?8=58
+The Mysterious Shade (ReviveHoodedMentor) | Act=1 | Name=The Mysterious Shade | QuestId=0 | Type=Normal | ?8=58
+Finding the Forge (RenlysTools) | Act=1 | Name=Finding the Forge | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Salvage Bench Unlock (CraftingBench)
+The Lost Lute (UnaLute) | Act=1 | Name=The Lost Lute | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Book of Specialisation (BookOfSpecialiation)
+Sorrow Among Stones (GraveyardFight) | Act=1 | Name=Sorrow Among Stones | QuestId=0 | Type=Normal | ?8=58
+Ominous Altars (TheOutcast) | Act=1 | Name=Ominous Altars | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Charm + Spirit Draught (SpiritDraught1)
+The Trail of Corruption (TheExecutioner) | Act=1 | Name=The Trail of Corruption | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Uncut Skill Gem (UncutSkillGem)
+The Mad Wolf of Ogham (TheIronCount) | Act=1 | Name=The Mad Wolf of Ogham | QuestId=0 | Type=Normal | ?8=58
+DNT-UNUSED The Mysterious Boat (GoToAct2) | Act=1 | Name=DNT-UNUSED The Mysterious Boat | QuestId=0 | Type=Normal | ?8=58
+DNT-UNUSED Treasure Hunter (SentToG2_4) | Act=2 | Name=DNT-UNUSED Treasure Hunter | QuestId=0 | Type=Normal | ?8=58
+DNT-UNUSED Matriarch 1 (SentToG2_5) | Act=2 | Name=DNT-UNUSED Matriarch 1 | QuestId=0 | Type=Normal | ?8=58
+DNT-UNUSED Matriarch 2 (SentToG2_6) | Act=2 | Name=DNT-UNUSED Matriarch 2 | QuestId=0 | Type=Normal | ?8=58
+DNT-UNUSED Matriarch 3 (SentToG2_8) | Act=2 | Name=DNT-UNUSED Matriarch 3 | QuestId=0 | Type=Normal | ?8=58
+Earning Passage (CaravanRescue) | Act=2 | Name=Earning Passage | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Uncut Skill Gem (UncutSkillGem)
+The Trail of Corruption (OpenTheDesertGates) | Act=2 | Name=The Trail of Corruption | QuestId=0 | Type=Normal | ?8=58
+The City of Seven Waters (BurnTheWaterGoddess) | Act=2 | Name=The City of Seven Waters | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Uncut Support Gem (UncutSupportGem)
+A Theft of Ivory (StealTheMastodonTusks) | Act=2 | Name=A Theft of Ivory | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Uncut Support Gem (UncutSupportGem)
+A Crown of Stone (PryTheFlameRuby) | Act=2 | Name=A Crown of Stone | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Uncut Support Gem (UncutSupportGem)
+The Forgotten Prisoner (KillTheTraitor) | Act=2 | Name=The Forgotten Prisoner | QuestId=0 | Type=Normal | ?8=58
+Back in the Bottle (DjinnHunter) | Act=2 | Name=Back in the Bottle | QuestId=0 | Type=Normal | ?8=58
+Tradition's Toll (FindTheSuicideNote) | Act=2 | Name=Tradition's Toll | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Book of Specialisation (BookOfSpecialiation)
+Ancient Vows (MysteriousRelics) | Act=2 | Name=Ancient Vows | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Permanent Benefit Consumable (ConsumablePermanentBenefit)
+Ascent to Power (AscentToPower) | Act=2 | Name=Ascent to Power | QuestId=0 | Type=Important | ?7=1 + 3 | ?8=58
+Legacy of the Vaal (SearchForTheVaalRepository) | Act=3 | Name=Legacy of the Vaal | QuestId=0 | Type=Normal | ?8=58
+JungleDepthsLandmark | Act=3 | QuestId=0 | Type=Optional | ?8=58
+The Slithering Dead (CleanseTheSnakePit) | Act=3 | Name=The Slithering Dead | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Permanent Benefit Consumable (ConsumablePermanentBenefit) + Artificer's Orb (ArtificersOrb)
+Treasures of Utzaal (RaidTheTreasureVault) | Act=3 | Name=Treasures of Utzaal | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Uncut Skill Gem (UncutSkillGemTreasureVault) + Gold (GoldRewardTreasureVault) + Artificer's Orb (ArtificersOrbTreasureVault)
+Tribal Vengeance (KillTheBogWitch) | Act=3 | Name=Tribal Vengeance | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Magic Utility Flask (FlaskMagic) + Spirit Draught (SpiritDraught2)
+The Search (FindTheSpearPieces) | Act=4 | Name=The Search | QuestId=0 | Type=Normal | ?8=58
+The Blind Beast (Act4KillGoblinBeast) | Act=4 | Name=The Blind Beast | QuestId=0 | Type=Optional | ?8=58
+Shrike Island (Act4ScourgeSkies) | Act=4 | Name=Shrike Island | QuestId=0 | Type=Normal | ?8=58
+Land of the Kin (Act4KillGoblinGiant) | Act=4 | Name=Land of the Kin | QuestId=0 | Type=Normal | ?8=58
+Utopia (Act4VisitArastas) | Act=4 | Name=Utopia | QuestId=0 | Type=Normal | ?8=58
+Whakapanu Island (Act4KillSiren) | Act=4 | Name=Whakapanu Island | QuestId=0 | Type=Optional | ?8=58
+Abandoned Prison (Act4KillPrisoner) | Act=4 | Name=Abandoned Prison | QuestId=0 | Type=Optional | ?8=58
+The Prisoner (Act4KillPrisonerLocalQuest) | Act=4 | Name=The Prisoner | QuestId=0 | Type=MasterMission | ?8=58 | ?10=yes
+Tribal Medicine (Act4RescueMedicineWoman) | Act=4 | Name=Tribal Medicine | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Permanent Benefit Consumable (ConsumablePermanentBenefit)
+Dark Mists (Act4DeliriumUnlock) | Act=4 | Name=Dark Mists | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Gold (GoldReward) + Book of Specialisation (BookOfSpecialisation1) + Uncut Skill Gem (UncutSkillGem)
+Dark Mists (Act4DeliriumUnlockEmotions) | Act=4 | Name=Dark Mists | QuestId=0 | Type=Normal | ?8=58
+The Runeseeker (Act4TreasureMapExpedition) | Act=4 | Name=The Runeseeker | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Verisium Anvil Unlock (CraftingBenchExpedition)
+Trial of the Ancestors (Act4KaruiElder) | Act=4 | Name=Trial of the Ancestors | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Book of Specialisation (BookOfSpecialisation2)
+The Siege of Oriath (Act5SiegeOfOriath) | Act=5 | Name=The Siege of Oriath | QuestId=0 | Type=Normal | ?8=58
+Infiltrating Oriath (Act5GetToDominusEstate) | Act=5 | Name=Infiltrating Oriath | QuestId=0 | Type=Normal | ?8=58
+Restoring the Supply (Act5WaterWheel) | Act=5 | Name=Restoring the Supply | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Permanent Benefit Consumable (ConsumablePermanentBenefit)
+Dear Veronica (Act5TrarthanGladiator) | Act=5 | Name=Dear Veronica | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Book of Specialisation (BookOfSpecialisation7)
+Pinned Down (Act5EstatesRescueTibbsAndTullina) | Act=5 | Name=Pinned Down | QuestId=0 | Type=Normal | ?8=58
+Pleasure and Pain (Act5DenOfPleasure) | Act=5 | Name=Pleasure and Pain | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Book of Specialisation (BookOfSpecialisation9)
+The Blighted (Act5BlightedGraveyard) | Act=5 | Name=The Blighted | QuestId=0 | Type=Optional | ?8=58 | NormalReward=Uncut Skill Gem (UncutSkillGem)
+The Trial of the Sekhemas (sanctum_timer_arena) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_portal_arena) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_explore) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_kill_monsters) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_rare_lair) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_puzzle) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_boss) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+The Trial of the Sekhemas (sanctum_floor_boss) | Act=0 | Name=The Trial of the Sekhemas | QuestId=0 | Type=MasterMission | ?7=29 | ?8=58
+Trialmaster's Challenge (ultimatum_encounter) | Act=0 | Name=Trialmaster's Challenge | QuestId=0 | Type=MasterMission | ?7=36 | ?8=58
+The Trials of Chaos (Ultimatum) | Act=3 | Name=The Trials of Chaos | QuestId=0 | Type=Important | ?7=1 + 3 | ?8=58
+Cataclysm's Wake (EndgameQuestline) | Act=10 | Name=Cataclysm's Wake | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Atlas Passive Points (AtlasPassivePoints)
+Legacy of the Precursors (EndgameQuestInvestigateTower) | Act=10 | Name=Legacy of the Precursors | QuestId=0 | Type=Normal | ?7=1 + 3 | ?8=58
+Ezomyte Infiltration (EndgameQuestObtainKey1) | Act=10 | Name=Ezomyte Infiltration | QuestId=0 | Type=Normal | ?8=58
+Faridun Foray (EndgameQuestObtainKey2) | Act=10 | Name=Faridun Foray | QuestId=0 | Type=Normal | ?8=58
+Vaal Incursion (EndgameQuestObtainKey3) | Act=10 | Name=Vaal Incursion | QuestId=0 | Type=Normal | ?8=58
+The Shadow Trickster (EndgameLeagueDelirium1) | Act=10 | Name=The Shadow Trickster | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Tablet (PrecursorTablet)
+Facing the Simulacrum (EndgameLeagueDelirium2) | Act=10 | Name=Facing the Simulacrum | QuestId=0 | Type=Normal | ?8=58
+Mysterious Altars (EndgameLeagueRitual1) | Act=10 | Name=Mysterious Altars | QuestId=0 | Type=Normal | ?8=58 | NormalReward=Tablet (PrecursorTablet)
+The Edge of Nothingness (EndgameLeagueRitual2) | Act=10 | Name=The Edge of Nothingness | QuestId=0 | Type=Normal | ?8=58
+The Grand Quest (EndgameLeagueExpedition1) | Act=10 | Name=The Grand Quest | QuestId=0 | Type=Normal | ?8=58
+The Fallen Hero (EndgameLeagueExpedition2) | Act=10 | Name=The Fallen Hero | QuestId=0 | Type=Normal | ?8=58
+The Hunt Begins (TormentedSpirits) | Act=1 | Name=The Hunt Begins | QuestId=0 | Type=Optional | ?8=58
+The Captain's Hideaway (EndgameCastaway) | Act=10 | Name=The Captain's Hideaway | QuestId=0 | Type=Normal | ?8=58
+Endgame Unique Quest (EndgameUniqueMaps) | Act=10 | Name=Endgame Unique Quest | QuestId=0 | Type=Normal | ?8=58
+Powerful Foe (EndgameMapBoss) | Act=10 | Name=Powerful Foe | QuestId=0 | Type=Normal | ?8=58
+Precursor Towers (EndgamePrecursorTower) | Act=10 | Name=Precursor Towers | QuestId=0 | Type=Normal | ?8=58
+Breach Atlas Skill Books (EndgameBreachAtlasSkillBooks) | Act=10 | Name=Breach Atlas Skill Books | QuestId=0 | Type=Optional | ?8=58
+Ritual Atlas Skill Books (EndgameRitualAtlasSkillBooks) | Act=10 | Name=Ritual Atlas Skill Books | QuestId=0 | Type=Optional | ?8=58
+Expedition Atlas Skill Books (EndgameExpeditionAtlasSkillBooks) | Act=10 | Name=Expedition Atlas Skill Books | QuestId=0 | Type=Optional | ?8=58
+Delirium Atlas Skill Books (EndgameDeliriumAtlasSkillBooks) | Act=10 | Name=Delirium Atlas Skill Books | QuestId=0 | Type=Optional | ?8=58
+Map Boss Atlas Skill Books (EndgameMapBossAtlasSkillBooks) | Act=10 | Name=Map Boss Atlas Skill Books | QuestId=0 | Type=Optional | ?8=58
+Arbiter Boss Atlas Skill Books (EndgameArbiterBossAtlasSkillBooks) | Act=10 | Name=Arbiter Boss Atlas Skill Books | QuestId=0 | Type=Optional | ?8=58
+The Trial of Time (EndgameTimeBossStandInHourglass) | Act=2 | Name=The Trial of Time | QuestId=0 | Type=MasterMission | ?8=58 | ?10=yes
+Blank Runes (BlankRuneQuest) | Act=1 | Name=Blank Runes | QuestId=0 | Type=Optional | ?8=58
+Greater Blank Runes (GreaterBlankRuneQuest) | Act=4 | Name=Greater Blank Runes | QuestId=0 | Type=Optional | ?8=58
+Blank Runes (BlankRuneQuestConquerors) | Act=1 | Name=Blank Runes | QuestId=0 | Type=Optional | ?8=58
+Tawhoa's Test (HallsOfTheDeadBlankTattoo1) | Act=4 | Name=Tawhoa's Test | QuestId=0 | Type=Optional | ?8=58
+Tasalio's Test (HallsOfTheDeadBlankTattoo2) | Act=4 | Name=Tasalio's Test | QuestId=0 | Type=Optional | ?8=58
+Ngamahu's Test (HallsOfTheDeadBlankTattoo3) | Act=4 | Name=Ngamahu's Test | QuestId=0 | Type=Optional | ?8=58
+Siren Pearl (Act4SirenPearl) | Act=4 | Name=Siren Pearl | QuestId=0 | Type=Optional | ?8=58
+Cracks in the Earth (AbyssQuest) | Act=1 | Name=Cracks in the Earth | QuestId=0 | Type=Normal | ?8=52 | NormalReward=Uncut Support Gem (UncutSupportGem) + Gold (GoldReward)
+Hostile Takeover (HideoutUnlock) | Act=4 | Name=Hostile Takeover | QuestId=0 | Type=Optional | ?7=1 + 3 | ?8=58
+The Well of Souls (AbyssTutorial) | Act=2 | Name=The Well of Souls | QuestId=0 | Type=Optional | ?7=1 + 3 | ?8=58
+Follow Tavakai (A4BossFightPhase1To2ChaseLocalQuest) | Act=4 | Name=Follow Tavakai | QuestId=0 | Type=MasterMission | ?8=58 | ?10=yes
+DNT Endgame Abyss Quest (EndgameAbyss) | Act=10 | Name=DNT Endgame Abyss Quest | QuestId=0 | Type=Normal | ?8=58
+Ancient Beacons (IncursionQuest1_Act1) | Act=1 | Name=Ancient Beacons | QuestId=0 | Type=Normal | ?8=58
+Ancient Beacons (IncursionQuest1_Act2) | Act=2 | Name=Ancient Beacons | QuestId=0 | Type=Normal | ?8=58
+Ancient Beacons (IncursionQuest1_Act3) | Act=3 | Name=Ancient Beacons | QuestId=0 | Type=Normal | ?8=58
+Fate of the Vaal (IncursionQuest2) | Act=4 | Name=Fate of the Vaal | QuestId=0 | Type=Normal | ?7=19 | ?8=58 | WorldAreas=Vaal Ruins (IncursionHub)
+Explore the Temple (IncursionTemple) | Act=0 | Name=Explore the Temple | QuestId=0 | Type=MasterMission | ?7=19 | ?8=58 | ?10=yes
+Abyssal Power (EndgameLeagueAbyss) | Act=10 | Name=Abyssal Power | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+Keepers of the Flame (EndgameLeagueBreach) | Act=10 | Name=Keepers of the Flame | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+Strange Reflection (EndgameLeagueDelirium) | Act=10 | Name=Strange Reflection | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+Legacy of the Maji (EndgameLeagueRitual) | Act=10 | Name=Legacy of the Maji | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+The Grand Expedition (EndgameLeagueExpedition) | Act=10 | Name=The Grand Expedition | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+Jado's Spycraft (EndgameClassQuestJado) | Act=10 | Name=Jado's Spycraft | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+Doryani's Science (EndgameClassQuestDoryani) | Act=10 | Name=Doryani's Science | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+Hilda's Hunting (EndgameClassQuestHilda) | Act=10 | Name=Hilda's Hunting | QuestId=0 | Type=Normal | ?7=3 | ?8=58
+The Runeseeker (Expedition2Act1) | Act=1 | Name=The Runeseeker | QuestId=0 | Type=Normal | ?8=54
+The Runeseeker (Expedition2Act2) | Act=2 | Name=The Runeseeker | QuestId=0 | Type=Normal | ?8=54
+The Runeseeker (Expedition2Act3) | Act=3 | Name=The Runeseeker | QuestId=0 | Type=Normal | ?8=54
+DNT Runeseeker's Pursuit (EndgameRuneseekersPursuit) | Act=10 | Name=DNT Runeseeker's Pursuit | QuestId=0 | Type=Optional | ?8=58
+Arbiter of Divinity (EndgameArbiterOfDivinityLocalQuest) | Act=10 | Name=Arbiter of Divinity | QuestId=0 | Type=MasterMission | ?8=58 | ?10=yes
+Arbiter of Divinity (EndgameArbiterOfDivinityUseTowersQuest) | Act=10 | Name=Arbiter of Divinity | QuestId=0 | Type=MasterMission | ?8=58 | ?10=yes
+Saving the Sekhema (A6Asala) | Act=6 | Name=Saving the Sekhema | QuestId=0 | Type=Normal | ?8=58
+Saving the Thaumaturge (A6Doryani) | Act=6 | Name=Saving the Thaumaturge | QuestId=0 | Type=Normal | ?8=58
+Saving the Chieftain (A6Tavakai) | Act=6 | Name=Saving the Chieftain | QuestId=0 | Type=Normal | ?8=58
+The Edge of Oblivion (A6Beast) | Act=6 | Name=The Edge of Oblivion | QuestId=0 | Type=Normal | ?7=3 | ?8=58 | NormalReward=Book of Specialisation (BookOfSpecialisation8) + Book of Specialisation (BookOfSpecialisation5) | WorldAreas=The Ziggurat Refuge (G_Endgame_Town)
+Grim Portents (RitualGroupLeague0) | Act=1 | Name=Grim Portents | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Grave Tidings (RitualGroupLeague1) | Act=1 | Name=Grave Tidings | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Desert Omens (RitualGroupLeague2) | Act=2 | Name=Desert Omens | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Ash and Bone (RitualGroupLeague3) | Act=2 | Name=Ash and Bone | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Savage Wilds (RitualGroupLeague4) | Act=3 | Name=Savage Wilds | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Blood Offerings (RitualGroupLeague5) | Act=3 | Name=Blood Offerings | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Blood in the Water (RitualGroupLeague6) | Act=4 | Name=Blood in the Water | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Tidal Omens (RitualGroupLeague7) | Act=4 | Name=Tidal Omens | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Shadow Over Ogham (RitualGroupLeague8) | Act=7 | Name=Shadow Over Ogham | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Sands of Ruin (RitualGroupLeague9) | Act=7 | Name=Sands of Ruin | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+Death in the Ranges (RitualGroupLeague10) | Act=7 | Name=Death in the Ranges | QuestId=0 | Type=Optional | ?8=58 | TrackerGroup=Forbidden Rites (RitualGroups)
+A Call to Arms (ConquerorsAct1a) | Act=1 | Name=A Call to Arms | QuestId=0 | Type=Normal | ?8=57
+The Restless Dead (ConquerorsAct1b) | Act=1 | Name=The Restless Dead | QuestId=0 | Type=Normal | ?8=57
+A Call to Arms (ConquerorsAct2a) | Act=2 | Name=A Call to Arms | QuestId=0 | Type=Normal | ?8=57
+Taming the Serpents (ConquerorsAct2b) | Act=2 | Name=Taming the Serpents | QuestId=0 | Type=Normal | ?8=57
+What Lies Sealed (ConquerorsAct2c) | Act=2 | Name=What Lies Sealed | QuestId=0 | Type=Normal | ?8=57
+A Call to Arms (ConquerorsAct3a) | Act=3 | Name=A Call to Arms | QuestId=0 | Type=Normal | ?8=57
+Leading the Lost (ConquerorsAct3b) | Act=3 | Name=Leading the Lost | QuestId=0 | Type=Normal | ?8=57
+Blood Among the Filth (ConquerorsAct3c) | Act=3 | Name=Blood Among the Filth | QuestId=0 | Type=Normal | ?8=57
+A Call to Arms (ConquerorsAct4a) | Act=4 | Name=A Call to Arms | QuestId=0 | Type=Normal | ?8=57
+March of the Kinfolk (ConquerorsAct4b) | Act=4 | Name=March of the Kinfolk | QuestId=0 | Type=Normal | ?8=57
+The Way of War (ConquerorsAct4c) | Act=4 | Name=The Way of War | QuestId=0 | Type=Normal | ?8=57
+Blood Behind Bars (ConquerorsAct4d) | Act=4 | Name=Blood Behind Bars | QuestId=0 | Type=Normal | ?8=57
+A Call to Arms (ConquerorsAct5a) | Act=5 | Name=A Call to Arms | QuestId=0 | Type=Normal | ?8=57
+Eternal Servants (ConquerorsAct5b) | Act=5 | Name=Eternal Servants | QuestId=0 | Type=Normal | ?8=57
+Gemling Orders (ConquerorsAct5b2) | Act=5 | Name=Gemling Orders | QuestId=0 | Type=Normal | ?8=57
+Blood Beneath the Tombs (ConquerorsAct5c) | Act=5 | Name=Blood Beneath the Tombs | QuestId=0 | Type=Normal | ?8=57
+Forged in Blood (ConquerorsCrafting) | Act=1 | Name=Forged in Blood | QuestId=0 | Type=Normal | ?8=57 | NormalReward=Reforging Bench Unlock (CraftingBenchConquerors)
+The Sovereign of Silas (EndgameLeagueConquerors) | Act=10 | Name=The Sovereign of Silas | QuestId=0 | Type=Normal | ?8=57 | NormalReward=Currency (GenericCurrency)
+The Rat Eater (Act5UndercroftRafe) | Act=5 | Name=The Rat Eater | QuestId=0 | Type=Optional | ?8=58 | ?10=yes
+Confirm Hideout Submission (ConfirmStagedSubmittedHideout) | Act=10 | Name=Confirm Hideout Submission | QuestId=0 | Type=Important | ?8=58 | ?10=yes
+Prospero's Offer (ShadowProsperoOffer) | Act=1 | Name=Prospero's Offer | QuestId=0 | Type=Normal | ?8=58
+DNT Not a real quest (A5LumeriusLoot) | Act=0 | Name=DNT Not a real quest | QuestId=0 | Type=Optional | ?8=58
+DNT Not a real quest (A6BeastLoot) | Act=0 | Name=DNT Not a real quest | QuestId=0 | Type=Optional | ?8=58

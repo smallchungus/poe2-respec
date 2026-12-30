@@ -1,0 +1,14 @@
+FlatValue | ?1=x | FormatString_Positive=0
+PercentageValue | ?1=x% | FormatString_Positive=0%
+Range | ?1=x - y | FormatString_Positive=0 - 1
+CurrentOfMax | ?1=x / y | FormatString_Positive=0 / 1
+Yes | ?1=Yes | FormatString_Positive=No | FormatString_Negative=Yes
+Resistance | ?1=x% (y%) | FormatString_Positive=0% (1%) | FormatString_Negative=0% (1%)
+RangeOrMin | ?1=x - y OR x | FormatString_Positive=0 | FormatString_Negative=0 - 1
+PercentModifier | ?1=+/-x% | FormatString_Positive=0:+d%
+PercentModifierFinal | ?1=x% more/less | FormatString_Positive=0% more | FormatString_Negative=0% less
+Seconds | ?1=xs | FormatString_Positive=0s
+FlatValueFromPercentValue | ?1=x (y%) | FormatString_Positive=0 (1%)
+ResistanceSingle | ?1=x% | FormatString_Positive=0% | FormatString_Negative=0%
+PercentageValueWithMax | ?1=x% (max: y%) | FormatString_Positive=0% (max 1%)
+PercentageRange | ?1=x% - y% | FormatString_Positive=0% - 1%

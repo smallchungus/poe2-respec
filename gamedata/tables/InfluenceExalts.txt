@@ -1,0 +1,6 @@
+SHAPER | Influence=SHAPER
+ELDER | Influence=ELDER
+CRUSADER | Influence=CRUSADER | BaseItemTypesKey=Crusader's Exalted Orb
+EYRIE | Influence=EYRIE | BaseItemTypesKey=Redeemer's Exalted Orb
+BASILISK | Influence=BASILISK | BaseItemTypesKey=Hunter's Exalted Orb
+ADJUDICATOR | Influence=ADJUDICATOR | BaseItemTypesKey=Warlord's Exalted Orb

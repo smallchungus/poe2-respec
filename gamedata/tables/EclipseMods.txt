@@ -1,0 +1,77 @@
+ProxyKey1 | Key=ProxyKey1 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Stinging Tempest (MapTempestCriticalStrikesNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey2 | Key=ProxyKey2 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Stinging Tempest (MapTempestCriticalStrikes) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey3 | Key=ProxyKey3 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Scathing Tempest (MapTempestUberCriticalStrikes) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey4 | Key=ProxyKey4 | SpawnWeight_TagsKeys=act_boss_area + default | SpawnWeight_Values=0 + 94 | ModsKey=Restorative Tempest (MapTempestReplenishing) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey5 | Key=ProxyKey5 | SpawnWeight_TagsKeys=no_echo + default | SpawnWeight_Values=0 + 0 | ModsKey=Echoing Tempest (MapTempestSkillRepeat) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey6 | Key=ProxyKey6 | SpawnWeight_TagsKeys=no_divine + default | SpawnWeight_Values=0 + 45 | ModsKey=Divine Tempest (MapTempestGodMode) | MinLevel=56 | MaxLevel=100 | IsPrefix=yes
+ProxyKey7 | Key=ProxyKey7 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=45 + 0 | ModsKey=Shining Tempest (MapTempestRarity) | MinLevel=68 | MaxLevel=100 | IsPrefix=yes
+ProxyKey8 | Key=ProxyKey8 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=1 + 0 | ModsKey=Radiating Tempest (MapTempestUberRarity) | MinLevel=68 | MaxLevel=100 | IsPrefix=yes
+ProxyKey9 | Key=ProxyKey9 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Enlarging Tempest (MapTempestMassiveNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey10 | Key=ProxyKey10 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Enlarging Tempest (MapTempestMassive) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey11 | Key=ProxyKey11 | SpawnWeight_TagsKeys=act_boss_area + default | SpawnWeight_Values=0 + 94 | ModsKey=Shrinking Tempest (MapTempestTinyNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey12 | Key=ProxyKey12 | SpawnWeight_TagsKeys=act_boss_area + default | SpawnWeight_Values=0 + 94 | ModsKey=Shrinking Tempest (MapTempestTiny) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey13 | Key=ProxyKey13 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Seething Tempest (MapTempestFireDamageNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey14 | Key=ProxyKey14 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Seething Tempest (MapTempestFireDamage) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey15 | Key=ProxyKey15 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Shivering Tempest (MapTempestColdDamageNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey16 | Key=ProxyKey16 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Shivering Tempest (MapTempestColdDamage) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey17 | Key=ProxyKey17 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Freezing Tempest (MapTempestFreezing) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey18 | Key=ProxyKey18 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Galvanising Tempest (MapTempestLightningDamageNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey19 | Key=ProxyKey19 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Galvanising Tempest (MapTempestLightningDamage_) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey20 | Key=ProxyKey20 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Brisk Tempest (MapTempestVaalGrace) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey21 | Key=ProxyKey21 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Shimmering Tempest (MapTempestVaalDiscipline) | MinLevel=56 | MaxLevel=100 | IsPrefix=yes
+ProxyKey22 | Key=ProxyKey22 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Quickening Tempest (MapTempestVaalHaste) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey23 | Key=ProxyKey23 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=9 + 0 | ModsKey=Impure Tempest (MapTempestGluttonyOfElements) | MinLevel=68 | MaxLevel=100 | IsPrefix=yes
+ProxyKey24 | Key=ProxyKey24 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Obscuring Tempest (MapTempestSmokeTrail) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey25 | Key=ProxyKey25 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Ethereal Tempest (MapTempestPhasing) | MinLevel=56 | MaxLevel=100 | IsPrefix=yes
+ProxyKey26 | Key=ProxyKey26 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Devouring Tempest (MapTempestCorpseConsume) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey27 | Key=ProxyKey27 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Shielding Tempest (MapTempestProximityShield) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey28 | Key=ProxyKey28 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=9 | ModsKey=Sharding Tempest (MapTempestProjectilesNovaNormal) | MinLevel=23 | MaxLevel=39 | IsPrefix=yes
+ProxyKey29 | Key=ProxyKey29 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=9 | ModsKey=Sharding Tempest (MapTempestProjectilesNova) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey30 | Key=ProxyKey30 | SpawnWeight_TagsKeys=indoors_area + default | SpawnWeight_Values=9 + 0 | ModsKey=Veiling Tempest (MapTempestVeilOfTheNight_) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey31 | Key=ProxyKey31 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Abyssal Tempest (MapTempestDamageToChaos) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey32 | Key=ProxyKey32 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Consuming Tempest (MapTempestSoulEater) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey33 | Key=ProxyKey33 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Molten Tempest (MapTempestEnvironmentalFire) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey34 | Key=ProxyKey34 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Infernal Tempest (MapTempestEnvironmentalUberFire) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey35 | Key=ProxyKey35 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Glacial Tempest (MapTempestEnvironmentalCold) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey36 | Key=ProxyKey36 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Arctic Tempest (MapTempestEnvironmentalUberCold) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey37 | Key=ProxyKey37 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Static Tempest (MapTempestEnvironmentalLightning) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey38 | Key=ProxyKey38 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Electrocuting Tempest (MapTempestEnvironmentalUberLightning) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey39 | Key=ProxyKey39 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=0 | ModsKey=Ghastly Tempest (MapTempestEnvironmentalNecromancy) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey40 | Key=ProxyKey40 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=0 | ModsKey=Morbid Tempest (MapTempestEnvironmentalUberNecromancy) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey41 | Key=ProxyKey41 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Battering Tempest (MapTempestEnvironmentalPhysical) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey42 | Key=ProxyKey42 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Crushing Tempest (MapTempestEnvironmentalUberPhysical_) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey43 | Key=ProxyKey43 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Blasphemous Tempest (MapTempestEnvironmentalCurses) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey44 | Key=ProxyKey44 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=4 + 0 | ModsKey=Corrupting Tempest (MapTempestItemsDropCorrupted) | MinLevel=68 | MaxLevel=100 | IsPrefix=yes
+ProxyKey45 | Key=ProxyKey45 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Transmogrifying Tempest (MapTempestItemsDropAsSellPrice) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey46 | Key=ProxyKey46 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=9 | ModsKey=Refining Tempest (MapTempestItemsHaveQualityNormal) | MinLevel=2 | MaxLevel=39 | IsPrefix=yes
+ProxyKey47 | Key=ProxyKey47 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=9 | ModsKey=Refining Tempest (MapTempestItemsHaveQuality) | MinLevel=40 | MaxLevel=100 | IsPrefix=yes
+ProxyKey48 | Key=ProxyKey48 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Energising Tempest (MapTempestGainCharges) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey49 | Key=ProxyKey49 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Revealing Tempest (MapTempestItemsDropIdentified) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey50 | Key=ProxyKey50 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Poisonous Tempest (MapTempestPoisonClouds) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey51 | Key=ProxyKey51 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=94 | ModsKey=Arcane Tempest (MapTempestElementalDamage) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey52 | Key=ProxyKey52 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=45 | ModsKey=Resisting Tempest (MapTempestElementalResists) | MinLevel=2 | MaxLevel=100 | IsPrefix=yes
+ProxyKey53 | Key=ProxyKey53 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Animation (MapEclipseWeaponsDropAnimated) | MinLevel=40 | MaxLevel=100
+ProxyKey54 | Key=ProxyKey54 | SpawnWeight_TagsKeys=limited_tempests + default | SpawnWeight_Values=0 + 2500 | ModsKey=of the Ancestors (MapTempestTotems) | MinLevel=40 | MaxLevel=100
+ProxyKey55 | Key=ProxyKey55 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Fire (MapTempestFire) | MinLevel=40 | MaxLevel=100
+ProxyKey56 | Key=ProxyKey56 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Ice (MapTempestCold) | MinLevel=40 | MaxLevel=100
+ProxyKey57 | Key=ProxyKey57 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Lightning (MapTempestLightning) | MinLevel=40 | MaxLevel=100
+ProxyKey58 | Key=ProxyKey58 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Poison (MapTempestPoison) | MinLevel=40 | MaxLevel=100
+ProxyKey59 | Key=ProxyKey59 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=2500 | ModsKey=of Aberrance (MapTempestDeviance) | MinLevel=56 | MaxLevel=100
+ProxyKey60 | Key=ProxyKey60 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=500 | ModsKey=of Inspiration (MapTempestAdditionalExperience) | MinLevel=56 | MaxLevel=100
+ProxyKey61 | Key=ProxyKey61 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=500 + 0 | ModsKey=of Revelation (MapTempestUberAdditionalExperience) | MinLevel=68 | MaxLevel=100
+ProxyKey62 | Key=ProxyKey62 | SpawnWeight_TagsKeys=limited_tempests + map + default | SpawnWeight_Values=0 + 250 + 0 | ModsKey=of Turmoil (MapTempestExilesEverywhere) | MinLevel=68 | MaxLevel=100
+ProxyKey63 | Key=ProxyKey63 | SpawnWeight_TagsKeys=limited_tempests + map + default | SpawnWeight_Values=0 + 250 + 0 | ModsKey=of Phantoms (MapTempestTormentSpiritsEverywhere) | MinLevel=68 | MaxLevel=100
+ProxyKey64 | Key=ProxyKey64 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=2500 | ModsKey=of Cataclysm (MapTempestFastStorms) | MinLevel=40 | MaxLevel=100
+ProxyKey65 | Key=ProxyKey65 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Intensity (MapTempestCommonStorms) | MinLevel=40 | MaxLevel=100
+ProxyKey66 | Key=ProxyKey66 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Influence (MapTempestIncreasedStormAoE) | MinLevel=40 | MaxLevel=100
+ProxyKey67 | Key=ProxyKey67 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=5000 | ModsKey=of Precision (MapTempestReducedStormAoE) | MinLevel=40 | MaxLevel=100
+ProxyKey68 | Key=ProxyKey68 | SpawnWeight_TagsKeys=default | SpawnWeight_Values=2500 | ModsKey=of Desperation (MapTempestStormBuffDurationOnLowLife) | MinLevel=56 | MaxLevel=100
+ProxyKey69 | Key=ProxyKey69 | SpawnWeight_TagsKeys=limited_tempests + map + default | SpawnWeight_Values=0 + 500 + 0 | ModsKey=of Fortune (MapTempestMonsterDropsUnique) | MinLevel=40 | MaxLevel=100
+ProxyKey70 | Key=ProxyKey70 | SpawnWeight_TagsKeys=limited_tempests + map + default | SpawnWeight_Values=0 + 500 + 0 | ModsKey=of Destiny (MapTempestMonsterDropsMap) | MinLevel=68 | MaxLevel=100
+ProxyKey71 | Key=ProxyKey71 | SpawnWeight_TagsKeys=limited_tempests + map + default | SpawnWeight_Values=0 + 500 + 0 | ModsKey=of Fate (MapTempestMonsterDropsVaalFragment) | MinLevel=68 | MaxLevel=100
+ProxyKey72 | Key=ProxyKey72 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=3 + 0 | ModsKey=of Angling (MapTempestFishing) | MinLevel=68 | MaxLevel=100
+ProxyKey73 | Key=ProxyKey73 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=5000 + 0 | ModsKey=of Combustion (MapTempestUberFire_) | MinLevel=68 | MaxLevel=100
+ProxyKey74 | Key=ProxyKey74 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=5000 + 0 | ModsKey=of Winter (MapTempestUberCold) | MinLevel=68 | MaxLevel=100
+ProxyKey75 | Key=ProxyKey75 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=5000 + 0 | ModsKey=of Fulmination (MapTempestUberLightning) | MinLevel=68 | MaxLevel=100
+ProxyKey76 | Key=ProxyKey76 | SpawnWeight_TagsKeys=map + default | SpawnWeight_Values=5000 + 0 | ModsKey=of Contamination (MapTempestUberPoison) | MinLevel=68 | MaxLevel=100
+ProxyKey77 | Key=ProxyKey77 | SpawnWeight_TagsKeys=limited_tempests + map + default | SpawnWeight_Values=0 + 250 + 0 | ModsKey=of Incursion (MapTempestInvadersEverywhere) | MinLevel=68 | MaxLevel=100

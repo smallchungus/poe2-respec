@@ -1,0 +1,13 @@
+HasIceTotemsX4 | MonsterAmount=4 | ?5=200 | MinimumHealthPercentage=1
+HasIceMinionsX10 | MonsterAmount=10 | ?5=200 | MinimumHealthPercentage=1
+HasBloodRavensX3 | MonsterAmount=3 | ?5=200 | MinimumHealthPercentage=1
+HasFireSkelliesX10 | MonsterAmount=10 | ?5=200 | MinimumHealthPercentage=1
+HasNoUnmovedWickermanStatues | MonsterAmount=0 | IsNegated=yes | ?5=200 | MinimumHealthPercentage=1
+HasNoUnmovedStatues | MonsterAmount=0 | IsNegated=yes | ?5=200 | MinimumHealthPercentage=1
+HasVoidPitsX12 | MonsterAmount=12 | ?5=200 | ?6=286 | MinimumHealthPercentage=1
+HasPylonsX12 | MonsterAmount=12 | ?5=200 | ?6=444 | MinimumHealthPercentage=1
+HasLessThan7VoidPits | MonsterAmount=7 | ?5=200 | ?6=286 | IsLessThen=yes | MinimumHealthPercentage=1
+HasLessThan7Pylons | MonsterAmount=7 | ?5=200 | ?6=444 | IsLessThen=yes | MinimumHealthPercentage=1
+HasHeraldOfAshOverHalfHealth | MonsterAmount=1 | ?5=200 | MinimumHealthPercentage=50
+HasSanctumBossBraomOverHalfHealth | MonsterAmount=1 | ?5=1000 | MinimumHealthPercentage=50
+HasSanctumBossUzarOverHalfHealth | MonsterAmount=1 | ?5=1000 | MinimumHealthPercentage=50

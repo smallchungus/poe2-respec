@@ -1,0 +1,3 @@
+DamageValue | Multiplier=1
+DamageValuePerMinute | Multiplier=0.06
+Override | Multiplier=0

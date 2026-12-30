@@ -1,0 +1,2 @@
+keystone_wayfarer | Stat=keystone_wayfarer | ClientString=MtxNauticalExplorerBackAttachmentNumberOfWaypointsDiscovered
+local_zanas_ingenuity_maps_cleared | Stat=local_zanas_ingenuity_maps_cleared | ClientString=MtxNauticalExplorerBackAttachmentNumberOfWaypointsDiscovered | ClientStrings2=MapsCompleted

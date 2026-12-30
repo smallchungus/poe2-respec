@@ -1,0 +1,14 @@
+AdditionalLifeScalingPerLevel | IntId=0 | ID=AdditionalLifeScalingPerLevel | DatFile=Data/Balance/AdditionalLifeScalingPerLevel.dat
+ArchitectLifeScalingPerLevel | IntId=1 | ID=ArchitectLifeScalingPerLevel | DatFile=Data/Balance/ArchitectLifeScalingPerLevel.dat
+BetrayalTargetLifeScalingPerLevel | IntId=2 | ID=BetrayalTargetLifeScalingPerLevel | DatFile=Data/Balance/BetrayalTargetLifeScalingPerLevel.dat
+BetrayalWallLifeScalingPerLevel | IntId=3 | ID=BetrayalWallLifeScalingPerLevel | DatFile=Data/Balance/BetrayalWallLifeScalingPerLevel.dat
+BreachBossLifeScalingPerLevel | IntId=4 | ID=BreachBossLifeScalingPerLevel | DatFile=Data/Balance/BreachBossLifeScalingPerLevel.dat
+BossLifeScalingPerLevel | IntId=6 | ID=BossLifeScalingPerLevel | DatFile=Data/Balance/BossLifeScalingPerLevel.dat
+HellscapeLifeScalingPerLevel | IntId=7 | ID=HellscapeLifeScalingPerLevel | DatFile=Data/Balance/HellscapeLifeScalingPerLevel.dat
+PrimordialBossLifeScalingPerLevel | IntId=8 | ID=PrimordialBossLifeScalingPerLevel | DatFile=Data/Balance/PrimordialBossLifeScalingPerLevel.dat
+HarvestLifeScalingPerLevel | IntId=9 | ID=HarvestLifeScalingPerLevel | DatFile=Data/Balance/HarvestLifeScalingPerLevel.dat
+RogueExileLifeScalingPerLevel | IntId=10 | ID=RogueExileLifeScalingPerLevel | DatFile=Data/Balance/RogueExileLifeScalingPerLevel.dat
+LakeBossLifeScalingPerLevel | IntId=11 | ID=LakeBossLifeScalingPerLevel | DatFile=Data/Balance/LakeBossLifeScalingPerLevel.dat
+SanctumLifeScalingPerLevel | IntId=12 | ID=SanctumLifeScalingPerLevel | DatFile=Data/Balance/SanctumLifeScalingPerLevel.dat
+SanctumFodderLifeScalingPerLevel | IntId=13 | ID=SanctumFodderLifeScalingPerLevel | DatFile=Data/Balance/SanctumFodderLifeScalingPerLevel.dat
+AbyssBossLifeScalingPerLevel | IntId=15 | ID=AbyssBossLifeScalingPerLevel | DatFile=Data/Balance/AbyssBossLifeScalingPerLevel.dat

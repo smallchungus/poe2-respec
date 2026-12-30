@@ -1,19 +1,12 @@
 """python check_game.py [GAME FOLDER] : are Path of Building's numbers still the ones in the game on this computer? Needs Node, takes about 20 seconds. Run it after a game patch.
-python check_game.py --ask "necrotic poison" : everything in the game's files about that, by name or by what it does: passives, skills, rule texts and constants, with every number, and who reads it.
+python check_game.py --ask "necrotic poison" : who reads it, Path of Building, this tool or nobody. To only look something up, gamedata.py is faster and knows more.
 It reads the installed game's own tables, changes nothing there, and compares damage, cooldowns, uses, every other number of every gem at every level, the game's constants, and the rule texts that rules.lua reads.
 What is not in those files: the code that plays a fight out, which runs on the game's servers. Only a recording shows that, see damage.py."""
-import collections,json,os,re,shutil,subprocess,sys
+import collections,json,os,re,sys
+import gamedata
 from optimize import H,lua
 ASK=sys.argv[2] if sys.argv[1:2]==['--ask'] else None
-GAME=sys.argv[1] if len(sys.argv)==2 else r'C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2'
-TABLES={'Stats':'Id','GameConstants':'Id Value Divisor','KeywordPopups':'Id Term Definition','ActiveSkills':'DisplayedName Description','GrantedEffects':'Id ActiveSkill StatSet AdditionalStatSets',
-    'PassiveSkills':'Id Name Stats '+' '.join('Stat%dValue'%i for i in range(1,8)),'GrantedEffectsPerLevel':'GrantedEffect Level StoredUses Cooldown',
-    'GrantedEffectStatSets':'Id ImplicitStats ConstantStats ConstantStatsValues','GrantedEffectStatSetsPerLevel':'StatSet GemLevel BaseMultiplier AdditionalStats AdditionalStatsValues'}
-def export(d): # SnosMe's reader for the game's files, https://github.com/SnosMe/poe-dat-viewer
-    os.makedirs(d,exist_ok=True); json.dump({'steam':GAME,'translations':['English'],'files':[],'tables':[{'name':n,'columns':c.split()} for n,c in TABLES.items()]},open(d+'/config.json','w'))
-    if not os.path.isdir(d+'/node_modules/pathofexile-dat'): open(d+'/package.json','w').write('{}'); subprocess.run([shutil.which('npm'),'install','--ignore-scripts','--silent','pathofexile-dat@16.1.1'],cwd=d,check=True)
-    subprocess.run([shutil.which('node'),'node_modules/pathofexile-dat/dist/cli/run.js'],cwd=d,check=True,stdout=subprocess.DEVNULL)
-    return {n:json.load(open('%s/tables/English/%s.json'%(d,n),encoding='utf8')) for n in TABLES}
+GAME=sys.argv[1] if len(sys.argv)==2 else gamedata.GAME
 def compare(T,P): # T the game's tables, P what Path of Building has. Returns how much was compared, and every difference
     stat=[x['Id'] for x in T['Stats']]; n=collections.Counter(); bad=[]; sets,levels=collections.defaultdict(dict),collections.defaultdict(dict)
     for r in T['GrantedEffectStatSetsPerLevel']: sets[r['StatSet']][str(r['GemLevel'])]=r
@@ -59,7 +52,7 @@ def ask(T,P,word): # T the game's tables, P who reads what
     for x in T['GameConstants']:
         if all(p in x['Id'].lower() for p in w.split()): yield 'NUMBER %s = %g'%(x['Id'],x['Value']/(x['Divisor'] or 1))
 if __name__=='__main__':
-    d=H+'/out/game'; T=export(d)
+    d=H+'/out/game'; g=gamedata.load(GAME); T={n:g.rows(n) for n in g.T}
     if ASK: lua('game.lua',ASK=1,IN=H+'/test_build.xml',OUT=d+'/read.json'); t=list(ask(T,json.load(open(d+'/read.json',encoding='utf8')),ASK)); sys.stdout.reconfigure(encoding='utf8'); print('\n'.join(t) or 'nothing about '+ASK); raise SystemExit(not t)
     lua('game.lua',OUT=d+'/pob.json'); n,bad=compare(T,json.load(open(d+'/pob.json',encoding='utf8')))
     lua('game.lua',ASK=1,IN=H+'/test_build.xml',OUT=d+'/read.json'); assert any('duration of 16 seconds" read by this tool' in x for x in ask(T,json.load(open(d+'/read.json',encoding='utf8')),'lethal venom')),'--ask misses Lethal Venom'

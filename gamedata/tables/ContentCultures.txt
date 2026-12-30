@@ -1,0 +1,17 @@
+Maraketh | Tags=MarakethStrongbox + maraketh_shrine + maraketh_culture_area | ?6=63252 | ?7=4
+Vaal | Tags=VaalStrongbox + vaal_shrine + vaal_culture_area | ?6=56048 | ?7=2
+Neutral | Tags=EzomyteStrongbox + precursor_shrine + neutral_culture_area | ?6=27732 | ?7=1
+Karui | Tags=KaruiStrongbox + karui_shrine + karui_culture_area | ?6=49857 | ?7=9
+Ezomyte | Tags=EzomyteStrongbox + ezomyte_shrine + ezomyte_culture_area | ?6=1341 | ?7=1
+TwilightOrder | Tags=TwilightOrderStrongbox + twilight_order_shrine + twilightorder_culture_area | ?6=41784 | ?7=11
+Precursor | Tags=EzomyteStrongbox + precursor_shrine + precursor_culture_area | ?6=420 | ?7=1
+Oriathan | Tags=OriathanStrongbox + oriathan_shrine + oriathan_culture_area | ?6=12775 | ?7=12
+Carver | Tags=VaalStrongbox + carver_shrine + carver_culture_area | ?6=17642 | ?7=2
+LostMen | Tags=MarakethStrongbox + lost_men_shrine + lostmen_culture_area | ?6=13892 | ?7=4
+Faridun | Tags=MarakethStrongbox + faridun_shrine + faridun_culture_area | ?6=7062 | ?7=4
+Logbook_Wastes | Tags=KaruiStrongbox + logbook_wastes_shrine + karui_culture_area | ?6=32568 | ?7=9
+Logbook_Digsite | Tags=EzomyteStrongbox + logbook_digsite_shrine + precursor_culture_area | ?6=33452 | ?7=1
+Beast | Tags=BeastStrongbox + beast_shrine + beast_culture_area | ?6=4395 | ?7=14
+Gemling | Tags=OriathanStrongbox + oriathan_shrine + oriathan_culture_area | ?6=25069 | ?7=13
+VaalPast | Tags=VaalStrongbox + vaal_shrine + vaal_culture_area | ?6=59266 | ?7=2
+VaalPresent | Tags=VaalStrongbox + vaal_shrine + vaal_culture_area | ?6=1136 | ?7=2

@@ -1,0 +1,85 @@
+ConvertResistsToFire | ?1=DNT-UNUSED ConvertResistsToFire | SortCategory=Other | ?6=36 | ?7=1 | CraftingCategory=BodyArmour + Gloves + Boots + Helmet + Shield + Ring + Amulet + Belt
+ConvertResistsToCold | ?1=DNT-UNUSED ConvertResistsToCold | SortCategory=Other | ?5=1 | ?6=36 | ?7=1 | CraftingCategory=BodyArmour + Gloves + Boots + Helmet + Shield + Ring + Amulet + Belt
+ConvertResistsToLightning | ?1=DNT-UNUSED ConvertResistsToLightning | SortCategory=Other | ?5=2 | ?6=36 | ?7=1 | CraftingCategory=BodyArmour + Gloves + Boots + Helmet + Shield + Ring + Amulet + Belt
+ConvertResistsToChaos | ?1=DNT-UNUSED ConvertResistsToChaos | SortCategory=Other | ?5=3 | ?6=36 | ?7=1 | CraftingCategory=BodyArmour + Gloves + Boots + Helmet + Shield + Ring + Amulet + Belt
+SetInherentSkillLevel1 | ?1=DNT-UNUSED SetInherentSkillLevel1 | SortCategory=Other | ?5=4 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel2 | ?1=DNT-UNUSED SetInherentSkillLevel2 | SortCategory=Other | ?5=5 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel3 | ?1=DNT-UNUSED SetInherentSkillLevel3 | SortCategory=Other | ?5=6 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel4 | ?1=DNT-UNUSED SetInherentSkillLevel4 | SortCategory=Other | ?5=7 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel5 | ?1=DNT-UNUSED SetInherentSkillLevel5 | SortCategory=Other | ?5=8 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel6 | ?1=DNT-UNUSED SetInherentSkillLevel6 | SortCategory=Other | ?5=9 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel7 | ?1=DNT-UNUSED SetInherentSkillLevel7 | SortCategory=Other | ?5=10 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel8 | ?1=DNT-UNUSED SetInherentSkillLevel8 | SortCategory=Other | ?5=11 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel9 | ?1=DNT-UNUSED SetInherentSkillLevel9 | SortCategory=Other | ?5=12 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel10 | ?1=DNT-UNUSED SetInherentSkillLevel10 | SortCategory=Other | ?5=13 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel11 | ?1=DNT-UNUSED SetInherentSkillLevel11 | SortCategory=Other | ?5=14 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel12 | ?1=DNT-UNUSED SetInherentSkillLevel12 | SortCategory=Other | ?5=15 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel13 | ?1=DNT-UNUSED SetInherentSkillLevel13 | SortCategory=Other | ?5=16 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel14 | ?1=DNT-UNUSED SetInherentSkillLevel14 | SortCategory=Other | ?5=17 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel15 | ?1=DNT-UNUSED SetInherentSkillLevel15 | SortCategory=Other | ?5=18 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel16 | ?1=DNT-UNUSED SetInherentSkillLevel16 | SortCategory=Other | ?5=19 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel17 | ?1=DNT-UNUSED SetInherentSkillLevel17 | SortCategory=Other | ?5=20 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel18 | ?1=DNT-UNUSED SetInherentSkillLevel18 | SortCategory=Other | ?5=21 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel19 | ?1=DNT-UNUSED SetInherentSkillLevel19 | SortCategory=Other | ?5=22 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetInherentSkillLevel20 | ?1=DNT-UNUSED SetInherentSkillLevel20 | SortCategory=Other | ?5=23 | ?6=36 | ?7=1 | CraftingCategory=OneHandMelee + TwoHandMelee + OneHandRanged + TwoHandRanged + BodyArmour + Gloves + Boots + Helmet + Shield
+SetGemLevel1 | ?1=DNT-UNUSED SetGemLevel1 | SortCategory=Other | ?5=24 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel2 | ?1=DNT-UNUSED SetGemLevel2 | SortCategory=Other | ?5=25 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel3 | ?1=DNT-UNUSED SetGemLevel3 | SortCategory=Other | ?5=26 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel4 | ?1=DNT-UNUSED SetGemLevel4 | SortCategory=Other | ?5=27 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel5 | ?1=DNT-UNUSED SetGemLevel5 | SortCategory=Other | ?5=28 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel6 | ?1=DNT-UNUSED SetGemLevel6 | SortCategory=Other | ?5=29 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel7 | ?1=DNT-UNUSED SetGemLevel7 | SortCategory=Other | ?5=30 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel8 | ?1=DNT-UNUSED SetGemLevel8 | SortCategory=Other | ?5=31 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel9 | ?1=DNT-UNUSED SetGemLevel9 | SortCategory=Other | ?5=32 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel10 | ?1=DNT-UNUSED SetGemLevel10 | SortCategory=Other | ?5=33 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel11 | ?1=DNT-UNUSED SetGemLevel11 | SortCategory=Other | ?5=34 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel12 | ?1=DNT-UNUSED SetGemLevel12 | SortCategory=Other | ?5=35 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel13 | ?1=DNT-UNUSED SetGemLevel13 | SortCategory=Other | ?5=36 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel14 | ?1=DNT-UNUSED SetGemLevel14 | SortCategory=Other | ?5=37 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel15 | ?1=DNT-UNUSED SetGemLevel15 | SortCategory=Other | ?5=38 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel16 | ?1=DNT-UNUSED SetGemLevel16 | SortCategory=Other | ?5=39 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel17 | ?1=DNT-UNUSED SetGemLevel17 | SortCategory=Other | ?5=40 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel18 | ?1=DNT-UNUSED SetGemLevel18 | SortCategory=Other | ?5=41 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel19 | ?1=DNT-UNUSED SetGemLevel19 | SortCategory=Other | ?5=42 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+SetGemLevel20 | ?1=DNT-UNUSED SetGemLevel20 | SortCategory=Other | ?5=43 | ?6=36 | ?7=1 | CraftingCategory=ActiveSkillGem + UncutSkillGem + UncutReservationGem
+BootsSpirit1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Boots
+BootsMinionLimit1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Boots
+BootsCooldownRecovery1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Boots
+BootsSprintSpeed1 | SortCategory=Prefix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Boots
+GlovesElementalPenetration1 | SortCategory=Prefix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Gloves
+GlovesAttackAreaOfEffect1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Gloves
+GlovesCastSpeed1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Gloves
+GlovesRemnantCollectionRange1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Gloves
+BodyArmourPresenceRadius1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=BodyArmour
+BodyArmourAllAttributes1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=BodyArmour
+HelmetSpellAreaOfEffect1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Helmet
+HelmetManaCostEfficiency1 | SortCategory=Prefix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Helmet
+RingAddedWard1 | SortCategory=Prefix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+RingDamageAsExtraFire1 | SortCategory=Prefix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+RingAttackSpeed | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+RingFireAndColdResistance1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+RingFireAndLightningResistance1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+RingColdAndLightningResistance1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+AmuletGlobalMaximumWard1 | SortCategory=Prefix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Amulet
+AmuletAllResistances1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Amulet
+AmuletEnergyGeneration1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Amulet
+AmuletReviveSpeed1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Amulet
+BeltFlaskGeneration1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Belt
+WeaponSocketEffect1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Weapon
+WeaponDamagePerAilment1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=MartialWeapon + CasterWeapon
+MartialWeaponAilmentChance1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=MartialWeapon
+CasterWeaponMaximumElementalInfusion1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=CasterWeapon
+CasterWeaponMaximumEnergyShield1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=CasterWeapon
+CasterWeaponFocusExposureEffect1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=CasterWeapon
+BucklerParriedMagnitude1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Buckler
+QuiverAdditionalChainChance1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Quiver
+ShieldBucklerIncreasedStunThreshold1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Shield
+SceptreOfferingEffect1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Sceptre
+SceptreMinionMovespeed1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Sceptre
+FocusCurseMagnitude1 | SortCategory=Suffix | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Focus
+HelmetCursedMarkedEnemies1 | ?1=DNT-UNUSED Coming Soon | SortCategory=Other | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Helmet
+RingWardEfficiency1 | ?1=DNT-UNUSED Coming Soon | SortCategory=Other | ?5=44 | ?6=36 | ?7=1 | CraftingCategory=Ring
+BeltRunicWardOnCharmUse1 | ?1=DNT-UNUSED Coming Soon | SortCategory=Other | ?5=44 | ?6=36 | ?7=1
+2HCasterWeaponDamageAsExtraColdWhileNotFullWard1 | ?1=DNT-UNUSED Coming Soon | SortCategory=Other | ?5=44 | ?6=36 | ?7=1
+1HCasterWeaponDamageAsExtraColdWhileNotFullWard1 | ?1=DNT-UNUSED Coming Soon | SortCategory=Other | ?5=44 | ?6=36 | ?7=1
+ShieldBucklerWardGainOnBlock1 | ?1=DNT-UNUSED Coming Soon | SortCategory=Other | ?5=44 | ?6=36 | ?7=1

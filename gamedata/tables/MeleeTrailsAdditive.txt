@@ -1,0 +1,4 @@
+vampiric_boosted | MiscAnimated=VampiricallyBoostedTrail | ?3=1
+makoto_chaos_slash | Stat=play_makoto_chaos_slash_effects_on_strikes | MiscAnimated=MakotoChaosSlash
+lunaris_boosted | MiscAnimated=LunarisBoostedTrail | ?3=1
+holyflame_boosted | MiscAnimated=HolyflameBoostedTrail | ?3=1

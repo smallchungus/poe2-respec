@@ -1,0 +1,5 @@
+Currency | Wombgift=Lavish Wombgift | RewardStringSingle=ReceivedBrequelTreeCurrencyPassivePoint1 | RewardStringMultiple=ReceivedBrequelTreeCurrencyPassivePointN | MaxPoints=15
+Rings | Wombgift=Signet Wombgift | RewardStringSingle=ReceivedBrequelTreeRingPassivePoint1 | RewardStringMultiple=ReceivedBrequelTreeRingPassivePointN | MaxPoints=10
+Amulets | Wombgift=Ornate Wombgift | RewardStringSingle=ReceivedBrequelTreeAmuletPassivePoint1 | RewardStringMultiple=ReceivedBrequelTreeAmuletPassivePointN | MaxPoints=15
+Belts | Wombgift=Banded Wombgift | RewardStringSingle=ReceivedBrequelTreeBeltPassivePoint1 | RewardStringMultiple=ReceivedBrequelTreeBeltPassivePointN | MaxPoints=10
+Breachstones | Wombgift=Revelatory Wombgift | RewardStringSingle=ReceivedBrequelTreeCurrencyPassivePoint1 | RewardStringMultiple=ReceivedBrequelTreeCurrencyPassivePointN | MaxPoints=10

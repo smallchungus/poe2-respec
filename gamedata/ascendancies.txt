@@ -1,0 +1,3293 @@
+PASSIVE Titan [32534] ascendancy start, Titan
+  next to: Stun Buildup [13715], Strength [19424], Armour [29323], Slam Area of Effect [35453], MARAUDER [47175], Life Regeneration [51690]
+
+PASSIVE Slam Area of Effect [35453] small, Titan
+  "Slam Skills have 8% increased Area of Effect"
+  slam_skill_area_of_effect_+% = 8
+  next to: Titan [32534], Earthbreaker [42275]
+
+PASSIVE Slam Area of Effect [38014] small, Titan
+  "Slam Skills have 8% increased Area of Effect"
+  slam_skill_area_of_effect_+% = 8
+  next to: Ancestral Empowerment [3762], Earthbreaker [42275]
+
+PASSIVE Stun Buildup [13715] small, Titan
+  "18% increased Stun Buildup"
+  hit_damage_stun_multiplier_+% = 18
+  next to: Titan [32534], Crushing Impacts [59372]
+
+PASSIVE Stun Buildup [56842] small, Titan
+  "18% increased Stun Buildup"
+  hit_damage_stun_multiplier_+% = 18
+  next to: Crushing Impacts [59372], Mountain Splitter [59540]
+
+PASSIVE Strength [19424] small, Titan
+  "4% increased Strength"
+  strength_+% = 4
+  next to: Titan [32534], Colossal Capacity [60634]
+
+PASSIVE Strength [27418] small, Titan
+  "4% increased Strength"
+  strength_+% = 4
+  next to: Hulking Form [30115], Colossal Capacity [60634]
+
+PASSIVE Life Regeneration [51690] small, Titan
+  "Regenerate 0.5% of maximum Life per second"
+  life_regeneration_rate_per_minute_% = 30
+  next to: Mysterious Lineage [12000], Titan [32534]
+
+PASSIVE Armour [29323] small, Titan
+  "20% increased Armour"
+  physical_damage_reduction_rating_+% = 20
+  next to: Stone Skin [24807], Titan [32534]
+
+PASSIVE Earthbreaker [42275] notable, Titan
+  "35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  your_slam_aftershock_chance_% = 35
+  next to: Slam Area of Effect [35453], Slam Area of Effect [38014]
+
+PASSIVE Ancestral Empowerment [3762] notable, Titan
+  "Every second Slam Skill you use yourself is Ancestrally Boosted"
+  ancestral_slam_every_other_slam = 1
+  next to: Slam Area of Effect [38014]
+
+PASSIVE Mountain Splitter [59540] notable, Titan
+  "Every Third Slam skill that doesn't create Fissures which you use yourself causes 3 additional Aftershocks ahead and to each side of the initial area"
+  num_cascade_aftershocks_every_third_slam = 3
+  next to: Stun Buildup [56842]
+
+PASSIVE Crushing Impacts [59372] notable, Titan
+  "Your Hits are Crushing Blows"
+  "25% more Damage against Heavy Stunned Enemies"
+  crushing_blow = 1
+  titan_damage_+%_final_against_heavy_stunned_enemies = 25
+  next to: Stun Buildup [13715], Stun Buildup [56842]
+
+PASSIVE Hulking Form [30115] notable, Titan
+  "50% increased effect of Small Passive Skills"
+  small_passives_effect_+% = 50
+  next to: Strength [27418]
+
+PASSIVE Colossal Capacity [60634] notable, Titan
+  "Carry a Chest which adds 20 Inventory Slots"
+  titan_expanded_main_inventory = 1
+  next to: Strength [19424], Strength [27418]
+
+PASSIVE Mysterious Lineage [12000] notable, Titan
+  "15% more Maximum Life"
+  titan_maximum_life_+%_final = 15
+  next to: Life Regeneration [51690]
+
+PASSIVE Stone Skin [24807] notable, Titan
+  "50% more Armour from Equipped Body Armour"
+  ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final = 50
+  next to: Armour [29323]
+
+PASSIVE Brute [33812] ascendancy start, Warbringer
+  next to: Warcry Speed [1994], Armour [18585], Block Chance [25935], Armour Break [38769], Totem Life [39365], MARAUDER [47175]
+
+PASSIVE Armour Break [38769] small, Warbringer
+  "Break 25% increased Armour"
+  armour_break_amount_+% = 25
+  next to: Brute [33812], Anvil's Weight [58704]
+
+PASSIVE Armour Break [49380] small, Warbringer
+  "Break 25% increased Armour"
+  armour_break_amount_+% = 25
+  next to: Imploding Impacts [36659], Anvil's Weight [58704]
+
+PASSIVE Armour [18585] small, Warbringer
+  "20% increased Armour"
+  physical_damage_reduction_rating_+% = 20
+  next to: Jade Heritage [6127], Brute [33812]
+
+PASSIVE Warcry Speed [64117] small, Warbringer
+  "20% increased Warcry Speed"
+  warcry_speed_+% = 20
+  not on the tree itself
+
+PASSIVE Warcry Speed [1994] small, Warbringer
+  "20% increased Warcry Speed"
+  warcry_speed_+% = 20
+  next to: Brute [33812], Warcaller's Bellow [47097]
+
+PASSIVE Totem Life [39365] small, Warbringer
+  "20% increased Totem Life"
+  totem_life_+% = 20
+  next to: Brute [33812], Answered Call [39411]
+
+PASSIVE Totem Life [48682] small, Warbringer
+  "20% increased Totem Life"
+  totem_life_+% = 20
+  next to: Answered Call [39411], Wooden Wall [40915]
+
+PASSIVE Block Chance [25935] small, Warbringer
+  "8% increased Block chance"
+  block_chance_+% = 8
+  next to: Renly's Training [23005], Brute [33812]
+
+PASSIVE Block Chance [10072] small, Warbringer
+  "8% increased Block chance"
+  block_chance_+% = 8
+  next to: Renly's Training [23005], Turtle Charm [52068]
+
+PASSIVE Anvil's Weight [58704] notable, Warbringer
+  "Break Armour equal to 10% of Hit Damage dealt"
+  armour_break_damage_%_dealt_as_armour_break = 10
+  next to: Armour Break [38769], Armour Break [49380]
+
+PASSIVE Imploding Impacts [36659] notable, Warbringer
+  "You can Break Enemy Armour to below 0"
+  "Fully Broken Armour you inflict increases all Damage Taken from Hits instead"
+  warbringer_overbreak_armour = 1
+  fully_broken_armour_and_sundered_armour_you_inflict_applies_to_all_damage = 1
+  next to: Armour Break [49380]
+
+PASSIVE Jade Heritage [6127] notable, Warbringer
+  "Gain a stack of Jade every second"
+  max_jade_stacks = 10
+  buildup_jade_every_x_ms = 1000
+  additional_physical_damage_reduction_%_per_jade = 1
+  "Grants Skill: Encase in Jade"
+  next to: Armour [18585]
+
+PASSIVE Warcaller's Bellow [47097] notable, Warbringer
+  "Warcries Explode Corpses dealing 25% of their Life as Physical Damage"
+  "Warcries do not expend their Cooldown when used"
+  corpses_in_your_area_of_effect_explode_dealing_%_maximum_life_physical_damage_on_warcry = 25
+  warcries_bypass_cooldown = 1
+  next to: Warcry Speed [1994]
+
+PASSIVE DNT - UNUSED Greatwolf's Howl [29645] notable, Warbringer
+  "Warcries do not expend their Cooldown when used"
+  warcries_bypass_cooldown = 1
+  not on the tree itself
+
+PASSIVE Answered Call [39411] notable, Warbringer
+  "Trigger Ancestral Spirits when you Summon a Totem"
+  "+1 to maximum number of Summoned Totems"
+  spawn_defender_with_totem = 1
+  number_of_additional_totems_allowed = 1
+  "Grants Skill: Ancestral Spirits"
+  next to: Totem Life [39365], Totem Life [48682]
+
+PASSIVE Wooden Wall [40915] notable, Warbringer
+  "30% of Damage from Hits is taken from your nearest Totem's Life before you"
+  damage_removed_from_your_nearest_totem_before_life_or_es_% = 30
+  next to: Totem Life [48682]
+
+PASSIVE Renly's Training [23005] notable, Warbringer
+  "Gain 35% Base Chance to Block from Equipped Shield instead of the Shield's value"
+  block_chance_from_equipped_shield_is_% = 35
+  next to: Block Chance [10072], Block Chance [25935]
+
+PASSIVE Turtle Charm [52068] notable, Warbringer
+  "You take 15% of damage from Blocked Hits"
+  "Maximum Block chance is 75%"
+  base_block_%_damage_taken = 15
+  maximum_block_chance_override = 75
+  next to: Block Chance [10072]
+
+PASSIVE Smith of Kitava [5852] ascendancy start, Smith of Kitava
+  next to: Fire Damage [5386], Smith's Masterwork [9988], Fire Resistance [14960], Strength [20895], MARAUDER [47175], Melee Damage [47236]
+
+PASSIVE Fire Damage [5386] small, Smith of Kitava
+  "20% increased Fire Damage"
+  fire_damage_+% = 20
+  next to: Smith of Kitava [5852], Heat of the Forge [22541]
+
+PASSIVE Strength [20895] small, Smith of Kitava
+  "5% increased Strength"
+  strength_+% = 5
+  next to: Smith of Kitava [5852], Living Weapon [47184]
+
+PASSIVE Melee Damage [47236] small, Smith of Kitava
+  "20% increased Melee Damage"
+  melee_damage_+% = 20
+  next to: Smith of Kitava [5852], Against the Anvil [60298]
+
+PASSIVE Fire Resistance [14960] small, Smith of Kitava
+  "+8% to Fire Resistance"
+  base_fire_damage_resistance_% = 8
+  next to: Smith of Kitava [5852], Coal Stoker [57959]
+
+PASSIVE Fire Resistance [63401] small, Smith of Kitava
+  "+8% to Fire Resistance"
+  base_fire_damage_resistance_% = 8
+  next to: Forged in Flame [48537], Coal Stoker [57959]
+
+PASSIVE Heat of the Forge [22541] notable, Smith of Kitava
+  "Grants Skill: Fire Spell on Hit"
+  next to: Fire Damage [5386]
+
+PASSIVE Living Weapon [47184] notable, Smith of Kitava
+  "Grants Skill: Manifest Weapon"
+  next to: Strength [20895]
+
+PASSIVE Against the Anvil [60298] notable, Smith of Kitava
+  "Grants Skill: Temper Weapon"
+  next to: Melee Damage [47236]
+
+PASSIVE Coal Stoker [57959] notable, Smith of Kitava
+  "Modifiers to Fire Resistance also grant Cold and Lightning Resistance at 50% of their value"
+  modifiers_to_fire_resistance_also_apply_to_cold_lightning_resistance_at_%_value = 50
+  next to: Fire Resistance [14960], Fire Resistance [63401]
+
+PASSIVE Forged in Flame [48537] notable, Smith of Kitava
+  "Modifiers to Maximum Fire Resistance also grant Maximum Cold and Lightning Resistance"
+  modifiers_to_maximum_fire_resistance_apply_to_maximum_cold_and_lightning_resistance = 1
+  next to: Fire Resistance [63401]
+
+PASSIVE Smith's Masterwork [9988] notable, Smith of Kitava
+  "Can only use a Normal Body Armour"
+  "+200 to Armour for each Connected Notable Passive Skill Allocated"
+  cannot_use_non_normal_body_armour = 1
+  connected_notables_grant_armour_display = 200
+  next to: Internal Layer [110], Smith of Kitava [5852], Leather Bindings [8525], Molten Symbol [9997], Flowing Metal [13772], Kitavan Imprint [16276], Spiked Plates [20195], Tribute to Utula [22908], Heatproofing [25438], Support Straps [49340], Kitavan Engraving [60913], Tantalum Alloy [61039], Dedication to Kitava [64962]
+
+PASSIVE Tantalum Alloy [61039] notable, Smith of Kitava
+  "Body Armour grants +75% to Fire Resistance"
+  body_armour_grants_x_base_fire_damage_resistance_% = 75
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Kitavan Imprint [16276] notable, Smith of Kitava
+  "Body Armour grants 60% increased Glory generation"
+  body_armour_grants_glory_generation_+% = 60
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Spiked Plates [20195] notable, Smith of Kitava
+  "Body Armour grants 100% increased Thorns damage"
+  body_armour_grants_thorns_damage_+% = 100
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Support Straps [49340] notable, Smith of Kitava
+  "Body Armour grants 20% increased Strength"
+  body_armour_grants_x_strength_+% = 20
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Kitavan Engraving [60913] notable, Smith of Kitava
+  "Body Armour grants 15% increased maximum Life"
+  body_armour_grants_x_maximum_life_+% = 15
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Tribute to Utula [22908] notable, Smith of Kitava
+  "Body Armour grants 30% increased Spirit"
+  body_armour_grants_spirit_+% = 30
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Leather Bindings [8525] notable, Smith of Kitava
+  "Body Armour grants regenerate 3% of maximum Life per second"
+  body_armour_grants_x_life_regeneration_rate_per_minute_% = 180
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Flowing Metal [13772] notable, Smith of Kitava
+  "Body Armour grants +50% of Armour also applies to Elemental Damage"
+  body_armour_grants_armour_%_applies_to_fire_cold_lightning_damage = 50
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Molten Symbol [9997] notable, Smith of Kitava
+  "Body Armour grants 25% of Physical Damage from Hits taken as Fire Damage"
+  body_armour_grants_x_physical_damage_taken_%_as_fire = 25
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Internal Layer [110] notable, Smith of Kitava
+  "Body Armour grants Hits against you have 100% reduced Critical Damage Bonus"
+  body_armour_grants_x_base_self_critical_strike_multiplier_-% = 100
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Dedication to Kitava [64962] notable, Smith of Kitava
+  "Body Armour grants +100% of Armour also applies to Chaos Damage"
+  body_armour_grants_base_armour_applies_to_chaos_damage = 1
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Heatproofing [25438] notable, Smith of Kitava
+  "Body Armour grants Unaffected by Damaging Ailments"
+  body_armour_grants_unaffected_by_damaging_ailments = 1
+  base_physical_damage_reduction_rating_no_display = 200
+  next to: Smith's Masterwork [9988]
+
+PASSIVE Deadeye [46990] ascendancy start, Deadeye
+  next to: Skill Speed [3987], Frenzy Charge Duration [24295], Projectile Damage [39723], Mark Effect [49165], RANGER [50459], Projectile Speed [61461]
+
+PASSIVE Projectile Speed [46854] small, Deadeye
+  "10% increased Projectile Speed"
+  base_projectile_speed_+% = 10
+  next to: Endless Munitions [12033], Projectile Proximity Specialisation [42416]
+
+PASSIVE Projectile Speed [61461] small, Deadeye
+  "10% increased Projectile Speed"
+  base_projectile_speed_+% = 10
+  next to: Projectile Proximity Specialisation [42416], Deadeye [46990]
+
+PASSIVE Skill Speed [3987] small, Deadeye
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Gathering Winds [30], Deadeye [46990]
+
+PASSIVE Mark Effect [29871] small, Deadeye
+  "12% increased Effect of your Mark Skills"
+  mark_effect_+% = 12
+  next to: Bullseye [24226], Called Shots [59913]
+
+PASSIVE Frenzy Charge Duration [24295] small, Deadeye
+  "25% increased Frenzy Charge Duration"
+  base_frenzy_charge_duration_+% = 25
+  next to: Avidity [37336], Deadeye [46990]
+
+PASSIVE Frenzy Charge Duration [35801] small, Deadeye
+  "25% increased Frenzy Charge Duration"
+  base_frenzy_charge_duration_+% = 25
+  next to: Thrilling Chase [23508], Avidity [37336]
+
+PASSIVE Mark Effect [49165] small, Deadeye
+  "12% increased Effect of your Mark Skills"
+  mark_effect_+% = 12
+  next to: Deadeye [46990], Called Shots [59913]
+
+PASSIVE Projectile Damage [39723] small, Deadeye
+  "12% increased Projectile Damage"
+  projectile_damage_+% = 12
+  next to: Mirage Deadeye [5817], Deadeye [46990]
+
+PASSIVE Endless Munitions [12033] notable, Deadeye
+  "Skills fire an additional Projectile"
+  number_of_additional_projectiles = 1
+  next to: Projectile Speed [46854]
+
+PASSIVE Far Shot [59542] notable, Deadeye
+  "Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach 20% after 7 metres"
+  deadeye_projectile_damage_+%_final_max_as_distance_travelled_increases = 20
+  not on the tree itself
+
+PASSIVE Point Blank [41875] notable, Deadeye
+  "Projectiles deal 20% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres"
+  deadeye_projectile_damage_+%_final_max_as_distance_travelled_decreases = 20
+  not on the tree itself
+
+PASSIVE Projectile Proximity Specialisation [42416] notable, Deadeye
+  next to: Projectile Speed [46854], Projectile Speed [61461]
+
+PASSIVE Gathering Winds [30] notable, Deadeye
+  "Gain Tailwind on Skill use"
+  gain_tailwind_stack_on_skill_use = 1
+  next to: Skill Speed [3987]
+
+PASSIVE Mirage Deadeye [5817] notable, Deadeye
+  "Grants Skill: Mirage Deadeye"
+  next to: Projectile Damage [39723]
+
+PASSIVE Avidity [37336] notable, Deadeye
+  "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+  chance_to_gain_1_more_frenzy_charge_% = 50
+  next to: Frenzy Charge Duration [24295], Frenzy Charge Duration [35801]
+
+PASSIVE Thrilling Chase [23508] notable, Deadeye
+  "Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled"
+  chance_%_to_double_effect_of_removing_frenzy_charges = 50
+  next to: Frenzy Charge Duration [35801]
+
+PASSIVE Called Shots [59913] notable, Deadeye
+  "Grants Skill: Called Shots"
+  next to: Mark Effect [29871], Mark Effect [49165]
+
+PASSIVE Bullseye [24226] notable, Deadeye
+  "Apply 10 Critical Weakness to Enemies when Consuming a Mark on them"
+  apply_X_critical_weakness_on_consuming_mark = 10
+  next to: Mark Effect [29871]
+
+PASSIVE Pathfinder [1583] ascendancy start, Pathfinder
+  next to: Life Flask Charges [16], Skill Speed [9798], Passive Points [12183], Poison Effect [14508], Evasion [39292], Mana Flask Charges [49503], RANGER [50459]
+
+PASSIVE Poison Effect [14508] small, Pathfinder
+  "12% increased Magnitude of Poison you inflict"
+  base_poison_effect_+% = 12
+  next to: Pathfinder [1583], Overwhelming Toxicity [29074]
+
+PASSIVE Poison Effect [61804] small, Pathfinder
+  "12% increased Magnitude of Poison you inflict"
+  base_poison_effect_+% = 12
+  not on the tree itself
+
+PASSIVE Skill Speed [33736] small, Pathfinder
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Relentless Pursuit [24868], Running Assault [61991]
+
+PASSIVE Skill Speed [9798] small, Pathfinder
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Pathfinder [1583], Relentless Pursuit [24868]
+
+PASSIVE Evasion [39292] small, Pathfinder
+  "20% increased Evasion Rating"
+  evasion_rating_+% = 20
+  next to: Sustainable Practices [40], Pathfinder [1583]
+
+PASSIVE Life Flask Charges [16] small, Pathfinder
+  "20% increased Life Flask Charges gained"
+  life_flask_charges_gained_+% = 20
+  next to: Pathfinder [1583], Enduring Elixirs [41619]
+
+PASSIVE Mana Flask Charges [49503] small, Pathfinder
+  "20% increased Mana Flask Charges gained"
+  mana_flask_charges_gained_+% = 20
+  next to: Pathfinder [1583], Brew Concoction [57141]
+
+PASSIVE Passive Points [12183] small, Pathfinder
+  "Grants 1 Passive Skill Point"
+  next to: Pathfinder [1583], Path Seeker [16433]
+
+PASSIVE Passive Points [36676] small, Pathfinder
+  "Grants 1 Passive Skill Point"
+  next to: Path Seeker [16433], Traveller's Wisdom [46454]
+
+PASSIVE Running Assault [61991] notable, Pathfinder
+  "40% less Movement Speed Penalty from using Skills while moving"
+  "Cannot be Heavy Stunned while Sprinting"
+  deadeye_movement_speed_penalty_+%_final_while_performing_action = -40
+  cannot_be_heavy_stunned_while_sprinting = 1
+  next to: Skill Speed [33736]
+
+PASSIVE Relentless Pursuit [24868] notable, Pathfinder
+  "Your speed is unaffected by Slows"
+  slows_have_no_potency_on_you = 1
+  next to: Skill Speed [9798], Skill Speed [33736]
+
+PASSIVE Overwhelming Toxicity [29074] notable, Pathfinder
+  "Double the number of your Poisons that targets can be affected by at the same time"
+  "50% less Poison Duration"
+  double_number_of_poison_you_can_inflict = 1
+  pathfinder_poison_duration_+%_final = -50
+  next to: Poison Effect [14508]
+
+PASSIVE Sustainable Practices [40] notable, Pathfinder
+  "60% of Evasion Rating also grants Elemental Damage reduction"
+  elemental_damage_reduction_%_from_evasion_rating = 60
+  next to: Evasion [39292]
+
+PASSIVE Enduring Elixirs [41619] notable, Pathfinder
+  "Life Flask Effects are not removed when Unreserved Life is Filled / Life Flask Effects do not Queue"
+  life_flask_effects_are_not_removed_at_full_life = 1
+  next to: Life Flask Charges [16]
+
+PASSIVE Brew Concoction [57141] notable, Pathfinder
+  next to: Mana Flask Charges [49503]
+
+PASSIVE Explosive Concoction [38004] notable, Pathfinder
+  "Grants Skill: Explosive Concoction"
+  not on the tree itself
+
+PASSIVE Shattering Concoction [18940] notable, Pathfinder
+  "Grants Skill: Shattering Concoction"
+  not on the tree itself
+
+PASSIVE Fulminating Concoction [56618] notable, Pathfinder
+  "Grants Skill: Fulminating Concoction"
+  not on the tree itself
+
+PASSIVE Acidic Concoction [58379] notable, Pathfinder
+  "Grants Skill: Acidic Concoction"
+  not on the tree itself
+
+PASSIVE Bleeding Concoction [9710] notable, Pathfinder
+  "Grants Skill: Bleeding Concoction"
+  not on the tree itself
+
+PASSIVE Path Seeker [16433] notable, Pathfinder
+  next to: Passive Points [12183], Path of the Sorceress [12795], Passive Points [36676], Path of the Warrior [57253]
+
+PASSIVE Path of the Sorceress [12795] choice, Pathfinder
+  "Can Allocate Passive Skills from the Sorceress's starting point"
+  display_can_take_character_start_point = 3
+  "Grants 4 Passive Skill Points"
+  next to: Spell Damage [4739], Path Seeker [16433], Energy Shield [44871]
+
+PASSIVE Path of the Warrior [57253] choice, Pathfinder
+  "Can Allocate Passive Skills from the Warrior's starting point"
+  display_can_take_character_start_point = 1
+  "Grants 4 Passive Skill Points"
+  next to: Melee Damage [3936], Path Seeker [16433], Armour [38646]
+
+PASSIVE Traveller's Wisdom [46454] notable, Pathfinder
+  "Attribute Passive Skills can instead grant 5% increased Damage / Attribute Passive Skills can instead grant 5% increased Armour, Evasion and Energy Shield / Attribute Passive Skills can instead grant 5% increased Cost Efficiency"
+  display_travellers_wisdom_extra_attribute_options = 1
+  next to: Passive Points [36676]
+
+PASSIVE Amazon [41736] ascendancy start, Amazon
+  next to: Life Leech [2702], Flask Recovery [5563], Evasion [6109], Skill Speed [35033], Accuracy [46071], RANGER [50459], Elemental Damage [60662]
+
+PASSIVE Accuracy [46071] small, Amazon
+  "12% increased Accuracy Rating"
+  accuracy_rating_+% = 12
+  next to: Critical Strike [9294], Amazon [41736]
+
+PASSIVE Accuracy [528] small, Amazon
+  "12% increased Accuracy Rating"
+  accuracy_rating_+% = 12
+  next to: Critical Strike [9294], Penetrate [41008]
+
+PASSIVE Skill Speed [35033] small, Amazon
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Amazon [41736], Predatory Instinct [55796]
+
+PASSIVE Skill Speed [43095] small, Amazon
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: In for the Kill [35187], Predatory Instinct [55796]
+
+PASSIVE Elemental Damage [60662] small, Amazon
+  "12% increased Elemental Damage"
+  elemental_damage_+% = 12
+  next to: Elemental Surge [7979], Amazon [41736]
+
+PASSIVE Elemental Damage [19233] small, Amazon
+  "12% increased Elemental Damage"
+  elemental_damage_+% = 12
+  next to: Elemental Surge [7979], Surging Avatar [42441]
+
+PASSIVE Flask Recovery [5563] small, Amazon
+  "20% increased Life and Mana Recovery from Flasks"
+  flask_life_and_mana_to_recover_+% = 20
+  next to: Amazon [41736], Azmeri Brew [47312]
+
+PASSIVE Evasion [6109] small, Amazon
+  "20% increased Evasion Rating"
+  evasion_rating_+% = 20
+  next to: Amazon [41736], Stalking Panther [63254]
+
+PASSIVE Life Leech [2702] small, Amazon
+  "12% increased amount of Life Leeched"
+  base_life_leech_amount_+% = 12
+  next to: Mystic Harvest [3065], Amazon [41736]
+
+PASSIVE Critical Strike [9294] notable, Amazon
+  "Chance to Hit with Attacks can exceed 100% / Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks"
+  gain_additional_crit_chance_from_%_chance_to_hit_over_100 = 25
+  next to: Accuracy [528], Accuracy [46071]
+
+PASSIVE Penetrate [41008] notable, Amazon
+  "Attacks using your Weapons have Added Physical Damage equal / to 25% of the Accuracy Rating on the Weapon"
+  real_weapon_attack_added_physical_damage_%_of_weapon_item_accuracy = 25
+  next to: Accuracy [528]
+
+PASSIVE Predatory Instinct [55796] notable, Amazon
+  "Reveal Weaknesses against Rare and Unique enemies"
+  "25% more damage against enemies with an Open Weakness"
+  bloodlust_reveal_weakness = 1
+  damage_+%_final_against_bloodlusting_enemies = 25
+  next to: Skill Speed [35033], Skill Speed [43095]
+
+PASSIVE In for the Kill [35187] notable, Amazon
+  "20% increased Movement Speed while an enemy with an Open Weakness is in your Presence"
+  "40% increased Skill Speed while an enemy with an Open Weakness is in your Presence"
+  movement_speed_+%_against_bloodlusting_enemies = 20
+  skill_speed_+%_against_bloodlusting_enemies = 40
+  next to: Skill Speed [43095]
+
+PASSIVE Surging Avatar [42441] notable, Amazon
+  "When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge"
+  "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge"
+  "When you Consume a Charge, Trigger Elemental Surge to gain 1 Lightning Surge"
+  gain_X_instilling_cold_when_charge_is_consumed = 1
+  gain_X_instilling_fire_when_charge_is_consumed = 1
+  gain_X_instilling_lightning_when_charge_is_consumed = 1
+  next to: Elemental Damage [19233]
+
+PASSIVE Elemental Surge [7979] notable, Amazon
+  "When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge"
+  "When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge"
+  "When you Consume a Charge, Trigger Elemental Surge to gain 1 Lightning Surge"
+  gain_X_instilling_cold_when_charge_is_consumed = 1
+  gain_X_instilling_fire_when_charge_is_consumed = 1
+  gain_X_instilling_lightning_when_charge_is_consumed = 1
+  "Grants Skill: Elemental Surge"
+  next to: Elemental Damage [19233], Elemental Damage [60662]
+
+PASSIVE Azmeri Brew [47312] notable, Amazon
+  "Life Flasks also recover Mana / Mana Flasks also recover Life"
+  life_mana_flasks_restore_mana_life = 1
+  next to: Flask Recovery [5563]
+
+PASSIVE Stalking Panther [63254] notable, Amazon
+  "Evasion Rating from Equipped Helmet, Gloves and Boots is doubled"
+  "Evasion Rating from Equipped Body Armour is halved"
+  double_evasion_rating_from_gloves_helmets_boots = 1
+  halve_evasion_rating_from_body = 1
+  next to: Evasion [6109]
+
+PASSIVE Mystic Harvest [3065] notable, Amazon
+  "Life Leech recovers based on your Elemental damage as well as Physical damage"
+  life_leech_also_recovers_based_on_elemental_damage_types = 1
+  next to: Life Leech [2702]
+
+PASSIVE Spirit Walker [63493] ascendancy start, Spirit Walker
+  next to: Spirit [5733], Movement Speed [26294], Sacred Unity [28254], Shared Companion Damage [37769], Companion Life and Area [45228], RANGER [50459], Projectile Damage [62424]
+
+PASSIVE Movement Speed [26294] small, Spirit Walker
+  "2% increased Movement Speed"
+  base_movement_velocity_+% = 2
+  next to: Vivid Stampede [41401], Spirit Walker [63493]
+
+PASSIVE Movement Speed [62702] small, Spirit Walker
+  "2% increased Movement Speed"
+  base_movement_velocity_+% = 2
+  next to: The Catha's Guidance [27773], Vivid Stampede [41401]
+
+PASSIVE Shared Companion Damage [37769] small, Spirit Walker
+  "Companions deal 10% increased Damage"
+  "10% increased Damage while your Companion is in your Presence"
+  companion_damage_+% = 10
+  damage_+%_while_in_presence_of_companion = 10
+  next to: Wild Protector [62743], Spirit Walker [63493]
+
+PASSIVE Shared Companion Damage [21519] small, Spirit Walker
+  "Companions deal 10% increased Damage"
+  "10% increased Damage while your Companion is in your Presence"
+  companion_damage_+% = 10
+  damage_+%_while_in_presence_of_companion = 10
+  next to: The Mórrigan's Balance [765], Wild Protector [62743]
+
+PASSIVE Projectile Damage [62424] small, Spirit Walker
+  "12% increased Projectile Damage"
+  projectile_damage_+% = 12
+  next to: Primal Bounty [46070], Spirit Walker [63493]
+
+PASSIVE Projectile Damage [41085] small, Spirit Walker
+  "12% increased Projectile Damage"
+  projectile_damage_+% = 12
+  next to: The Mhacha's Gift [4367], Primal Bounty [46070]
+
+PASSIVE Companion Life and Area [45228] small, Spirit Walker
+  "Companions have 15% increased maximum Life"
+  "Companions have 10% increased Area of Effect"
+  companion_maximum_life_+% = 15
+  companion_area_of_effect_+% = 10
+  next to: The Natural Order [39887], Spirit Walker [63493]
+
+PASSIVE Spirit [5733] small, Spirit Walker
+  "+10 to Spirit"
+  base_spirit = 10
+  next to: Idolatry [56489], Spirit Walker [63493]
+
+PASSIVE Vivid Stampede [41401] notable, Spirit Walker
+  "Gain a Vivid Wisp for every 10 metres you move, up to a maximum of 3 / Expend all Vivid Wisps to trigger Vivid Stampede when you Attack"
+  vivid_stag_maximum_stag_wisps_allowed = 3
+  vivid_stag_metres_travled_per_wisp_gain = 10
+  "Grants Skill: Vivid Stampede"
+  next to: Movement Speed [26294], Movement Speed [62702]
+
+PASSIVE The Catha's Guidance [27773] notable, Spirit Walker
+  "Gain a Vivid Wisp when Vivid Stampede ends"
+  "Stags deal 20% more damage per leap"
+  "Stags have 20% more Shock Magnitude per leap"
+  ascendancy_vivid_stag_gain_wisps_on_end = 1
+  vivid_stag_damage_%_final_per_cascade = 20
+  vivid_stag_shock_effect_%_final_per_cascade = 20
+  next to: Movement Speed [62702]
+
+PASSIVE Wild Protector [62743] notable, Spirit Walker
+  "Grants Skill: Wild Protector"
+  next to: Shared Companion Damage [21519], Shared Companion Damage [37769]
+
+PASSIVE The Mórrigan's Balance [765] notable, Spirit Walker
+  "Companions gain added Attack damage equal to 60% of your main hand Weapon's damage"
+  weapon_damage_%_granted_to_companions = 60
+  next to: Shared Companion Damage [21519]
+
+PASSIVE Primal Bounty [46070] notable, Spirit Walker
+  "Gain a Primal Owl Feather every 4 seconds, up to a maximum of 3 / Expend an Owl Feather when you Dodge to trigger Primal Bounty"
+  owl_feather_max_bonus_to_stack = 1
+  "Grants Skill: Primal Bounty"
+  next to: Projectile Damage [41085], Projectile Damage [62424]
+
+PASSIVE The Mhacha's Gift [4367] notable, Spirit Walker
+  "Dodging can expend up to 3 Owl Feathers, granting Primal Bounty 100% more / Empowerment effect per additional Feather expended"
+  "Gain Owl Feathers 50% faster"
+  consume_all_owl_feathers_on_dodge = 1
+  owl_feather_max_bonus_to_stack = 2
+  owl_feather_gain_frequency_+% = 50
+  next to: Projectile Damage [41085]
+
+PASSIVE The Natural Order [39887] notable, Spirit Walker
+  "Tame Beast can capture Unique Beasts / Can have up to one Unique Tamed Beast summoned"
+  "Unique Tamed Beasts are Possessed by random Azmeri Spirits, changing every 20 seconds"
+  "Unique Tamed Beasts have 30% increased movement speed"
+  tame_beast_can_target_unique_beasts = 1
+  tamed_beasts_randomly_possessed_every_x_ms = 20000
+  tame_beasts_unique_damage_+%_final = 0
+  tame_beasts_unique_skill_speed_+% = 0
+  tame_beasts_unique_movement_velocity_+% = 30
+  next to: Companion Life and Area [45228]
+
+PASSIVE Idolatry [56489] notable, Spirit Walker
+  "2% increased Reservation Efficiency of Skills per Idol in your Equipment"
+  "Companions deal 10% increased damage per Idol in your Equipment"
+  "-4% to all Elemental Resistances per non-Idol Augment in your Equipment"
+  reservation_efficiency_+%_of_skills_per_socketed_idol = 2
+  companion_damage_+%_per_socketed_idol = 10
+  resist_all_elements_%_per_socketed_non_idol_augment = -4
+  next to: Spirit [5733]
+
+PASSIVE Sacred Unity [28254] notable, Spirit Walker
+  "Bear Spirit gains Embrace of the Wild"
+  "Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground"
+  "Vivid Stags leap towards enemies"
+  ascendancy_bear_companion_life_regeneration_rate_per_minute_% = 120
+  ascendancy_bear_companion_takes_%_damage_before_you = 8
+  multishot_empowered_central_projectile_drops_feathered_ground_for_duration_ms = 6000
+  ascendancy_vivid_stag_home_in_on_enemies_within_X_angle_in_front = 120
+  ascendancy_spirit_walker_sacred_notable_taken = 1
+  next to: Spirit Walker [63493]
+
+PASSIVE Ritualist [36365] ascendancy start, Ritualist
+  next to: Physical Damage [11776], Reduced Resistances [17058], Movement Speed [22661], Reduced Spirit [42017], RANGER [50459], Life Recovery Rate [58149], Reduced Mana [58574], Charm Charges [60859]
+
+PASSIVE Reduced Mana [58574] small, Ritualist
+  "30% reduced maximum Mana"
+  maximum_mana_+% = -30
+  next to: Unfurled Finger [34785], Ritualist [36365]
+
+PASSIVE Reduced Spirit [42017] small, Ritualist
+  "25% reduced Spirit"
+  spirit_+% = -25
+  next to: Unfurled Finger [34785], Ritualist [36365]
+
+PASSIVE Reduced Resistances [17058] small, Ritualist
+  "-20% to all Elemental Resistances"
+  base_resist_all_elements_% = -20
+  next to: Unfurled Finger [34785], Ritualist [36365]
+
+PASSIVE Attributes [3223] small, Ritualist
+  "3% increased Attributes"
+  all_attributes_+% = 3
+  next to: Mystic Attunement [7068], Unfurled Finger [34785]
+
+PASSIVE Charm Charges [37972] small, Ritualist
+  "15% increased Charm Charges gained"
+  charm_charges_gained_+% = 15
+  next to: Intricate Sigils [4891], Mind Phylacteries [18280]
+
+PASSIVE Charm Charges [60859] small, Ritualist
+  "15% increased Charm Charges gained"
+  charm_charges_gained_+% = 15
+  next to: Intricate Sigils [4891], Ritualist [36365]
+
+PASSIVE Life Recovery Rate [58149] small, Ritualist
+  "10% increased Life Recovery rate"
+  life_recovery_rate_+% = 10
+  next to: Ritualist [36365], Wildwood Persistence [62804]
+
+PASSIVE Physical Damage [11776] small, Ritualist
+  "15% increased Physical Damage"
+  physical_damage_+% = 15
+  next to: Ritualist [36365], Corrupted Lifeforce [37046]
+
+PASSIVE Movement Speed [30100] small, Ritualist
+  "3% increased Movement Speed"
+  base_movement_velocity_+% = 3
+  next to: As the Whispers Demand [30233], Devotion to the King [38813]
+
+PASSIVE Movement Speed [22661] small, Ritualist
+  "3% increased Movement Speed"
+  base_movement_velocity_+% = 3
+  next to: As the Whispers Demand [30233], Ritualist [36365]
+
+PASSIVE Mystic Attunement [7068] notable, Ritualist
+  "25% increased bonuses gained from Equipped Rings and Amulets"
+  equipped_jewellery_effect_of_bonuses_+% = 25
+  next to: Attributes [3223]
+
+PASSIVE Unfurled Finger [34785] notable, Ritualist
+  "+1 Ring Slot"
+  enable_ring_slot_3 = 1
+  next to: Attributes [3223], Reduced Resistances [17058], Reduced Spirit [42017], Reduced Mana [58574]
+
+PASSIVE Intricate Sigils [4891] notable, Ritualist
+  "20% more Charm Charges gained"
+  "+1 Charm Slot"
+  primalist_charm_charges_gained_+%_final = 20
+  num_charm_slots = 1
+  next to: Charm Charges [37972], Charm Charges [60859]
+
+PASSIVE Mind Phylacteries [18280] notable, Ritualist
+  "Can instead consume 20% of maximum Mana to trigger Charms with insufficient charges"
+  drain_%_max_mana_to_activate_expended_charms = 20
+  next to: Charm Charges [37972]
+
+PASSIVE Wildwood Persistence [62804] notable, Ritualist
+  "10% increased Life Recovery rate per 5% missing Unreserved Life"
+  "Immune to Corrupted Blood"
+  "Elemental Damage also Contributes to Bleeding Magnitude"
+  life_recovery_rate_+%_per_5%_missing_life = 10
+  immune_to_corrupted_blood = 1
+  elemental_damage_can_inflict_bleeding = 1
+  next to: Life Recovery Rate [58149]
+
+PASSIVE Corrupted Lifeforce [37046] notable, Ritualist
+  "15% more Damage against Enemies affected by Blood Boils"
+  ascendancy_ritualist_damage_+%_final_vs_enemies_affected_by_blood_boil = 15
+  "Grants Skill: Blood Boil"
+  next to: Physical Damage [11776]
+
+PASSIVE As the Whispers Demand [30233] notable, Ritualist
+  head_hunt_without_a_corpse = 1
+  "Grants Skill: Ritual Sacrifice"
+  next to: Movement Speed [22661], Movement Speed [30100]
+
+PASSIVE Devotion to the King [38813] notable, Ritualist
+  "Grants Skill: Queen's Procession"
+  next to: Movement Speed [30100]
+
+PASSIVE Infernalist [32699] ascendancy start, Infernalist
+  next to: Life [7793], Minion Damage [23880], Mana [24135], Minion Life [39470], WITCH [54447], Cooldown Recovery Rate [63484], Spell Damage [64379]
+
+PASSIVE Life [19482] small, Infernalist
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Altered Flesh [18348], Beidat's Gaze [36564]
+
+PASSIVE Life [46016] small, Infernalist
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Altered Flesh [18348], Beidat's Hand [24039]
+
+PASSIVE Life [8854] small, Infernalist
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Altered Flesh [18348], Beidat's Will [46644]
+
+PASSIVE Life [7793] small, Infernalist
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Altered Flesh [18348], Infernalist [32699]
+
+PASSIVE Spell Damage [64379] small, Infernalist
+  "12% increased Spell Damage"
+  spell_damage_+% = 12
+  next to: Demonic Possession [25239], Infernalist [32699]
+
+PASSIVE Spell Damage [63894] small, Infernalist
+  "12% increased Spell Damage"
+  spell_damage_+% = 12
+  next to: Demonic Possession [25239], Mastered Darkness [61267]
+
+PASSIVE Minion Damage [23880] small, Infernalist
+  "Minions deal 15% increased Damage"
+  minion_damage_+% = 15
+  next to: Vassal of K'Tash [13174], Infernalist [32699]
+
+PASSIVE Cooldown Recovery Rate [63484] small, Infernalist
+  "6% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 6
+  next to: Infernal Covenant [18158], Infernalist [32699]
+
+PASSIVE Mana [24135] small, Infernalist
+  "3% increased maximum Mana"
+  maximum_mana_+% = 3
+  next to: Infernalist [32699], Pyromantic Pact [34419]
+
+PASSIVE Minion Life [39470] small, Infernalist
+  "Minions have 12% increased maximum Life"
+  minion_maximum_life_+% = 12
+  next to: Loyal Hellhound [17754], Infernalist [32699]
+
+PASSIVE Minion Revive Speed [770] small, Infernalist
+  "Minions Revive 10% faster"
+  minion_resummon_speed_+% = 10
+  next to: Loyal Pack [10694], Loyal Hellhound [17754]
+
+PASSIVE Beidat's Gaze [36564] notable, Infernalist
+  "+1 to Maximum Mana per 6 Maximum Life"
+  "Reserves 33% of Life"
+  ascendancy_beidats_gaze_mana_+_per_X_maximum_life = 6
+  life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_% = 33
+  next to: Life [19482]
+
+PASSIVE Beidat's Hand [24039] notable, Infernalist
+  "+1 to Maximum Energy Shield per 8 Maximum Life"
+  "Reserves 33% of Life"
+  ascendancy_beidats_hand_energy_shield_+_per_X_maximum_life = 8
+  life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_% = 33
+  next to: Life [46016]
+
+PASSIVE Beidat's Will [46644] notable, Infernalist
+  "+1 to Maximum Spirit per 25 Maximum Life"
+  "Reserves 33% of Life"
+  ascendancy_beidats_will_spirit_+_per_X_maximum_life = 25
+  life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_% = 33
+  next to: Life [8854]
+
+PASSIVE Altered Flesh [18348] notable, Infernalist
+  "15% of Physical Damage taken as Fire Damage"
+  "20% of Cold Damage taken as Fire Damage"
+  "20% of Lightning Damage taken as Fire Damage"
+  physical_hit_and_dot_damage_%_taken_as_fire = 15
+  cold_hit_and_dot_damage_%_taken_as_fire = 20
+  lightning_hit_and_dot_damage_%_taken_as_fire = 20
+  next to: Life [7793], Life [8854], Life [19482], Life [46016]
+
+PASSIVE Demonic Possession [25239] notable, Infernalist
+  max_demon_form_stacks = 10
+  "Grants Skill: Demon Form"
+  next to: Spell Damage [63894], Spell Damage [64379]
+
+PASSIVE Mastered Darkness [61267] notable, Infernalist
+  "Demonflame has no maximum"
+  demon_form_has_no_max_stacks = 1
+  next to: Spell Damage [63894]
+
+PASSIVE Vassal of K'Tash [13174] notable, Infernalist
+  "Grants Skill: Demon Magus"
+  next to: Minion Damage [23880]
+
+PASSIVE Infernal Covenant [18158] notable, Infernalist
+  next to: Cooldown Recovery Rate [63484]
+
+PASSIVE Surrender to Beidat [60556] notable, Infernalist
+  "Grants Skill: Covenant of Beidat"
+  not on the tree itself
+
+PASSIVE Surrender to Ghorr [14424] notable, Infernalist
+  "Grants Skill: Covenant of Ghorr"
+  not on the tree itself
+
+PASSIVE Surrender to K'Tash [10155] notable, Infernalist
+  "Grants Skill: Covenant of K'Tash"
+  not on the tree itself
+
+PASSIVE Pyromantic Pact [34419] notable, Infernalist
+  "Gain 5% of Damage as Extra Fire Damage"
+  non_skill_base_all_damage_%_to_gain_as_fire = 5
+  mana_globe_is_lava = 1
+  "Grants Skill: Pyromantic Pact"
+  next to: Mana [24135]
+
+PASSIVE Loyal Hellhound [17754] notable, Infernalist
+  "Grants Skill: Summon Infernal Hound"
+  next to: Minion Revive Speed [770], Minion Life [39470]
+
+PASSIVE Loyal Pack [10694] notable, Infernalist
+  "Summon 2 additional Infernal Hounds"
+  number_of_infernal_familiars_allowed = 2
+  next to: Minion Revive Speed [770]
+
+PASSIVE Blood Mage [59822] ascendancy start, Blood Mage
+  next to: Sanguimancy [8415], WITCH [54447]
+
+PASSIVE Spell Critical Chance [30117] small, Blood Mage
+  "12% increased Critical Hit Chance for Spells"
+  spell_critical_strike_chance_+% = 12
+  next to: Sanguimancy [8415], Sunder the Flesh [26383]
+
+PASSIVE Life Leech [48551] small, Blood Mage
+  "12% increased amount of Life Leeched"
+  base_life_leech_amount_+% = 12
+  next to: Vitality Siphon [23416], Sanguine Tides [52703]
+
+PASSIVE Life [7656] small, Blood Mage
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  not on the tree itself
+
+PASSIVE Physical Damage [62388] small, Blood Mage
+  "15% increased Physical Damage"
+  physical_damage_+% = 15
+  next to: Sanguimancy [8415], Blood Barbs [26282]
+
+PASSIVE Curse Effect [30071] small, Blood Mage
+  "6% increased Curse Magnitudes"
+  curse_effect_+% = 6
+  next to: Sanguimancy [8415], Whispers of the Flesh [27667]
+
+PASSIVE Life Leech [59342] small, Blood Mage
+  "12% increased amount of Life Leeched"
+  base_life_leech_amount_+% = 12
+  next to: Sanguimancy [8415], Vitality Siphon [23416]
+
+PASSIVE Life [3165] small, Blood Mage
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Sanguimancy [8415], Grasping Wounds [56162]
+
+PASSIVE Life [50192] small, Blood Mage
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Crimson Power [31223], Grasping Wounds [56162]
+
+PASSIVE Minion Damage [47442] small, Blood Mage
+  "Minions deal 15% increased Damage"
+  minion_damage_+% = 15
+  next to: Sanguimancy [8415], Dominion of Blood [65518]
+
+PASSIVE Minion Damage [13254] small, Blood Mage
+  "Minions deal 15% increased Damage"
+  minion_damage_+% = 15
+  next to: DNT Risen Flesh [53403], Dominion of Blood [65518]
+
+PASSIVE Sanguine Tides [52703] notable, Blood Mage
+  "Life Leech effects are not removed when Unreserved Life is Filled"
+  base_life_leech_does_not_stop_at_full_life = 1
+  "Grants Skill: Blood Reservoir"
+  next to: Life Leech [48551]
+
+PASSIVE Sunder the Flesh [26383] notable, Blood Mage
+  "Base Critical Hit Chance for Spells is 15%"
+  base_spell_critical_strike_chance_override_permyriad = 1500
+  next to: Spell Critical Chance [30117]
+
+PASSIVE Sanguimancy [8415] notable, Blood Mage
+  "Skills gain a Base Life Cost equal to Base Mana Cost"
+  skill_cost_base_life_equal_to_base_mana = 1
+  life_remnants_gain_per_globe = 1
+  "Grants Skill: Life Remnants"
+  next to: Life [3165], Curse Effect [30071], Spell Critical Chance [30117], Minion Damage [47442], Life Leech [59342], Blood Mage [59822], Physical Damage [62388]
+
+PASSIVE Blood Barbs [26282] notable, Blood Mage
+  "Grants Skill: Exsanguinate"
+  next to: Physical Damage [62388]
+
+PASSIVE Whispers of the Flesh [27667] notable, Blood Mage
+  "Targets Cursed by you have at least 15% of Life Reserved"
+  "Targets Cursed by you have 100% reduced Life Regeneration Rate"
+  ascendancy_whispers_of_the_flesh_cursed_enemies_have_at_least_life_reserved_% = 15
+  enemies_cursed_by_you_have_life_regeneration_rate_+% = -100
+  next to: Curse Effect [30071]
+
+PASSIVE Vitality Siphon [23416] notable, Blood Mage
+  "20% of Spell Damage Leeched as Life"
+  base_life_leech_from_all_spell_damage_permyriad = 2000
+  next to: Life Leech [48551], Life Leech [59342]
+
+PASSIVE Grasping Wounds [56162] notable, Blood Mage
+  "25% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead"
+  lose_%_of_life_loss_over_4_seconds_instead = 25
+  next to: Life [3165], Life [50192]
+
+PASSIVE Crimson Power [31223] notable, Blood Mage
+  "Gain additional maximum Life equal to 100% of the Item Energy Shield on Equipped Body Armour"
+  gain_%_life_from_body_es = 100
+  next to: Life [50192]
+
+PASSIVE Dominion of Blood [65518] notable, Blood Mage
+  "Grants Skill: Dominate"
+  next to: Minion Damage [13254], Minion Damage [47442]
+
+PASSIVE DNT Risen Flesh [53403] notable, Blood Mage
+  next to: Minion Damage [13254]
+
+PASSIVE Necromancer [23710] ascendancy start, Lich
+  next to: Energy Shield if Consumed Power Charge [2995], Life [33141], Energy Shield [39241], Mana [51142], WITCH [54447], Energy Shield [58751], Curse Area [62797]
+
+PASSIVE Curse Area [8611] small, Lich
+  "15% increased Area of Effect of Curses"
+  curse_area_of_effect_+% = 15
+  next to: Incessant Cacophony [59], Rupture the Soul [23352]
+
+PASSIVE Curse Area [62797] small, Lich
+  "15% increased Area of Effect of Curses"
+  curse_area_of_effect_+% = 15
+  next to: Rupture the Soul [23352], Necromancer [23710]
+
+PASSIVE Mana [20772] small, Lich
+  "3% increased maximum Mana"
+  maximum_mana_+% = 3
+  next to: Blackened Heart [2877], Necromantic Conduit [26085]
+
+PASSIVE Mana [51142] small, Lich
+  "3% increased maximum Mana"
+  maximum_mana_+% = 3
+  next to: Necromancer [23710], Necromantic Conduit [26085]
+
+PASSIVE Life [36696] small, Lich
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Eternal Life [28431], Soulless Form [33570]
+
+PASSIVE Life [33141] small, Lich
+  "3% increased maximum Life"
+  maximum_life_+% = 3
+  next to: Necromancer [23710], Soulless Form [33570]
+
+PASSIVE Energy Shield [39241] small, Lich
+  "20% increased maximum Energy Shield"
+  maximum_energy_shield_+% = 20
+  next to: Necromancer [23710], Eldritch Empowerment [58932]
+
+PASSIVE Energy Shield if Consumed Power Charge [2995] small, Lich
+  "30% increased maximum Energy Shield if you've consumed a Power Charge Recently"
+  energy_shield_+%_if_consumed_power_charge_recently = 30
+  next to: Price of Power [2516], Necromancer [23710]
+
+PASSIVE Energy Shield [58751] small, Lich
+  "20% increased maximum Energy Shield"
+  maximum_energy_shield_+% = 20
+  next to: Crystalline Phylactery [17788], Necromancer [23710]
+
+PASSIVE Crystalline Phylactery [17788] notable, Lich
+  "100% increased Effect of bonuses gained from Socketed Jewel"
+  "Can Socket a non-Unique Basic Jewel into the Phylactery"
+  "50% more Mana Cost of Skills if you have no Energy Shield"
+  phylactery_jewel_socket_effect_+% = 100
+  phylactery_can_only_contain_non_unique_jewel = 1
+  lich_mana_cost_+%_final_if_you_have_no_energy_shield = 50
+  next to: Energy Shield [58751]
+
+PASSIVE Rupture the Soul [23352] notable, Lich
+  "Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos damage"
+  explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_% = 33
+  allies_in_presence_have_explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_% = 33
+  next to: Curse Area [8611], Curse Area [62797]
+
+PASSIVE Necromantic Conduit [26085] notable, Lich
+  "While you are not on Low Mana, you and Allies in your Presence have Unholy Might"
+  "Lose 5% of maximum Mana per Second"
+  allies_in_presence_have_unholy_might_while_you_not_on_low_mana = 1
+  grant_unholy_might_to_self_while_not_on_low_mana = 1
+  mana_degeneration_%_per_minute_not_in_grace = 300
+  next to: Mana [20772], Mana [51142]
+
+PASSIVE Blackened Heart [2877] notable, Lich
+  "4% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana"
+  unholy_might_granted_magnitude_+%_per_100_maximum_mana = 4
+  next to: Mana [20772]
+
+PASSIVE Soulless Form [33570] notable, Lich
+  "Regenerate Mana equal to 6% of maximum Life per second"
+  "No inherent Mana Regeneration"
+  "10% of Damage taken bypasses Energy Shield"
+  regenerate_mana_equal_to_x%_of_life_per_minute = 360
+  no_inherent_mana_regeneration = 1
+  base_all_damage_bypass_energy_shield_% = 10
+  next to: Life [33141], Life [36696]
+
+PASSIVE Eternal Life [28431] notable, Lich
+  "Your Life cannot change while you have Energy Shield"
+  your_life_cannot_change_while_you_have_energy_shield = 1
+  next to: Life [36696]
+
+PASSIVE Price of Power [2516] notable, Lich
+  "Spells which do not already consume Power Charges consume a Power Charge if able to deal 40% more Damage"
+  ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final = 40
+  next to: Energy Shield if Consumed Power Charge [2995]
+
+PASSIVE Eldritch Empowerment [58932] notable, Lich
+  "Sacrifice 5% of maximum Energy Shield when you Cast a Spell / Spells for which this Sacrifice was fully made deal 30% more Damage"
+  "Sacrificing Energy Shield does not interrupt Recharge"
+  spells_sacrifice_%_of_your_energy_shield = 5
+  ascendancy_lich_spell_damage_+%_final_when_sacrificing_energy_shield = 30
+  sacrificing_energy_shield_does_not_interrupt_recharge = 1
+  next to: Energy Shield [39241]
+
+PASSIVE Incessant Cacophony [59] notable, Lich
+  "You can apply an additional Curse"
+  "Curses you inflict have infinite Duration"
+  number_of_additional_curses_allowed = 1
+  curses_never_expire = 1
+  next to: Curse Area [8611]
+
+PASSIVE Rupture the Flesh [390] notable, Abyssal Lich
+  "Cursed Enemies Killed by you, or by Allies in your Presence, have a 33% chance to Explode, dealing a quarter of their maximum Life as Physical Damage"
+  explode_cursed_enemies_for_25%_life_as_physical_on_kill_chance_% = 33
+  allies_in_presence_have_explode_cursed_enemies_for_25%_life_as_physical_on_kill_chance_% = 33
+  not on the tree itself
+
+PASSIVE Umbral Well [41162] notable, Abyssal Lich
+  "Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created"
+  ascendancy_lich_skeletons_are_buffs_instead_of_minions = 1
+  not on the tree itself
+
+PASSIVE Unwilling Offering [36863] notable, Abyssal Lich
+  "Your Offerings can target Enemies in Culling range"
+  "Your Offerings affect you instead of your Minions"
+  "Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy"
+  offering_skill_target_cullable_enemies_instead = 1
+  offerings_only_buff_you = 1
+  offering_skills_show_cull_range = 1
+  lich_offering_effect_+%_per_enemy_power = 1
+  not on the tree itself
+
+PASSIVE Steward of Kulemak [11705] notable, Abyssal Lich
+  "Damaging Spells consume a Power Charge if able to trigger Abyssal Apparition"
+  ascendancy_lich_consume_power_for_apparition = 1
+  "Grants Skill: Abyssal Apparition"
+  not on the tree itself
+
+PASSIVE Stormweaver [40721] ascendancy start, Stormweaver
+  next to: Remnant Range [12488], Chill Duration [13673], Remnant Range [44484], Shock Chance [49759], WITCH [54447], Mana Regeneration [64789], Spell Critical Damage [65413]
+
+PASSIVE Mana Regeneration [64789] small, Stormweaver
+  "12% increased Mana Regeneration Rate"
+  mana_regeneration_rate_+% = 12
+  next to: Constant Gale [8867], Stormweaver [40721]
+
+PASSIVE Mana Regeneration [7246] small, Stormweaver
+  "12% increased Mana Regeneration Rate"
+  mana_regeneration_rate_+% = 12
+  next to: Constant Gale [8867], Force of Will [39204]
+
+PASSIVE Spell Critical Damage [65413] small, Stormweaver
+  "20% increased Critical Spell Damage Bonus"
+  base_spell_critical_strike_multiplier_+ = 20
+  next to: Tempest Caller [12882], Stormweaver [40721]
+
+PASSIVE Spell Critical Damage [25618] small, Stormweaver
+  "20% increased Critical Spell Damage Bonus"
+  base_spell_critical_strike_multiplier_+ = 20
+  next to: Tempest Caller [12882], Multiplying Squalls [38578]
+
+PASSIVE Shock Chance [49759] small, Stormweaver
+  "20% increased chance to Shock"
+  shock_chance_+% = 20
+  next to: Strike Twice [2857], Stormweaver [40721]
+
+PASSIVE Shock Chance [7998] small, Stormweaver
+  "20% increased chance to Shock"
+  shock_chance_+% = 20
+  next to: Strike Twice [2857], Shaper of Storms [39640]
+
+PASSIVE Chill Duration [13673] small, Stormweaver
+  "25% increased Chill Duration on Enemies"
+  chill_duration_+% = 25
+  next to: Stormweaver [40721], Heavy Snows [61985]
+
+PASSIVE Chill Duration [29398] small, Stormweaver
+  "25% increased Chill Duration on Enemies"
+  chill_duration_+% = 25
+  next to: Shaper of Storms [39640], Heavy Snows [61985]
+
+PASSIVE Remnant Range [12488] small, Stormweaver
+  "Remnants can be collected from 25% further away"
+  remnant_pickup_range_+% = 25
+  next to: Stormweaver [40721], Storm's Recollection [49189]
+
+PASSIVE Remnant Range [44484] small, Stormweaver
+  "Remnants can be collected from 25% further away"
+  remnant_pickup_range_+% = 25
+  next to: Stormweaver [40721], Refracted Infusion [42522]
+
+PASSIVE Shock and Chill Magnitude [33132] small, Stormweaver
+  "15% increased Magnitude of Shock you inflict"
+  "15% increased Magnitude of Chill you inflict"
+  shock_effect_+% = 15
+  chill_effect_+% = 15
+  not on the tree itself
+
+PASSIVE Constant Gale [8867] notable, Stormweaver
+  "You have Arcane Surge"
+  base_should_have_arcane_surge_from_stat = 1
+  next to: Mana Regeneration [7246], Mana Regeneration [64789]
+
+PASSIVE Force of Will [39204] notable, Stormweaver
+  "20% increased Effect of Arcane Surge on you per ten percent missing Mana"
+  "20% of Damage is taken from Mana before Life"
+  arcane_surge_effect_on_self_+%_per_10%_missing_mana = 20
+  base_damage_removed_from_mana_before_life_% = 20
+  next to: Mana Regeneration [7246]
+
+PASSIVE Tempest Caller [12882] notable, Stormweaver
+  "Trigger Elemental Storm on Critical Hit with Spells"
+  trigger_elemental_storm_on_crit = 1
+  "Grants Skill: Elemental Storm"
+  next to: Spell Critical Damage [25618], Spell Critical Damage [65413]
+
+PASSIVE Multiplying Squalls [38578] notable, Stormweaver
+  "+2 to Limit for Elemental Skills"
+  elemental_skill_limit_+ = 2
+  next to: Spell Critical Damage [25618]
+
+PASSIVE Strike Twice [2857] notable, Stormweaver
+  "Targets can be affected by two of your Shocks at the same time"
+  "25% less Magnitude of Shock you inflict"
+  can_apply_additional_shock = 1
+  stormweaver_shock_effect_+%_final = -25
+  next to: Shock Chance [7998], Shock Chance [49759]
+
+PASSIVE Shaper of Storms [39640] notable, Stormweaver
+  "All Damage from Hits Contributes to Shock Chance"
+  "All Damage from Hits Contributes to Chill Magnitude"
+  all_damage_can_shock = 1
+  all_damage_can_chill = 1
+  next to: Shock Chance [7998], Chill Duration [29398]
+
+PASSIVE Heavy Snows [61985] notable, Stormweaver
+  "Targets can be affected by two of your Chills at the same time"
+  "25% less Magnitude of Chill you inflict"
+  "Your Chills can Slow targets by up to a maximum of 35%"
+  can_apply_additional_chill = 1
+  stormweaver_chill_effect_+%_final = -25
+  elementalist_chill_maximum_magnitude_override = 35
+  next to: Chill Duration [13673], Chill Duration [29398]
+
+PASSIVE Shaper of Winter [18849] notable, Stormweaver
+  "All Damage from Hits Contributes to Chill Magnitude"
+  all_damage_can_chill = 1
+  not on the tree itself
+
+PASSIVE Storm's Recollection [49189] notable, Stormweaver
+  "Remnants you create reappear once, 3 seconds after being collected"
+  "Remnants can be collected from 50% further away"
+  remnants_you_create_reappear_X_ms_after_being_collected = 3000
+  remnant_pickup_range_+% = 50
+  next to: Remnant Range [12488]
+
+PASSIVE Refracted Infusion [42522] notable, Stormweaver
+  "When collecting an Elemental Infusion, gain another different Elemental Infusion"
+  chance_%_for_extra_infusion_on_infused_remnant_pickup = 100
+  next to: Remnant Range [44484]
+
+PASSIVE Chronomancer [22147] ascendancy start, Chronomancer
+  next to: Cooldown Recovery Rate [1579], Buff Expiry Rate [18678], Slow Effect [27990], Skill Speed and Area of Effect [43128], Area of Effect [50219], Cast Speed [54194], WITCH [54447]
+
+PASSIVE Buff Expiry Rate [18678] small, Chronomancer
+  "Buffs on you expire 10% slower"
+  buff_time_passed_+%_only_buff_category = -10
+  next to: Chronomancer [22147], Phased Form [28153]
+
+PASSIVE Buff Expiry Rate [63002] small, Chronomancer
+  "Buffs on you expire 10% slower"
+  buff_time_passed_+%_only_buff_category = -10
+  next to: Footprints in the Sand [26638], Phased Form [28153]
+
+PASSIVE Area of Effect [50219] small, Chronomancer
+  "8% increased Area of Effect"
+  base_skill_area_of_effect_+% = 8
+  next to: Chronomancer [22147], Inevitability [42035]
+
+PASSIVE Cast Speed [54194] small, Chronomancer
+  "6% increased Cast Speed"
+  base_cast_speed_+% = 6
+  next to: Now and Again [10987], Chronomancer [22147]
+
+PASSIVE Cooldown Recovery Rate [1579] small, Chronomancer
+  "6% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 6
+  next to: Unbound Encore [3605], Chronomancer [22147]
+
+PASSIVE Cooldown Recovery Rate [32856] small, Chronomancer
+  "6% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 6
+  next to: Unbound Encore [3605], Ultimate Command [58747]
+
+PASSIVE Slow Effect [27990] small, Chronomancer
+  "Debuffs you inflict have 6% increased Slow Magnitude"
+  base_debuff_slow_magnitude_+% = 6
+  next to: Chronomancer [22147], Apex of the Moment [49049]
+
+PASSIVE Skill Speed and Area of Effect [43128] small, Chronomancer
+  "4% increased Skill Speed"
+  "6% increased Area of Effect"
+  skill_speed_+% = 4
+  base_skill_area_of_effect_+% = 6
+  next to: Quicksand Hourglass [10731], Chronomancer [22147]
+
+PASSIVE Footprints in the Sand [26638] notable, Chronomancer
+  "Grants Skill: Temporal Rift"
+  next to: Buff Expiry Rate [63002]
+
+PASSIVE Ultimate Command [58747] notable, Chronomancer
+  "Grants Skill: Time Freeze"
+  next to: Cooldown Recovery Rate [32856]
+
+PASSIVE Inevitability [42035] notable, Chronomancer
+  "Grants Skill: Inevitable Agony"
+  next to: Area of Effect [50219]
+
+PASSIVE Phased Form [28153] notable, Chronomancer
+  "Take 30% less Damage"
+  "4 seconds after being Damaged by an Enemy Hit, take Damage equal to 30% of that Hit's Damage"
+  chronomancer_damage_taken_+%_final = -30
+  chronomancer_take_%_of_hit_damage_4_seconds_after_being_hit = 30
+  next to: Buff Expiry Rate [18678], Buff Expiry Rate [63002]
+
+PASSIVE Now and Again [10987] notable, Chronomancer
+  "Repeatable Spells have 20% chance to Repeat an additional time"
+  "Cascadable Spells have 20% chance to Echo"
+  ascendancy_spell_deja_vu_spell_%_chance_to_reoccur_an_additional_time = 20
+  ascendancy_spell_deja_vu_skill_echo_chance_% = 20
+  next to: Cast Speed [54194]
+
+PASSIVE Unbound Encore [3605] notable, Chronomancer
+  "Grants Skill: Time Snap"
+  next to: Cooldown Recovery Rate [1579], Cooldown Recovery Rate [32856]
+
+PASSIVE Apex of the Moment [49049] notable, Chronomancer
+  "Enemies in your Presence are Slowed by 20%"
+  ascendancy_chronomancer_apex_of_the_moment_base_slow_aura_value = -20
+  next to: Slow Effect [27990]
+
+PASSIVE Quicksand Hourglass [10731] notable, Chronomancer
+  "Grants Sands of Time"
+  chronomancer_grant_cast_speed_+% = 1
+  chronomancer_grant_area_of_effect_+% = 1
+  next to: Skill Speed and Area of Effect [43128]
+
+PASSIVE Disciple of Varashta [8305] ascendancy start, Disciple of Varashta
+  next to: Mana [9843], Barya of Kelari [13289], Energy Shield [30265], Barya of Navira [32705], Barya of Ruzhan [34207], Cast Speed [35880], WITCH [54447], Area of Effect [56783]
+
+PASSIVE Energy Shield [30265] small, Disciple of Varashta
+  "20% increased maximum Energy Shield"
+  maximum_energy_shield_+% = 20
+  next to: Disciple of Varashta [8305], The Fourth Teaching [46091]
+
+PASSIVE Energy Shield [64223] small, Disciple of Varashta
+  "20% increased maximum Energy Shield"
+  maximum_energy_shield_+% = 20
+  next to: The Fourth Teaching [46091], Sacred Rituals [56857]
+
+PASSIVE Cast Speed [64200] small, Disciple of Varashta
+  "4% increased Cast Speed"
+  base_cast_speed_+% = 4
+  not on the tree itself
+
+PASSIVE Cast Speed [35880] small, Disciple of Varashta
+  "4% increased Cast Speed"
+  base_cast_speed_+% = 4
+  next to: Disciple of Varashta [8305], Instruments of Power [20701]
+
+PASSIVE Mana [9843] small, Disciple of Varashta
+  "3% increased maximum Mana"
+  maximum_mana_+% = 3
+  next to: Varashta's Intuition [2810], Disciple of Varashta [8305]
+
+PASSIVE Area of Effect [56783] small, Disciple of Varashta
+  "8% increased Area of Effect"
+  base_skill_area_of_effect_+% = 8
+  next to: Disciple of Varashta [8305], Baryanic Leylines [36891]
+
+PASSIVE Sacred Rituals [56857] notable, Disciple of Varashta
+  "60% of your current Energy Shield is added to your Armour for / determining your Physical Damage Reduction from Armour"
+  current_energy_shield_%_as_physical_damage_reduction = 60
+  next to: Energy Shield [64223]
+
+PASSIVE The Fourth Teaching [46091] notable, Disciple of Varashta
+  "40% more Energy Shield Recharge Rate while on Low Energy Shield"
+  "-1 second to base Energy Shield Recharge delay"
+  djinn_ascendancy_energy_shield_recharge_rate_+%_final_on_low_energy_shield = 40
+  energy_shield_recharge_starts_X_ms_sooner = 1000
+  next to: Energy Shield [30265], Energy Shield [64223]
+
+PASSIVE Varashta's Intuition [2810] notable, Disciple of Varashta
+  "100% of Elemental Damage is taken from Mana before Life"
+  elemental_damage_removed_from_mana_before_life_% = 100
+  next to: Mana [9843]
+
+PASSIVE Tale Woman's Attunement [25919] notable, Disciple of Varashta
+  "50% increased bonuses gained from Equipped Focus"
+  focus_mod_effect_+% = 50
+  not on the tree itself
+
+PASSIVE Instruments of Power [20701] notable, Disciple of Varashta
+  "You can equip a Focus while wielding a Staff"
+  "50% reduced bonuses gained from Equipped Focus"
+  can_equip_staff_with_focus = 1
+  focus_mod_effect_+% = -50
+  next to: Cast Speed [35880]
+
+PASSIVE Baryanic Leylines [36891] notable, Disciple of Varashta
+  "Non-Unique Time-Lost Jewels have 40% increased radius"
+  ascendancy_non_unique_jewel_radius_+% = 40
+  next to: Area of Effect [56783]
+
+PASSIVE Barya of Navira [32705] notable, Disciple of Varashta
+  "Grants Skill: Navira, the Last Mirage"
+  next to: Disciple of Varashta [8305], Navira's Fracturing [10561], Navira's Well [43426], Navira's Oasis [45602]
+
+PASSIVE Barya of Kelari [13289] notable, Disciple of Varashta
+  "Grants Skill: Kelari, the Tainted Sands"
+  next to: Disciple of Varashta [8305], Kelari's Deception [23265], Kelari's Judgement [25653], Kelari's Malediction [36109]
+
+PASSIVE Barya of Ruzhan [34207] notable, Disciple of Varashta
+  ascendancy_enable_fire_djinn_passive = 1
+  "Grants Skill: Ruzhan, the Blazing Sword"
+  next to: Disciple of Varashta [8305], Ruzhan's Fury [14131], Ruzhan's Reckoning [25683], Ruzhan's Gambit [64591]
+
+PASSIVE Navira's Fracturing [10561] notable, Disciple of Varashta
+  "Grants Skill: Navira's Fracturing"
+  next to: Barya of Navira [32705]
+
+PASSIVE Navira's Well [43426] notable, Disciple of Varashta
+  "Grants Skill: Navira's Well"
+  next to: Barya of Navira [32705]
+
+PASSIVE Navira's Oasis [45602] notable, Disciple of Varashta
+  "Grants Skill: Navira's Oasis"
+  next to: Barya of Navira [32705]
+
+PASSIVE Kelari's Deception [23265] notable, Disciple of Varashta
+  "Grants Skill: Kelari's Deception"
+  next to: Barya of Kelari [13289]
+
+PASSIVE Kelari's Judgement [25653] notable, Disciple of Varashta
+  "Grants Skill: Kelari's Judgement"
+  next to: Barya of Kelari [13289]
+
+PASSIVE Kelari's Malediction [36109] notable, Disciple of Varashta
+  "Grants Skill: Kelari's Malediction"
+  next to: Barya of Kelari [13289]
+
+PASSIVE Ruzhan's Gambit [64591] notable, Disciple of Varashta
+  "Grants Skill: Ruzhan's Gambit"
+  next to: Barya of Ruzhan [34207]
+
+PASSIVE Ruzhan's Reckoning [25683] notable, Disciple of Varashta
+  "Grants Skill: Ruzhan's Reckoning"
+  next to: Barya of Ruzhan [34207]
+
+PASSIVE Ruzhan's Fury [14131] notable, Disciple of Varashta
+  "Grants Skill: Ruzhan's Fury"
+  next to: Barya of Ruzhan [34207]
+
+PASSIVE Master at Arms [62386] ascendancy start, Master at Arms
+  next to: Passive Points [34463], Attack Speed [42459], Armour and Evasion [45394], DUELIST [50986]
+
+PASSIVE Manifold Master [50042] notable, Master at Arms
+  "Gain an additional Weapon Set / Select 1 free Weapon Mastery for each Weapon Set"
+  "Martial Weapons have 20% reduced Attribute Requirements"
+  enable_third_weapon_set = 1
+  global_weapon_attribute_requirements_+% = -20
+  "Grants 6 Passive Skill Points" for weapon sets
+  next to: Weapon Mastery: Malice [8478], Weapon Mastery: Conviction [13437], Weapon Mastery: Consideration [18262], Weapon Mastery: Bombardment [18378], Weapon Mastery: Ruin [32805], Passive Points [34463], Weapon Mastery: Determination [46444], Weapon Mastery: Pinpoint [49122]
+
+PASSIVE Formative Years [30726] notable, Master at Arms
+  "Select a clever trick learned in your youth"
+  dummy_display_weaponmaster_youth = 1
+  next to: Armour and Evasion [1276], Attack Damage [27144], Armour and Evasion [45394]
+
+PASSIVE Blackguard Training [19496] notable, Master at Arms
+  weaponmaster_trigger_buried_blade_once_every_X_meters_squared_of_slam_area = 250
+  weaponmaster_skills_can_only_trigger_up_to_X_buried_blades = 5
+  "Grants Skill: Blades of the Blackguard"
+  not on the tree itself
+
+PASSIVE Pit Fighter [49529] notable, Master at Arms
+  "Grants Skill: Blood of the Arena"
+  not on the tree itself
+
+PASSIVE Slumborn Cunning [52303] notable, Master at Arms
+  weaponmaster_trigger_sand_disk_on_heavy_stunning_enemy = 1
+  "Grants Skill: Sand of the Dunes"
+  not on the tree itself
+
+PASSIVE Lessons in War [635] notable, Master at Arms
+  "Select a Skill learned from your time with a Warband / Enables a set of passives associated with the selected Skill"
+  dummy_display_weaponmaster_warband = 1
+  next to: Deadly Current [2349], Warband: Training [2714], Lightning Strikes [5252], The Storm Lord [9029], Molten Offering [15234], Heat Mirage [15479], Avalanche [26959], From the Ashes [29066], Warband: Mastery [36093], Mountain's Favour [38214], Myriad Flurry [40578], Attack Speed [42459], Forged in Pain [52449], One with Winter [54987], Warband: Fighting [56149], Tsoatha's Blessing [62321], Warband: Introduction [65349]
+
+PASSIVE Redblade [19007] notable, Master at Arms
+  "Grants Skill: Forge of the Molten One"
+  not on the tree itself
+
+PASSIVE Mutewind [19993] notable, Master at Arms
+  "Grants Skill: Tempest of the Snowy Peaks"
+  not on the tree itself
+
+PASSIVE Brinerot [20051] notable, Master at Arms
+  "Grants Skill: Conduit of the Stormy Seas"
+  not on the tree itself
+
+PASSIVE Traditions of Combat [34566] notable, Master at Arms
+  "Choose a culture from which to learn and unlock passive benefits"
+  dummy_display_weaponmaster_culture = 1
+  next to: Maraketh Artefacts [37], Vaal Artefacts [1718], Attack Damage [27144], Karui Artefacts [49874]
+
+PASSIVE Restraint [60964] small, Master at Arms
+  "Prevent 0.5% of Life Loss from Hits per Rage, up to a maximum of 50%, then lose / that much Life over 4 seconds"
+  "30% less effects of Rage"
+  lose_permilliage_of_life_per_rage_over_4_seconds_instead = 5
+  master_at_arms_restraint_rage_effect_+%_final = -30
+  not on the tree itself
+
+PASSIVE Abundance [14514] small, Master at Arms
+  "Life Leech can Overflow maximum Life"
+  "80% less amount of Life Leeched while on Full Life"
+  life_leech_can_overcap_life = 1
+  weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life = -80
+  not on the tree itself
+
+PASSIVE Bait and Switch [25284] small, Master at Arms
+  "Deflect Hits you take if you haven't Deflected Recently"
+  "Deflecting grants a Frenzy Charge if you haven't Deflected Recently"
+  always_deflect_if_you_havent_been_hit_recently = 1
+  gain_a_frenzy_charge_when_you_deflect_if_you_havent_gained_a_frenzy_charge_recently = 1
+  not on the tree itself
+
+PASSIVE Attack Speed [42459] small, Master at Arms
+  "4% increased Attack Speed"
+  attack_speed_+% = 4
+  next to: Lessons in War [635], Master at Arms [62386]
+
+PASSIVE Armour and Evasion [45394] small, Master at Arms
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Formative Years [30726], Master at Arms [62386]
+
+PASSIVE Passive Points [34463] small, Master at Arms
+  "Grants 1 Passive Skill Point"
+  next to: Manifold Master [50042], Master at Arms [62386]
+
+PASSIVE Weapon Mastery: Ruin [32805] notable, Master at Arms
+  "Strikes deal Splash Damage"
+  "Warcries Empower an additional Attack"
+  "Generate 1 Glory when you kill an enemy"
+  melee_splash = 1
+  warcry_empowers_next_x_melee_attacks = 1
+  gain_X_glory_when_an_enemy_is_killed = 1
+  next to: Manifold Master [50042]
+
+PASSIVE Weapon Mastery: Pinpoint [49122] notable, Master at Arms
+  "20% increased Cooldown Recovery Rate"
+  "20% less Movement Speed Penalty from using Skills while moving"
+  "20% more Ignite duration"
+  base_cooldown_speed_+% = 20
+  deadeye_movement_speed_penalty_+%_final_while_performing_action = -20
+  master_at_arms_ignite_duration_+%_final = 20
+  next to: Manifold Master [50042]
+
+PASSIVE Attack Damage [27144] small, Master at Arms
+  "15% increased Attack Damage"
+  attack_damage_+% = 15
+  next to: Formative Years [30726], Traditions of Combat [34566]
+
+PASSIVE Armour and Evasion [1276] small, Master at Arms
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Formative Years [30726], Defensive Styles [57008]
+
+PASSIVE Physical Damage [21151] small, Master at Arms
+  "12% increased Physical Damage"
+  physical_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Weapon Mastery: Bombardment [18378] notable, Master at Arms
+  "Projectiles have 50% additional chance to Chain"
+  "Repeatable Attacks have 20% chance to Repeat an additional time"
+  "Targets can be affected by +1 of your Poisons at the same time"
+  base_additional_chain_chance_% = 50
+  repeatable_attacks_repeat_chance_% = 20
+  number_of_additional_poison_stacks = 1
+  next to: Manifold Master [50042]
+
+PASSIVE Weapon Mastery: Consideration [18262] notable, Master at Arms
+  "+15% to Block chance"
+  "Fissures Branch an additional time"
+  "10% increased Spirit"
+  additional_block_% = 15
+  surpassing_chance_%_for_fissures_to_branch = 100
+  spirit_+% = 10
+  next to: Manifold Master [50042]
+
+PASSIVE Evasion Rating [36631] small, Master at Arms
+  "18% increased Evasion Rating"
+  evasion_rating_+% = 18
+  not on the tree itself
+
+PASSIVE Stun Buildup [59130] small, Master at Arms
+  "20% increased Stun Buildup"
+  hit_damage_stun_multiplier_+% = 20
+  not on the tree itself
+
+PASSIVE Lightning Damage [60372] small, Master at Arms
+  "12% increased Lightning Damage"
+  lightning_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Fire Resistance [10416] small, Master at Arms
+  "+8% to Fire Resistance"
+  base_fire_damage_resistance_% = 8
+  not on the tree itself
+
+PASSIVE Attack Speed [17449] small, Master at Arms
+  "4% increased Attack Speed"
+  attack_speed_+% = 4
+  not on the tree itself
+
+PASSIVE Ignite Magnitude [60229] small, Master at Arms
+  "15% increased Ignite Magnitude"
+  base_ignite_effect_+% = 15
+  not on the tree itself
+
+PASSIVE Fire Damage [44331] small, Master at Arms
+  "12% increased Fire Damage"
+  fire_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Forged in Pain [52449] notable, Master at Arms
+  "Molten Eruptions grant Redblade-Forged on Hit"
+  titan_hand_eruption_%_chance_to_grant_redblade_forge_stack_on_hit = 100
+  next to: Lessons in War [635]
+
+PASSIVE Heat Mirage [15479] notable, Master at Arms
+  "Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike"
+  redblade_forge_stack_consumption_creates_forged_mirage = 1
+  next to: Lessons in War [635]
+
+PASSIVE From the Ashes [29066] notable, Master at Arms
+  "Ignites you inflict spread to other Enemies that / stay within 1.5 metres for 0.5 seconds"
+  ignite_proliferation_radius_15 = 1
+  next to: Lessons in War [635]
+
+PASSIVE Molten Offering [15234] notable, Master at Arms
+  "Gain added Fire Attack damage equal to 30% of thrown weapon's Fire damage"
+  weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage = 30
+  next to: Lessons in War [635]
+
+PASSIVE Cold Resistance [29357] small, Master at Arms
+  "+8% to Cold Resistance"
+  base_cold_damage_resistance_% = 8
+  not on the tree itself
+
+PASSIVE Attack Speed [42163] small, Master at Arms
+  "4% increased Attack Speed"
+  attack_speed_+% = 4
+  not on the tree itself
+
+PASSIVE Freeze Buildup [62043] small, Master at Arms
+  "20% increased Freeze Buildup"
+  hit_damage_freeze_multiplier_+% = 20
+  not on the tree itself
+
+PASSIVE Cold Damage [48538] small, Master at Arms
+  "12% increased Cold Damage"
+  cold_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Myriad Flurry [40578] notable, Master at Arms
+  "Create 3 Tempests with 40% less Durability / Tempests no longer copy Projectiles"
+  tempest_of_the_mutewind_create_three_tempests = 1
+  next to: Lessons in War [635]
+
+PASSIVE Avalanche [26959] notable, Master at Arms
+  "Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"
+  tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova = 1
+  next to: Lessons in War [635]
+
+PASSIVE One with Winter [54987] notable, Master at Arms
+  "Freeze you inflict can be Consumed +1 times before being removed"
+  freeze_consumptions_+ = 1
+  next to: Lessons in War [635]
+
+PASSIVE Mountain's Favour [38214] notable, Master at Arms
+  "Gain added Cold Attack damage equal to 30% of thrown weapon's Cold damage"
+  weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage = 30
+  next to: Lessons in War [635]
+
+PASSIVE Lightning Resistance [23216] small, Master at Arms
+  "+8% to Lightning Resistance"
+  base_lightning_damage_resistance_% = 8
+  not on the tree itself
+
+PASSIVE Attack Speed [2232] small, Master at Arms
+  "4% increased Attack Speed"
+  attack_speed_+% = 4
+  not on the tree itself
+
+PASSIVE Electrocute Buildup [33349] small, Master at Arms
+  "20% increased Electrocute Buildup"
+  hit_damage_electrocute_multiplier_+% = 20
+  not on the tree itself
+
+PASSIVE Lightning Damage [53044] small, Master at Arms
+  "12% increased Lightning Damage"
+  lightning_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Deadly Current [2349] notable, Master at Arms
+  "Conduit of the Stormy Seas creates two Conduits"
+  "Brinerot Arc Chains an additional time"
+  create_2_brinerot_conduits = 1
+  brinerot_conduit_additional_arcing_lightning_chains = 1
+  next to: Lessons in War [635]
+
+PASSIVE Lightning Strikes [5252] notable, Master at Arms
+  "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
+  brinerot_conduit_arcs_on_owner_strike = 1
+  next to: Lessons in War [635]
+
+PASSIVE The Storm Lord [9029] notable, Master at Arms
+  "Lightning damage from Hits does not Contribute to Shock Chance"
+  "Lightning damage from Hits Contributes to Electrocution Buildup"
+  "Targets you Electrocute are Shocked"
+  lightning_damage_cannot_shock = 1
+  base_lightning_damage_can_electrocute = 1
+  enemies_are_shocked_when_electrocuted = 1
+  next to: Lessons in War [635]
+
+PASSIVE Tsoatha's Blessing [62321] notable, Master at Arms
+  "Gain added Lightning Attack damage equal to 30% of thrown weapon's Lightning damage"
+  weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage = 30
+  next to: Lessons in War [635]
+
+PASSIVE Life Leech [4353] small, Master at Arms
+  "12% increased amount of Life Leeched"
+  base_life_leech_amount_+% = 12
+  not on the tree itself
+
+PASSIVE Ambush Damage [21971] small, Master at Arms
+  "20% increased Damage with Ambushing Skills"
+  ambushing_skill_damage_+% = 20
+  not on the tree itself
+
+PASSIVE Life Costs [29796] small, Master at Arms
+  "10% increased Life Cost Efficiency"
+  base_life_cost_efficiency_+% = 10
+  not on the tree itself
+
+PASSIVE Life Leech [14271] small, Master at Arms
+  "12% increased amount of Life Leeched"
+  base_life_leech_amount_+% = 12
+  not on the tree itself
+
+PASSIVE Ambush Damage [33477] small, Master at Arms
+  "20% increased Damage with Ambushing Skills"
+  ambushing_skill_damage_+% = 20
+  not on the tree itself
+
+PASSIVE Life Costs [21858] small, Master at Arms
+  "10% increased Life Cost Efficiency"
+  base_life_cost_efficiency_+% = 10
+  not on the tree itself
+
+PASSIVE Vaal Artefacts [1718] choice, Master at Arms
+  "Life Leech recovers based on your Fire damage as well as Physical damage"
+  "Martial Weapons have 30% reduced Attribute Requirements"
+  "10% chance to Aggravate Bleeding on targets you Hit with Attacks"
+  life_leech_also_recovers_based_on_fire_damage = 1
+  global_weapon_attribute_requirements_+% = -30
+  base_aggravate_bleeding_on_attack_hit_chance_% = 10
+  next to: Traditions of Combat [34566]
+
+PASSIVE Weapon Mastery: Malice [8478] notable, Master at Arms
+  "Hits with Empowered Attacks Impale"
+  "Ambushing Hits inflict Corrupted Blood equal to 30% of Damage"
+  "+5 to Maximum Darkness"
+  empowered_attacks_inflict_impale_X_times_on_hit = 1
+  ambushing_strikes_inflict_corrupted_blood_%_damage_dealt = 30
+  maximum_darkness = 5
+  next to: Manifold Master [50042]
+
+PASSIVE Vaal Thaumaturgy [18767] notable, Master at Arms
+  "Skills from Corrupted Gems have Mana Costs Converted to Life Costs"
+  skills_from_corrupted_gems_cost_life_instead_of_%_mana_cost = 100
+  not on the tree itself
+
+PASSIVE Bleed Damage [179] small, Master at Arms
+  "4% increased Magnitude of Bleeding you inflict"
+  base_bleeding_effect_+% = 4
+  not on the tree itself
+
+PASSIVE Attack Speed [40319] small, Master at Arms
+  "12% increased Attack Speed"
+  attack_speed_+% = 12
+  not on the tree itself
+
+PASSIVE Projectile Damage [36607] small, Master at Arms
+  "12% increased Projectile Damage"
+  projectile_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Bleed Damage [31800] small, Master at Arms
+  "4% increased Magnitude of Bleeding you inflict"
+  base_bleeding_effect_+% = 4
+  not on the tree itself
+
+PASSIVE Attack Speed [13967] small, Master at Arms
+  "12% increased Attack Speed"
+  attack_speed_+% = 12
+  not on the tree itself
+
+PASSIVE Projectile Damage [23983] small, Master at Arms
+  "12% increased Projectile Damage"
+  projectile_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Maraketh Artefacts [37] choice, Master at Arms
+  "Hits from your Sand Disks inflict 1 Wind Blade"
+  "15% increased Strength"
+  "Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+  sand_disk_apply_x_wind_blade_stacks_on_hit = 1
+  strength_+% = 15
+  cold_damage_can_ignite = 1
+  next to: Traditions of Combat [34566]
+
+PASSIVE Weapon Mastery: Determination [46444] notable, Master at Arms
+  "Your Strikes are Vampirically Boosted once every 6 seconds"
+  "Intimidate enemies in your Presence on kill"
+  "Parried Debuff lasts for an additional +1 second"
+  ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms = 6000
+  chance_to_intimidate_enemies_in_presence_on_killing_blow_% = 100
+  parry_duration_ms_+ = 1000
+  next to: Manifold Master [50042]
+
+PASSIVE Defensive Styles [57008] notable, Master at Arms
+  next to: Armour and Evasion [1276]
+
+PASSIVE Physical Damage [31732] small, Master at Arms
+  "12% increased Physical Damage"
+  physical_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Attack Area [63757] small, Master at Arms
+  "8% increased Area of Effect for Attacks"
+  attack_area_of_effect_+% = 8
+  not on the tree itself
+
+PASSIVE Attack Damage [9523] small, Master at Arms
+  "12% increased Attack Damage"
+  attack_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Physical Damage [54564] small, Master at Arms
+  "12% increased Physical Damage"
+  physical_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Attack Area [9962] small, Master at Arms
+  "8% increased Area of Effect for Attacks"
+  attack_area_of_effect_+% = 8
+  not on the tree itself
+
+PASSIVE Attack Damage [28156] small, Master at Arms
+  "12% increased Attack Damage"
+  attack_damage_+% = 12
+  not on the tree itself
+
+PASSIVE Karui Artefacts [49874] choice, Master at Arms
+  "Attacks gain added Physical damage equal to 15% of their Life Cost"
+  "+200 to maximum Life"
+  "Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds"
+  attack_added_physical_damage_%_of_life_cost = 15
+  base_maximum_life = 200
+  using_mana_flask_grants_%_recovery_amount_as_guard_for_4s = 100
+  next to: Traditions of Combat [34566]
+
+PASSIVE Weapon Mastery: Giant Maul [55932] notable, Master at Arms
+  "Strikes deal Splash Damage"
+  "Warcries Empower an additional Attack"
+  "Generate 1 Glory when you kill an enemy"
+  melee_splash = 1
+  warcry_empowers_next_x_melee_attacks = 1
+  gain_X_glory_when_an_enemy_is_killed = 1
+  not on the tree itself
+
+PASSIVE Weapon Mastery: Conviction [13437] notable, Master at Arms
+  "Final Strikes can be performed twice in succession"
+  "20% of Blood Loss on enemies Leeched as Life on Killing Blow"
+  "Physical Damage with Hits is Lucky"
+  repeat_last_step_of_combo_attack = 1
+  leech_%_blood_loss_of_target_on_kill = 20
+  physical_damage_is_lucky = 1
+  next to: Manifold Master [50042]
+
+PASSIVE Warband: Introduction [65349] notable, Master at Arms
+  "Select a Warband to reveal new Passive Skills"
+  dummy_master_at_arms_warband_required = 1
+  next to: Lessons in War [635]
+
+PASSIVE Warband: Training [2714] notable, Master at Arms
+  "Select a Warband to reveal new Passive Skills"
+  dummy_master_at_arms_warband_required = 1
+  next to: Lessons in War [635]
+
+PASSIVE Warband: Fighting [56149] notable, Master at Arms
+  "Select a Warband to reveal new Passive Skills"
+  dummy_master_at_arms_warband_required = 1
+  next to: Lessons in War [635]
+
+PASSIVE Warband: Mastery [36093] notable, Master at Arms
+  "Select a Warband to reveal new Passive Skills"
+  dummy_master_at_arms_warband_required = 1
+  next to: Lessons in War [635]
+
+PASSIVE Knight [39383] ascendancy start, Knight
+  next to: Banner Duration [3731], Companion Damage [15395], Block [19198], DUELIST [50986], Armour and Evasion [55891], Glory Generation [60949]
+
+PASSIVE Banner Area [30474] small, Knight
+  "Banner Skills have 15% increased Area of Effect"
+  banner_area_of_effect_+% = 15
+  next to: Bannerlord [36189], Lead the Crusade [52121]
+
+PASSIVE Block [19198] small, Knight
+  "8% increased Block chance"
+  block_chance_+% = 8
+  next to: Knight [39383], Righteous Bastion [60095]
+
+PASSIVE Companion Damage [15395] small, Knight
+  "Companions deal 15% increased Damage"
+  companion_damage_+% = 15
+  next to: Knight [39383], Esteemed Mentor [52006]
+
+PASSIVE Glory Generation [62406] small, Knight
+  "Skills which require Glory generate 1 Glory every 2 seconds"
+  skill_glory_gain_per_2_seconds = 1
+  next to: Glorious Entrance [7040], Lead the Crusade [52121]
+
+PASSIVE Glory Generation [60949] small, Knight
+  "Skills which require Glory generate 1 Glory every 2 seconds"
+  skill_glory_gain_per_2_seconds = 1
+  next to: Glorious Entrance [7040], Knight [39383]
+
+PASSIVE Banner Duration [3731] small, Knight
+  "Banner Skills have 25% increased Duration"
+  banner_duration_+% = 25
+  next to: Bannerlord [36189], Knight [39383]
+
+PASSIVE Armour and Evasion [55891] small, Knight
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Honourbound [39210], Knight [39383]
+
+PASSIVE Armour and Evasion [60122] small, Knight
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Oathsworn [14460], Honourbound [39210]
+
+PASSIVE Esteemed Mentor [52006] notable, Knight
+  "Grants Skill: Summon Squire"
+  next to: Companion Damage [15395]
+
+PASSIVE Engagement Training [40226] notable, Knight
+  "Squire has 15% increased Skill Speed with Command Skills"
+  squire_command_skill_skill_speed_+% = 15
+  "Grants Skill: Rapid Reposition"
+  not on the tree itself
+
+PASSIVE Defensive Training [40002] notable, Knight
+  "Squire has 15% increased Skill Speed with Command Skills"
+  squire_command_skill_skill_speed_+% = 15
+  "Grants Skill: Bolstered Bulwark"
+  not on the tree itself
+
+PASSIVE Mastery Training [29718] notable, Knight
+  "Squire has 15% increased Skill Speed with Command Skills"
+  squire_command_skill_skill_speed_+% = 15
+  "Grants Skill: Fervent Cry"
+  not on the tree itself
+
+PASSIVE Glorious Entrance [7040] notable, Knight
+  "Grants Skill: Liberator's Chariot"
+  next to: Glory Generation [60949], Glory Generation [62406]
+
+PASSIVE Bannerlord [36189] notable, Knight
+  next to: Banner Duration [3731], Banner Area [30474]
+
+PASSIVE Bannerlord of the Maraketh [20710] notable, Knight
+  "Grants Skill: Maraketh Standard"
+  not on the tree itself
+
+PASSIVE Bannerlord of the Karui [21650] notable, Knight
+  "Grants Skill: Karui Standard"
+  not on the tree itself
+
+PASSIVE Bannerlord of the Vaal [44073] notable, Knight
+  "Grants Skill: Vaal Standard"
+  not on the tree itself
+
+PASSIVE Bannerlord of the Ezomyte [55212] notable, Knight
+  "Grants Skill: Ezomyte Standard"
+  not on the tree itself
+
+PASSIVE Bannerlord of the Kalguur [4106] notable, Knight
+  "Grants Skill: Kalguuran Standard"
+  not on the tree itself
+
+PASSIVE Honourbound [39210] notable, Knight
+  "Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence"
+  "Gain 4 Valour per 10 Glory consumed"
+  gain_X_valour_every_2_seconds_while_rare_unique_monster_in_presence = 4
+  gain_X_valour_per_10_glory_consumed = 4
+  "Grants Skill: Honourbound Blade"
+  next to: Armour and Evasion [55891], Armour and Evasion [60122]
+
+PASSIVE Oathsworn [14460] notable, Knight
+  "When you become Honourbound, gain a random non-damaging Shrine buff for 20 seconds"
+  honourbound_blade_gain_shrine_buff_for_x_seconds_when_honourbound = 20
+  next to: Armour and Evasion [60122]
+
+PASSIVE Lead the Crusade [52121] notable, Knight
+  "Skills which require Glory generate 3 Glory every 2 seconds"
+  skill_glory_gain_per_2_seconds = 3
+  next to: Banner Area [30474], Glory Generation [62406]
+
+PASSIVE Crusade of Justice [48839] notable, Knight
+  "15% more Damage while a single Rare or Unique enemy is in your Presence"
+  "15% less Damage taken while Surrounded"
+  "Skills which require Glory generate 3 Glory every 2 seconds"
+  knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence = 15
+  knight_damage_taken_+%_final_while_surrounded = -15
+  skill_glory_gain_per_2_seconds = 3
+  not on the tree itself
+
+PASSIVE Crusade of Faith [996] notable, Knight
+  "15% more Damage while Surrounded"
+  "15% less Damage taken while a single Rare or Unique enemy is in your Presence"
+  "Skills which require Glory generate 3 Glory every 2 seconds"
+  knight_damage_+%_final_while_surrounded = 15
+  knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence = -15
+  skill_glory_gain_per_2_seconds = 3
+  not on the tree itself
+
+PASSIVE Righteous Bastion [60095] notable, Knight
+  "Gain Guard for 4 seconds equal to 25% of Damage Blocked"
+  gain_guard_equal_to_%_of_damage_blocked_on_block = 25
+  next to: Block [19198]
+
+PASSIVE Tactician [36252] ascendancy start, Tactician
+  next to: Minion Damage [762], Totem Damage [12054], Spirit [29162], Pin Buildup [46522], DUELIST [50986], Armour and Evasion [54892]
+
+PASSIVE Spirit [29162] small, Tactician
+  "8% increased Spirit"
+  spirit_+% = 8
+  next to: A Solid Plan [15044], Tactician [36252]
+
+PASSIVE Banner Area [42845] small, Tactician
+  "Banner Skills have 16% increased Area of Effect"
+  banner_area_of_effect_+% = 16
+  next to: Whoever Pays Best [10371], A Solid Plan [15044]
+
+PASSIVE Presence Area [32560] small, Tactician
+  "20% increased Presence Area of Effect"
+  presence_area_+% = 20
+  next to: A Solid Plan [15044], Watch How I Do It [16249]
+
+PASSIVE Pin Buildup [4245] small, Tactician
+  "20% increased Pin Buildup"
+  hit_damage_pin_multiplier_+% = 20
+  next to: Suppressing Fire [44746], Right Where We Want Them [54838]
+
+PASSIVE Pin Buildup [46522] small, Tactician
+  "20% increased Pin Buildup"
+  hit_damage_pin_multiplier_+% = 20
+  next to: Tactician [36252], Suppressing Fire [44746]
+
+PASSIVE Armour and Evasion [30151] small, Tactician
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Stay Light, Use Cover [32637], Polish That Gear [44371]
+
+PASSIVE Armour and Evasion [54892] small, Tactician
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Tactician [36252], Polish That Gear [44371]
+
+PASSIVE Totem Damage [12054] small, Tactician
+  "20% increased Totem Damage"
+  totem_damage_+% = 20
+  next to: Tactician [36252], Cannons, Ready! [37523]
+
+PASSIVE Minion Damage [762] small, Tactician
+  "Minions deal 20% increased Damage"
+  minion_damage_+% = 20
+  next to: Unleash Hell! [1988], Tactician [36252]
+
+PASSIVE Totem Damage [24696] small, Tactician
+  "20% increased Totem Damage"
+  totem_damage_+% = 20
+  next to: Strategic Embankments [4086], Cannons, Ready! [37523]
+
+PASSIVE A Solid Plan [15044] notable, Tactician
+  "Persistent Buffs have 50% less Reservation"
+  tactician_spirit_reservation_+%_final_for_permanent_buffs = -50
+  next to: Spirit [29162], Presence Area [32560], Banner Area [42845]
+
+PASSIVE Watch How I Do It [16249] notable, Tactician
+  "Allies in your Presence gain added Attack Damage equal / to 25% of your main hand Weapon's damage"
+  aura_grant_%_base_main_hand_attack_damage_to_nearby_allies = 25
+  next to: Presence Area [32560]
+
+PASSIVE Whoever Pays Best [10371] notable, Tactician
+  "Banners gain 5 Glory per second"
+  "Skills can store up to double their maximum Glory"
+  banners_gain_X_glory_per_second = 5
+  skills_maximum_glory_is_double_required_glory = 1
+  next to: Banner Area [42845]
+
+PASSIVE Suppressing Fire [44746] notable, Tactician
+  "40% more Immobilisation buildup"
+  ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final = 40
+  next to: Pin Buildup [4245], Pin Buildup [46522]
+
+PASSIVE Right Where We Want Them [54838] notable, Tactician
+  "Pinned enemies cannot perform actions"
+  "Projectile Damage builds Pin"
+  pin_stops_enemies = 1
+  all_projectile_damage_can_pin = 1
+  next to: Pin Buildup [4245]
+
+PASSIVE Polish That Gear [44371] notable, Tactician
+  "Gain Deflection Rating equal to 20% of Armour"
+  "Gain 100% of Evasion Rating as extra Ailment Threshold"
+  base_deflection_rating_%_of_armour = 20
+  evasion_rating_%_to_gain_as_ailment_threshold = 100
+  next to: Armour and Evasion [30151], Armour and Evasion [54892]
+
+PASSIVE Stay Light, Use Cover [32637] notable, Tactician
+  "Defend with 200% of Armour"
+  "Enemies have an Accuracy Penalty against you based on Distance"
+  "Maximum Chance to Evade is 50%"
+  "Maximum Physical Damage Reduction is 50%"
+  double_armour_effect = 1
+  enemy_hits_against_you_have_distance_based_accuracy_falloff = 1
+  maximum_chance_to_evade_is_50% = 1
+  maximum_physical_damage_reduction_is_50% = 1
+  next to: Armour and Evasion [30151]
+
+PASSIVE Cannons, Ready! [37523] notable, Tactician
+  "Skills used by Totems have 30% more Skill Speed"
+  "Totems only use Skills when you fire an Attack Projectile"
+  "+1 to maximum number of Summoned Totems"
+  ascendency_tactician_totem_skill_speed_+%_final = 30
+  totem_only_uses_skill_when_owner_attacks = 1
+  is_focused_totem = 1
+  number_of_additional_totems_allowed = 1
+  next to: Totem Damage [12054], Totem Damage [24696]
+
+PASSIVE Unleash Hell! [1988] notable, Tactician
+  "Grants Skill: Supporting Fire"
+  next to: Minion Damage [762]
+
+PASSIVE Strategic Embankments [4086] notable, Tactician
+  "Totems you place grant Embankment Auras"
+  tactician_grants_aura_to_deployed_totems = 1
+  next to: Totem Damage [24696]
+
+PASSIVE Witchhunter [7120] ascendancy start, Witchhunter
+  next to: Area of Effect [20830], Cooldown Recovery Rate [25172], Damage vs Low Life Enemies [43131], DUELIST [50986], Cooldown Recovery Rate [51737], Armour and Evasion [61897]
+
+PASSIVE Damage vs Low Life Enemies [43131] small, Witchhunter
+  "35% increased Damage with Hits against Enemies that are on Low Life"
+  damage_vs_enemies_on_low_life_+% = 35
+  next to: Witchhunter [7120], Pitiless Killer [61973]
+
+PASSIVE Damage vs Low Life Enemies [40719] small, Witchhunter
+  "35% increased Damage with Hits against Enemies that are on Low Life"
+  damage_vs_enemies_on_low_life_+% = 35
+  next to: Judge, Jury, and Executioner [17646], Pitiless Killer [61973]
+
+PASSIVE Cooldown Recovery Rate [25172] small, Witchhunter
+  "6% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 6
+  next to: Witchbane [3704], Witchhunter [7120]
+
+PASSIVE Cooldown Recovery Rate [32559] small, Witchhunter
+  "6% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 6
+  next to: Witchbane [3704], No Mercy [46535]
+
+PASSIVE Armour and Evasion [61897] small, Witchhunter
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Witchhunter [7120], Obsessive Rituals [38601]
+
+PASSIVE Armour and Evasion [34501] small, Witchhunter
+  "15% increased Armour and Evasion Rating"
+  evasion_and_physical_damage_reduction_rating_+% = 15
+  next to: Ceremonial Ablution [6935], Obsessive Rituals [38601]
+
+PASSIVE Area of Effect [20830] small, Witchhunter
+  "8% increased Area of Effect"
+  base_skill_area_of_effect_+% = 8
+  next to: Witchhunter [7120], Zealous Inquisition [37078]
+
+PASSIVE Cooldown Recovery Rate [51737] small, Witchhunter
+  "6% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 6
+  next to: Witchhunter [7120], Weapon Master [8272]
+
+PASSIVE Pitiless Killer [61973] notable, Witchhunter
+  "Culling Strike"
+  kill_enemy_on_hit_if_under_10%_life = 1
+  next to: Damage vs Low Life Enemies [40719], Damage vs Low Life Enemies [43131]
+
+PASSIVE Judge, Jury, and Executioner [17646] notable, Witchhunter
+  "Decimating Strike"
+  decimating_strike = 1
+  next to: Damage vs Low Life Enemies [40719]
+
+PASSIVE Witchbane [3704] notable, Witchhunter
+  "Break enemy Concentration on Hit equal to 100% of Damage Dealt"
+  "Enemies have Maximum Concentration equal to 30% of their Maximum Life"
+  "Enemies regain 10% of Concentration every second if they haven't lost Concentration in the past 5 seconds"
+  drain_focus_%_of_damage_dealt_on_hit = 100
+  %_maximum_life_as_focus = 30
+  focus_decay_%_per_minute = 600
+  focus_decay_delay_ms = 5000
+  next to: Cooldown Recovery Rate [25172], Cooldown Recovery Rate [32559]
+
+PASSIVE No Mercy [46535] notable, Witchhunter
+  "Deal up to 40% more Damage to Enemies based on their missing Concentration"
+  witchhunter_up_to_damage_+%_final_against_targets_with_missing_focus = 40
+  next to: Cooldown Recovery Rate [32559]
+
+PASSIVE Obsessive Rituals [38601] notable, Witchhunter
+  "50% less Armour and Evasion Rating"
+  witchhunter_armour_evasion_+%_final = -50
+  "Grants Skill: Sorcery Ward"
+  next to: Armour and Evasion [34501], Armour and Evasion [61897]
+
+PASSIVE Ceremonial Ablution [6935] notable, Witchhunter
+  "Sorcery Ward's Barrier can also take Physical and Chaos Damage from Hits"
+  sorcery_ward_applies_to_physical_chaos = 1
+  next to: Armour and Evasion [34501]
+
+PASSIVE Zealous Inquisition [37078] notable, Witchhunter
+  "10% chance for Enemies you Kill to Explode, dealing 100% / of their maximum Life as Physical Damage / Chance is doubled against Undead and Demons"
+  witchhunter_chance_to_explode_enemies_for_100%_of_life_as_physical = 10
+  next to: Area of Effect [20830]
+
+PASSIVE Weapon Master [8272] notable, Witchhunter
+  "Grants 100 Passive Skill Points" for weapon sets
+  next to: Cooldown Recovery Rate [51737]
+
+PASSIVE Gambler [55536] ascendancy start, Gemling Legionnaire
+  next to: Attributes [1442], Reduced Attribute Requirements [3084], Skill Gem Quality [34882], DUELIST [50986]
+
+PASSIVE Skill Gem Quality [34882] small, Gemling Legionnaire
+  "+2% to Quality of all Skills"
+  all_skill_gem_quality_+ = 2
+  next to: Essence of Virtue [11641], Gambler [55536]
+
+PASSIVE Skill Gem Quality [55582] small, Gemling Legionnaire
+  "+2% to Quality of all Skills"
+  all_skill_gem_quality_+ = 2
+  next to: Essence of Virtue [11641], Implanted Gems [60287]
+
+PASSIVE Reduced Attribute Requirements [18146] small, Gemling Legionnaire
+  "Equipment and Skill Gems have 4% reduced Attribute Requirements"
+  global_item_attribute_requirements_+% = -4
+  next to: Gem Studded [30996], Integrated Efficiency [57819]
+
+PASSIVE Skill Gem Quality [45248] small, Gemling Legionnaire
+  "+2% to Quality of all Skills"
+  all_skill_gem_quality_+ = 2
+  next to: Essence of Virtue [11641], Advanced Thaumaturgy [14429]
+
+PASSIVE Attributes [36822] small, Gemling Legionnaire
+  "3% increased Attributes"
+  all_attributes_+% = 3
+  next to: Adaptive Capability [53108], Enhanced Effectiveness [58591]
+
+PASSIVE Attributes [1442] small, Gemling Legionnaire
+  "3% increased Attributes"
+  all_attributes_+% = 3
+  next to: Adaptive Capability [53108], Gambler [55536]
+
+PASSIVE Reduced Attribute Requirements [3084] small, Gemling Legionnaire
+  "Equipment and Skill Gems have 4% reduced Attribute Requirements"
+  global_item_attribute_requirements_+% = -4
+  next to: Gem Studded [30996], Gambler [55536]
+
+PASSIVE Reduced Attribute Requirements [53762] small, Gemling Legionnaire
+  "Equipment and Skill Gems have 4% reduced Attribute Requirements"
+  global_item_attribute_requirements_+% = -4
+  next to: Gem Studded [30996], Thaumaturgical Infusion [36728]
+
+PASSIVE Essence of Virtue [11641] notable, Gemling Legionnaire
+  base_maximum_number_of_gemling_barrier_stacks = 3
+  "Grants Skill: Virtuous Barrier"
+  next to: Skill Gem Quality [34882], Skill Gem Quality [45248], Skill Gem Quality [55582]
+
+PASSIVE Implanted Gems [60287] notable, Gemling Legionnaire
+  next to: Skill Gem Quality [55582]
+
+PASSIVE Bolstering Implants [32952] notable, Gemling Legionnaire
+  "+2 to Level of all Skills with a Strength requirement"
+  strength_skill_gem_level_+ = 2
+  not on the tree itself
+
+PASSIVE Motoric Implants [63259] notable, Gemling Legionnaire
+  "+2 to Level of all Skills with a Dexterity requirement"
+  dexterity_skill_gem_level_+ = 2
+  not on the tree itself
+
+PASSIVE Neurological Implants [37397] notable, Gemling Legionnaire
+  "+2 to Level of all Skills with an Intelligence requirement"
+  intelligence_skill_gem_level_+ = 2
+  not on the tree itself
+
+PASSIVE Gem Studded [30996] notable, Gemling Legionnaire
+  "For each colour of Socketed Support Gem that is most numerous, gain: / •Red: Hits against you have no Critical Damage Bonus / •Blue: Skills have 30% less cost / •Green: 40% less Movement Speed Penalty from using Skills while Moving"
+  skill_cost_+%_final_if_blue_support_count_highest = -30
+  no_self_critical_strike_multiplier_if_red_support_count_highest = 1
+  movement_speed_penalty_+%_final_while_performing_action_if_green_support_count_highest = -40
+  next to: Reduced Attribute Requirements [3084], Reduced Attribute Requirements [18146], Reduced Attribute Requirements [53762]
+
+PASSIVE Advanced Thaumaturgy [14429] notable, Gemling Legionnaire
+  "Gem Quality grants Socketed Skills an additional effect"
+  ascendancy_gemling_enable_thaumaturgy_quality_stats = 1
+  next to: Skill Gem Quality [45248]
+
+PASSIVE Enhanced Effectiveness [58591] notable, Gemling Legionnaire
+  "Inherent bonuses gained from Attributes are doubled"
+  "20% less Attributes"
+  gemling_double_basic_attribute_bonuses = 1
+  gemling_all_attributes_+%_final = -20
+  next to: Attributes [36822]
+
+PASSIVE Adaptive Capability [53108] notable, Gemling Legionnaire
+  "Attribute Requirements of Gems can be satisified by your highest Attribute"
+  gem_requirements_can_be_satisfied_by_highest_attribute = 1
+  next to: Attributes [1442], Attributes [36822]
+
+PASSIVE Integrated Efficiency [57819] notable, Gemling Legionnaire
+  "Skills deal 20% increased Damage per Connected Red Support Gem"
+  "Skills have 6% increased Skill Speed per Connected Green Support Gem"
+  "Skills have 20% increased Critical Hit Chance per Connected Blue Support Gem"
+  skills_gain_damage_+%_per_sockted_or_adjacent_red_support_gem = 20
+  skills_gain_skill_speed_+%_per_sockted_or_adjacent_green_support_gem = 6
+  skills_gain_critical_strike_chance_+%_per_sockted_or_adjacent_blue_support_gem = 20
+  next to: Reduced Attribute Requirements [18146]
+
+PASSIVE Thaumaturgical Infusion [36728] notable, Gemling Legionnaire
+  "+1% to Maximum Fire Resistance per 3 Red Support Gems Socketed"
+  "+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed"
+  "+1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed"
+  maximum_fire_resistance_+1_per_X_corresponding_support = 3
+  maximum_lightning_resistance_+1_per_X_corresponding_support = 3
+  maximum_cold_resistance_+1_per_X_corresponding_support = 3
+  next to: Reduced Attribute Requirements [53762]
+
+PASSIVE Oracle [42761] ascendancy start, Oracle
+  next to: Passive Point [11335], Totem Cast and Attack Speed [15275], Life and Mana Regeneration Rate [21284], Critical Damage Bonus on You [25092], Spell Damage [39659], Immobilisation Buildup [56505], TEMPLAR [61525]
+
+PASSIVE Passive Point [11335] small, Oracle
+  "Grants 1 Passive Skill Point"
+  next to: The Unseen Path [5571], Oracle [42761]
+
+PASSIVE Passive Point [47190] small, Oracle
+  "Grants 1 Passive Skill Point"
+  next to: The Unseen Path [5571], Entwined Realities [32905]
+
+PASSIVE Life and Mana Regeneration Rate [21284] small, Oracle
+  "8% increased Life Regeneration rate"
+  "8% increased Mana Regeneration Rate"
+  life_regeneration_rate_+% = 8
+  mana_regeneration_rate_+% = 8
+  next to: Harmony Within [30904], Oracle [42761]
+
+PASSIVE Immobilisation Buildup [56505] small, Oracle
+  "20% increased Immobilisation Buildup"
+  hit_damage_immobilisation_multiplier_+% = 20
+  next to: Converging Paths [4197], Oracle [42761]
+
+PASSIVE Spell Damage [39659] small, Oracle
+  "12% increased Spell Damage"
+  spell_damage_+% = 12
+  next to: Fateful Vision [37782], Oracle [42761]
+
+PASSIVE Totem Cast and Attack Speed [15275] small, Oracle
+  "Spells Cast by Totems have 5% increased Cast Speed"
+  "Attacks used by Totems have 5% increased Attack Speed"
+  totem_skill_cast_speed_+% = 5
+  totem_skill_attack_speed_+% = 5
+  next to: Oracle [42761], Unnamed Heartwood [52374]
+
+PASSIVE Critical Damage Bonus on You [25092] small, Oracle
+  "Hits against you have 12% reduced Critical Damage Bonus"
+  base_self_critical_strike_multiplier_-% = 12
+  next to: The Lesser Harm [34313], Oracle [42761]
+
+PASSIVE Critical Hit Chance [378] small, Oracle
+  "12% increased Critical Hit Chance"
+  critical_strike_chance_+% = 12
+  next to: The Lesser Harm [34313], Forced Outcome [55135]
+
+PASSIVE Entwined Realities [32905] notable, Oracle
+  "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+  ascendancy_disconnected_passives_can_be_allocated_around_allocated_keystones = 1
+  next to: Passive Point [47190]
+
+PASSIVE The Unseen Path [5571] notable, Oracle
+  "Walk the Paths Not Taken"
+  ascendancy_oracle_can_allocate_additional_oracle_only_passives_display = 1
+  next to: Passive Point [11335], Passive Point [47190]
+
+PASSIVE Harmony Within [30904] notable, Oracle
+  "Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"
+  "15% less maximum Life"
+  "15% less maximum Mana"
+  hit_damage_remove_from_mana_before_life_while_mana_higher_than_life = 1
+  oracle_maximum_life_+%_final = -15
+  oracle_maximum_mana_+%_final = -15
+  next to: Life and Mana Regeneration Rate [21284]
+
+PASSIVE Converging Paths [4197] notable, Oracle
+  "Grants Skill: Moment of Vulnerability"
+  next to: Immobilisation Buildup [56505]
+
+PASSIVE Fateful Vision [37782] notable, Oracle
+  "Grants Skill: Align Fate"
+  next to: Spell Damage [39659]
+
+PASSIVE Unnamed Heartwood [52374] notable, Oracle
+  "+1 to maximum number of Summoned Totems"
+  "Totems die 6 seconds after their Life is reduced to 0"
+  "50% increased Cost Efficiency of Skills used by Totems"
+  number_of_additional_totems_allowed = 1
+  last_tremor_duration_ms = 6000
+  skills_used_by_totem_cost_efficiency_+% = 50
+  next to: Totem Cast and Attack Speed [15275]
+
+PASSIVE The Lesser Harm [34313] notable, Oracle
+  "Damage of Enemies Hitting you is Unlucky"
+  "Enemy Critical Hit Chance against you is Unlucky"
+  damage_taken_from_hits_is_unlucky = 1
+  critical_chance_vs_self_is_unlucky = 1
+  next to: Critical Hit Chance [378], Critical Damage Bonus on You [25092]
+
+PASSIVE Forced Outcome [55135] notable, Oracle
+  "Inevitable Critical Hits"
+  oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll = -50
+  next to: Critical Hit Chance [378]
+
+PASSIVE Shaman [35535] ascendancy start, Shaman
+  next to: Flask Recovery [1855], Elemental Damage [28022], Defences [33824], Maximum Rage [54512], TEMPLAR [61525], Elemental Resistances [61722]
+
+PASSIVE Elemental Damage [28022] small, Shaman
+  "12% increased Elemental Damage"
+  elemental_damage_+% = 12
+  next to: Shaman [35535], Turning of the Seasons [62523]
+
+PASSIVE Elemental Damage [26063] small, Shaman
+  "12% increased Elemental Damage"
+  elemental_damage_+% = 12
+  next to: Bringer of the Apocalypse [28745], Turning of the Seasons [62523]
+
+PASSIVE Maximum Rage [54512] small, Shaman
+  "+3 to Maximum Rage"
+  maximum_rage = 3
+  next to: Shaman [35535], Druidic Champion [56933]
+
+PASSIVE Elemental Resistances [61722] small, Shaman
+  "+3% to all Elemental Resistances"
+  base_resist_all_elements_% = 3
+  next to: Shaman [35535], Reactive Growth [58646]
+
+PASSIVE Elemental Resistances [46654] small, Shaman
+  "+3% to all Elemental Resistances"
+  base_resist_all_elements_% = 3
+  next to: Reactive Growth [58646], Avatar of Evolution [61983]
+
+PASSIVE Maximum Rage [35920] small, Shaman
+  "+3 to Maximum Rage"
+  maximum_rage = 3
+  next to: Furious Wellspring [35762], Druidic Champion [56933]
+
+PASSIVE Flask Recovery [1855] small, Shaman
+  "20% increased Life and Mana Recovery from Flasks"
+  flask_life_and_mana_to_recover_+% = 20
+  next to: Sacred Flow [16204], Shaman [35535]
+
+PASSIVE Defences [33824] small, Shaman
+  "10% increased Armour, Evasion and Energy Shield"
+  global_armour_evasion_energy_shield_+% = 10
+  next to: Shaman [35535], Wisdom of the Maji [42253]
+
+PASSIVE Turning of the Seasons [62523] notable, Shaman
+  "Enemies in your Presence have Exposure"
+  "Gain 10% of Damage as Extra Damage of a random Element"
+  enemies_in_presence_have_exposure = 1
+  non_skill_base_all_damage_%_to_gain_as_random_element = 10
+  next to: Elemental Damage [26063], Elemental Damage [28022]
+
+PASSIVE Bringer of the Apocalypse [28745] notable, Shaman
+  "Grants Skill: Apocalypse"
+  next to: Elemental Damage [26063]
+
+PASSIVE Druidic Champion [56933] notable, Shaman
+  "Every 2 Rage also grants 1% more Spell damage"
+  ascendancy_shaman_spell_damage_+%_final_per_2_rage = 1
+  next to: Maximum Rage [35920], Maximum Rage [54512]
+
+PASSIVE Reactive Growth [58646] notable, Shaman
+  "Adapt to the highest Elemental Damage Type of each Hit you take"
+  "10% less Damage taken of each Elemental Damage Type per matching Adaptation"
+  "10% less Elemental Damage taken"
+  base_max_adaptations = 3
+  gain_X_adaptation_matching_type_when_hit_by_elemental_damage = 1
+  ascendancy_druid_shaman_elemental_damage_taken_+%_final_per_matching_adaptation = -10
+  ascendancy_shaman_reactive_growth_elemental_damage_taken_+%_final = -10
+  next to: Elemental Resistances [46654], Elemental Resistances [61722]
+
+PASSIVE Avatar of Evolution [61983] notable, Shaman
+  "Adaptations have a duration of 5 seconds"
+  "5% of Physical Damage taken as Lightning Damage"
+  "5% of Physical Damage taken as Cold Damage"
+  "5% of Physical Damage taken as Fire Damage"
+  "Double Adaptation Effect"
+  adaptation_duration_ms = 5000
+  physical_hit_and_dot_damage_%_taken_as_lightning = 5
+  physical_hit_and_dot_damage_%_taken_as_cold = 5
+  physical_hit_and_dot_damage_%_taken_as_fire = 5
+  double_adaptation_effect = 1
+  next to: Elemental Resistances [46654]
+
+PASSIVE Furious Wellspring [35762] notable, Shaman
+  "Regenerate 6% of your maximum Rage per second"
+  "Increases and Reductions to Mana Regeneration Rate also apply to Rage Regeneration Rate"
+  "Skills have +5 to Rage cost"
+  "+7 to Maximum Rage"
+  "No Inherent loss of Rage"
+  base_rage_regeneration_rate_per_minute_% = 360
+  mana_regeneration_rate_modifiers_apply_to_rage_regeneration = 1
+  natures_sustenance_added_rage_cost = 5
+  natures_sustenance_additional_maximum_rage = 7
+  no_inherent_rage_loss = 1
+  next to: Maximum Rage [35920]
+
+PASSIVE Sacred Flow [16204] notable, Shaman
+  "+40 to Spirit for each of your empty Charm slots"
+  spirit_+_per_empty_charm_slot = 40
+  next to: Flask Recovery [1855]
+
+PASSIVE Wisdom of the Maji [42253] notable, Shaman
+  "Gain the benefits of Bonded modifiers on Runes and Idols"
+  ascendancy_shaman_gain_additional_socketable_mods = 1
+  next to: Defences [33824]
+
+PASSIVE Assassin [5162] ascendancy start, Assassin
+  next to: Darkness Effect [10414], Reduced Enemy Detection Range [25344], Mark Effect [33215], Poison Damage [42596], Damage against Unique Targets [43404], SIX [44683], Critical Hits against Unique Targets [49159]
+
+PASSIVE Critical Hits against Unique Targets [49159] small, Assassin
+  "20% increased Critical Damage Bonus against Unique Enemies"
+  critical_strike_multiplier_+_vs_unique_enemies = 20
+  next to: Assassin [5162], Reaper's Touch [12799]
+
+PASSIVE Life and Mana on Kill [36460] small, Assassin
+  "Recover 1% of maximum Life on Kill"
+  "Recover 1% of maximum Mana on Kill"
+  recover_%_maximum_life_on_kill = 1
+  recover_%_maximum_mana_on_kill = 1
+  next to: Reaper's Touch [12799], Soul Collector [29307]
+
+PASSIVE Poison Damage [42596] small, Assassin
+  "12% increased Magnitude of Poison you inflict"
+  base_poison_effect_+% = 12
+  next to: Assassin [5162], Lethal Venom [22050]
+
+PASSIVE Mark Effect [33215] small, Assassin
+  "12% increased Effect of your Mark Skills"
+  mark_effect_+% = 12
+  next to: Assassin [5162], Marked for Death [20159]
+
+PASSIVE Ambush Damage [30998] small, Assassin
+  "20% increased Damage with Ambushing Skills"
+  ambushing_skill_damage_+% = 20
+  next to: First Blood [19530], Dark Fortune [63282]
+
+PASSIVE Damage against Unique Targets [43404] small, Assassin
+  "20% increased damage with Hits against Unique enemies"
+  hit_damage_+%_vs_unique_enemies = 20
+  next to: Prospero's Blade [1053], Assassin [5162]
+
+PASSIVE Darkness Effect [10414] small, Assassin
+  "Skills that consume Darkness count as consuming 8% increased amount of Darkness"
+  skills_count_as_consuming_darkness_amount_+% = 8
+  next to: Assassin [5162], First Blood [19530]
+
+PASSIVE Reduced Enemy Detection Range [25344] small, Assassin
+  "Enemies within 10 metres have 15% reduced Stealth detection range"
+  enemies_in_10m_stealth_detection_radius_+% = -15
+  next to: Assassin [5162], Into the Shadows [11312]
+
+PASSIVE Movement Speed while Stealthed [40007] small, Assassin
+  "4% increased Movement Speed while in Stealth"
+  movement_speed_+%_while_in_stealth = 4
+  next to: Into the Shadows [11312], Dark Fortune [63282]
+
+PASSIVE Reaper's Touch [12799] notable, Assassin
+  "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies"
+  "15% more Damage against Rare and Unique enemies"
+  gain_X_reapers_touch_per_monster_power_of_slain_rare_or_unique_enemies = 1
+  ascendancy_assassin_damage_vs_rare_and_unique_enemies_+%_final = 15
+  next to: Life and Mana on Kill [36460], Critical Hits against Unique Targets [49159]
+
+PASSIVE Soul Collector [29307] notable, Assassin
+  "Gain 1 Killstreak per Power of slain enemies"
+  gain_X_killstreak_per_monster_power_on_kill = 1
+  next to: Life and Mana on Kill [36460]
+
+PASSIVE Lethal Venom [22050] notable, Assassin
+  "Poisons you inflict deal Damage 30% faster"
+  "Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds"
+  "Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison"
+  faster_poison_% = 30
+  non_necrotic_poison_%_chance_to_reapply_on_expiry = 50
+  cannot_poison_enemies_poisoned_by_non_necrotic_poison = 1
+  next to: Poison Damage [42596]
+
+PASSIVE Marked for Death [20159] notable, Assassin
+  "Grants Skill: Assassin's Mark"
+  next to: Mark Effect [33215]
+
+PASSIVE Prospero's Blade [1053] notable, Assassin
+  "Unlocks: Soul Contracts / Unique Bosses drop Prospero's Coins when slain / You can equip up to 2 Prospero's Coins"
+  has_ascendancy_assassin_contracts = 1
+  next to: Damage against Unique Targets [43404]
+
+PASSIVE First Blood [19530] notable, Assassin
+  "Grants Skill: Bloodstalker"
+  next to: Darkness Effect [10414], Ambush Damage [30998]
+
+PASSIVE Into the Shadows [11312] notable, Assassin
+  "Grants Skill: Into The Shadows"
+  next to: Reduced Enemy Detection Range [25344], Movement Speed while Stealthed [40007]
+
+PASSIVE Veil of Night [176] small, Assassin
+  "Deflected Hits do not break Stealth"
+  deflected_hits_do_not_break_stealth = 1
+  "Grants Skill: Into The Shadows"
+  not on the tree itself
+
+PASSIVE Elusive Shade [7897] small, Assassin
+  "Deflect all Hits while in Stealth"
+  deflect_all_hits_while_in_stealth = 1
+  "Grants Skill: Into The Shadows"
+  not on the tree itself
+
+PASSIVE Dark Fortune [63282] notable, Assassin
+  "Regenerate 3 Darkness per second"
+  "Darkness Remnants you create also grant 5 Shadowcloak"
+  base_darkness_regeneration_per_minute = 180
+  darkness_remnants_you_create_grant_X_darkguard_stacks = 5
+  next to: Ambush Damage [30998], Movement Speed while Stealthed [40007]
+
+PASSIVE DNT-UNUSED Ancestral Shadows [43953] small, Assassin
+  your_warcries_do_not_break_stealth = 1
+  your_warcries_have_base_radius = 60
+  your_warcries_inflict_physical_dark_whispers_cry_base_duration = 4000
+  your_warcries_inflict_physical_dark_whispers_cry_share_%_damage = 100
+  not on the tree itself
+
+PASSIVE Infiltrator [45406] ascendancy start, Infiltrator
+  next to: Blind Effect [1894], Impale Effect [4991], Runic Ward [13317], Detonator Area [30803], Cooldown Recovery Rate [36668], SIX [44683], Hazard Damage [56451]
+
+PASSIVE Impale Effect [4991] small, Infiltrator
+  "15% increased Impale Magnitude"
+  impale_magnitude_+% = 15
+  next to: Target: Maligaro's Workshop [29322], Infiltrator [45406]
+
+PASSIVE Hazard Damage [56451] small, Infiltrator
+  "20% increased Hazard Damage"
+  hazard_damage_+% = 20
+  next to: Target: The Lord's Labyrinth [38263], Infiltrator [45406]
+
+PASSIVE Runic Ward [13317] small, Infiltrator
+  "5% increased maximum Runic Ward"
+  maximum_ward_+% = 5
+  next to: Target: Cadigan's Forge [15622], Infiltrator [45406]
+
+PASSIVE Impale Effect [37563] small, Infiltrator
+  "15% increased Impale Magnitude"
+  impale_magnitude_+% = 15
+  next to: Target: Maligaro's Workshop [29322], The Grand Heist [42151]
+
+PASSIVE Cooldown Recovery Rate [36668] small, Infiltrator
+  "8% increased Cooldown Recovery Rate"
+  base_cooldown_speed_+% = 8
+  next to: Infiltrator [45406], Expert Planning [58418]
+
+PASSIVE Blind Effect [1894] small, Infiltrator
+  "15% increased Blind Effect"
+  blind_effect_+% = 15
+  next to: Stolen Sight [27091], Infiltrator [45406]
+
+PASSIVE Shade Life [60377] small, Infiltrator
+  "Shades have 20% increased maximum Life"
+  shade_maximum_life_+% = 20
+  next to: Perfect Crime [1226], Stolen Sight [27091]
+
+PASSIVE Detonator Area [30803] small, Infiltrator
+  "Detonator skills have 10% increased Area of Effect"
+  detonator_skill_area_of_effect_+% = 10
+  next to: Infiltrator [45406], Leave No Trace [52001]
+
+PASSIVE Runic Ward [49902] small, Infiltrator
+  "5% increased maximum Runic Ward"
+  maximum_ward_+% = 5
+  next to: Target: Cadigan's Forge [15622], The Grand Heist [42151]
+
+PASSIVE Hazard Damage [43555] small, Infiltrator
+  "20% increased Hazard Damage"
+  hazard_damage_+% = 20
+  next to: Target: The Lord's Labyrinth [38263], The Grand Heist [42151]
+
+PASSIVE Target: Maligaro's Workshop [29322] notable, Infiltrator
+  "• Impales inflicted are Spectral"
+  "• Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"
+  "You discovered Maligaro's Workshop and stole the Black Venom, granting:"
+  impales_are_spectral = 1
+  your_impale_explosions_apply_paralysis = 1
+  dummy_description_black_venom_impales = 1
+  next to: Impale Effect [4991], Impale Effect [37563]
+
+PASSIVE Target: The Lord's Labyrinth [38263] notable, Infiltrator
+  "You secretly entered the Lord's Labyrinth, taking its defences for your own: / • Trigger Dart Traps when one of your Hazards detonate"
+  dummy_display_dart_traps = 1
+  "Grants Skill: Dart Traps"
+  next to: Hazard Damage [43555], Hazard Damage [56451]
+
+PASSIVE Target: Cadigan's Forge [15622] notable, Infiltrator
+  "• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"
+  "• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+  "• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
+  "You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:"
+  ward_+_per_armour_and_evasion_rating_on_body_armour = 1
+  ward_+_per_maximum_energy_shield_on_body_armour = 2
+  infilitrator_stolen_kalguuran_skill_no_reservation = 1
+  infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+% = 100
+  dummy_display_cadigans_forge = 1
+  next to: Runic Ward [13317], Runic Ward [49902]
+
+PASSIVE Target: Cadigan's Forge [53147] notable, Infiltrator
+  "• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"
+  "• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+  "• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
+  ward_+_per_armour_and_evasion_rating_on_body_armour = 1
+  ward_+_per_maximum_energy_shield_on_body_armour = 2
+  infilitrator_stolen_kalguuran_skill_no_reservation = 1
+  infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+% = 100
+  "Grants Skill: Leylines"
+  not on the tree itself
+
+PASSIVE Target: Cadigan's Forge [51605] notable, Infiltrator
+  "• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"
+  "• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+  "• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
+  ward_+_per_armour_and_evasion_rating_on_body_armour = 1
+  ward_+_per_maximum_energy_shield_on_body_armour = 2
+  infilitrator_stolen_kalguuran_skill_no_reservation = 1
+  infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+% = 100
+  "Grants Skill: Remnants of Kalguur"
+  not on the tree itself
+
+PASSIVE Target: Cadigan's Forge [9043] notable, Infiltrator
+  "• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"
+  "• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+  "• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
+  ward_+_per_armour_and_evasion_rating_on_body_armour = 1
+  ward_+_per_maximum_energy_shield_on_body_armour = 2
+  infilitrator_stolen_kalguuran_skill_no_reservation = 1
+  infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+% = 100
+  "Grants Skill: Conductive Runes"
+  not on the tree itself
+
+PASSIVE Target: Cadigan's Forge [53928] notable, Infiltrator
+  "• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"
+  "• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+  "• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"
+  ward_+_per_armour_and_evasion_rating_on_body_armour = 1
+  ward_+_per_maximum_energy_shield_on_body_armour = 2
+  infilitrator_stolen_kalguuran_skill_no_reservation = 1
+  infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+% = 100
+  "Grants Skill: Fragments Of The Past"
+  not on the tree itself
+
+PASSIVE The Grand Heist [42151] notable, Infiltrator
+  next to: Impale Effect [37563], Hazard Damage [43555], Runic Ward [49902]
+
+PASSIVE Izaro's Prototype [42117] notable, Infiltrator
+  "Grants Skill: Izaro's Prototype"
+  not on the tree itself
+
+PASSIVE Cadigan's Masterwork [54955] notable, Infiltrator
+  "Grants Skill: Cadigan's Masterwork"
+  not on the tree itself
+
+PASSIVE Stolen Sight [27091] notable, Infiltrator
+  "You have Stolen Sight while a Blinded enemy is in your Presence"
+  "Enemies Blinded by you have 30% reduced Critical Hit Chance"
+  you_have_stolen_sight_while_blind_enemy_in_your_presence = 1
+  enemies_you_blind_have_critical_strike_chance_+% = -30
+  next to: Blind Effect [1894], Shade Life [60377]
+
+PASSIVE Expert Planning [58418] notable, Infiltrator
+  "Non-Instant Skills with Cooldowns have +1 Cooldown use"
+  "30% increased Cooldown Recovery Rate"
+  added_cooldown_count_if_not_instant = 1
+  base_cooldown_speed_+% = 30
+  next to: Cooldown Recovery Rate [36668]
+
+PASSIVE Perfect Crime [1226] notable, Infiltrator
+  "20% of Damage from Hits is taken from your nearest Shade's Life before you"
+  shade_takes_%_damage_before_you = 20
+  "Grants Skill: Scapegoat"
+  next to: Shade Life [60377]
+
+PASSIVE Leave No Trace [52001] notable, Infiltrator
+  "Non-Persistent Area Fire Skills are Detonators"
+  "Skills detonated by Detonators deal 20% more Damage"
+  non_persistent_area_fire_skills_are_detonators = 1
+  ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator = 20
+  next to: Detonator Area [30803]
+
+PASSIVE Martial Artist [11495] ascendancy start, Martial Artist
+  next to: Attributes [20437], Area of Effect [34081], Additional Power Charge Chance [36643], Immobilisation Buildup [37604], SIX [44683], Evasion and Energy Shield [52295], Attack Speed [53280]
+
+PASSIVE Attack Speed [53280] small, Martial Artist
+  "4% increased Attack Speed"
+  attack_speed_+% = 4
+  next to: Martial Artist [11495], Martial Adept [41751]
+
+PASSIVE Attack Speed [65228] small, Martial Artist
+  "4% increased Attack Speed"
+  attack_speed_+% = 4
+  next to: Martial Adept [41751], Martial Master [61586]
+
+PASSIVE Evasion and Energy Shield [52295] small, Martial Artist
+  "15% increased Evasion Rating"
+  "15% increased maximum Energy Shield"
+  evasion_rating_+% = 15
+  maximum_energy_shield_+% = 15
+  next to: Martial Artist [11495], Way of the Stonefist [39595]
+
+PASSIVE Area of Effect [34081] small, Martial Artist
+  "8% increased Area of Effect"
+  base_skill_area_of_effect_+% = 8
+  next to: Martial Artist [11495], Hollow Focus Technique [19370]
+
+PASSIVE Area of Effect [57449] small, Martial Artist
+  "8% increased Area of Effect"
+  base_skill_area_of_effect_+% = 8
+  next to: Hollow Resonance Technique [17356], Hollow Focus Technique [19370]
+
+PASSIVE Additional Power Charge Chance [36643] small, Martial Artist
+  "10% chance when you gain a Power Charge to gain an additional Power Charge"
+  chance_to_gain_1_more_power_charge_% = 10
+  next to: Hollow Form Technique [1739], Martial Artist [11495]
+
+PASSIVE Attributes [20437] small, Martial Artist
+  "+5 to all Attributes"
+  base_all_attributes = 5
+  next to: Martial Artist [11495], Runic Meridians [39552]
+
+PASSIVE Immobilisation Buildup [37604] small, Martial Artist
+  "20% increased Immobilisation Buildup"
+  hit_damage_immobilisation_multiplier_+% = 20
+  next to: Martial Artist [11495], Way of the Mountain [51546]
+
+PASSIVE Martial Adept [41751] notable, Martial Artist
+  "When you gain Combo, gain an additional Combo"
+  "-0.2 seconds to current Energy Shield Recharge delay per Combo expended when using Skills"
+  additional_combo_gain_on_hit = 1
+  add_X_ms_to_energy_shield_recharge_delay_per_combo_spent = -200
+  next to: Attack Speed [53280], Attack Speed [65228]
+
+PASSIVE Martial Master [61586] notable, Martial Artist
+  "Gain Combo from all Attack Hits"
+  "Skills can build and retain Combo regardless of Weapon Set"
+  can_gain_combo_from_any_attack_hit = 1
+  share_combo_across_weapon_sets_and_weapon_types = 1
+  next to: Attack Speed [65228]
+
+PASSIVE Hollow Focus Technique [19370] notable, Martial Artist
+  "Grants Skill: Hollow Focus"
+  next to: Area of Effect [34081], Area of Effect [57449]
+
+PASSIVE Hollow Resonance Technique [17356] notable, Martial Artist
+  "Grants Skill: Hollow Resonance"
+  next to: Area of Effect [57449]
+
+PASSIVE Runic Meridians [39552] notable, Martial Artist
+  "Can tattoo Runes onto your body, gaining / additional Rune-only sockets: / • 1 Helmet socket / • 2 Body Armour sockets / • 1 Gloves socket / • 1 Boots socket"
+  enable_chakras = 1
+  next to: Attributes [20437]
+
+PASSIVE Way of the Mountain [51546] notable, Martial Artist
+  "100% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of 30 / Lose a Mountain's Teaching when you are Hit, or when you use or Sustain an Attack that benefits from Mountain's Teachings"
+  chance_%_to_gain_one_stone_skin_stack_on_immobilising = 100
+  stone_skin_grants_stun_threshold_+%_final = 50
+  stone_skin_grants_attack_damage_+%_final_you_use_yourself = 15
+  stone_skin_grants_damage_taken_+%_final = -40
+  stone_skin_grants_damage_reduction_life_threshold_% = 30
+  stone_skin_duration_ms = 20000
+  stone_skin_maximum_stacks = 30
+  next to: Immobilisation Buildup [37604]
+
+PASSIVE Hollow Form Technique [1739] notable, Martial Artist
+  "Grants Skill: Hollow Form"
+  next to: Additional Power Charge Chance [36643]
+
+PASSIVE Way of the Stonefist [39595] notable, Martial Artist
+  "Gloves you equip have their Base Type transformed to Fists of Stone while equipped, and / their Explicit Modifiers are transformed into more powerful related Modifiers"
+  "Ignore Attribute Requirements to equip Gloves"
+  ascendancy_hand_wraps = 1
+  ignore_attribute_requirements_for_gloves = 1
+  next to: Evasion and Energy Shield [52295]
+
+PASSIVE Master of the Elements [9994] ascendancy start, Invoker
+  next to: Triggered Spell Damage [13065], Shock Effect [17268], Evasion and Energy Shield [23415], Chill Effect [25434], Energy Shield Recharge Rate [27686], Critical Damage [44357], SIX [44683]
+
+PASSIVE Evasion and Energy Shield [23415] small, Invoker
+  "15% increased Evasion Rating"
+  "15% increased maximum Energy Shield"
+  evasion_rating_+% = 15
+  maximum_energy_shield_+% = 15
+  next to: Lead me through Grace... [8143], Master of the Elements [9994]
+
+PASSIVE Evasion [16100] small, Invoker
+  "20% increased Evasion Rating"
+  evasion_rating_+% = 20
+  next to: Lead me through Grace... [8143], ...and Protect me from Harm [65173]
+
+PASSIVE Shock Effect [17268] small, Invoker
+  "15% increased Magnitude of Shock you inflict"
+  shock_effect_+% = 15
+  next to: I am the Thunder... [7621], Master of the Elements [9994]
+
+PASSIVE Chill Effect [25434] small, Invoker
+  "15% increased Magnitude of Chill you inflict"
+  chill_effect_+% = 15
+  next to: Master of the Elements [9994], I am the Blizzard... [23587]
+
+PASSIVE Elemental Damage [55611] small, Invoker
+  "12% increased Elemental Damage"
+  elemental_damage_+% = 12
+  next to: I am the Thunder... [7621], ...and I Shall Rage [64031]
+
+PASSIVE Elemental Damage [29133] small, Invoker
+  "12% increased Elemental Damage"
+  elemental_damage_+% = 12
+  next to: I am the Blizzard... [23587], ...and I Shall Rage [64031]
+
+PASSIVE Critical Damage [57181] small, Invoker
+  "20% increased Critical Damage Bonus"
+  base_critical_strike_multiplier_+ = 20
+  next to: ...and Scatter Them to the Winds [52448], Sunder my Enemies... [63713]
+
+PASSIVE Critical Damage [44357] small, Invoker
+  "20% increased Critical Damage Bonus"
+  base_critical_strike_multiplier_+ = 20
+  next to: Master of the Elements [9994], Sunder my Enemies... [63713]
+
+PASSIVE Energy Shield Recharge Rate [27686] small, Invoker
+  "20% increased Energy Shield Recharge Rate"
+  energy_shield_recharge_rate_+% = 20
+  next to: Master of the Elements [9994], Faith is a Choice [12876]
+
+PASSIVE Triggered Spell Damage [13065] small, Invoker
+  "Triggered Spells deal 16% increased Spell Damage"
+  triggered_spell_spell_damage_+% = 16
+  next to: Master of the Elements [9994], The Soul Springs Eternal [63236]
+
+PASSIVE Lead me through Grace... [8143] notable, Invoker
+  "Cannot gain Spirit from Equipment"
+  "+1 to Spirit for every 20 Evasion Rating on Equipped Body Armour"
+  "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour"
+  cannot_gain_spirit_from_equipment = 1
+  +1_spirit_per_X_evasion_rating_on_body_armour = 20
+  +1_spirit_per_X_energy_shield_on_body_armour = 8
+  next to: Evasion [16100], Evasion and Energy Shield [23415]
+
+PASSIVE ...and Protect me from Harm [65173] notable, Invoker
+  "25% less Evasion Rating"
+  "Physical Damage Reduction from Armour is based on your combined Armour and Evasion Rating"
+  master_of_elements_evasion_rating_+%_final = -25
+  evasion_rating_also_reduces_physical_damage = 1
+  next to: Evasion [16100]
+
+PASSIVE I am the Thunder... [7621] notable, Invoker
+  "25% chance on Shocking Enemies to created Shocked Ground"
+  "Gain 15% of Damage as Extra Lightning Damage"
+  chance_%_to_create_shocking_ground_on_shock = 25
+  non_skill_base_all_damage_%_to_gain_as_lightning = 15
+  next to: Shock Effect [17268], Elemental Damage [55611]
+
+PASSIVE I am the Blizzard... [23587] notable, Invoker
+  "On Freezing Enemies create Chilled Ground"
+  "Gain 15% of Damage as Extra Cold Damage"
+  create_chilling_ground_on_freeze = 1
+  non_skill_base_all_damage_%_to_gain_as_cold = 15
+  next to: Chill Effect [25434], Elemental Damage [29133]
+
+PASSIVE ...and I Shall Rage [64031] notable, Invoker
+  gain_unbound_ailment_stacks = 1
+  "Grants Skill: Unbound Avatar"
+  next to: Elemental Damage [29133], Elemental Damage [55611]
+
+PASSIVE Sunder my Enemies... [63713] notable, Invoker
+  "Critical Hits ignore non-negative Enemy Monster Elemental Resistances"
+  critical_strikes_ignore_positive_elemental_resistances = 1
+  next to: Critical Damage [44357], Critical Damage [57181]
+
+PASSIVE ...and Scatter Them to the Winds [52448] notable, Invoker
+  "Trigger Elemental Expression on Melee Critical Hit"
+  trigger_wild_strike_on_attack_crit = 1
+  "Grants Skill: Elemental Expression"
+  next to: Critical Damage [57181]
+
+PASSIVE Faith is a Choice [12876] notable, Invoker
+  "Grants Skill: Meditate"
+  next to: Energy Shield Recharge Rate [27686]
+
+PASSIVE The Soul Springs Eternal [63236] notable, Invoker
+  "Meta Skills gain 35% more Energy"
+  "Meta Skills have 50% increased Reservation Efficiency"
+  ascendancy_energy_generated_+%_final = 35
+  reservation_efficiency_+%_of_meta_skills = 50
+  next to: Triggered Spell Damage [13065]
+
+PASSIVE Acolyte of Chayula [74] ascendancy start, Acolyte of Chayula
+  next to: Skill Speed [1347], Skill Speed [17923], Chaos Resistance [24475], Damage as Chaos [25885], Chaos Damage [32771], Leech [36788], SIX [44683]
+
+PASSIVE Skill Speed [17923] small, Acolyte of Chayula
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Acolyte of Chayula [74], Order of the Keepers [18826]
+
+PASSIVE Chaos Damage [47344] small, Acolyte of Chayula
+  "11% increased Chaos Damage"
+  chaos_damage_+% = 11
+  next to: Threads of Chaos [3781], Waking Dream [50098]
+
+PASSIVE Leech [36788] small, Acolyte of Chayula
+  "11% increased amount of Life Leeched"
+  "11% increased amount of Mana Leeched"
+  base_life_leech_amount_+% = 11
+  base_mana_leech_amount_+% = 11
+  next to: Acolyte of Chayula [74], Sap of Nightmares [25781]
+
+PASSIVE Chaos Resistance [24475] small, Acolyte of Chayula
+  "+7% to Chaos Resistance"
+  base_chaos_damage_resistance_% = 7
+  next to: Acolyte of Chayula [74], Chayula's Gift [59759]
+
+PASSIVE Skill Speed [1347] small, Acolyte of Chayula
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Acolyte of Chayula [74], Waking Dream [50098]
+
+PASSIVE Skill Speed [11771] small, Acolyte of Chayula
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Waking Dream [50098], Lucid Dreaming [52395]
+
+PASSIVE Skill Speed [25779] small, Acolyte of Chayula
+  "4% increased Skill Speed"
+  skill_speed_+% = 4
+  next to: Order of the Keepers [18826], Shared Teachings [41076]
+
+PASSIVE Damage as Chaos [25885] small, Acolyte of Chayula
+  "Gain 4% of Damage as Extra Chaos Damage"
+  non_skill_base_all_damage_%_to_gain_as_chaos = 4
+  next to: Acolyte of Chayula [74], Grasp of the Void [31116]
+
+PASSIVE Chaos Damage [32771] small, Acolyte of Chayula
+  "11% increased Chaos Damage"
+  chaos_damage_+% = 11
+  next to: Acolyte of Chayula [74], Herald of the Dreamer [34817]
+
+PASSIVE Chaos Damage [60251] small, Acolyte of Chayula
+  "11% increased Chaos Damage"
+  chaos_damage_+% = 11
+  next to: Archon of Chayula [34567], Herald of the Dreamer [34817], Chayula's Gift [59759]
+
+PASSIVE Order of the Keepers [18826] notable, Acolyte of Chayula
+  "Grants Skill: Keeper of the Flame"
+  next to: Skill Speed [17923], Skill Speed [25779]
+
+PASSIVE Threads of Chaos [3781] notable, Acolyte of Chayula
+  next to: Chaos Damage [47344]
+
+PASSIVE Weaving Fire [63530] notable, Acolyte of Chayula
+  "Chaos Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+  base_chaos_damage_can_ignite = 1
+  not on the tree itself
+
+PASSIVE Weaving Cold [48096] notable, Acolyte of Chayula
+  "Chaos Damage from Hits also Contributes to Freeze Buildup"
+  chaos_damage_can_freeze = 1
+  not on the tree itself
+
+PASSIVE Weaving Lightning [53592] notable, Acolyte of Chayula
+  "Chaos Damage from Hits also Contributes to Shock Chance"
+  chaos_damage_can_shock = 1
+  not on the tree itself
+
+PASSIVE Unravelling [42427] notable, Acolyte of Chayula
+  "Grants Unravelling"
+  unravelling_cycling_buff_every_x_ms = 2000
+  not on the tree itself
+
+PASSIVE Sap of Nightmares [25781] notable, Acolyte of Chayula
+  "Leech recovers based on Chaos Damage as well as Physical Damage"
+  leech_also_recovers_based_on_chaos_damage_as_well = 1
+  next to: Leech [36788]
+
+PASSIVE Chayula's Gift [59759] notable, Acolyte of Chayula
+  "Chaos Resistance is doubled"
+  "+10% to Maximum Chaos Resistance"
+  "20% of Physical Damage taken as Chaos Damage"
+  chaos_damage_resistance_is_doubled = 1
+  base_maximum_chaos_damage_resistance_% = 10
+  physical_hit_and_dot_damage_%_taken_as_chaos = 20
+  next to: Chaos Resistance [24475], Chaos Damage [60251]
+
+PASSIVE Waking Dream [50098] notable, Acolyte of Chayula
+  "Grants Skill: Into the Breach"
+  next to: Skill Speed [1347], Skill Speed [11771], Chaos Damage [47344]
+
+PASSIVE Choice of Power [664] notable, Acolyte of Chayula
+  "All Flames of Chayula that you manifest are Purple"
+  "Remnants you create have 50% increased effect"
+  "Remnants can be collected from 50% further away"
+  can_only_spawn_purple_flame_of_chayula_remnants = 1
+  remnant_effect_+% = 50
+  remnant_pickup_range_+% = 50
+  not on the tree itself
+
+PASSIVE Shared Teachings [41076] notable, Acolyte of Chayula
+  "You and your Keeper of the Flame Melee Hits grant the other Flame Training"
+  melee_attack_hits_grant_your_clone_chayulas_teachings = 1
+  chayulas_teachings_%_damage_to_gain_as_chaos = 4
+  maximum_chayulas_teachings = 5
+  "Grants Skill: Dreamer's Path"
+  next to: Skill Speed [25779]
+
+PASSIVE Grasp of the Void [31116] notable, Acolyte of Chayula
+  "Grants Skill: Void Illusion"
+  next to: Damage as Chaos [25885]
+
+PASSIVE Herald of the Dreamer [34817] notable, Acolyte of Chayula
+  "Grants Skill: Herald of Chayula"
+  next to: Chaos Damage [32771], Chaos Damage [60251]
+
+PASSIVE Archon of Chayula [34567] notable, Acolyte of Chayula
+  "Grants Skill: Archon of Chayula"
+  next to: Chaos Damage [60251]
+
+PASSIVE Choice of Mana [26283] notable, Acolyte of Chayula
+  "All Flames of Chayula that you manifest are Blue"
+  "Remnants you create have 50% increased effect"
+  "Remnants can be collected from 50% further away"
+  can_only_spawn_blue_flame_of_chayula_remnants = 1
+  remnant_effect_+% = 50
+  remnant_pickup_range_+% = 50
+  not on the tree itself
+
+PASSIVE Choice of Life [56331] notable, Acolyte of Chayula
+  "All Flames of Chayula that you manifest are Red"
+  "Remnants you create have 50% increased effect"
+  "Remnants can be collected from 50% further away"
+  can_only_spawn_red_flame_of_chayula_remnants = 1
+  remnant_effect_+% = 50
+  remnant_pickup_range_+% = 50
+  not on the tree itself
+
+PASSIVE Lucid Dreaming [52395] notable, Acolyte of Chayula
+  "Remnants you create have 50% increased effect"
+  "Remnants can be collected from 50% further away"
+  remnant_effect_+% = 50
+  remnant_pickup_range_+% = 50
+  next to: Skill Speed [11771]

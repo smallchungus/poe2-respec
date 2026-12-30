@@ -1,0 +1,6 @@
+FourDemigodHelmet1 | MtxTypeGameSpecific=Demigod's Virtue (FourDemigodHelmet1)
+FourDemigodGloves1 | MtxTypeGameSpecific=Demigod's Duty (FourDemigodGloves1)
+FourDemigodBoots1___ | MtxTypeGameSpecific=Demigod's Loyalty (FourDemigodBoots1)
+FourDemigodBody1_ | MtxTypeGameSpecific=Demigod's Valor (FourDemigodBody1)
+FourDemigodShield1_ | MtxTypeGameSpecific=Demigod's Fortitude (FourDemigodShield1)
+FourDemigodSword1 | MtxTypeGameSpecific=Demigod's Judgement (FourDemigodSword1)

@@ -1,0 +1,11 @@
+ProxyKey254 | WorldAreasKey=Vastiri Outskirts (G2_1) | MonsterVarietiesKeys=Brimstone Crab (ShellMonster) + Brimstone Crab (ShellMonsterEmerge) | ?3=66
+ProxyKey255 | WorldAreasKey=Vastiri Outskirts (G2_1) | MonsterVarietiesKeys=Hyena Demon (HyenaMonster) + Sun Clan Scavenger (HyenaCentaurSpear) + Crag Leaper (DesertLeaper1_) | ?3=180 + 0
+ProxyKey256 | WorldAreasKey=The Halani Gates (G2_3) | MonsterVarietiesKeys=Boulder Ant (RockSlider) | ?3=298
+ProxyKey257 | WorldAreasKey=Vastiri Outskirts (G2_1) | MonsterVarietiesKeys=Sandscoured Dead (MaggotHusk) | ?3=66 + 0 + 180
+ProxyKey258 | WorldAreasKey=Keth (G2_4_1) | MonsterVarietiesKeys=Desiccated Lich (SandGolemancer) + Living Sand (SandGolem) | ?3=460 + 0
+ProxyKey259 | WorldAreasKey=Keth (G2_4_1) | MonsterVarietiesKeys=Serpent Shaman (SerpentClanCaster) + Serpent Clan (SerpentClan1) | ?3=572 + 0 + 588 + 0
+ProxyKey260 | WorldAreasKey=Mastodon Badlands (G2_5_1) | MonsterVarietiesKeys=Cinder Spider (SpiderSabre) | ?3=706
+260 | WorldAreasKey=Sandswept Marsh (G3_1) | MonsterVarietiesKeys=Dredge Fiend (DredgeFiend) + Bogfelled Slave (BogCorpseUnarmed) + Bogfelled Commoner (BogCorpseOneHandAxe) + Bogfelled Commoner (BogCorpseTwoHandAxe) | ?3=808 + 0
+261 | WorldAreasKey=Sandswept Marsh (G3_1) | MonsterVarietiesKeys=Orok Hunter (CannibalTribeSpearThrower) + Orok Fleshstabber (CannibalTribeSpearMelee) + Orok Throatcutter (CannibalTribeDagger) + Orok Shaman (CannibalTribeShaman) | ?3=966 + 0 + 998 + 0
+262 | WorldAreasKey=Sandswept Marsh (G3_1) | MonsterVarietiesKeys=Swamp Golem (MarshBruiser) | ?3=808 + 0
+263 | WorldAreasKey=Sandswept Marsh (G3_1) | MonsterVarietiesKeys=Bloodthief Wasp (BloodDrone) + Bloodthief Queen (SwarmHost) | ?3=808 + 0

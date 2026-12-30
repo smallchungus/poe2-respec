@@ -1,0 +1,16 @@
+Waystone (Tier 1) | BaseItemType=Waystone (Tier 1) | Tier=1 | MapSeries=0
+Waystone (Tier 2) | BaseItemType=Waystone (Tier 2) | Tier=2 | MapSeries=0
+Waystone (Tier 3) | BaseItemType=Waystone (Tier 3) | Tier=3 | MapSeries=0
+Waystone (Tier 4) | BaseItemType=Waystone (Tier 4) | Tier=4 | MapSeries=0
+Waystone (Tier 5) | BaseItemType=Waystone (Tier 5) | Tier=5 | MapSeries=0
+Waystone (Tier 6) | BaseItemType=Waystone (Tier 6) | Tier=6 | MapSeries=0
+Waystone (Tier 7) | BaseItemType=Waystone (Tier 7) | Tier=7 | MapSeries=0
+Waystone (Tier 8) | BaseItemType=Waystone (Tier 8) | Tier=8 | MapSeries=0
+Waystone (Tier 9) | BaseItemType=Waystone (Tier 9) | Tier=9 | MapSeries=0
+Waystone (Tier 10) | BaseItemType=Waystone (Tier 10) | Tier=10 | MapSeries=0
+Waystone (Tier 11) | BaseItemType=Waystone (Tier 11) | Tier=11 | MapSeries=0
+Waystone (Tier 12) | BaseItemType=Waystone (Tier 12) | Tier=12 | MapSeries=0
+Waystone (Tier 13) | BaseItemType=Waystone (Tier 13) | Tier=13 | MapSeries=0
+Waystone (Tier 14) | BaseItemType=Waystone (Tier 14) | Tier=14 | MapSeries=0
+Waystone (Tier 15) | BaseItemType=Waystone (Tier 15) | Tier=15 | MapSeries=0
+Waystone (Tier 16) | BaseItemType=Waystone (Tier 16) | Tier=16 | MapSeries=0 | ?7=yes

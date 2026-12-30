@@ -1,0 +1,54 @@
+IsNormal | ?3=1 | ?6=1 | Rarity=Normal | ?13=1
+IsMagic | ?3=1 | ?6=1 | Rarity=Magic | ?13=1
+IsRare | ?3=1 | ?6=1 | Rarity=Rare | ?13=1
+IsUnique | ?3=1 | ?6=1 | Rarity=Unique | ?13=1
+IsHarbinger | ?3=1 | Stat=is_summoned_harbinger_monster | ?6=1 | ?13=1
+IsRogueExile | ?3=1 | Stat=is_rogue_exile | ?6=1 | ?13=1
+IsInvasionBoss | ?3=1 | Stat=monster_is_invasion_boss | ?6=1 | ?13=1
+IsMapBoss | ?3=1 | Stat=monster_no_drops_or_experience | ?8=yes | ?13=1
+RhoaFullyEnraged | BuffDefinition=Rhoa Boss Enrage (rhoa_map_boss_enrage_buff) | ?3=3 | ?6=1 | ?13=1
+HasSoulEaterX30 | BuffDefinition=Eaten Soul (soul_eater) | ?3=30 | ?6=1 | ?13=1
+HasNoLightningShield | BuffDefinition=atlas_lightning_golem_buff | ?6=1 | ?13=1
+Has4Totems | ?3=1 | Stat=number_of_active_totems | ?6=4 | ?13=1
+HasDuetEnrage | BuffDefinition=map_boss_duet_enrage | ?3=1 | ?6=1 | ?13=1
+IsPossessed | ?3=1 | Stat=monster_is_possessed | ?6=1 | ?13=1
+IsTouchedByTormentSpirit | ?3=1 | ?6=1 | Mods=TormentTouched | ?13=1 | ?17=1
+IsBeyondBoss | ?3=1 | Stat=monster_is_beyond_boss | ?6=1 | ?13=1
+IsBreachMonster | ?3=1 | Stat=is_breach_monster | ?6=1 | ?13=1
+HasOnslaught | ?3=1 | Stat=currently_has_onslaught | ?6=1 | ?13=1
+IsPossessedByBootlegger | ?3=1 | Stat=monster_is_possessed | ?6=1 | Mods=Bootlegger's Grip (TormentHauntedMonsterBootlegger) | ?13=1 | ?17=1
+IsPossessedByBuccaneer | ?3=1 | Stat=monster_is_possessed | ?6=1 | Mods=Buccaneer's Grip (TormentHauntedMonsterBuccaneer) | ?13=1 | ?17=1
+IsCursed | ?3=1 | Stat=curse_count | ?6=1 | ?13=1
+HasEssence | ?3=1 | ?6=1 | ?10=1 | ?13=1
+HasEssenceX3 | ?3=1 | ?6=1 | ?10=3 | ?13=1
+HasEssenceX5 | ?3=1 | ?6=1 | ?10=5 | ?13=1
+HasEssenceX8 | ?3=1 | ?6=1 | ?10=8 | ?13=1
+HasTalisman | ?3=1 | ?6=1 | ?11=yes | ?13=1
+IsPantingOrDancing | ?3=1 | ?6=1 | Animation=Pant + Dance | ?13=1
+HasIceTotemsX4 | ?3=1 | ?6=1 | ?13=1
+HasIceMinionsX10 | ?3=1 | ?6=1 | ?13=1
+HasBloodRavensX3 | ?3=1 | ?6=1 | ?13=1
+HasFireSkelliesX10 | ?3=1 | ?6=1 | ?13=1
+IsEnraged | BuffDefinition=enrage_buff | ?3=1 | ?6=1 | ?13=1
+IsScreeching | ?3=1 | ?6=1 | ?13=1 | ActiveSkill1=doedre_screech
+HasHotdogsX10 | ?3=1 | ?6=1 | ?13=10 | ActiveSkill2=hotdog_upheaval
+IsOnFullEnergyShield | ?3=1 | Stat=on_full_energy_shield | ?6=1 | ?13=1
+IsInAfflictionMist | ?3=1 | Stat=monster_affliction_depth | ?6=1 | ?13=1
+IsBleeding | ?3=1 | Stat=is_bleeding | ?6=1 | ?13=1
+HasImmortalCall | ?3=1 | Stat=physical_immunity | ?6=1 | ?13=1
+CastingScorchingRay | ?3=1 | ?6=1 | ?13=1 | ActiveSkill1=Scorching Ray (fire_beam)
+IsMavenBuffed | ?3=1 | ?6=1 | Mods=Shaped (MavenBuffedMapBoss) | ?13=1 | ?17=1
+IsUsingWolfBarrage | ?3=1 | ?6=1 | ?13=1 | ActiveSkill1=rigwald_wolf_barrage
+IsTaunted | ?3=1 | Stat=is_taunted | ?6=1 | ?13=1
+HasMoltenShell | BuffDefinition=Molten Shell (fire_shield) | ?3=1 | ?6=1 | ?13=1
+ThicketBossIsChannellingSunder | ?3=1 | ?6=1 | Animation=GlacialHammer | ?13=1
+HasVolatileSurge | BuffDefinition=atlas_lightning_golem_buff | ?3=1 | ?6=1 | ?13=1
+IsTaggedBySentinel | ?3=1 | Stat=tagged_by_sentinel | ?6=1 | ?13=1
+IsTaggedBySentinelUnique | ?3=1 | Stat=tagged_by_sentinel_unique | ?6=1 | ?13=1
+EssenceWith4Affixes | ?3=1 | ?6=1 | ?10=1 | ?13=1 | ?16=4
+HasAffixesX4 | ?3=1 | ?6=1 | ?13=1 | ?16=4
+HasSpecialEssences | ?3=1 | ?6=1 | Mods=Essence of Hysteria (EssenceDaemonHysteria1) | ?13=1 | ?17=1
+IsChilled | ?3=1 | Stat=is_chilled | ?6=1 | ?13=1
+HasAffixesX5 | ?3=1 | ?6=1 | ?13=1 | ?16=5
+HasEssenceX6 | ?3=1 | ?6=1 | ?10=6 | ?13=1
+IsHarvestTier3OrAbove | ?3=1 | Stat=harvest_monster_tier | ?6=3 | ?13=1

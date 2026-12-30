@@ -1,0 +1,15 @@
+EndgameCorruptionBasic | CorruptionMod=EndgameCorruptionBasic | SpawnWeight=150
+EndgameCorruptionMergingRadius | CorruptionMod=EndgameCorruptionMergingRadius | SpawnWeight=80
+EndgameCorruptionPortalChance | CorruptionMod=EndgameCorruptionPortalChance | SpawnWeight=80
+EndgameCorruptionDeadly | CorruptionMod=EndgameCorruptionDeadly | SpawnWeight=20
+EndgameCorruptionVital | CorruptionMod=EndgameCorruptionVital | SpawnWeight=20
+EndgameCorruptionExperienceQuantity | CorruptionMod=EndgameCorruptionExperienceQuantity | SpawnWeight=25
+EndgameCorruptionRarityExperience | CorruptionMod=EndgameCorruptionRarityExperience | SpawnWeight=25
+EndgameCorruptionRarityQuantity | CorruptionMod=EndgameCorruptionRarityQuantity | SpawnWeight=0
+EndgameCorruptionShrineEnhanced | CorruptionMod=EndgameCorruptionShrineEnhanced | SpawnWeight=20
+EndgameCorruptionStrongboxEnhanced | CorruptionMod=EndgameCorruptionStrongboxEnhanced | SpawnWeight=20
+EndgameCorruptionEssenceEnhanced | CorruptionMod=EndgameCorruptionEssenceEnhanced | SpawnWeight=20
+EndgameCorruptionObelisks | CorruptionMod=EndgameCorruptionObelisks | SpawnWeight=40
+EndgameCorruptionRarityTankinessPerPortalMerge | CorruptionMod=EndgameCorruptionRarityTankinessPerPortalMerge | SpawnWeight=20
+EndgameCorruptionMonstersAlwaysElite | CorruptionMod=EndgameCorruptionMonstersAlwaysElite | SpawnWeight=30
+EndgameCorruptionMapLevel | CorruptionMod=EndgameCorruptionMapLevel | SpawnWeight=50

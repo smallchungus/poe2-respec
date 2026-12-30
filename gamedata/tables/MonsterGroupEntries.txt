@@ -1,0 +1,116 @@
+492 | MonsterVarietiesKey=Unearthed Skeletal Swordsman (ExpeditionSkeletonSword) | MonsterGroupNamesId=121
+493 | MonsterVarietiesKey=Unearthed Skeletal Warrior (ExpeditionSkeletonSwordShield) | MonsterGroupNamesId=121
+494 | MonsterVarietiesKey=Unearthed Skeletal Archer (ExpeditionSkeletonBow_) | MonsterGroupNamesId=121
+758 | MonsterVarietiesKey=Skullslinger (PitifulFabrication01) | MonsterGroupNamesId=146
+759 | MonsterVarietiesKey=Spinesnatcher (PitifulFabrication03_) | MonsterGroupNamesId=146
+ProxyKey1000 | MonsterVarietiesKey=Ancient Ezomyte (RustedSoldierOneHandSwordQuest) | MonsterGroupNamesId=137
+ProxyKey1001 | MonsterVarietiesKey=Ancient Ezomyte (RustedSoldierOneHandSwordShieldQuest) | MonsterGroupNamesId=137
+ProxyKey1002 | MonsterVarietiesKey=Ancient Ezomyte (RustedSoldierBowQuest) | MonsterGroupNamesId=137
+ProxyKey1003 | MonsterVarietiesKey=Ancient Ezomyte (RustedSoldierOneHandSwordBoss) | MonsterGroupNamesId=138
+ProxyKey1004 | MonsterVarietiesKey=Ancient Ezomyte (RustedSoldierOneHandSwordShieldBoss_) | MonsterGroupNamesId=138
+1005 | MonsterVarietiesKey=Skullslinger (PitifulFabrication01) | MonsterGroupNamesId=139
+1006 | MonsterVarietiesKey=Ribrattle (PitifulFabrication02) | MonsterGroupNamesId=139
+1007 | MonsterVarietiesKey=Spinesnatcher (PitifulFabrication03_) | MonsterGroupNamesId=139
+1009 | MonsterVarietiesKey=Drowned Explorer (DrownedCrewSwordMinion) | MonsterGroupNamesId=141
+1010 | MonsterVarietiesKey=Drowned Explorer (DrownedCrewAxeMinion) | MonsterGroupNamesId=141
+1011 | MonsterVarietiesKey=Gemling Militant (Scientist2Guard) | MonsterGroupNamesId=142
+1012 | MonsterVarietiesKey=Gemling Pikeman (Scientist3Guard) | MonsterGroupNamesId=142
+1013 | MonsterVarietiesKey=Gemling Shieldbearer (Scientist5Guard) | MonsterGroupNamesId=142
+750 | MonsterVarietiesKey=Drowned (LumberingDrownedUnarmedHighAggroRangeMiller) | MonsterGroupNamesId=143
+751 | MonsterVarietiesKey=Drowned (LumberingDrownedUnarmedPhysicsHighAggroRangeMiller) | MonsterGroupNamesId=143
+752 | MonsterVarietiesKey=Drowned (LumberingDrownedOneHandAxeHighAggroRangeMiller) | MonsterGroupNamesId=143
+753 | MonsterVarietiesKey=Drowned (LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller) | MonsterGroupNamesId=143
+754 | MonsterVarietiesKey=Viscid Crawler (TumourSpiderBabyNoStatue) | MonsterGroupNamesId=144
+755 | MonsterVarietiesKey=Tentacle (TentacleSmall) | MonsterGroupNamesId=145
+756 | MonsterVarietiesKey=Tentacle (TentacleTriClaw) | MonsterGroupNamesId=145
+757 | MonsterVarietiesKey=Tentacle (TentacleFloppy) | MonsterGroupNamesId=145
+760 | MonsterVarietiesKey=Omniphobia, Fear Manifest (DeliriumDemonBossPhysicalWild) | MonsterGroupNamesId=147
+761 | MonsterVarietiesKey=Omniphobia, Fear Manifest (DeliriumDemonBossPhysicalWild) | MonsterGroupNamesId=147
+762 | MonsterVarietiesKey=Rage (DeliriumMinion1) | MonsterGroupNamesId=148
+763 | MonsterVarietiesKey=Spite (DeliriumMinion2) | MonsterGroupNamesId=149
+764 | MonsterVarietiesKey=Spite (DeliriumMinion2) | MonsterGroupNamesId=149
+765 | MonsterVarietiesKey=Spite (DeliriumMinion2) | MonsterGroupNamesId=149
+766 | MonsterVarietiesKey=Spite (DeliriumMinion2) | MonsterGroupNamesId=149
+767 | MonsterVarietiesKey=Spite (DeliriumMinion2) | MonsterGroupNamesId=149
+768 | MonsterVarietiesKey=Disgust (DeliriumMinion3) | MonsterGroupNamesId=150
+769 | MonsterVarietiesKey=Malice (DeliriumMinion4) | MonsterGroupNamesId=150
+770 | MonsterVarietiesKey=Malice (DeliriumMinion4) | MonsterGroupNamesId=150
+771 | MonsterVarietiesKey=Malice (DeliriumMinion4) | MonsterGroupNamesId=150
+772 | MonsterVarietiesKey=Malice (DeliriumMinion4) | MonsterGroupNamesId=150
+773 | MonsterVarietiesKey=Malice (DeliriumMinion4) | MonsterGroupNamesId=150
+774 | MonsterVarietiesKey=Fury (DeliriumMinion5_) | MonsterGroupNamesId=149
+775 | MonsterVarietiesKey=Turmoil (DeliriumMinion6_) | MonsterGroupNamesId=148
+776 | MonsterVarietiesKey=Turmoil (DeliriumMinion6_) | MonsterGroupNamesId=148
+777 | MonsterVarietiesKey=Turmoil (DeliriumMinion6_) | MonsterGroupNamesId=148
+778 | MonsterVarietiesKey=Turmoil (DeliriumMinion6_) | MonsterGroupNamesId=148
+779 | MonsterVarietiesKey=Turmoil (DeliriumMinion6_) | MonsterGroupNamesId=148
+780 | MonsterVarietiesKey=Malice (DeliriumMinion4) | MonsterGroupNamesId=151
+781 | MonsterVarietiesKey=Turmoil (DeliriumMinion6_) | MonsterGroupNamesId=151
+782 | MonsterVarietiesKey=Daemon (DoodadDaemonShardPack1) | MonsterGroupNamesId=152
+783 | MonsterVarietiesKey=Decrepit Mercenary (InfectedMercenaryCrossbowExecutionerMinionSTANDALONE) | MonsterGroupNamesId=153
+784 | MonsterVarietiesKey=Decrepit Mercenary (InfectedMercenaryAxeShieldExecutionerMinion_STANDALONE) | MonsterGroupNamesId=153
+785 | MonsterVarietiesKey=Decrepit Mercenary (InfectedMercenaryAxeAxeExecutionerMinionSTANDALONE) | MonsterGroupNamesId=153
+786 | MonsterVarietiesKey=Manifested Demon (DeliriumDemonUniqueColdIceSpear) | MonsterGroupNamesId=154
+787 | MonsterVarietiesKey=Manifested Demon (DeliriumDemonUniqueFireSword) | MonsterGroupNamesId=154
+788 | MonsterVarietiesKey=Manifested Demon (DeliriumDemonUniqueLightningElectricFlail) | MonsterGroupNamesId=154
+789 | MonsterVarietiesKey=Manifested Demon (DeliriumDemonUniquePhysicalPizzaSlam) | MonsterGroupNamesId=154
+790 | MonsterVarietiesKey=Rage (DeliriumMinionEssence1) | MonsterGroupNamesId=155
+791 | MonsterVarietiesKey=Turmoil (DeliriumMinionEssence6) | MonsterGroupNamesId=155
+792 | MonsterVarietiesKey=Turmoil (DeliriumMinionEssence6) | MonsterGroupNamesId=155
+793 | MonsterVarietiesKey=Turmoil (DeliriumMinionEssence6) | MonsterGroupNamesId=155
+794 | MonsterVarietiesKey=Turmoil (DeliriumMinionEssence6) | MonsterGroupNamesId=155
+795 | MonsterVarietiesKey=Turmoil (DeliriumMinionEssence6) | MonsterGroupNamesId=155
+796 | MonsterVarietiesKey=Spite (DeliriumMinionEssence2) | MonsterGroupNamesId=156
+797 | MonsterVarietiesKey=Spite (DeliriumMinionEssence2) | MonsterGroupNamesId=156
+798 | MonsterVarietiesKey=Spite (DeliriumMinionEssence2) | MonsterGroupNamesId=156
+799 | MonsterVarietiesKey=Spite (DeliriumMinionEssence2) | MonsterGroupNamesId=156
+800 | MonsterVarietiesKey=Spite (DeliriumMinionEssence2) | MonsterGroupNamesId=156
+801 | MonsterVarietiesKey=Fury (DeliriumMinionEssence5) | MonsterGroupNamesId=156
+802 | MonsterVarietiesKey=Disgust (DeliriumMinionEssence3) | MonsterGroupNamesId=157
+803 | MonsterVarietiesKey=Malice (DeliriumMinionEssence4) | MonsterGroupNamesId=157
+804 | MonsterVarietiesKey=Malice (DeliriumMinionEssence4) | MonsterGroupNamesId=157
+805 | MonsterVarietiesKey=Malice (DeliriumMinionEssence4) | MonsterGroupNamesId=157
+806 | MonsterVarietiesKey=Malice (DeliriumMinionEssence4) | MonsterGroupNamesId=157
+807 | MonsterVarietiesKey=Malice (DeliriumMinionEssence4) | MonsterGroupNamesId=157
+74 | MonsterVarietiesKey=Spirit Of The Owl (TormentedSpiritoftheOwlPrimalViper) | MonsterGroupNamesId=158
+75 | MonsterVarietiesKey=Spirit Of The Serpent (TormentedSpiritoftheSerpentPrimalViper) | MonsterGroupNamesId=158
+76 | MonsterVarietiesKey=Spirit Of The Primate (TormentedSpiritofthePrimatePrimalViper) | MonsterGroupNamesId=158
+77 | MonsterVarietiesKey=Spirit Of The Bear (TormentedSpiritoftheBearWildViper) | MonsterGroupNamesId=159
+78 | MonsterVarietiesKey=Spirit Of The Boar (TormentedSpiritoftheBoarWildViper) | MonsterGroupNamesId=159
+79 | MonsterVarietiesKey=Spirit Of The Ox (TormentedSpiritoftheOxWildViper) | MonsterGroupNamesId=159
+80 | MonsterVarietiesKey=Spirit Of The Wolf (TormentedSpiritoftheWolfVividViper) | MonsterGroupNamesId=160
+81 | MonsterVarietiesKey=Spirit Of The Stag (TormentedSpiritoftheStagVividViper) | MonsterGroupNamesId=160
+82 | MonsterVarietiesKey=Spirit Of The Cat (TormentedSpiritoftheCatVividViper) | MonsterGroupNamesId=160
+83 | MonsterVarietiesKey=Dezzic Soldier (AntCarrierExpedition) | MonsterGroupNamesId=161
+84 | MonsterVarietiesKey=Dezzic Bombardier (BaneSaplingExpedition) | MonsterGroupNamesId=161
+85 | MonsterVarietiesKey=Dezzic Burstbug (HoneyAntExpedition) | MonsterGroupNamesId=161
+86 | MonsterVarietiesKey=Dezzic Nettler (NettleAntExpedition) | MonsterGroupNamesId=161
+87 | MonsterVarietiesKey=Krell Skullcrawler (HermitSpiderExpedition) | MonsterGroupNamesId=162
+88 | MonsterVarietiesKey=Krell Fleshgouger (ShakariExpedition) | MonsterGroupNamesId=162
+89 | MonsterVarietiesKey=Krell Throatgnasher (TumourSpiderExpedition) | MonsterGroupNamesId=162
+91 | MonsterVarietiesKey=Cecaelian Angler (AnglerFishParasiteExpedition) | MonsterGroupNamesId=163
+92 | MonsterVarietiesKey=Cecaelian Ravager (BarnacleParasiticCrabExpedition) | MonsterGroupNamesId=163
+93 | MonsterVarietiesKey=Cecaelian Crab (ShellMonsterExpedition) | MonsterGroupNamesId=163
+95 | MonsterVarietiesKey=Ylth Eater (MantaRayParasiteExpedition) | MonsterGroupNamesId=164
+96 | MonsterVarietiesKey=Ylth Grabber (OctopusParasiteExpedition) | MonsterGroupNamesId=164
+97 | MonsterVarietiesKey=Ylth Spewer (ParasiteHostMonsterExpedition) | MonsterGroupNamesId=164
+98 | MonsterVarietiesKey=Starlit Bladeflesh (PlagueMorph1Expedition) | MonsterGroupNamesId=165
+99 | MonsterVarietiesKey=Starlit Pincerflesh (PlagueMorph2Expedition_) | MonsterGroupNamesId=165
+100 | MonsterVarietiesKey=Starlit Reaperflesh (PlagueMorph3Expedition) | MonsterGroupNamesId=165
+101 | MonsterVarietiesKey=Starlit Faceless (PlagueMorph4Expedition) | MonsterGroupNamesId=165
+102 | MonsterVarietiesKey=Starlit Harvester (PlagueBringerExpedition) | MonsterGroupNamesId=166
+103 | MonsterVarietiesKey=Starlit Nymph (PlagueNymphExpedition) | MonsterGroupNamesId=166
+104 | MonsterVarietiesKey=Starlit Grotesque (TumourStatue2Expedition) | MonsterGroupNamesId=167
+105 | MonsterVarietiesKey=Starlit Statuesque (TumourStatueSnakeExpedition) | MonsterGroupNamesId=167
+107 | MonsterVarietiesKey=Cultist Warrior (PictMaleAxe) | MonsterGroupNamesId=168
+106 | MonsterVarietiesKey=Cultist Warrior (PictMaleAxeShield) | MonsterGroupNamesId=168
+108 | MonsterVarietiesKey=Cultist Daggerdancer (PictFemaleDaggerDagger) | MonsterGroupNamesId=168
+109 | MonsterVarietiesKey=Cultist Archer (PictFemaleBow) | MonsterGroupNamesId=168
+110 | MonsterVarietiesKey=Cultist Warrior (PictMaleAxeDagger) | MonsterGroupNamesId=168
+111 | MonsterVarietiesKey=Cultist Brute (PictBigMale_) | MonsterGroupNamesId=168
+112 | MonsterVarietiesKey=Tangible Impulse (FleshOvermindBeastSummon) | MonsterGroupNamesId=169
+113 | MonsterVarietiesKey=Primitive Instinct (GorillaDemonBeastSummon) | MonsterGroupNamesId=169
+114 | MonsterVarietiesKey=Molting Vermin (BeastMoleRat) | MonsterGroupNamesId=170
+115 | MonsterVarietiesKey=Flayed Fledgeling (BeastOwlCreature) | MonsterGroupNamesId=170
+120 | MonsterVarietiesKey=Boneflesh Crawler (TumourSpiderBeast) | MonsterGroupNamesId=171
+121 | MonsterVarietiesKey=Bloated Crawler (BabyTumourSpiderBeast) | MonsterGroupNamesId=171

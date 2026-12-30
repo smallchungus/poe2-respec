@@ -1,0 +1,406 @@
+Scavenger | Projectile=Scavenger
+1 | Projectile=Snake
+2 | Projectile=SnakeSpine
+3 | Projectile=LightningSoul
+4 | Projectile=SnakeSpine
+5 | Projectile=SpikerSpike
+6 | Projectile=RootSpiderSpit
+7 | Projectile=BookThrow
+8 | Projectile=TaniwhaSpike
+9 | Projectile=DefaultArrow
+10 | Projectile=KaomWarriorElectricArrow
+11 | Projectile=HalfSkeletonSpike
+12 | Projectile=MassSkeletonArrowProjectile
+13 | Projectile=TaniwhaBlue
+14 | Projectile=LightningWandProjectile
+15 | Projectile=BoneSpear
+16 | Projectile=CrossbowBolt
+17 | Projectile=KnifeMonsterProjectile
+18 | Projectile=GruestSpear
+19 | Projectile=BloodProjectile
+20 | Projectile=LunarisGlaiveProjectile
+21 | Projectile=KaomWarriorIceArrow
+22 | Projectile=RampageProjectilePoison
+23 | Projectile=LunarisGlaiveProjectileVertical
+24 | Projectile=ChromeSpike
+25 | Projectile=ChromeSpikeySpike
+26 | Projectile=BasiliskProjectile
+27 | Projectile=ParasiteSpit
+28 | Projectile=ElderGuardianChaosStrafe
+29 | Projectile=AbyssBoneHuskSpike
+30 | Projectile=BestiarySpiderBossTailSpike
+31 | Projectile=BestiaryIguanaProjectile1
+32 | Projectile=BestiaryIguanaProjectile2
+33 | Projectile=BestiaryIguanaProjectile3
+34 | Projectile=BestiaryIguanaBossProjectile1
+35 | Projectile=BestiaryIguanaBossProjectile2
+36 | Projectile=BestiaryIguanaBossProjectile3
+37 | Projectile=BestiaryMarakethSpiritBossProjectile
+38 | Projectile=IcicleBurstTriggered
+39 | Projectile=HeraldOfAgonyMinionSpine
+40 | Projectile=HeraldOfAgonyMinionSpineBloodGuard
+41 | Projectile=HeraldOfAgonyMinionSpineFaithGuard
+42 | Projectile=EinharMultishot
+43 | Projectile=HeraldOfAgonyMinionSpineCelestial
+44 | Projectile=BetrayalToraSnipeArrow
+45 | Projectile=MonkeyBomb | ?2=yes
+46 | Projectile=BetrayalSecretPoliceDagger
+47 | Projectile=BetrayalToraDashArrow
+48 | Projectile=BetrayalAislinDaggerPoison1
+49 | Projectile=BetrayalAislinDaggerPoison2
+50 | Projectile=BetrayalAislinDagger
+51 | Projectile=BetrayalSkeletonSnipe
+52 | Projectile=BetrayalThaneCleaveShot
+53 | Projectile=EinharSnipe
+54 | Projectile=BetrayalRikerMultiSnipe
+55 | Projectile=BetrayalRinSnipe
+56 | Projectile=PlayerGenericProjectileFire
+57 | Projectile=PlayerGenericProjectileCold
+58 | Projectile=PlayerGenericProjectileLightning
+59 | Projectile=PlayerGenericProjectilePhysical
+60 | Projectile=PlayerGenericProjectileBlood
+61 | Projectile=PlayerGenericProjectilePoison
+62 | Projectile=MonsterGenericProjectileFire
+63 | Projectile=MonsterGenericProjectileCold
+64 | Projectile=MonsterGenericProjectileLightning
+65 | Projectile=MonsterGenericProjectilePhysical
+66 | Projectile=MonsterGenericProjectileBlood
+67 | Projectile=MonsterGenericProjectilePoison
+68 | Projectile=HeraldOfAgonyMinionSpineDemonic
+69 | Projectile=LegionKaruiArcherSnipe
+70 | Projectile=LegionMarakethRiderQuicksandSnipe | ?2=yes | ?3=yes
+71 | Projectile=LegionKaruiHyrriSnipe
+72 | Projectile=LegionHyrriRocketJumpProjectile | ?2=yes
+73 | Projectile=LegionLioneyeDefaultProjectile
+74 | Projectile=LegionTemplarDeceleratingShieldEpic
+75 | Projectile=LegionEternalEmpireSpearThrow | ?2=yes
+76 | Projectile=LegionMarakethRangedDash
+77 | Projectile=BetrayalRikerMultiSnipe
+78 | Projectile=LegionLioneyeSnipeMedium
+79 | Projectile=LegionLioneyeSnipeLarge
+80 | Projectile=HeraldOfAgonyMinionSpineEmpyrean
+81 | Projectile=HeraldOfAgonyMinionSpinePolarisWhite
+82 | Projectile=AtlasExileCrusaderSpectralThrow
+85 | Projectile=SnakeCausticOnImpact | ?2=yes
+86 | Projectile=AtlasBasiliskSnakeProjectile
+87 | Projectile=AtlasBasiliskWyvernProjectile | ?2=yes | ?5=10
+88 | Projectile=AtlasBasiliskWyvernProjectileLarge | ?2=yes
+91 | Projectile=AtlasBasiliskVirulentArrowSnipe | ?3=yes
+92 | Projectile=AtlasEyrieArcherSnipe1
+93 | Projectile=AtlasEyrieArcherSnipeTrickshot | ?2=yes
+96 | Projectile=AtlasWarlordMasterSpear | ?2=yes | ?5=10
+97 | Projectile=AtlasExileBasiliskDualProjectile | ?2=yes | ?5=5
+98 | Projectile=AtlasExileBasiliskDualProjectile2 | ?2=yes | ?5=5
+99 | Projectile=AfflictionBossSwordThrowLeft | ?2=yes | ?5=5
+100 | Projectile=AfflictionDemonColdSpear
+101 | Projectile=AfflictionDemonColdSpearGroundTarget | ?2=yes
+102 | Projectile=AfflictionLightningFlailProjectile | ?2=yes
+103 | Projectile=AfflictionMinionDeathSpike | ?2=yes
+104 | Projectile=AfflictionBossSwordThrowRight | ?2=yes
+105 | Projectile=HeraldOfAgonyMinionSpineStygian
+106 | Projectile=HeraldOfAgonyMinionSpineDragonHunter
+107 | Projectile=HeraldOfAgonyMinionSpineGlimmerwood
+108 | Projectile=HarvestParasiteSpit
+109 | Projectile=HarvestRhexTailBolt
+110 | Projectile=HarvestSpikerSpikeProjectile | ?2=yes
+111 | Projectile=HarvestParasiteSpitTriple
+112 | Projectile=HarvestIguanaProjectile
+113 | Projectile=HarvestDevourerSnakeProjectile | ?2=yes | ?5=7
+114 | Projectile=HeistLockpickerDaggerToss
+115 | Projectile=HeistTemplarRangedSnipe
+116 | Projectile=HalfSkeletonSpikeChaosBreach
+117 | Projectile=SpikerBullChargeProjectile | ?2=yes | ?5=60
+118 | Projectile=BoneSpear
+119 | Projectile=DagobahTreeLog | ?2=yes | ?5=100
+120 | Projectile=HeraldOfAgonyMinionSpineDarkwood
+121 | Projectile=HeistCultistWandProjectile | ?3=yes
+122 | Projectile=HeistMilitaryMinibossSwordShard
+123 | Projectile=HeistScientistWandProjectile | ?3=yes
+124 | Projectile=HeistThugRangedBurningArrow
+125 | Projectile=HeistThugRangedExplosiveArrow
+126 | Projectile=HeistThugFlamingShield | ?3=yes
+127 | Projectile=HeistRobotDroneProjectile
+128 | Projectile=HeistSkeletonProjectile | ?3=yes
+129 | Projectile=HeistTwinsVicBasicShot
+130 | Projectile=HeistTwinsVinBasicShot
+131 | Projectile=HeistTwinsVicSnipe
+132 | Projectile=HeistTwinsVinSnipe
+133 | Projectile=HeistTwinsVicBasicShot
+134 | Projectile=HeistTwinsVinBasicShot
+135 | Projectile=HeistTwinsTotemFire | ?3=yes
+136 | Projectile=HeistTwinsTotemIce | ?3=yes
+137 | Projectile=SpikerBullSpike
+138 | Projectile=HeraldOfAgonyMinionSpineDespair
+139 | Projectile=AtziriSpearRitual | ?2=yes
+140 | Projectile=SabreSpiderCycloneCreator | ?2=yes
+141 | Projectile=BowGuardBarrage | ?4=yes
+142 | Projectile=BowGuardBarrageRuin | ?4=yes
+143 | Projectile=TrialmasterThrownWeapon | ?2=yes
+144 | Projectile=ExpeditionBoneThrow
+145 | Projectile=ExpeditionArbalestProjectile | ?3=yes
+146 | Projectile=ExpeditionArbalestSnipeProjectile | ?3=yes
+147 | Projectile=ExpeditionOlrothThrownSwordOut
+148 | Projectile=ExpeditionOlrothThrownSwordBack
+149 | Projectile=ExpeditionOlrothLacerate
+150 | Projectile=ExpeditionMercurialAxe
+151 | Projectile=ExpeditionOlrothLacerate2
+152 | Projectile=ExpeditionOlrothLacerate3
+153 | Projectile=ExpeditionEternalEmpireSpearThrow | ?2=yes
+154 | Projectile=HellscapePaleBossThrownAxe
+155 | Projectile=HellscapePaleBossMegaSnipe
+156 | Projectile=HellscapePaleBossThrownAxe2
+157 | Projectile=RootSpiderSpitBoss
+158 | Projectile=BetrayalRinSnipe
+159 | Projectile=LegionLioneyeSnipeMedium
+160 | Projectile=AzmeriPictBowSnipe
+161 | Projectile=AzmeriFabricationSkull | ?5=10
+1000 | Projectile=QuillCrabSpike | ?2=yes | ?5=15
+1001 | Projectile=SlingUrchinProjectile
+1002 | Projectile=QuillCrabShrapnelAudio | ?5=15
+1003 | Projectile=QuillCrabShrapnel | ?5=15
+1004 | Projectile=QuillCrabSpikePoison | ?5=15
+1005 | Projectile=QuillCrabShrapnelAudioPoison | ?5=15
+1006 | Projectile=QuillCrabShrapnelPoison | ?5=15
+1007 | Projectile=RustKingShards
+1008 | Projectile=RustKingShards
+1010 | Projectile=RustKingShards
+1011 | Projectile=RustKingShards
+1012 | Projectile=RustKingShards
+1014 | Projectile=SpikerSpike
+1015 | Projectile=SpikerSpike
+1016 | Projectile=DemonVineSprayTotemProjectileFast | ?3=yes
+1017 | Projectile=ForsakenSon
+1018 | Projectile=RamGiantWheel | ?2=yes
+1019 | Projectile=MutewindJavelin | ?2=yes | ?5=100
+1020 | Projectile=HyenaCentaurSpear | ?2=yes | ?5=40
+1021 | Projectile=RisenArbalestBurningSnipe | ?3=yes
+1022 | Projectile=RisenArbalestMultiShot | ?3=yes
+1023 | Projectile=RisenArbalestBasicProjectile | ?3=yes
+1024 | Projectile=BanditGirlGhostSpear | ?4=yes
+1025 | Projectile=DemonVineSprayTotemProjectileLightning | ?3=yes
+1026 | Projectile=FarudinUniqueCorruptionSpear | ?2=yes
+1028 | Projectile=ParasiteSpit
+1029 | Projectile=ParasiteSpit
+1030 | Projectile=VaalSavageThrownSpear | ?3=yes | ?5=15
+1031 | Projectile=VaalSavageBlowDart
+1032 | Projectile=BoneRabbleSnipe | ?3=yes
+1033 | Projectile=MudBurrowerAcidMortarSmall | ?2=yes | ?5=10
+1034 | Projectile=VaalGuardBlazeArrow | ?2=yes
+1035 | Projectile=VaalGuardSnipe
+1036 | Projectile=FreezingBoltRapidShot
+1037 | Projectile=PirateCannonball
+1038 | Projectile=VaalCyborgRocketFist
+1039 | Projectile=VaalCyborgLightningArrowGround | ?2=yes | ?5=10
+1041 | Projectile=AnchormanAnchorToss | ?2=yes
+1042 | Projectile=MutantBirdProjectile | ?2=yes
+1043 | Projectile=PirateGrenade | ?2=yes | ?5=7
+1044 | Projectile=PirateGrenadeOnDeath
+1045 | Projectile=PirateBarrelBarrel
+1046 | Projectile=CaptainRothCannonball
+1047 | Projectile=ChattersawSawblade
+1048 | Projectile=PaleHulkGrabby | ?5=15
+1049 | Projectile=QuillCrabShrapnelTropical | ?5=15
+1050 | Projectile=CenobiteStoneThrower | ?5=10
+1051 | Projectile=GoblinGiantBossLimb
+1052 | Projectile=OctopusTongueProj
+1053 | Projectile=ParasiteHostBoneVomit | ?2=yes
+1054 | Projectile=BloodFeverCaptainHookToss | ?2=yes | ?5=35
+1055 | Projectile=KelpDregPuncture
+1056 | Projectile=InfectedMercenarySnipe
+1057 | Projectile=InfectedMercenaryMinigun
+1058 | Projectile=TwilightOrderDaggerSpin | ?2=yes | ?5=18
+1059 | Projectile=TwilightOrderDaggerStraight | ?2=yes | ?5=18
+1060 | Projectile=TwilightGuardBossBoulder | ?2=yes
+1061 | Projectile=TwilightGuardBossAxe
+1062 | Projectile=ShipwreckBossSwortar | ?2=yes
+1063 | Projectile=BloodClanKina | ?2=yes | ?5=15
+1064 | Projectile=BloodClanTrapperBearTrap | ?2=yes | ?5=-10
+1065 | Projectile=IceSpikerProjectile | ?2=yes | ?5=10
+1066 | Projectile=RootedHeadSpike | ?2=yes
+1067 | Projectile=CreepingHumanVomit | ?2=yes
+1068 | Projectile=GemlingArcherBossLightningArrows
+1069 | Projectile=GemlingArcherBossColdArrows | ?2=yes | ?5=20
+1070 | Projectile=GemlingArcherBossLightningSnipe
+1071 | Projectile=LieutenantBruteShieldThrow
+1072 | Projectile=CactusSpikeShots | ?2=yes | ?5=10
+1073 | Projectile=GinsengSpine | ?2=yes
+1074 | Projectile=GinsengPod | ?2=yes
+1075 | Projectile=Scientist4Snipe
+1076 | Projectile=VaalAscendantLacerate
+1077 | Projectile=PrisonerBossBallistaBolt
+1078 | Projectile=Scientist3IceSpear | ?2=yes | ?5=35
+1079 | Projectile=DemonFemaleRemakeSpike | ?5=20
+1080 | Projectile=MutantBirdSpit
+1081 | Projectile=CaptainRothGhostCannonballBarrage
+1082 | Projectile=GoblinSpear
+1083 | Projectile=ForsakenSonRubble
+1084 | Projectile=HyenaCentaurSpearBallistic | ?2=yes
+1085 | Projectile=PirateGrenadeBounced | ?2=yes
+1086 | Projectile=FallenGodBossChaos | ?2=yes | ?5=10
+1087 | Projectile=FallenGodBossExalt | ?2=yes | ?5=10
+1088 | Projectile=FallenGodBossDivine | ?2=yes | ?5=10
+1089 | Projectile=FountainStatueBackStatue1 | ?5=15
+1090 | Projectile=FountainStatueBackStatue2 | ?5=15
+1091 | Projectile=FountainStatueBackStatue3 | ?5=15
+1092 | Projectile=FountainStatueBackStatue4 | ?5=15
+1093 | Projectile=FountainStatueBackStatue5 | ?5=15
+1094 | Projectile=VaalHumanoidCannon | ?2=yes | ?5=4
+1095 | Projectile=ExecratusBlackPrinceLacerate1
+1096 | Projectile=ExecratusBlackPrinceLacerate2
+1097 | Projectile=ExecratusBlackPrinceLacerate3
+1098 | Projectile=DefaultArrow
+1099 | Projectile=BabyProjectileOverhead
+1100 | Projectile=BabyProjectileUnderarm
+1101 | Projectile=KinarhaChargedProjectile
+1102 | Projectile=RootSpiderSpitHuntingGround | ?2=yes | ?5=-8
+1103 | Projectile=FarudinCorpseStriderSpear | ?2=yes | ?5=35
+1104 | Projectile=RudjaExplosiveGrenade | ?2=yes
+1105 | Projectile=RudjaTarGrenade | ?2=yes
+1106 | Projectile=RudjaFlashbang | ?2=yes | ?5=10
+1107 | Projectile=RudjaGasGrenade | ?2=yes
+1108 | Projectile=PerennialKingObsidianSpear | ?2=yes
+1109 | Projectile=IncendiaryBoltPowerShot | ?2=yes | ?5=-7
+1110 | Projectile=RudjaFlashbangQuick | ?2=yes
+1111 | Projectile=RudjaTarGrenadeQuick | ?2=yes
+1112 | Projectile=RudjaExplosiveGrenadeBounce | ?2=yes
+1113 | Projectile=RudjaExplosiveGrenadeBounce | ?5=15
+1114 | Projectile=SnakeFlowerManSpit | ?5=10
+1115 | Projectile=MudBurrowerBloodProj | ?5=-8
+1116 | Projectile=MudBurrowerGoopMortar
+1117 | Projectile=MudBurrowerGoopProjectile
+1118 | Projectile=MudBurrowerAcidMortarSmall
+1119 | Projectile=CountsGuardRangedSpike | ?5=30
+1120 | Projectile=BaronGigaStabProj
+1121 | Projectile=DrudgeExplosiveGrenade | ?2=yes
+1122 | Projectile=TitanBossRocks | ?2=yes
+1123 | Projectile=TitanBossBigRocks
+1124 | Projectile=InfectedMercenarySnipeIncin | ?2=yes | ?5=30
+1125 | Projectile=PerennialKingObsidianSpear | ?2=yes | ?5=-10
+1126 | Projectile=SpikerSpike | ?2=yes
+1127 | Projectile=PerennialKingObsidianMinigun | ?2=yes
+1128 | Projectile=ViperLegionnaireClawProj
+1129 | Projectile=ViperNapuatziLightningSpear
+1130 | Projectile=RootSpiderSpitSpires | ?5=-10
+1131 | Projectile=BalbalaThrownSummonKnife | ?2=yes
+1132 | Projectile=BalbalaPoisonKnife
+1133 | Projectile=ProcessionBowFireArrow | ?5=15
+1134 | Projectile=VaalGoliathCrystalCannisterCrystal
+1135 | Projectile=VaalWeaponAxeThrow | ?2=yes | ?5=15
+1136 | Projectile=DoryaniMechLeg | ?2=yes | ?5=10
+1137 | Projectile=ViperNapuatziLightningSpearSmallProj
+1138 | Projectile=ShakariAcidSpray | ?2=yes | ?5=10
+1139 | Projectile=BreachFodderDemonFemaleRemakeSpike | ?5=20
+1140 | Projectile=AfflictionMinionVomitChunk
+1141 | Projectile=ConstrictorCorpseMortar | ?2=yes | ?5=10
+1142 | Projectile=MarakethSentinalMaceBossIceBall
+1143 | Projectile=ShakariDart
+1144 | Projectile=VultureRegurgitatorDecomposeProj | ?2=yes | ?5=-3
+1145 | Projectile=MonsterLightningArrowMock | ?3=yes
+1146 | Projectile=TriheadBatPosionSpray | ?2=yes
+1147 | Projectile=BreachBatTailSpine | ?2=yes
+1148 | Projectile=RitualRootSpiderSpit | ?2=yes | ?5=-8
+1149 | Projectile=BreachBossSpiderWeb
+1150 | Projectile=BlackStriderWebProjectile | ?2=yes
+1151 | Projectile=BlackStriderWebProjectileSanctum | ?2=yes
+1152 | Projectile=AttributeEssenceProjectile | ?2=yes
+1153 | Projectile=SpikerSpikeSanctum | ?2=yes
+1154 | Projectile=RootSpiderSpitSpiresSanctum | ?5=-10
+1155 | Projectile=SanctifiedTentacleProjectile | ?5=-10
+1156 | Projectile=WildBreachBossFingerProjectile | ?2=yes | ?5=-10
+1157 | Projectile=CleansedMonstrosityRailgun
+1158 | Projectile=SanctifiedSpiderSpit | ?2=yes
+1159 | Projectile=KaruiChieftainJadeShard | ?2=yes
+1160 | Projectile=KaruiChieftainBoulderToss | ?2=yes
+1161 | Projectile=KaruiChieftainCrystalShatterShards | ?2=yes
+1162 | Projectile=GoblinRock | ?2=yes
+1163 | Projectile=FallenKaruiArcherSnipe
+1164 | Projectile=KaruiChieftainUnhingedRockSpray | ?2=yes
+1165 | Projectile=FrozenOneIcicles
+1166 | Projectile=SharkBossPiranhaProjectile | ?2=yes
+1167 | Projectile=TrawlerTrapProjectile | ?2=yes
+1168 | Projectile=KaruiChieftainUnhingedRockSpray | ?2=yes
+1169 | Projectile=ChronoPrinceSword
+1170 | Projectile=CaptainSandStormRailGun
+1171 | Projectile=TwilightGuardBossAxeHoly
+1172 | Projectile=ChronoPrinceSwordTerrainStick
+1173 | Projectile=KelpDregPunctureIce
+1174 | Projectile=TwilightGuardBossBoulderHoly
+1175 | Projectile=TwilightGuardBossTwinAxeHoly | ?2=yes
+1176 | Projectile=GemlingBossGemProjectile
+1177 | Projectile=Scientist4Arrrow
+1178 | Projectile=RitualWendigoBossChainedAttackRubble | ?2=yes
+1179 | Projectile=AtziriBloodSpear | ?2=yes | ?5=-10
+1180 | Projectile=PrimordialMiniBossBileSpray | ?2=yes | ?5=10
+1181 | Projectile=FallenKnightShieldProjectile
+1182 | Projectile=MPAAoDP1_SpearToss | ?2=yes | ?5=-20
+1184 | Projectile=HyenaCentaurRunemarkedSnipe
+1185 | Projectile=ArbalestRunemarkedSalvo
+1186 | Projectile=DerliriumMaliceJumpSpikes | ?2=yes
+1187 | Projectile=MedvedBossAxe
+1188 | Projectile=MedvedBossRock | ?2=yes
+1189 | Projectile=BurrowerRunemarkedSpit | ?2=yes | ?5=-8
+1190 | Projectile=DrudgeBedrockBlasterRunemarkedClusterBomb | ?2=yes
+1191 | Projectile=DrudgeBedrockBlasterRunemarkedSmallBomb | ?2=yes
+1192 | Projectile=VaalForgeManRunemarkedShardProjectile | ?2=yes
+1193 | Projectile=MPAAoDP2_SpearToss | ?2=yes | ?5=-20
+1194 | Projectile=CyclopsSpiderShotgun | ?2=yes
+1195 | Projectile=MPAKalguuranManifestation | ?2=yes | ?3=yes | ?5=40
+1196 | Projectile=GladiatorBoloThrowDagger
+1197 | Projectile=TheBeastFleshBoneSpears
+1198 | Projectile=GhostCannonballBarrageDaemon
+1199 | Projectile=GhostCannonballBarrageDaemonPlayer
+1200 | Projectile=GhostCannoneerCannonball
+1201 | Projectile=PauliusShieldThrowProj
+1202 | Projectile=PirateBarrelBarrelOriath
+1203 | Projectile=MPWTavakaiDreamBossUnhingedKickProjckProj
+1204 | Projectile=MPWTavakaiDreamBossJadeSunderProj
+1205 | Projectile=PorcupineAntSpikeballSpikes | ?2=yes
+1206 | Projectile=PorcupineAntSpikeballSpikesSanctum | ?2=yes
+1207 | Projectile=PauliusShieldThrowProjFinal
+1208 | Projectile=MPACountessDreamBossSwordFanProj1
+1209 | Projectile=MPACountessDreamBossSwordFanProj2
+1210 | Projectile=MPACountessDreamBossSwordFanProj3
+1211 | Projectile=MPACountessDreamBossSwordFanProj4
+1212 | Projectile=MPACountessDreamBossSwordFanProj5
+1213 | Projectile=MPACountessDreamBossSwordFanProj6
+1214 | Projectile=MPACountessDreamBossWindowShardStormProj | ?2=yes
+1215 | Projectile=MPACountessDreamBossSwordBarrageLeft1 | ?5=30
+1216 | Projectile=MPACountessDreamBossSwordBarrageLeft2 | ?5=30
+1217 | Projectile=MPACountessDreamBossSwordBarrageLeft3 | ?5=30
+1218 | Projectile=MPACountessDreamBossSwordBarrageRight1 | ?5=30
+1219 | Projectile=MPACountessDreamBossSwordBarrageRight2 | ?5=30
+1220 | Projectile=MPACountessDreamBossSwordBarrageRight3 | ?5=30
+1221 | Projectile=TwilightOrderStigmataArcherHolyArrow
+1222 | Projectile=TwilightOrderStigmataArcherRainArrow
+1223 | Projectile=AsalaDreamSplittingArrow | ?2=yes | ?5=-30
+1224 | Projectile=CreepingMouthVomitProj | ?2=yes
+1225 | Projectile=JadeAkoyaJadeShard | ?2=yes
+1226 | Projectile=ProcessionAssassinKnifeExplode | ?2=yes
+1227 | Projectile=MarakethWarriorAsalaBowBasicShot | ?3=yes
+1228 | Projectile=MarakethWarriorAsalaBowTornadoShot | ?3=yes | ?5=12
+1229 | Projectile=CountsArcherBurningArrow
+1230 | Projectile=TheBeastArmorShatterProj
+1231 | Projectile=OriathPirateGhoulCrossbowBasicShot | ?3=yes
+1232 | Projectile=OriathPirateGhoulCrossbowRapidShot
+1233 | Projectile=ConquerorsCatapultFire
+1234 | Projectile=AsalaDreamComboArrow
+1235 | Projectile=CorruptedNeedlebackBeast | ?2=yes
+1236 | Projectile=CountessHands2ThrownDagger
+1237 | Projectile=EliteBloaterBeastShrapnel | ?2=yes | ?5=30
+1238 | Projectile=MPWAmberTavakaiDreamBossUnhingedKickProj
+1239 | Projectile=KaruiJadeSpearThrow
+1240 | Projectile=MPAConqCountessDreamBossSwordFanProj1
+1241 | Projectile=MPAConqCountessDreamBossSwordFanProj2
+1242 | Projectile=MPAConqCountessDreamBossSwordFanProj3
+1243 | Projectile=MPAConqCountessDreamBossSwordFanProj4
+1244 | Projectile=MPAConqCountessDreamBossSwordFanProj5
+1245 | Projectile=MPAConqCountessDreamBossSwordFanProj6
+1246 | Projectile=MPAConqCountessDreamBossWindowShardStormProj | ?2=yes
+1247 | Projectile=MPAConqCountessDreamBossSwordBarrageLeft1 | ?5=30
+1248 | Projectile=MPAConqCountessDreamBossSwordBarrageLeft2 | ?5=30
+1249 | Projectile=MPAConqCountessDreamBossSwordBarrageLeft3 | ?5=30
+1250 | Projectile=MPAConqCountessDreamBossSwordBarrageRight1 | ?5=30
+1251 | Projectile=MPAConqCountessDreamBossSwordBarrageRight2 | ?5=30
+1252 | Projectile=MPAConqCountessDreamBossSwordBarrageRight3 | ?5=30
+1253 | Projectile=KaruiJadeSpearThrow | ?3=yes
+1254 | Projectile=VampireStigmataArcherBasicProjectile

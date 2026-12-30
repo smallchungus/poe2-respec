@@ -1,0 +1,4 @@
+ActivateLegionMonolith | Id2=LegionMonolith
+KillActBoss | Id2=ActBoss
+CompleteYellowOrRedMap | Id2=YellowMap
+KillElder | Id2=ElderKill

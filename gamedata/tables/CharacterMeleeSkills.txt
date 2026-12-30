@@ -1,0 +1,44 @@
+Unarmed | MainHand=Unarmed | OffHand=Any | SkillGems=Punch
+Quarterstaves (Warstaff) | MainHand=Quarterstaves (Warstaff) | OffHand=Any | SkillGems=Quarterstaff Strike
+Flails (Flail) | MainHand=Flails (Flail) | OffHand=Any | SkillGems=Flail Strike
+One Hand Swords (One Hand Sword) | MainHand=One Hand Swords (One Hand Sword) | OffHand=Unarmed | SkillGems=Sword Slash
+Unarmed | MainHand=Unarmed | OffHand=One Hand Swords (One Hand Sword) | SkillGems=Sword Slash
+One Hand Swords (One Hand Sword) | MainHand=One Hand Swords (One Hand Sword) | OffHand=One Hand Swords (One Hand Sword) | SkillGems=Sword Slash + Parry
+One Hand Swords (One Hand Sword) | MainHand=One Hand Swords (One Hand Sword) | OffHand=Any | SkillGems=Sword Slash
+Two Hand Swords (Two Hand Sword) | MainHand=Two Hand Swords (Two Hand Sword) | OffHand=Any | SkillGems=Sword Slash
+One Hand Axes (One Hand Axe) | MainHand=One Hand Axes (One Hand Axe) | OffHand=Any | SkillGems=Axe Slash
+Unarmed | MainHand=Unarmed | OffHand=One Hand Axes (One Hand Axe) | SkillGems=Axe Slash
+One Hand Axes (One Hand Axe) | MainHand=One Hand Axes (One Hand Axe) | OffHand=One Hand Axes (One Hand Axe) | SkillGems=Axe Slash
+Two Hand Axes (Two Hand Axe) | MainHand=Two Hand Axes (Two Hand Axe) | OffHand=Any | SkillGems=Axe Slash
+One Hand Maces (One Hand Mace) | MainHand=One Hand Maces (One Hand Mace) | OffHand=Any | SkillGems=Mace Strike
+Unarmed | MainHand=Unarmed | OffHand=One Hand Maces (One Hand Mace) | SkillGems=Mace Strike
+One Hand Maces (One Hand Mace) | MainHand=One Hand Maces (One Hand Mace) | OffHand=One Hand Maces (One Hand Mace) | SkillGems=Mace Strike
+Two Hand Maces (Two Hand Mace) | MainHand=Two Hand Maces (Two Hand Mace) | OffHand=Any | SkillGems=Mace Strike
+Claws (Claw) | MainHand=Claws (Claw) | OffHand=Any | SkillGems=Claw Stab
+Unarmed | MainHand=Unarmed | OffHand=Claws (Claw) | SkillGems=Claw Stab
+Claws (Claw) | MainHand=Claws (Claw) | OffHand=Claws (Claw) | SkillGems=Claw Stab
+Daggers (Dagger) | MainHand=Daggers (Dagger) | OffHand=Any | SkillGems=Dagger Stab
+Unarmed | MainHand=Unarmed | OffHand=Daggers (Dagger) | SkillGems=Dagger Stab
+Daggers (Dagger) | MainHand=Daggers (Dagger) | OffHand=Daggers (Dagger) | SkillGems=Dagger Stab
+Spears (Spear) | MainHand=Spears (Spear) | OffHand=Any | SkillGems=Spear Stab + Spear Throw
+Spears (Spear) | MainHand=Spears (Spear) | OffHand=Unarmed | SkillGems=Spear Stab + Spear Throw
+Bows (Bow) | MainHand=Bows (Bow) | OffHand=Any | SkillGems=Bow Shot
+Crossbows (Crossbow) | MainHand=Crossbows (Crossbow) | OffHand=Any | SkillGems=Crossbow Shot
+Two Hand Maces (Two Hand Mace) | MainHand=Two Hand Maces (Two Hand Mace) | OffHand=Two Hand Maces (Two Hand Mace) | SkillGems=Mace Strike
+Two Hand Maces (Two Hand Mace) | MainHand=Two Hand Maces (Two Hand Mace) | OffHand=One Hand Maces (One Hand Mace) | SkillGems=Mace Strike
+One Hand Maces (One Hand Mace) | MainHand=One Hand Maces (One Hand Mace) | OffHand=Two Hand Maces (Two Hand Mace) | SkillGems=Mace Strike
+Unarmed | MainHand=Unarmed | OffHand=Two Hand Maces (Two Hand Mace) | SkillGems=Mace Strike
+Two Hand Swords (Two Hand Sword) | MainHand=Two Hand Swords (Two Hand Sword) | OffHand=Two Hand Swords (Two Hand Sword) | SkillGems=Sword Slash
+Two Hand Swords (Two Hand Sword) | MainHand=Two Hand Swords (Two Hand Sword) | OffHand=One Hand Swords (One Hand Sword) | SkillGems=Sword Slash + Parry
+One Hand Swords (One Hand Sword) | MainHand=One Hand Swords (One Hand Sword) | OffHand=Two Hand Swords (Two Hand Sword) | SkillGems=Sword Slash
+Unarmed | MainHand=Unarmed | OffHand=Two Hand Swords (Two Hand Sword) | SkillGems=Sword Slash
+Two Hand Axes (Two Hand Axe) | MainHand=Two Hand Axes (Two Hand Axe) | OffHand=Two Hand Axes (Two Hand Axe) | SkillGems=Axe Slash
+Two Hand Axes (Two Hand Axe) | MainHand=Two Hand Axes (Two Hand Axe) | OffHand=One Hand Axes (One Hand Axe) | SkillGems=Axe Slash
+One Hand Axes (One Hand Axe) | MainHand=One Hand Axes (One Hand Axe) | OffHand=Two Hand Axes (Two Hand Axe) | SkillGems=Axe Slash
+Unarmed | MainHand=Unarmed | OffHand=Two Hand Axes (Two Hand Axe) | SkillGems=Axe Slash
+Talismans (Talisman) | MainHand=Talismans (Talisman) | OffHand=Any | SkillGems=Punch
+Any | MainHand=Any | OffHand=Tower Shields (TowerShield) | SkillGems=Raise Shield
+Any | MainHand=Any | OffHand=Crest Shields (CrestShield) | SkillGems=Raise Shield
+Any | MainHand=Any | OffHand=Bucklers (Buckler) | SkillGems=Parry
+Any | MainHand=Any | OffHand=Targes (Targe) | SkillGems=Parry
+Traps (TrapTool) | MainHand=Traps (TrapTool) | OffHand=Any | SkillGems=Shrapnel Trap

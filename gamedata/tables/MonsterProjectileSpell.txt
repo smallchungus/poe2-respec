@@ -1,0 +1,607 @@
+HeiTiki | Projectile=HeiTiki | Animation=SpellProjectile
+1 | Projectile=HeiTiki | Animation=SpellProjectile
+2 | Projectile=LightningTrap | Animation=SpellProjectile
+3 | Projectile=RampageProjectile | Animation=SpellProjectile
+4 | Projectile=LightningTrapNoOrb | Animation=SpellProjectile
+5 | Projectile=RampageProjectilePoison | Animation=SpellProjectile
+6 | Projectile=ShavronneProjectile | Animation=SpellProjectile
+7 | Projectile=RevenantLightningProjectile | Animation=SpellProjectile
+8 | Projectile=MalachaiTriBomb | Animation=SpellProjectile
+9 | Projectile=ChainingPhysicalProjectile | Animation=SpellProjectile
+10 | Projectile=GoldMonsterProjectile | Animation=SpellProjectile
+11 | Projectile=LightningGolemProjectile | Animation=SpellProjectile
+12 | Projectile=OfferingOfJudgementProjectileChaos | Animation=SpellProjectile
+13 | Projectile=BloodProjectile | Animation=SpellProjectile
+14 | Projectile=CurseNovaChaos | Animation=SpellProjectile
+15 | Projectile=BreachChaosProjectile | Animation=SpellProjectile
+16 | Projectile=BreachColdProjectile | Animation=SpellProjectile
+17 | Projectile=BreachRevenantProjectile | Animation=SpellProjectile
+18 | Projectile=BreachColdProjectileCommander | Animation=SpellProjectile
+19 | Projectile=SoulMortarProjectile | Animation=SpellProjectile
+20 | Projectile=ShadowProjectileStar | Animation=SpellProjectile
+21 | Projectile=LightningSoul2 | Animation=SpellProjectile
+22 | Projectile=DespairBearProjectile | Animation=SpellProjectile
+23 | Projectile=KitavaUniqueMinion | Animation=SpellProjectile
+24 | Projectile=KitavaUniqueMinionBarrage | Animation=SpellProjectileFire
+25 | Projectile=Maligaro2BallPoison | Animation=SpellProjectileFire
+26 | Projectile=CoolWhipProjectile | Animation=SpellProjectile
+27 | Projectile=KitavaUniqueMinionSpiral | Animation=SpellProjectileUpward
+28 | Projectile=InnocenceProjectile | Animation=SpellProjectile | ?3=yes
+29 | Projectile=SinProjectile | Animation=SpellProjectile | ?3=yes
+30 | Projectile=BlackRavenProjectile | Animation=SpellProjectile
+31 | Projectile=MaligaroTriBlade | Animation=SpellProjectile
+32 | Projectile=SkeletonProjectileGold | Animation=SpellProjectile
+33 | Projectile=SkeletonProjectileBlack | Animation=SpellProjectile
+34 | Projectile=LightningWandProjectile | Animation=SpellProjectile
+35 | Projectile=InnocenceProjectile | Animation=SpellProjectileUpward | ?3=yes
+36 | Projectile=SinProjectile | Animation=SpellProjectileUpward | ?3=yes
+37 | Projectile=ParasiteSpit | Animation=SpellProjectile
+38 | Projectile=AbyssOrbProjectile | Animation=SpellProjectile
+39 | Projectile=SoulProjectileDark | Animation=SpellProjectile
+40 | Projectile=SoulProjectileSpirit | Animation=SpellProjectile
+41 | Projectile=ParasiteSpit | Animation=SpellProjectile
+42 | Projectile=BoneStalkerAbyssSoulProjectile | Animation=SpellProjectile
+43 | Projectile=ElderGuardianHolySpray | Animation=SpellProjectile
+44 | Projectile=ElderMinionTentacleLarge | Animation=SpellProjectile
+45 | Projectile=SoulProjectileSpirit2 | Animation=SpellProjectile
+46 | Projectile=ElderProjectile | Animation=SpellProjectile
+47 | Projectile=ElderProjectileLarge | Animation=SpellProjectileFire
+48 | Projectile=ElderMinionTentacleLargeEpic | Animation=SpellProjectileFire
+49 | Projectile=ElderMinionTentacleSmall | Animation=SpellProjectile
+50 | Projectile=BestiaryFireModFireball | Animation=SpellProjectile
+51 | Projectile=IncursionSwordMortar | Animation=SpellProjectile | ?3=yes
+52 | Projectile=IncursionWallTurretProjectile | Animation=SpellProjectile
+53 | Projectile=IncursionWraithProjectile | Animation=SpellProjectile
+54 | Projectile=IncursionAlvaProjectileFast | Animation=SpellProjectile
+55 | Projectile=IncursionAlvaProjectileDecelerating | Animation=SpellProjectile
+56 | Projectile=IncursionChaosPhantasm | Animation=SpellProjectile
+57 | Projectile=DelveSpiderProjectile | Animation=SpellProjectile
+58 | Projectile=DelveAzuriteTurretProjectileBullet | Animation=SpellProjectileFire
+59 | Projectile=DelveAzuriteTurretProjectileBulletAbsorb | Animation=SpellProjectileFire
+60 | Projectile=DelveAzuriteTurretShard1 | Animation=SpellProjectile
+61 | Projectile=DelveAzuriteTurretShard2 | Animation=SpellProjectile
+62 | Projectile=DelveAzuriteTurretShardExplode | Animation=SpellProjectile | ?3=yes
+63 | Projectile=BlueFlameSwipeProjectile1 | Animation=SpellProjectile
+64 | Projectile=BlueFlameSwipeProjectile2 | Animation=SpellProjectile
+65 | Projectile=BlueFlameSwipeProjectile3 | Animation=SpellProjectile
+66 | Projectile=DelveProtoVaalProjectile | Animation=SpellProjectile
+67 | Projectile=DelveProtoVaalProjectile | Animation=SpellProjectileFire
+68 | Projectile=DelveGolemProjectileAzurite1 | Animation=SpellProjectile
+69 | Projectile=DelveGolemProjectileAzurite2 | Animation=SpellProjectile
+70 | Projectile=DelveGolemProjectileGeodite1 | Animation=SpellProjectile
+71 | Projectile=DelveGolemProjectileGeodite2 | Animation=SpellProjectile
+72 | Projectile=DelveGolemProjectileSulphite1 | Animation=SpellProjectile
+73 | Projectile=DelveGolemProjectileSulphite2 | Animation=SpellProjectile
+74 | Projectile=DelveGolemProjectileVaalite1 | Animation=SpellProjectile
+75 | Projectile=DelveGolemProjectileVaalite2 | Animation=SpellProjectile
+76 | Projectile=DelveGolemProjectileVoidite1 | Animation=SpellProjectile
+77 | Projectile=DelveGolemProjectileVoidite2 | Animation=SpellProjectile
+78 | Projectile=DelveAbyssLichProjectile | Animation=SpellProjectile
+79 | Projectile=DelveAbyssLichProjectilePurple | Animation=SpellProjectile
+80 | Projectile=ZanaRoseScourgeArrow | Animation=SpellProjectile
+81 | Projectile=ProtoVaalMapBossRock1 | Animation=SpellProjectile
+82 | Projectile=ProtoVaalMapBossVolatile | Animation=SpellProjectile
+83 | Projectile=BetrayalNecroProjectile | Animation=SpellProjectile
+84 | Projectile=BoneSpear | Animation=SpellProjectile
+85 | Projectile=CoolWhipProjectile | Animation=SpellProjectileCold
+86 | Projectile=BetrayalJanusProjectile | Animation=SpellProjectile
+87 | Projectile=BetrayalBreachProjectile | Animation=SpellProjectile
+88 | Projectile=BetrayalBreachProjectile2 | Animation=SpellProjectile | ?3=yes
+89 | Projectile=BetrayalBreachProjectile3 | Animation=SpellProjectile | ?3=yes
+90 | Projectile=BetrayalBreachProjectile4 | Animation=SpellAreaOfEffectCold | ?3=yes
+91 | Projectile=BetrayalVoriciClone | Animation=SpellProjectile
+92 | Projectile=DelveAzuriteTurretShardExplode | Animation=SpellProjectile | ?3=yes
+93 | Projectile=BetrayalCameriaIceShard | Animation=SpellProjectile | ?3=yes
+94 | Projectile=BetrayalCatarinaSpark | Animation=SpellProjectile
+95 | Projectile=BetrayalCatarinaUnearth | Animation=SpellProjectile | ?3=yes
+96 | Projectile=BetrayalRikerArcBomb | Animation=SpellProjectileLightning | ?3=yes
+97 | Projectile=SynthesisRibbonProjectile | Animation=SpellProjectile | ?3=yes
+98 | Projectile=SynthesisDroneProjectile | Animation=SpellProjectile
+99 | Projectile=SynthesisDroneProjectileDash | Animation=SpellProjectileFire
+100 | Projectile=SynthesisSoulstealerProjectile | Animation=SpellProjectile
+101 | Projectile=SynthesisSoulstealerProjectileFire | Animation=SpellProjectile
+102 | Projectile=SynthesisSoulstealerProjectileCold | Animation=SpellProjectile
+103 | Projectile=SynthesisSoulstealerProjectileLightning | Animation=SpellProjectile
+104 | Projectile=SynthesisSoulstealerProjectileNeutral | Animation=SpellProjectile
+105 | Projectile=SynthesisGolemVTurretProjectile | Animation=SpellProjectile
+106 | Projectile=SynthesisSoulstealerProjectileTriple | Animation=SpellProjectile | ?3=yes
+107 | Projectile=SynthesisDroneTurretProjectile | Animation=SpellProjectile
+108 | Projectile=SynthesisGuardian4RotateProjectile | Animation=SpellProjectile
+109 | Projectile=SynthesisWyvernProjectile | Animation=SpellProjectile
+110 | Projectile=LegionEternalEmpireSpearThrow | Animation=SpellProjectile | ?3=yes
+111 | Projectile=LegionTemplarCasterProjectile | Animation=SpellProjectile
+112 | Projectile=LegionVaalViperProjectile | Animation=SpellProjectile
+113 | Projectile=LegionVaalViperMassProjectile | Animation=SpellProjectile
+114 | Projectile=LegionVaalViperMassProjectile2 | Animation=SpellProjectile
+115 | Projectile=BlightFireball | Animation=SpellProjectile | ?3=yes
+116 | Projectile=BlightFreezeProjectile | Animation=SpellProjectile
+117 | Projectile=BlightCopterAntiAir | Animation=SpellProjectile
+118 | Projectile=BlightHarpyFireProjectile | Animation=SpellProjectile
+119 | Projectile=BlightNecroball | Animation=SpellProjectile
+120 | Projectile=BlightNPCProjectile | Animation=SpellProjectile
+121 | Projectile=BlightFireball2 | Animation=SpellProjectile | ?3=yes
+122 | Projectile=BlightFireball3 | Animation=SpellProjectile | ?3=yes
+123 | Projectile=BlightWaterSpiralIceSpike | Animation=SpellProjectile
+124 | Projectile=BlightSpiderProjectile | Animation=SpellProjectile
+125 | Projectile=AtlasExileEyrieIceShards | Animation=SpellProjectile | ?3=yes | ?4=5
+126 | Projectile=AtlasExileEyrieIceBarrage | Animation=SpellProjectile
+127 | Projectile=AtlasExileCrusaderMageguardProjectile | Animation=SpellProjectile
+128 | Projectile=AtlasExileCrusaderJudgeNova | Animation=SpellProjectile | ?5=yes
+129 | Projectile=AtlasExileOrionCarpetProjectile | Animation=SpellProjectile | ?3=yes
+130 | Projectile=AtlasExileBasiliskSnakeProjectile | Animation=SpellProjectile | ?3=yes | ?4=5
+132 | Projectile=AtlasEyrieCasterProjectile | Animation=SpellProjectile
+134 | Projectile=AtlasExileBasiliskSnakeProjectileInfluence | Animation=SpellProjectile | ?3=yes | ?4=5
+135 | Projectile=AfflictionBossFireSmall | Animation=SpellProjectile | ?3=yes
+136 | Projectile=AfflictionBossFireLarge | Animation=SpellProjectile | ?3=yes | ?4=-15
+137 | Projectile=AfflictionBossLightningSmall | Animation=SpellProjectile | ?3=yes
+138 | Projectile=AfflictionBossLightningLarge | Animation=SpellProjectile
+139 | Projectile=AfflictionBossLightningSmall | Animation=SpellProjectile
+140 | Projectile=AfflictionBossLightningGigaBallGT | Animation=SpellProjectile | ?3=yes
+141 | Projectile=HarvestMinerLanternProjectile | Animation=SpellProjectile
+142 | Projectile=RiverBossSplash | Animation=SpellProjectile
+143 | Projectile=RiverBossWaterJet | Animation=SpellProjectile
+144 | Projectile=HarvestGoatmanProjectile | Animation=SpellProjectile
+145 | Projectile=HarvestMeleeSpiderSnipe | Animation=SpellProjectile
+146 | Projectile=HarvestOshabiBasicProjectileOrange | Animation=SpellProjectile
+147 | Projectile=HarvestOshabiBasicProjectileRed | Animation=SpellProjectile
+148 | Projectile=HarvestOshabiBasicProjectileBlue | Animation=SpellProjectile
+149 | Projectile=HarvestOshabiBasicProjectileGreen | Animation=SpellProjectile
+150 | Projectile=HarvestOshabiNotFrozenOrb | Animation=SpellProjectile
+151 | Projectile=HarvestOshabiNotFrozenOrbShard | Animation=SpellProjectile
+152 | Projectile=LavaTentacleSquidProjectile | Animation=SpellProjectile
+153 | Projectile=HeistTemplarCasterProjectileLightning | Animation=SpellProjectile
+154 | Projectile=IcedSaplingSpamProjectile | Animation=SpellProjectile
+155 | Projectile=IcedSaplingIceLance | Animation=SpellProjectile
+156 | Projectile=HeistTemplarCasterProjectilePhys | Animation=SpellProjectile
+157 | Projectile=HeistTemplarCasterProjectileCombined | Animation=SpellProjectile
+158 | Projectile=HeistRobotTotemFire | Animation=SpellProjectile
+159 | Projectile=HeistRobotTotemCold | Animation=SpellProjectile
+160 | Projectile=HeistScienceCanisterDetonationBall | Animation=SpellProjectile | ?3=yes
+161 | Projectile=HeistGiannaBasicProjectile | Animation=SpellProjectile
+162 | Projectile=HeistGiannaBasicProjectile | Animation=SpellProjectile
+163 | Projectile=HeistRobotClockworkGolemBasicProjectile | Animation=SpellProjectile
+164 | Projectile=HeistRobotAutomatonBasicProjectile | Animation=SpellProjectile
+165 | Projectile=HeistCultistStaffProjectileRed | Animation=SpellProjectile
+166 | Projectile=HeistCultistStaffProjectileGreen | Animation=SpellProjectile
+167 | Projectile=HeistCultistStaffProjectileYellow | Animation=SpellProjectile
+168 | Projectile=HeistRobotDroneProjectile | Animation=SpellProjectile
+169 | Projectile=BrutalPirateLordSpellProjectile | Animation=SpellProjectile
+170 | Projectile=WaterDjinnWave | Animation=SpellProjectileCold | ?5=yes
+171 | Projectile=BrutalPirateLordSpellProjectileStandalone | Animation=SpellProjectile
+172 | Projectile=ThaumaturgistBasicProjectile | Animation=SpellProjectile | ?3=yes
+173 | Projectile=MavenBrainProjectileBlast | Animation=SpellProjectile
+174 | Projectile=MavenBrainLargeProjectileBarrage | Animation=SpellProjectile
+175 | Projectile=MavenBrainSmallProjectileBarrage | Animation=SpellProjectile
+176 | Projectile=MavenProjectile | Animation=SpellProjectile
+177 | Projectile=MavenCannonColdProjectile | Animation=SpellProjectile
+178 | Projectile=MavenSuperFireProjectile | Animation=SpellProjectile
+179 | Projectile=SandSpitterLightning | Animation=SpellProjectileChaos
+180 | Projectile=UltimatumColdProjectileBasic | Animation=SpellProjectile
+181 | Projectile=UltimatumLightningProjectileBasic | Animation=SpellProjectile
+182 | Projectile=UltimatumSnakeProjectileBasic | Animation=SpellProjectileLightning
+183 | Projectile=UltimatumFireProjectileBasic | Animation=SpellProjectile
+184 | Projectile=UltimatumColdProjectileBasic | Animation=SpellProjectile
+185 | Projectile=UltimatumLightningProjectileBasic | Animation=SpellProjectile
+186 | Projectile=UltimatumChaosProjectileBasic | Animation=SpellProjectile
+187 | Projectile=ProjectileRetaliationProjectile | Animation=SpellProjectile | ?5=yes
+188 | Projectile=UltimatumRuinProjectileOnce | Animation=SpellProjectile
+189 | Projectile=TrialmasterOmegaProjectile | Animation=SpellProjectile
+190 | Projectile=TrialmasterOmegaProjectileRuin | Animation=SpellProjectile
+191 | Projectile=TrialmasterSpikeMortar | Animation=SpellProjectile | ?3=yes
+192 | Projectile=ExpeditionBoneCultistProjectile | Animation=SpellProjectile
+193 | Projectile=ExpeditionApparitionBasicProjectile | Animation=SpellProjectile | ?3=yes
+194 | Projectile=ExpeditionApparitionSweepProjectile | Animation=SpellProjectileFire
+195 | Projectile=ExpeditionApparitionSweepProjectile | Animation=SpellProjectileLightning
+196 | Projectile=ExpeditionApparitionSweepProjectileCombined | Animation=SpellProjectileCold
+197 | Projectile=ExpeditionArmourCasterBasic | Animation=SpellProjectile
+198 | Projectile=ExpeditionMercurialCasterBasic | Animation=SpellProjectile
+199 | Projectile=ExpeditionMercurialCasterEnrage | Animation=SpellProjectileFire
+200 | Projectile=AtlasExileBasiliskSnakeProjectile | Animation=SpellProjectile
+201 | Projectile=ExpeditionRogProj | Animation=SpellProjectile
+202 | Projectile=SkeletonProjectileBlackExpedition | Animation=SpellProjectile
+203 | Projectile=ExpeditionGolemProjectileSulphite1 | Animation=SpellProjectile | ?3=yes | ?4=15
+204 | Projectile=ExpeditionGolemProjectileSulphite2 | Animation=SpellProjectile | ?3=yes | ?4=15
+205 | Projectile=HellscapePaleFodderSpellProjectile | Animation=SpellProjectile | ?5=yes
+206 | Projectile=HellscapeDemonFodderSpellProjectile | Animation=SpellProjectile
+207 | Projectile=HellscapeFleshEliteBasicProjectile | Animation=SpellProjectile
+208 | Projectile=HellscapeBossTeethProjectile | Animation=SpellProjectile | ?3=yes
+209 | Projectile=DelveTaowuFireball | Animation=SpellProjectile
+210 | Projectile=BlackStarCloneBasicFire | Animation=SpellProjectile | ?3=yes | ?4=40
+211 | Projectile=BlackStarCloneBasicCold | Animation=SpellProjectile | ?3=yes | ?4=40
+212 | Projectile=BlackStarBossComet | Animation=SpellProjectile | ?3=yes
+213 | Projectile=ArchnemesisLivingCrystal | Animation=SpellProjectile | ?3=yes
+214 | Projectile=SanctumHazardFireball | Animation=SpellProjectile
+215 | Projectile=SanctumReliquarianFireball | Animation=SpellProjectile | ?3=yes
+216 | Projectile=SanctumLithomancerVolatile | Animation=SpellProjectile
+217 | Projectile=SanctumRevenantOnce | Animation=SpellProjectile
+218 | Projectile=SanctumGuardFireSmall | Animation=SpellProjectile
+219 | Projectile=SanctumLithomancerRock1 | Animation=SpellProjectile
+220 | Projectile=SanctumReaperAvariusProjectile | Animation=SpellProjectile
+221 | Projectile=SanctumPurifier | Animation=SpellProjectile
+222 | Projectile=SanctumLycia2 | Animation=SpellProjectile
+223 | Projectile=SanctumProtoVaalProjectile | Animation=SpellProjectileFire
+230 | Projectile=AncestralSoulCasterProjectile | Animation=SpellProjectile
+231 | Projectile=AzmeriPictFemaleStaffProj | Animation=SpellProjectile
+232 | Projectile=AzmeriPictFemaleStaffProj | Animation=SpellProjectile
+1000 | Projectile=SpiritCollectorSpirit1 | Animation=SpellProjectileFire
+1001 | Projectile=SpiritCollectorSpirit2 | Animation=SpellProjectileCold
+1002 | Projectile=SpookyWraithFire | Animation=SpellProjectileFire
+1003 | Projectile=SpookyWraithCold | Animation=SpellProjectileCold
+1004 | Projectile=SpookyWraithLightning | Animation=SpellProjectileLightning
+1005 | Projectile=SnakeFlowerManSpit | Animation=SpellProjectile | ?4=10
+1006 | Projectile=HagBossIceShard | Animation=SpellProjectile
+1007 | Projectile=BloodPhantasm | Animation=SpellProjectile
+1008 | Projectile=SwiftspadeBonesStandardProj | Animation=SpellProjectile
+1009 | Projectile=CourtesanBloodSpear | Animation=SpellProjectile | ?3=yes
+1010 | Projectile=MudBurrowerGoopProjectile | Animation=SpellProjectile | ?3=yes | ?4=-12
+1011 | Projectile=RustKingShards | Animation=SpellProjectileCold
+1012 | Projectile=BaronBloodProjectile | Animation=SpellProjectile
+1013 | Projectile=BaronBloodWallProjectileSmall | Animation=SpellProjectile | ?3=yes
+1014 | Projectile=BaronBloodWallProjectileMedium | Animation=SpellProjectile | ?3=yes
+1015 | Projectile=BaronBloodWallProjectileLarge | Animation=SpellProjectile | ?3=yes
+1016 | Projectile=HeartseekerBasicProjectile | Animation=SpellProjectile
+1017 | Projectile=BoneCultistBasicFire | Animation=SpellProjectile
+1018 | Projectile=BoneCultistBasicLightning | Animation=SpellProjectile
+1019 | Projectile=BoneCultistNecromancerBolt | Animation=SpellProjectile
+1020 | Projectile=DeceleratingProjectileSerpentClan | Animation=SpellProjectile
+1021 | Projectile=MundaneMagiBasic | Animation=SpellProjectile
+1022 | Projectile=DesertPhantasmBolt | Animation=SpellProjectile
+1023 | Projectile=TitanGrottoWispBolt | Animation=SpellProjectile
+1024 | Projectile=RedSkeletonCaster | Animation=SpellProjectile
+1025 | Projectile=TitanBossFlameWalk | Animation=SpellProjectile
+1026 | Projectile=HeartseekerBasic | Animation=SpellProjectile
+1027 | Projectile=ChimeraFireball | Animation=SpellProjectile | ?3=yes | ?4=-55
+1028 | Projectile=VaalSavageFireball | Animation=SpellProjectile
+1029 | Projectile=SpittingSnakeSpit | Animation=SpellProjectile
+1030 | Projectile=IgnagdukBasicFireProj | Animation=SpellProjectile
+1031 | Projectile=IgnagdukBigFireProj | Animation=SpellProjectile
+1032 | Projectile=VaalArchivistFireProj | Animation=SpellProjectileFire
+1033 | Projectile=VaalArchivistColdProj | Animation=SpellProjectileCold
+1034 | Projectile=VaalArchivistLightningProj | Animation=SpellProjectileLightning
+1035 | Projectile=VaalArchivistBloodProj | Animation=SpellProjectile
+1036 | Projectile=VaalZealotFireProjectile | Animation=SpellProjectile
+1037 | Projectile=VaalZealotColdProjectile | Animation=SpellProjectile
+1038 | Projectile=ViperNapuatziProjectileSpell | Animation=SpellProjectile
+1039 | Projectile=WandProjectileStormbolt | Animation=SpellProjectile
+1040 | Projectile=StaffProjectileFirebolt | Animation=SpellProjectile
+1041 | Projectile=BloodMageBloodProjectile | Animation=SpellProjectile
+1042 | Projectile=VaalSunApparitionBasicProj | Animation=SpellProjectile | ?3=yes | ?4=25
+1043 | Projectile=SunWorshipperBasicProj | Animation=SpellProjectile | ?3=yes | ?4=35
+1044 | Projectile=VaalTimeScientistProjectile | Animation=SpellProjectile
+1045 | Projectile=SunWorshipperSupernova | Animation=SpellProjectile
+1046 | Projectile=VaalShadowpriestProj | Animation=SpellProjectile
+1047 | Projectile=VaalBloodPriestProj | Animation=SpellProjectile
+1048 | Projectile=VaalArchitectofTimeProj | Animation=SpellProjectile
+1049 | Projectile=BloodElementalProjectile | Animation=SpellProjectile
+1050 | Projectile=BootyBlasterSouls | Animation=SpellProjectile | ?3=yes | ?5=yes
+1051 | Projectile=VaalHumanoidCannonNapalm | Animation=SpellProjectile | ?3=yes
+1053 | Projectile=CrawGullSpit | Animation=SpellProjectile
+1054 | Projectile=ShipwreckBossSword | Animation=SpellProjectile
+1055 | Projectile=ConstrictorCorpseMortar | Animation=SpellProjectile | ?4=10 | ?5=yes
+1056 | Projectile=GoblinShamanBasicProj | Animation=SpellProjectile
+1057 | Projectile=ElectricStingRayZap | Animation=SpellProjectile
+1058 | Projectile=GiantStarfishSpit | Animation=SpellProjectile | ?3=yes | ?4=15
+1059 | Projectile=BrineMaidenIceProjectile | Animation=SpellProjectile | ?3=yes | ?4=20
+1060 | Projectile=KaruiSpiritProjectile | Animation=SpellProjectile
+1061 | Projectile=SudokuTotemTikiFireball | Animation=SpellProjectile
+1062 | Projectile=SudokuTotemVolcanicPopcorn | Animation=SpellProjectile | ?3=yes
+1063 | Projectile=YamaDodgeProj | Animation=SpellProjectile | ?3=yes
+1064 | Projectile=WandProjectileFrostbolt | Animation=SpellProjectile
+1065 | Projectile=BloodfeverPustule | Animation=SpellProjectile | ?3=yes | ?4=25
+1066 | Projectile=BloodFeverPoiFire | Animation=SpellProjectile | ?3=yes
+1067 | Projectile=TwilightSorcerorFireball | Animation=SpellProjectile
+1068 | Projectile=TwilightKaruiVolcanicPopcorn | Animation=SpellProjectile | ?3=yes
+1069 | Projectile=IceHermitSpiderProj | Animation=SpellProjectile | ?3=yes | ?4=15
+1070 | Projectile=RootedHeadSpike | Animation=SpellProjectile | ?3=yes
+1071 | Projectile=RootedHeadProjectile | Animation=SpellProjectileChaos
+1072 | Projectile=RootedRootProjectile | Animation=SpellProjectile
+1073 | Projectile=CocoonLightningMortar | Animation=SpellProjectile | ?3=yes
+1074 | Projectile=IceCasterBasicProj | Animation=SpellProjectile
+1075 | Projectile=IceWendigoColdHyperNova | Animation=SpellProjectile | ?5=yes
+1076 | Projectile=PrisonerBossBloodTendril | Animation=SpellProjectile | ?3=yes | ?5=yes
+1077 | Projectile=PrisonerBossBallistaBolt | Animation=SpellProjectile | ?3=yes
+1078 | Projectile=Scientist1FlaskProj | Animation=SpellProjectile | ?3=yes | ?4=-7
+1079 | Projectile=IncenseCasterFireball | Animation=SpellProjectile | ?3=yes | ?4=3
+1081 | Projectile=MagmaHarpyFireball | Animation=SpellProjectile
+1082 | Projectile=BlackJawFireBall | Animation=SpellProjectile
+1083 | Projectile=ChimeraFireball | Animation=SpellProjectile
+1084 | Projectile=ForsakenSonRubble | Animation=SpellProjectile
+1085 | Projectile=BloodFeverMedicineWomanSpell | Animation=SpellProjectile | ?4=15
+1086 | Projectile=NecroCultistKineticBlast | Animation=SpellProjectile | ?3=yes
+1087 | Projectile=MudBurrowerGoopMortar | Animation=SpellProjectile
+1088 | Projectile=VaalConstructCannon | Animation=SpellProjectile | ?3=yes | ?4=4
+1089 | Projectile=PitifulSkullMortar | Animation=SpellProjectile | ?4=10
+1090 | Projectile=FallenCrawlerFireProjectile | Animation=SpellProjectile | ?3=yes | ?4=30
+1091 | Projectile=SpookyGhostBouncingProjectile | Animation=SpellProjectileLightning
+1092 | Projectile=FallenGodBossDivineSpam | Animation=SpellProjectile
+1093 | Projectile=ExecratusAlchemistFlask1 | Animation=SpellProjectile | ?4=10
+1094 | Projectile=ExecratusAlchemistFlask2 | Animation=SpellProjectile | ?4=10
+1095 | Projectile=TwilightClericProj | Animation=SpellProjectile
+1096 | Projectile=HarborGuardBossShieldProj | Animation=SpellProjectile
+1097 | Projectile=RatKingVomitChunk | Animation=SpellProjectile
+1098 | Projectile=SolarisMonsterVomit | Animation=SpellProjectile
+1099 | Projectile=DwarvenPipeBossRadialSmoke | Animation=SpellProjectile
+1100 | Projectile=DwarvenPipeBossDeceleratingSmoke | Animation=SpellProjectile
+1101 | Projectile=CreepyHagProjectile | Animation=SpellProjectile
+1102 | Projectile=BalbalaCoin | Animation=SpellProjectile | ?3=yes
+1103 | Projectile=SkeletonGolemancerBasic | Animation=SpellProjectile
+1104 | Projectile=BasicSkeletonCasterFire | Animation=SpellProjectileFire
+1105 | Projectile=BasicSkeletonCasterLightning | Animation=SpellProjectileLightning
+1106 | Projectile=BasicSkeletonCasterCold | Animation=SpellProjectileCold
+1107 | Projectile=CorruptedMageFireBallCountGuard | Animation=SpellProjectile
+1108 | Projectile=HusbandMonsterCleaveBalls | Animation=SpellProjectile
+1109 | Projectile=WandProjectileChaosbolt | Animation=SpellProjectile
+1110 | Projectile=SkeletonSnakeBossSoulerCoaster | Animation=SpellProjectile | ?3=yes
+1111 | Projectile=SkeletalKnightShieldProjectile | Animation=SpellProjectile
+1112 | Projectile=CarrionCroneIceSpear | Animation=SpellProjectile
+1113 | Projectile=SandGolemancerProjectile | Animation=SpellProjectile
+1114 | Projectile=BaronBossIceBreath | Animation=SpellProjectile
+1115 | Projectile=DoryaniHumanBossFireballPrimary | Animation=SpellProjectile
+1116 | Projectile=DoryaniHumanBossFireballSecondary | Animation=SpellProjectile
+1117 | Projectile=DoryaniHumanBossCrystalMine | Animation=SpellProjectile | ?3=yes
+1118 | Projectile=VaalZealotBloodMortar | Animation=SpellProjectile
+1119 | Projectile=VaalZealotChaosMortar | Animation=SpellProjectile
+1120 | Projectile=FungalArtilleryMortar | Animation=SpellProjectile | ?4=20
+1121 | Projectile=VoodooKingSpellProj | Animation=SpellProjectile
+1122 | Projectile=WingedFiendSpit | Animation=SpellProjectile | ?4=15
+1123 | Projectile=VoodooKing3SpellProj | Animation=SpellProjectile
+1124 | Projectile=VaseMonsterSummonScarabProjectile | Animation=SpellProjectile | ?3=yes
+1125 | Projectile=PlagueNymphRailGun | Animation=SpellProjectile
+1126 | Projectile=VaalHumanoidPyramidHandGrenade | Animation=SpellProjectile | ?3=yes
+1127 | Projectile=VaalHumanoidShieldLegsGrenade | Animation=SpellProjectile | ?3=yes
+1128 | Projectile=VaalHumanoidCannonNapalmBlobs | Animation=SpellProjectile | ?3=yes
+1129 | Projectile=UndeadMarakethPriestMagmaOrb | Animation=SpellProjectile | ?3=yes
+1130 | Projectile=BloodBatherFlailFireBall | Animation=SpellProjectile | ?3=yes | ?4=10
+1131 | Projectile=VaalStormcallerBouncingLightning | Animation=SpellProjectile
+1132 | Projectile=CauldronCroneBasic | Animation=SpellProjectile
+1133 | Projectile=DredgeFiendMortar | Animation=SpellProjectile | ?3=yes | ?4=8
+1134 | Projectile=ChimeraWetlandsBossLightningBreath | Animation=SpellProjectile
+1135 | Projectile=ChimeraWetlandsBossChaosSpray | Animation=SpellProjectile
+1136 | Projectile=DredgeFiendShamanBossMortar | Animation=SpellProjectile
+1137 | Projectile=FishParasiteColdMortar | Animation=SpellProjectile | ?3=yes | ?4=10
+1138 | Projectile=DoryaniLightningCage | Animation=SpellProjectile
+1139 | Projectile=DoryaniLightningCageCorrupt | Animation=SpellProjectile
+1340 | Projectile=BaneSaplingMortar | Animation=SpellProjectile | ?4=10
+1341 | Projectile=CenobiteMortarPoison | Animation=SpellProjectile
+1342 | Projectile=CenobiteMortarExplode | Animation=SpellProjectile
+1343 | Projectile=CenobiteMortarHeal | Animation=SpellProjectile
+1344 | Projectile=CannibalShamanSwampMortar | Animation=SpellProjectile
+1345 | Projectile=RamGiantMortar | Animation=SpellProjectile | ?3=yes
+1346 | Projectile=CauldronCroneVomitChunk | Animation=SpellProjectile
+1347 | Projectile=CauldronCroneVomitChunklet | Animation=SpellProjectile
+1348 | Projectile=TrialmasterFireProjectile | Animation=SpellProjectile | ?4=10
+1349 | Projectile=TrialmasterColdProjectile | Animation=SpellProjectile | ?4=10
+1350 | Projectile=TrialmasterLightningProjectile | Animation=SpellProjectile | ?4=10
+1351 | Projectile=SilentSpiresApparitionLightning | Animation=SpellProjectile | ?3=yes | ?4=10
+1352 | Projectile=SilentSpiresApparitionBallLightning | Animation=SpellProjectile
+1353 | Projectile=SilentSpiresApparitionTemporalChainsLightning | Animation=SpellProjectile | ?4=40
+1354 | Projectile=SilentSpiresApparitionBasicAttack | Animation=SpellProjectile
+1355 | Projectile=MarakethSanctumSentinelsStatueDaemonIceBarrage | Animation=SpellProjectile | ?3=yes
+1356 | Projectile=MarakethSanctumSentinelsStatueDaemonFire | Animation=SpellProjectile | ?3=yes
+1357 | Projectile=ViperNapuatziPoisonSpray | Animation=SpellProjectile | ?3=yes
+1358 | Projectile=TheTrialmasterOmegaProjectile | Animation=SpellProjectile
+1359 | Projectile=BreachEliteFallenLunarisMonster | Animation=SpellProjectile | ?3=yes
+1360 | Projectile=BreachEliteFallenLunarisMonsterProjectile | Animation=SpellProjectile | ?3=yes
+1361 | Projectile=BreachEliteCorruptedEliteGuardBoneProjectile | Animation=SpellProjectile
+1362 | Projectile=BreachElitePaleElite | Animation=SpellProjectile
+1363 | Projectile=TheTrialmasterOmegaProjectileBounce | Animation=SpellProjectile
+1364 | Projectile=BreachBossHandPistolProjectile | Animation=SpellProjectile | ?3=yes
+1365 | Projectile=DemonClawBossFireball | Animation=SpellProjectile
+1366 | Projectile=DemonClawBossMegaball | Animation=SpellProjectile
+1367 | Projectile=DemonClawBossMiniball | Animation=SpellProjectile
+1368 | Projectile=TulBarrage | Animation=SpellProjectile
+1369 | Projectile=BreachBossMultiFlick | Animation=SpellProjectile | ?3=yes
+1370 | Projectile=ChaosGodTriHeadLizardChaosBolt | Animation=SpellProjectile | ?3=yes | ?4=5
+1371 | Projectile=RattlecageVolcanoProjectile | Animation=SpellProjectile | ?3=yes
+1372 | Projectile=ChimeraPillarFireball | Animation=SpellProjectile | ?3=yes
+1373 | Projectile=BreachBossHeadFireball | Animation=SpellProjectile | ?3=yes
+1374 | Projectile=UltimatumTurretFireProjectile | Animation=SpellProjectile
+1375 | Projectile=ShrineEyeOfWinterProj | Animation=SpellProjectile
+1376 | Projectile=DemonClawBossPulsingBall | Animation=SpellProjectile
+1377 | Projectile=DeliriumBossFireProj | Animation=SpellProjectile | ?3=yes
+1378 | Projectile=DeliriumBossLightningProj | Animation=SpellProjectile | ?3=yes
+1379 | Projectile=MonsterModBombardier | Animation=SpellProjectile
+1380 | Projectile=UltimatumTurretLightningProjectile | Animation=SpellProjectile
+1381 | Projectile=UltimatumTurretFireballPrimaryProjectile | Animation=SpellProjectile | ?3=yes
+1382 | Projectile=UltimatumTurretFireballSecondaryProjectile | Animation=SpellProjectile
+1383 | Projectile=DruidicFungusZombieTreeHollowProjectile | Animation=SpellProjectile | ?3=yes | ?4=10
+1384 | Projectile=BreachFodderDemonFemaleRemakeSpike | Animation=SpellProjectile | ?4=20
+1385 | Projectile=ColdEssenceProjectileNova | Animation=SpellProjectile
+1386 | Projectile=ColdEssenceDelivery | Animation=SpellProjectile | ?3=yes
+1387 | Projectile=SanctumHazardsPortalProjectile | Animation=SpellProjectile
+1388 | Projectile=ShellMonsterVolcanoProjectile | Animation=SpellProjectile | ?3=yes
+1389 | Projectile=AncestralSpiritSoulCasterProjectile | Animation=SpellProjectile
+1390 | Projectile=OmnitectTurrentProjectile | Animation=SpellProjectile | ?3=yes
+1391 | Projectile=DesertPhantasmTimeBolt | Animation=SpellProjectile
+1392 | Projectile=ExpeditionOlrothRelicFireball | Animation=SpellProjectile | ?3=yes
+1393 | Projectile=SanctumWispProjectile | Animation=SpellProjectile
+1394 | Projectile=StrongboxChaosProjectile | Animation=SpellProjectile
+1395 | Projectile=HellscapeDemonVolcanoProjectile | Animation=SpellProjectile
+1396 | Projectile=HellscapeDemonBossSiphonProj | Animation=SpellProjectile
+1397 | Projectile=HellscapeDemonBossSiphonProjSlow | Animation=SpellProjectile
+1398 | Projectile=HellscapeFleshEliteBloodSpike | Animation=SpellProjectile
+1399 | Projectile=HellscapeFleshEliteBloodSpike2 | Animation=SpellProjectile
+1400 | Projectile=HellscapeFleshEliteBloodSpike3 | Animation=SpellProjectile
+1401 | Projectile=HellscapeFleshEliteBloodSpike4 | Animation=SpellProjectile
+1402 | Projectile=HellscapeFleshEliteBloodSpike5 | Animation=SpellProjectile
+1403 | Projectile=HellscapeFleshPustule | Animation=SpellProjectile
+1404 | Projectile=BlackJawFireBall | Animation=SpellProjectile
+1405 | Projectile=HellscapeFleshBossMortar | Animation=SpellProjectile
+1406 | Projectile=MistKingBombEmerge | Animation=SpellProjectile
+1407 | Projectile=RatnadoRatMissile | Animation=SpellProjectile
+1408 | Projectile=SpookyWraithPortalNova | Animation=SpellProjectile
+1409 | Projectile=SpookyWraithColdTime | Animation=SpellProjectileCold | ?3=yes | ?4=10
+1410 | Projectile=BreachHandMageChaosProjectile | Animation=SpellProjectile
+1411 | Projectile=BreachHandMageLightningProjectile | Animation=SpellProjectile
+1412 | Projectile=BreachHandMageDeathBeam | Animation=SpellProjectile
+1413 | Projectile=VolcanicMinibossVolcanoProjectile | Animation=SpellProjectile | ?3=yes
+1414 | Projectile=VolcanicMinibossVolcanoProjectile | Animation=SpellProjectile | ?3=yes
+1415 | Projectile=BloodKnightCleaveProjectiles | Animation=SpellProjectile
+1416 | Projectile=BloodPriestBossBloodProjectile | Animation=SpellProjectile
+1417 | Projectile=SpearfisherColdSpear | Animation=SpellProjectile
+1418 | Projectile=KaruiChieftainUnhingedRockSpraySkyfall | Animation=SpellProjectile | ?3=yes
+1419 | Projectile=KaruiCaptainBossGodVolcano | Animation=SpellProjectile | ?3=yes
+1420 | Projectile=BoneCultistAbyssLightning | Animation=SpellProjectile
+1421 | Projectile=MonsterModAbyssKurgalsGraspProjectile | Animation=SpellProjectile | ?3=yes | ?4=10
+1422 | Projectile=ColdProjectile | Animation=SpellProjectile
+1423 | Projectile=PhysProjectile | Animation=SpellProjectile
+1424 | Projectile=KaruiMedicineWomanSpell | Animation=SpellProjectile | ?4=10
+1425 | Projectile=ConsumeBossProjectile | Animation=SpellProjectile
+1426 | Projectile=AbyssPaleEliteSnowBall | Animation=SpellProjectile
+1427 | Projectile=AbyssCocoon3BallSpit | Animation=SpellProjectile | ?4=10
+1428 | Projectile=AbyssHulkIceShard | Animation=SpellProjectile | ?3=yes
+1429 | Projectile=AbyssCocoon3BallSpitSmall | Animation=SpellProjectile | ?4=10
+1430 | Projectile=AbyssPaleEliteFireball | Animation=SpellProjectile
+1431 | Projectile=AbyssPaleWalker2Fireball | Animation=SpellProjectile
+1432 | Projectile=AbyssPitArtilleryMortar | Animation=SpellProjectile | ?4=20
+1433 | Projectile=FireBeastVolcanoProjectile | Animation=SpellProjectile | ?3=yes
+1434 | Projectile=AbyssSoulBlast | Animation=SpellProjectile | ?3=yes | ?5=yes
+1435 | Projectile=PlagueNymphRailGunIce | Animation=SpellProjectile
+1436 | Projectile=DerliriumMinionSpiteLightningBall | Animation=SpellProjectile | ?3=yes | ?4=15
+1437 | Projectile=RitualWendigoBossDarknessBlob | Animation=SpellProjectile
+1438 | Projectile=TangmazuFrostShards | Animation=SpellProjectile | ?3=yes | ?4=20
+1439 | Projectile=TangmazuFireball | Animation=SpellProjectile | ?4=20
+1440 | Projectile=TangmazuFireballRedirect | Animation=SpellProjectile | ?5=yes
+1441 | Projectile=RitualWendigoVacuumBlobbage | Animation=SpellProjectile
+1442 | Projectile=AtziriBloodProjectileSlow | Animation=SpellProjectile
+1443 | Projectile=AtziriLightningProjectile | Animation=SpellProjectile | ?3=yes
+1444 | Projectile=VaalSunPriestBossProjectile | Animation=SpellProjectile | ?3=yes | ?4=20
+1445 | Projectile=VaalSunPriestBossSoulerCoaster | Animation=SpellProjectile | ?3=yes
+1446 | Projectile=ArchitectBossFirebolt | Animation=SpellProjectile
+1447 | Projectile=ArchitectBossIceSpear | Animation=SpellProjectile
+1448 | Projectile=ArchitectBossBouncingSpark | Animation=SpellProjectile
+1449 | Projectile=ArchitectBossChaosBolt | Animation=SpellProjectile
+1450 | Projectile=ArchitectBossBloodBlob | Animation=SpellProjectile | ?3=yes
+1451 | Projectile=AtziriBloodProjectile | Animation=SpellProjectile | ?3=yes
+1452 | Projectile=AtziriFireProjectile | Animation=SpellProjectile | ?3=yes
+1453 | Projectile=IncursionDoctorBounceLightning | Animation=SpellProjectile
+1454 | Projectile=ArchitectBossWarpBalls | Animation=SpellProjectile
+1455 | Projectile=AtziriLightningSpearProjectile | Animation=SpellProjectile | ?3=yes
+1456 | Projectile=ArchitectBossBouncingChaos | Animation=SpellProjectile
+1457 | Projectile=NotDoryaniFireballPrimary | Animation=SpellProjectile
+1458 | Projectile=NotDoryaniFireballSecondary | Animation=SpellProjectile
+1459 | Projectile=JetpackMiniBossColdProjectile | Animation=SpellProjectile
+1460 | Projectile=JetpackMiniBossFireProjectile | Animation=SpellProjectile | ?4=20
+1461 | Projectile=GPSAoDP1_OrbitTotemOrbiter | Animation=SpellProjectile
+1462 | Projectile=ExpeditionForgemasterVolcanoProjectile | Animation=SpellProjectile | ?3=yes
+1463 | Projectile=GeneticsScientistMaleBasicProj | Animation=SpellProjectile | ?3=yes | ?4=30
+1464 | Projectile=GeneticsScientistFemaleBasicProj | Animation=SpellProjectile | ?3=yes | ?4=30
+1465 | Projectile=CorruptionProcessorColdProj | Animation=SpellProjectile
+1466 | Projectile=BreachHandMageChaosProjectileTriggered | Animation=SpellProjectile
+1467 | Projectile=BreachHandMageLightningProjectileTriggered | Animation=SpellProjectile
+1468 | Projectile=BreachHandMageDeathBeamTriggered | Animation=SpellProjectile
+1469 | Projectile=FallenKnightColdProjectile | Animation=SpellProjectile
+1470 | Projectile=GeneticsScientistMaleNovaProj | Animation=SpellProjectile
+1471 | Projectile=GPSAoDP1_OrbitTotemOrbiter | Animation=SpellProjectile | ?3=yes | ?4=5
+1472 | Projectile=GeneticsScientistMaleBigOrbProj | Animation=SpellProjectile
+1473 | Projectile=VoranaIceOrbProjectile | Animation=SpellProjectile
+1474 | Projectile=ExpeditionShellmonsterBounceLightning | Animation=SpellProjectile
+1475 | Projectile=JetpackMiniBossColdProjectileOverdrive | Animation=SpellProjectile
+1476 | Projectile=BreachPaleEliteFireball | Animation=SpellProjectile
+1477 | Projectile=GeneticsScientistFemaleBigOrbProj | Animation=SpellProjectile
+1478 | Projectile=JetpackMiniBossFireProjectileOverdrive | Animation=SpellProjectile
+1479 | Projectile=RaptorDefenderExplosiveShot | Animation=SpellProjectile | ?3=yes
+1480 | Projectile=MPSRitualWendigoP2_Bombard | Animation=SpellProjectile
+1481 | Projectile=MPSRitualWendigoP2_BombardSecondary | Animation=SpellProjectile
+1482 | Projectile=WraithRunemarkedIceLightningProjectile | Animation=SpellProjectile
+1483 | Projectile=DevourerRunemarkedAcidSpray | Animation=SpellAreaOfEffect
+1484 | Projectile=CentipedeReactorGuardianCycloneProj | Animation=SpellProjectile
+1485 | Projectile=GeneticsScientistFemaleRainingProj | Animation=SpellProjectile
+1486 | Projectile=WebNodeProjecitle | Animation=SpellProjectile | ?3=yes
+1487 | Projectile=RaptorDefenderRapidShot | Animation=SpellProjectile
+1488 | Projectile=SerpentClanCasterRunemarkedBallLightning | Animation=SpellProjectileUpward | ?4=40
+1489 | Projectile=MPSAoDP1_ExtendoSpearComboSpellProj | Animation=SpellProjectile
+1490 | Projectile=DeliriumEliteSpiteBallProjectiles | Animation=SpellProjectile | ?3=yes
+1491 | Projectile=DeliriumEliteSpiteSpammableProjectile | Animation=SpellProjectile
+1492 | Projectile=PrimordialMiniBossBileSpray | Animation=SpellProjectile | ?3=yes
+1493 | Projectile=ExpeditionBaneSaplingMortar | Animation=SpellProjectile | ?4=10
+1494 | Projectile=MundaneMagiRunemarkedPoisonProjectile | Animation=SpellProjectile
+1495 | Projectile=BoneCultistZealotRunemarkedFire | Animation=SpellProjectile
+1496 | Projectile=AnchoriteMotherRunemarkedSporeProjectile | Animation=SpellProjectile | ?3=yes | ?4=10
+1497 | Projectile=VaalSunApparitionBasicProjCold | Animation=SpellProjectileCold | ?3=yes | ?4=25
+1498 | Projectile=VaalBloodPriestRunemarkedBloodOrbProjectile | Animation=SpellProjectile | ?3=yes | ?4=5
+1499 | Projectile=CorruptionProcessorChaosBeamProj | Animation=SpellProjectile | ?3=yes
+1500 | Projectile=MPSAoDP2_BasicMeleeProj | Animation=SpellProjectile
+1501 | Projectile=MPSAoDP2_SoulReleaseProj | Animation=SpellProjectile
+1502 | Projectile=MPSAoDP2_SpellComboProj1 | Animation=SpellProjectile
+1503 | Projectile=MPSAoDP2_SpellComboProj2 | Animation=SpellProjectile
+1504 | Projectile=IceCasterExpeditionBasicProj | Animation=SpellProjectile
+1505 | Projectile=SerpentClanCasterRunemarkedTemporalProjectile | Animation=SpellProjectile
+1506 | Projectile=MPSRitualWendigoBossBasicProj | Animation=SpellProjectile
+1507 | Projectile=TongueCasterFireball | Animation=SpellProjectile | ?3=yes
+1508 | Projectile=MPSKalguuranManifestation | Animation=SpellProjectile
+1509 | Projectile=PainterLightningProj | Animation=SpellProjectile
+1510 | Projectile=PainterColdProj | Animation=SpellProjectile
+1511 | Projectile=PainterFireProj | Animation=SpellProjectile
+1512 | Projectile=ChimeraCreatureFireFlak | Animation=SpellProjectile
+1513 | Projectile=TangmazuFireballP1 | Animation=SpellProjectile | ?4=20
+1514 | Projectile=Blueflameproj | Animation=SpellProjectile
+1515 | Projectile=TheBeastPhase3NovaProj | Animation=SpellProjectile
+1516 | Projectile=ChimeraCreaturePoisonSpray | Animation=SpellProjectile | ?3=yes
+1517 | Projectile=VoidMageFrostBolt | Animation=SpellProjectile
+1518 | Projectile=TwilightOrderHighPriestDemonProj | Animation=SpellProjectile
+1519 | Projectile=TwilightOrderHighPriestHolyProj | Animation=SpellProjectile | ?3=yes | ?4=10
+1520 | Projectile=TwilightOrderHighPriestDemonProj | Animation=SpellProjectile | ?3=yes | ?4=10
+1521 | Projectile=WingedCreatureUndercroftFrostbolt | Animation=SpellProjectile
+1522 | Projectile=MushroomFungusSporeThrowerLightning | Animation=SpellProjectile | ?3=yes
+1523 | Projectile=VaseMonsterUndercroftSummonPlagueProjectile | Animation=SpellProjectile | ?3=yes
+1524 | Projectile=PrimordialBlightBossProj | Animation=SpellProjectile
+1525 | Projectile=BrambleSnakeEruption | Animation=SpellProjectile | ?3=yes
+1526 | Projectile=ExecratusExecutionerHolyBlast | Animation=SpellProjectile | ?3=yes | ?4=10
+1527 | Projectile=TheBeastCorruptionBall | Animation=SpellProjectile | ?3=yes
+1528 | Projectile=BlightedParasiteBlightProjectile | Animation=SpellProjectile
+1529 | Projectile=LumeriusBossAntiGravProjectile | Animation=SpellProjectile | ?3=yes
+1530 | Projectile=LumeriusBossAntiGravSnipeProjectile | Animation=SpellProjectile | ?3=yes
+1531 | Projectile=SummonerVesselDoryaniFireballFlying | Animation=SpellProjectile | ?4=10
+1532 | Projectile=SummonerVesselDoryaniFireballGround | Animation=SpellProjectile
+1533 | Projectile=SummonerVesselDoryaniMortarFireFlying | Animation=SpellProjectile | ?3=yes
+1534 | Projectile=WingedVesselDoryaniBasicLightning | Animation=SpellProjectile | ?3=yes | ?4=20
+1535 | Projectile=BeastFlyingMageCreatureBloodProjectile | Animation=SpellProjectile
+1536 | Projectile=DreamDoryaniBossCrystalMine | Animation=SpellProjectile | ?3=yes
+1537 | Projectile=TheBeastPhase1OrbitProj | Animation=SpellProjectile
+1538 | Projectile=TikiSpawnBasicProjectile | Animation=SpellProjectile
+1539 | Projectile=SoulCasterJadeSpiritBasicProjectile | Animation=SpellProjectile
+1540 | Projectile=TwilightOrderTenderizerProjectile | Animation=SpellProjectile
+1541 | Projectile=MournerBansheeBasicProjectile | Animation=SpellProjectile
+1542 | Projectile=VirginMotherBasicProjectile | Animation=SpellProjectile
+1543 | Projectile=AsalaGuardEliteWorshipperIceSpike | Animation=SpellProjectile
+1544 | Projectile=SinWorshipperBasic | Animation=SpellProjectile
+1545 | Projectile=WormsMaggotSpray | Animation=SpellProjectile
+1546 | Projectile=TwilightOrderRuneTracerLightningProj | Animation=SpellProjectile
+1547 | Projectile=SlumsNunProjectile | Animation=SpellProjectile
+1548 | Projectile=VaalAscendantLacerate | Animation=SpellProjectile
+1549 | Projectile=VaalAscendantProj | Animation=SpellProjectile | ?3=yes
+1550 | Projectile=ExecratusExecutionerProj | Animation=SpellProjectile
+1551 | Projectile=TheBeastPhase1BloodBalls | Animation=SpellProjectile
+1552 | Projectile=BlightFiendMortar | Animation=SpellProjectile
+1553 | Projectile=CorruptedMageBeast | Animation=SpellProjectile
+1554 | Projectile=BeastHellScapeBossProjectile | Animation=SpellProjectile | ?3=yes
+1555 | Projectile=TheBeastFireProj | Animation=SpellProjectile | ?3=yes
+1556 | Projectile=TheBeastColdProj | Animation=SpellProjectile | ?3=yes
+1557 | Projectile=TheBeastLightningProj | Animation=SpellProjectile | ?3=yes
+1558 | Projectile=DwarvenPipeBossDeceleratingSmoke | Animation=SpellProjectile | ?3=yes
+1559 | Projectile=DwarvenPipeBossRadialSmoke | Animation=SpellProjectile | ?3=yes
+1560 | Projectile=JadeChunk | Animation=SpellProjectile | ?3=yes
+1561 | Projectile=CyclopsBeastSpiderBloodProjectile | Animation=SpellProjectile
+1562 | Projectile=TumourStatueBeastBloodMortar | Animation=SpellProjectile | ?3=yes | ?4=20
+1563 | Projectile=AscendedVaalFireball | Animation=SpellProjectile | ?3=yes
+1564 | Projectile=AscendedVaalProj | Animation=SpellProjectile | ?3=yes | ?4=20
+1565 | Projectile=BeastMoleRatSpitProjectile | Animation=SpellProjectile | ?4=20
+1566 | Projectile=JadeAncestorTotemBoarSpirit | Animation=SpellProjectile
+1567 | Projectile=BarrelHermitSpiderProj | Animation=SpellProjectile | ?3=yes | ?4=20
+1568 | Projectile=HeadBombDoryaniBasicProjectile | Animation=SpellProjectile | ?3=yes | ?4=20
+1569 | Projectile=TwilightExecutionerConquerorsDescryProjectile | Animation=SpellProjectile
+1570 | Projectile=BitterGuyConquerorsSpark | Animation=SpellProjectile | ?3=yes
+1571 | Projectile=FireWraithFireProj | Animation=SpellProjectile | ?3=yes | ?4=15
+1572 | Projectile=MPSLumeriusBossP2BasicProj | Animation=SpellProjectile | ?3=yes | ?4=15
+1573 | Projectile=NecromancerBossConquerorsBloodProjectile | Animation=SpellProjectile | ?3=yes
+1574 | Projectile=NecromancerBossConquerorsBloodProjectileNova | Animation=SpellProjectile | ?3=yes
+1575 | Projectile=SeedpodDoryaniLightningBeam | Animation=SpellProjectile | ?3=yes | ?4=20
+1576 | Projectile=WingedVesselBarrageProjectile | Animation=SpellProjectile | ?3=yes | ?4=10
+1577 | Projectile=BeastBabyBirdProjSpit | Animation=SpellProjectile | ?4=20
+1578 | Projectile=HighPriestConquerorsBatSwarm | Animation=SpellProjectile
+1579 | Projectile=MonsterModVampireBatSwarmsProjectile | Animation=SpellProjectile
+1580 | Projectile=PlayerMonsterModVampireBatSwarmsProjectile | Animation=SpellProjectile
+1581 | Projectile=WingedCreatureConquerorsBloodProj | Animation=SpellProjectile
+1582 | Projectile=WingedCreatureConquerorsBarrageProj | Animation=SpellProjectile
+1583 | Projectile=VampireClericConquerorsBloodFireball | Animation=SpellProjectile

@@ -1,0 +1,22 @@
+BestiaryOpenBookUI | GamepadButton=DPadUp
+IncursionOpenTempleMap | GamepadButton=Y
+DelveThrowDynamite | GamepadButton=Y
+DelveThrowFlare | GamepadButton=X
+DelveOpenUpgradeUI | GamepadButton=DPadUp
+DelveOpenMapUI | GamepadButton=DPadDown
+DeliriumSkipEncounter | GamepadButton=Y
+HeistActivateNearbyJob | GamepadButton=A
+HeistOpenNPCsUI | GamepadButton=DPadUp
+ExpeditionToggleExplosivePlacement | GamepadButton=DPadDown | ?2=90
+ScourgeUseBloodCrucible | GamepadButton=A | ?2=100
+BlightSkipDelay | GamepadButton=DPadRight
+ArchnemesisOpenInventoryUI | GamepadButton=X
+SanctumOpenMap | GamepadButton=B
+MicrotransactionGenericMapDeviceDisplayToggle | GamepadButton=DPadUp
+MicrotransactionShowHideoutMusicPlayer | GamepadButton=DPadUp
+MicrotransactionTrialsOfChaosDeviceDisplayToggle | GamepadButton=DPadUp
+MicrotransactionSacredArchivesMapDeviceDisplayToggle | GamepadButton=DPadUp
+MicrotransactionHideoutTreasurerDeviceDisplayToggle | GamepadButton=DPadUp
+MicrotransactionMobBossTraderDecorationDisplayToggle | GamepadButton=DPadUp
+MicrotransactionHideoutGoldSpentTreeToggle | GamepadButton=DPadUp
+MicrotransactionHideoutLeagueStarterTrophyAltarToggle | GamepadButton=DPadUp

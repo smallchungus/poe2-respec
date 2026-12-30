@@ -1,0 +1,133 @@
+Clearfell (G1_2) | Area=Clearfell (G1_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Mud Burrow (G1_3) | Area=Mud Burrow (G1_3) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMudBurrow.tdt
+The Grelwood (G1_4) | Area=The Grelwood (G1_4) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceOldForest.tdt
+The Red Vale (G1_5) | Area=The Red Vale (G1_5) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceRedVale.tdt
+The Grim Tangle (G1_6) | Area=The Grim Tangle (G1_6) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceGrimTangle.tdt
+Cemetery of the Eternals (G1_7) | Area=Cemetery of the Eternals (G1_7) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceGraveyard.tdt
+Hunting Grounds (G1_11) | Area=Hunting Grounds (G1_11) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Ogham Farmlands (G1_13_1) | Area=Ogham Farmlands (G1_13_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVillage.tdt
+Ogham Village (G1_13_2) | Area=Ogham Village (G1_13_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVillage.tdt
+Vastiri Outskirts (G2_1) | Area=Vastiri Outskirts (G2_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Traitor's Passage (G2_2) | Area=Traitor's Passage (G2_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+The Halani Gates (G2_3) | Area=The Halani Gates (G2_3) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+Keth (G2_4_1) | Area=Keth (G2_4_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+The Lost City (G2_4_2) | Area=The Lost City (G2_4_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Buried Shrines (G2_4_3) | Area=Buried Shrines (G2_4_3) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Mastodon Badlands (G2_5_1) | Area=Mastodon Badlands (G2_5_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBadlands.tdt
+The Bone Pits (G2_5_2) | Area=The Bone Pits (G2_5_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBadlands.tdt
+Valley of the Titans (G2_6) | Area=Valley of the Titans (G2_6) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+The Titan Grotto (G2_7) | Area=The Titan Grotto (G2_7) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+Deshar (G2_8) | Area=Deshar (G2_8) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Sandswept Marsh (G3_1) | Area=Sandswept Marsh (G3_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceJungleDepths.tdt
+Infested Barrens (G3_2_1) | Area=Infested Barrens (G3_2_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceInfestedBarrens.tdt
+The Matlan Waterways (G3_2_2) | Area=The Matlan Waterways (G3_2_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceCarverBog.tdt
+Jungle Ruins (G3_3) | Area=Jungle Ruins (G3_3) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceJungleDepths.tdt
+The Venom Crypts (G3_4) | Area=The Venom Crypts (G3_4) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Chimeral Wetlands (G3_5) | Area=Chimeral Wetlands (G3_5) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceJungleDepths.tdt
+Jiquani's Machinarium (G3_6_1) | Area=Jiquani's Machinarium (G3_6_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Jiquani's Sanctum (G3_6_2) | Area=Jiquani's Sanctum (G3_6_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+The Azak Bog (G3_7) | Area=The Azak Bog (G3_7) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceCarverBog.tdt
+The Drowned City (G3_8) | Area=The Drowned City (G3_8) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Apex of Filth (G3_11) | Area=Apex of Filth (G3_11) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Utzaal (G3_14) | Area=Utzaal (G3_14) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUtzaal.tdt
+Aggorat (G3_16) | Area=Aggorat (G3_16) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUtzaal.tdt
+Isle of Kin (G4_1_1) | Area=Isle of Kin (G4_1_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceIsleOfKin.tdt
+Volcanic Warrens (G4_1_2) | Area=Volcanic Warrens (G4_1_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceIsleOfKin.tdt
+Kedge Bay (G4_2_1) | Area=Kedge Bay (G4_2_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceKedgeBay.tdt
+Journey's End (G4_2_2) | Area=Journey's End (G4_2_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceKedgeBay.tdt
+Whakapanu Island (G4_3_1) | Area=Whakapanu Island (G4_3_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceTropicalIsland.tdt
+Singing Caverns (G4_3_2) | Area=Singing Caverns (G4_3_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSirenCave.tdt
+Eye of Hinekora (G4_4_1) | Area=Eye of Hinekora (G4_4_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceHallsOfTheDead.tdt
+Abandoned Prison (G4_5_1) | Area=Abandoned Prison (G4_5_1) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUpperPrison.tdt
+Solitary Confinement (G4_5_2) | Area=Solitary Confinement (G4_5_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceLowerPrison.tdt
+Shrike Island (G4_7) | Area=Shrike Island (G4_7) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceShrikeIsland.tdt
+The Excavation (G4_10) | Area=The Excavation (G4_10) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceDigSite.tdt
+Ngakanu (G4_11_1b) | Area=Ngakanu (G4_11_1b) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceHallsOfTheDead.tdt
+Heart of the Tribe (G4_11_2) | Area=Heart of the Tribe (G4_11_2) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceHallsOfTheDead.tdt
+Blooming Field (MapBloomingField) | Area=Blooming Field (MapBloomingField) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Savannah (MapSavanna) | Area=Savannah (MapSavanna) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+Fortress (MapFortress) | Area=Fortress (MapFortress) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Penitentiary (MapPenitentiary) | Area=Penitentiary (MapPenitentiary) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUpperPrison.tdt
+Lost Towers (MapLostTowers) | Area=Lost Towers (MapLostTowers) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Sandspit (MapSandspit) | Area=Sandspit (MapSandspit) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSandsweptMarsh.tdt
+Forge (MapForge) | Area=Forge (MapForge) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Sulphuric Caverns (MapSulphuricCaverns) | Area=Sulphuric Caverns (MapSulphuricCaverns) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Mire (MapMire) | Area=Mire (MapMire) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Woodland (MapWoodland) | Area=Woodland (MapWoodland) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Sump (MapSump) | Area=Sump (MapSump) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceCarverBog.tdt
+Willow (MapWillow) | Area=Willow (MapWillow) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVillage.tdt
+Headland (MapHeadland) | Area=Headland (MapHeadland) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Lofty Summit (MapLoftySummit) | Area=Lofty Summit (MapLoftySummit) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceShrikeIsland.tdt
+Necropolis (MapNecropolis) | Area=Necropolis (MapNecropolis) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceGraveyard.tdt
+Crypt (MapCrypt) | Area=Crypt (MapCrypt) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Steaming Springs (MapSteamingSprings) | Area=Steaming Springs (MapSteamingSprings) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Seepage (MapSeepage) | Area=Seepage (MapSeepage) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Riverside (MapRiverside) | Area=Riverside (MapRiverside) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Steppe (MapSteppe) | Area=Steppe (MapSteppe) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Slick (MapSlick) | Area=Slick (MapSlick) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Spider Woods (MapSpiderWoods) | Area=Spider Woods (MapSpiderWoods) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Marrow (MapMarrow) | Area=Marrow (MapMarrow) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+Vaal City (MapVaalCity) | Area=Vaal City (MapVaalCity) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUtzaal.tdt
+Bloodwood (MapBloodwood) | Area=Bloodwood (MapBloodwood) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMudBurrow.tdt
+Cenotes (MapCenotes) | Area=Cenotes (MapCenotes) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceTropicalIsland.tdt
+Hidden Grotto (MapHiddenGrotto) | Area=Hidden Grotto (MapHiddenGrotto) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Ravine (MapRavine) | Area=Ravine (MapRavine) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Alpine Ridge (MapAlpineRidge) | Area=Alpine Ridge (MapAlpineRidge) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Augury (MapAugury) | Area=Augury (MapAugury) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Bastille (MapBastille) | Area=Bastille (MapBastille) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUpperPrison.tdt
+Creek (MapCreek) | Area=Creek (MapCreek) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceWood.tdt
+Crimson Shores (MapCrimsonShores) | Area=Crimson Shores (MapCrimsonShores) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Decay (MapDecay) | Area=Decay (MapDecay) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceGrimTangle.tdt
+Derelict Mansion (MapDerelictMansion) | Area=Derelict Mansion (MapDerelictMansion) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Deserted (MapDeserted) | Area=Deserted (MapDeserted) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Grimhaven (MapGrimhaven) | Area=Grimhaven (MapGrimhaven) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVillage.tdt
+Hive (MapHive) | Area=Hive (MapHive) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Inferno (MapInferno) | Area=Inferno (MapInferno) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Mineshaft (MapMineshaft) | Area=Mineshaft (MapMineshaft) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Oasis (MapOasis) | Area=Oasis (MapOasis) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Outlands (MapOutlands) | Area=Outlands (MapOutlands) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Rockpools (MapRockpools) | Area=Rockpools (MapRockpools) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSirenCave.tdt
+Sinking Spire (MapSwampTower) | Area=Sinking Spire (MapSwampTower) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Vaal Village (MapVaalVillage) | Area=Vaal Village (MapVaalVillage) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Rustbowl (MapRustbowl) | Area=Rustbowl (MapRustbowl) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Backwash (MapBackwash) | Area=Backwash (MapBackwash) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceJungleDepths.tdt
+Burial Bog (MapBurialBog) | Area=Burial Bog (MapBurialBog) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSandsweptMarsh.tdt
+Wetlands (MapWetlands) | Area=Wetlands (MapWetlands) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Sun Temple (MapSunTemple) | Area=Sun Temple (MapSunTemple) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Channel (MapChannel) | Area=Channel (MapChannel) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Molten Vault (MapVaalFoundry) | Area=Molten Vault (MapVaalFoundry) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+The Assembly (MapVaalFactory) | Area=The Assembly (MapVaalFactory) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Mesa (MapMesa) | Area=Mesa (MapMesa) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Bluff (MapBluff) | Area=Bluff (MapBluff) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceTwilightIsland.tdt
+Azmerian Ranges (MapAzmerianRanges) | Area=Azmerian Ranges (MapAzmerianRanges) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceTwilightIsland.tdt
+Frozen Falls (MapFrozenFalls) | Area=Frozen Falls (MapFrozenFalls) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Trenches (MapTrenches) | Area=Trenches (MapTrenches) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMudBurrow.tdt
+Sacred Reservoir (MapCavernCity) | Area=Sacred Reservoir (MapCavernCity) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+Confluence (MapSevenWaters) | Area=Confluence (MapSevenWaters) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Overgrown (MapOvergrown) | Area=Overgrown (MapOvergrown) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceJungleDepths.tdt
+Stronghold (MapStronghold) | Area=Stronghold (MapStronghold) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Rupture (MapRupture) | Area=Rupture (MapRupture) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Spring (MapSpring_) | Area=Spring (MapSpring_) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh2.tdt
+Wayward Isle (MapWaywardIsle) | Area=Wayward Isle (MapWaywardIsle) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBadlands.tdt
+Epitaph (MapEpitaph) | Area=Epitaph (MapEpitaph) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Cliffside (MapCliffside) | Area=Cliffside (MapCliffside) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Sinkhole (MapSinkhole) | Area=Sinkhole (MapSinkhole) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Caldera (MapCaldera) | Area=Caldera (MapCaldera) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceIsleOfKin.tdt
+Flotsam (MapFlotsam) | Area=Flotsam (MapFlotsam) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceKedgeBay.tdt
+Bazaar (MapBazaar) | Area=Bazaar (MapBazaar) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceUtzaal.tdt
+Plantation (MapPlantation) | Area=Plantation (MapPlantation) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVillage.tdt
+Deforestation (MapDeforestation) | Area=Deforestation (MapDeforestation) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Arid Plains (MapAridPlains) | Area=Arid Plains (MapAridPlains) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMaraketh.tdt
+Sinter Rift (MapSinterRift) | Area=Sinter Rift (MapSinterRift) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Pit (MapPit) | Area=Pit (MapPit) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Reservoir (MapReservoir) | Area=Reservoir (MapReservoir) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceSunkenRuins.tdt
+Port (MapPort) | Area=Port (MapPort) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Mortuary (MapMortuary) | Area=Mortuary (MapMortuary) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+Greenhouse (MapGreenhouse) | Area=Greenhouse (MapGreenhouse) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Slash (MapSlash) | Area=Slash (MapSlash) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+Sanctuary (MapSanctuary) | Area=Sanctuary (MapSanctuary) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceMarakethKhari.tdt
+Snowfall (MapSnowfall) | Area=Snowfall (MapSnowfall) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+The Iron Citadel (MapUberBoss_IronCitadel) | Area=The Iron Citadel (MapUberBoss_IronCitadel) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceBase.tdt
+The Stone Citadel (MapUberBoss_StoneCitadel) | Area=The Stone Citadel (MapUberBoss_StoneCitadel) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceVaalInterior.tdt
+The Jade Isles (MapUberBoss_JadeCitadel) | Area=The Jade Isles (MapUberBoss_JadeCitadel) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceHallsOfTheDead.tdt
+The Copper Citadel (MapUberBoss_CopperCitadel) | Area=The Copper Citadel (MapUberBoss_CopperCitadel) | ?1=Metadata/Terrain/Leagues/Incursion/Tiles/Features/Waygates/WaygateDeviceDreadnought.tdt

@@ -1,0 +1,3 @@
+UltimatumTrialLength 0 | MinAreaLevel=1 | Length=4
+UltimatumTrialLength 1 | MinAreaLevel=60 | Length=7
+UltimatumTrialLength 2 | MinAreaLevel=75 | Length=10

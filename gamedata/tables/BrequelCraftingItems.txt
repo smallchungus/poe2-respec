@@ -1,0 +1,7 @@
+Biostatic Ring | BaseItemType=Biostatic Ring
+Vitalic Ring | BaseItemType=Vitalic Ring
+Mnemonic Ring | BaseItemType=Mnemonic Ring
+Kinetic Ring | BaseItemType=Kinetic Ring
+Oneiric Ring | BaseItemType=Oneiric Ring
+Grasping Ring | BaseItemType=Grasping Ring
+Grasping Mail | BaseItemType=Grasping Mail | ?1=yes

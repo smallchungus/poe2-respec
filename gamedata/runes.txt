@@ -1,0 +1,1564 @@
+RUNE Lesser Desert Rune level 0
+  in Martial Weapon: "Adds 4 to 6 Fire Damage"
+  in Martial Weapon: "30% increased Ignite Magnitude" (bonded)
+  in Wand or Staff: "Gain 12% of Damage as Extra Fire Damage"
+  in Wand or Staff: "30% increased Ignite Magnitude" (bonded)
+  in Armour: "+10% to Fire Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Desert Rune level 15
+  in Martial Weapon: "Adds 7 to 11 Fire Damage"
+  in Martial Weapon: "30% increased Ignite Magnitude" (bonded)
+  in Wand or Staff: "Gain 14% of Damage as Extra Fire Damage"
+  in Wand or Staff: "30% increased Ignite Magnitude" (bonded)
+  in Armour: "+14% to Fire Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Desert Rune level 30
+  in Martial Weapon: "Adds 13 to 16 Fire Damage"
+  in Martial Weapon: "30% increased Ignite Magnitude" (bonded)
+  in Wand or Staff: "Gain 16% of Damage as Extra Fire Damage"
+  in Wand or Staff: "30% increased Ignite Magnitude" (bonded)
+  in Armour: "+18% to Fire Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Desert Rune level 50
+  in Martial Weapon: "Adds 17 to 20 Fire Damage"
+  in Martial Weapon: "30% increased Ignite Magnitude" (bonded)
+  in Wand or Staff: "Gain 18% of Damage as Extra Fire Damage"
+  in Wand or Staff: "30% increased Ignite Magnitude" (bonded)
+  in Armour: "+22% to Fire Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Glacial Rune level 0
+  in Martial Weapon: "Adds 3 to 5 Cold Damage"
+  in Martial Weapon: "30% increased Freeze Buildup" (bonded)
+  in Wand or Staff: "Gain 12% of Damage as Extra Cold Damage"
+  in Wand or Staff: "30% increased Freeze Buildup" (bonded)
+  in Armour: "+10% to Cold Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Glacial Rune level 15
+  in Martial Weapon: "Adds 6 to 10 Cold Damage"
+  in Martial Weapon: "30% increased Freeze Buildup" (bonded)
+  in Wand or Staff: "Gain 14% of Damage as Extra Cold Damage"
+  in Wand or Staff: "30% increased Freeze Buildup" (bonded)
+  in Armour: "+14% to Cold Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Glacial Rune level 30
+  in Martial Weapon: "Adds 9 to 15 Cold Damage"
+  in Martial Weapon: "30% increased Freeze Buildup" (bonded)
+  in Wand or Staff: "Gain 16% of Damage as Extra Cold Damage"
+  in Wand or Staff: "30% increased Freeze Buildup" (bonded)
+  in Armour: "+18% to Cold Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Glacial Rune level 50
+  in Martial Weapon: "Adds 16 to 20 Cold Damage"
+  in Martial Weapon: "30% increased Freeze Buildup" (bonded)
+  in Wand or Staff: "Gain 18% of Damage as Extra Cold Damage"
+  in Wand or Staff: "30% increased Freeze Buildup" (bonded)
+  in Armour: "+22% to Cold Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Storm Rune level 0
+  in Martial Weapon: "Adds 1 to 10 Lightning Damage"
+  in Martial Weapon: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Wand or Staff: "Gain 12% of Damage as Extra Lightning Damage"
+  in Wand or Staff: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Armour: "+10% to Lightning Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Storm Rune level 15
+  in Martial Weapon: "Adds 1 to 20 Lightning Damage"
+  in Martial Weapon: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Wand or Staff: "Gain 14% of Damage as Extra Lightning Damage"
+  in Wand or Staff: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Armour: "+14% to Lightning Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Storm Rune level 30
+  in Martial Weapon: "Adds 1 to 30 Lightning Damage"
+  in Martial Weapon: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Wand or Staff: "Gain 16% of Damage as Extra Lightning Damage"
+  in Wand or Staff: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Armour: "+18% to Lightning Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Storm Rune level 50
+  in Martial Weapon: "Adds 1 to 40 Lightning Damage"
+  in Martial Weapon: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Wand or Staff: "Gain 18% of Damage as Extra Lightning Damage"
+  in Wand or Staff: "30% increased Magnitude of Shock you inflict" (bonded)
+  in Armour: "+22% to Lightning Resistance"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Iron Rune level 0
+  in Martial Weapon: "14% increased Physical Damage"
+  in Martial Weapon: "20% increased effect of Fully Broken Armour" (bonded)
+  in Wand or Staff: "25% increased Spell Damage"
+  in Wand or Staff: "15% increased Immobilisation Buildup" (bonded)
+  in Armour: "14% increased Armour, Evasion and Energy Shield"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Iron Rune level 15
+  in Martial Weapon: "16% increased Physical Damage"
+  in Martial Weapon: "20% increased effect of Fully Broken Armour" (bonded)
+  in Wand or Staff: "40% increased Spell Damage"
+  in Wand or Staff: "15% increased Immobilisation Buildup" (bonded)
+  in Armour: "16% increased Armour, Evasion and Energy Shield"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Iron Rune level 30
+  in Martial Weapon: "18% increased Physical Damage"
+  in Martial Weapon: "20% increased effect of Fully Broken Armour" (bonded)
+  in Wand or Staff: "50% increased Spell Damage"
+  in Wand or Staff: "15% increased Immobilisation Buildup" (bonded)
+  in Armour: "18% increased Armour, Evasion and Energy Shield"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Iron Rune level 50
+  in Martial Weapon: "20% increased Physical Damage"
+  in Martial Weapon: "20% increased effect of Fully Broken Armour" (bonded)
+  in Wand or Staff: "60% increased Spell Damage"
+  in Wand or Staff: "15% increased Immobilisation Buildup" (bonded)
+  in Armour: "20% increased Armour, Evasion and Energy Shield"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Body Rune level 0
+  in Martial Weapon: "Leeches 5% of Physical Damage as Life"
+  in Martial Weapon: "5% increased maximum Life" (bonded)
+  in Wand or Staff: "+30 to maximum Energy Shield"
+  in Wand or Staff: "5% increased maximum Life" (bonded)
+  in Armour: "+30 to maximum Life"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Body Rune level 15
+  in Martial Weapon: "Leeches 6% of Physical Damage as Life"
+  in Martial Weapon: "5% increased maximum Life" (bonded)
+  in Wand or Staff: "+45 to maximum Energy Shield"
+  in Wand or Staff: "5% increased maximum Life" (bonded)
+  in Armour: "+60 to maximum Life"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Body Rune level 30
+  in Martial Weapon: "Leeches 7% of Physical Damage as Life"
+  in Martial Weapon: "5% increased maximum Life" (bonded)
+  in Wand or Staff: "+60 to maximum Energy Shield"
+  in Wand or Staff: "5% increased maximum Life" (bonded)
+  in Armour: "+75 to maximum Life"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Body Rune level 50
+  in Martial Weapon: "Leeches 8% of Physical Damage as Life"
+  in Martial Weapon: "5% increased maximum Life" (bonded)
+  in Wand or Staff: "+75 to maximum Energy Shield"
+  in Wand or Staff: "5% increased maximum Life" (bonded)
+  in Armour: "+90 to maximum Life"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Mind Rune level 0
+  in Martial Weapon: "Leeches 5% of Physical Damage as Mana"
+  in Martial Weapon: "5% increased maximum Mana" (bonded)
+  in Wand or Staff: "+45 to maximum Mana"
+  in Wand or Staff: "5% increased maximum Mana" (bonded)
+  in Armour: "+20 to maximum Mana"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Mind Rune level 15
+  in Martial Weapon: "Leeches 6% of Physical Damage as Mana"
+  in Martial Weapon: "5% increased maximum Mana" (bonded)
+  in Wand or Staff: "+60 to maximum Mana"
+  in Wand or Staff: "5% increased maximum Mana" (bonded)
+  in Armour: "+30 to maximum Mana"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Mind Rune level 30
+  in Martial Weapon: "Leeches 7% of Physical Damage as Mana"
+  in Martial Weapon: "5% increased maximum Mana" (bonded)
+  in Wand or Staff: "+75 to maximum Mana"
+  in Wand or Staff: "5% increased maximum Mana" (bonded)
+  in Armour: "+40 to maximum Mana"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Mind Rune level 50
+  in Martial Weapon: "Leeches 8% of Physical Damage as Mana"
+  in Martial Weapon: "5% increased maximum Mana" (bonded)
+  in Wand or Staff: "+90 to maximum Mana"
+  in Wand or Staff: "5% increased maximum Mana" (bonded)
+  in Armour: "+50 to maximum Mana"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Rebirth Rune level 0
+  in Martial Weapon: "Gain 15 Life per enemy killed"
+  in Martial Weapon: "Regenerate 0.4% of maximum Life per second" (bonded)
+  in Wand or Staff: "6% increased Energy Shield Recharge Rate"
+  in Wand or Staff: "8% of Damage taken Recouped as Life" (bonded)
+  in Armour: "Regenerate 0.35% of maximum Life per second"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Rebirth Rune level 15
+  in Martial Weapon: "Gain 25 Life per enemy killed"
+  in Martial Weapon: "Regenerate 0.4% of maximum Life per second" (bonded)
+  in Wand or Staff: "8% increased Energy Shield Recharge Rate"
+  in Wand or Staff: "8% of Damage taken Recouped as Life" (bonded)
+  in Armour: "Regenerate 0.4% of maximum Life per second"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Rebirth Rune level 30
+  in Martial Weapon: "Gain 35 Life per enemy killed"
+  in Martial Weapon: "Regenerate 0.4% of maximum Life per second" (bonded)
+  in Wand or Staff: "10% increased Energy Shield Recharge Rate"
+  in Wand or Staff: "8% of Damage taken Recouped as Life" (bonded)
+  in Armour: "Regenerate 0.45% of maximum Life per second"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Rebirth Rune level 50
+  in Martial Weapon: "Gain 45 Life per enemy killed"
+  in Martial Weapon: "Regenerate 0.4% of maximum Life per second" (bonded)
+  in Wand or Staff: "12% increased Energy Shield Recharge Rate"
+  in Wand or Staff: "8% of Damage taken Recouped as Life" (bonded)
+  in Armour: "Regenerate 0.5% of maximum Life per second"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Inspiration Rune level 0
+  in Martial Weapon: "Gain 10 Mana per enemy killed"
+  in Martial Weapon: "12% of Skill Mana Costs Converted to Life Costs" (bonded)
+  in Wand or Staff: "20% increased Mana Regeneration Rate"
+  in Wand or Staff: "16% increased Mana Cost Efficiency" (bonded)
+  in Armour: "12% increased Mana Regeneration Rate"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Inspiration Rune level 15
+  in Martial Weapon: "Gain 20 Mana per enemy killed"
+  in Martial Weapon: "12% of Skill Mana Costs Converted to Life Costs" (bonded)
+  in Wand or Staff: "25% increased Mana Regeneration Rate"
+  in Wand or Staff: "16% increased Mana Cost Efficiency" (bonded)
+  in Armour: "15% increased Mana Regeneration Rate"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Inspiration Rune level 30
+  in Martial Weapon: "Gain 30 Mana per enemy killed"
+  in Martial Weapon: "12% of Skill Mana Costs Converted to Life Costs" (bonded)
+  in Wand or Staff: "30% increased Mana Regeneration Rate"
+  in Wand or Staff: "16% increased Mana Cost Efficiency" (bonded)
+  in Armour: "18% increased Mana Regeneration Rate"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Inspiration Rune level 50
+  in Martial Weapon: "Gain 40 Mana per enemy killed"
+  in Martial Weapon: "12% of Skill Mana Costs Converted to Life Costs" (bonded)
+  in Wand or Staff: "35% increased Mana Regeneration Rate"
+  in Wand or Staff: "16% increased Mana Cost Efficiency" (bonded)
+  in Armour: "21% increased Mana Regeneration Rate"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Stone Rune level 0
+  in Martial Weapon: "Causes 20% increased Stun Buildup"
+  in Martial Weapon: "40% increased Damage against Immobilised Enemies" (bonded)
+  in Wand or Staff: "Add 10% of maximum Energy Shield to your Stun Threshold"
+  in Wand or Staff: "30% increased Immobilisation Buildup" (bonded)
+  in Armour: "+50 to Stun and Ailment Threshold"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Stone Rune level 15
+  in Martial Weapon: "Causes 30% increased Stun Buildup"
+  in Martial Weapon: "40% increased Damage against Immobilised Enemies" (bonded)
+  in Wand or Staff: "Add 12% of maximum Energy Shield to your Stun Threshold"
+  in Wand or Staff: "30% increased Immobilisation Buildup" (bonded)
+  in Armour: "+80 to Stun and Ailment Threshold"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Stone Rune level 30
+  in Martial Weapon: "Causes 40% increased Stun Buildup"
+  in Martial Weapon: "40% increased Damage against Immobilised Enemies" (bonded)
+  in Wand or Staff: "Add 14% of maximum Energy Shield to your Stun Threshold"
+  in Wand or Staff: "30% increased Immobilisation Buildup" (bonded)
+  in Armour: "+110 to Stun and Ailment Threshold"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Stone Rune level 50
+  in Martial Weapon: "Causes 50% increased Stun Buildup"
+  in Martial Weapon: "40% increased Damage against Immobilised Enemies" (bonded)
+  in Wand or Staff: "Add 16% of maximum Energy Shield to your Stun Threshold"
+  in Wand or Staff: "30% increased Immobilisation Buildup" (bonded)
+  in Armour: "+140 to Stun and Ailment Threshold"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Vision Rune level 0
+  in Martial Weapon: "+60 to Accuracy Rating"
+  in Martial Weapon: "Attacks have +1% to Critical Hit Chance" (bonded)
+  in Wand or Staff: "16% increased Critical Hit Chance for Spells"
+  in Wand or Staff: "25% increased Critical Damage Bonus" (bonded)
+  in Armour: "8% increased Life and Mana Recovery from Flasks"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Vision Rune level 15
+  in Martial Weapon: "+90 to Accuracy Rating"
+  in Martial Weapon: "Attacks have +1% to Critical Hit Chance" (bonded)
+  in Wand or Staff: "20% increased Critical Hit Chance for Spells"
+  in Wand or Staff: "25% increased Critical Damage Bonus" (bonded)
+  in Armour: "12% increased Life and Mana Recovery from Flasks"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Vision Rune level 30
+  in Martial Weapon: "+120 to Accuracy Rating"
+  in Martial Weapon: "Attacks have +1% to Critical Hit Chance" (bonded)
+  in Wand or Staff: "24% increased Critical Hit Chance for Spells"
+  in Wand or Staff: "25% increased Critical Damage Bonus" (bonded)
+  in Armour: "16% increased Life and Mana Recovery from Flasks"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Vision Rune level 50
+  in Martial Weapon: "+150 to Accuracy Rating"
+  in Martial Weapon: "Attacks have +1% to Critical Hit Chance" (bonded)
+  in Wand or Staff: "28% increased Critical Hit Chance for Spells"
+  in Wand or Staff: "25% increased Critical Damage Bonus" (bonded)
+  in Armour: "20% increased Life and Mana Recovery from Flasks"
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Soul Core of Vizoma level 0
+  in Martial Weapon: "+150 to Accuracy Rating"
+  in Wand or Staff: "20% increased Critical Hit Chance for Spells"
+
+RUNE Soul Core of Tacati level 0
+  in Martial Weapon: "25% increased Magnitude of Poison you inflict"
+  in Armour: "+13% to Chaos Resistance"
+
+RUNE Soul Core of Opiloti level 0
+  in Martial Weapon: "40% increased Magnitude of Bleeding you inflict"
+  in Helmet: "25% increased Pin Duration"
+
+RUNE Soul Core of Jiquani level 0
+  in Martial Weapon: "Recover 5% of maximum Life on Kill"
+  in Body Armour: "5% increased maximum Life"
+
+RUNE Soul Core of Zalatl level 0
+  in Martial Weapon: "Recover 4% of maximum Mana on Kill"
+  in Helmet: "5% increased maximum Mana"
+
+RUNE Soul Core of Citaqualotl level 0
+  in Martial Weapon: "40% increased Elemental Damage with Attacks"
+  in Armour: "+6% to all Elemental Resistances"
+
+RUNE Soul Core of Puhuarte level 0
+  in Martial Weapon: "40% increased Ignite Magnitude"
+  in Gloves: "+2% to Maximum Fire Resistance"
+
+RUNE Soul Core of Tzamoto level 0
+  in Martial Weapon: "60% increased Freeze Buildup"
+  in Helmet: "+2% to Maximum Cold Resistance"
+
+RUNE Soul Core of Xopec level 0
+  in Martial Weapon: "25% increased Magnitude of Shock you inflict"
+  in Boots: "+2% to Maximum Lightning Resistance"
+
+RUNE Soul Core of Azcapa level 0
+  in Martial Weapon: "+15 to Spirit"
+  in Gloves: "10% increased Quantity of Gold Dropped by Slain Enemies"
+
+RUNE Soul Core of Topotante level 0
+  in Martial Weapon: "Attacks with this Weapon Penetrate 25% Elemental Resistances"
+  in Boots: "25% reduced Effect of Non-Damaging Ailments on you"
+
+RUNE Soul Core of Quipolatl level 0
+  in Martial Weapon: "5% increased Attack Speed"
+  in Boots: "15% reduced Slowing Potency of Debuffs on You"
+
+RUNE Soul Core of Ticaba level 0
+  in Martial Weapon: "+5% to Critical Damage Bonus"
+  in Body Armour: "Hits against you have 50% reduced Critical Damage Bonus"
+  in Shield: "Hits against you have 50% reduced Critical Damage Bonus"
+
+RUNE Soul Core of Atmohua level 0
+  in Martial Weapon: "Convert 40% of Requirements to Strength"
+  in Armour: "Convert 40% of Requirements to Strength"
+
+RUNE Soul Core of Cholotl level 0
+  in Martial Weapon: "Convert 40% of Requirements to Dexterity"
+  in Armour: "Convert 40% of Requirements to Dexterity"
+
+RUNE Soul Core of Zantipi level 0
+  in Martial Weapon: "Convert 40% of Requirements to Intelligence"
+  in Armour: "Convert 40% of Requirements to Intelligence"
+
+RUNE Greater Rune of Leadership level 0
+  in Martial Weapon: "Minions Gain 10% of their Physical Damage as Extra Lightning Damage"
+  in Martial Weapon: "Minions deal 20% increased Damage" (bonded)
+  in Armour: "Minions take 10% of Physical Damage as Lightning Damage"
+  in Armour: "Minions have +10% to all Elemental Resistances" (bonded)
+
+RUNE Greater Rune of Tithing level 0
+  in Martial Weapon: "Meta Skills gain 10% increased Energy"
+  in Martial Weapon: "Invocated Spells have 25% chance to consume half as much Energy" (bonded)
+  in Armour: "1 to 100 Lightning Thorns damage"
+  in Armour: "15% increased Thorns damage" (bonded)
+
+RUNE Greater Rune of Alacrity level 0
+  in Martial Weapon: "8% increased Skill Speed"
+  in Martial Weapon: "15% increased Reservation Efficiency of Herald Skills" (bonded)
+  in Armour: "Debuffs on you expire 8% faster"
+  in Armour: "15% increased Elemental Ailment Threshold" (bonded)
+
+RUNE Greater Rune of Nobility level 0
+  in Martial Weapon: "Attacks with this Weapon have 10% chance to inflict Exposure"
+  in Martial Weapon: "20% increased Exposure Effect" (bonded)
+  in Armour: "10% reduced effect of Shock on you"
+  in Armour: "10% reduced Shock duration on you" (bonded)
+
+RUNE Lesser Robust Rune level 0
+  in All: "+6 to Strength"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 6 to 10 Fire damage to Attacks" (bonded)
+  in Wand or Staff: "+100 to Armour" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Robust Rune level 15
+  in All: "+9 to Strength"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 6 to 10 Fire damage to Attacks" (bonded)
+  in Wand or Staff: "+100 to Armour" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Robust Rune level 30
+  in All: "+12 to Strength"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 6 to 10 Fire damage to Attacks" (bonded)
+  in Wand or Staff: "+100 to Armour" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Robust Rune level 50
+  in All: "+15 to Strength"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 6 to 10 Fire damage to Attacks" (bonded)
+  in Wand or Staff: "+100 to Armour" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Adept Rune level 0
+  in All: "+6 to Dexterity"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 1 to 16 Lightning damage to Attacks" (bonded)
+  in Wand or Staff: "+80 to Evasion Rating" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Adept Rune level 15
+  in All: "+9 to Dexterity"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 1 to 16 Lightning damage to Attacks" (bonded)
+  in Wand or Staff: "+80 to Evasion Rating" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Adept Rune level 30
+  in All: "+12 to Dexterity"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 1 to 16 Lightning damage to Attacks" (bonded)
+  in Wand or Staff: "+80 to Evasion Rating" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Adept Rune level 50
+  in All: "+15 to Dexterity"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 1 to 16 Lightning damage to Attacks" (bonded)
+  in Wand or Staff: "+80 to Evasion Rating" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Resolve Rune level 0
+  in All: "+6 to Intelligence"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 5 to 8 Cold damage to Attacks" (bonded)
+  in Wand or Staff: "+50 to maximum Energy Shield" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Resolve Rune level 15
+  in All: "+9 to Intelligence"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 5 to 8 Cold damage to Attacks" (bonded)
+  in Wand or Staff: "+50 to maximum Energy Shield" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Greater Resolve Rune level 30
+  in All: "+12 to Intelligence"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 5 to 8 Cold damage to Attacks" (bonded)
+  in Wand or Staff: "+50 to maximum Energy Shield" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Perfect Resolve Rune level 50
+  in All: "+15 to Intelligence"
+  in Martial Weapon: "Adds 6 to 10 Physical Damage to Attacks / Adds 5 to 8 Cold damage to Attacks" (bonded)
+  in Wand or Staff: "+50 to maximum Energy Shield" (bonded)
+  in Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Lesser Tempered Rune level 0
+  in Martial Weapon: "Adds 3 to 4 Physical Damage"
+  in Armour: "6 to 9 Physical Thorns damage"
+
+RUNE Tempered Rune level 15
+  in Martial Weapon: "Adds 6 to 9 Physical Damage"
+  in Armour: "14 to 21 Physical Thorns damage"
+
+RUNE Greater Tempered Rune level 30
+  in Martial Weapon: "Adds 9 to 12 Physical Damage"
+  in Armour: "31 to 52 Physical Thorns damage"
+
+RUNE Snake Idol level 0
+  in Gloves: "8% increased Curse Magnitudes"
+  in Gloves: "Remnants you create have 15% increased effect" (bonded)
+  in Sceptre: "Allies in your Presence have 10% increased Attack Speed"
+  in Sceptre: "10% increased Skill Speed while Shapeshifted" (bonded)
+
+RUNE Primate Idol level 0
+  in Helmet: "Minions have 15% increased maximum Life"
+  in Helmet: "Remnants can be collected from 30% further away" (bonded)
+  in Sceptre: "Allies in your Presence deal 40% increased Damage"
+  in Sceptre: "40% increased Damage while Shapeshifted" (bonded)
+
+RUNE Owl Idol level 0
+  in Focus: "12% increased Cooldown Recovery Rate"
+  in Focus: "20% increased effect of Archon Buffs on you" (bonded)
+  in Sceptre: "Allies in your Presence have 10% increased Cast Speed"
+  in Sceptre: "10% increased Skill Speed while Shapeshifted" (bonded)
+
+RUNE Cat Idol level 0
+  in Gloves: "25% increased Accuracy Rating"
+  in Gloves: "30% increased Charm Charges gained" (bonded)
+  in Sceptre: "Allies in your Presence have 14% increased Critical Hit Chance"
+  in Sceptre: "25% increased Critical Hit Chance while Shapeshifted" (bonded)
+
+RUNE Wolf Idol level 0
+  in Gloves: "15% increased Magnitude of Bleeding you inflict"
+  in Gloves: "25% reduced Magnitude of Bleeding on You" (bonded)
+  in Sceptre: "Allies in your Presence have 20% increased Critical Damage Bonus"
+  in Sceptre: "25% increased Critical Hit Chance while Shapeshifted" (bonded)
+
+RUNE Stag Idol level 0
+  in Helmet: "Projectiles have 15% chance to Fork"
+  in Helmet: "Projectiles have 25% chance for an additional Projectile when Forking" (bonded)
+  in Sceptre: "Allies in your Presence deal 1 to 40 added Attack Lightning Damage"
+  in Sceptre: "40% increased Attack Damage while Shapeshifted" (bonded)
+
+RUNE Boar Idol level 0
+  in Gloves: "Gain 1 Rage on Melee Hit"
+  in Gloves: "25% increased Warcry Cooldown Recovery Rate" (bonded)
+  in Sceptre: "Allies in your Presence Regenerate 0.5% of your Maximum Life per second"
+  in Sceptre: "25% increased Life Regeneration rate while Shapeshifted" (bonded)
+
+RUNE Bear Idol level 0
+  in Helmet: "10% increased Area of Effect"
+  in Helmet: "12% increased Reservation Efficiency of Companion Skills" (bonded)
+  in Sceptre: "Allies in your Presence deal 12 to 18 added Attack Physical Damage"
+  in Sceptre: "40% increased Attack Damage while Shapeshifted" (bonded)
+
+RUNE Ox Idol level 0
+  in Shield: "15% increased Block chance"
+  in Shield: "15% chance for Damage of Enemies Hitting you to be Unlucky" (bonded)
+  in Sceptre: "Allies in your Presence have +12% to all Elemental Resistances"
+  in Sceptre: "+20% of Armour also applies to Elemental Damage while Shapeshifted" (bonded)
+
+RUNE Rabbit Idol level 0
+  in Body Armour: "12% increased Rarity of Items found"
+  in Body Armour: "10% increased Quantity of Gold Dropped by Slain Enemies" (bonded)
+  in Sceptre: "15% increased Spirit"
+  in Sceptre: "Minions have 30% increased Cooldown Recovery Rate for Command Skills" (bonded)
+
+RUNE Fox Idol level 0
+  in Body Armour: "Other Idols socketed in this item gain the benefits of their Bonded modifiers"
+  in Body Armour: "+5% to Quality of all Skills" (bonded)
+  in Sceptre: "50% increased Presence Area of Effect"
+  in Sceptre: "Minions have 30% increased Area of Effect" (bonded)
+
+RUNE Hedgewitch Assandra's Rune of Wisdom level 50
+  in Wand or Staff: "+1 to Level of all Spell Skills"
+  in Wand or Staff: "Archon recovery period expires 30% faster" (bonded)
+
+RUNE Saqawal's Rune of the Sky level 50
+  in Martial Weapon: "Gain 5% of Damage as Extra Damage of all Elements"
+  in Martial Weapon: "8% chance to gain an additional random Charge when you gain a Charge" (bonded)
+  in Wand or Staff: "Gain 7% of Damage as Extra Damage of all Elements"
+  in Wand or Staff: "12% chance when collecting an Elemental Infusion to gain an / additional Elemental Infusion of the same type" (bonded)
+
+RUNE Fenumus' Rune of Agony level 50
+  in Martial Weapon: "Gain 13% of Damage as Extra Chaos Damage"
+  in Martial Weapon: "Gain 8% of Damage as Extra Physical Damage" (bonded)
+  in Wand or Staff: "Gain 13% of Damage as Extra Chaos Damage"
+  in Wand or Staff: "Gain 8% of Damage as Extra Physical Damage" (bonded)
+
+RUNE Farrul's Rune of Grace level 50
+  in Boots: "8% increased Deflection Rating while moving"
+  in Boots: "Prevent +3% of Damage from Deflected Hits" (bonded)
+
+RUNE Farrul's Rune of the Chase level 50
+  in Boots: "5% increased Movement Speed"
+  in Boots: "10% increased Cooldown Recovery Rate" (bonded)
+
+RUNE Craiceann's Rune of Warding level 50
+  in Body Armour: "50% reduced effect of Curses on you"
+  in Body Armour: "8% increased Curse Magnitudes" (bonded)
+
+RUNE Saqawal's Rune of Memory level 50
+  in Helmet: "2% increased Experience gain"
+  in Helmet: "+10% to all Elemental Resistances" (bonded)
+
+RUNE Saqawal's Rune of Erosion level 50
+  in Helmet: "25% increased Exposure Effect"
+  in Helmet: "15% increased Magnitude of Non-Damaging Ailments you inflict" (bonded)
+
+RUNE Farrul's Rune of the Hunt level 50
+  in Martial Weapon: "50% increased Attack Damage against Rare or Unique Enemies"
+  in Martial Weapon: "+1 to Level of all Attack Skills" (bonded)
+
+RUNE Craiceann's Rune of Recovery level 50
+  in Body Armour: "30% increased Energy Shield Recharge Rate"
+  in Body Armour: "Add 50% of maximum Energy Shield to your Stun Threshold / Add 50% of maximum Energy Shield to your Ailment Threshold" (bonded)
+
+RUNE Courtesan Mannan's Rune of Cruelty level 50
+  in Gloves: "20% increased Magnitude of Damaging Ailments you inflict"
+  in Gloves: "15% increased Duration of Damaging Ailments on Enemies" (bonded)
+
+RUNE Thane Grannell's Rune of Mastery level 50
+  in Gloves: "30% increased Magnitude of Non-Damaging Ailments you inflict"
+  in Gloves: "15% increased Duration of Elemental Ailments on Enemies" (bonded)
+
+RUNE Fenumus' Rune of Spinning level 50
+  in Gloves: "8% increased Cast Speed"
+  in Gloves: "20% increased Mana Cost Efficiency while on Low Mana" (bonded)
+
+RUNE Countess Seske's Rune of Archery level 50
+  in Bow: "Bow Attacks fire an additional Arrow"
+  in Bow: "20% increased Projectile Speed" (bonded)
+
+RUNE Thane Girt's Rune of Wildness level 50
+  in Wand or Staff: "25% chance for Spell Skills to fire 2 additional Projectiles"
+  in Wand or Staff: "Every Rage also grants 1% increased Spell Damage" (bonded)
+
+RUNE Fenumus' Rune of Draining level 50
+  in Gloves: "20% increased Withered Magnitude"
+  in Gloves: "+7% to Chaos Resistance" (bonded)
+
+RUNE Thane Myrk's Rune of Summer level 50
+  in Martial Weapon: "Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies"
+  in Martial Weapon: "+2% to Maximum Fire Resistance" (bonded)
+
+RUNE Lady Hestra's Rune of Winter level 50
+  in Martial Weapon: "Adds 19 to 28 Cold Damage against Chilled Enemies"
+  in Martial Weapon: "+2% to Maximum Cold Resistance" (bonded)
+
+RUNE Thane Leld's Rune of Spring level 50
+  in Martial Weapon: "Adds 1 to 60 Lightning Damage against Shocked Enemies"
+  in Martial Weapon: "+2% to Maximum Lightning Resistance" (bonded)
+
+RUNE The Greatwolf's Rune of Claws level 50
+  in Gloves: "Adds 5 to 12 Physical Damage to Attacks"
+  in Gloves: "Fissure Skills have +2 to Limit" (bonded)
+
+RUNE The Greatwolf's Rune of Willpower level 50
+  in Body Armour: "15% of Damage is taken from Mana before Life"
+  in Body Armour: "8% of Maximum Life Converted to Energy Shield" (bonded)
+
+RUNE Idol of Sirrius level 50
+  in Gloves: "8% increased Attack Speed"
+  in Gloves: "20% reduced Slowing Potency of Debuffs on You" (bonded)
+  in Sceptre: "Allies in your Presence have 8% increased Movement Speed"
+  in Sceptre: "4% increased Movement Speed" (bonded)
+
+RUNE Idol of Thruldana level 50
+  in Martial Weapon: "Targets can be affected by +1 of your Poisons at the same time / Poisons you inflict deal Damage 10% slower"
+  in Martial Weapon: "Gain 13% of Physical Damage as extra Chaos Damage" (bonded)
+  in Sceptre: "Allies in your Presence deal 13 to 27 added Attack Chaos Damage"
+  in Sceptre: "15% increased Withered Magnitude" (bonded)
+
+RUNE Idol of Grold level 50
+  in Boots: "50% increased total Power counted by Warcries"
+  in Boots: "30% increased Glory generation" (bonded)
+  in Sceptre: "15% increased Damage per each different Companion in your Presence"
+  in Sceptre: "15% increased Reservation Efficiency of Companion Skills" (bonded)
+
+RUNE Idol of Eeshta level 50
+  in Helmet: "15% increased Cost Efficiency"
+  in Helmet: "Meta Skills have 15% increased Reservation Efficiency" (bonded)
+  in Sceptre: "15% increased Mana Recovery rate while your Companion is in your Presence"
+  in Sceptre: "8% increased Life Recovery Rate while your Companion is in your Presence" (bonded)
+
+RUNE Idol of Egrin level 50
+  in Helmet: "Enemies you Curse take 6% increased Damage"
+  in Helmet: "20% increased Area of Effect of Curses" (bonded)
+  in Sceptre: "20% increased Curse Duration"
+  in Sceptre: "Curse zones erupt after 20% reduced delay" (bonded)
+
+RUNE Idol of Maxarius level 50
+  in Body Armour: "+1 Charm Slot"
+  in Body Armour: "Storm Skills have +1 to Limit" (bonded)
+  in Sceptre: "Flasks gain 0.3 charges per Second"
+  in Sceptre: "20% increased Life and Mana Recovery from Flasks" (bonded)
+
+RUNE Idol of Ralakesh level 50
+  in Helmet: "8% increased Reservation Efficiency of Minion Skills"
+  in Helmet: "Minions Revive 8% faster" (bonded)
+  in Sceptre: "40% increased Armour, Evasion and Energy Shield while your Companion is in your Presence"
+  in Sceptre: "Companions have 25% increased maximum Life" (bonded)
+
+RUNE Idol of Greust level 50
+  in Buckler or Targe: "Gain Deflection Rating equal to 20% of Evasion Rating"
+  in Buckler or Targe: "12% increased Damage for each type of Elemental Ailment on Enemy" (bonded)
+  in Non-parrying Shields: "+25% of Armour also applies to Elemental Damage"
+  in Non-parrying Shields: "12% increased Damage for each type of Elemental Ailment on Enemy" (bonded)
+  in Sceptre: "Companions deal 10% more Damage for each different type of dead Companion you have"
+  in Sceptre: "Recover 3% of maximum Life when one of your Minions is Revived" (bonded)
+
+RUNE Idol of Yeena level 50
+  in Boots: "30% increased Skill Effect Duration for Plant Skills"
+  in Boots: "Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time" (bonded)
+  in Sceptre: "Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time"
+  in Sceptre: "30% increased Skill Effect Duration for Plant Skills" (bonded)
+
+RUNE Idol of Eramir level 50
+  in Body Armour: "Skills have 10% chance to not remove Charges but still count as consuming them"
+  in Body Armour: "15% chance for Charms you use to not consume Charges" (bonded)
+  in Sceptre: "Allies in your Presence share Charges with you"
+  in Sceptre: "25% increased Endurance, Frenzy and Power Charge Duration" (bonded)
+
+RUNE Idol of Oak level 50
+  in Boots: "15% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+  in Boots: "+1 to Maximum Endurance Charges" (bonded)
+  in Sceptre: "If you would gain an Endurance Charge, Allies in your Presence gain that Charge instead"
+  in Sceptre: "40% increased Armour if you've consumed an Endurance Charge Recently" (bonded)
+
+RUNE Idol of Alira level 50
+  in Helmet: "15% chance when you gain a Power Charge to gain an additional Power Charge"
+  in Helmet: "+1 to Maximum Power Charges" (bonded)
+  in Sceptre: "If you would gain a Power Charge, Allies in your Presence gain that Charge instead"
+  in Sceptre: "40% increased maximum Energy Shield if you've consumed a Power Charge Recently" (bonded)
+
+RUNE Idol of Kraityn level 50
+  in Gloves: "15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+  in Gloves: "+1 to Maximum Frenzy Charges" (bonded)
+  in Sceptre: "If you would gain a Frenzy Charge, Allies in your Presence gain that Charge instead"
+  in Sceptre: "40% increased Evasion Rating if you've consumed a Frenzy Charge Recently" (bonded)
+
+RUNE Idol of Silk level 50
+  in Shield: "15% increased Block chance while your Companion is in your Presence"
+  in Shield: "+3% to maximum Block chance" (bonded)
+  in Buckler: ""
+  in Buckler: "30% increased Parry Range" (bonded)
+  in Sceptre: "Companions in your Presence gain 1 Rage on hit"
+  in Sceptre: "Companions have 30% increased Area of Effect" (bonded)
+
+RUNE Idol of the Sycophant level 50
+  in Martial Weapon Wand or Staff: "Gain 20% of Damage as Extra Damage of a random Element / -20% to all Elemental Resistances"
+  in Martial Weapon Wand or Staff: "Gain 20% of Damage as Extra Chaos Damage / -20% to Chaos Resistance" (bonded)
+  in Sceptre: "Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element / Companions in your Presence have -20% to all Elemental Resistances"
+  in Sceptre: "Allies in your Presence Gain 20% of Damage as Extra Chaos Damage / Companions in your Presence have -20% to Chaos Resistance" (bonded)
+
+RUNE Idol of the Martyr level 50
+  in Martial Weapon Wand or Staff: "Meta Skills gain 40% increased Energy / 25% reduced Spirit"
+  in Martial Weapon Wand or Staff: "Invocated skills have 25% increased Maximum Energy / Meta Skills have 25% reduced Reservation Efficiency" (bonded)
+  in Sceptre: "Aura Skills have 25% increased Magnitudes / 40% reduced Presence Area of Effect"
+  in Sceptre: "Allies in your Presence Regenerate 3% of your Maximum Life per second / 25% reduced Life Regeneration rate" (bonded)
+
+RUNE Idol of the Pharisee level 50
+  in Martial Weapon Wand or Staff: "Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana / 30% reduced maximum Mana"
+  in Martial Weapon Wand or Staff: "12% increased Skill Speed while on Low Mana / 30% reduced Mana Cost Efficiency" (bonded)
+  in Sceptre: "Minions deal 60% increased Damage with Command Skills / 30% reduced Mana Cost Efficiency of Command Skills"
+  in Sceptre: "Temporary Minion Skills have +2 to Limit of Minions summoned / 25% reduced Reservation Efficiency of Minion Skills" (bonded)
+
+RUNE Panther Idol level 50
+  in Body Armour: "+10% of Armour also applies to Chaos Damage"
+  in Body Armour: "+8% to Chaos Resistance" (bonded)
+  in Sceptre: "Minions have +20% to Chaos Resistance"
+  in Sceptre: "Minions have 20% additional Physical Damage Reduction" (bonded)
+
+RUNE Hawk Idol level 50
+  in Body Armour: "10% increased Deflection Rating"
+  in Body Armour: "+12% to Cold Resistance" (bonded)
+  in Sceptre: "Companions have 12% increased Attack Speed"
+  in Sceptre: "8% increased Attack Speed while your Companion is in your Presence" (bonded)
+
+RUNE Stoat Idol level 50
+  in Body Armour: "5% of Damage taken bypasses Energy Shield"
+  in Body Armour: "+12% to Lightning Resistance" (bonded)
+  in Sceptre: "Companions have 25% increased maximum Life"
+  in Sceptre: "25% increased Damage while your Companion is in your Presence" (bonded)
+
+RUNE Bat Idol level 50
+  in Boots: "Drop Blood Ground while moving, dealing 25% of your / maximum Life per second as Physical Damage"
+  in Boots: "Regenerate 2% of maximum Life per second while Sprinting" (bonded)
+  in Sceptre: "Minions Leech 8% of Physical Attack Damage as Life"
+  in Sceptre: "Minions Leeching Life from their Hits also causes / you to Leech 25% of that much Life" (bonded)
+
+RUNE Hayoxi's Soul Core of Heatproofing level 50
+  in Helmet: "+40% of Armour also applies to Cold Damage"
+
+RUNE Zalatl's Soul Core of Insulation level 50
+  in Boots: "+40% of Armour also applies to Lightning Damage"
+
+RUNE Topotante's Soul Core of Dampening level 50
+  in Gloves: "+40% of Armour also applies to Fire Damage"
+
+RUNE Atmohua's Soul Core of Retreat level 50
+  in Body Armour: "40% increased Energy Shield from Equipped Focus"
+  in Focus: "30% increased Energy Shield from Equipped Body Armour"
+
+RUNE Quipolatl's Soul Core of Flow level 50
+  in Helmet: "8% increased Skill Effect Duration / 8% increased Cooldown Recovery Rate"
+
+RUNE Tzamoto's Soul Core of Ferocity level 50
+  in Helmet: "+4 to Maximum Rage"
+
+RUNE Uromoti's Soul Core of Attenuation level 50
+  in Boots: "20% increased Curse Duration / 20% increased Poison Duration"
+
+RUNE Opiloti's Soul Core of Assault level 50
+  in Martial Weapon: "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+  in Wand or Staff: "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+
+RUNE Guatelitzi's Soul Core of Endurance level 50
+  in Martial Weapon: "50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+  in Wand or Staff: "50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+
+RUNE Xopec's Soul Core of Power level 50
+  in Martial Weapon: "50% chance when you gain a Power Charge to gain an additional Power Charge"
+  in Wand or Staff: "50% chance when you gain a Power Charge to gain an additional Power Charge"
+
+RUNE Estazunti's Soul Core of Convalescence level 50
+  in Boots: "15% increased speed of Recoup Effects"
+  in Helmet: "10% of Damage taken Recouped as Life"
+
+RUNE Tacati's Soul Core of Affliction level 50
+  in Helmet: "Enemies you Curse have -5% to Chaos Resistance"
+
+RUNE Cholotl's Soul Core of War level 50
+  in Bow: "Projectiles have 20% chance to Chain an additional time from terrain"
+
+RUNE Citaqualotl's Soul Core of Foulness level 50
+  in Martial Weapon: "Adds 19 to 29 Chaos damage"
+
+RUNE Xipocado's Soul Core of Dominion level 50
+  in Wand or Staff: "Minions deal 40% increased Damage with Command Skills"
+  in Sceptre: "Minions deal 40% increased Damage with Command Skills"
+
+RUNE Jiquani's Soul Core of Automation level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Totem Skill Gems"
+
+RUNE Jiquani's Soul Core of Malediction level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Curse Skills"
+
+RUNE Jiquani's Soul Core of Targeting level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Mark Skills"
+
+RUNE Jiquani's Soul Core of Rallying level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Warcry Skill Gems"
+
+RUNE Jiquani's Soul Core of Radiance level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Herald Skill Gems"
+
+RUNE Jiquani's Soul Core of Severing level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Strike Skill Gems"
+
+RUNE Jiquani's Soul Core of Rippling level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Nova Skill Gems"
+
+RUNE Jiquani's Soul Core of Quaking level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Slam Skill Gems"
+
+RUNE Jiquani's Soul Core of Munitions level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Grenade Skill Gems"
+
+RUNE Jiquani's Soul Core of Snares level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Hazard Skill Gems"
+
+RUNE Jiquani's Soul Core of Abundance level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Plant Skill Gems"
+
+RUNE Jiquani's Soul Core of Squalls level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Wind Skill Gems"
+
+RUNE Jiquani's Soul Core of Thundering level 50
+  in Martial Or Caster Weapon: "+1 to Level of all Storm Skill Gems"
+
+RUNE Atziri's Soul Core of Devotion level 50
+  in Helmet: "Corrupting will always result in change / 1% increased Spirit for each Corrupted Item Equipped"
+
+RUNE Atziri's Soul Core of Vitality level 50
+  in Body Armour: "Corrupting will always result in change / 1% increased Maximum Life for each Corrupted Item Equipped"
+
+RUNE Atziri's Soul Core of Alacrity level 50
+  in Gloves: "Corrupting will always result in change / 1% increased Skill Speed for each Corrupted Item Equipped"
+
+RUNE Atziri's Soul Core of Inoculation level 50
+  in Boots: "Corrupting will always result in change / +2% to Chaos Resistance for each Corrupted Item Equipped"
+
+RUNE Amanamu's Gaze level 60
+  in Helmet: "Remove a Damaging Ailment when you use a Command Skill"
+  in Body Armour: "+2 to Armour per 1 Spirit"
+  in Boots: "1% increased Movement Speed per 15 Spirit, up to a maximum of 40% / Other Modifiers to Movement Speed except for Sprinting do not apply"
+
+RUNE Tecrod's Gaze level 60
+  in Body Armour: "Regenerate 1.5% of maximum Life per second"
+  in Gloves: "25% increased Life Cost Efficiency"
+  in Boots: "10% increased Movement Speed when on Low Life"
+
+RUNE Kurgal's Gaze level 60
+  in Helmet: "Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate"
+  in Gloves: "40% increased effect of Arcane Surge on you"
+  in Boots: "15% increased Mana Cost Efficiency if you haven't Dodge Rolled Recently"
+
+RUNE Ulaman's Gaze level 60
+  in Helmet: "+1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet"
+  in Gloves: "Critical Hit chance is Lucky against Parried enemies"
+  in Body Armour: "Prevent +3% of Damage from Deflected Hits"
+
+RUNE Guatelitzi's Thesis level 60
+  in Helmet: "Gain Armour equal to 35% of Life Lost from Hits in the past 8 seconds"
+  in Body Armour: "10% of Physical Damage prevented Recouped as Life"
+  in Boots: "Lose 5% of maximum Life per second while Sprinting / 25% increased Movement Speed while Sprinting"
+
+RUNE Citaqualotl's Thesis level 60
+  in Body Armour: "You Recoup 50% of Damage taken by your Offerings as Life"
+  in Gloves: "One of your Persistent Minions revives when an Offering expires"
+  in Boots: "Sacrifice 10% of maximum Life to gain that much Guard when you Dodge Roll"
+
+RUNE Jiquani's Thesis level 60
+  in Helmet: "+1 to maximum Mana per 3 Item Armour on Equipped Helmet"
+  in Gloves: "Energy Shield Recharge starts after spending a total of / 2000 Mana, no more than once every 2 seconds"
+  in Boots: "Increases and Reductions to Movement Speed also / apply to Energy Shield Recharge Rate"
+
+RUNE Quipolatl's Thesis level 60
+  in Helmet: "A random Skill that requires Glory generates 50% of its maximum Glory when your Marks Activate"
+  in Gloves: "Your Energy Shield Recharge starts when your Minions are Revived by the timer"
+  in Body Armour: "+75% of Armour also applies to Chaos Damage while on full Energy Shield"
+
+RUNE Emergent Vigour level 60
+  in Helmet: "+1 to maximum Life per 8 Armour on Equipped Helmet"
+  in Helmet: "+20 to Spirit" (bonded)
+  in Body Armour: "Gain Maximum Energy Shield equal to 50% of total / Strength Requirements of Equipped Armour Items"
+  in Body Armour: "+20 to Strength" (bonded)
+  in Boots: "Hits against you have no Critical Damage Bonus while on Consecrated Ground"
+  in Boots: "20% increased Effect of Consecrated Ground you create" (bonded)
+
+RUNE Emergent Possibility level 60
+  in Body Armour: "15% of Chaos Damage from Hits taken as Damage of a random Element"
+  in Body Armour: "+13% to Chaos Resistance" (bonded)
+  in Gloves: "Gain 1% of Damage as Extra Damage of a random Element per / Rune Socketed in Equipped Items"
+  in Gloves: "20% increased Elemental Damage" (bonded)
+  in Boots: "50% increased Runic Ward Regeneration Rate while Sprinting"
+  in Boots: "15% increased Runic Ward Cost Efficiency" (bonded)
+
+RUNE Emergent Protection level 60
+  in Helmet: "Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds"
+  in Helmet: "40% increased Endurance Charge Duration" (bonded)
+  in Gloves: "Banners also grant 2% of Life Regenerated per second to affected targets"
+  in Gloves: "Regenerate 0.5% of maximum Life per second" (bonded)
+  in Boots: "When you stop Sprinting, gain Guard equal to 4% of maximum Life per second spent Sprinting, up to a maximum of 20%, for 4 seconds"
+  in Boots: "20% increased Guard gained" (bonded)
+
+RUNE Emergent Instinct level 60
+  in Helmet: "Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits"
+  in Helmet: "30% increased Immobilisation Buildup" (bonded)
+  in Gloves: "Regenerate 5% of maximum Life per Second if you have used a Command Skill Recently"
+  in Gloves: "20% increased Life Regeneration rate" (bonded)
+  in Body Armour: "Thorns Damage is Lucky against targets with Fully Broken Armour"
+  in Body Armour: "30% increased Thorns damage" (bonded)
+
+RUNE Carved Cunning level 60
+  in Helmet: "Enemies which are on Full Life cannot Evade your Hits"
+  in Helmet: "30% increased Accuracy Rating" (bonded)
+  in Body Armour: "Prevent +5% of Damage from Deflected Hits if you've / Deflected no Hits Recently"
+  in Body Armour: "8% increased Deflection Rating" (bonded)
+  in Boots: "Gain Onslaught for 4 seconds when your Marks Activate"
+  in Boots: "Buffs on you expire 10% slower" (bonded)
+
+RUNE Carved Majesty level 60
+  in Body Armour: "+3 to Spirit per Idol socketed in your Equipment"
+  in Body Armour: "5% increased Spirit" (bonded)
+  in Gloves: "Companions gain Onslaught for 4 seconds on Hitting your Marked targets"
+  in Gloves: "Companions deal 30% increased Damage" (bonded)
+  in Boots: "1% increased Movement Speed while Sprinting per Persistent Minion"
+  in Boots: "Minions have 12% increased maximum Life" (bonded)
+
+RUNE Carved Mischief level 60
+  in Helmet: "Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit"
+  in Helmet: "Buffs on you expire 10% slower" (bonded)
+  in Gloves: "+5% to maximum Block chance if you've Blocked a Hit with a Blocking Skill Recently"
+  in Gloves: "20% increased Block chance" (bonded)
+  in Body Armour: "200% increased Stun Threshold if you've been Stunned Recently"
+  in Body Armour: "25% increased Stun Threshold" (bonded)
+
+RUNE Carved Tenacity level 60
+  in Helmet: "Enemies have no Critical Damage Bonus for 4 seconds after you Blind them"
+  in Helmet: "20% increased Blind Effect" (bonded)
+  in Gloves: "Enemies you Critically Hit get 100% reduced Life Regeneration Rate for 4 seconds"
+  in Gloves: "15% increased Critical Hit Chance" (bonded)
+  in Boots: "Your speed is unaffected by Slows while Sprinting"
+  in Boots: "8% increased Movement Speed while Sprinting" (bonded)
+
+RUNE Raven-Touched Shard level 60
+  in Helmet: "Raven-Touched"
+
+RUNE Masterwork Rune level 0
+  in All: "Upgrades a socketed Rune"
+
+RUNE Lesser Ward Rune level 0
+  in Armour: "+15 to maximum Runic Ward"
+  in Armour: "15% increased Global Armour, Evasion and Energy Shield" (bonded)
+
+RUNE Ward Rune level 15
+  in Armour: "+20 to maximum Runic Ward"
+  in Armour: "15% increased Global Armour, Evasion and Energy Shield" (bonded)
+
+RUNE Greater Ward Rune level 30
+  in Armour: "+25 to maximum Runic Ward"
+  in Armour: "15% increased Global Armour, Evasion and Energy Shield" (bonded)
+
+RUNE Perfect Ward Rune level 50
+  in Armour: "+30 to maximum Runic Ward"
+  in Armour: "15% increased Global Armour, Evasion and Energy Shield" (bonded)
+
+RUNE Lesser Charging Rune level 0
+  in Armour: "8% increased Runic Ward Regeneration Rate"
+  in Armour: "Regenerate 10 Runic Ward per second" (bonded)
+
+RUNE Charging Rune level 15
+  in Armour: "12% increased Runic Ward Regeneration Rate"
+  in Armour: "Regenerate 15 Runic Ward per second" (bonded)
+
+RUNE Greater Charging Rune level 30
+  in Armour: "16% increased Runic Ward Regeneration Rate"
+  in Armour: "Regenerate 20 Runic Ward per second" (bonded)
+
+RUNE Perfect Charging Rune level 50
+  in Armour: "20% increased Runic Ward Regeneration Rate"
+  in Armour: "Regenerate 25 Runic Ward per second" (bonded)
+
+RUNE Warding Rune of Reinforcement level 15
+  in Armour: "20% increased Runic Ward"
+  in Armour: "Gain 2% of maximum Life as Extra maximum Runic Ward" (bonded)
+
+RUNE Warding Rune of Protection level 15
+  in Armour: "Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds"
+  in Armour: "8% increased Guard gained" (bonded)
+
+RUNE Warding Rune of Disintegration level 15
+  in Martial Weapon: "Attacks Break Armour equal to 15% of maximum Runic Ward"
+  in Martial Weapon: "Break 10% increased Armour" (bonded)
+
+RUNE Warding Rune of Desperation level 15
+  in Wand or Staff: "Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward"
+  in Wand or Staff: "12% increased Elemental Damage" (bonded)
+
+RUNE Warding Rune of Symbiosis level 30
+  in Boots: "1% increased Energy Shield Recharge Rate per 30 maximum Runic Ward"
+  in Boots: "Regenerate 1% of maximum Energy Shield per second" (bonded)
+
+RUNE Warding Rune of Courage level 15
+  in Helmet: "25% increased Armour and Evasion Rating while on Low Runic Ward"
+  in Helmet: "20% increased Armour and Evasion Rating when on Low Life" (bonded)
+
+RUNE Warding Rune of Stability level 30
+  in Shield: "+4 to Stun Threshold per 10 maximum Runic Ward"
+  in Shield: "15% increased Stun buildup while Shapeshifted" (bonded)
+
+RUNE Warding Rune of Glancing level 30
+  in Body Armour: "+3 to Deflection Rating per 10 maximum Runic Ward"
+  in Body Armour: "Prevent +1% of Damage from Deflected Hits" (bonded)
+
+RUNE Warding Rune of Heart level 30
+  in Body Armour: "Gain 5% of maximum Life as Extra maximum Runic Ward"
+  in Body Armour: "1% more Runic Ward Regeneration rate per 2% of maximum Runic Ward lost from Hits Recently, up to 100% more" (bonded)
+
+RUNE Warding Rune of Nourishment level 15
+  in Armour: "15% Life Recovery from Flasks also applies to Runic Ward"
+  in Armour: "15% increased Life Recovery from Flasks" (bonded)
+
+RUNE Warding Rune of Annihilation level 30
+  in Martial Weapon: "Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage"
+  in Martial Weapon: "10% reduced Runic Ward Cost Efficiency" (bonded)
+
+RUNE Warding Rune of Armature level 45
+  in Martial Weapon: "Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage"
+  in Martial Weapon: "5% increased Attack Speed while missing Runic Ward" (bonded)
+
+RUNE Warding Rune of Obsession level 45
+  in Wand: "All damage taken bypasses Runic Ward / Runic Ward Regeneration Rate is doubled"
+  in Wand: "12% increased maximum Runic Ward" (bonded)
+
+RUNE Warding Rune of Equinox level 45
+  in Caster Weapon: "Mana Recovery from Regeneration is also applied to Runic Ward / 60% less Mana Regeneration Rate"
+  in Caster Weapon: "20% increased Runic Ward Regeneration Rate if you've dealt a Critical Hit Recently" (bonded)
+
+RUNE Warding Rune of Salvaging level 30
+  in Sceptre: "Recover 3% of maximum Runic Ward when one of your Reviving Minions is Killed"
+  in Sceptre: "Recover 3% of maximum Life when one of your Minions is Revived" (bonded)
+
+RUNE Warding Rune of Bodyguards level 45
+  in Sceptre: "Minions in your Presence have Onslaught while you are on Low Runic Ward"
+  in Sceptre: "Damage of Enemies Hitting you is Unlucky if / your Runic Ward has been damaged Recently" (bonded)
+
+RUNE Warding Rune of Hollowing level 45
+  in Caster Weapon: "15% less maximum Life / Gain 15% of maximum Life as Extra maximum Runic Ward"
+  in Caster Weapon: "+1% to all Maximum Elemental Resistances while on full Runic Ward" (bonded)
+
+RUNE Passion of Aldur level 0
+  in Martial Or Caster Weapon: "Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers"
+  in Martial Or Caster Weapon: "25% increased Fire Damage" (bonded)
+
+RUNE Breath of Aldur level 0
+  in Martial Or Caster Weapon: "When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers"
+  in Martial Or Caster Weapon: "25% increased Cold Damage" (bonded)
+
+RUNE Ire of Aldur level 0
+  in Martial Or Caster Weapon: "Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers"
+  in Martial Or Caster Weapon: "25% increased Lightning Damage" (bonded)
+
+RUNE Betrayal of Aldur level 0
+  in Martial Or Caster Weapon: "Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers"
+  in Martial Or Caster Weapon: "25% increased Chaos Damage" (bonded)
+
+RUNE Ancient Rune of Splinters level 30
+  in Bow: "Bow Attacks have +50% Surpassing chance to fire an additional Projectile"
+  in Bow: "30% increased Projectile Speed" (bonded)
+
+RUNE Ancient Rune of Dueling level 30
+  in Buckler or Targe: "30% increased Parried Debuff Magnitude"
+  in Buckler or Targe: "15% increased Block chance" (bonded)
+
+RUNE Ancient Rune of the Titan level 30
+  in Two Hand Mace: "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  in Two Hand Mace: "15% increased Area of Effect for Attacks" (bonded)
+
+RUNE Ancient Rune of Shattering level 30
+  in One Hand Mace: "40% increased effect of Fully Broken Armour"
+  in One Hand Mace: "Break 50% increased Armour" (bonded)
+
+RUNE Ancient Rune of Prowess level 30
+  in Spear: "30% chance when you gain a Charge to gain an additional Charge"
+  in Spear: "30% increased Endurance, Frenzy and Power Charge Duration" (bonded)
+
+RUNE Ancient Rune of Control level 30
+  in Quarterstaff: "50% increased Immobilisation Buildup"
+  in Quarterstaff: "30% increased Damage against Immobilised Enemies" (bonded)
+
+RUNE Ancient Rune of Discovery level 30
+  in Staff: "30% chance to create an additional Remnant"
+  in Staff: "+1 to maximum number of Elemental Infusions" (bonded)
+
+RUNE Ancient Rune of Decay level 30
+  in Wand: "25% increased Withered Magnitude"
+  in Wand: "15% increased Decay inflicted" (bonded)
+
+RUNE Ancient Rune of Witchcraft level 30
+  in Focus: "40% increased Area of Effect of Curses"
+  in Focus: "15% faster Curse Activation" (bonded)
+
+RUNE Ancient Rune of the Horde level 30
+  in Sceptre: "Minions have 8% increased Attack and Cast Speed"
+  in Sceptre: "Minions have 10% increased Movement Speed" (bonded)
+
+RUNE Ancient Rune of Animosity level 30
+  in Talisman: "Gain 2 Druidic Prowess when you Heavy Stun a Rare or Unique Enemy"
+  in Talisman: "40% increased Stun Buildup" (bonded)
+
+RUNE Ancient Rune of Detonation level 30
+  in Crossbow: "Grenades have 10% chance to activate a second time"
+  in Crossbow: "40% increased Crossbow Reload speed" (bonded)
+
+RUNE Ancient Rune of Retaliation level 30
+  in Shield: "8% increased Attack Speed if you have Blocked Recently"
+  in Shield: "+3% to maximum Block chance" (bonded)
+
+RUNE Rune of Vitality level 15
+  in Martial Or Caster Weapon: "+80 to maximum Life"
+  in Martial Or Caster Weapon: "15% increased amount of Life Leeched" (bonded)
+  in Shield: "Recover 15 Life when you Block"
+  in Shield: "5% increased maximum Life" (bonded)
+
+RUNE Rune of the Hunt level 15
+  in Boots: "8% increased Movement Speed while Sprinting"
+  in Boots: "50% increased Stun Recovery" (bonded)
+  in Sceptre: "Companions deal 30% increased Damage"
+  in Sceptre: "8% increased Mana Recovery rate while your Companion is in your Presence" (bonded)
+
+RUNE Rune of Liberation level 15
+  in Martial Or Caster Weapon: "+1 Charm Slot"
+  in Martial Or Caster Weapon: "Charms gain 0.25 charges per Second" (bonded)
+  in Boots: "+0.3 metres to Dodge Roll distance"
+  in Boots: "30% increased Armour if you haven't Dodge Rolled Recently" (bonded)
+
+RUNE Rune of Culmination level 15
+  in Gloves: "50% chance to build an additional Combo on Hit"
+  in Gloves: "5% increased Attack Speed" (bonded)
+  in One Hand Mace or Quarterstaff: "Rolls only the minimum or maximum Damage value for Physical Damage"
+  in One Hand Mace or Quarterstaff: "20% increased Bleeding Duration" (bonded)
+
+RUNE Rune of Renown level 15
+  in Gloves: "50% increased Glory generation"
+  in Gloves: "Banner Skills have 20% increased Aura Magnitudes" (bonded)
+  in Caster Weapon: "Archon recovery period expires 30% faster"
+  in Caster Weapon: "30% increased Archon Buff duration" (bonded)
+
+RUNE Rune of Accumulation level 15
+  in Gloves: "Gain 3 Life per Enemy Hit with Attacks / Gain 1 Mana per Enemy Hit with Attacks"
+  in Gloves: "+30 to maximum Life / +30 to maximum Mana" (bonded)
+  in Crossbow Bow or Spear: "On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for 20 seconds, up to a total of 32"
+  in Crossbow Bow or Spear: "30% increased Freeze Buildup" (bonded)
+
+RUNE Rune of Foundations level 15
+  in Body Armour: "+30 to Armour / +30 to Evasion Rating / +10 to maximum Energy Shield"
+  in Body Armour: "+20 to maximum Life / +20 to maximum Mana" (bonded)
+
+RUNE Rune of the Prism level 15
+  in Body Armour: "+20% to all Elemental Resistances / -10% to all Maximum Elemental Resistances"
+  in Body Armour: "20% of Damage is taken from Mana before Life" (bonded)
+
+RUNE Rune of the Blossom level 15
+  in Body Armour: "+50 to Spirit / -1 to Spirit per 2 Levels"
+  in Body Armour: "5% increased Spirit Reservation Efficiency of Skills" (bonded)
+
+RUNE Rune of Consistency level 15
+  in Helmet: "200% increased Critical Hit Chance / You have no Critical Damage Bonus"
+  in Helmet: "Hits against you have 25% reduced Critical Damage Bonus" (bonded)
+  in Caster Weapon: "50% increased Spell Damage while your Companion is in your Presence"
+  in Caster Weapon: "8% increased Mana Recovery rate while your Companion is in your Presence" (bonded)
+
+RUNE Rune of Reach level 15
+  in Helmet: "Remnants you create have 15% increased effect"
+  in Helmet: "Recover 3% of Maximum Mana when you collect a Remnant" (bonded)
+  in Wand or Staff: "Remnants can be collected from 50% further away / Remnants you create have 25% reduced effect"
+  in Wand or Staff: "20% increased Exposure Effect" (bonded)
+
+RUNE Rune of Vital Flame level 15
+  in Maces or Talisman: "Adds 13 to 16 Fire Damage / 15% of Skill Mana Costs Converted to Life Costs"
+  in Maces or Talisman: "30% increased Ignite Magnitude" (bonded)
+
+RUNE Rune of Confrontation level 15
+  in Quarterstaff or Spear: "Gain 4 Rage on Melee Hit / -10 to Maximum Rage"
+  in Quarterstaff or Spear: "10% increased effects of Rage" (bonded)
+
+RUNE Ancient Rune of Extraction level 30
+  in Dagger: "30% Surpassing chance to extract an additional Impale"
+  in Dagger: "Break 30% increased Armour" (bonded)
+
+RUNE Ancient Rune of Blades level 30
+  in Sword: "20% reduced Movement Speed Penalty while Readied"
+  in Sword: "Sword Skills used from Ready Stance have 10% chance to be Echoed" (bonded)
+
+RUNE Ancient Rune of Mechanism level 30
+  in Trap: "Traps have 15% Surpassing Chance to Rearm"
+  in Trap: "20% increased Impale Magnitude" (bonded)
+
+RUNE Serle's Triumph level 0
+  in All: "+1 Suffix Modifier allowed"
+
+RUNE Cadigan's Epiphany level 0
+  in Gloves: "Destroys all Augment Sockets on the item to create a Jewel Socket"
+
+RUNE Astrid's Creativity level 0
+  in All: "Can have 1 additional Crafted Modifier"
+
+RUNE Uhtred's Sidereus level 0
+  in Boots: "Can roll Chronomancy modifiers"
+  in Boots: "10% increased Cooldown Recovery Rate" (bonded)
+
+RUNE Kolr's Hunt level 0
+  in Gloves: "Can roll Marksman modifiers"
+  in Gloves: "20% increased Projectile Damage" (bonded)
+
+RUNE Vorana's Carnage level 0
+  in Helmet: "Can roll Berserking modifiers"
+  in Helmet: "Gain 2 Rage on Melee Hit" (bonded)
+
+RUNE Thrud's Might level 0
+  in Martial Or Caster Weapon: "Can roll Destruction modifiers"
+  in Martial Or Caster Weapon: "+5% to all Elemental Resistances" (bonded)
+
+RUNE Medved's Tending level 0
+  in Body Armour: "Can roll Soul modifiers"
+  in Body Armour: "3% increased maximum Life / 3% increased maximum Mana" (bonded)
+
+RUNE Katla's Gloom level 0
+  in Gloves: "Can roll Decay modifiers"
+  in Gloves: "25% reduced Effect of Non-Damaging Ailments on you" (bonded)
+
+RUNE Aldur's Legacy level 0
+  in All: "When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power"
+
+RUNE Legacy of Bramblejack level 65
+  in Body Armour: "250% of Melee Physical Damage taken reflected to Attacker"
+  in Body Armour: "Regenerate 3% of maximum Life per second while Surrounded" (bonded)
+
+RUNE Legacy of Blackbraid level 65
+  in Body Armour: "+50% of Armour also applies to Elemental Damage"
+  in Body Armour: "+15% to all Elemental Resistances" (bonded)
+
+RUNE Legacy of Edyrn's Tusks level 65
+  in Body Armour: "120 to 160 Physical Thorns damage"
+  in Body Armour: "35% increased Thorns damage" (bonded)
+
+RUNE Legacy of Kingsguard level 65
+  in Body Armour: "Recover 5% of maximum Life for each Endurance Charge consumed"
+  in Body Armour: "+30 to maximum Life" (bonded)
+
+RUNE Legacy of Bristleboar level 65
+  in Body Armour: "Gain 5 Rage when Hit by an Enemy / Every Rage also grants 1 Life Regeneration per second"
+  in Body Armour: "+3 to Maximum Rage" (bonded)
+
+RUNE Legacy of Foxshade level 65
+  in Body Armour: "10% increased Movement Speed when on Full Life / 100% increased Evasion Rating when on Full Life"
+  in Body Armour: "20% increased Evasion Rating" (bonded)
+
+RUNE Legacy of Ashrend level 65
+  in Body Armour: "Cannot be Ignited / -10 Physical Damage taken from Attack Hits"
+  in Body Armour: "+35% to Fire Resistance" (bonded)
+
+RUNE Legacy of Briskwrap level 65
+  in Body Armour: "Gain Deflection Rating equal to 30% of Evasion Rating"
+  in Body Armour: "35% increased Flask Mana Recovery rate" (bonded)
+
+RUNE Legacy of The Unleashed level 65
+  in Body Armour: "20% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half"
+  in Body Armour: "20% increased Armour while Shapeshifted" (bonded)
+
+RUNE Legacy of Horns of Brynden level 65
+  in Helmet: "Every Rage also grants 1% increased Armour / Gain 1 Rage on Melee Hit"
+  in Helmet: "+3 to Maximum Rage" (bonded)
+
+RUNE Legacy of Wings of Caelyn level 65
+  in Helmet: "Every Rage also grants 1% increased Stun Threshold / Gain 1 Rage on Melee Hit"
+  in Helmet: "Every five Rage also grants you 1% increased Movement Speed" (bonded)
+
+RUNE Legacy of Ezomyte Peak level 65
+  in Helmet: "15% increased Area of Effect / Unwavering Stance"
+  in Helmet: "50% reduced Slowing Potency of Debuffs on You" (bonded)
+
+RUNE Legacy of Deidbell level 65
+  in Helmet: "Warcries Explode Corpses dealing 10% of their Life as Physical Damage"
+  in Helmet: "Warcry Skills have 20% increased Area of Effect" (bonded)
+
+RUNE Legacy of Elevore level 65
+  in Helmet: "Use a Random Charm when you Deflect a Hit"
+  in Helmet: "Charms gain 0.5 charges per Second" (bonded)
+
+RUNE Legacy of Starkonja's Head level 65
+  in Helmet: "5% of Damage from Hits is taken from your Damageable Companion's Life before you / 100% increased Global Evasion Rating when on Low Life"
+  in Helmet: "5% of Damage from Hits is taken from your Damageable Companion's Life before you" (bonded)
+
+RUNE Legacy of Crown of Thorns level 65
+  in Helmet: "Pain Attunement"
+  in Helmet: "17 to 26 Physical Thorns damage" (bonded)
+
+RUNE Legacy of Greymake level 65
+  in Helmet: "+50 to all Attributes"
+  in Helmet: "+1 Maximum Life per Level" (bonded)
+
+RUNE Legacy of Erian's Cobble level 65
+  in Helmet: "+30 to Accuracy Rating / +10 to maximum Life / +10 to maximum Mana / 10% increased Rarity of Items found / 10% increased Critical Hit Chance / +5 to all Attributes / +5% to all Elemental Resistances / 3 Life Regeneration per second"
+  in Helmet: "+20 to Armour / +20 to Evasion Rating / +20 to maximum Energy Shield" (bonded)
+
+RUNE Legacy of The Smiling Knight level 65
+  in Helmet: "50% chance to Aggravate Bleeding on targets you Critically Hit with Attacks"
+  in Helmet: "15% increased Critical Hit Chance" (bonded)
+
+RUNE Legacy of The Vile Knight level 65
+  in Helmet: "Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%"
+  in Helmet: "20% increased Presence Area of Effect" (bonded)
+
+RUNE Legacy of Northpaw level 65
+  in Gloves: "Base Critical Hit Chance for Attacks with Weapons is 7%"
+  in Gloves: "15% increased Critical Damage Bonus" (bonded)
+
+RUNE Legacy of Candlemaker level 65
+  in Gloves: "Flammability Magnitude is doubled / 40% increased Fire Damage"
+  in Gloves: "20% increased Ignite Duration on Enemies" (bonded)
+
+RUNE Legacy of Deathblow level 65
+  in Gloves: "Culling Strike"
+  in Gloves: "Gain 30 Life per enemy killed" (bonded)
+
+RUNE Legacy of Legionstride level 65
+  in Boots: "+10% to Block chance"
+  in Boots: "10% reduced Damage taken from Projectile Hits" (bonded)
+
+RUNE Legacy of Trampletoe level 65
+  in Boots: "Deal 10% of Overkill damage to enemies within 2 metres of the enemy killed"
+  in Boots: "15% increased Global Physical Damage" (bonded)
+
+RUNE Legacy of Briarpatch level 65
+  in Boots: "+15% to Thorns Critical Hit Chance"
+  in Boots: "15% increased Thorns Critical Damage Bonus" (bonded)
+
+RUNE Legacy of Bushwhack level 65
+  in Boots: "Physical Damage is Pinning"
+  in Boots: "+20 to Dexterity" (bonded)
+
+RUNE Legacy of Wanderlust level 65
+  in Boots: "66% reduced Slowing Potency of Debuffs on You"
+  in Boots: "5% increased Movement Speed" (bonded)
+
+RUNE Legacy of The Knight-errant level 65
+  in Boots: "Iron Reflexes"
+  in Boots: "25% increased Elemental Ailment Threshold" (bonded)
+
+RUNE Legacy of Obern's Bastion level 65
+  in Boots: "200% increased Stun Recovery"
+  in Boots: "40% reduced Chill Duration on you / 40% reduced Freeze Duration on you" (bonded)
+
+RUNE Legacy of Dionadair level 65
+  in Shield: "Stun Threshold is Doubled while Blocking"
+  in Shield: "15% increased Stun Threshold" (bonded)
+
+RUNE Legacy of Wulfsbane level 65
+  in Shield: "Intimidate Enemies on Block for 8 seconds"
+  in Shield: "+25 to Strength" (bonded)
+
+RUNE Legacy of Chernobog's Pillar level 65
+  in Shield: "Gain 1% of damage as Fire damage per 2% Chance to Block"
+  in Shield: "+30% to Chaos Resistance" (bonded)
+
+RUNE Legacy of Alkem Eira level 65
+  in Shield: "30% of damage Blocked is Recouped as Mana"
+  in Shield: "20% of damage Blocked is Recouped as Mana" (bonded)
+
+RUNE Legacy of Oaksworn level 65
+  in Shield: "50% increased Life Regeneration rate"
+  in Shield: "50 Life Regeneration per second" (bonded)
+
+RUNE Legacy of Dunkelhalt level 65
+  in Buckler: "50% increased Parried Debuff Magnitude"
+  in Buckler: "50% increased Parry Damage" (bonded)
+
+RUNE Legacy of Rondel de Ezo level 65
+  in Buckler: "Curse Enemies with Enfeeble on Block"
+  in Buckler: "100% increased Block chance against Projectiles" (bonded)
+
+RUNE Legacy of Brynhand's Mark level 65
+  in One Hand Mace: "Causes Double Stun Buildup"
+  in One Hand Mace: "Adds 14 to 20 Physical Damage" (bonded)
+
+RUNE Legacy of Trenchtimbre level 65
+  in One Hand Mace: "Increases and Reductions to Minion Attack Speed also affect you"
+  in One Hand Mace: "+1 to Level of all Minion Skills" (bonded)
+
+RUNE Legacy of Mjölner level 65
+  in One Hand Mace: "+200 Intelligence Requirement / +3 to Level of all Lightning Skills"
+  in One Hand Mace: "+1 to Level of all Lightning Skills" (bonded)
+
+RUNE Legacy of Twisted Empyrean level 65
+  in Two Hand Mace: "Attacks with this Weapon have Added Cold Damage equal to 6% to 10% of maximum Mana"
+  in Two Hand Mace: "15% of Damage is taken from Mana before Life" (bonded)
+
+RUNE Legacy of Hoghunt level 65
+  in Two Hand Mace: "+3% to Critical Hit Chance / Maim on Critical Hit"
+  in Two Hand Mace: "25% increased Attack Damage against Maimed Enemies" (bonded)
+
+RUNE Legacy of Hrimnor's Hymn level 65
+  in Two Hand Mace: "40% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  in Two Hand Mace: "15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock" (bonded)
+
+RUNE Legacy of Brain Rattler level 65
+  in Two Hand Mace: "All damage with this Weapon causes Electrocution buildup"
+  in Two Hand Mace: "Damage Penetrates 10% Lightning Resistance" (bonded)
+
+RUNE Legacy of Lifesprig level 65
+  in Wand: "After spending 200 mana your next Plant skill will be Overgrown"
+  in Wand: "Leeches 1% of maximum Life when you Cast a Spell" (bonded)
+
+RUNE Legacy of Duality level 65
+  in Quarterstaff: "Gain 250 Guard for 0.5 seconds per Combo expended when using Skills"
+  in Quarterstaff: "Gain Finality for 0.2 seconds per Combo expended when using Skills" (bonded)
+
+RUNE Legacy of Tyranny's Grip level 65
+  in Spear: "Strikes deal Splash Damage"
+  in Spear: "Knocks Enemies Back on Hit" (bonded)
+
+RUNE Legacy of The Sentry level 65
+  in Quarterstaff: "100% increased Flammability Magnitude / Adds 23 to 34 Fire damage to Attacks"
+  in Quarterstaff: "+2% to Maximum Fire Resistance" (bonded)
+
+RUNE Legacy of Adonia's Ego level 65
+  in Wand: "+1 to Maximum Power Charges"
+  in Wand: "+65 to maximum Mana" (bonded)
+
+RUNE Legacy of Cursecarver level 65
+  in Wand: "+3 to Level of all Curse Skills"
+  in Wand: "35% increased Mana Regeneration Rate" (bonded)
+
+RUNE Legacy of Dusk Vigil level 65
+  in Staff: "Gain 30% of Physical Damage as Extra Fire Damage"
+  in Staff: "Triggered Spells deal 20% increased Spell Damage" (bonded)
+
+RUNE Legacy of The Blood Thorn level 65
+  in Quarterstaff: "Adds 10 to 17 Physical Damage"
+  in Quarterstaff: "+5% to Thorns Critical Hit Chance" (bonded)
+
+RUNE Legacy of Quill Rain level 65
+  in Bow: "50% increased Attack Speed / 20% less Attack Damage"
+  in Bow: "70% increased Arrow Speed" (bonded)
+
+RUNE Legacy of Ironbound level 65
+  in Bow: "Hits with this weapon have 1 to 3 Added Physical Damage per 1% Block Chance"
+  in Bow: "3% increased Block chance per 100 total Item Armour on Equipped Armour Items" (bonded)
+
+RUNE Legacy of Amor Mandragora level 65
+  in Talisman: "Gain 1 Druidic Prowess for every 20 total Rage spent"
+  in Talisman: "Enemies in your Presence are Hindered" (bonded)
+
+RUNE Legacy of Spiteful Floret level 65
+  in Talisman: "Every 5 Rage also grants 5% of Damage taken Recouped as Life"
+  in Talisman: "+10 to Strength" (bonded)
+
+RUNE Legacy of Svalinn level 65
+  in Shield: "Chance to Block Damage is Lucky / You take 20% of damage from Blocked Hits"
+  in Shield: "+50 to maximum Runic Ward" (bonded)
+
+RUNE Legacy of Keeper of the Arc level 65
+  in Helmet: "Runic Influx"
+  in Helmet: "25% increased Mana Regeneration Rate" (bonded)
+
+RUNE Legacy of Olrovasara level 65
+  in One Hand Mace: "On Hitting an enemy, gains maximum added Lightning damage equal to / the enemy's Power for 20 seconds, up to a total of 120"
+  in One Hand Mace: "15% increased Attack Speed" (bonded)
+
+RUNE Legacy of Eyes of the Runefather level 65
+  in Shield: "Off-hand Hits inflict Runefather's Challenge"
+  in Shield: "+45% to Cold Resistance" (bonded)
+
+RUNE Legacy of Serle's Grit level 65
+  in One Hand Mace: "Maximum Quality is 40%"
+  in One Hand Mace: "Skills which Empower an Attack have 20% chance to not count that Attack" (bonded)
+
+RUNE Legacy of Runeseeker's Call level 65
+  in Wand: "65% increased effect of Socketed Runes"
+  in Wand: "+100 to maximum Mana" (bonded)
+
+RUNE Legacy of Facebreaker level 65
+  in Gloves: "+1 to Armour per Strength"
+  in Gloves: "1% increased Damage per 15 Strength" (bonded)
+
+RUNE Legacy of Winter's Bite level 65
+  in Dagger: "Treat Cold Damage as though it was Physical for determining Impale Magnitude"
+  in Dagger: "40% increased Freeze Buildup" (bonded)
+
+RUNE Legacy of Shiversting level 65
+  in Two Hand Sword: "Cannot be Frozen"
+  in Two Hand Sword: "Gain 20% of Damage as Extra Cold Damage" (bonded)
+
+RUNE Legacy of Greentusk level 65
+  in One Hand Sword: "Parried Debuff lasts for an additional +1 second"
+  in One Hand Sword: "20% increased Parry Hit Area of Effect" (bonded)
+
+RUNE Legacy of Bluetongue level 65
+  in One Hand Sword: "75% increased Damage while on Low Mana"
+  in One Hand Sword: "5% increased maximum Mana" (bonded)
+
+RUNE Legacy of Redbeak level 65
+  in One Hand Sword: "75% increased Damage while on Low Life"
+  in One Hand Sword: "5% increased maximum Life" (bonded)
+
+RUNE Legacy of Aegis Aurora level 65
+  in Shield: "+5% Chance to Block"
+  in Shield: "20% increased Energy Shield Recharge Rate" (bonded)
+
+RUNE Legacy of The Fallen Formation level 65
+  in Body Armour: "Allies in your Presence Regenerate Life equal to 2% of your maximum Life per second / Allies in your Presence Regenerate Mana equal to 2% of your maximum Mana per second"
+  in Body Armour: "Banner Skills have 12% increased Aura Magnitudes" (bonded)
+
+RUNE Legacy of Seske's Spoon level 65
+  in Dagger: "Hits Daze enemies that are on full life"
+  in Dagger: "25% increased Critical Hit chance with Ambushing Skills" (bonded)
+
+RUNE Legacy of Ervig's Cane level 65
+  in Staff: "Enemies you Heavy Stun are permanently Crushed"
+  in Staff: "Cannot be Light Stunned while Channeling" (bonded)
+
+RUNE Legacy of Gatecrasher level 65
+  in Crossbow: "Physical Damage from Hits also Contributes to Shock Chance"
+  in Crossbow: "Loads an additional bolt" (bonded)

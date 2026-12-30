@@ -1,0 +1,106 @@
+Invisible (MDTitanBossLaserTarget) | ?0=1000 | ?1=1 | ?2=33 | ?3=99 | MonsterVarietiesKeys=Invisible (MDTitanBossLaserTarget) | ?8=-30 | ?24=1 | ?27=2 | ?28=yes
+Invisible (MDVaalSunApparitionMinisun) | ?0=1001 | ?1=1 | ?2=10 | ?3=150 | MonsterVarietiesKeys=Invisible (MDVaalSunApparitionMinisun) | ?24=1 | ?27=3 | ?28=yes | ?29=yes
+Invisible (MDHighbornSpore) | ?0=1002 | ?1=1 | ?2=15 | ?3=75 | MonsterVarietiesKeys=Invisible (MDHighbornSpore) | ?24=1 | ?27=3 | ?28=yes | ?31=yes | ?32=0.03
+MoveDaemon 3 | ?0=1003 | ?1=1 | ?2=60 | ?3=300 | ?12=1000 | ?24=1 | ?27=12 | ?28=yes
+Invisible (BloodClanWaterWall) | ?0=1004 | ?1=1 | ?2=65 | ?3=130 | MonsterVarietiesKeys=Invisible (BloodClanWaterWall) | ?11=180 | ?24=1 | ?27=4 | ?28=yes | ?31=yes | ?32=0.01
+Invisible (MoveDaemonImperialGraveyardKnightTrackingSword) | ?0=1005 | ?1=1 | ?2=50 | ?3=300 | MonsterVarietiesKeys=Invisible (MoveDaemonImperialGraveyardKnightTrackingSword) | ?24=1 | ?27=3 | ?28=yes | ?29=yes | ?32=0.05
+Invisible (MDVaalBossStatueLaserCrissCrossTarget) | ?0=1006 | ?1=3 | ?2=50 | ?3=75 | MonsterVarietiesKeys=Invisible (MDVaalBossStatueLaserCrissCrossTarget) | ?8=20 | ?9=10 | ?11=30 | ?12=500 | ?24=2 | ?25=yes | ?27=4 | ?28=yes
+Invisible (MDVaalBossStatueLaserCrissCrossTarget) | ?0=1007 | ?1=3 | ?2=50 | ?3=75 | ?4=-20 | MonsterVarietiesKeys=Invisible (MDVaalBossStatueLaserCrissCrossTarget) | ?8=20 | ?9=10 | ?11=-30 | ?12=500 | ?24=2 | ?25=yes | ?27=4 | ?28=yes
+Invisible (MDVaalBossStatueLaserTarget) | ?0=1008 | ?1=6 | ?2=50 | ?3=60 | ?4=-25 | MonsterVarietiesKeys=Invisible (MDVaalBossStatueLaserTarget) | ?8=30 | ?9=10 | ?12=1000 | ?24=2 | ?25=yes | ?27=4 | ?28=yes
+Invisible (MDVaalBossStatueLaserTarget) | ?0=1009 | ?1=6 | ?2=50 | ?3=60 | ?4=-25 | MonsterVarietiesKeys=Invisible (MDVaalBossStatueLaserTarget) | ?8=30 | ?9=10 | ?12=1000 | ?24=2 | ?25=yes | ?27=4 | ?28=yes
+Invisible (MDVaalBossStatueLaserTarget) | ?0=1010 | ?1=6 | ?2=50 | ?3=-60 | ?5=180 | MonsterVarietiesKeys=Invisible (MDVaalBossStatueLaserTarget) | ?7=60 | ?8=60 | ?11=30 | ?12=1000 | ?24=2 | ?25=yes | ?27=4
+MoveDaemon 11 | ?0=1011 | ?1=1 | ?2=150 | ?3=150 | ?24=2 | ?27=3 | ?28=yes
+Invisible (MDSoulGemlingBeam) | ?0=1012 | ?1=1 | ?2=30 | ?3=300 | MonsterVarietiesKeys=Invisible (MDSoulGemlingBeam) | ?24=1 | ?27=3 | ?31=yes | ?32=0.05
+MoveDaemon 13 | ?0=1013 | ?1=1 | ?2=125 | ?3=125 | ?7=-20 | ?11=60 | ?16=yes | ?25=yes | ?27=3 | ?28=yes
+Invisible (MDVaalBossStatueBallLightning) | ?0=1014 | ?1=1 | ?2=50 | ?3=75 | MonsterVarietiesKeys=Invisible (MDVaalBossStatueBallLightning) | ?12=1000 | ?27=3
+Invisible (MDFallenGodFIreBeam) | ?0=1015 | ?1=1 | ?2=10 | ?3=80 | MonsterVarietiesKeys=Invisible (MDFallenGodFIreBeam) | ?18=0.1 | ?24=1 | ?25=yes | ?27=3 | ?28=yes | ?31=yes | ?32=0.075 | ?35=120 | ?36=1250
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1016 | ?1=1 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?25=yes | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1017 | ?1=2 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?25=yes | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1018 | ?1=3 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1019 | ?1=4 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1020 | ?1=5 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1021 | ?1=6 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1022 | ?1=7 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1023 | ?1=8 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1024 | ?1=9 | ?2=50 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1025 | ?1=1 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1026 | ?1=2 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1027 | ?1=3 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1028 | ?1=4 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1029 | ?1=5 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1030 | ?1=6 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1031 | ?1=7 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1032 | ?1=8 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestLaser) | ?0=1033 | ?1=9 | ?2=50 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTitanBossLaserTarget) | ?0=1034 | ?1=1 | ?2=25 | ?3=75 | MonsterVarietiesKeys=Invisible (MDTitanBossLaserTarget) | ?11=-110 | ?24=2 | ?25=yes | ?27=4 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDPerennialKingObsidianStorm_) | ?0=1035 | ?1=1 | ?2=15 | ?3=200 | MonsterVarietiesKeys=Invisible (MDPerennialKingObsidianStorm_) | ?18=0.1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes
+Invisible (MDPerennialKingTornado) | ?0=1036 | ?1=1 | ?2=12 | ?3=300 | MonsterVarietiesKeys=Invisible (MDPerennialKingTornado) | ?18=0.1 | ?24=1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.015
+Invisible (MDBaronWolfBloodBurst) | ?0=1037 | ?1=1 | ?2=80 | ?3=80 | MonsterVarietiesKeys=Invisible (MDBaronWolfBloodBurst) | ?18=0.1 | ?25=yes | ?27=2 | ?28=yes
+Invisible (MDCarrionCroneWave) | ?0=1038 | ?1=1 | ?2=43 | ?3=100 | MonsterVarietiesKeys=Invisible (MDCarrionCroneWave) | ?27=4 | ?28=yes | ?29=yes
+Invisible (MDGolemancerTornado) | ?0=1039 | ?1=1 | ?2=18 | ?3=500 | MonsterVarietiesKeys=Invisible (MDGolemancerTornado) | ?12=120 | ?18=0.1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.01
+Invisible (MDGoldCrushLavaEdge) | ?0=1040 | ?1=1 | ?2=4 | ?3=900 | ?4=15 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaEdge) | ?12=18500 | ?24=2 | ?27=4 | ?28=yes
+Invisible (MDGoldCrushLavaSunder) | ?0=1041 | ?1=1 | ?2=35 | ?3=800 | ?4=-25 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunder) | ?12=933 | ?24=1 | ?27=12 | ?28=yes
+Invisible (MDGoldCrushLavaSunder) | ?0=1042 | ?1=1 | ?2=35 | ?3=800 | ?4=8 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunder) | ?12=933 | ?24=1 | ?27=12 | ?28=yes
+Invisible (MoveDaemonLaser) | ?0=1043 | ?1=1 | ?2=40 | ?3=45 | MonsterVarietiesKeys=Invisible (MoveDaemonLaser) | ?8=20 | ?12=150 | ?25=yes | ?27=4 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDTitanBossLaserTarget) | ?0=1044 | ?1=1 | ?2=25 | ?3=75 | MonsterVarietiesKeys=Invisible (MDTitanBossLaserTarget) | ?11=110 | ?24=2 | ?25=yes | ?27=4 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDVaseMonsterBugs) | ?0=1045 | ?1=1 | ?2=20 | ?3=60 | MonsterVarietiesKeys=Invisible (MDVaseMonsterBugs) | ?27=12 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDGoldCrushLavaSunder) | ?0=1046 | ?1=1 | ?2=35 | ?3=800 | ?4=-8 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunder) | ?12=933 | ?24=1 | ?27=12 | ?28=yes
+Invisible (MDGoldCrushLavaSunder) | ?0=1047 | ?1=1 | ?2=35 | ?3=800 | ?4=25 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunder) | ?12=933 | ?24=1 | ?27=12 | ?28=yes
+Invisible (MDUtlimatumOmnitectWave) | ?0=1048 | ?1=1 | ?2=25 | ?3=100 | MonsterVarietiesKeys=Invisible (MDUtlimatumOmnitectWave) | ?12=150 | ?17=yes | ?27=2 | ?28=yes
+Invisible (MDPerennialKingObsidianStorm_) | ?0=1049 | ?1=1 | ?2=7 | ?3=160 | MonsterVarietiesKeys=Invisible (MDPerennialKingObsidianStorm_) | ?18=0.1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.015
+Volatile Core (BloodWave) | ?0=1050 | ?1=1 | ?2=40 | ?3=300 | MonsterVarietiesKeys=Volatile Core (BloodWave) | ?12=933 | ?24=2 | ?27=12 | ?28=yes
+Invisible (MDGoldCrushLavaSunder) | ?0=1051 | ?1=6 | ?2=35 | ?3=210 | ?5=180 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunder) | ?7=60 | ?8=20 | ?11=30 | ?12=933 | ?14=3 | ?15=3 | ?24=1 | ?27=12 | ?28=yes | ?32=0.015
+Invisible (MDFallenGodFireBeamSanctified) | ?0=1052 | ?1=1 | ?2=10 | ?3=80 | MonsterVarietiesKeys=Invisible (MDFallenGodFireBeamSanctified) | ?18=0.1 | ?24=1 | ?25=yes | ?27=3 | ?28=yes
+Creeping Fire (RatTornadoMoveDaemon) | ?0=1053 | ?1=1 | ?2=4 | ?3=300 | MonsterVarietiesKeys=Creeping Fire (RatTornadoMoveDaemon) | ?12=1500 | ?18=0.1 | ?25=yes | ?27=3 | ?28=yes
+Volatile Core (CaptainSnadStormBossWave) | ?0=1054 | ?1=1 | ?2=75 | ?3=100 | MonsterVarietiesKeys=Volatile Core (CaptainSnadStormBossWave) | ?16=yes | ?27=3 | ?28=yes | ?31=yes | ?32=0.015
+Volatile Core (CaptainRothBossWave) | ?0=1060 | ?1=1 | ?2=40 | ?3=100 | MonsterVarietiesKeys=Volatile Core (CaptainRothBossWave) | ?12=933 | ?24=1 | ?27=3 | ?28=yes | ?31=yes | ?32=0.015
+Invisible (MDIcyOwlBossSnowball) | ?0=1055 | ?1=1 | ?2=30 | ?3=200 | MonsterVarietiesKeys=Invisible (MDIcyOwlBossSnowball) | ?16=yes | ?24=1 | ?25=yes | ?27=3 | ?31=yes | ?32=0.02 | ?33=200
+Invisible (BloodPool) | ?0=1056 | ?1=1 | ?2=10 | ?3=100 | MonsterVarietiesKeys=Invisible (BloodPool) | ?27=3 | ?28=yes | ?31=yes | ?32=0.02 | ?33=1000
+Invisible (MDSharkBossFishnado) | ?0=1057 | ?1=3 | ?2=15 | ?3=300 | MonsterVarietiesKeys=Invisible (MDSharkBossFishnado) | ?7=120 | ?27=2 | ?28=yes
+Volatile Core (RiptideWave) | ?0=1059 | ?1=1 | ?2=50 | ?3=60 | MonsterVarietiesKeys=Volatile Core (RiptideWave) | ?8=30 | ?11=180 | ?12=933 | ?24=1 | ?27=4 | ?28=yes | ?31=yes | ?32=0.015
+Invisible (MDSharkBossFin) | ?0=1061 | ?1=1 | ?2=64 | ?3=300 | MonsterVarietiesKeys=Invisible (MDSharkBossFin) | ?14=5 | ?24=1 | ?25=yes | ?27=12 | ?28=yes | ?31=yes | ?32=0.05 | ?33=1
+Invisible (MDSharkBossFin) | ?0=1062 | ?1=1 | ?2=64 | ?3=500 | MonsterVarietiesKeys=Invisible (MDSharkBossFin) | ?11=180 | ?14=5 | ?24=1 | ?25=yes | ?27=12 | ?28=yes | ?31=yes | ?32=0.05 | ?33=1
+Invisible (MDSandStormTornado) | ?0=1063 | ?1=1 | ?2=12 | ?3=120 | MonsterVarietiesKeys=Invisible (MDSandStormTornado) | ?12=600 | ?27=3 | ?28=yes | ?31=yes | ?32=0.05 | ?33=600
+Invisible (MDGolemancerTornadoWhiteSand) | ?0=1064 | ?1=1 | ?2=18 | ?3=500 | MonsterVarietiesKeys=Invisible (MDGolemancerTornadoWhiteSand) | ?12=120 | ?18=0.1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.01
+Invisible (AzmerianViperTornado) | ?0=1065 | ?1=5 | ?2=30 | ?3=200 | MonsterVarietiesKeys=Invisible (AzmerianViperTornado) | ?7=72 | ?17=yes | ?25=yes | ?27=4 | ?28=yes
+WhirlingBlade | ?0=1066 | ?1=1 | ?2=70 | ?3=150 | MonsterVarietiesKeys=WhirlingBlade | ?24=1 | ?27=3 | ?31=yes | ?32=0.05 | ?35=-20 | ?36=15000
+Invisible (MDRatKingRatSwarm) | ?0=1067 | ?1=1 | ?2=43 | ?3=150 | MonsterVarietiesKeys=Invisible (MDRatKingRatSwarm) | ?27=4 | ?28=yes
+Invisible (MDRitualWendigoBossVacuumBlob) | ?0=1068 | ?1=1 | ?2=45 | ?3=200 | MonsterVarietiesKeys=Invisible (MDRitualWendigoBossVacuumBlob) | ?27=12 | ?28=yes | ?31=yes | ?32=0.015 | ?33=1 | ?35=30 | ?36=3000 | ?37=yes
+Invisible (MDRitualWendigoBossFistSlamMothball) | ?0=1069 | ?1=1 | ?2=20 | ?3=150 | MonsterVarietiesKeys=Invisible (MDRitualWendigoBossFistSlamMothball) | ?16=yes | ?24=1 | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.01 | ?33=1 | ?34=yes
+Invisible (MDRatKingVomit) | ?0=1070 | ?1=1 | ?2=30 | ?3=200 | MonsterVarietiesKeys=Invisible (MDRatKingVomit) | ?27=3 | ?28=yes | ?37=yes
+Invisible (MDGoblinGiantStompSpike) | ?0=1071 | ?1=1 | ?2=50 | ?3=200 | MonsterVarietiesKeys=Invisible (MDGoblinGiantStompSpike) | ?27=12 | ?28=yes | ?31=yes | ?32=0.035 | ?33=1
+Invisible (MDGoldCrushLavaSunder) | ?0=1072 | ?1=6 | ?2=35 | ?3=210 | ?5=180 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunder) | ?7=60 | ?8=35 | ?11=30 | ?12=933 | ?14=3 | ?15=3 | ?24=1 | ?27=12 | ?28=yes | ?32=0.015
+Invisible (MDExpeditionHermitSpiderFireball) | ?0=1073 | ?1=1 | ?2=60 | ?3=90 | MonsterVarietiesKeys=Invisible (MDExpeditionHermitSpiderFireball) | ?24=1 | ?27=3 | ?28=yes | ?31=yes | ?32=0.045 | ?33=100 | ?35=10 | ?36=1000
+MoveDaemon 73 | ?0=1074 | ?1=1 | ?2=50 | ?3=150 | ?24=1 | ?27=3
+MoveDaemon 74 | ?0=1075 | ?1=1 | ?2=50 | ?3=150 | ?24=1 | ?27=2 | ?37=yes
+MoveDaemon 75 | ?0=1076 | ?1=1 | ?2=50 | ?3=150 | ?24=1 | ?27=3
+Invisible (MDTangmazuSpammableSpell) | ?0=1077 | ?1=1 | ?2=90 | ?3=150 | MonsterVarietiesKeys=Invisible (MDTangmazuSpammableSpell) | ?27=3 | ?28=yes
+Invisible (ExpeditionRuneElementalTornado) | ?0=1078 | ?1=1 | ?2=25 | ?3=100 | MonsterVarietiesKeys=Invisible (ExpeditionRuneElementalTornado) | ?12=500 | ?25=yes | ?27=3 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDRitualWendigoBossGrassPathPusher) | ?0=1079 | ?1=1 | ?2=30 | ?3=600 | MonsterVarietiesKeys=Invisible (MDRitualWendigoBossGrassPathPusher) | ?27=12 | ?28=yes | ?31=yes | ?37=yes
+Invisible (MDRitualWendigoCorridorMothball) | ?0=1080 | ?1=1 | ?2=5 | ?3=400 | MonsterVarietiesKeys=Invisible (MDRitualWendigoCorridorMothball) | ?11=90 | ?24=1 | ?27=12 | ?28=yes | ?31=yes | ?32=0.007 | ?33=1 | ?35=8 | ?36=10000
+Invisible (MDRitualWendigoCorridorMothball) | ?0=1081 | ?1=1 | ?2=5 | ?3=400 | MonsterVarietiesKeys=Invisible (MDRitualWendigoCorridorMothball) | ?11=-90 | ?24=1 | ?27=12 | ?28=yes | ?31=yes | ?32=0.007 | ?33=1 | ?35=8 | ?36=10000
+MoveDaemon 81 | ?0=1082 | ?1=1 | ?2=50 | ?3=120 | ?25=yes | ?27=3 | ?28=yes | ?29=yes
+Invisible (MDTangmazuSpiteMinionSpell) | ?0=1083 | ?1=1 | ?2=33 | ?3=180 | MonsterVarietiesKeys=Invisible (MDTangmazuSpiteMinionSpell) | ?27=3 | ?31=yes | ?32=0.05 | ?33=1
+Invisible (BreachFodderCorruptedEliteRangerMoveDaemon) | ?0=1084 | ?1=1 | ?2=40 | ?3=45 | MonsterVarietiesKeys=Invisible (BreachFodderCorruptedEliteRangerMoveDaemon) | ?8=20 | ?12=150 | ?25=yes | ?27=4 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDDeliriumEliteSpiteSpell) | ?0=1085 | ?1=1 | ?2=15 | ?3=75 | MonsterVarietiesKeys=Invisible (MDDeliriumEliteSpiteSpell) | ?25=yes | ?27=3 | ?28=yes
+MoveDaemon 85 | ?0=1086 | ?1=1 | ?2=10 | ?3=150 | ?24=1 | ?27=3 | ?28=yes | ?29=yes
+Invisible (MDCyclopsSpiderTorpedo) | ?0=1087 | ?1=1 | ?2=70 | ?3=280 | MonsterVarietiesKeys=Invisible (MDCyclopsSpiderTorpedo) | ?27=3 | ?28=yes | ?31=yes | ?32=0.035 | ?37=yes
+Volatile Core (TidalRune_) | ?0=1088 | ?1=1 | ?2=40 | ?3=120 | MonsterVarietiesKeys=Volatile Core (TidalRune_) | ?12=933 | ?27=3 | ?28=yes | ?31=yes | ?32=0.027
+Invisible (MDVaseMonsterUndercroftBugs) | ?0=1089 | ?1=1 | ?2=20 | ?3=60 | MonsterVarietiesKeys=Invisible (MDVaseMonsterUndercroftBugs) | ?27=12 | ?28=yes | ?31=yes | ?32=0.05
+Invisible (MDTwilightOrderHighPriestDemonLaser) | ?0=1090 | ?1=9 | ?2=60 | ?3=110 | ?4=10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestDemonLaser) | ?8=5 | ?9=8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+Invisible (MDTwilightOrderHighPriestDemonLaser) | ?0=1091 | ?1=9 | ?2=60 | ?3=110 | ?4=-10 | MonsterVarietiesKeys=Invisible (MDTwilightOrderHighPriestDemonLaser) | ?8=5 | ?9=-8 | ?24=2 | ?27=2 | ?28=yes | ?29=yes
+A (BoneWallDaemon) | ?0=1092 | ?1=1 | ?2=65 | ?3=150 | MonsterVarietiesKeys=N/A (BoneWallDaemon) | ?24=1 | ?27=3 | ?28=yes | ?35=50 | ?36=3000
+Invisible (MDSummonerVesselDoryaniSolarOrb_) | ?0=1093 | ?1=1 | ?2=40 | ?3=150 | MonsterVarietiesKeys=Invisible (MDSummonerVesselDoryaniSolarOrb_) | ?24=1 | ?27=3 | ?28=yes | ?29=yes
+Invisible (MDCountessDreamBossPKTornado) | ?0=1094 | ?1=1 | ?2=12 | ?3=300 | MonsterVarietiesKeys=Invisible (MDCountessDreamBossPKTornado) | ?18=0.1 | ?24=1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.015
+DNT Parasite Blob (ParasiteBlob_) | ?0=1095 | ?1=1 | ?2=20 | ?3=100 | MonsterVarietiesKeys=DNT Parasite Blob (ParasiteBlob_) | ?12=800 | ?27=3 | ?28=yes | ?31=yes | ?32=0.03
+Invisible (MDRootedGuy5Spell) | ?0=1096 | ?1=1 | ?2=45 | ?3=112 | MonsterVarietiesKeys=Invisible (MDRootedGuy5Spell) | ?27=3 | ?28=yes | ?31=yes | ?32=0.033
+Invisible (MDDwarvenPipeBossSpotLightSmoke) | ?0=1097 | ?1=1 | ?2=25 | ?3=75 | MonsterVarietiesKeys=Invisible (MDDwarvenPipeBossSpotLightSmoke) | ?24=2 | ?27=12
+Invisible (MoveDaemonLaser) | ?0=1098 | ?1=1 | ?2=15 | ?3=90 | MonsterVarietiesKeys=Invisible (MoveDaemonLaser) | ?8=-15 | ?25=yes | ?27=12 | ?28=yes
+Invisible (MDTwilightOrderMessengerBirdStorm) | ?0=1099 | ?1=1 | ?2=25 | ?3=100 | MonsterVarietiesKeys=Invisible (MDTwilightOrderMessengerBirdStorm) | ?12=200 | ?27=3 | ?28=yes | ?31=yes | ?32=0.033
+A (BitterGuyBossConquerorsDaemon) | ?0=1100 | ?1=1 | ?2=65 | ?3=150 | MonsterVarietiesKeys=N/A (BitterGuyBossConquerorsDaemon) | ?24=1 | ?27=3 | ?31=yes | ?32=0.033
+Invisible (MDVampireAssassinConquerorsBatSwarm) | ?0=1101 | ?1=1 | ?2=17 | ?3=115 | MonsterVarietiesKeys=Invisible (MDVampireAssassinConquerorsBatSwarm) | ?17=yes | ?27=4 | ?28=yes | ?29=yes
+Invisible (MDUtulaTribeConquerorsBossFissure) | ?0=1102 | ?1=1 | ?2=100 | ?3=112 | MonsterVarietiesKeys=Invisible (MDUtulaTribeConquerorsBossFissure) | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.033
+Invisible (MDConqCountessDreamBossPKTornado) | ?0=1103 | ?1=1 | ?2=12 | ?3=300 | MonsterVarietiesKeys=Invisible (MDConqCountessDreamBossPKTornado) | ?18=0.1 | ?24=1 | ?25=yes | ?27=3 | ?28=yes | ?29=yes | ?31=yes | ?32=0.015
+Invisible (MDMonsterModVampireBatSwarms) | ?0=1104 | ?1=1 | ?2=17 | ?3=115 | MonsterVarietiesKeys=Invisible (MDMonsterModVampireBatSwarms) | ?17=yes | ?27=4 | ?28=yes
+Invisible (MDPlayerMonsterModVampireBatSwarms) | ?0=1105 | ?1=1 | ?2=17 | ?3=115 | MonsterVarietiesKeys=Invisible (MDPlayerMonsterModVampireBatSwarms) | ?17=yes | ?27=4 | ?28=yes
+Invisible (MDGoldCrushLavaSunderUber) | ?0=1106 | ?1=8 | ?2=30 | ?3=800 | MonsterVarietiesKeys=Invisible (MDGoldCrushLavaSunderUber) | ?7=45 | ?12=933 | ?27=12 | ?28=yes

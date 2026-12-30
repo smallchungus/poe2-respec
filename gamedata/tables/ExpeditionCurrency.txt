@@ -1,0 +1,4 @@
+Broken Circle Artifact | BaseItemType=Broken Circle Artifact | Faction=Druids of the Broken Circle (Faction1) | LootSound=ExpeditionCurrencyAutoLoot
+Black Scythe Artifact | BaseItemType=Black Scythe Artifact | Faction=Black Scythe Mercenaries (Faction2) | LootSound=ExpeditionCurrencyAutoLoot
+Order Artifact | BaseItemType=Order Artifact | Faction=Order of the Chalice (Faction3) | LootSound=ExpeditionCurrencyAutoLoot
+Sun Artifact | BaseItemType=Sun Artifact | Faction=Knights of the Sun (Faction4) | LootSound=ExpeditionCurrencyAutoLoot

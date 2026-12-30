@@ -1,0 +1,37 @@
+Nothing | UpgradedByPower=0 | IsPresentDay=yes
+Path | IsPathway=yes | UpgradedByPower=0 | IsPresentDay=yes
+PoweredPath | IsPathway=yes | UpgradedByPower=0 | IsPresentDay=yes
+Garrison | UpgradedBy=Commander + Armoury | ConvertedBy=Synthflesh Lab (SynthfleshLab) + Spymaster (ViperSpymaster) | ConvertedTo=Transcendent Barracks (TranscendentBarracks) + Legion Barracks (ViperLegionBarracks) | UpgradedByPower=0 | IsPresentDay=yes | Name=Garrison
+Commander | UpgradedBy=Garrison + Garrison + Garrison + Transcendent Barracks (TranscendentBarracks) + Transcendent Barracks (TranscendentBarracks) + Transcendent Barracks (TranscendentBarracks) | UpgradedByPower=0 | IsPresentDay=yes | Name=Commander
+Armoury | UpgradedBy=Smithy + Alchemy Lab (AlchemyLab) | UpgradedByPower=0 | IsPresentDay=yes | Name=Armoury
+Smithy | UpgradedBy=Golem Works (GolemWorks) | UpgradedByPower=1 | IsPresentDay=yes | Name=Smithy
+Generator | UpgradedBy=Thaumaturge + Sacrificial Chamber (SacrificialChamber) | UpgradedByPower=0 | IsPresentDay=yes | Name=Generator
+Spymaster (ViperSpymaster) | UpgradedByPower=0 | Name=Spymaster
+Legion Barracks (ViperLegionBarracks) | UpgradedBy=Armoury + Spymaster (ViperSpymaster) | ConvertedBy=Synthflesh Lab (SynthfleshLab) | ConvertedTo=Transcendent Barracks (TranscendentBarracks) | UpgradedByPower=0 | Name=Legion Barracks
+Synthflesh Lab (SynthfleshLab) | UpgradedBy=Flesh Surgeon (FleshSurgeon) | UpgradedByPower=1 | Name=Synthflesh Lab
+Flesh Surgeon (FleshSurgeon) | UpgradedBy=Synthflesh Lab (SynthfleshLab) | UpgradedByPower=0 | Name=Flesh Surgeon
+Transcendent Barracks (TranscendentBarracks) | UpgradedBy=Synthflesh Lab (SynthfleshLab) | UpgradedByPower=1 | Name=Transcendent Barracks
+Alchemy Lab (AlchemyLab) | UpgradedBy=Thaumaturge + Thaumaturge | UpgradedByPower=0 | Name=Alchemy Lab
+Thaumaturge | UpgradedBy=Sacrificial Chamber (SacrificialChamber) | UpgradedByPower=0 | IsPresentDay=yes | Name=Thaumaturge
+Golem Works (GolemWorks) | UpgradedByPower=2 | IsPresentDay=yes | Name=Golem Works
+Corruption Chamber (Corruption) | UpgradedBy=Thaumaturge + Sacrificial Chamber (SacrificialChamber) | UpgradedByPower=0 | IsPresentDay=yes | Name=Corruption Chamber
+Treasure Vault (Vault) | UpgradedByPower=0 | IsPresentDay=yes | Name=Treasure Vault
+Sacrificial Chamber (SacrificialChamber) | UpgradedByPower=0 | Name=Sacrificial Chamber
+Sacrifice a Room to Upgrade Sacrificial Chamber (SacrificeRoom) | UpgradedByPower=0 | Name=Sacrifice a Room to Upgrade Sacrificial Chamber
+Architect's Chamber (Architect) | UpgradedByPower=0 | IsPresentDay=yes | Name=Architect's Chamber
+Entrance | IsPathway=yes | UpgradedByPower=0 | IsPresentDay=yes
+Currency Vault (CurrencyReward) | UpgradedByPower=0 | IsPresentDay=yes | IsBossReward=yes | Name=Currency Vault
+Lineage Gems Vault (LineageSupportReward) | UpgradedByPower=0 | IsBossReward=yes | Name=Lineage Gems Vault
+Augments Vault (SocketableReward) | UpgradedByPower=0 | IsPresentDay=yes | IsBossReward=yes | Name=Augments Vault
+Tablets Vault (TabletReward) | UpgradedByPower=0 | IsBossReward=yes | Name=Tablets Vault
+Uniques Vault (UniqueReward) | UpgradedByPower=0 | IsPresentDay=yes | IsBossReward=yes | Name=Uniques Vault
+Royal Access Chamber (AccessChamber) | UpgradedByPower=0 | IsBossReward=yes | Name=Royal Access Chamber
+Atziri's Chamber (Atziri) | UpgradedByPower=0 | Name=Atziri's Chamber
+Extraction Chamber (UnsocketingReward) | UpgradedByPower=0 | IsBossReward=yes | Name=Extraction Chamber
+Spymaster (DeadSpymaster) | UpgradedByPower=0 | Name=Spymaster
+Terraforming Research (BiomeWater) | UpgradedByPower=0 | IsBossReward=yes | Name=Terraforming Research | RewardUnlockStat=map_incursion_biome_reward_rooms_unlocked
+Terraforming Research (BiomeMountain) | UpgradedByPower=0 | IsBossReward=yes | Name=Terraforming Research | RewardUnlockStat=map_incursion_biome_reward_rooms_unlocked
+Terraforming Research (BiomeGrass) | UpgradedByPower=0 | IsBossReward=yes | Name=Terraforming Research | RewardUnlockStat=map_incursion_biome_reward_rooms_unlocked
+Terraforming Research (BiomeForest) | UpgradedByPower=0 | IsBossReward=yes | Name=Terraforming Research | RewardUnlockStat=map_incursion_biome_reward_rooms_unlocked
+Terraforming Research (BiomeSwamp) | UpgradedByPower=0 | IsBossReward=yes | Name=Terraforming Research | RewardUnlockStat=map_incursion_biome_reward_rooms_unlocked
+Terraforming Research (BiomeDesert) | UpgradedByPower=0 | IsBossReward=yes | Name=Terraforming Research | RewardUnlockStat=map_incursion_biome_reward_rooms_unlocked

@@ -1,0 +1,64 @@
+Unarmed | WieldableClasses=Unarmed
+Any Mace | WieldableClasses=One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) | Stat=skill_is_mace_skill
+One Hand Mace | WieldableClasses=One Hand Maces (One Hand Mace) | Stat=skill_is_mace_skill
+Two Hand Mace | WieldableClasses=Two Hand Maces (Two Hand Mace) | Stat=skill_is_mace_skill
+Any Sword | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) | Stat=skill_is_sword_skill
+One Hand Sword | WieldableClasses=One Hand Swords (One Hand Sword) | Stat=skill_is_sword_skill
+Two Hand Sword | WieldableClasses=Two Hand Swords (Two Hand Sword) | Stat=skill_is_sword_skill
+Any Axe | WieldableClasses=One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe)
+One Hand Axe | WieldableClasses=One Hand Axes (One Hand Axe)
+Two Hand Axe | WieldableClasses=Two Hand Axes (Two Hand Axe)
+Any MaceSwordAxe | WieldableClasses=One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe)
+One Hand MaceSwordAxe | WieldableClasses=One Hand Maces (One Hand Mace) + One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe)
+Any MaceSwordAxeStaff | WieldableClasses=One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + Staves (Staff) + Quarterstaves (Warstaff)
+Any SwordAxe | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe)
+Dagger | WieldableClasses=Daggers (Dagger) | Stat=skill_is_dagger_skill
+Claw | WieldableClasses=Claws (Claw)
+DaggerClaw | WieldableClasses=Daggers (Dagger) + Claws (Claw)
+One Hand Sharp | WieldableClasses=Daggers (Dagger) + Claws (Claw) + One Hand Swords (One Hand Sword)
+Any Blunt Weapon | WieldableClasses=One Hand Maces (One Hand Mace) + Sceptres (Sceptre) + Two Hand Maces (Two Hand Mace) + Staves (Staff) + Quarterstaves (Warstaff)
+Quarterstaff | WieldableClasses=Quarterstaves (Warstaff) | Stat=skill_is_quarterstaff_skill
+Any Staff | WieldableClasses=Staves (Staff) + Quarterstaves (Warstaff)
+Wand | WieldableClasses=Wands (Wand)
+Bow | WieldableClasses=Bows (Bow)
+WandBow | WieldableClasses=Wands (Wand) + Bows (Bow)
+Spear | WieldableClasses=Spears (Spear)
+SpearBow | WieldableClasses=Spears (Spear) + Bows (Bow)
+SpearBowCrossbow | WieldableClasses=Spears (Spear) + Bows (Bow) + Crossbows (Crossbow)
+Flail | WieldableClasses=Flails (Flail)
+FlailShield | WieldableClasses=Flails (Flail) + Tower Shields (TowerShield)
+Crossbow | WieldableClasses=Crossbows (Crossbow)
+Any ArmouredShield | WieldableClasses=Tower Shields (TowerShield) + Targes (Targe) + Crest Shields (CrestShield) | String=ArmouredShieldWeaponRequirement
+Any ArmouredShield or ThrownShield | WieldableClasses=Tower Shields (TowerShield) + Targes (Targe) + Crest Shields (CrestShield) + Thrown Shield | String=ArmouredShieldWeaponRequirement
+Tower Shield | WieldableClasses=Tower Shields (TowerShield)
+Crest Shield | WieldableClasses=Crest Shields (CrestShield)
+Buckler | WieldableClasses=Bucklers (Buckler)
+Targe | WieldableClasses=Targes (Targe)
+Buckler or Targe | WieldableClasses=Bucklers (Buckler) + Targes (Targe)
+Buckler, Targe or ThrownShield  | WieldableClasses=Bucklers (Buckler) + Targes (Targe) + Thrown Shield
+Any Shield | WieldableClasses=Tower Shields (TowerShield) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) | String=AnyShield
+Any Shield or ThrownShield | WieldableClasses=Tower Shields (TowerShield) + Bucklers (Buckler) + Targes (Targe) + Crest Shields (CrestShield) + Thrown Shield | String=AnyShield
+Any Melee Weapon | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Flails (Flail) + Talismans (Talisman) | String=EveryMeleeWeaponType
+Any Dual Wieldable Weapon | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Claws (Claw) + Daggers (Dagger)
+Any Melee Weapon and Unarmed | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Unarmed + Quarterstaves (Warstaff) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Flails (Flail) + Talismans (Talisman) | String=EveryMeleeWeaponTypeAndUnarmed
+Any Melee One Hand and Unarmed | WieldableClasses=One Hand Swords (One Hand Sword) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Flails (Flail) + Unarmed
+Any Martial Weapon | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Bows (Bow) + Flails (Flail) + Crossbows (Crossbow) + Talismans (Talisman) + Traps (TrapTool) | String=EveryWeaponType
+Any Martial Weapon and Unarmed | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Bows (Bow) + Flails (Flail) + Crossbows (Crossbow) + Unarmed + Talismans (Talisman) + Traps (TrapTool) | String=EveryMartialWeaponTypeAndUnarmed
+Nothing | WieldableClasses=Nothing
+Any Thrown Axe | WieldableClasses=Thrown One Hand Axe + Thrown Two Hand Axe
+Old Energy Blade | WieldableClasses=Claws (Claw) + Daggers (Dagger) + Fishing Rods (FishingRod) + One Hand Axes (One Hand Axe) + One Hand Maces (One Hand Mace) + One Hand Swords (One Hand Sword) + Sceptres (Sceptre) + Staves (Staff) + Two Hand Axes (Two Hand Axe) + Two Hand Maces (Two Hand Mace) + Two Hand Swords (Two Hand Sword) + Wands (Wand) + Quarterstaves (Warstaff)
+Old Puncture | WieldableClasses=Bows (Bow) + Claws (Claw) + Daggers (Dagger) + One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword)
+Old Sunder | WieldableClasses=One Hand Maces (One Hand Mace) + Sceptres (Sceptre) + Staves (Staff) + Two Hand Maces (Two Hand Mace) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + Unarmed + Quarterstaves (Warstaff)
+Old Endurance Charge Slam | WieldableClasses=One Hand Maces (One Hand Mace) + Sceptres (Sceptre) + Staves (Staff) + Two Hand Maces (Two Hand Mace) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + Unarmed + Quarterstaves (Warstaff)
+Talisman | WieldableClasses=Talismans (Talisman)
+Unborn Lich | WieldableClasses=Staves (Staff) | String=UnbornLichRequirement
+Non-Talisman Melee Weapon | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Flails (Flail) | String=EveryMeleeWeaponTypeNonTalisman
+Non-Talisman Martial Weapon | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + One Hand Maces (One Hand Mace) + Two Hand Maces (Two Hand Mace) + Quarterstaves (Warstaff) + Claws (Claw) + Daggers (Dagger) + Spears (Spear) + Bows (Bow) + Flails (Flail) + Crossbows (Crossbow) + Traps (TrapTool) | String=EveryMartialWeaponTypeNonTalisman
+Round Shields or Thrown Shield | WieldableClasses=Bucklers (Buckler) + Targes (Targe) + Thrown Shield
+Tower Shield or Thrown Shield | WieldableClasses=Tower Shields (TowerShield) + Thrown Shield
+Dual or Two Hand Swords or Axes | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) | String=DualOr2HSwordOrAxe
+BladedWeapon | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) + One Hand Axes (One Hand Axe) + Two Hand Axes (Two Hand Axe) + Claws (Claw) + Daggers (Dagger) | String=BladedWeapon
+Dual or Two Hand Swords | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) | String=DualOr2HSword | Stat=skill_is_sword_skill
+Trap | WieldableClasses=Traps (TrapTool)
+Dagger and Parrying Offhand | WieldableClasses=Daggers (Dagger) + Bucklers (Buckler) + Targes (Targe) | String=DaggerAndParryingOffhand
+Dual Swords | WieldableClasses=One Hand Swords (One Hand Sword) + Two Hand Swords (Two Hand Sword) | String=DualWieldSwords | Stat=skill_is_sword_skill

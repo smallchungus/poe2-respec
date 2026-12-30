@@ -1,0 +1,4 @@
+Caverns | Area=Trial of the Sekhemas (Sanctum_1) | Title=SanctumMapFirstFloorTitle | Description=Contains Rattlecage, the Earthbreaker | Summary=SanctumMapFirstFloorRunEndedSummary | Itemised=Test of Strength Barya | MinLevel=1
+Ruins | Area=Trial of the Sekhemas (Sanctum_2) | Title=SanctumMapSecondFloorTitle | Description=Contains the Terracotta Sentinels | Summary=SanctumMapSecondFloorRunEndedSummary | Itemised=Test of Will Barya | MinLevel=45
+Depths | Area=Trial of the Sekhemas (Sanctum_3) | Title=SanctumMapThirdFloorTitle | Description=Contains Ashar, the Sand Mother | Summary=SanctumMapThirdFloorRunEndedSummary | Itemised=Test of Cunning Barya | MinLevel=60
+Abyss | Area=Trial of the Sekhemas (Sanctum_4) | Title=SanctumMapFourthFloorTitle | Description=Contains Zarokh, the Temporal | Summary=SanctumMapFourthFloorRunEndedSummary | Itemised=Test of Time Barya | MinLevel=75

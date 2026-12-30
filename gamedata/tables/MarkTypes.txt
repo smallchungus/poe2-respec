@@ -1,0 +1,7 @@
+SnipersMark | BuffDefinition=Sniper's Mark (snipers_mark) | ActionType=SnipersMark
+FreezingMark | BuffDefinition=Freezing Mark (freezing_mark) | ActionType=FreezingMark
+VoltaicMark | BuffDefinition=Voltaic Mark (voltaic_mark) | ActionType=ThaumaturgistMark
+WitchHunterMark | BuffDefinition=Witch Hunter's Mark (witch_hunter_mark) | ActionType=WitchHunterMark
+BloodhoundMark | BuffDefinition=Bloodhound's Mark (hunters_mark) | ActionType=HuntersMark
+WolfMark | BuffDefinition=cross_slash_mark | ActionType=WolfCrossSlashMark
+AssassinsMark | BuffDefinition=Assassin's Mark (assassins_mark) | ActionType=AssassinsMark

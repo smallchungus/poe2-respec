@@ -1,0 +1,7 @@
+map_atlas_difficulty_+ | Stat=map_atlas_difficulty_+
+map_delirium_elite_packs_upgrade | Stat=map_delirium_elite_packs_upgrade
+map_delirium_boss_always_spawns_giga_mirror | Stat=map_delirium_boss_always_spawns_giga_mirror
+map_delirium_rares_gain_additional_deli_mod | Stat=map_delirium_rares_gain_additional_deli_mod
+map_pinnacle_quest_version | Stat=map_pinnacle_quest_version
+simulacrum_additional_elite_spawns | Stat=simulacrum_additional_elite_spawns
+simulacrum_additional_boss_spawns | Stat=simulacrum_additional_boss_spawns

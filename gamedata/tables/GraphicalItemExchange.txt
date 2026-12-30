@@ -1,0 +1,7 @@
+BereksTaming | Red=251 | Green=34 | Blue=46 | ?5=361 | ?6=192 | ?7=57 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel | ?10=58
+UniqueExchange2 | Red=251 | Green=34 | Blue=144 | ?5=414 | ?6=192 | ?7=58 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel | ?10=58
+UniqueExchange3 | Red=251 | Green=34 | Blue=144 | ?5=394 | ?6=192 | ?7=58 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel
+UniqueExchange4 | Red=251 | Green=34 | Blue=162 | ?5=700 | ?6=194 | ?7=58 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel | ?10=58
+UniqueExchange5 | Red=251 | Green=34 | Blue=171 | ?5=485 | ?6=196 | ?7=58 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel | ?10=58
+UniqueExchange6 | Red=251 | Green=34 | Blue=210 | ?5=583 | ?6=196 | ?7=58 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel | ?10=58
+UniqueExchange7 | Red=251 | Green=34 | Blue=171 | ?5=485 | ?6=196 | ?7=58 | ButtonLabel=ItemExchangeInterfaceExchangeButtonLabel | ?10=58

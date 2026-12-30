@@ -1,0 +1,3 @@
+The Maven (Maven) | Name=The Maven | QuestType=Normal
+The Elderslayers (AtlasExiles) | Name=The Elderslayers | QuestType=Normal
+Forbidden Rites (RitualGroups) | Name=Forbidden Rites | QuestType=Optional

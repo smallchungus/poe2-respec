@@ -1,0 +1,204 @@
+Caverns_Arena_01 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Arena_02 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Arena_03 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns
+Caverns_Arena_04 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns
+Caverns_Arena_05 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Arena_06 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Arena_07 | RoomType=TimerArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Ritual_01 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns
+Caverns_Ritual_02 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns
+Caverns_Ritual_03 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns
+Caverns_Ritual_04 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Ritual_05 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns
+Caverns_Ritual_06 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Ritual_07 | RoomType=PortalArena | Script=telepad1 | Floor=Caverns
+Caverns_Lair_01 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Lair_02 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Lair_03 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Lair_04 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Lair_05 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Lair_06 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Lair_07 | RoomType=Lair | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_01 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_02 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_03 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_04 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_05 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_06 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Explore_07 | RoomType=Explore | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Gauntlet_01 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Gauntlet_02 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns | ?6=2
+Caverns_Gauntlet_03 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Gauntlet_04 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Gauntlet_05 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Gauntlet_06 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns
+Caverns_Gauntlet_07 | RoomType=Gauntlet | Script=telepad1 | Floor=Caverns | ?6=1
+Caverns_Boss_01 | RoomType=Boss | Script=telepad1 teleport2disabled-Arena telepad2 | Floor=Caverns
+Caverns_TreasureWaterMajor | RoomType=WaterMajor | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureWaterMinor | RoomType=WaterMinor | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureLegendPledge | RoomType=LegendPledge | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureLegendWater | RoomType=LegendWater | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureLegendCurse | RoomType=LegendCurse | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureLegendBoon | RoomType=LegendBoon | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureLegendRandom | RoomType=LegendRandom | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureLegendHonor | RoomType=LegendHonor | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureMerchant_01 | RoomType=Merchant | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureKeyBronze | RoomType=BronzeKey | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureKeySilver | RoomType=SilverKey | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureKeyGold | RoomType=GoldKey | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureChestBronze | RoomType=BronzeKeyChest | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureChestSilver | RoomType=SilverKeyChest | Script=exit1 exit2 exit3 | Floor=Caverns
+Caverns_TreasureChestGold | RoomType=GoldKeyChest | Script=exit1 exit2 exit3 | Floor=Caverns
+Ruins_Arena_01 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Arena_02 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Arena_03 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Arena_04 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Arena_05 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Arena_06 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Arena_07 | RoomType=TimerArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_01 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_02 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_03 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_04 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_05 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_06 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Lair_07 | RoomType=Lair | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_01 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_02 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_03 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_04 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_05 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_06 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Explore_07 | RoomType=Explore | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_01 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_02 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_03 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_04 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_05 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_06 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Ritual_07 | RoomType=PortalArena | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_01 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_02 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_03 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_04 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_05 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_06 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Gauntlet_07 | RoomType=Gauntlet | Script=telepad1 | Floor=Ruins | ?6=1
+Ruins_Boss_01 | RoomType=Boss | Script=telepad1 teleport2disabled-Arena telepad2 | Floor=Ruins
+Ruins_TreasureWaterMajor | RoomType=WaterMajor | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureWaterMinor | RoomType=WaterMinor | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureLegendWater | RoomType=LegendWater | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureLegendPledge | RoomType=LegendPledge | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureLegendCurse | RoomType=LegendCurse | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureLegendBoon | RoomType=LegendBoon | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureLegendRandom | RoomType=LegendRandom | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureLegendHonor | RoomType=LegendHonor | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureMerchant_01 | RoomType=Merchant | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureKeyBronze | RoomType=BronzeKey | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureKeySilver | RoomType=SilverKey | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureKeyGold | RoomType=GoldKey | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureChestBronze | RoomType=BronzeKeyChest | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureChestSilver | RoomType=SilverKeyChest | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Ruins_TreasureChestGold | RoomType=GoldKeyChest | Script=exit3 exit2 exit1 | Floor=Ruins | ?6=1
+Depths_Arena_01 | RoomType=TimerArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Arena_02 | RoomType=TimerArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Arena_03 | RoomType=TimerArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Arena_04 | RoomType=TimerArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Arena_05 | RoomType=TimerArena | Script=telepad1 | Floor=Depths
+Depths_Arena_06 | RoomType=TimerArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Arena_07 | RoomType=TimerArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Lair_01 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Lair_02 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Lair_03 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Lair_04 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Lair_05 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Lair_06 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Lair_07 | RoomType=Lair | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Explore_01 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Explore_02 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Explore_03 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Explore_04 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Explore_05 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Explore_06 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Explore_07 | RoomType=Explore | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Gauntlet_01 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Gauntlet_02 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=2
+Depths_Gauntlet_03 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Gauntlet_04 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Gauntlet_05 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Gauntlet_06 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Gauntlet_07 | RoomType=Gauntlet | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Ritual_01 | RoomType=PortalArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Ritual_02 | RoomType=PortalArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Ritual_03 | RoomType=PortalArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Ritual_04 | RoomType=PortalArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Ritual_05 | RoomType=PortalArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Ritual_06 | RoomType=PortalArena | Script=telepad1 | Floor=Depths
+Depths_Ritual_07 | RoomType=PortalArena | Script=telepad1 | Floor=Depths | ?6=1
+Depths_Boss_01 | RoomType=Boss | Script=telepad1 | Floor=Depths
+Depths_TreasureWaterMajor | RoomType=WaterMajor | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureWaterMinor | RoomType=WaterMinor | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureLegendPledge | RoomType=LegendPledge | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureLegendWater | RoomType=LegendWater | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureLegendCurse | RoomType=LegendCurse | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureLegendBoon | RoomType=LegendBoon | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureLegendRandom | RoomType=LegendRandom | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureLegendHonor | RoomType=LegendHonor | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureMerchant_01 | RoomType=Merchant | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureKeyBronze | RoomType=BronzeKey | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureKeySilver | RoomType=SilverKey | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureKeyGold | RoomType=GoldKey | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureChestBronze | RoomType=BronzeKeyChest | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureChestSilver | RoomType=SilverKeyChest | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Depths_TreasureChestGold | RoomType=GoldKeyChest | Script=exit3 exit2 exit1 | Floor=Depths | ?6=1
+Abyss_Arena_01 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Arena_02 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Arena_03 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Arena_04 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Arena_05 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Arena_06 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Arena_07 | RoomType=TimerArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_01 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_02 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_03 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_04 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_05 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_06 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Lair_07 | RoomType=Lair | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_01 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_02 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_03 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_04 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_05 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_06 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Explore_07 | RoomType=Explore | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_01 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_02 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_03 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_04 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_05 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_06 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Gauntlet_07 | RoomType=Gauntlet | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_01 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_02 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_03 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_04 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_05 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_06 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Ritual_07 | RoomType=PortalArena | Script=telepad1 | Floor=Abyss | ?6=1
+Abyss_Boss_01 | RoomType=Boss | Script=telepad1 teleport2disabled-Arena telepad2 teleport3disabled-Portal telepad3 teleport4-Portal telepad4 | Floor=Abyss
+Abyss_TreasureWaterMajor | RoomType=WaterMajor | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureWaterMinor | RoomType=WaterMinor | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureLegendPledge | RoomType=LegendPledge | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureLegendWater | RoomType=LegendWater | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureLegendCurse | RoomType=LegendCurse | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureLegendBoon | RoomType=LegendBoon | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureLegendRandom | RoomType=LegendRandom | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureLegendHonor | RoomType=LegendHonor | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureMerchant_01 | RoomType=Merchant | Script=exit1 exit2 exit3 | Floor=Abyss | ?6=1
+Abyss_TreasureKeyBronze | RoomType=BronzeKey | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureKeySilver | RoomType=SilverKey | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureKeyGold | RoomType=GoldKey | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureChestBronze | RoomType=BronzeKeyChest | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureChestSilver | RoomType=SilverKeyChest | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1
+Abyss_TreasureChestGold | RoomType=GoldKeyChest | Script=exit1-Portal exit2-Portal exit3-Portal | Floor=Abyss | ?6=1

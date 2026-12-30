@@ -1,0 +1,161 @@
+UniqueTriggerDecomposeOnStep1 | Mod=UniqueTriggerDecomposeOnStep1 | Skill=Decompose
+UniqueGrantsBlinkSand1 | Mod=UniqueGrantsBlinkSand1 | Skill=Sand Blink
+UniqueTriggerGasCloudOnMainHandHit1 | Mod=UniqueTriggerGasCloudOnMainHandHit1 | Skill=DNT-UNUSED Gas Cloud
+UniqueTriggerDetonationOnOffHandHit1 | Mod=UniqueTriggerDetonationOnOffHandHit1 | Skill=DNT-UNUSED Detonation
+UniqueGrantsCastOnBlock1 | Mod=UniqueGrantsCastOnBlock1 | Skill=Cast on Block
+UniqueGrantsCastCurseOnBlock1 | Mod=UniqueGrantsCastCurseOnBlock1 | Skill=Curse on Block
+UniqueTriggerEmberFusilladeOnSpellCast1 | Mod=UniqueTriggerEmberFusilladeOnSpellCast1 | Skill=Ember Fusillade
+UniqueTriggerSparkOnKillingShockedEnemy1 | Mod=UniqueTriggerSparkOnKillingShockedEnemy1 | Skill=Spark
+UniqueTriggerLightningBoltOnCriticalStrike1 | Mod=UniqueTriggerLightningBoltOnCriticalStrike1 | Skill=Lightning Bolt
+UniqueGrantsHeraldOfAsh1 | Mod=UniqueGrantsHeraldOfAsh1 | Skill=Herald of Ash
+UniqueGrantsHeraldOfIce1 | Mod=UniqueGrantsHeraldOfIce1 | Skill=Herald of Ice
+UniqueGrantsHeraldOfThunder1 | Mod=UniqueGrantsHeraldOfThunder1 | Skill=Herald of Thunder
+UniqueGrantsWitheringPresence1 | Mod=UniqueGrantsWitheringPresence1 | Skill=Withering Presence
+HandWrapsUniqueChayulasGraspSkill1 | Mod=HandWrapsUniqueChayulasGraspSkill1 | Skill=Withering Presence
+UniqueGrantsCastOnCharmUseSkill1 | Mod=UniqueGrantsCastOnCharmUseSkill1 | Skill=Cast on Charm Use
+UniqueGrantsCastLightningSpellOnHit1 | Mod=UniqueGrantsCastLightningSpellOnHit1 | Skill=Thundergod's Wrath
+UniqueGrantsChaosInfusion1 | Mod=UniqueGrantsChaosInfusion1 | Skill=Chaotic Surge
+UniqueTriggerInfusionOnReload | Mod=UniqueTriggerInfusionOnReload | Skill=Gemini Surge
+UniqueTriggerPoisonToadOnKill | Mod=UniqueTriggerPoisonToadOnKill | Skill=Bursting Fen Toad
+UniqueGrantsElementalPowerSkill | Mod=UniqueGrantsElementalPowerSkill | Skill=Pinnacle of Power
+UniqueWerewolfShred1 | Mod=UniqueWerewolfShred1 | Skill=Shred
+UniqueBearMaul1 | Mod=UniqueBearMaul1 | Skill=Maul
+UniqueWyvernRend1 | Mod=UniqueWyvernRend1 | Skill=Rend
+UniqueGrantsRequiemSkill | Mod=UniqueGrantsRequiemSkill | Skill=Requiem
+UniqueGrantsIcestormSkill | Mod=UniqueGrantsIcestormSkill | Skill=Icestorm
+UniqueLightlessStalker1 | Mod=UniqueLightlessStalker1 | Skill=Lightless Stalker
+GhostfuseArrowUnique_1 | Mod=GhostfuseArrowUnique_1 | Skill=Phantasmal Arrow
+HammerOfNgamahuUnique__1 | Mod=HammerOfNgamahuUnique__1 | Skill=DNT Hammer of Ngamahu
+BlackPowderBlitzUnique__1 | Mod=BlackPowderBlitzUnique__1 | Skill=Black Powder Blitz
+ValakosLuckUnique__1 | Mod=ValakosLuckUnique__1 | Skill=Valako's Charge
+ThunderfistUnique__1 | Mod=ThunderfistUnique__1 | Skill=Crackling Palm
+ForesightUnique__1 | Mod=ForesightUnique__1 | Skill=Future-Past
+RunicTemperingUnique__1 | Mod=RunicTemperingUnique__1 | Skill=Runic Tempering
+UniqueKulemakHisWinnowingFlame_1 | Mod=UniqueKulemakHisWinnowingFlame_1 | Skill=His Winnowing Flame
+UniqueKulemakHisFoulEmergence_1 | Mod=UniqueKulemakHisFoulEmergence_1 | Skill=His Foul Emergence
+UniqueKulemakHisDarkHorizon_1 | Mod=UniqueKulemakHisDarkHorizon_1 | Skill=His Dark Horizon
+UniqueKulemakHisVileIntrusion_1 | Mod=UniqueKulemakHisVileIntrusion_1 | Skill=His Vile Intrusion
+UniqueKulemakHisScatteringCalamity_1 | Mod=UniqueKulemakHisScatteringCalamity_1 | Skill=His Scattering Calamity
+UniqueKulemakHisGraveCommand_1 | Mod=UniqueKulemakHisGraveCommand_1 | Skill=His Grave Command
+TheFlawedEdictUnique__1 | Mod=TheFlawedEdictUnique__1 | Skill=DNT-UNUSED The Flawed Edict
+UniquePackleaderCompanion_1 | Mod=UniquePackleaderCompanion_1 | Skill=Azmerian Wolf
+UniqueCacklingCompanionSkill1 | Mod=UniqueCacklingCompanionSkill1 | Skill=Cackling Companions
+UniqueWerewolfPackSkill1 | Mod=UniqueWerewolfPackSkill1 | Skill=Werewolf Pack
+UniqueFungalTerrainSkill1 | Mod=UniqueFungalTerrainSkill1 | Skill=Fungal Terrain
+UniqueVesselOfWrathSkill1 | Mod=UniqueVesselOfWrathSkill1 | Skill=Molten Crash
+UniqueShatteringSpiteSkill1 | Mod=UniqueShatteringSpiteSkill1 | Skill=Shattering Spite
+UniqueGrantsLifeRemnants1 | Mod=UniqueGrantsLifeRemnants1 | Skill=Life Remnants
+UniqueCoilingBoltsSkill1 | Mod=UniqueCoilingBoltsSkill1 | Skill=Coiling Bolts
+UniqueTangmazuConspiracySkill1 | Mod=UniqueTangmazuConspiracySkill1 | Skill=Spiralling Conspiracy
+UniqueSigilOfLifeSkill1 | Mod=UniqueSigilOfLifeSkill1 | Skill=Rite of Restoration
+UniqueAncientGiftsSkill1 | Mod=UniqueAncientGiftsSkill1 | Skill=Wildwood's Gifts
+UniqueRighteousDescentSkill1 | Mod=UniqueRighteousDescentSkill1 | Skill=Righteous Descent
+UniqueStarbornOnslaughtSkill1 | Mod=UniqueStarbornOnslaughtSkill1 | Skill=Starborn Onslaught
+UniqueAzmerianSwarmSkill1 | Mod=UniqueAzmerianSwarmSkill1 | Skill=Azmerian Swarms
+UniqueHarbingerOfMadnessSkill1 | Mod=UniqueHarbingerOfMadnessSkill1 | Skill=Harbinger of Madness
+UniqueSanguineRevelrySkill1 | Mod=UniqueSanguineRevelrySkill1 | Skill=Sanguine Revelry
+UniqueBlasphemySkill1 | Mod=UniqueBlasphemySkill1 | Skill=Blasphemy
+UniqueMistRavenCompanionSkill1 | Mod=UniqueMistRavenCompanionSkill1 | Skill=Mist Raven
+UniqueSoaringMidnightSkill1 | Mod=UniqueSoaringMidnightSkill1 | Skill=Soaring Midnight
+UniqueCrushingFearSkill1 | Mod=UniqueCrushingFearSkill1 | Skill=Crushing Fear
+UniqueMidnightStarSkill1 | Mod=UniqueMidnightStarSkill1 | Skill=Midnight Zenith
+UniqueSpiritVesselSkill1 | Mod=UniqueSpiritVesselSkill1 | Skill=Spirit Vessel
+UniqueTheStarsAnswerSkill1 | Mod=UniqueTheStarsAnswerSkill1 | Skill=The Stars Answer
+UniqueKineticOverloadSkill1 | Mod=UniqueKineticOverloadSkill1 | Skill=Kinetic Overload
+UniqueImpuritySkill1 | Mod=UniqueImpuritySkill1 | Skill=Impurity
+UniqueGrantsManaTempestSkill1 | Mod=UniqueGrantsManaTempestSkill1 | Skill=Mana Tempest
+UniqueGrantsArchmageSkill1 | Mod=UniqueGrantsArchmageSkill1 | Skill=Archmage
+UniqueMoltenShowerSkill1 | Mod=UniqueMoltenShowerSkill1 | Skill=Molten Shower
+UniqueBlazingVortexSkill1 | Mod=UniqueBlazingVortexSkill1 | Skill=Blazing Vortex
+UniqueChayulasGraspSkill1 | Mod=UniqueChayulasGraspSkill1 | Skill=Chayula's Grasp
+HandWrapsThunderfistUnique__1 | Mod=HandWrapsThunderfistUnique__1 | Skill=Gelid Palm
+UniqueBloodHarvest1 | Mod=UniqueBloodHarvest1 | Skill=Feasting Blade
+UniqueGrantsRaiseHuskSkill1 | Mod=UniqueGrantsRaiseHuskSkill1 | Skill=Raise Husk
+UniqueInternecineDraw1 | Mod=UniqueInternecineDraw1 | Skill=DNT Internecine Draw
+UniqueAtziriHeraldSkill1 | Mod=UniqueAtziriHeraldSkill1 | Skill=Herald of the Royal Queen
+HandWrapsUniqueStunDamageIncrease1 | Mod=HandWrapsUniqueStunDamageIncrease1 | Skill=Smash to Smithereens
+UniqueStormhuntSkill1 | Mod=UniqueStormhuntSkill1 | Skill=Stormhunt
+UniqueGrantsIdleHands1 | Mod=UniqueGrantsIdleHands1 | Skill=Idle Hands
+UniqueMountainsWake1 | Mod=UniqueMountainsWake1 | Skill=Mountain's Wake
+UniqueEnduringLegacySkill1 | Mod=UniqueEnduringLegacySkill1 | Skill=Enduring Legacy
+UniqueTasaliosChargeSkill1 | Mod=UniqueTasaliosChargeSkill1 | Skill=Tasalio's Charge
+UniqueAbyssalLivingBomb1 | Mod=UniqueAbyssalLivingBomb1 | Skill=Untether
+UniqueThunderousImpact1 | Mod=UniqueThunderousImpact1 | Skill=Thunderous Impact
+UniquePerfectSquallSkill1 | Mod=UniquePerfectSquallSkill1 | Skill=Perfect Squall
+UniquePerfectDrawSkill1 | Mod=UniquePerfectDrawSkill1 | Skill=Perfect Draw
+UniqueGrantsTriggeredGeyserSkill1 | Mod=UniqueGrantsTriggeredGeyserSkill1 | Skill=Geyser
+UniqueGrantsSerpentBearer1 | Mod=UniqueGrantsSerpentBearer1 | Skill=Serpent Bearer
+UniqueGrantsShadowIllusion1 | Mod=UniqueGrantsShadowIllusion1 | Skill=Shadow Illusion
+UniqueGrantsSkillFlameOaksworn1 | Mod=UniqueGrantsSkillFlameOaksworn1 | Skill=Oaksworn Flame
+UniqueGrantsSkillBunkerbuster1 | Mod=UniqueGrantsSkillBunkerbuster1 | Skill=Bunkerbuster
+UniqueGrantsSkillDancingMirages1 | Mod=UniqueGrantsSkillDancingMirages1 | Skill=Dancing Mirages
+UniqueGrantsInfernalStep1 | Mod=UniqueGrantsInfernalStep1 | Skill=Infernal Step
+UniqueGrantsTearThroughReality1 | Mod=UniqueGrantsTearThroughReality1 | Skill=Tear Through Reality
+UniqueGrantsSiegeOfSands1 | Mod=UniqueGrantsSiegeOfSands1 | Skill=Siege of Sands
+UniqueGrantsSiegeOfTime1 | Mod=UniqueGrantsSiegeOfTime1 | Skill=Siege of Time
+UniqueEternalScreamsSkill1 | Mod=UniqueEternalScreamsSkill1 | Skill=Eternal Screams
+UniqueFangsOfAgnarSkill1 | Mod=UniqueFangsOfAgnarSkill1 | Skill=Fangs of Agnar
+UniqueGrantsFrostflame1 | Mod=UniqueGrantsFrostflame1 | Skill=Frostflame
+UniqueByrnabasColdVariation1 | Mod=UniqueByrnabasColdVariation1 | Skill=Storm Caster
+UniqueByrnabasLightningVariation1 | Mod=UniqueByrnabasLightningVariation1 | Skill=Storm Caster
+UniqueGrantsHeartOfIce1 | Mod=UniqueGrantsHeartOfIce1 | Skill=Heart of Ice
+UniqueGrantsStoneWard1 | Mod=UniqueGrantsStoneWard1 | Skill=Stone Ward
+UniqueSoulforgedArrows1 | Mod=UniqueSoulforgedArrows1 | Skill=DNT SoulfourgedArrows
+UniqueGrantsTriggerAnchorDrop1 | Mod=UniqueGrantsTriggerAnchorDrop1 | Skill=Anchor Drop
+UniqueGrantsGuillotineDrop1 | Mod=UniqueGrantsGuillotineDrop1 | Skill=Guillotine
+UniqueHolyflameLink1 | Mod=UniqueHolyflameLink1 | Skill=Holyflame Link
+UniqueMechanicalLimitsSkill1 | Mod=UniqueMechanicalLimitsSkill1 | Skill=DNT Mechanical Limits
+UniqueArcticTombSkill1 | Mod=UniqueArcticTombSkill1 | Skill=Arctic Tomb
+UniqueGrantsSkillLiguriumSelfSacrifice1 | Mod=UniqueGrantsSkillLiguriumSelfSacrifice1 | Skill=Self Sacrifice
+UniqueGrantsWarmthSkill1 | Mod=UniqueGrantsWarmthSkill1 | Skill=Warmth
+UniqueGrantsSirensScalesSkill1 | Mod=UniqueGrantsSirensScalesSkill1 | Skill=Siren's Scales
+UniqueGrantsRadianceSkill1 | Mod=UniqueGrantsRadianceSkill1 | Skill=Radiance
+UniqueGrantsCandlemakersIncinerate1 | Mod=UniqueGrantsCandlemakersIncinerate1 | Skill=Candlemaker's Incinerate
+UniqueGrantsPowerLeylines1 | Mod=UniqueGrantsPowerLeylines1 | Skill=Power Leylines
+UniqueGrantsBonespearFieldSkill1 | Mod=UniqueGrantsBonespearFieldSkill1 | Skill=Bonespear Field
+UniqueGrantsBeetleSwarmSkill1 | Mod=UniqueGrantsBeetleSwarmSkill1 | Skill=Beetle Swarm
+UniqueBatwingBrumeSkill1 | Mod=UniqueBatwingBrumeSkill1 | Skill=Batwing Brume
+UniqueSkillBloodMoonCrystals1 | Mod=UniqueSkillBloodMoonCrystals1 | Skill=Bloodmoon Crystals
+UniqueGrantsSpiritOfTheFox1 | Mod=UniqueGrantsSpiritOfTheFox1 | Skill=DNT-UNUSED Spirit of the Fox
+UniqueGrantsArcticCycloneSkill1 | Mod=UniqueGrantsArcticCycloneSkill1 | Skill=Arctic Cyclone
+UniqueGrantsBlessingOfLunaris1 | Mod=UniqueGrantsBlessingOfLunaris1 | Skill=Blessing of Lunaris
+UniqueGrantsBlazingGlareSkill1 | Mod=UniqueGrantsBlazingGlareSkill1 | Skill=Blazing Glare
+UniqueSummonSpiritOfNgamahu1 | Mod=UniqueSummonSpiritOfNgamahu1 | Skill=Spirit of Ngamahu
+UniqueGrantsEmpoweredMedallion1 | Mod=UniqueGrantsEmpoweredMedallion1 | Skill=Empower Medallion
+UniqueGrantsFlamewalker1 | Mod=UniqueGrantsFlamewalker1 | Skill=Flamewalker
+UniqueShadowstepSkill1 | Mod=UniqueShadowstepSkill1 | Skill=Shadowstep
+UniqueEternalManaTempestEffectOnManaFlaskUse1 | Mod=UniqueEternalManaTempestEffectOnManaFlaskUse1 | Skill=Mana Battery
+UniqueTriggerSuspendInTimeOnSpellCast1 | Mod=UniqueTriggerSuspendInTimeOnSpellCast1 | Skill=Suspend in Time
+UniqueReflectionSkill1 | Mod=UniqueReflectionSkill1 | Skill=Reflection
+HandWrapsUniqueGrantsChargedflame1 | Mod=HandWrapsUniqueGrantsChargedflame1 | Skill=Chargedflame
+UniqueGrantsBastionOfLight1 | Mod=UniqueGrantsBastionOfLight1 | Skill=Bastion of Light
+UniqueGrantsGravenStakesSkill1 | Mod=UniqueGrantsGravenStakesSkill1 | Skill=Graven Stakes
+UniqueGrantsRedirection1 | Mod=UniqueGrantsRedirection1 | Skill=Redirection
+UniqueGrantsRendingDash1 | Mod=UniqueGrantsRendingDash1 | Skill=Rending Dash
+UniqueGrantsBloodSacrifice1 | Mod=UniqueGrantsBloodSacrifice1 | Skill=Blood Sacrifice
+of Blood (ConquerorsDaggerEngulfInDarknessChaosSkills1) | Mod=of Blood (ConquerorsDaggerEngulfInDarknessChaosSkills1) | Skill=Engulf in Darkness
+UniqueCurtainCall1 | Mod=UniqueCurtainCall1 | Skill=Curtain Call
+of Blood (ConquerorsAmuletUnleash1) | Mod=of Blood (ConquerorsAmuletUnleash1) | Skill=Unleash
+of Blood (ConquerorsAmuletImpurty1) | Mod=of Blood (ConquerorsAmuletImpurty1) | Skill=Impurity
+of Blood (ConquerorsAmuletSpellslinger1) | Mod=of Blood (ConquerorsAmuletSpellslinger1) | Skill=Spellslinger
+of Blood (ConquerorsAmuletSigilOfPower1) | Mod=of Blood (ConquerorsAmuletSigilOfPower1) | Skill=Sigil of Power
+of Blood (ConquerorsBodyArmourWitheringPresence1) | Mod=of Blood (ConquerorsBodyArmourWitheringPresence1) | Skill=Withering Presence
+of Blood (ConquerorsBodyArmourHeartOfIce1) | Mod=of Blood (ConquerorsBodyArmourHeartOfIce1) | Skill=Heart of Ice
+of Blood (ConquerorsBootsDecompose1) | Mod=of Blood (ConquerorsBootsDecompose1) | Skill=Decompose
+of Blood (ConquerorsSwordVampiricSandDisks1) | Mod=of Blood (ConquerorsSwordVampiricSandDisks1) | Skill=Blood Pool
+of Blood (ConquerorsBeltPurityOfFire1) | Mod=of Blood (ConquerorsBeltPurityOfFire1) | Skill=Purity of Fire
+of Blood (ConquerorsBeltPurityOfIce1) | Mod=of Blood (ConquerorsBeltPurityOfIce1) | Skill=Purity of Ice
+of Blood (ConquerorsBeltPurityOfLightning1) | Mod=of Blood (ConquerorsBeltPurityOfLightning1) | Skill=Purity of Lightning
+of Blood (ConquerorsBeltGrantsTriggerBloodNovaOnUsingLifeFlask1) | Mod=of Blood (ConquerorsBeltGrantsTriggerBloodNovaOnUsingLifeFlask1) | Skill=Blood Nova
+of Blood (ConquerorsGrantsTriggerToxicPustuleOnPoison1) | Mod=of Blood (ConquerorsGrantsTriggerToxicPustuleOnPoison1) | Skill=Toxic Pustules
+of Blood (ConquerorsGrantsTriggerFleshChunksOnKill1) | Mod=of Blood (ConquerorsGrantsTriggerFleshChunksOnKill1) | Skill=Flesh Chunks
+of Blood (ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1) | Mod=of Blood (ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1) | Skill=Impaling Blade
+of Blood (ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1) | Mod=of Blood (ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1) | Skill=Ice Fragments
+of Blood (ConquerorsGrantsTriggerElementalDischargeOnConsumeIgnite1) | Mod=of Blood (ConquerorsGrantsTriggerElementalDischargeOnConsumeIgnite1) | Skill=Elemental Discharge
+of Blood (ConquerorsGrantsTriggerBoneShrapnelOnPin1) | Mod=of Blood (ConquerorsGrantsTriggerBoneShrapnelOnPin1) | Skill=Bone Shrapnel
+of Blood (ConquerorsGrantsTriggerAcceleratedGrowthOnDrench1) | Mod=of Blood (ConquerorsGrantsTriggerAcceleratedGrowthOnDrench1) | Skill=Accelerated Growth
+of Blood (ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1) | Mod=of Blood (ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1) | Skill=Moonbeams
+of Blood (ConquerorsGrantsSpendEnduranceChargeToTriggerCraterOnSlamLanding1) | Mod=of Blood (ConquerorsGrantsSpendEnduranceChargeToTriggerCraterOnSlamLanding1) | Skill=Crater
+of Blood (ConquerorsGrantsSpendFrenzyChargeToTriggerBuriedBladeOnHit1) | Mod=of Blood (ConquerorsGrantsSpendFrenzyChargeToTriggerBuriedBladeOnHit1) | Skill=Buried Blade
+of Blood (ConquerorsGrantsTriggerSkitteringStoneOnSlam1) | Mod=of Blood (ConquerorsGrantsTriggerSkitteringStoneOnSlam1) | Skill=Skittering Stone
+UniqueGrantsReflection1 | Mod=UniqueGrantsReflection1 | Skill=Reflection

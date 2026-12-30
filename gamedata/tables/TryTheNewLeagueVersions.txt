@@ -1,0 +1,22 @@
+None | League=None
+Delve | League=Delve
+Blight | League=Blight | Logo=BlightLogo
+Metamorph | League=Metamorph | Logo=MetamorphLogo
+Delirium | League=Delirium | Logo=DeliriumLogo
+Harvest | League=Harvest | Logo=HarvestLogo
+Heist | League=Heist | Logo=HeistLogo
+Ritual | League=Ritual | Logo=RitualLogo
+Ultimatum | League=Ultimatum | Logo=UltimatumLogo
+Expedition | League=Expedition | Logo=ExpeditionLogo
+Scourge | League=Scourge | Logo=ScourgeLogo
+Archnemesis | League=Archnemesis | Logo=ArchnemesisLogo
+Sentinel | League=Sentinel | Logo=SentinelLogo
+Lake | League=Lake | Logo=LakeOfKalandraLogo
+Sanctum | League=Sanctum | Logo=SanctumLogo
+Crucible | League=Crucible | Logo=CrucibleLogo
+DawnOfTheHunt | League=DawnOfTheHunt | Logo=DawnOfTheHuntLogo
+RiseOfTheAbyssal | League=RiseOfTheAbyssal | Logo=RiseoftheAbyssalLogo
+TheLastOfTheDruids | League=TheLastOfTheDruids | Logo=FateoftheVaalLogo
+RunesOfAldur | League=RunesOfAldur | Logo=RunesofAldurLogo
+ForbiddenRites | League=ForbiddenRites | Logo=ForbiddenRitesLogo
+ConquerorsOfWraeclast | League=ConquerorsOfWraeclast | Logo=ConquerorsofWraeclastLogo

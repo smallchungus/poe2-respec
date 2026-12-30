@@ -1,0 +1,25 @@
+Hatred | EssenceType=1 | WordsKey=ESSENCE
+Woe | EssenceType=1 | WordsKey=ESSENCE
+Greed | EssenceType=1 | WordsKey=ESSENCE
+Contempt | EssenceType=1 | WordsKey=ESSENCE
+Sorrow | EssenceType=2 | WordsKey=ESSENCE
+Anger | EssenceType=2 | WordsKey=ESSENCE
+Torment | EssenceType=2 | WordsKey=ESSENCE
+Fear | EssenceType=2 | WordsKey=ESSENCE
+Suffering | EssenceType=3 | WordsKey=ESSENCE
+Rage | EssenceType=3 | WordsKey=ESSENCE
+Wrath | EssenceType=3 | WordsKey=ESSENCE
+Doubt | EssenceType=3 | WordsKey=ESSENCE
+Anguish | EssenceType=4 | WordsKey=ESSENCE
+Loathing | EssenceType=4 | WordsKey=ESSENCE
+Spite | EssenceType=4 | WordsKey=ESSENCE
+Zeal | EssenceType=4 | WordsKey=ESSENCE
+Misery | EssenceType=5 | WordsKey=ESSENCE
+Dread | EssenceType=5 | WordsKey=ESSENCE
+Scorn | EssenceType=5 | WordsKey=ESSENCE
+Envy | EssenceType=5 | WordsKey=ESSENCE
+Hysteria | EssenceType=6 | IsCorruptedEssence=yes | WordsKey=ESSENCE
+Insanity | EssenceType=6 | IsCorruptedEssence=yes | WordsKey=ESSENCE
+Horror | EssenceType=6 | IsCorruptedEssence=yes | WordsKey=ESSENCE
+Delirium | EssenceType=6 | IsCorruptedEssence=yes | WordsKey=ESSENCE
+NotEssence | EssenceType=0 | WordsKey=ESSENCE
