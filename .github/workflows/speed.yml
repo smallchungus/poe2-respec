@@ -6,18 +6,28 @@ on:
 
 jobs:
   speed:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [main, first-list]
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
+          ref: ${{ matrix.ref }}
+          path: code
+      - uses: actions/checkout@v4
+        with:
           repository: PathOfBuildingCommunity/PathOfBuilding-PoE2
           ref: v0.28.0
-          path: pob
+          path: code/pob
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/speed.py out/speed tests/build.xml
+      # Path of Building starts differently when it sees CI, and much slower
+      - run: cp tools/speed.py code/tools/ && cd code && env -u CI python tools/speed.py out/speed tests/build.xml
+        shell: bash
         env:
           PYTHONUTF8: "1"
