@@ -14,12 +14,12 @@ def better(IN,text,kind='boss'):
 def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,**k):
     """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close."""
     def one(x):
-        text,kind,i=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=parts,CAP=8 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
+        text,kind,i,n=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=n,CAP=60 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
         m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M); low=[float(x) if x else None for x in re.search(r'^MANA\|(.*?)\|(.*?)\s*$',t,re.M).groups()] if m else [None]
         L=[(float(v),c) for v,c in re.findall(r'^LIST\|(.*?)\|.*?\|(.*?)\s*$',t,re.M)] if near is not None and m else []
         for v,c in L: near[kind,c]=max(v,near.get((kind,c),0))
         return (text or '',0,0,None) if not m else (text,float(m[2]),float(o[1])*float(m[2])/max(float(m[3]),1e-9),low[0]) if text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
-    jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]+[(t,kind,-1) for t,kind in zip(was or (),('boss','pack')) if t]
+    jobs=[(t,kind,i,n) for t,kind,n in((combo,'boss',parts+1),(clear,'pack',max(1,parts-1))) for i in range(1 if t else n)]+[(t,kind,-1,1) for t,kind in zip(was or (),('boss','pack')) if t]
     with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
     return tuple(max((g for j,g in got if j[1]==kind),key=lambda g,old=[g for j,g in got if j[1]==kind and j[2]<0]:g[2]*(1.02 if g in old else 1)) for kind in('boss','pack'))
 def grow(IN,OUT,**k):

@@ -53,11 +53,11 @@ local function climb(set,from,quick) local cost=1 for n in pairs(set) do if EXTR
 local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] then t[#t+1]=n end end WITH=t end for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end
 if not typed and #WITH>0 then names={} for _,n in ipairs(WITH) do names[n]=true end end
 local best=climb(names)
-if PART then local list,i,wide,ids={},0,{},{} table.sort(can) for _,f in ipairs(ALL) do wide[f.name]=WIDEG[G[f.g]] end local room=MANY-#WITH local function seed(...) local t={} for _,n in ipairs{...} do if wide[n] then t[#t+1]=n end end local k=table.concat(t,"|") if not ids[k] then ids[k]=i i=i+1 end
-    if ids[k]%OF==PART and os.clock()-T0<CAP*.6 then local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end list[#list+1]=climb(set,nil,{}) end end
+if PART then local list,i={},0 table.sort(can) local room=MANY-#WITH local function seed(...) i=i+1
+    if i%OF==PART and os.clock()-T0<CAP*.6 then local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end list[#list+1]=climb(set,nil,{}) end end
   if room>1 then for x=1,#can do for y=x+1,#can do seed(can[x],can[y]) if room>2 then for z=y+1,#can do seed(can[x],can[y],can[z]) end end end end elseif room>0 then for _,n in ipairs(can) do seed(n) end end
   table.sort(list,function(a,b) return a.o>b.o end) if PART>0 or not typed then best={o=-1e9,set={}} end
-  for n,x in ipairs(list) do if n>12 or os.clock()-T0>CAP*.8 then break end local r=climb(x.set) if r.o>best.o then best=r end end if os.getenv("TIMES") then print("TIMES|"..i.."|"..#list.."|"..os.clock()) end end
+  for n,x in ipairs(list) do if n>12 or os.clock()-T0>CAP*.8 then break end local r=climb(x.set) if r.o>best.o then best=r end end if os.getenv("TIMES") then print(string.format("TIMES|%d|%d|%.1f",i,#list,os.clock()-T0-1)) end end
 -- like a chess program: a quick look at every change, and a proper one only at the best few, and at every added skill, since those need the counts to shift
 while true do local list,top={},best local function but(add,rem) local t,n={},0 for k in pairs(best.set) do if k~=rem then t[k]=true n=n+1 end end if add then t[add]=true n=n+1 end if os.clock()-T0>CAP or n<1 or n>MANY or not whole(t) then return end
     local more={} if rem then local b={} for _,x in ipairs(best.b or {}) do if x[1]~=rem then b[#b+1]=x elseif add then b[#b+1]={add,x[2]} end end more[1]=b else for j=1,#(best.b or {})+1 do local b={unpack(best.b or {})} table.insert(b,j,{add,1}) more[j]=b end end
@@ -74,4 +74,4 @@ print(string.format("RANK|%.6g",best.o)) if PACK and s.pack.fill then print("FIL
 if not PART then for n in pairs(best.set) do local t={} for k in pairs(best.set) do if k~=n then t[k]=true end end local r=next(t) and climb(t) and climb(t,best.b) or {d=0} local d=r.d if d<best.d*.7 then for m in pairs(t) do local u={} for k in pairs(t) do if k~=m then u[k]=true end end if next(u) then d=math.max(d,climb(u).d) end end end print(string.format("ADDS|%s|%.3g",n,1-d/best.d)) end end
 -- every other set of skills that got a proper look and comes close
 do local t={} for _,r in pairs(memo) do if r.b and r.o>best.o*.7 then t[#t+1]=r end end table.sort(t,function(a,b) return a.o>b.o end) for i=1,math.min(#t,12) do print(string.format("LIST|%.6g|%.6g|%s",t[i].o,t[i].d,show(t[i].b))) end end
-print("TRIED|"..evals.."|"..table.concat(can,", "))
+print("TRIED|"..evals.."|"..table.concat(can,", ")) if os.getenv("TIMES") then print("DONE|"..os.clock()-T0-1) end

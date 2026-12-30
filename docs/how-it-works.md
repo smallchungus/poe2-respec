@@ -160,7 +160,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 | `--fresh` | with a character file: gets that character from pathofexile.com first, see Connect your account | off |
 | `--quest N` | passive points from quests. With this the unspent points follow from your level | not used |
 | `--last FOLDER` | an earlier plan. It is kept unless a new one is more than 1% better, so the tree does not change its mind every level | none |
-| `--secs N` | longest time to look for a better tree. It stops earlier when two rounds in a row bring nothing | 12 |
+| `--secs N` | longest time to look for a better tree. It stops earlier when two rounds in a row bring nothing | 40 |
 | `--free` | may also refund nodes the calculator sees no value in | off |
 
 Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.svg` (picture), `plan.build` (for the in-game Build Planner), `plan.xml` (opens in Path of Building).
