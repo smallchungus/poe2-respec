@@ -47,3 +47,8 @@ finally:
     print('wall %.0f s, %d calculators started, %.0f s of processor time in all, %.0f s answering'%(time.time()-T0,len(all_),sum(cpu(p._handle) for p,_ in all_),sum(v[1] for v in d.values())))
     for k,(n,c) in sorted(d.items(),key=lambda x:-x[1][1]): print('%-24s %3d times %6.0f s, each %.1f'%(k,n,c,c/n))
     print('%d cores, %d calculators at a time, %.1f GB free'%(os.cpu_count(),calc.CALCS,calc.free())); [print('%5.0f s  %s'%m) for m in marks]; q=json.load(open(O+'/plan.json',encoding='utf8')); print([(round(x['before']),round(x['after'])) for x in q['skills']],len(q['refund']),len(q['take']),q['press'],q['score']); [print('%6.0f to %4.0f  %-24s %5.0f s of work'%(a,a+b,(x+' '+k)[:24],c)) for x,k,a,b,c in sorted(rows,key=lambda r:r[2])]
+    # what was decided, to compare two versions
+    try:
+        R=json.load(open(O+'/road.json',encoding='utf8')); print('GEMS '+' | '.join('%s: %s'%(n,x[0]) for n,x in sorted(R['sup'].items()))); print('BUFFS '+', '.join(b['skill'] for b in R['buffs'])); print('WORTH',R['score'],R['first'])
+    except Exception as e: print('no road',e)
+    print('TREE '+','.join(sorted((str(n['id']) for n in q['take']),key=int))); print('SKILLS',[(x['name'],round(x['after'],1)) for x in q['skills']],{k:round(v) for k,v in q['after'].items() if isinstance(v,(int,float))})
