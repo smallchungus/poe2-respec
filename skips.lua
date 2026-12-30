@@ -1,0 +1,31 @@
+-- Lines that the score leaves out on purpose, and why. test_lines.lua fails when a passive or a coin has a line that is neither in the math nor here,
+-- so nothing is left out without somebody having looked at it. The patterns are for the line in small letters.
+-- A reason is about the combos this tool makes: attacks with daggers, traps, Marks and Shroud. With another weapon or class, read this list again.
+local SKIP={
+ {"Needs Bleeding, and nothing here makes enemies Bleed",{"bleed","blood loss"}},
+ {"Needs a flask or a charm, and the score plays without them",{"flask","charm","cost efficiency of attacks if you've$","from mana before life if you've$","^increases and reductions to mana regeneration rate also$"}},
+ {"Needs a Heavy Stun, which this score does not count",{"heavy stun","stun buildup","light stun","stun threshold during","knock back","knockback"}},
+ {"Slows the enemy, which this score does not count",{"slow magnitude","chill magnitude","hinder","maim","non%-damaging ailments"}},
+ {"Life, mana or Energy Shield you get back is not in the life score, which is about how big a beating you can take",{"recoup","leech","recover %d+%% of maximum life","regenerate %d+%% of maximum life","life recovery","life regeneration rate","recharge","cannot recover energy shield","regenerate %d+%% of maximum mana per second if","arcane surge"}},
+ {"Only against ailments, burning ground and Critical Hits that hit you, which the life score does not play",{"inflicted on you","inflicted on you while","immune to","cannot be inflicted on you","remove %a+ ","remove a curse","remove all damaging","unaffected by","damage over time if you","corrupted blood","deflected critical hits","critically hit while","against critical hits","ignites you cause are reflected","cannot be electrocuted","applied to you"}},
+ {"Works on armour, and only in some moments. This score is for evasion and Energy Shield",{"defend with","more armour from equipped boots","armour break taken"}},
+ {"Needs hits on enemies far away, and these combos are fought up close",{"after 7 metres","no enemies within 3m"}},
+ {"Freezes with the dagger or an Empowered attack, and those deal no Cold damage here",{"immobilisation buildup with ambushing","freeze buildup with empowered","consumed freeze"}},
+ {"Only a choice you make on the tree, the choice itself is counted",{"tattoo of","relic$","'s lesson","goddess of justice","^elusive shade$","^veil of night$","^izaro's prototype$","^maligaro's perfection$","^target: cadigan's forge$","^venom draught of","^adapt to the highest","^stay within 1%.5 metres"}},
+ {"A story line, or something outside a fight",{"^you infiltrated","^you discovered","^you secretly","drop prospero's coins","^unlocks:","sprint","dodge rolling","stealth detection range","movement speed penalty"}},
+ {"Said another way in the math: Dart Traps are thrown with every Trap",{"^trigger dart traps"}},
+ {"Only matters in the second or two that you are hidden, and Shroud ends at your first stab",{"deflected hits do not break stealth"}},
+ {"The game's text does not say that a Shade that runs out counts as one that died",{"when your shades die","shadowcloak"}},
+ {"Poison ignores it: only its own strength, the hit and its duration count",{"chaos damage over time per"}},
+ {"Needs at least 5 support gems of each colour",{"^1%% to all maximum elemental resistances if","least 5 red"}},
+ {"Reserves instead of losing life, and the calculator has no Nightguard",{"nightguard"}},
+ {"Longer effects after a Freeze, which these combos do not wait for",{"skill effect duration"}},
+ {"Which modifiers it gives is luck, and the game's files do not list them",{"cadigan's masterwork"}},
+ {"One Boosted strike in 6 seconds, and it is aimed at one enemy",{"boosted skills have %d+%% increased area"}},
+ {"Needs Shock that spreads or grows, and Shock from these skills is rare",{"shocking hits","does not contribute to shock"}},
+ {"Costs a little and gives nothing to these combos",{"lose 3%% of maximum life and energy shield when you use a chaos skill"}},
+ {"Marks Blind the ones around the enemy, not the one you mark",{"enemies near enemies you mark"}},
+ {"Only one Fragment can hit an enemy, and it goes off soon enough",{"fragment skills fire","detonation time"}},
+ {"No skill in these combos has or makes one",{"power charge","frenzy charge","endurance charge","gain a charge","remove charges","number of power","%f[%a]combo%f[%A]","glory","banner","minion","companion","allies in your presence","warcr","totem","parry","parried","parrying","raise shield","blocked","blocking","chance to block","shapeshift","human form","grenade","fissure","slam","aftershock","final strike","echo","cascad","repeatable","non%-channelling","maximum base critical hit chance for spells","buried blade","puppet master","sand disk","jagged ground","sealed skill","invocation","invoked","archon","infusion","offering","corpse","defiler","decay on","plant","overgr","storm and plant","have 75%% less duration","cost 50%% less","axes","sword skills","with spears","bow attack","arrows gain","bolts fired","expend ammunition","crossbow","quarterstaff","unarmed","item evasion on equipped","%f[%a]stance%f[%A]","champion of","master of the arena","satiated","blood ground","blood fever","defile","bone spell","curse","hexe","channelling","%f[%a]rage%f[%A]","adaptation cannot","heat gain","boosted skills? you","ancestrally boosted","ground surfaces","remnant","killing blow with","pinned","unpinned","you pin","pin duration","daze","electrocut","maimed","fully armour break","armour break","break %d+%% increased armour","consuming a shock","exposure","chilled ground","ignited ground","shocked ground","elemental damage type for","different grenade","at least 8 seconds","another different elemental","of the same type","limit for %a+ skills","forking","thaumaturgical","^gain 4%% of damage as extra fire damage for$","burning enemies you kill","tenth of their maximum life"}},
+}
+function skipped(l) l=l:lower():gsub("^%s*%+",""):gsub("\n"," ") for _,x in ipairs(SKIP) do for _,p in ipairs(x[2]) do if l:find(p) then return x[1] end end end end

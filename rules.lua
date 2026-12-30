@@ -2,6 +2,7 @@
 -- When a patch changes a text, the pattern stops fitting and the calculator names the rule, instead of scoring with an old number.
 local TEXT=LoadModule("Data/KeywordPopups")
 local function text(id) return ((TEXT[id] and TEXT[id].description or ""):gsub("%[[^%]|]*|([^%]]*)%]","%1"):gsub("[%[%]]",""):gsub("%s+"," ")) end
+function constant(skill,name) for _,s in ipairs(data.skills[skill].statSets) do for _,c in ipairs(s.constantStats or {}) do if c[1]==name then return c[2] end end end error("USERMSG The game's data about "..skill.." has changed, so a combo rule has to be checked: "..name,0) end
 local function read(id,pattern) local v=text(id):match(pattern) return v and (tonumber(v) or true) or error("USERMSG The game's text about "..id.." has changed, so a combo rule has to be checked: "..pattern,0) end
 RULE={
   impale=read("Impale","stores (%d+)%% of the Pre%-mitigation Physical")/100, -- share of the hit an Impale stores
@@ -11,8 +12,10 @@ RULE={
   darkness=read("Darkness","deal (%d+)%% more damage per")/100, darkmax=read("Darkness","have (%d+) maximum Darkness"),
   shades=read("Shade","Limit of (%d+)"), shadetime=read("Shade","duration of (%d+) seconds"),
   freeze=read("Freeze","lasts (%d+) seconds on non%-players"), bosspops=1+read("Freeze","or (%d+) additional times from Unique"),
+  shock=read("Shock","take (%d+)%% increased damage")/100, shocktime=read("Shock","or (%d+) seconds on non%-players"),
   power=read("Power","Unique monsters always have (%d+) Power"), -- what a boss counts as for warcries
-  intimidate=read("Intimidate","inflicts (%d+)%% increased damage taken")/100,
+  intimidate=read("Intimidate","inflicts (%d+)%% increased damage taken")/100, cowed=read("Intimidate","and (%d+)%% reduced damage dealt")/100, cowedtime=read("Intimidate","default duration of (%d+) seconds"),
+  hulk={read("HulkingForm","(%d+)%% increased Maximum Life").."%% increased maximum Life","Gain "..read("HulkingForm","Gain (%d+)%% of Damage as Extra Physical").."%% of Damage as Extra Physical Damage",read("HulkingForm","(%d+)%% increased Area of Effect for Attacks").."%% increased Area of Effect for Attacks"},
   wither=read("Withered","applies (%d+)%% increased Damage Over Time Taken")/100, withers=read("Withered","up to (%d+) times"), haunted=read("Haunted","deal (%d+)%% more damage over time")/100,
   echo=1-read("Echo","deals (%d+)%% less damage")/100, -- a Shade repeats a melee Ambush
   marked=read("PrimedFreeze","and Unique at (%d+)%%"), -- Freezing Mark: freeze buildup a boss needs
@@ -25,7 +28,24 @@ RULE={
   frozenrest=data.gameConstants.FreezeModifierDuration, -- seconds in which a boss that was frozen hardly builds up again
   rearm=4, -- seconds until a rearmed trap can go off again. The game's tables: TrapImplicitRearmAfterTime1
   relapse=data.gameConstants.AssasinNecroticPoisonDurationOverrideMs/1000, -- Lethal Venom: seconds that a Poison lasts when it comes back as a Necrotic one
+  -- bonuses that come and go, see moods.lua
+  blind=read("Blind","lasts for (%d+) seconds"), alert=data.gameConstants.HighAlertOnStealthBrokenDuration, weaks=read("CriticalWeakness","stack up to (%d+) times"), weaktime=read("CriticalWeakness","each stack lasts for (%d+) seconds"),
+  tox=read("Neurotoxin","1%% for every (%d+)%% of the target")/100, toxmost=data.gameConstants.MaxNeurotoxinPercentAppliedPerHitVsUnique, toxgone=read("Neurotoxin","do not gain any for (%d+) seconds"), numb=read("Neurotoxin","Immobilises the target for (%d+) seconds"), numbed=read("Neurotoxin","takes (%d+)%% increased Chaos damage")/100, numbrest=read("Neurotoxin","immune to Neurotoxin for (%d+) seconds"),
+  vamp=read("VampiricBoost","deal (%d+)%% more Physical"), splash=read("MeleeSplash","radius of Splash damage is ([%d.]+) metres"), deflect=read("Deflect","preventing (%d+)%%")/100,
+  held=1+constant("IzarosPrototypePulsePlayer","izaros_prototype_triggered_hazards_damage_+%_final")/100, -- Izaro's Prototype: what a held Trap still deals when a pulse sets it off
+  vent=constant("FragmentsOfThePastPlayer","ice_volcano_fires_projectiles_every_x_ms")/1000, ventfor=constant("FragmentsOfThePastPlayer","base_skill_effect_duration")/1000, -- Fragments of the Past: the volcano throws Ice Fragments this often, for this long
+  goat=data.skills.CreateShadeScapegoatPlayer.levels[1].cooldown, slink=data.skills.IntoTheShadowsPlayer.levels[1].cooldown, -- seconds between two Shades of Scapegoat, and two times that Into the Shadows hides you
+  read("HighAlert","(Unique monsters cannot be Blinded while on High Alert)"), read("CorruptedBlood","(equal amount of Corrupted Blood to double the amount of Life lost)"), read("ReapersTouch","(when Hitting a Normal or Magic target to give that Hit Culling Strike and infinite)"), read("VampiricBoost","(can Empower skills)"),
+  streaks={{25,read("Killstreak","25: (%d+)%% More Evasion and Energy Shield"),"%d%% more Evasion Rating"},{25,read("Killstreak","25: (%d+)%% More"),"%d%% more maximum Energy Shield"},{150,read("Killstreak","150: (%d+)%% increased Damage"),"%d%% increased Damage"},{250,read("Killstreak","250: (%d+)%% increased Skill Speed"),"%d%% increased Skill Speed"},{450,read("Killstreak","450: (%d+)%% increased Movement Speed"),"%d%% increased Movement Speed"}}, -- what a Killstreak gives, and from how many
+  streakcrit={600,read("Killstreak","600: Gain (%d+)%% increased Critical Hit chance per second up to 40%%")}, streakscare=350, read("Killstreak","350: (Intimidate enemies in your Presence on kill)"),
+  -- counted in the game's files (gamedata/monsters.txt): how many of the 231 bosses are of a kind
+  demons=19/231, undead=39/231, beasts=44/231, constructs=37/231, vary=.2, -- vary: hits of nearly every monster differ by 20% up or down
   -- typed by hand, because the game's files do not say. Only a recording of a fight can prove these
+  hurt=5, -- a guess: seconds between two hits you take, for what happens when you are hit
+  streak={300,700}, -- a guess: Killstreak at the end of an area in the campaign, and of a map from level 65. Packs get half, since they come before that
+  vents=.5, -- a guess: how many of those throws hit the boss
+  reaps=1, -- a guess: Reaper's Touch you have for each pack. A rare monster gives 5, and there is one in about five packs
+  stand=.5, -- a guess: how much of the time you can fight on a Leyline while there is one
   knives=4, clouds=1, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife)
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less
   fight=60, -- seconds a boss fight takes. Your mana has to last that long, without a flask

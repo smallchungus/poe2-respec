@@ -19,7 +19,7 @@ local names={} for _,p in ipairs(base.parts) do names[p.name]=true if not seen[p
 -- a combo is a list of blocks {skill, times}. Skill 0 is half a second of dodging.
 local function blocks(s) local b={} for _,i in ipairs(s.seq) do local n,k=0,1 if i<0 then k=math.ceil(-i*2) else n=s.parts[i].name end if b[#b] and b[#b][1]==n then b[#b][2]=b[#b][2]+k else b[#b+1]={n,k} end end return b end
 local START,DODGE=blocks(base),typed and not PACK
-local function getter() local m={} return function(g,a) local k=g*1e6+a+SHARDS*1e9+TALLY[1]*1e11+TALLY[2]*1e12 if not m[k] then m[k]=ask(g,a) end return m[k] end end
+local function getter() local m={} return function(g,a) local k=g*1e7+a+SHARDS*1e9+TALLY[1]*1e11+TALLY[2]*1e12 if not m[k] then m[k]=ask(g,a) end return m[k] end end
 local function limits(s) local still,run,most=0,0,0 for _,p in ipairs(s.parts) do if p.still then still=still+p.t end end
   for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) else run=0 end end end if not typed and run>=2*#s.seq then most=99 end return still/s.info.time,most,s.gap/s.info.time end
 local function rate(s,get) if PACK then if not s.X then packread(s,get) end return (packs(s,get,{})) end return (loopdmg(s,get,{})) end

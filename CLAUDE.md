@@ -7,4 +7,6 @@ Search the game's own data first, before reading `pob/` or decoding game files a
 - `python check_game.py --ask "words"` says which numbers Path of Building or this tool reads, and which nobody does.
 
 A column named `?12` is one that nobody has worked out yet. Do not guess what it means.
+Before you say that a line is not in the math, look in `skips.lua`: every line of the tree, the Shadow ascendancies and the coins is either read or listed there with a reason, and `test_lines.lua` checks that. A bonus that comes and goes during a fight belongs in `moods.lua`, so that the formula (`core.lua`) and the replay (`packs.lua`) share it.
+
 The code that plays a fight out is not in the game's files. Whether two effects work together takes a recording, see `damage.py`.
