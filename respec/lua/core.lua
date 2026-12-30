@@ -48,7 +48,10 @@ local LINES={{"(%d+)%% increased damage with ambushing skills$","Damage","INC","
 local function clean(l) return (l:lower():gsub("%b{}",""):gsub("^%s*%+?","")) end
 local function when(c) return {type="Condition",var=c} end
 function condline(l) l=clean(l) for _,x in ipairs(LINES) do local v=l:match("^"..x[1]) if v then return x,tonumber(v) or x.is or 100 end end end
-do local parse=modLib.parseMod modLib.parseMod=function(l,...) local x,v=condline(l) if not x then return parse(l,...) end
+-- Defences are for when you do get hit, so there "if you have been Hit Recently" holds. The calculator takes it that you were not, and damage keeps that.
+local GUARD={} for n in ("Evasion Armour ArmourAndEvasion EvasionAndEnergyShield ArmourAndEnergyShield Defences EnergyShield DeflectionRating DeflectChance EvadeChance BlockChance DamageTaken DamageTakenWhenHit PhysicalDamageTaken ElementalDamageTaken FireDamageTaken ColdDamageTaken LightningDamageTaken ChaosDamageTaken PhysicalDamageReduction"):gmatch("%a+") do GUARD[n]=true end
+local function hurt(l) for _,m in ipairs(l or {}) do if GUARD[m.name] then for _,t in ipairs(m) do if t.type=="Condition" and t.var=="BeenHitRecently" then t.var="Hurt" end end end end return l end
+do local parse=modLib.parseMod modLib.parseMod=function(l,...) local x,v=condline(l) if not x then local y,e=parse(l,...) return hurt(y),e end
     local t={} local function add(text,cond) for _,y in ipairs(parse(text) or {}) do if cond then y[#y+1]=when(cond) end if x.type then y[#y+1]={type="SkillType",skillType=SkillType[x.type]} end if x.no then y[#y+1]={type="Condition",var=x.no,neg=true} end t[#t+1]=y end end
     if x.as then for _,text in ipairs(type(x.as)=="table" and x.as or {x.as}) do add(text:format(math.floor(v*(x.times or 1)+.5)),x[4]) end return t end
     if x.each then for i=1,4 do add(x.each:format(v),x[4]..i) end return t end if x.streak then for _,s in ipairs(RULE.streaks) do add(s[3]:format(s[2]),"Streak"..s[1]) end return t end
@@ -71,6 +74,8 @@ function fresh() wipeGlobalCache() CF=CF or build.calcsTab:GetMiscCalculator() e
 -- Throwing a trap makes a Hazard, but Path of Building only marks the throw as one, so "increased Hazard Damage" never reached the blast.
 for _,e in pairs(data.skills) do if e.skillTypes and e.skillTypes[SkillType.TriggeredByTrap] then e.skillTypes[SkillType.Hazard]=true end end
 if ISJSON then loadBuildFromJSON(readfile(IN)) else loadBuildFromXML(readfile(IN),"b") end
+-- GEAR: a character that was just imported. The build stays as it is, but wears this
+if env("GEAR") then for name,s in pairs(build.itemsTab.slots) do if not name:find("Jewel") then s:SetSelItemId(0) end end for _,x in ipairs(require("dkjson").decode(readfile(env("GEAR"))).equipment) do build.importTab:ImportItem(x) end build.itemsTab:PopulateSlots() end
 runCallback("OnFrame")
 if __mainObject__.promptMsg then error("Path of Building could not open this build: "..__mainObject__.promptMsg,0) end -- it shows that in a window and goes on, with the build from before
 local I=build.configTab.input
@@ -86,12 +91,12 @@ if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then
 for _,n in pairs(sp.tree.nodes) do for _,o in ipairs(n.options or {}) do if o.name=="Maligaro's Perfection" then o.sd={"Extract an additional Impale on Hit"} end end end for _,n in pairs(sp.nodes) do if n.dn=="Maligaro's Perfection" then n.sd={"Extract an additional Impale on Hit"} end end
 -- adds a bonus to a list that belongs to the tree. The next question may be about another build, so again.lua cuts the lists back to how long they were
 modLib.added=modLib.added or {} local function give(l,m) modLib.added[l]=modLib.added[l] or #l l:AddMod(m) end
-local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" give(n.modList,m) end end end end
+local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true hurt(n.modList) for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" give(n.modList,m) end end end end
 -- a passive that lets you pick one of several: takes the i-th. Its list of effects is the same one every time, so what this adds to it is only added once
 function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
 for _,n in pairs(sp.nodes) do tell(n) end
 do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=function(self) local f,base=make(self)
-    return function(ov,...) local c={NOW} if NOW=="Shade" then c[2]="Ambushing" elseif NOW=="Whispers" then c[2]="Empowered" end for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end for i=1,TALLY[1] do c[#c+1]="Haz"..i end for i=1,TALLY[2] do c[#c+1]="Pois"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end
+    return function(ov,...) local c={"Hurt",NOW} if NOW=="Shade" then c[3]="Ambushing" elseif NOW=="Whispers" then c[3]="Empowered" end for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end for i=1,TALLY[1] do c[#c+1]="Haz"..i end for i=1,TALLY[2] do c[#c+1]="Pois"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end
       local _,fast,skip=... if fast then skip=fast.skipEHP and not fast.whole end if skip then return few(f,ov,...) end return f(ov,...) end,base end end
 local AG=not ISJSON and build.mainSocketGroup or nil local AS=AG and G[AG] and G[AG].mainActiveSkill -- the skill the build's author picked
 -- Traps can only be thrown with a trap weapon. Path of Building does not know, and would throw them with the other weapon set.
@@ -453,7 +458,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   for _,p in ipairs(parts) do if p.mark then mute(G[p.g]) end end
   best[2].main=true local t,puts,takes={},false,false for i,p in ipairs(parts) do t[i]=p.name..(p.n>1 and " x"..p.n or "") puts=puts or p.puts>0 takes=takes or p.takes>0 end IMPALE=puts and takes if gap>0 then t[#t+1]=string.format("Dodge %gs",gap) end
   -- ponytail: on a boss with an ailment every hit counts as one on an enemy with ailments, the first of the fight too. On packs none does
-  ON.Extracted=IMPALE or nil ON.Ailment=ail or nil ON.StealthBrokenRecently=STEALTH or nil ON.Alert=STEALTH or nil ON.KillsPoisoned=PACK>0 and POISON or nil for i=1,4 do ON["Cast"..i]=casts>=i or nil ON["Stab"..i]=stabs>=i or nil end for _,x in ipairs(RULE.streaks) do ON["Streak"..x[1]]=streak(PACK>0)>=x[1] or nil end EMPOWERS=nova and STEALTH or emp~=nil ON.Ailing=ail and PACK==0 or nil ON.BoostKills=PACK>0 and own.boost and best[2].strike or nil ON.Lit=burns and PACK>0 or nil ON.Burns=burns and PACK==0 or nil ON.KilledRecently=PACK>0 or nil for _,p in ipairs(parts) do if p.attack and p.hits0 and not(p.stealth and PACK>0) then if p.melee then ON.HitMeleeRecently=true elseif p.proj then ON.HitProjectileRecently=true end end end if redo then fresh() end
+  ON.DodgeRolledRecently=gap>0 or nil ON.Extracted=IMPALE or nil ON.Ailment=ail or nil ON.StealthBrokenRecently=STEALTH or nil ON.Alert=STEALTH or nil ON.KillsPoisoned=PACK>0 and POISON or nil for i=1,4 do ON["Cast"..i]=casts>=i or nil ON["Stab"..i]=stabs>=i or nil end for _,x in ipairs(RULE.streaks) do ON["Streak"..x[1]]=streak(PACK>0)>=x[1] or nil end EMPOWERS=nova and STEALTH or emp~=nil ON.Ailing=ail and PACK==0 or nil ON.BoostKills=PACK>0 and own.boost and best[2].strike or nil ON.Lit=burns and PACK>0 or nil ON.Burns=burns and PACK==0 or nil ON.KilledRecently=PACK>0 or nil for _,p in ipairs(parts) do if p.attack and p.hits0 and not(p.stealth and PACK>0) then if p.melee then ON.HitMeleeRecently=true elseif p.proj then ON.HitProjectileRecently=true end end end if redo then fresh() end
   local s={name=table.concat(t," + "),g=best[2].g,a=best[2].a,w=1,parts=parts,seq=seq,gap=gap,stealth=STEALTH,emp=emp,nova=nova,after=after,kind=kind,flags=flags(),on=ON} SET[kind]=s
   -- skills that work without a press. s.aids: the spirit gems among them, see packs.lua
   s.aids={} for i,g in ipairs(G) do for j,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do local e=k.activeEffect local id=e.grantedEffect.id if TRAPS and id=="ReleaseToxinsPlayer" then s.tox={g=i,a=j+PACK} CLOUDY=true elseif AIDS[id] then s.aids[AIDS[id]]={g=i,a=j,e=e.grantedEffect,lv=e.level} end end end return s end

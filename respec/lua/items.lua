@@ -38,4 +38,5 @@ for n,raw in ipairs(every) do if n%of==sh then pcall(function() local x=new("Ite
       for _,a in ipairs{"Str","Dex","Int"} do local m=num(r.o["Req"..a])-num(r.o[a]) if m>0 and m>num(now.o["Req"..a])-num(now.o[a]) then v=nil end end end -- not enough of an attribute to wear it
     if v and (not best or v>best[1]) then best={v,name,d,e} end end end
   if not best or lv>LV then return end local line,many=nil,0 for _,m in ipairs(x.explicitModLines or {}) do for w in pairs(use) do if m.line:find(w) and not m.line:find(" on [Yy]ou") and not m.line:find("^Cannot be") and not m.line:find("^Immun") then line=line or m.line many=many+1 end end end
+  for _,m in ipairs(x.explicitModLines or {}) do if m.line:find("^You have no ") or m.line:find("^Your .* zero") then line=m.line end end -- the price comes first
   if best[1]>.01 then print(string.format("UNIQUE|%s|%s|%s|%d|%.4f|%.4f|%.4f|%s|%d",best[2],x.title or x.name,tostring(x.baseName),lv,best[1],math.exp(best[3])-1,math.exp(best[4])-1,line or "",many)) end end) end end
