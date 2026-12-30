@@ -63,7 +63,7 @@ class App(Look):
     def wishes(s): return dict(w=s.w,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=s.gem)
     def save(s): json.dump(s.state,open(DATA+'/state.json','w',encoding='utf8'))
     def play(s):
-        f=s.out+'/plan.json'; p=json.load(open(f,encoding='utf8'))
+        f=s.out+'/plan.json'; p=connect.load(f)
         if p['steps'] and len(p['steps'][0])<4: p['steps']=placed(p,tree(p['class'],p['ascendancy']))[1]; json.dump(p,open(f,'w',encoding='utf8')) # a plan from before the map
         s.r.withdraw(); s.proc and s.state.update(s.wishes()); o=Overlay(s.r,s.out,s.state,s.save,s.back)
         if s.proc: o.job=dict(out=s.out,old=s.old,auto=None,seen=0,t=s.t,say='Working on it',log=s.out+'/log.txt',p=s.proc); s.proc=None # still working on the rest: the overlay shows it as it comes in
@@ -92,16 +92,16 @@ class App(Look):
         f=s.out+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
         if s.proc.poll() is None:
             if t!=s.seen: # the plan grows while the rest is still being worked out
-                s.seen=t; q=json.load(open(f,encoding='utf8')); s.doing=q.get('busy')
+                s.seen=t; q=connect.load(f); s.doing=q.get('busy')
                 if q.get('steps') and 'after' in q: s.ready(); s.show()
             s.busy.config(text='%s... %d s'%(s.seen and s.doing or ('Trying every set of skills' if s.auto else 'Trying thousands of trees'),time.time()-s.t)); return s.r.after(200,s.wait)
         code,s.proc=s.proc.returncode,None
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=open(s.out+'/log.txt',encoding='utf8',errors='replace').read().strip().splitlines(); s.out=s.old; s.plan and s.ready(); return s.tell('That did not work. '+(e[-1][:400] if e else 'No reason was given.'),BAD)
-        q=json.load(open(s.out+'/plan.json',encoding='utf8'))['press']; s.combo.set(q['boss']); s.clear.set(q['pack'])
+        q=connect.load(s.out+'/plan.json')['press']; s.combo.set(q['boss']); s.clear.set(q['pack'])
         s.state.update(out=s.out,step=0,combo=q['boss'],clear=q['pack'],**s.wishes()); s.save(); s.src.set(''); s.ready(); s.tell('Your new plan is ready.',GOOD)
     def ready(s):
-        p=s.plan=json.load(open(s.out+'/plan.json',encoding='utf8')); s.better=[(v,f,t) for v,f,t in((s.combo,p.get('better'),'Stronger on a boss'),(s.clear,p.get('better_clear'),'Clears faster while you walk')) if f]
+        p=s.plan=connect.load(s.out+'/plan.json'); s.better=[(v,f,t) for v,f,t in((s.combo,p.get('better'),'Stronger on a boss'),(s.clear,p.get('better_clear'),'Clears faster while you walk')) if f]
     def switch(s):
         [v.set(f['text']) for v,f,t in s.better]; s.auto=False; s.src.set(''); s.start()
     def planner(s):

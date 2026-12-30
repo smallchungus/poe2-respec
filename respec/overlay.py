@@ -57,7 +57,7 @@ class Overlay(Look):
     def head(s,t,right='',cmd=None): s.line(t,right,DIM,GOLD,True,pady=(14 if s.view.winfo_children() else 0,5),size=9,cmd=cmd)
     # what is on screen
     def load(s,out):
-        p=s.plan=json.load(open(out+'/plan.json',encoding='utf8')); s.out=out; s.at=s.state.get('step',0) if out==s.state.get('out') else 0; s.steps=p.get('steps') or []; c=p.get('coach'); s.coach=c if isinstance(c,dict) and 'gems' in c else {}
+        p=s.plan=connect.load(out+'/plan.json'); s.out=out; s.at=s.state.get('step',0) if out==s.state.get('out') else 0; s.steps=p.get('steps') or []; c=p.get('coach'); s.coach=c if isinstance(c,dict) and 'gems' in c else {}
         q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); g=(p.get('ask') or {}).get('gem'); s.state['gem']=max(g,s.state['gem']) if g and s.state.get('gem') else s.state.get('gem',g); s.note=p.get('note') or s.note; s.gifts=p.get('quests') or s.gifts
         f=out+'/input.json'; name=json.load(open(f,encoding='utf8')).get('name') if os.path.isfile(f) else None
         if s.log is None or s.log.name!=name: s.log=Q.Log(name); s.log.read()

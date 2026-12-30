@@ -29,7 +29,7 @@ CALCS=max(2,min(8,(os.cpu_count() or 4)//2,int(free()/.7))) # how many calculato
 IDLE=[]; BUSY=threading.Semaphore(CALCS+2)
 def warm(n):
     """Starts calculators ahead of time. Loading Path of Building takes one about two seconds, and it can do that while others work."""
-    while len(IDLE)<min(n,CALCS): IDLE.append(subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x4000))
+    while len(IDLE)<min(n,CALCS+1): IDLE.append(subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x4000))
 atexit.register(lambda:[p.kill() for p in IDLE])
 def lua(script,**env):
     with BUSY: return ask(script,env)

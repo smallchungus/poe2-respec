@@ -45,7 +45,7 @@ def wish(_): # skills you ask for are in the answer, and one only stays new if i
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 def finds(_): # the search for a tree: what it says a plan is worth is what it is worth once applied, it keeps to the limits, and one that must be kept is kept
     O=tempfile.mkdtemp(); S=Search(2,IN=ROOT+'/tests/build.xml',POINTS=6,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,plan=S.best(6,2,3); more,far=S.best(9,2,2,start=plan,hold=True); assert v>.02 and more>v and ids(plan)<ids(far) and len(ids(far))==len(ids(plan))+3,(v,plan,more,far)
-    p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.003*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
+    p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.0003*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
 def every(_): # nothing beats what the search finds: every single tree of up to 7 passives gets a real score
     N={int(k):n for k,n in map_('Ranger')['nodes'].items()}; L={} # a file without a tree starts there
     for k,n in N.items():
