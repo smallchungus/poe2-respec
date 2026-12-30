@@ -13,6 +13,7 @@ for f in('src/Modules','src/Classes','src/Data','runtime/lua'): cp('pob/'+f,A+'/
 # Python: only the parts that the app's own files ask for, the way Python's own small download is made
 f=modulefinder.ModuleFinder(path=['respec',B+'/Lib',B+'/DLLs'],excludes=['pydoc','doctest','pdb','unittest','test','xmlrpc','multiprocessing']); own=glob.glob('respec/*.py')
 for p in own: f.run_script(p)
+for n in('encodings.idna','_strptime'): f.import_hook(n) # Python itself loads these when it goes online or reads a date, so no file asks for them
 parts={n:m.__file__ for n,m in f.modules.items() if m.__file__ and os.path.normcase(os.path.abspath(m.__file__)).startswith(os.path.normcase(B))}
 for p in glob.glob(B+'/Lib/encodings/[!_]*.py'): parts.setdefault('encodings.'+os.path.basename(p)[:-3],p)
 os.makedirs(A+'/py/DLLs')

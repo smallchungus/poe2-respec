@@ -11,6 +11,12 @@ s=order(p(0)); assert [a for a,_ in s]==['refund','take','refund','take'] and s[
 o=[n(1,[0,3]),n(2,[0,3]),{**n(3,[1,2]),'needs':[1,2]}]
 try: order(dict(starts=[0],points=0,orig=o,take=[],refund=[o[0]],final=[{'id':2,'mode':0},{'id':3,'mode':0}])); raise SystemExit('should have refused')
 except AssertionError: pass
+# a next level may take a passive again that the plan refunds now
+from optimize import later
+assert later('-1,3,4,5','-1,-2,3')=={2,4,5}
+# a plan can be replaced while a window is reading it
+import connect,tempfile,threading
+d=tempfile.mkdtemp(); [open(d+'/'+f,'w').write(t) for f,t in(('a','[1]'),('b','[2]'))]; f=open(d+'/a'); threading.Timer(.3,f.close).start(); connect.swap(d+'/b',d+'/a'); assert connect.load(d+'/a')==[2]
 from overlay import verdict
 for v,w in(((5,2,2,''),'Better'),((-3,-1,-1,''),'Worse'),((0,.1,0,''),'No real change'),((5,-4,-6,''),'More damage, less defence'),((9,9,9,'short 5 Str'),"Can't wear it yet")): assert verdict(*v)[0]==w,(v,w)
 from trees import layout,tree,where

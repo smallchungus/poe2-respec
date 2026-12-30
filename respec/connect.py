@@ -4,6 +4,15 @@ Every program needs its own client id from Grinding Gear Games for this. Put it 
 python respec/connect.py OUT.json "Character name" """
 import base64,ctypes,hashlib,http.server,json,os,re,secrets,sys,time,urllib.error,urllib.parse as up,urllib.request as ur,webbrowser
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); SITE='https://www.pathofexile.com/oauth/'; SCOPE='account:characters'; PORTS=49082,49083,49084 # the ports belong to the client id
+def patient(do,*a):
+    """Windows does not replace a file while another program reads it, and does not open one that is just being replaced. Both take a moment, so try again."""
+    for k in range(60):
+        try: return do(*a)
+        except PermissionError:
+            if k==59: raise
+            time.sleep(.05)
+def swap(a,b): patient(os.replace,a,b)
+def load(f): return patient(lambda:json.load(open(f,encoding='utf8')))
 def client():
     try: return open(DATA+'/client.txt',encoding='utf8').read().split()[0]
     except (OSError,IndexError): return None
@@ -18,7 +27,7 @@ def saved():
     try: t=json.loads(lock(open(DATA+'/login.bin','rb').read(),True)); return t if t['end']>time.time()+60 else None
     except (OSError,ValueError,KeyError): return None
 def save(q,end):
-    t=dict(access=q['access_token'],refresh=q.get('refresh_token'),until=time.time()+q.get('expires_in',0),end=end); f=DATA+'/login.bin'; open(f+'.tmp','wb').write(lock(json.dumps(t).encode())); os.replace(f+'.tmp',f); return t
+    t=dict(access=q['access_token'],refresh=q.get('refresh_token'),until=time.time()+q.get('expires_in',0),end=end); f=DATA+'/login.bin'; open(f+'.tmp','wb').write(lock(json.dumps(t).encode())); swap(f+'.tmp',f); return t
 def ask(u,data=None,key=None):
     h={'User-Agent':'poe2-tool/1.0','Accept':'application/json',**({'Authorization':'Bearer '+key} if key else {})}; return json.load(ur.urlopen(ur.Request(u,data and up.urlencode(data).encode(),h),timeout=30))
 def login(wait=300):

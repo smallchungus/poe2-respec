@@ -18,9 +18,9 @@ def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,
 def kept(O,name,key,make):
     """An answer that is still right for the next plan, so that the next click is quicker. Kept next to the plans."""
     f=keep(O,name,key)
-    if not os.path.isfile(f): q=make(); json.dump(q,open(f+'.tmp','w',encoding='utf8')); os.replace(f+'.tmp',f)
+    if not os.path.isfile(f): q=make(); json.dump(q,open(f+'.tmp','w',encoding='utf8')); connect.swap(f+'.tmp',f)
     return json.load(open(f,encoding='utf8'))
-def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),9]
+def goal(want,now): return [now['who'],max(LATE,min(95,now['level']+5)),sorted(want),10]
 def late(IN,O,want,w,L):
     """The same character at level 80: its strongest burst, what it needs for that, and the big passives. Only to look forward to: the plan for today does not wait for it or follow it."""
     A=grow(IN,O+'/late0.xml',LEVEL=L,NEW='any'); alone,*_=supports(O+'/late0.xml',w); have=[n for n in want if n in A['new'] or n in A['have']]
@@ -80,22 +80,25 @@ def before(last):
     except (TypeError,OSError,ValueError,KeyError,IndexError): return []
 def seek(IN,a,O,free,first=()):
     """The best tree for this build, written to plan.xml. Returns the plan, the same as text, and the calculators that are still open."""
+    if not Search.rows:
+        try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(r.split(':')[0][1:] for r in Search.rows.split(';'))
+        except (TypeError,OSError): pass
     S=Search(CALCS,IN=IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); got=[]
     def full(plan): got.append((plan,O+'/try%d'%len(got))); return S.done(*got[-1]) # for real, with a choice for every attribute passive
     def fine(p): return p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])
-    # The last plan, or what the first round finds, is nearly always the best one. So it gets worked out while the others look for a better one.
-    [x.result() for x in S.up]; old=S.real(first,a.points,a.refund) if first else None; plan=old[1] if old and old[0]>0 else S.best(a.points,a.refund,a.secs,rounds=1)[1]
-    job=full(plan); _,more=S.best(a.points,a.refund,a.secs,start=plan); jobs=[job]+([full(more)] if more!=plan else []); warm(8)
-    ps=[(j.result(),x) for j,x in zip(jobs,got)]
+    # The last plan is often still the best one. So it gets worked out while the others look for a better one.
+    [x.result() for x in S.up]; old=S.real(first,a.points,a.refund) if first else None; good=old and old[0]>0; plan=old[1] if good else max(first,key=lambda p:S.tried[p][0]) if first else ''
+    jobs=[full(plan)] if good else []; _,more=S.best(a.points,a.refund,a.secs,start=plan); jobs+=[full(more)] if more!=plan or not jobs else []; warm(8)
+    open(O+'/moves.txt','w').write(Search.rows); ps=[(j.result(),x) for j,x in zip(jobs,got)]
     if not any(fine(p) for p,_ in ps): ps+=[(full(x).result(),got[-1]) for x in S.top(5,a.points,a.refund) if x not in(plan,more)][:2]
-    ps=[x for x in ps if fine(x[0])]; assert ps,'no plan survived being applied'; p,(plan,out)=max(ps,key=lambda x:x[0]['score']-.003*len(x[0]['refund'])); os.replace(out+'.xml',O+'/plan.xml')
+    ps=[x for x in ps if fine(x[0])]; assert ps,'no plan survived being applied'; p,(plan,out)=max(ps,key=lambda x:x[0]['score']-.0003*len(x[0]['refund'])); connect.swap(out+'.xml',O+'/plan.xml')
     for _,x in got:
         for e in('.xml','.json'):
             if os.path.exists(x+e): os.remove(x+e)
     return p,plan,S
 def total(p,w):
     """How good the finished plan is by itself, to compare plans for different combos of the same character."""
-    q=p['after']; return w*sum(x['weight']*math.log(max(x['after'],1e-9)) for x in p['skills'])+(1-w)*(math.log(q['ehp'])+math.log(q['hit']))/2-.003*len(p['refund'])
+    q=p['after']; return w*sum(x['weight']*math.log(max(x['after'],1e-9)) for x in p['skills'])+(1-w)*(math.log(q['ehp'])+math.log(q['hit']))/2-.0003*len(p['refund'])
 def rival(src,a,O,R,p,most=3):
     """How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So: a tree that may cost one of the combos a lot,
     the best presses on that tree, and then a proper tree for those. Combos of other skills that come close get their own gems and tree too. Returns the combos and the plan if that is better, or None."""
@@ -104,7 +107,7 @@ def rival(src,a,O,R,p,most=3):
     todo=[(boss[0],pack[0])]; key=lambda x:[sorted(names(c)) for c in x]; seen=[key((a.combo,a.clear))]
     for v,kind,c in R['close']:
         now=(c,a.clear) if kind=='boss' else (a.combo,c)
-        if v>.9 and key(now) not in seen and len(todo)<most: seen.append(key(now)); todo.append(now)
+        if v>.75 and key(now) not in seen and len(todo)<most: seen.append(key(now)); todo.append(now)
     for now in todo:
         if now==(a.combo,a.clear): continue
         b=copy.copy(a); b.combo,b.clear=now; b.secs=4; more=[n for n in names(*now) if n not in R['sup'] and n in R['alone']]; IN=O+'/next.xml'
@@ -114,31 +117,34 @@ def rival(src,a,O,R,p,most=3):
         except (SystemExit,AssertionError): continue # it does not work out for this character
         if total(q,a.weight)>best: best,got=total(q,a.weight),(*now,text)
     return got
+def later(far,start):
+    """What far takes on top of start. That can be a passive that start refunds: with more points it may be worth taking again."""
+    a,b=ids(far),ids(start); return {i for i in a-b if i>0}|{-i for i in b-a if i<0}
 def ahead(IN,a,O,p,plan,S):
     """The free points and the ones of the next levels as one plan, so that a big passive a few steps away is seen. With refunds in the plan it starts after those. None if there is nothing to take. What the last plan said stays, unless something is clearly better."""
     start=plan if p['refund'] else ''
     try: old=[x[3] for x in json.load(open(a.last+'/plan.json',encoding='utf8'))['steps'] if x[0]=='take' and -x[3] not in ids(start)]
     except (TypeError,OSError,ValueError,KeyError,IndexError): old=[]
-    _,far=S.best(a.points+10,len(p['refund']),5,start=start,hold=True,stay=','.join(map(str,sorted(ids(start)|set(old)))) if old else None); new=ids(far)-ids(start)
+    _,far=S.best(a.points+10,len(p['refund']),5,start=start,hold=True,stay=','.join(map(str,sorted(ids(start)|set(old)))) if old else None); new=later(far,start)
     if not new: return None
     lua('opt.lua',IN=O+'/plan.xml' if start else IN,OUT=O+'/ahead',TAKE=','.join(map(str,sorted(new))),TURN=1,POINTS=a.points+10,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/ahead.json',encoding='utf8'))
     return q if q['legal'] and not q['lost'] and q['take'] else None
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,99),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,8),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,99),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,12),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--auto',action='store_true',help='also work out what to press, on a boss and on packs, and plan the tree for that')
     a.add_argument('--fresh',action='store_true',help='get the character from pathofexile.com first'); a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(ROOT+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
     os.makedirs(a.out,exist_ok=True); O=os.path.abspath(a.out); note=''
     if a.fresh and a.build.endswith('.json'):
-        try: c=connect.character(json.load(open(a.build,encoding='utf8'))['name']); a.build=O+'/input.json'; json.dump(c,open(a.build+'.tmp','w',encoding='utf8')); os.replace(a.build+'.tmp',a.build)
+        try: c=connect.character(json.load(open(a.build,encoding='utf8'))['name']); a.build=O+'/input.json'; json.dump(c,open(a.build+'.tmp','w',encoding='utf8')); connect.swap(a.build+'.tmp',a.build)
         except SystemExit as e: note=str(e)+' This plan uses the character from last time.'
     if a.gem and a.build.endswith('.json'): a.gem=max(a.gem,connect.gemlevel(json.load(open(a.build,encoding='utf8'))))
     IN=read(a.build,O)
     shown=dict(note=note)
     def put(**k):
         """plan.json grows while the rest is still being worked out, so that the overlay can already show what is there."""
-        shown.update(k); json.dump(shown,open(O+'/plan.tmp','w',encoding='utf8')); os.replace(O+'/plan.tmp',O+'/plan.json')
+        shown.update(k); json.dump(shown,open(O+'/plan.tmp','w',encoding='utf8')); connect.swap(O+'/plan.tmp',O+'/plan.json')
     def plan(IN,R,C,after='',first=()):
         """The tree, the next levels, and with R (a combo and gems from road) the items and all other advice, for one setup."""
         nxt=[]; p,text,S=seek(IN,a,O,a.free or R,first or before(a.last)); T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
@@ -154,7 +160,7 @@ def main():
                 now=min(a.points,len(s))
                 if now:
                     lua('opt.lua',IN=IN,OUT=O+'/now',TAKE=','.join(str(n['id']) for _,n in s[:now]),POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/now.json',encoding='utf8'))
-                    if q['legal'] and not q['lost']: p,steps,clicks=q,s[:now],every[:now]; os.replace(O+'/now.xml',O+'/plan.xml')
+                    if q['legal'] and not q['lost']: p,steps,clicks=q,s[:now],every[:now]; connect.swap(O+'/now.xml',O+'/plan.xml')
                 if len(p['take'])==now: nxt=[(n,x) for (_,n),x in zip(s[now:],every[now:])]
             elif far: nxt=[(n,x) for (_,n),x in zip(s,every)]
             to=[n.get('to') or '' for _,n in steps]+[n.get('to') or '' for n,_ in nxt]; nxt=[x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,(_,x) in enumerate(nxt,1)]; every=clicks+nxt
@@ -174,6 +180,7 @@ def main():
     # When something changed since the last plan, like a level or a ring, its combo is most likely still the best one. So that comes first, and then the long look at every combo.
     new=not os.path.isfile(keep(O,'road',key)); Q=earlier(a.last,want,a.gem) if new else None; got=None
     if Q:
+        warm(9)
         try: A=grow(src,O+'/next.xml',**Q['k']); Q.update(level=A['level'],used=A['used']); got=full(Q,'Next: is another combo better?') if A['who']==Q['who'] else None
         except SystemExit: pass # it does not fit this character any more
     R=kept(O,'road',key,lambda:road(src,a,O,*((lambda **k:None,(Q['boss'],Q['pack'])) if got else (put,)))); ask='' if R.get('tested') else 'Next: is another combo better?'
@@ -185,7 +192,7 @@ def main():
         R['tested']=True; json.dump(R,open(keep(O,'road',key),'w',encoding='utf8'))
         if other: open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,'',other[2:])
     # both of these take a while the first time, and nothing above waits for them
-    C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,1]; put(busy='' if os.path.isfile(keep(O,'asc',key)) else 'Next: your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
+    C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,2]; put(busy='' if os.path.isfile(keep(O,'asc',key)) else 'Next: your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
     aim=goal(want,R); put(busy='' if os.path.isfile(keep(O,'late',aim)) else 'Next: a look at level %d'%LATE); q=kept(O,'late',aim,lambda:late(src,O,want,a.weight,aim[1]))
     C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Ascendancy by then',', '.join(q['asc']['plan'][-1]['big']).replace('Target: ','')]] if q['asc']['plan'] else [])+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put(coach=C,busy='')
     report(*got)
