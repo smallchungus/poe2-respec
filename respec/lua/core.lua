@@ -394,7 +394,9 @@ function cares() look() local c,e={},build.calcsTab.mainEnv local function see(m
 -- The tree and the items stay as they are then too, so each skill has a calculator that keeps those
 local SAMETREE,quick={nodeAlloc=true,requirementsItems=true,skipEHP=true},{}
 function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
-function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end
+-- Each shard of Jagged Edge adds the same damage, so what lies between none and all of them needs no calculator
+local function blend(a,b,t) local r={} for k,y in pairs(b) do local x=a[k] r[k]=type(y)=="number" and type(x)=="number" and x+(y-x)*t or (k=="MainHand" or k=="OffHand") and type(x)=="table" and type(y)=="table" and blend(x,y,t) or y end return r end
+function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end if SHARDS>0 and SHARDS<JAG then local n=SHARDS SHARDS=0 local lo=ask(g,a) SHARDS=JAG local hi=ask(g,a) SHARDS=n return lo==hi and lo or blend(lo,hi,n/JAG) end
   local t={} for k in pairs(ON) do if not CARE or CARE[k] then t[#t+1]=k end end table.sort(t) t[#t+1]=SHARDS t[#t+1]=TALLY[1] t[#t+1]=TALLY[2] for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
   t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or again(g,a) return MEMO[k] end
 -- "Shrapnel Trap, Dagger Stab x4" -> one scored entry. May be called again with another combo.
