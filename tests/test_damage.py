@@ -1,7 +1,8 @@
-# Checks the damage reader on sixteen pictures of the game's counter that it did not learn from, the hardest ones included. Run: python test_damage.py
+# Checks the damage reader on sixteen pictures of the game's counter that it did not learn from, the hardest ones included. Run: python tests/test_damage.py
+import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
 import subprocess
 from damage import *
-p=subprocess.run(["ffmpeg","-v","error","-i",os.path.join(os.path.dirname(os.path.abspath(__file__)),"test_damage.png"),"-pix_fmt","gray","-f","rawvideo","-"],capture_output=True).stdout
+p=subprocess.run(["ffmpeg","-v","error","-i",os.path.join(os.path.dirname(os.path.abspath(__file__)),"damage.png"),"-pix_fmt","gray","-f","rawvideo","-"],capture_output=True).stdout
 seen="1421 5273 7804 16614 32454 32454 32454 33167 33470 33470 34609 9023 9598 22107 31848 51273".split() # read by eye
 for i,v in enumerate(seen):
     a=i%4*N; b=i//4*20; n,sure=number([p[(b+y)*4*N+a:(b+y)*4*N+a+N] for y in range(Y0,Y1)]); assert n==int(v),(v,n,sure)

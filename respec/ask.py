@@ -1,0 +1,69 @@
+"""One function for each question to the calculator: which combo, which gems, what a passive or an item adds."""
+import re,subprocess
+from concurrent.futures import ThreadPoolExecutor
+from calc import lua
+def better(IN,text,kind='boss'):
+    """A stronger combo from skills the build already has, or None. Both ways of playing it must agree that it is stronger. The plan does not depend on it."""
+    try: t=lua('combos.lua',IN=IN,KIND=kind,**{'CLEAR' if kind=='pack' else 'COMBO':text})
+    except (SystemExit,subprocess.TimeoutExpired): return None
+    m=re.search(r'^COMBO\|(.*)',t,re.M)
+    if not m: return None
+    c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
+    if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
+    return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
+def pick(IN,combo,clear,shot=None,want=(),parts=3,**k):
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look."""
+    def one(x):
+        text,kind,i=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=parts,CAP=8 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
+        m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M); low=[float(x) if x else None for x in re.search(r'^MANA\|(.*?)\|(.*?)\s*$',t,re.M).groups()] if m else [None]
+        return (text or '',float(m[2]) if m else 0,0,low[0]) if not m or text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
+    jobs=[(t,kind,i) for t,kind in((combo,'boss'),(clear,'pack')) for i in range(1 if t else parts)]
+    with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
+    return tuple(max((g for j,g in got if j[1]==kind),key=lambda g:g[2]) for kind in('boss','pack'))
+def grow(IN,OUT,**k):
+    """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
+    t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
+    return dict(level=level,used=used,new={n:(int(t),int(v)) for n,t,v in re.findall(r'^NEW\|(.*?)\|\d+\|(\d+)\|(\d+)',t,re.M)},raised={n:(int(f),int(t)) for n,f,t in re.findall(r'^RAISE\|(.*?)\|(\d+)\|(\d+)',t,re.M)},kind=dict(re.findall(r'^KIND\|(.*?)\|(\w+)',t,re.M)),have={n:([x for x in s.split(',') if x],k=='on') for n,s,k in re.findall(r'^HAVE\|(.*?)\|\d+\|(.*?)\|(\w+)',t,re.M)},want={n:(int(v),d) for n,v,d in re.findall(r'^WANT\|(.*?)\|\d+\|(\d+)\|(.*?)\s*$',t,re.M)},who=re.search(r'^WHO\|(.*?)\s*$',t,re.M)[1])
+def names(*combos): return list(dict.fromkeys(re.sub(r'\s+x\d+$','',x.strip()) for c in combos for x in (c or '').split(',') if x.strip() and not x.strip().lower().startswith('dodge')))
+def supports(IN,w,n=7,only=None,**k):
+    """The best support gems: {skill: (all of them, the new ones, gain on a boss, gain on packs)}, which ones came close, and which of yours do nothing. For the skills in only, or for all."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('gems.lua',IN=IN,W=w,**{'PART':i,'OF':n,'GEMS':'all',**({'GEMS':i} if only else {}),**k}),only or range(n)))
+    return {m[0]:(m[1],m[2],float(m[3]),float(m[4])) for m in re.findall(r'^SUP\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)},dict(re.findall(r'^TOP\|(.*?)\|(.*?)\s*$',t,re.M)),re.findall(r'^IDLE\|(.*?)\|(.*?)\s*$',t,re.M)
+def buffs(IN,n=3,**k):
+    """The buffs worth your Spirit, best first, as many as fit, whether you have them or not. "has" and "now" are your own level and what it gives. Then the ones to turn off, and the best one for the next 30 Spirit."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('buffs.lua',IN=IN,PART=i,OF=n,**k),range(n)))
+    rows=[x.strip().split('|') for x in t.splitlines()]; now={x[1]:dict(zip(('boss','pack','life'),map(float,x[3:]))) for x in rows if x[0]=='OWN'}; left=free=float(re.search(r'^FREE\|(.*?)\s*$',t,re.M)[1]); got,late=[],[]
+    for m in sorted((x for x in rows if x[0]=='BUFF'),key=lambda x:-float(x[4])):
+        fit=float(m[3])<=left; left-=float(m[3])*fit; (got if fit else late).append(dict(skill=m[1],level=int(m[2]),spirit=int(m[3]),free=int(free),boss=float(m[5]),pack=float(m[6]),life=float(m[7]),has=int(m[8]),to=int(m[9]),now=now.get(m[1])))
+    return got,[n for n in now if n not in [d['skill'] for d in got]],next((d for d in late if d['spirit']<=left+30),None)
+def priority(IN,**k):
+    """Which gem to get first: every support, level and buff that is still missing, the best next one on top of the others first."""
+    return [dict(skill=m[1],kind=m[2],what=m[3],boss=float(m[4]),pack=float(m[5]),life=float(m[6])) for m in (x.strip().split('|') for x in lua('buffs.lua',IN=IN,ORDER=1,**k).splitlines() if x.startswith('STEP|'))]
+def ascend(IN,**k):
+    """The order for your ascendancy points, 8 in the end."""
+    return [dict(name=m[1],points=int(m[2]),take=m[3],boss=float(m[5]),pack=float(m[6]),life=float(m[7]),miss=m[8]) for m in (x.strip('\r\n').split('|') for x in lua('buffs.lua',IN=IN,ASC=8,**k).splitlines() if x.startswith('ASC|'))]
+def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list)) else x) for n,x in d.items())
+def shopping(IN,combo,clear,w,n=4):
+    """Lines and uniques to look for, best first, per piece of gear."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n),range(n)))
+    L=[x.strip().split('|') for x in t.splitlines()]; return dict(kinds=sorted({x[1] for x in L if x[0]=='KIND'}),bases=[dict(slot=x[1],name=x[2],level=int(x[3]),v=float(x[4]),life=float(x[6]),why=x[7],boss=float(x[8]) if combo else 0,pack=float(x[9]) if clear else 0) for x in L if x[0]=='BASE'],runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
+def rated(IN,O,n=6,**k):
+    """What every passive in reach does by itself, worked out by several calculators together. All searches of one build start from it."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('opt.lua',IN=IN,RATE='%d/%d'%(i,n),**k),range(n)))
+    open(O+'/rated.txt','w',encoding='utf8').write('\n'.join(re.findall(r'^RATE\|.*',t,re.M))); return O+'/rated.txt'
+def worth(IN,steps,combo,clear):
+    """What each step does for this character, on top of the ones before it."""
+    q=','.join(('+' if k=='take' else '-')+str(i)+(':'+n if n in('Strength','Dexterity','Intelligence') else '') for k,n,_,i,*_ in steps)
+    try: rows=[x.strip('\r\n').split('|') for x in lua('steps.lua',IN=IN,STEPS=q,COMBO=combo,CLEAR=clear).splitlines() if x.startswith('STEP|')] if q else []
+    except (SystemExit,subprocess.TimeoutExpired): return []
+    return [moved(x[1:],combo,clear) for x in rows]
+def moved(x,combo,clear): return dict(boss=[float(x[0]),float(x[1])] if combo or not clear else None,pack=[float(x[2]),float(x[3])] if clear else None,life=[float(x[4]),float(x[5])],stats=[s.split('=') for s in x[6].split(';') if s],dead=x[7].split(' / ') if x[7] else [])
+def rewards(IN,combo,clear):
+    """What every quest reward does for this character, option by option, and which ones it has. See quests.py for where they are."""
+    try: t=[x.strip('\r\n').split('|') for x in lua('steps.lua',IN=IN,QUESTS=1,COMBO=combo,CLEAR=clear).splitlines()]
+    except (SystemExit,subprocess.TimeoutExpired): return None
+    return dict(asc=next(int(x[1]) for x in t if x[0]=='ASC'),list=[dict(moved(x[5:],combo,clear),id=int(x[1]),have=bool(x[2]),name=x[3],text=x[4]) for x in t if x[0]=='QUEST'])
+def missing(IN,combo,clear):
+    """What this character has that the score leaves out: [where, line, why]."""
+    try: return [m.split('|') for m in re.findall(r'^MISS\|(.*?)\s*$',lua('audit.lua',IN=IN,COMBO=combo,CLEAR=clear),re.M)]
+    except (SystemExit,subprocess.TimeoutExpired): return None

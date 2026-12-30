@@ -47,15 +47,15 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Mana counts, without a flask. A boss combo has to last a fight of 60 seconds on your mana and what you regenerate or leech, and one that costs more loses damage for the share you cannot pay. On packs you wait until you can pay for the next one. Ambrosia is never suggested, since it empties the mana flask you need.
 - Withered counts on bosses and packs when a passive gives your hits a chance for it, up to 10 times. Haunted, from standing Shades, counts on bosses. For Withering Touch, which needs Chaos damage, nothing is added.
 - Lethal Venom (Assassin): one regular Poison at a time, and half of those that run out come back as Necrotic Poison for 16 seconds, taken to be as strong as before. Darkness that comes back every second and Darkness that counts for more are in the math too. Stolen Sight (Infiltrator) counts all the time once Shroud is in the combo, because Shroud Blinds a boss from far away. A boss on High Alert cannot be Blinded, so the 8 seconds after an attack out of Stealth do not count.
-- Every other line of both Shadow ascendancies counts as well, each choice of a passive with a choice on its own: Reaper's Touch, Killstreak, Bloodstalker, Into the Shadows, Neurotoxin, Critical Weakness, Leylines, the volcano and Conductive Runes with the Runic Ward they cost, Maligaro's Perfection and Izaro's Prototype. The rules for bonuses that come and go are in `moods.lua`, once for both ways of counting. Prospero's Coins and Soul Contracts count when they are in your coin slots, including Shock, Hulking Form and Boosted hits.
-- Four guesses matter for the Assassin: something hits you every 5 seconds (Into the Shadows), a Killstreak is 300 at the end of a campaign area and 700 at the end of a map, each pack gives one Reaper's Touch, and you can stand on a Leyline half of the time (Infiltrator). With a Killstreak of 100 the Assassin loses about a quarter of its damage. Each one is marked as a guess in `rules.lua`, so it can be changed in one place.
+- Every other line of both Shadow ascendancies counts as well, each choice of a passive with a choice on its own: Reaper's Touch, Killstreak, Bloodstalker, Into the Shadows, Neurotoxin, Critical Weakness, Leylines, the volcano and Conductive Runes with the Runic Ward they cost, Maligaro's Perfection and Izaro's Prototype. The rules for bonuses that come and go are in `respec/lua/moods.lua`, once for both ways of counting. Prospero's Coins and Soul Contracts count when they are in your coin slots, including Shock, Hulking Form and Boosted hits.
+- Four guesses matter for the Assassin: something hits you every 5 seconds (Into the Shadows), a Killstreak is 300 at the end of a campaign area and 700 at the end of a map, each pack gives one Reaper's Touch, and you can stand on a Leyline half of the time (Infiltrator). With a Killstreak of 100 the Assassin loses about a quarter of its damage. Each one is marked as a guess in `respec/lua/rules.lua`, so it can be changed in one place.
 - Withering Presence and Attrition count on bosses, as if the boss stays close to you for the whole fight.
 - Jagged Edge counts: every Impale you take out leaves a shard for 8 seconds. The combo is played once to see how many shards it keeps up, up to the limit of the gem.
 - Two Infiltrator passives that Path of Building does not have yet count: Maligaro's Workshop makes every Impale a Spectral one, and the Lord's Labyrinth fires Dart Traps with each trap (one dart is taken to hit).
 - Passives that follow what you do count too: damage per Hazard triggered or Poison inflicted lately, bonuses for the first or third trap out of Stealth, longer living and extra Shades, more Impales on one enemy, and wounds. The combo is played once to see how much of each it reaches.
 - Life that mana can take over counts only for the mana the combo leaves you, spread over three times that a boss empties your life in a fight. That three is a guess.
 - Bonuses against one kind of monster, such as Undead, count for the share of bosses that are of that kind.
-- Not counted: pops from other skills, Withering Touch, Conduit, flasks, longer or shorter fuses on traps, and bonuses for low life. `skips.lua` lists every kind of line that is left out, each with its reason. Things that need a group, like chains and Herald explosions, count for packs, see below.
+- Not counted: pops from other skills, Withering Touch, Conduit, flasks, longer or shorter fuses on traps, and bonuses for low life. `respec/lua/skips.lua` lists every kind of line that is left out, each with its reason. Things that need a group, like chains and Herald explosions, count for packs, see below.
 
 The plan also looks for a stronger combo by itself. It tries the skills in your build in different orders and amounts, and shows the best one with what each skill adds. It never asks you to stand still longer or dodge less than the combo you typed. With nothing typed it allows 4 hits in a row before you must be able to move, so type a combo with your dodge time for honest advice. "Make a plan with this" in the app picks passives for it.
 
@@ -71,17 +71,17 @@ The monsters stand still, and curses and exposure you press are left out. Use th
 
 There are many ways skills work together, so nothing here relies on one person remembering them all.
 
-- **One rulebook.** `rules.lua` holds every number about how skills work together. Most are read from the game's own text, and the program stops with a message if a patch changes that text. The few that are typed in by hand say so, and only a recording can prove those.
-- **Two ways to the same answer.** `core.lua` scores a boss combo with a formula. `packs.lua` plays the same fight press by press with real dice. If they differ by more than 10%, the plan says so. `check_combos.lua` compares them on random combos, and that is how most mistakes were found.
-- **A list of what is missing.** `audit.lua` takes every line of your passives and gear, and every support gem, off once. If no number moves, the line goes on the "Not in the math" list in your plan. So does every gem effect that nobody reads.
-- **No line without a reason.** `test_lines.lua` goes through every line of the tree, both Shadow ascendancies and all coins. Each one has to be read, or be in `skips.lua` with a reason, so a new line after a patch cannot go unnoticed.
-- **Every passive of the tree.** `check_tree.lua` puts each of the about 2,460 different passive lines on the build, one at a time. None may break the score, and more damage or attack speed may never lower the damage.
+- **One rulebook.** `respec/lua/rules.lua` holds every number about how skills work together. Most are read from the game's own text, and the program stops with a message if a patch changes that text. The few that are typed in by hand say so, and only a recording can prove those.
+- **Two ways to the same answer.** `respec/lua/core.lua` scores a boss combo with a formula. `respec/lua/packs.lua` plays the same fight press by press with real dice. If they differ by more than 10%, the plan says so. `tests/combos.lua` compares them on random combos, and that is how most mistakes were found.
+- **A list of what is missing.** `respec/lua/audit.lua` takes every line of your passives and gear, and every support gem, off once. If no number moves, the line goes on the "Not in the math" list in your plan. So does every gem effect that nobody reads.
+- **No line without a reason.** `tests/lines.lua` goes through every line of the tree, both Shadow ascendancies and all coins. Each one has to be read, or be in `respec/lua/skips.lua` with a reason, so a new line after a patch cannot go unnoticed.
+- **Every passive of the tree.** `tests/tree.lua` puts each of the about 2,460 different passive lines on the build, one at a time. None may break the score, and more damage or attack speed may never lower the damage.
 
-After a change, run `python test_math.py`. It runs all of this side by side, in about two minutes. Give it a build of your own as well, like `python test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game. There are two ways:
+After a change, run `python tests/test_math.py`. It runs all of this side by side, in about two minutes. Give it a build of your own as well, like `python tests/test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game. There are two ways:
 
 ```
-python check_game.py
-python damage.py recording.mp4
+python tools/check_game.py
+python tools/damage.py recording.mp4
 ```
 
 The first reads the files of the game on this computer and compares every number of every gem, the game's constants and the rule texts with the ones used here. Run it after a patch. It needs [Node](https://nodejs.org) and takes a few seconds. The files hold the numbers, conditions and texts, but not the code that plays a fight out, because that runs on the game's servers. So whether two effects really work together takes the second way, a recording.
@@ -89,15 +89,15 @@ The first reads the files of the game on this computer and compares every number
 **Looking something up.** `gamedata/` holds the game's own data as plain text: classes, ascendancies, every passive and what it is next to, skills and support gems with their numbers at each level, items, mods with their chances, runes, monsters with resistances and skills, bosses, rule texts, constants, and more than 400 smaller tables. Search all of it at once with any words that should appear together:
 
 ```
-python gamedata.py viper poison
-python gamedata.py --in passives "killstreak"
+python tools/gamedata.py viper poison
+python tools/gamedata.py --in passives "killstreak"
 ```
 
-The best records come out whole, the rest by name. After a patch, `python gamedata.py --extract` writes the folder again, and `git diff` shows what the patch changed. `python test_gamedata.py` compares it with Path of Building. The names of the numbers often tell more than the text in the game does. Two things are not in there, because the game does not ship them: the code that plays a fight out, and which mods a unique item has. `uniques.txt` comes from Path of Building.
+The best records come out whole, the rest by name. After a patch, `python tools/gamedata.py --extract` writes the folder again, and `git diff` shows what the patch changed. `python tests/test_gamedata.py` compares it with Path of Building. The names of the numbers often tell more than the text in the game does. Two things are not in there, because the game does not ship them: the code that plays a fight out, and which mods a unique item has. `uniques.txt` comes from Path of Building.
 
-`python check_game.py --ask "necrotic poison"` also says who reads each number: Path of Building, this tool, or nobody.
+`python tools/check_game.py --ask "necrotic poison"` also says who reads each number: Path of Building, this tool, or nobody.
 
-The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. `--out hits.json` writes every single hit. It needs ffmpeg, and it has only been tried on recordings of 1920 by 1080. It cannot tell which skill a hit came from. `python test_damage.py` checks it.
+The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. `--out hits.json` writes every single hit. It needs ffmpeg, and it has only been tried on recordings of 1920 by 1080. It cannot tell which skill a hit came from. `python tests/test_damage.py` checks it.
 
 ## Overlay for playing
 
@@ -131,11 +131,11 @@ Needs Windows, Git and Python 3.9 or newer. No Python packages. Run in this fold
 
     git clone --depth 1 --branch v0.28.0 https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 pob
 
-That is the version this was tested with. `python app.py` opens the window, `python build_app.py` builds the app.
+That is the version this was tested with. `python respec/app.py` opens the window, `python tools/build_app.py` builds the app.
 
 ## Use
 
-    python optimize.py https://pobb.in/XXXX --out mybuild
+    python respec/optimize.py https://pobb.in/XXXX --out mybuild
 
 Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a Path of Building `.xml` file.
 
@@ -174,14 +174,22 @@ Output: `plan.html` (picture and steps), `plan.md` (steps and warnings), `plan.s
 - The places of quest rewards come from player guides for 1.0, not from the game's files. What they give does come from the game's files.
 - The log cannot tell characters apart when you get a quest point. If you play two at the same time, set your free points by hand.
 
-The pictures on the map belong to Grinding Gear Games, so they are not in this repository. `node icons.mjs` (Node 22.15 or newer) unpacks them from your copy of Path of Building. Without them the map shows plain dots.
+The pictures on the map belong to Grinding Gear Games, so they are not in this repository. `node tools/icons.mjs` (Node 22.15 or newer) unpacks them from your copy of Path of Building. Without them the map shows plain dots.
 
-Check: `python test_optimize.py`, `python test_math.py`, `python test_damage.py`, `python paint.py`, and `python test_overlay.py PLANFOLDER` with the folder of a finished plan.
+Check: `python tests/test_optimize.py`, `python tests/test_math.py`, `python tests/test_damage.py`, `python respec/paint.py`, and `python tests/test_overlay.py PLANFOLDER` with the folder of a finished plan.
+
+## What is where
+
+- `respec/`: the app. `app.py` is the window, `overlay.py` the overlay with `paint.py` for its pictures, `optimize.py` makes a plan with `ask.py` (questions for the calculator), `trees.py` (order, map), `advice.py` (gems, gear, shopping) and `report.py` (the page). `calc.py` starts the calculators.
+- `respec/lua/`: the math, which runs inside Path of Building. `rules.lua` is the rulebook, `core.lua` the formulas, `opt.lua` the search for a tree.
+- `tests/`: everything that checks the math, the plan and the buttons.
+- `tools/`: building the app, reading the game's files, and reading damage numbers from a recording.
+- `gamedata/`: a searchable copy of the game's numbers and rule texts.
 
 ## Credits
 
 The files in `gamedata/` are the property of Grinding Gear Games, read out of the game with [SnosMe's decoder](https://github.com/SnosMe/poe-dat-viewer) (MIT). This project is not affiliated with them.
 
-All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT). The app includes the parts of it that do the calculations, and a copy of Python (PSF license). `check_game.py` reads the game's files with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (MIT), which it installs for itself.
+All calculations and tree data come from [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (MIT). The app includes the parts of it that do the calculations, and a copy of Python (PSF license). `tools/check_game.py` reads the game's files with [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) (MIT), which it installs for itself.
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

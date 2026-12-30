@@ -1,6 +1,7 @@
 """Smooth lines, round pictures and round buttons for the overlay. Windows draws them (GDI+), because Tk only draws hard edges."""
 import ctypes as C,json,math,os,tkinter as tk
-H=os.path.dirname(os.path.abspath(__file__)); G=C.windll.gdiplus; f=C.c_float; V=C.c_void_p; ARGB=0x26200A; SIZE,ROW=64,32
+from calc import ROOT
+G=C.windll.gdiplus; f=C.c_float; V=C.c_void_p; ARGB=0x26200A; SIZE,ROW=64,32
 class Start(C.Structure): _fields_=[('v',C.c_uint32),('cb',V),('a',C.c_int),('b',C.c_int)]
 G.GdiplusStartup(C.byref(V()),C.byref(Start(1)),None)
 def make(name,*a):
@@ -8,8 +9,8 @@ def make(name,*a):
 def rgba(c,a=255): return C.c_uint32(a<<24|int(c[1:],16))
 def sheet():
     """The pictures of the tree's nodes, made by icons.mjs. Without them the map shows plain dots."""
-    p=next((p for p in(H+'/out/icons',H+'/icons') if os.path.isfile(p+'.png')),None)
-    return (make('GdipLoadImageFromFile',C.c_wchar_p(p+'.png')),json.load(open(p+'.json',encoding='utf8'))) if p else (None,{})
+    p=ROOT+'/out/icons'
+    return (make('GdipLoadImageFromFile',C.c_wchar_p(p+'.png')),json.load(open(p+'.json',encoding='utf8'))) if os.path.isfile(p+'.png') else (None,{})
 SHEET,PLACE=sheet(); BRUSH={}
 class Paint:
     def __init__(s,w,h,bg=None):
@@ -64,7 +65,7 @@ def roads(T,P):
 if __name__=='__main__':
     m,a,s=bend((0,10),(10,0),1,10); assert abs(abs(s)-90)<1e-6 and abs(math.dist(m,(0,10))-10)<1e-6; assert bend((0,0),(30,0),1,10) is None
     p=Paint(40,20,'#101010'); p.disc(20,10,8,'#ff0000'); at=(10*40+20)*4; assert p.raw.raw[at:at+3]==b'\0\0\xff' and p.raw.raw[:3]==b'\x10\x10\x10'; assert not PLACE or p.pic(20,10,8,next(iter(PLACE))); r=tk.Tk(); r.withdraw(); assert p.photo().width()==40 and pill(60,28,'#223344','#101010',18).height()==28; r.destroy(); 
-    from optimize import layout,tree
+    from trees import layout,tree
     T=tree('Shadow'); P,E=layout(T); L=roads(T,P); assert len(L)>3000 and sum(bool(b) for _,_,b in L)>800
     for i,j,b in L: # a curve starts and ends on its two nodes
         if b: m,a,s,q=b; assert all(math.dist((m[0]+q*math.cos(math.radians(d)),m[1]+q*math.sin(math.radians(d))),P[k])<1 for k,d in((i,a),(j,a+s))),(i,j,b)

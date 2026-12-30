@@ -1,4 +1,4 @@
--- Checks combo rules on a made-up build. IN=test_build.xml COMBO="..." python -I pob.py pob test_combo.lua
+-- Checks combo rules on a made-up build. IN=<full path>/tests/build.xml COMBO="..." python -I respec/pob.py pob tests/rules.lua
 dofile((LIB:gsub('lib.lua','core.lua')))
 local s=SKILLS[1] local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
 local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3600,true,0 -- first the rules, on a fight so long that how it starts does not matter

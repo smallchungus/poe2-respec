@@ -1,5 +1,6 @@
-"""python test_optimize.py : click order and overlay wording, no calculator needed."""
-from optimize import order
+"""python tests/test_optimize.py : click order and overlay wording, no calculator needed."""
+import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
+from trees import order
 n=lambda i,l:{'id':i,'name':str(i),'links':l,'val':i}
 # start 0 - 1 - 2 - 3, new route 0 - 9 - 3 replaces 1 and 2; 4 and 5 hang off 3 and 4
 o=[n(1,[0,2]),n(2,[1,3]),n(3,[2,9,4]),n(4,[3,5]),n(5,[4]),n(6,[0])]
@@ -12,11 +13,11 @@ try: order(dict(starts=[0],points=0,orig=o,take=[],refund=[o[0]],final=[{'id':2,
 except AssertionError: pass
 from overlay import verdict
 for v,w in(((5,2,2,''),'Better'),((-3,-1,-1,''),'Worse'),((0,.1,0,''),'No real change'),((5,-4,-6,''),'More damage, less defence'),((9,9,9,'short 5 Str'),"Can't wear it yet")): assert verdict(*v)[0]==w,(v,w)
-from optimize import layout,tree,where
+from trees import layout,tree,where
 T=dict(nodes={'1':dict(isNotable=True,name='Big'),'2':{},'3':dict(isNotable=True,name='Mine')}); P={1:(0,0),2:(100,10),3:(100,300)}
 assert where(2,{3},T,P)=='right of Big' and where(2,{1},T,P)=='right of Big, which you have' and where(9,{1},T,P)=='',where(2,{3},T,P)
 T=tree('Shadow'); assert T['nodes']['34168']['name']=='Assassinate' and tree()['nodes']['34168']['name']=='Crashing Wave'; P,E=layout(T); assert len(P)>3000 and len(E)>3000
-from optimize import told,trade
+from advice import told,trade
 # byte for byte what the trade site itself made for this search
 assert trade('Conquerors of Wraeclast',32,type="Viper's Bite").endswith('/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYqFZRakFqkXKzhllqQq6SilZeaUpBaBtRWlFsYjcZGYOWU5ICo3sULJytioFgQAV9enR3AAAAA')
 C=dict(gems=dict(list=[dict(skill='Cobra Lash',new=5,url=None,sup=[['Ambrosia I','new'],['Pierce I','from Fire Trap']],boss=0,pack=.02)],unused=['Frost Bomb']),later=[['Blade Vortex','From level 41.']])
@@ -24,20 +25,20 @@ assert told(C)=={'Gems to get and move':['Cobra Lash (new, uncut skill gem level
 # a gem to raise, a support that does nothing, a buff, runes and ascendancy points
 C=dict(gems=dict(list=[dict(skill='Shroud',new=None,up=[4,8],url=None,sup=[['Rapid Attacks I','idle']],boss=0,pack=0)],unused=[],todo=[dict(text='Brutality II in Stab',gain='boss +9%',note='Move it from Shroud',url=None),dict(text='Raise Shroud from 4 to 8',gain='small',note='',url=None)],buffs=[dict(skill='Jagged Edge',level=4,spirit=30,free=30,gain='boss +17%')]),asc=[dict(name='B',take='A, B',gain='boss +9%',miss='')],gear=dict(lines=[],runes=[dict(name='Body Rune',text='+60 to maximum Life',gain='+9% life',empty=['Body Armour'],slots=['Boots','Gloves'])],uniques=[]))
 assert told(C)=={'Gems to get and move':['Shroud (raise it from level 4 to 8): Rapid Attacks I (does nothing here)'],'Do these in order':['1. Brutality II in Stab: boss +9%. Move it from Shroud','2. Raise Shroud from 4 to 8: small'],'Buffs to keep on':['Jagged Edge (30 of your 30 Spirit): boss +17%'],'Ascendancy points, in this order':['A, B: boss +9%'],'Items to look for':['Body Rune: +60 to maximum Life (+9% life each). Empty socket: Body Armour. Needs a socket first: Boots, Gloves']},told(C)
-from optimize import gearlist,keys
+from advice import gearlist,keys
 assert keys(['Fire Trap','Shroud','Lash','Stab','Ice Trap'],{'Fire Trap':'trap','Ice Trap':'trap','Shroud':'stealth','Stab':'melee'})==[['Left mouse','Stab'],['Right mouse','Lash'],['Q','Shroud'],['E','Fire Trap'],['R','Ice Trap']]
 r=lambda s,n,d,l,e=0:dict(slot=s,name=n,text='',v=d+l,dmg=d,life=l,empty=e); g=gearlist(dict(lines=[],uniques=[],runes=[r('Boots','Life',0,.1),r('Gloves','Life',0,.1),r('Helmet','Life',0,.1,1),r('Helmet','Small',0,.05,1),r('Weapon 1','Iron',.05,0),r('Weapon 1','Life',0,.1)]),32,None)['runes']
 assert [(x['name'],x['empty'],x['slots']) for x in g]==[('Life',['Helmet'],['Boots','Gloves','Main hand']),('Iron',[],['Main hand'])],g
 b=lambda s,n,v:dict(slot=s,name=n,level=33,v=v,dmg=v,life=0,why='it impales',boss=v,pack=0); shop=dict(lines=[],uniques=[],runes=[],bases=[b('Weapon 1 Swap','Spike Trap',.1),b('Weapon 1 Swap','Bladed Trap',.05),b('Weapon 1','Same',.004)]); k=gearlist(shop,34,'X')['bases']; assert [(x['name'],x['slot'],x['why']) for x in k]==[('Spike Trap','Second weapon set','it impales')] and k[0]['url'].startswith('https://www.pathofexile.com/trade2/'),k # the best of each slot, if it is worth it
 # what lights up at a vendor: good rolls of lines you want, on the kind of weapon you use
 import re
-from optimize import atleast,vendor
+from advice import atleast,vendor
 for n in(1,2,7,10,14,42,58,99,100,240): assert [x for x in range(1,1500) if re.search(atleast(n)+' life','%d life'%x)]==list(range(int(str(n)[0])*10**(len(str(n))-1),1500)),n
 l=lambda s,t,v=.05:dict(slot=s,text=t,v=v); V=dict(vendor(dict(kinds=['Dagger','Trap'],bases=[dict(name='Spike Trap',v=.1)],lines=[l('Weapon 2','Adds 10 to 18 Physical Damage'),l('Weapon 1 Swap','Adds 13 to 23 Physical Damage'),l('Weapon 2','97% increased Physical Damage'),l('Boots','+70 to maximum Life'),l('Boots','20% increased Mana Regeneration Rate and 15% increased Light Radius'),l('Helmet','+30 to maximum Mana',.01)])))
 def lit(w,item): return all(any(re.search(p,x,re.I) for x in item.split('\n')) for p in re.findall('"(.*?)"',V[w]))
 W='Item Class: %s\n%s\nPhysical Damage: 12-40\n%s'; assert all(len(v)<=250 for v in V.values()) and [lit('Weapons',W%x) for x in(('Daggers','A','Adds 6 to 12 Physical Damage'),('Daggers','A','Adds 2 to 5 Physical Damage'),('Daggers','A','61% increased Physical Damage'),('Claws','A','Adds 6 to 12 Physical Damage'),('Traps','Spike Trap','+5 to Strength'))]==[True,False,True,False,True],V
 assert lit('Armour and jewellery','+45 to maximum Life') and not lit('Armour and jewellery','+12 to maximum Life\n+80 to maximum Mana'),V
-from optimize import lines,moved
+from advice import lines; from ask import moved
 m=moved('1|1|1|1|10|11|Mana back a second=10=12;Mana=100=105|'.split('|'),'x','y'); assert list(lines('5% increased maximum Mana / +5 to Strength',m))==[('5% increased maximum Mana','100 \u2192 105'),('+5 to Strength','')]
 import connect
 gem=lambda n,at:dict(inventoryId=at,properties=[dict(name='Level',values=[[n,0]])]); assert connect.gemlevel(dict(skills=[gem('9 (Max)','SkillGems'),gem('5','SkillGems'),gem('10','DefaultAttackSkills'),gem('25',None)]))==9 and connect.gemlevel({})==0 # not what a weapon brings along

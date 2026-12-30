@@ -1,6 +1,6 @@
 -- Is every line that a Shadow can get looked at? Goes through the whole passive tree, both Shadow ascendancies with every choice they give, and all of Prospero's Coins.
 -- A line has to be read by Path of Building, be in core.lua, or stand in skips.lua with a reason. Prints the ones that are none of these, and fails if there is one.
--- Run: IN=<full path>/test_build.xml python -I pob.py pob test_lines.lua (ALL=1 also prints the reasons)
+-- Run: IN=<full path>/tests/build.xml python -I respec/pob.py pob tests/lines.lua (ALL=1 also prints the reasons)
 dofile((LIB:gsub('lib.lua','core.lua'))) dofile(HERE.."/skips.lua")
 local seen,n,ours,left,open={},0,0,0,{} local function see(who,l,mods,extra) l=l:gsub("\n"," "):gsub("%((%-?[%d.]+)%-(%-?[%d.]+)%)","%1") if l=="" or seen[l] then return end seen[l]=true n=n+1 if condline(l) or impline(l) then ours=ours+1 return end
   if mods==nil then mods,extra=modLib.parseMod(l) end if mods and not extra then return end local why=skipped(l) left=left+1 if not why then open[#open+1]=who..": "..l elseif os.getenv("ALL") then print("RES skip | "..who.." | "..l.." | "..why) end end

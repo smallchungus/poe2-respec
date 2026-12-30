@@ -1,4 +1,5 @@
-"""The words and numbers in gamedata/ against Path of Building, which reads the same game in its own way. python test_gamedata.py"""
+"""The words and numbers in gamedata/ against Path of Building, which reads the same game in its own way. python tests/test_gamedata.py"""
+import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
 import glob,os,re
 import gamedata
 from gamedata import D,H,easy

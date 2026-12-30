@@ -1,4 +1,4 @@
--- Lines that the score leaves out on purpose, and why. test_lines.lua fails when a passive or a coin has a line that is neither in the math nor here,
+-- Lines that the score leaves out on purpose, and why. tests/lines.lua fails when a passive or a coin has a line that is neither in the math nor here,
 -- so nothing is left out without somebody having looked at it. The patterns are for the line in small letters.
 -- A reason is about the combos this tool makes: attacks with daggers, traps, Marks and Shroud. With another weapon or class, read this list again.
 local SKIP={

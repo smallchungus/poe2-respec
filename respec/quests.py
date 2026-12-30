@@ -1,5 +1,5 @@
 """The campaign rewards you keep for good: where each one is, which you still miss, and which option to take. Also reads the game's own log for the area you are in, your level and your quest points.
-The numbers come from the game's data through steps.lua. The places come from public 1.0 guides (poe2atlas.wiki, poexile.com). python quests.py checks itself."""
+The numbers come from the game's data through steps.lua. The places come from public 1.0 guides (poe2atlas.wiki, poexile.com). python respec/quests.py checks itself."""
 import os,re
 from collections import namedtuple
 Row=namedtuple('Row','act at where level what gives') # at: area ids in the log, the last one is where you hand it in. gives: a passive of the tree, 'book' (2 passive and 2 weapon set points) or the ascendancy points you have after it

@@ -2,7 +2,11 @@
 It sends nothing to the game. It reads the area, your level and your quest points from the game's log file (see quests.py), and reads the clipboard once per copy, only while the game is the front window."""
 import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
 from tkinter import font as fonts
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); from optimize import changes,fits,landmark,layout,lines,names,tree
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from advice import changes,fits,lines
+from ask import names
+from calc import H,ROOT
+from trees import landmark,layout,tree
 import connect,quests as Q
 from paint import Paint,pill,roads
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
@@ -211,7 +215,7 @@ class Overlay:
     def check(s):
         b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget() # next.xml has the gems the plan told you to get
         if s.p: s.p.kill()
-        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',H+'/pob',H+'/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':b,'W':str(s.state.get('w',.5)),'COMBO':s.press['boss'],'CLEAR':s.press['pack']},creationflags=subprocess.CREATE_NO_WINDOW)
+        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',ROOT+'/pob',H+'/lua/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':b,'W':str(s.state.get('w',.5)),'COMBO':s.press['boss'],'CLEAR':s.press['pack']},creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=s.listen,args=(s.p,),daemon=True).start()
     def listen(s,p):
         for l in p.stdout:
