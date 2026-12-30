@@ -80,9 +80,6 @@ def before(last):
     except (TypeError,OSError,ValueError,KeyError,IndexError): return []
 def seek(IN,a,O,free,first=()):
     """The best tree for this build, written to plan.xml. Returns the plan, the same as text, and the calculators that are still open."""
-    if not Search.rows:
-        try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(r.split(':')[0][1:] for r in Search.rows.split(';'))
-        except (TypeError,OSError): pass
     S=Search(CALCS,IN=IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); got=[]
     def full(plan): got.append((plan,O+'/try%d'%len(got))); return S.done(*got[-1]) # for real, with a choice for every attribute passive
     def fine(p): return p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])
@@ -99,21 +96,22 @@ def seek(IN,a,O,free,first=()):
 def total(p,w):
     """How good the finished plan is by itself, to compare plans for different combos of the same character."""
     q=p['after']; return w*sum(x['weight']*math.log(max(x['after'],1e-9)) for x in p['skills'])+(1-w)*(math.log(q['ehp'])+math.log(q['hit']))/2-.0003*len(p['refund'])
-def rival(src,a,O,R,p,most=3):
-    """How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So: a tree that may cost one of the combos a lot,
-    the best presses on that tree, and then a proper tree for those. Combos of other skills that come close get their own gems and tree too. Returns the combos and the plan if that is better, or None."""
-    best=total(p,a.weight)+.01; got=None; D=O+'/rival'; os.makedirs(D,exist_ok=True); start=','.join([str(n['id']) for n in p['take']]+['-%d'%n['id'] for n in p['refund']]); have=[n for n in R['want'] if n in R['sup'] or n in R['have']]
-    S=Search(CALCS,IN=O+'/next.xml',POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear,FREE=1,FLOOR=.3); _,loose=S.best(a.points,a.refund,10,start=start); S.done(loose,D+'/loose').result(); S.close(); boss,pack=pick(D+'/loose.xml',a.combo,a.clear,None,have,SUP=None)
-    todo=[(boss[0],pack[0])]; key=lambda x:[sorted(names(c)) for c in x]; seen=[key((a.combo,a.clear))]
+def presses(IN,a,O,have):
+    """How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So first comes a tree that may cost one of the combos a lot, and then the best presses on that tree. Returns those and the tree."""
+    D=O+'/rival'; os.makedirs(D,exist_ok=True); S=Search(CALCS,IN=IN,POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear,FREE=1,FLOOR=.3); _,loose=S.best(a.points,a.refund,10); S.done(loose,D+'/loose').result(); S.close()
+    boss,pack=pick(D+'/loose.xml',a.combo,a.clear,None,have,SUP=None); return boss[0],pack[0],loose
+def rival(src,a,O,R,p,most=2):
+    """Combos of other skills that come close, and the other presses for the same ones, get their own gems and tree too. Returns the combos and the plan if that is better, or None."""
+    best=total(p,a.weight)+.01; got=None; D=O+'/rival'; start=','.join([str(n['id']) for n in p['take']]+['-%d'%n['id'] for n in p['refund']]); todo=list(R['also']); key=lambda x:[sorted(names(c)) for c in x]; seen=[key((a.combo,a.clear))]
     for v,kind,c in R['close']:
         now=(c,a.clear) if kind=='boss' else (a.combo,c)
-        if v>.75 and key(now) not in seen and len(todo)<most: seen.append(key(now)); todo.append(now)
+        if v>.75 and key(now) not in seen and len(todo)<len(R['also'])+most: seen.append(key(now)); todo.append(now)
     for now in todo:
-        if now==(a.combo,a.clear): continue
+        if list(now)==[a.combo,a.clear]: continue
         b=copy.copy(a); b.combo,b.clear=now; b.secs=4; more=[n for n in names(*now) if n not in R['sup'] and n in R['alone']]; IN=O+'/next.xml'
         try:
             if more: IN=D+'/next.xml'; grow(src,IN,**dict(R['k'],NEW='|'.join(filter(None,[R['k']['NEW'],*(n for n in more if n not in R['have'])])),SUP=packed({**R['sup'],**{n:R['alone'][n] for n in more}})))
-            q,text,S=seek(IN,b,D,True,[start,loose]); S.close()
+            q,text,S=seek(IN,b,D,True,[start,R['loose']]); S.close()
         except (SystemExit,AssertionError): continue # it does not work out for this character
         if total(q,a.weight)>best: best,got=total(q,a.weight),(*now,text)
     return got
@@ -147,7 +145,7 @@ def main():
         shown.update(k); json.dump(shown,open(O+'/plan.tmp','w',encoding='utf8')); connect.swap(O+'/plan.tmp',O+'/plan.json')
     def plan(IN,R,C,after='',first=()):
         """The tree, the next levels, and with R (a combo and gems from road) the items and all other advice, for one setup."""
-        nxt=[]; p,text,S=seek(IN,a,O,a.free or R,first or before(a.last)); T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
+        nxt=[]; p,text,S=seek(IN,a,O,a.free or R,first or [*before(a.last),*(R and R.get('loose') and [R['loose']] or [])]); T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
         if R and p['refund']: put(**p,steps=clicks,each=[],busy='Next: your next levels and items') # with nothing to refund, the next levels decide where the free points go
         def goods():
             with ThreadPoolExecutor(2) as ex: shop,up=ex.submit(shopping,IN,a.combo,a.clear,a.weight),ex.submit(upgrade,src,a,R,league); return dict(gear=gearlist(shop.result(),R['level'],league),buy=up.result())
@@ -169,14 +167,19 @@ def main():
             find=find and find.result(); walk=walk and walk.result(); gaps=gaps.result(); gifts=gifts.result()
         put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'missing':gaps,'quests':gifts,'steps':every,'busy':after}); buildfile(p,steps,T,O+'/plan.build')
         return O,IN,a,p,steps,each,nxt,C,gaps,walk,find,picture(p,steps,T,O+'/plan.svg')
+    try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(r.split(':')[0][1:] for r in Search.rows.split(';')) # what each passive did for the last plan
+    except (TypeError,OSError): pass
     if not a.auto: return report(*plan(IN,None,None))
     src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),12]
     def full(R,after,first=()):
         """The whole plan for the combo and the gems in R, which next.xml already has."""
         if a.quest is not None: a.points=max(0,a.quest+R['level']-1-R['used'])
-        a.combo,a.clear=R['boss'],R['pack']; C=dict(gems=gemlist(R,R['level'],league)); json.dump(R,open(O+'/road.json','w',encoding='utf8'))
+        a.combo,a.clear=R['boss'],R['pack']; C=dict(gems=gemlist(R,R['level'],league))
         put(**{**R['shown'],'level':R['level'],'ask':dict(points=a.points,limit=a.refund,gem=a.gem,quest=R['used']+a.points-R['level']+1),'press':dict(boss=a.combo,pack=a.clear),'worth':R['score'],'mana':R['mana'],'coach':C,'steps':shown.get('steps') or [],'busy':'Next: your passive tree'})
-        return plan(O+'/next.xml',R,C,after,first)
+        if after: # not tested yet
+            was=[a.combo,a.clear]; *new,R['loose']=presses(O+'/next.xml',a,O,[n for n in want if n in R['sup'] or n in R['have']]); same=set(names(*new))<=set(names(*was)); R['also']=[was if same else new]
+            if same: R['boss'],R['pack']=a.combo,a.clear=new; put(press=dict(boss=a.combo,pack=a.clear))
+        json.dump(R,open(O+'/road.json','w',encoding='utf8')); return plan(O+'/next.xml',R,C,after,first)
     # When something changed since the last plan, like a level or a ring, its combo is most likely still the best one. So that comes first, and then the long look at every combo.
     new=not os.path.isfile(keep(O,'road',key)); Q=earlier(a.last,want,a.gem) if new else None; got=None
     if Q:
@@ -184,7 +187,8 @@ def main():
         try: A=grow(src,O+'/next.xml',**Q['k']); Q.update(level=A['level'],used=A['used']); got=full(Q,'Next: is another combo better?') if A['who']==Q['who'] else None
         except SystemExit: pass # it does not fit this character any more
     R=kept(O,'road',key,lambda:road(src,a,O,*((lambda **k:None,(Q['boss'],Q['pack'])) if got else (put,)))); ask='' if R.get('tested') else 'Next: is another combo better?'
-    if not got or any(Q[k]!=R[k] for k in('k','boss','pack')): open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,ask)
+    if got and ask and Q['k']==R['k'] and sorted(names(Q['boss'],Q['pack']))==sorted(names(R['boss'],R['pack'])): Q['also'].append([R['boss'],R['pack']]); R.update({k:Q[k] for k in('boss','pack','loose','also')}) # the same skills and gems, so the first list stands
+    elif not got or any(Q[k]!=R[k] for k in('k','boss','pack')): open(O+'/next.xml','w',encoding='utf8').write(R['xml']); got=full(R,ask)
     if ask:
         other=rival(src,a,O,R,got[3])
         if other and set(names(*other[:2]))<=set(names(R['boss'],R['pack'])): R.update(boss=other[0],pack=other[1])
