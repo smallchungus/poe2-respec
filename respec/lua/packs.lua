@@ -103,7 +103,7 @@ local function play(s,X,B,boss,log) B=tiers(B,not boss,s) local H,lifted,slunk,r
   -- Pestilent Volley: a knife for each of the enemies closest to the thick of the pack. One in a Poisoned enemy makes a bigger blast and leaves a cloud, which spreads the Poison.
   -- ponytail: the cloud poisons who stands in it when it appears, and an enemy holds one cloud at a time
   local function volley(x) local c=middle(2) if not c then return end local t=near(c,99)
-    for k=1,boss and RULE.knives or math.min(#t,x.knives) do local m=t[boss and 1 or k] local sick,best,at=ill(m.v,now),nil,{x=m.x,y=m.y,i=m.i} for _,v in ipairs(m.v) do if v[3]>now and (not best or v[2]>best[2]) then best=v end end best=best and {best[2],best[4]}
+    for k=1,boss and RULE.knives or math.min(#t,x.knives) do local m=t[boss and 1 or k] local sick,best,at=ill(m.v,now),nil,{x=m.x,y=m.y,i=m.i} for _,v in ipairs(m.v) do if v[3]>now and (not best or v[2]>best[2]) then best=v end end best=best and {best[2],best[4]} or {0,1} -- Poisoned by a swarm: its own Poison is too weak to count
       for _,y in ipairs(near(at,x.r+x.p.wide)) do strike(y,x,dist(y,at)<=x.r and 1 or sick,1) end
       if sick>0 and k<=(boss and RULE.clouds or 99) then for _,y in ipairs(near(at,x.r+x.p.wide)) do infect(y.v,s.most,sick,best[1],now,best[2],"gas") end
         for j=#gas,1,-1 do if gas[j].m==m then table.remove(gas,j) end end gas[#gas+1]={x=at.x,y=at.y,i=at.i,m=boss and k or m,sick=sick,r=x.r+x.p.wide,born=now,b=x.blast} end end end
