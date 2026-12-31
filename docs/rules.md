@@ -78,6 +78,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Intimidate: 10% increased damage taken for 8 seconds, and the next 2 melee Attacks set off a shockwave.
 - [x] You press those three, and Marks, when they are ready, and go on without them when they are not.
 - [x] Sniper's Mark: the next Critical Hit has 47% increased Critical Damage Bonus.
+- [x] A Mark is on one enemy, so on packs it only takes time.
 - [x] War Banner: 25% more Attack damage and 25% increased Attack Speed for 10 seconds. It needs 100 Glory, and a hit on a boss gives 10, at most every half second.
 - [x] Fully Broken Armour: 25% increased Physical damage from Hits for 15 seconds, and no Armour. Only from Ravenous Swarm so far.
 - [x] Second Wind: twice as many uses of a cooldown, which comes back half as fast.

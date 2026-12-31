@@ -27,10 +27,10 @@ def late(IN,O,want,w,L):
     """The same character at level 80: its strongest burst, what it needs for that, and the big passives. Only to look forward to: the plan for today does not wait for it or follow it."""
     A=grow(IN,O+'/late0.xml',LEVEL=L,NEW='any'); alone,*_=supports(O+'/late0.xml',w); have=[n for n in want if n in A['new'] or n in A['have']]
     near={}; boss,pack=pick(O+'/late0.xml',None,None,BURST,have,near=near,SUP=packed(alone)); use=names(boss[0],pack[0])
-    new=[n for n in A['new'] if n in use]; B=grow(IN,O+'/late.xml',LEVEL=L,NEW='|'.join(new),SUP=packed({n:x for n,x in alone.items() if n in use})); pts=max(1,L-1+24-B['used'])
-    best={}; [best.setdefault((kind,*sorted(names(c))),c) for (kind,c),_ in sorted(near.items(),key=lambda x:-x[1])]; others='|'.join(['boss:'+c for k,c in best.items() if k[0]=='boss' and {*k[1:]}!={*names(boss[0])}][:3]) # another ascendancy may need other skills, like one that has nothing that Poisons by itself
+    best={}; [best.setdefault((kind,*sorted(names(c))),c) for (kind,c),_ in sorted(near.items(),key=lambda x:-x[1])]; others=[c for k,c in best.items() if k[0]=='boss' and {*k[1:]}!={*names(boss[0])}][:3]; every={*use,*names(*others)} # another ascendancy may need other skills, like one that has nothing that Poisons by itself
+    new=[n for n in A['new'] if n in use]; B=grow(IN,O+'/late.xml',LEVEL=L,NEW='|'.join(n for n in A['new'] if n in every),SUP=packed({n:x for n,x in alone.items() if n in every})); pts=max(1,L-1+24-B['used'])
     S=Search(CALCS,IN=O+'/late.xml',POINTS=pts,W=w,COMBO=boss[0],CLEAR=pack[0],SHOT=BURST); _,plan=S.best(pts,20,15); p=S.done(plan,O+'/late').result(); S.close()
-    return dict(level=L,boss=boss[0],pack=pack[0],new={n:A['new'][n] for n in new},asc={k:v for k,v in ascend(O+'/late.xml',ALSO=others,COMBO=boss[0],CLEAR=pack[0],W=w,SHOT=BURST).items() if k!='prior'},big=list(dict.fromkeys(n['name'] for n in p['take'] if n['notable'])) if p['legal'] and not p['lost'] else [])
+    return dict(level=L,boss=boss[0],pack=pack[0],new={n:A['new'][n] for n in new},asc={k:v for k,v in ascend(O+'/late.xml',ALSO='|'.join('boss:'+c for c in others),COMBO=boss[0],CLEAR=pack[0],W=w,SHOT=BURST).items() if k!='prior'},big=list(dict.fromkeys(n['name'] for n in p['take'] if n['notable'])) if p['legal'] and not p['lost'] else [])
 def character(IN):
     """The build without what changes all the time and moves nothing, like experience."""
     t=open(IN,encoding='utf8').read()
