@@ -54,12 +54,13 @@ local TEAM,LIVE,MARK,IDS,CAN={},{},{},{} local function sign(i) local s=SKILLS[i
   local t={s.kind} for k in pairs(s.on) do if CAN[k] then t[#t+1]=k end end table.sort(t) for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do local f=s.flags[x] or {} t[#t+1]=(f[1] and 1 or 0)+(f[2] and 2 or 0) end end t=table.concat(t," ") if not IDS[t] then IDS[t]=t IDS[#IDS+1]=t IDS[t]=#IDS end return IDS[t] end
 local function enlist(i) MARK[i]=sign(i) TEAM[i]=i if LIVE[i]==nil then LIVE[i]=true end for j=1,i-1 do if SKILLS[i].parts and SKILLS[j].kind==SKILLS[i].kind then TEAM[i]=j break end end end for i in ipairs(SKILLS) do enlist(i) end
 local function tops(dmg) local t={} for i,d in ipairs(dmg) do if LIVE[i] then local k=TEAM[i] t[k]=math.max(t[k] or 0,d) end end return t end
-local TWICE={Shade="Ambushing",Whispers="Empowered",StaleVenom="Stale"} local function sting(o) local t={} venom(t,o) return t.vd end
+local TWICE={Shade="Ambushing",Whispers="Empowered",StaleVenom="Stale"}
+-- What a skill does while something holds, guessed from what it did before (v) and how the plain skill changed since then (was, now). Every number goes that way, whichever one somebody reads.
+local function like(v,now,was) return setmetatable({},{__index=function(_,k) local a,b,c=v[k],now[k],was[k] local t=type(a) if t=="table" and type(b)=="table" and type(c)=="table" then return like(a,b,c) end return t=="number" and type(b)=="number" and type(c)=="number" and c~=0 and a*(b/c) or a end}) end
 local function key(g,a,fast) return WHO..":"..g.."/"..a.."/"..SHARDS..tostring(fast) end
 local function known(from,g,a,skip,fast,get) if not from or not skip then return end local v=from.had[key(g,a,fast)] if not v then return end if from.light then return v end
   local c=math.floor(a%1e6/1e4) local n=CONDS[c] if not n or n=="Venom" or from.minds[n] or from.minds[TWICE[n]] then return end
-  local was=from.had[key(g,a-c*1e4,fast)] if not was then return end local now=get(g,a-c*1e4,true) was=was[1]
-  return {{AverageDamage=one(v[1])*one(now)/math.max(one(was),1e-9),HitChance=now.HitChance,PoisonChance=v[1].PoisonChance,PoisonDuration=1,PoisonUnmitigatedDamage=sting(v[1])*sting(now)/math.max(sting(was),1e-9)},nil,true} end -- for Venom everything about the Poison is read, so that one is always worked out
+  local was=from.had[key(g,a-c*1e4,fast)] if not was then return end local now=get(g,a-c*1e4,true) return {like(v[1],now,was[1]),nil,true} end -- for Venom everything about the Poison is read, so that one is always worked out
 local function score(set,fast,from,had) evals=evals+1
   local add,rem,flex,own={},{},0,{}
   for n in pairs(set) do if not ORIG[n] then add[n]=true if n.isAttribute then flex=flex+1 end elseif n.isAttribute then own[n.dn]=(own[n.dn] or 0)+1 end end
