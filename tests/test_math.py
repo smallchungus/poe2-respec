@@ -152,6 +152,10 @@ def guess(_): # the search guesses what a skill does behind a War Banner from wh
 def choice(_): # a buff is worth what it adds to the best combo, not to the one that needs it. And the other weapons, which that combo may use, do not decide which buffs you can use
     f=fit('+200 to all Attributes\n+60 to Spirit',tempfile.mkdtemp()+'/s.xml'); a,b=({d['skill']:d for d in g[0]+[g[2] or g[0][0]]} for g in(buffs(f,ALSO=x,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Viper Strike x2',W=.8,GEM=11,NEW='Viper Strike') for x in(None,'pack:Fire Trap')))
     assert a['Ravenous Swarm']['pack']>.5 and b['Ravenous Swarm']['pack']<.01 and a['War Banner']['boss']==b['War Banner']['boss']>.1,(a,b); return 'Ravenous Swarm adds nothing on packs next to a Fire Trap, and War Banner stays worth %.0f%% on a boss'%(100*b['War Banner']['boss'])
+def selected(_): # which skill a build has selected when it is opened says nothing about the build. "No Critical Hit Recently" once depended on it, and a finished plan was thrown away because its own copy scored 2% less
+    D=tempfile.mkdtemp(); x=open(fit("100% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently",D+'/a.xml'),encoding='utf8').read(); n=x.count('<Skill '); L=set()
+    for i in range(1,n+1): y=re.sub('mainSocketGroup="[0-9]+"','mainSocketGroup="%d"'%i,x); open(D+'/b.xml','w',encoding='utf8').write(y); L.add(re.search(r'SCORE.*?\|([^|]+)',lua('rescore.lua',IN=D+'/b.xml',COMBO='Fire Trap, Dagger Stab x4'))[1])
+    assert n>2 and len(L)==1,L; return '%d skills selected in turns, and the combo stays at %s'%(n,*L)
 def used(_): # calculators answer one question after another. The answers have to be those of a new one, also when the last question was about another build
     D=tempfile.mkdtemp(); A,B=ROOT+'/tests/build.xml',fit('Grants Skill: Level 9 Release Toxins',D+'/b.xml'); both=dict(COMBO='Shroud, Fire Trap, Dagger Stab x4',CLEAR='Fire Trap, Shroud',W=.5)
     Q=[(s,dict(k,**both,IN=b)) for b in(A,B) for s,k in(('opt.lua',dict(TAKE='',POINTS=0,OUT=D+'/plan')),('gems.lua',dict(PART=1,OF=6,GEMS='all')),('buffs.lua',dict(PART=0,OF=3)),('grow.lua',dict(OUT=D+'/plan.xml',NEW='any',GEM=9,RAISE=1)))]
@@ -174,7 +178,7 @@ C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,road,modest,third,stays,extras,guess,choice,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds,settled)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,swarms,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
+        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,road,modest,third,stays,extras,guess,choice,selected,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds,settled)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,swarms,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
         if any(f is tree for f,_ in JOBS): best=ex.submit(pick,IN,None,None)
         def timed(f,x): t=time.time(); r=f(x); return '%s  (%s, %.0f s)'%(r,f.__name__,time.time()-t)
         for f,j in [(f,ex.submit(timed,f,x)) for f,x in JOBS]:

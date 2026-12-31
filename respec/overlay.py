@@ -268,7 +268,9 @@ class Overlay(Map):
         if end:
             s.job=None
             if j['p'].returncode or not t:
-                e=open(j['log'],encoding='utf8',errors='replace').read().strip().splitlines(); s.note='That did not work. '+(e[-1][:200] if e else ''); return s.load(j['old'])
+                e=open(j['log'],encoding='utf8',errors='replace').read().strip().splitlines(); why=e[-1][:200] if e else ''; q=connect.load(f) if t else {}
+                if not(q.get('sure') and q.get('steps')): s.note='That did not work. '+why; return s.load(j['old'])
+                s.note='Your plan is ready. Something after it did not work: '+why # it was on the screen already, so it stays
             s.state.update(out=j['out'],step=s.at,combo=s.press['boss'],clear=s.press['pack']); s.save(); s.check(); s.show()
         else: t,c=doing(s.plan if j['seen'] else {},j['say'],j['t']); s.title.config(text=t,fg=c)
     # the item check
