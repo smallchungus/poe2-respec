@@ -377,7 +377,7 @@ Uncut support gem level 1.
 - [x] Chance to inflict Withered on Hit with Supported / Skills can Surpass 100%
 - [x] Supported Skills have 1% chance to inflict / Withered on Hit for every 0.57% of enemy / Ailment Threshold dealt as Chaos damage
 
-## Nothing is missing (270)
+## Nothing is missing (278)
 
 ### Abundant Remnants I
 
@@ -592,6 +592,20 @@ Uncut support gem level 2.
 - Supports any Skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.
 - [x] Supported Skills Gain 30% of Damage as Extra Physical Damage
 - [x] Supported Skills deal 50% less Elemental Damage
+
+### Burgeon I
+
+Uncut support gem level 1.
+
+- Supports Channelling Skills you use yourself, causing them to deal more damage the longer they have been Channelled.
+- [x] Supported Skills deal 10% more Damage per second spent Channelling, up to 40%
+
+### Burgeon II
+
+Uncut support gem level 4.
+
+- Supports Channelling Skills you use yourself, causing them to deal more damage the longer they have been Channelled.
+- [x] Supported Skills deal 20% more Damage per second spent Channelling, up to 40%
 
 ### Burst Nova
 
@@ -899,6 +913,18 @@ Uncut support gem level 4.
 - [x] Supported Skills deal 30% less Damage with Hits
 - [x] 100% more Magnitude of Poison inflicted with Supported Skills
 
+### Deadly Resolve
+
+Uncut support gem level 3.
+
+- Supports Channelling Skills you use yourself. While Channelling Supported Skills, periodically gain stages of Deadly Resolve. Expend a stage of Deadly Resolve when a target Hits you to Trigger a deadly slash towards that target.
+- [ ] Can Trigger Deadly Resolve once every 0.3 seconds (left out: Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds)
+- [ ] Stage duration is 10 seconds (left out: Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds)
+- [x] Gain a stage every 1 second (As many stages as you have on average between two hits on you)
+- [ ] 3 maximum stages (left out: Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds)
+- [x] 7 to 11 base Physical Damage
+- [x] Slash radius is 3 metres
+
 ### Deatheater
 
 Uncut support gem level 4.
@@ -988,6 +1014,20 @@ Uncut support gem level 3.
 - [ ] Supported Skills have 10% chance to Trigger / Flesh Chunks when a Wind Blade it creates is activated (left out: Only when something dies, and too small or too rare for the pack score)
 - [x] Detonation Time is 1.5 seconds
 - [x] Explosion radius is 1.5 metres
+
+### Durability I
+
+Uncut support gem level 2.
+
+- Supports Skills which create objects that are destroyed after a set number of Hits, allowing for them to last for additional Hits. Cannot Support Skills used by Minions.
+- [ ] Objects created by Supported Skills can be Hit +2 times (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Durability II
+
+Uncut support gem level 4.
+
+- Supports Skills which create objects that are destroyed after a set number of Hits, allowing for them to last for additional Hits. Cannot Support Skills used by Minions.
+- [ ] Objects created by Supported Skills can be Hit +3 times (left out: Only when something dies, and too small or too rare for the pack score)
 
 ### Efficiency I
 
@@ -1823,6 +1863,14 @@ Uncut support gem level 4.
 - [x] 50% increased Magnitude of Shocks inflicted with Supported Skills
 - [ ] Shocks caused by Supported Skills are reflected back to you (left out: Needs Shock, which is rare with these skills)
 
+### Overchannel
+
+Uncut support gem level 2.
+
+- Supports Channelling Skills. Channelling a Supported Skill for long enough causes it to deal more damage. Using a non-Channelling Skill immediately after you finish Channelling Empowers that Skill with the same bonus.
+- [ ] Gain Overchannel after Channelling Supported / Skills for 1.5 seconds (left out: Only when something dies, and too small or too rare for the pack score)
+- [ ] Overchannel grants Skills 15% more damage (left out: Only when something dies, and too small or too rare for the pack score)
+
 ### Overpowering Fury
 
 Uncut support gem level 3.
@@ -2349,6 +2397,21 @@ Uncut support gem level 3.
 
 - Supports any Skill that Hits, causing you to recover Mana when it Culls a target.
 - [ ] Recover 12% of maximum Mana over four seconds when Supported Skills Cull an Enemy (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Steadfast I
+
+Uncut support gem level 1.
+
+- Supports Channelling Skills you use yourself, granting you higher Stun Threshold while Channelling them.
+- [ ] You have 50% more Stun Threshold while Channelling Supported Skills (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Steadfast II
+
+Uncut support gem level 3.
+
+- Supports Channelling Skills you use yourself, granting you higher Stun Threshold and Ailment Threshold while Channelling them.
+- [ ] You have 100% more Ailment Threshold while Channelling Supported Skills (left out: Only when something dies, and too small or too rare for the pack score)
+- [ ] You have 50% more Stun Threshold while Channelling Supported Skills (left out: Only when something dies, and too small or too rare for the pack score)
 
 ### Stoicism I
 

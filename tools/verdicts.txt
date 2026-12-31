@@ -9,7 +9,7 @@ gem Ravenous Swarm | counted | The plan tries it with your Spirit. Enemies withi
 gem Grim Bargain | counted | The plan tries it with your Spirit. You are taken to land a Critical Hit every 4 seconds
 gem Scrap Collector | counted | The plan tries it with your Spirit. You are taken to pick up every scrap
 gem Herald of Ash | counted | The plan tries it with your Spirit. Only on packs
-gem Overwhelming Presence | missing | Enemies have 19% less Elemental Ailment Threshold, so they Freeze and get Electrocuted sooner
+gem Overwhelming Presence | counted | The plan tries it with your Spirit. Bosses Freeze, Shock and burn sooner. Being easier to Stun is left out
 gem Trail of Caltrops | missing | 3 caltrops with each dodge. They Hit with their own damage, not the weapon's
 gem Herald of Thunder | missing | Needs Shocked enemies. Matters only with Electrocution or Lightning damage
 gem Herald of Blood | out | Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed
@@ -56,11 +56,11 @@ gem Weaver's Trap | missing | Throws all Traps in it at once
 gem Electrocution Trap | missing | Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
 gem Blade of Night | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
 gem Null Trap | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
-gem Shadow Extraction | missing | Plays as a normal attack. The extra Shade on enemies Engulfed in Darkness is not read
-gem Shadow Assault | missing | Plays as a normal attack. The dash of the other Shades is not read
+gem Shadow Extraction | counted | The plan tries it. Two turns hit twice, and once more with two daggers. On an enemy that is Engulfed in Darkness it makes a Shade that backstabs, up to three times on a boss
+gem Shadow Assault | counted | The plan tries it. Three strikes, and the third makes a Shade that dashes, with all your other Shades. Out of Stealth the third comes at once. Another skill in between starts over. The dash gets nothing from your Darkness
 gem Duplicity | missing | Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
 gem Nightmare | missing | Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
-gem Blade Vortex | missing | Blades made out of Impales, for walking around. Needs a level 11 gem. Not in the math yet
+gem Blade Vortex | counted | The plan tries it from gem level 11. Impales it takes out become blades that hit everyone next to you 1.5 times a second, 7 times or more on a boss, and stay for the next pack. A boss is taken to stand inside the circle
 gem Eclipse | missing | Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
 gem Dark Effigy | missing | A Totem that shoots Poisoned enemies. Totems are not in the math
 gem Shockwave Totem | missing | Totems are not in the math
@@ -95,7 +95,9 @@ line to Trap Limit during Buff | counted | The Trap Limit is 7, and 11 while thi
 line Modifiers to Cooldown Recovery Rate also apply | out | How fast the swarms come back. The math starts with all of them
 line Has no Sockets | out | About the gem itself
 line Attacks count as being used from Stealth and|less Darkness gained while active | counted | Only in the look at level 80, where Eclipse counts once
-line First and third Attack Hit separately | missing | Shadow Assault: the calculator only shows the first of its three attacks
+line Cannot Impale|Blades vanish if you create no blades | counted | Blade Vortex: the blades stay between packs, and it needs another skill that leaves Impales
+line Deadly Resolve|Stage duration is|\d+ maximum stages | out | Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds
+line First and third Attack Hit separately | counted | Shadow Assault: with two daggers the first and third strike hit with both
 line additional main hand Hit while Dual Wielding | counted | One more hit with the main hand on a boss
 line Limit 1 Marked target | counted | One Mark on one boss. On packs Marks are left out
 line Cannot otherwise inflict Poison | counted | Cobra Lash only copies Poison that is there
@@ -133,7 +135,7 @@ line less Trigger range|run at enemies | out | Traps that walk. The combo takes 
 line Charged Mark | missing | A burst of Lightning when a Mark goes off
 line Volatility | missing | Extra Chaos damage after Critical Hits, but it hurts you too
 line Wither | missing | Withering Touch: enemies take more damage over time. Needs Chaos damage from Hits
-line Daze|Heavy Stun|Stun buildup|Stun Bar|Stun Buildup|Forged in Flame|Light Stun | out | Needs a Heavy Stun, which this score does not count
+line less Stun Threshold|Daze|Heavy Stun|Stun buildup|Stun Bar|Stun Buildup|Forged in Flame|Light Stun | out | Needs a Heavy Stun, which this score does not count
 line Bleed|Blood | out | Needs Bleeding, and nothing here makes enemies Bleed
 line Shock|Lightning beam|Static|Coursing|Living Lightning|Drenched | out | Needs Shock, which is rare with these skills
 line Combo | out | No dagger skill here builds Combo

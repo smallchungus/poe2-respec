@@ -4,7 +4,7 @@ What each one says in the game, and what the plan does with it. A ticked line is
 
 ## Nobody has looked (0)
 
-## Missing (5)
+## Missing (4)
 
 ### Cloak of Darkness
 
@@ -34,14 +34,6 @@ Needs Shocked enemies. Matters only with Electrocution or Lightning damage. Gem 
 - [x] Bolt impact radius is 1 metre
 - [x] 100% of Bolt Physical Damage / Converted to Lightning Damage
 
-### Overwhelming Presence
-
-Enemies have 19% less Elemental Ailment Threshold, so they Freeze and get Electrocuted sooner. Gem level 8, 30 Spirit.
-
-- While active, emits an Aura that makes enemies in your Presence easier to Stun and inflict Elemental Ailments upon.
-- Enemies in your Presence have 19% less / Elemental Ailment Threshold
-- Enemies in your Presence have 20% less Stun Threshold
-
 ### Trail of Caltrops
 
 3 caltrops with each dodge. They Hit with their own damage, not the weapon's. Gem level 8, 30 Spirit.
@@ -54,7 +46,7 @@ Enemies have 19% less Elemental Ailment Threshold, so they Freeze and get Electr
 - [x] Caltrop radius is 0.5 metres
 - [x] Caltrop duration is 8 seconds
 
-## Counted (12)
+## Counted (13)
 
 ### Attrition
 
@@ -108,6 +100,14 @@ The plan tries it with your Spirit. Gem level 4, 30 Spirit.
 - [x] Grants 1 to 3 added Physical Damage with / Melee Attacks per Shard
 - [x] Shard duration is 8 seconds
 - [x] Maximum 11 shards
+
+### Overwhelming Presence
+
+The plan tries it with your Spirit. Bosses Freeze, Shock and burn sooner. Being easier to Stun is left out. Gem level 8, 30 Spirit.
+
+- While active, emits an Aura that makes enemies in your Presence easier to Stun and inflict Elemental Ailments upon.
+- [x] Enemies in your Presence have 19% less / Elemental Ailment Threshold
+- [ ] Enemies in your Presence have 20% less Stun Threshold (left out: Needs a Heavy Stun, which this score does not count)
 
 ### Plague Bearer
 

@@ -4,30 +4,7 @@ All that come out of an uncut gem and work with a dagger, a Trap or no weapon. A
 
 ## Nobody has looked (0)
 
-## Missing (13)
-
-### Blade Vortex
-
-Blades made out of Impales, for walking around. Needs a level 11 gem. Not in the math yet. Gem level 11.
-
-- Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop.
-- Hits one Impaled target per Attack time to create a blade / Removes an Impale from a Corpse instead if no target was Hit
-- Cannot Impale
-- [x] 30% more attack speed while Dual Wielding / Other modifiers to Attack speed also affect this Skill's cost
-- [x] Extraction radius is 6 metres
-- Modifiers to number of Impales Extracted also apply to number of Impales removed from Corpses
-- [x] Cannot inflict or Extract Impale
-- [x] Blade radius is 0.7 metres
-- [x] Blade orbit radius is 1.5 metres
-- Blades orbit you every 540 seconds
-- Maximum 50 non-weapon blades
-- Non-weapon blades disintegrate after 7 Hits
-- Blades disintegrate 85% slower against / Normal and Magic monsters
-- Blades vanish if you create no blades for 30 seconds
-- Blades Extracted from Poisoned targets Poison on / Hit, with 500% more Magnitude
-- Spectral blades Gain 50% of damage as Chaos damage
-- Electrified blades Gain 50% of damage as / Lightning damage, and their Lightning / damage Contributes to Electrocution Buildup
-- Blades deal 100% more damage for each additional / Impale Extracted to create them
+## Missing (10)
 
 ### Contagion
 
@@ -110,24 +87,6 @@ Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Sh
 - [x] Demon Shade duration is 15 seconds
 - [x] 30% more attack speed while Dual Wielding
 
-### Shadow Assault
-
-Plays as a normal attack. The dash of the other Shades is not read. Gem level 5.
-
-- Strike rapidly three times, with the Final Strike creating a Shade that dashes through enemies, and causing any other Shades you have to teleport to the target and repeat the dash. When Ambushing, dash to the target and immediately perform the Final Strike.
-- [ ] First and third Attack Hit separately with / both weapons while Dual Wielding (MISSING: Shadow Assault: the calculator only shows the first of its three attacks)
-- [x] Shades have 393 maximum Life
-- [x] Both weapons Hit separately while Dual Wielding
-
-### Shadow Extraction
-
-Plays as a normal attack. The extra Shade on enemies Engulfed in Darkness is not read. Gem level 7.
-
-- Spin forward, Hitting targets around you twice. Hitting an enemy that is Engulfed in Darkness Consumes the Debuff, manifesting a Shade that backstabs the enemy.
-- [x] Performs an additional main hand Hit while Dual Wielding
-- [x] Shades have 393 maximum Life
-- [x] While Dual Wielding, both weapons Hit separately with 35% / less damage
-
 ### Shockwave Totem
 
 Totems are not in the math. Gem level 3.
@@ -156,7 +115,30 @@ Throws all Traps in it at once. Gem level 13.
 - Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
 - This Skill's base cost is equal to 70% of the base / costs of Socketed Skills
 
-## Counted (24)
+## Counted (27)
+
+### Blade Vortex
+
+The plan tries it from gem level 11. Impales it takes out become blades that hit everyone next to you 1.5 times a second, 7 times or more on a boss, and stay for the next pack. A boss is taken to stand inside the circle. Gem level 11.
+
+- Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop.
+- [ ] Hits one Impaled target per Attack time to create a blade / Removes an Impale from a Corpse instead if no target was Hit (left out: Needs corpses)
+- [x] Cannot Impale (Blade Vortex: the blades stay between packs, and it needs another skill that leaves Impales)
+- [x] 30% more attack speed while Dual Wielding / Other modifiers to Attack speed also affect this Skill's cost
+- [x] Extraction radius is 6 metres
+- [ ] Modifiers to number of Impales Extracted also apply to number of Impales removed from Corpses (left out: Needs corpses)
+- [x] Cannot inflict or Extract Impale
+- [x] Blade radius is 0.7 metres
+- [x] Blade orbit radius is 1.5 metres
+- [x] Blades orbit you every 540 seconds
+- [x] Maximum 50 non-weapon blades
+- [x] Non-weapon blades disintegrate after 7 Hits
+- [x] Blades disintegrate 85% slower against / Normal and Magic monsters
+- [x] Blades vanish if you create no blades for 30 seconds (Blade Vortex: the blades stay between packs, and it needs another skill that leaves Impales)
+- [x] Blades Extracted from Poisoned targets Poison on / Hit, with 500% more Magnitude
+- [x] Spectral blades Gain 50% of damage as Chaos damage
+- [ ] Electrified blades Gain 50% of damage as / Lightning damage, and their Lightning / damage Contributes to Electrocution Buildup (MISSING: Nothing plays Electrocution yet)
+- [x] Blades deal 100% more damage for each additional / Impale Extracted to create them
 
 ### Blade of Night
 
@@ -366,6 +348,24 @@ The plan tries it. Gem level 7.
 - [x] Cloud duration is 8 seconds
 - [x] Converts 100% of Physical damage to Fire damage
 - [x] Inflicts 100% more Flammability Magnitude
+
+### Shadow Assault
+
+The plan tries it. Three strikes, and the third makes a Shade that dashes, with all your other Shades. Out of Stealth the third comes at once. Another skill in between starts over. The dash gets nothing from your Darkness. Gem level 5.
+
+- Strike rapidly three times, with the Final Strike creating a Shade that dashes through enemies, and causing any other Shades you have to teleport to the target and repeat the dash. When Ambushing, dash to the target and immediately perform the Final Strike.
+- [x] First and third Attack Hit separately with / both weapons while Dual Wielding (Shadow Assault: with two daggers the first and third strike hit with both)
+- [x] Shades have 393 maximum Life
+- [x] Both weapons Hit separately while Dual Wielding
+
+### Shadow Extraction
+
+The plan tries it. Two turns hit twice, and once more with two daggers. On an enemy that is Engulfed in Darkness it makes a Shade that backstabs, up to three times on a boss. Gem level 7.
+
+- Spin forward, Hitting targets around you twice. Hitting an enemy that is Engulfed in Darkness Consumes the Debuff, manifesting a Shade that backstabs the enemy.
+- [x] Performs an additional main hand Hit while Dual Wielding
+- [x] Shades have 393 maximum Life
+- [x] While Dual Wielding, both weapons Hit separately with 35% / less damage
 
 ### Shroud
 
