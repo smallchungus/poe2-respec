@@ -134,16 +134,21 @@ def seek(IN,a,O,free,first=(),also=None,wide=None,told=None):
         if len(S.live)>len(two): S.play(two,.03)
         Search.rows=columns(Search.rows,two)
         if not {*names(a.combo,a.clear)}<=mine: S.close(); return None,plan,None
-    open(O+'/moves.txt','w').write(Search.rows); val=S.worth(plan)
-    if a.auto: S.next=plan,S.ex.submit(further,a,plan,S) # the next levels, while the plan is still being checked
     def real(x): lua('opt.lua',front=True,IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); return json.load(open(O+'/try.json',encoding='utf8'))
-    fit={}
-    for x in rest: # for real, with a choice for every attribute passive
-        p=real(x)
-        if p['legal'] and not p['lost']: fit[x]=p['score']
-        if x in fit and abs(p['score']-p['search'])<.04*a.weight+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])+.02*len(p['change']): break
-    else: # the search was off for all of them, for example because faster attacks make the fight fall out another way. What counts is how good they really are
-        assert fit,'no plan survived being applied'; p=real(max(fit,key=fit.get))
+    while True:
+        open(O+'/moves.txt','w').write(Search.rows); val=S.worth(plan); fit={}
+        if a.auto: S.next=plan,S.ex.submit(further,a,plan,S) # the next levels, while the plan is still being checked
+        for x in rest: # for real, with a choice for every attribute passive
+            p=real(x)
+            if p['legal'] and not p['lost']: fit[x]=p['score']
+            if x in fit and abs(p['score']-p['search'])<.04*a.weight+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])+.02*len(p['change']): break
+        else: # the search was off for all of them, for example because faster attacks make the fight fall out another way. What counts is how good they really are
+            assert fit,'no plan survived being applied'; x=max(fit,key=fit.get); p=real(x)
+        if not a.auto or not p['refund']: break
+        if x!=plan: S.next[1].result(); S.next=x,S.ex.submit(further,a,x,S)
+        again=S.next[1].result()[1]&{n['id'] for n in p['refund']} # a passive that the next levels would take right back is not refunded in the first place
+        if not again: break
+        S.keep(again); _,plan=S.best(a.points,a.refund,10,start=(S.top(1,a.points,a.refund) or [''])[0]); rest=[plan]+[y for y in S.top(3,a.points,a.refund) if y!=plan]
     connect.swap(O+'/try.xml',O+'/plan.xml'); os.remove(O+'/try.json')
     for n in p['take']+p['refund']+p['orig']: n['val']=val.get(n['id'],0)
     return p,x,S
@@ -157,7 +162,7 @@ def rivals(src,a,O,R):
     if more: grow(src,D+'/next.xml',front=True,**dict(R['k'],NEW='|'.join(filter(None,[R['k']['NEW'],*(n for n in more if n not in R['have'])])),SUP=packed({**R['sup'],**{n:R['alone'][n] for n in more}})))
     return D+'/next.xml' if more else O+'/next.xml',also
 def later(far,start):
-    """What far takes on top of start. That can be a passive that start refunds: with more points it may be worth taking again."""
+    """What far takes on top of start. That can be a passive that start refunds, see seek()."""
     a,b=ids(far),ids(start); return {i for i in a-b if i>0}|{-i for i in b-a if i<0}
 def further(a,plan,S):
     """The free points and the ones of the next levels as one plan, so that a big passive a few steps away is seen. With refunds in the plan it starts after those. What the last plan said stays, unless something is clearly better."""

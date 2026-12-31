@@ -100,8 +100,10 @@ local dropped=unread
 assert(N0>=size(all)*.5,"could not find where this tree starts")
 local val,why,TAKE={},{},os.getenv("TAKE") local OUT=os.getenv("OUT")
 local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c+1 end end return c end
-local PAY=E("PAY",.0003) -- refunds are taken to be free, this only keeps out swaps that bring nothing
-local function pay(s) return PAY*refunds(s) end
+local PAY=E("PAY",.004) -- what a refund has to bring: about 1% more damage in one of the two fights. With nearly nothing here a plan refunded 8 passives for 1% in total
+local BRIDGE=conn(ORIG) and E("BRIDGE",.05) or 0 -- the game refunds nothing that other passives hang on. So a plan where something new has to be taken before the last refund costs this much, and all refunds can come first
+local function split(s) local t={} for n in pairs(ORIG) do t[n]=s[n] end return not conn(t) end
+local function pay(s) return PAY*refunds(s)+(BRIDGE>0 and split(s) and BRIDGE or 0) end
 local function plan(s) local k={} for n in pairs(s) do if not ORIG[n] then k[#k+1]=n.id end end for n in pairs(ORIG) do if not s[n] then k[#k+1]=-n.id end end table.sort(k) return table.concat(k,",") end
 local function parse(t) local s=copy(ORIG) for sign,id in t:gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then s[n]=sign=="" or nil end end return s end
 -- a passive with a line that nobody reads may be taken for its other lines, but not if that line sounds like a price you pay
@@ -152,10 +154,12 @@ local function worth(t) local d,miss=0,0 for k=1,#PAIR do local i=PAIR[k] local 
 -- Walks through tree s from the start: ORD is the order, PAR where each came from. The order is a bit different each time. Returns how many passives it reaches.
 local function walk(s) stamp=stamp+1 local q,h=0,0 for i=1,#RT do local r=RT[i] SEEN[r]=stamp PAR[r]=0 ORD[q]=r q=q+1 end
   while h<q do local i=ORD[h] h=h+1 local a=ADJ[i] local k=#a local o=k>1 and rand(k) or 0 for x=1,k do local j=a[(x+o)%k+1] if s[j]==1 and SEEN[j]~=stamp then SEEN[j]=stamp PAR[j]=i ORD[q]=j q=q+1 end end end return q-#RT end
+-- Does what is left of your tree hold together by itself, before anything new is taken? n: how many passives that are
+local function whole(s,n) stamp=stamp+1 local q,h=0,0 for i=1,#RT do SEEN[RT[i]]=stamp Q[q]=RT[i] q=q+1 end while h<q do local a=ADJ[Q[h]] h=h+1 for x=1,#a do local j=a[x] if s[j]==1 and INB[j]==1 and SEEN[j]~=stamp then SEEN[j]=stamp Q[q]=j q=q+1 end end end return q-#RT==n end
 -- What a tree of c passives is worth: for real, and with the shaken values. Then how many passives it changes. Nothing if it does not hold together.
 local function guess(s,c) if walk(s)~=c then return end for k=0,NUM-1 do SUM[k]=ZERO[k] end local shook,inx,inb=0,0,0
   for x=#RT,c+#RT-1 do local i=ORD[x] local at=i*NUM for k=0,NUM-1 do SUM[k]=SUM[k]+C[at+k] end shook=shook+H[i]-TRUE[i] inx=inx+INX[i] inb=inb+INB[i] local d=NEED[i] if d then for y=1,#d do if s[d[y]]~=1 then return end end end end
-  local o=worth(SUM)-(BASE==ORIG and PAY*(NB-inb) or 0) return o,o+shook,c-inx+NX-inx end
+  local o=worth(SUM)-(BASE==ORIG and PAY*(NB-inb)+(BRIDGE>0 and inb<NB and not whole(s,inb) and BRIDGE or 0) or 0) return o,o+shook,c-inx+NX-inx end
 -- Takes branches off until the tree fits: those that lose the least for every point that has to go. KEEP: what was only just added.
 local function trim(s,c,keep) local r0=#RT local have=0 for i=1,NN do if s[i]==1 then have=have+INB[i] end end
   while c>BUDGET do if walk(s)~=c then return end for x=0,c+r0-1 do local i=ORD[x] SZ[i],SV[i],SB[i],SF[i]=1,H[i],INB[i],(FIX[i]==1 or KEEP[i]==keep) and 1 or 0 end
@@ -221,6 +225,7 @@ if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",tabl
     elseif c[1]=="SEARCH" then BUDGET,R=N0+tonumber(c[4]),c[6]=="1" and 0 or tonumber(c[5]) local t,o,n,w=search(tonumber(c[2]),tonumber(c[3]),c[6]=="1",c[7],tonumber(c[8])) say("PLANS",table.concat(t,";"),o,n,table.concat(w,";"))
     elseif c[1]=="TRY" or c[1]=="GLANCE" then local t={} for i=2,#c do local s=parse(c[i]) local l=c[1]=="GLANCE" and HX and {} if l then for n in pairs(s) do if not X[n] then l[#l+1]=n end end for n in pairs(X) do if not s[n] then l[#l+1]=n end end end local r=score(s,true,l and {had=HX,minds=moods(l)}) t[#t+1]=string.format("%.9g,%d,%d,%d",obj(r)-pay(s),conn(s) and legal(r) and 1 or 0,size(s)-N0,refunds(s)) local f=flat(r) for k=1,ND do t[#t]=t[#t]..string.format(",%.7g",f[k]) end end say("TRIED",table.concat(t,";"))
     elseif c[1]=="PLAY" then for i in ipairs(SKILLS) do LIVE[i]=false end for i in c[2]:gmatch("%d+") do LIVE[tonumber(i)]=true end FLOOR=tonumber(c[3]) BT=tops(B.dmg) base() say("PLAY")
+    elseif c[1]=="KEEP" then for i in c[2]:gmatch("%d+") do local n=sp.nodes[tonumber(i)] LOCK[n]=true why[n]="wanted again soon" end say("KEEP")
     elseif c[1]=="WORTH" then local t={} for n,v in pairs(val) do if v>0 then t[#t+1]=n.id..":"..string.format("%.4g",v) end end say("WORTH",table.concat(t,";"))
     elseif c[1]=="SWAP" then local i=tonumber(c[2]) local s=setcombo(c[3],SKILLS[i].kind) s.w=SKILLS[i].w SKILLS[i],SET[i],LIVE[i]=s,s,true enlist(i) B.dmg[i],BF.dmg[i]=score(ORIG).dmg[i],0 score(ORIG,true) BF.dmg[i]=score(ORIG,true).dmg[i]
       if math.abs(BF.dmg[i]-B.dmg[i])>B.dmg[i]*.001 then s.slow=true BF.dmg[i]=B.dmg[i] end BT=tops(B.dmg) base() say("SWAP")
