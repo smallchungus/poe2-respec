@@ -73,7 +73,8 @@ class Search:
             else: s.values(start)
         end=time()+secs; first=s.rounds
         while same<s.calm and s.rounds-first<rounds and (time()<end or s.rounds==first):
-            s.rounds+=1; ms=250*min(4,1+same); said=s.all(lambda i:('SEARCH',s.rounds*100+i,ms,points,refunds,1 if hold else 0,s.focus(i,plan),150 if s.sure and i==0 and not hold else ''))
+            s.rounds+=1; ms=(250 if s.sure else 125)*min(4,1+same); # a rough guess does not deserve a long look
+            said=s.all(lambda i:('SEARCH',s.rounds*100+i,ms,points,refunds,1 if hold else 0,s.focus(i,plan),150 if s.sure and i==0 and not hold else ''))
             got=s.most([x[0] for x in said],plan,4+4*same)+[x.split(':')[0] for x in said[0][3].split(';') if x]
             new=s.real([plan]+got,points,refunds)
             if new and new[0]>score+1e-6: (score,plan),same=new,0; s.values(plan,','.join({i.strip('-') for p in sorted(got,key=lambda p:-s.tried[p][0])[:40]+[plan] for i in p.split(',')}-{''})) # only what the good trees do not agree on

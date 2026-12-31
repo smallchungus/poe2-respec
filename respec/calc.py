@@ -27,10 +27,13 @@ def free():
     m=(ctypes.c_uint64*8)(); m[0]=64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return m[2]/2**30
 def playing(): return bool(ctypes.windll.user32.FindWindowW(None,'Path of Exile 2'))
 CORES=min(32,max(1,(os.cpu_count() or 4)//2)); CALCS=max(2,min(8,max(3,CORES-2*playing()),int(free()/.7))) # how many calculators work together, each on a core of its own. Each takes up to 0.7 GB, and the game needs its memory and two cores too
-IDLE=[]; ALL=set(); ON={}; TURN=threading.Lock(); ROOM=threading.Condition(); SEATS=[max(4,min(CALCS+2,CORES))]*2; RUSH=[0] # SEATS: how many more may work now, and at most
+IDLE=[]; ALL=set(); ON={}; TURN=threading.Lock(); ROOM=threading.Condition(); SEATS=[max(4,min(CALCS+2,CORES))]*2; RUSH=[0]; NEXT=[] # SEATS: how many more may work now, and at most
 def sit(n=1,front=False):
-    """Waits until n more calculators may work, and takes all of those places at once, so nobody holds some while waiting for the rest. While the list is still being made, RUSH places are kept for what it waits for, which says front."""
-    with ROOM: ROOM.wait_for(lambda:SEATS[0]>=n+(0 if front else RUSH[0])); SEATS[0]-=n
+    """Waits until n more calculators may work, and takes all of those places at once, so nobody holds some while waiting for the rest. While the list is still being made, RUSH places are kept for what it waits for, which says front. That may also squeeze in with two more than there is room for, since it is short. front="next" is for work in several steps, one after the other: each of them goes before all others that wait."""
+    with ROOM:
+        if front=='next': NEXT.append(n)
+        ROOM.wait_for(lambda:SEATS[0]>=n+(-2 if front is True else RUSH[0]) and (front or not NEXT)); SEATS[0]-=n
+        if front=='next': NEXT.remove(n); ROOM.notify_all()
 def leave(n=1):
     with ROOM: SEATS[0]+=n; ROOM.notify_all()
 def rush(n):
