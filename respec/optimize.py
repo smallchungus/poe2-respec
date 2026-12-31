@@ -65,20 +65,25 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
     def inside(boss,pack,was=None):
         """The gems for these two combos, and the combos for those gems. was: the last plan, when it had the same skills. Its gems are where this starts, instead of a first look."""
         use=names(boss[0],pack[0]); new={n:v for n,v in A['new'].items() if n in use}; k=dict(GEM=a.gem,RAISE=1); warm(8); mine=lambda n:A['have'].get(n,([],0))[0]; missing_=lambda n,every_:','.join(x for x in every_.split(',') if x not in mine(n))
-        spirit=lambda sup:buffs(IN,COMBO=boss[0],CLEAR=pack[0],W=a.weight,GEM=a.gem,RAISE=1,NEW='|'.join(new),SUP=packed({n:x for n,x in sup.items() if n in use})); sign=lambda on:([(d['skill'],d['to'],d['has']>0) for d in on[0]],sorted(on[1]))
+        def spirit(sup,L,**k): # a combo made for one buff makes all others look bad, so each buff may choose among the combos that come close, which are in L
+            rest=[(q,c) for q in('boss','pack') for c in [c for _,kind,c in sorted(L,reverse=True) if kind==q][:4]]; every={*names(boss[0],pack[0],*(c for _,c in rest))}
+            return buffs(IN,ALSO='|'.join('%s:%s'%x for x in rest),COMBO=boss[0],CLEAR=pack[0],W=a.weight,GEM=a.gem,RAISE=1,NEW='|'.join(n for n in A['new'] if n in every),SUP=packed({**{n:x for n,x in alone.items() if n in every},**{n:x for n,x in sup.items() if n in use}}),**k)
+        sign=lambda on:([(d['skill'],d['to'],d['has']>0) for d in on[0]],sorted(on[1])); by=lambda L:[(v,q,c) for (q,c),v in L.items()]; fresh=again=not was
         if was: sup={n:(x[0],missing_(n,x[0]),*x[2:]) for n,x in was['sup'].items() if n in use}; idle=[]; on=[dict(d,has=A['at'].get(d['skill'],0)) for d in was['buffs']],was['off'],was['more']
         else: # the same sockets again, now inside the combos: a support that is good alone may add nothing there
-            with ThreadPoolExecutor(1) as ex: on=ex.submit(spirit,alone); sup,_,idle=supports(IN,a.weight,5,use,ONLY=packed({n:x for n,x in close.items() if n in use}),COMBO=boss[0],CLEAR=pack[0],NEW='|'.join(new),**k); on=on.result()
-        for _ in range(3 if was else 2): # the best support for one skill depends on those of the others, and the best combo on all of them, so everything gets a second look from the finished setup
+            with ThreadPoolExecutor(1) as ex: on=ex.submit(spirit,alone,by(first)); sup,_,idle=supports(IN,a.weight,5,use,ONLY=packed({n:x for n,x in close.items() if n in use}),COMBO=boss[0],CLEAR=pack[0],NEW='|'.join(new),**k); on=on.result()
+        for turn_ in range(3): # the best support for one skill depends on those of the others, and the best combo on all of them, so everything gets a second look from the finished setup
             add=[d['skill'] for d in on[0] if not d['has']]; up={**{n:v for n,v in A['raised'].items() if n in use},**{d['skill']:(d['has'],d['to']) for d in on[0] if 0<d['has']<d['to']}}; k.update(NEW='|'.join([*new,*add]),OFF='|'.join(on[1]))
             warm(8); grow(IN,O+'/next.xml',SUP=packed(sup),**k); near.clear(); use=names(boss[0],pack[0]); at=dict(COMBO=boss[0],CLEAR=pack[0]); same=True
             with ThreadPoolExecutor(3) as ex:
-                P=ex.submit(pick,IN,boss[0],pack[0],None,have,2,near=near,SUP=packed(sup),**k,**({'SAME':1} if was else {})); H=ex.submit(toohigh,O+'/next.xml',up,W=a.weight,**at); F=was and ex.submit(spirit,sup)
+                P=ex.submit(pick,IN,boss[0],pack[0],None,have,2,near=near,SUP=packed(sup),**k,**({'SAME':1} if was else {})); H=ex.submit(toohigh,O+'/next.xml',up,W=a.weight,**at); F=was and ex.submit(spirit,sup,was['close'])
                 more,_,none=supports(O+'/next.xml',a.weight,5,use,ONLY=packed({n:x for n,x in close.items() if n in use}),GEM=a.gem,**at); boss,pack=P.result(); hold=H.result()
-            if F: same=sign(on)==sign(F.result()); on=F.result(); idle=[(n,x) for n,x in none if x in mine(n)]; was=None
+                if again: F=ex.submit(spirit,sup,by(near),AMONG='|'.join([d['skill'] for d in [*on[0],on[2]] if d]+on[1])) # the first look had no supports for most combos, so the buffs that did well there get another one
+            if was: idle=[(n,x) for n,x in none if x in mine(n)]
+            if F: same=sign(on)==sign(F.result()); on=F.result(); was=again=None
             for n,(every_,_,b,p) in more.items():
                 if b+p>.02: x=sup.get(n,('','',0,0)); sup[n]=(every_,missing_(n,every_),(1+x[2])*(1+b)-1,(1+x[3])*(1+p)-1)
-            if same and {*names(boss[0],pack[0])}<={*use}: break
+            if same and (fresh and turn_ or {*names(boss[0],pack[0])}<={*use}): break
         return k,boss,pack,up,hold,new,sup,idle,*on,add
     with ThreadPoolExecutor(1) as ex: # the combos of the last plan often stay, so their gems are worked out while every other combo gets its look
         same=old and {*names(Q['boss'],Q['pack'])}<={*skills} and not any(fixed); early=ex.submit(inside,(Q['boss'],),(Q['pack'],),Q) if same else None
