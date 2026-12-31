@@ -30,13 +30,14 @@ def gemlist(R,level,league):
     for n in use:
         every,add,b,p=R['sup'].get(n) or (','.join(R['have'].get(n,([],))[0]),'',0,0); t=[]
         for x in filter(None,every.split(',')): src=next((k for k in spare if k[0]==x),None) if x in add.split(',') else None; src and spare.remove(src); t.append([x,'from '+src[1] if src else 'new' if x in add.split(',') else 'idle' if (x,n) in idle else ''])
-        out.append(dict(skill=n,new=R['new'][n][0] if n in R['new'] else None,up=R['raised'].get(n),free=len(t)<ROOM.get(n,2),url=trade(league,level,type=n) if league and n in R['new'] else None,sup=t,boss=b,pack=p))
+        out.append(dict(skill=n,new=R['new'][n][0] if n in R['new'] else None,up=R['raised'].get(n) if not R['steps'] or (n,'up') in [(d['skill'],d['kind']) for d in R['steps']] else None,free=len(t)<ROOM.get(n,2),url=trade(league,level,type=n) if league and n in R['new'] else None,sup=t,boss=b,pack=p))
     kind={(d['skill'],x[0]):x[1] for d in out for x in d['sup']}; todo=[dict(text='Cut '+d['skill'],gain='',note='Uncut skill gem, level %d or higher'%d['new'],url=d['url']) for d in out if d['new']]+[dict(text='Take %s out of %s'%x,gain='mana',note='It empties your mana flask, one drink for every use',url=None) for x in R['drop']]
     for d in R['steps']:
         src=kind.get((d['skill'],d['what']),''); g=gains(d) or 'small'
         if d['kind']=='sup': todo.append(dict(text='%s in %s'%(d['what'],d['skill']),gain=g,note='. '.join(x for x in('Move it '+src if src.startswith('from ') else '','%s then costs life, not mana'%d['skill'] if d['what']=='Lifetap' else '') if x),url=None))
         elif d['kind']=='up': todo.append(dict(text='Raise %s from %d to %s'%(d['skill'],R['raised'][d['skill']][0],d['what']),gain=g,note='Uncut spirit gem' if d['skill'] in [b['skill'] for b in R['buffs']] else 'Uncut skill gem',url=None))
         else: todo.append(dict(text='Cut %s and turn it on'%d['skill'],gain=g,note='Uncut spirit gem, level %s'%d['what']+('. Turn off '+', '.join(R['off']) if R['off'] else ''),url=trade(league,level,type=d['skill']) if league else None))
+        if d['boss']+d['pack']<-.005 and d is not R['steps'][-1]: todo[-1]['note']='. '.join(filter(None,[todo[-1]['note'],'Pays off with the next one']))
     return dict(list=out,todo=todo,buffs=[dict(d,gain=gains(d['now'] or d)) for d in R['buffs']],more=R.get('more') and dict(R['more'],gain=gains(R['more'])),unused=[n for n,(_,on) in R['have'].items() if n not in use and not on])
 def joined(shop,fit):
     """The lines and runes, with the weapons, armour and uniques that were judged with a combo of their own."""

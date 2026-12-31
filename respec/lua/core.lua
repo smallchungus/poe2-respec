@@ -336,7 +336,7 @@ local function walk(s,B,slip,pace) local pow,gas,gone=0,0,0 s.booms=0 local P,c,
       local burst=p.pop and p.pop.ignite and til>now if burst or p.fire*p.ign>0 then if til<=now then on=0 end local old=on*pow*math.min(late,math.max(0,til-now)) -- a Trap lights or pops when it lands. Until then the last burn goes on
         if burst then p.pops=p.pops+on*g on=on*p.refire pow=p.reign til=now+late+p.burn2 else on,pow,til=kindle(on,pow,til,now,1-(1-p.fire)^many,p.ign*up,late+p.burn+(held>0 and H.totem-now or 0)) end lit=lit+(old-late*on*pow)*g end late=0 end end laps=laps+(was+still(now))/2/#s.seq end end
   if SHOT then W.venom=W.venom+bane(v,now,99)*(1+fester(sore,now)*RULE.wound/2) lit=lit+on*pow*math.max(0,til-now) end -- what still ticks after the last press
-  local real=span(now)/math.max(now,1e-9) W.numbs,W.blind,W.made=H.numbs*real,H.blinded*real,H.made*real laps=math.max(laps,1e-3)
+  local real=span(now)/math.max(now,1e-9) W.numbs,W.blind,W.made=H.numbt/RULE.numb,H.blinded*real,H.made*real laps=math.max(laps,1e-3)
   for _,p in ipairs(P) do for _,k in ipairs{"amb","ambx","pops","got","sum","snakes","novad"} do p[k]=p[k]/laps end end for k in pairs(W) do W[k]=W[k]/laps end s.booms=s.booms/laps s.toxes=s.toxes/laps return math.max(span(now)/laps,1e-3),lit/laps,hidden/laps,W end
 -- the Poison one hit leaves. The calculator's own Poison number is for a skill used without a break, this is a single one.
 -- ponytail: with two weapons it is the Poison of the second one, since the calculator reports one. Average them if the weapons differ a lot.

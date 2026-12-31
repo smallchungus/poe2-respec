@@ -2,7 +2,7 @@
 -- packs(): how many packs per minute you clear while you walk. Each pack: press the combo once, then repeat its last skill without a cooldown until they are dead.
 -- replay(): the boss combo again, one enemy that never dies, with real dice for every chance. It is a second opinion on loopdmg, which gets the same answer with a formula.
 -- These are guesses about a normal area. The score is for comparing combos and passives, the real number depends on the map.
-PACK={n={6,10,16},spread={1.5,2.5,4},gap=15,reach=8,leave=2,packs=11} -- monsters and metres from the middle (every mix is played once), metres between packs, metres you walk while fighting before you have passed them, seconds of burning you leave them to, packs played (the first 2 only warm up)
+PACK={n={6,10,16},spread={1.5,2.5,4},gap=15,reach=8,leave=2,packs=11,most=30} -- monsters and metres from the middle (every mix is played once), metres between packs, metres you walk while fighting before you have passed them, seconds of burning you leave them to, packs played (the first 2 only warm up), seconds after which you give up on a pack: then only what you took off them counts
 local WALK=3.7 -- metres per second without boots
 -- what one use of each skill does, from the calculator
 local function read(s,get,B) local X,main,jab={},nil B=tiers(B,s.kind=="pack",s) for _,p in ipairs(s.parts) do jab=jab or p.melee and p.attack and p.hits0 end
@@ -171,9 +171,9 @@ local function play(s,X,B,boss,log) B=tiers(B,not boss,s) local H,lifted,slunk,r
     local function over() for _,m in ipairs(mob) do if m.life>0 and bane(m.v,now,PACK.leave,true)+m.ig*m.igd*math.min(PACK.leave,math.max(0,m.igt-now))<m.life then return false end end return true end
     -- ponytail: you let Plague Bearer go when you reach a pack and it is at least half full
     local x=X.bearer if x and stored>=x.most/2 then local part=stored/x.most stored=0 pass(x.t) walked=walked+x.t*speed*.3 lifted=X.ley local r=x.r*math.sqrt((1+6*part)/7) local c=middle(r) for _,y in ipairs(c and near(c,r) or {}) do strike(y,x,1,part,{}) end say("Plague Bearer, %d%% full: %d of %d dead",part*100,fallen(),#mob) end
-    while not over() and now-start<30 do step=step+1 local i=s.seq[step] if step>#s.seq then i=fill if not i then i=s.seq[(step-1)%#s.seq+1] end end if venom and i>0 and X[i].p.spreads and not spread() then i=venom end local t0,f=now,1
+    while not over() and now-start<PACK.most do step=step+1 local i=s.seq[step] if step>#s.seq then i=fill if not i then i=s.seq[(step-1)%#s.seq+1] end end if venom and i>0 and X[i].p.spreads and not spread() then i=venom end local t0,f=now,1
       if i<0 then pass(-i) elseif skips(i) then f=1 elseif X[i].cool==0 or charge[i]>=1-1e-9 then f=X[i].p.move press(i) walked=walked+X[i].p.dash elseif step>#s.seq then pass(.1) end walked=walked+(now-t0)*f*speed end
-    local done=1 if not over() then local a,b=0,0 for _,m in ipairs(mob) do a,b=a+math.max(0,m.life),b+m.full end done=math.max(.01,1-a/b) end -- after 30 seconds only what you took off them counts
+    local done=1 if not over() then local a,b=0,0 for _,m in ipairs(mob) do a,b=a+math.max(0,m.life),b+m.full end done=math.max(.01,1-a/b) end
     local fight=now-start hid=false if alive()>0 then say("walk on, the last %d burn to death",alive()) end local rest=(PACK.gap-math.min(walked,PACK.reach))/speed pass(rest) log=keep if k>2 then sum,kill,cnt,paid,dead=sum+fight+rest,kill+fight,cnt+done,paid+spent-had,dead+#mob*done end end
   -- with no mana left you walk until you can pay for the next pack
   local o=X.main local need=paid-dead*(num(o.ManaOnKill)+(B.critmana or 0)*math.min(1,num((o.MainHand or o).CritChance)/100)) local wait=FREEMANA and 0 or need/math.max(.1,num(o.ManaRegenRecovery)) s.count={math.min(5,math.floor(went/now*8+.5)),math.min(10,math.floor(sicked/now*4+.5))} return 60*cnt/math.max(sum,wait),kill/cnt,fill and X[fill].p.name,paid/cnt,wait>sum and (wait-sum)/cnt or nil end
