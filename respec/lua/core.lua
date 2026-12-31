@@ -89,8 +89,12 @@ build.configTab:BuildModList()
 sp=build.spec G=build.skillsTab.socketGroupList
 -- TREE: the build with this tree instead, written like opt.lua writes a plan
 if env("TREE") then for sign,id in env("TREE"):gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then n.alloc=sign=="" if n.alloc then n.allocMode=0 end sp.allocNodes[n.id]=n.alloc and n or nil end end sp:BuildAllDependsAndPaths() end
+-- An attribute passive you have can be changed where it is, in the refund window, with everything behind it in place. lacks() is how many of them you still miss for your gear and gems (o has what you need and what you have)
+-- after changing the ones you can spare, and how many each attribute is short. own: what each of your passives gives, if that is not what the build has. ponytail: 5 points each, also when something raises your attributes
+ATTR={"Strength","Dexterity","Intelligence"} function lacks(o,own) local miss,spare,to=0,0,{} if not own then own={} for _,n in pairs(sp.allocNodes) do if n.isAttribute then own[n.dn]=(own[n.dn] or 0)+1 end end end
+  for _,a in ipairs(ATTR) do local k=a:sub(1,3) local m=num(o["Req"..k])-num(o[k]) if m>0 then to[a]=math.ceil(m/5) miss=miss+to[a] else spare=spare+math.min(own[a] or 0,math.floor(-m/5)) end end return math.max(0,miss-spare),to end
 -- the best level you can get a skill gem to now: with your best uncut one, your level and your attributes. "later" leaves out the attributes, since those grow
-function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local function ok(l) for _,k in ipairs{"Str","Dex","Int"} do if calcLib.getGemStatRequirement(l,d["req"..k] or 0,false)>num(o[k]) then return false end end return true end
+function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local function ok(l) local r,over={},false for _,k in ipairs{"Str","Dex","Int"} do local q=calcLib.getGemStatRequirement(l,d["req"..k] or 0,false) r[k],r["Req"..k]=num(o[k]),math.max(q,num(o["Req"..k])) over=over or q>r[k] end return not over or lacks(r)==0 end
   for l=1,math.min(20,math.max(1,max)) do local x=d.grantedEffect.levels[l] if x and num(x.levelRequirement)<=L and (later or ok(num(x.levelRequirement))) then b=l end end return b end
 if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then dofile(HERE.."/dress.lua") end
 -- Your own gems first, and what passives and items bring along after them. Those come and go with every tree that is tried, and a skill is remembered by its place in this list

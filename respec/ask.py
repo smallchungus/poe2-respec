@@ -89,7 +89,7 @@ def wearable(IN,combo,clear,w,n=4,**k):
         armour=best(dict(slot=x[1],kind=x[2],name=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),own=x[8]=='1') for x in L if x[0]=='ARMOUR'))
 def worth(IN,steps,combo,clear):
     """What each step does for this character, on top of the ones before it."""
-    q=','.join(('+' if k=='take' else '-')+str(i)+(':'+n if n in('Strength','Dexterity','Intelligence') else '') for k,n,_,i,*_ in steps)
+    q=','.join(dict(take='+',refund='-',change='=')[k]+str(i)+(':'+n.split()[-1] if n.split()[-1] in('Strength','Dexterity','Intelligence') else '') for k,n,_,i,*_ in steps)
     try: rows=[x.strip('\r\n').split('|') for x in lua('steps.lua',front=True,IN=IN,STEPS=q,COMBO=combo,CLEAR=clear).splitlines() if x.startswith('STEP|')] if q else []
     except (SystemExit,subprocess.TimeoutExpired): return []
     return [moved(x[1:],combo,clear) for x in rows]

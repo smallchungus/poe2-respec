@@ -112,7 +112,7 @@ def wish(IN,boss,pack,want):
     return [dict(skill=' and '.join(n for n in want if n in names(c)),on=on,combo=y[0],gain=y[1]/x[1]-1) for c,l,x,y,on in zip((boss,pack),less,now,then,('a boss','packs')) if l!=c and y[1]>x[1]*1.02]
 def before(last):
     """What the last plan said, as plans to start from: its steps, and then one more of its next levels each time."""
-    try: L=json.load(open(last+'/plan.json',encoding='utf8'))['steps']; now=[x for x in L if len(x)<6]; far=[x for x in L if len(x)>5]; return [','.join('%s%d'%('-'*(x[0]=='refund'),x[3]) for x in now+far[:n]) for n in range(len(far),-1,-1)]
+    try: L=json.load(open(last+'/plan.json',encoding='utf8'))['steps']; now=[x for x in L if len(x)<6]; far=[x for x in L if len(x)>5]; return [','.join('%s%d'%('-'*(x[0]=='refund'),x[3]) for x in now+far[:n] if x[0]!='change') for n in range(len(far),-1,-1)]
     except (TypeError,OSError,ValueError,KeyError,IndexError): return []
 def seek(IN,a,O,free,first=(),also=None,wide=None):
     """The best tree for this build, written to plan.xml. Returns the plan, the same as text, and the calculators that are still open.
@@ -139,7 +139,7 @@ def seek(IN,a,O,free,first=(),also=None,wide=None):
     for x in rest: # for real, with a choice for every attribute passive
         p=real(x)
         if p['legal'] and not p['lost']: fit[x]=p['score']
-        if x in fit and abs(p['score']-p['search'])<.04*a.weight+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take']): break
+        if x in fit and abs(p['score']-p['search'])<.04*a.weight+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take'])+.02*len(p['change']): break
     else: # the search was off for all of them, for example because faster attacks make the fight fall out another way. What counts is how good they really are
         assert fit,'no plan survived being applied'; p=real(max(fit,key=fit.get))
     connect.swap(O+'/try.xml',O+'/plan.xml'); os.remove(O+'/try.json')
@@ -203,7 +203,7 @@ def main():
                 now=min(a.points,len(s))
                 if now:
                     lua('opt.lua',front=True,IN=IN,OUT=O+'/now',TAKE=','.join(str(n['id']) for _,n in s[:now]),POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/now.json',encoding='utf8'))
-                    if q['legal'] and not q['lost']: p,steps,clicks=q,s[:now],every[:now]; connect.swap(O+'/now.xml',O+'/plan.xml')
+                    if q['legal'] and not q['lost']: p=q; steps,clicks=(x+y[:now] for x,y in zip(placed(dict(q,take=[],refund=[]),T),(s,every))); connect.swap(O+'/now.xml',O+'/plan.xml')
                 if len(p['take'])==now: nxt=[(n,x) for (_,n),x in zip(s[now:],every[now:])]
             elif far: nxt=[(n,x) for (_,n),x in zip(s,every)]
             if done and not done.done(): done.set_result(p)

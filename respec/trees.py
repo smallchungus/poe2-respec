@@ -44,7 +44,7 @@ def tree(*who):
         for w in who if n.get('isSwitchable') else (): n.update({k:v for k,v in n['options'].get(w,{}).items() if k!='id'})
     return T
 def buildfile(p,steps,T,path):
-    N=T['nodes']; note={n['id']:'<green>{Step %d of %d}'%(k,len(steps))+('\nPick '+n['name'] if n['name'] in('Strength','Dexterity','Intelligence') else '') for k,(a,n) in enumerate(steps,1) if a=='take'}
+    N=T['nodes']; note={n['id']:'<green>{Step %d of %d}'%(k,len(steps))+('\nPick '+n['name'].split()[-1] if n['name'].split()[-1] in('Strength','Dexterity','Intelligence') else '') for k,(a,n) in enumerate(steps,1) if a!='refund'}
     asc=next((a.get('internalId') or a['id'] for c in T['classes'] for a in c['ascendancies'] if a['name']==p['ascendancy']),None)
     ps=[]
     for f in p['final']:
@@ -74,9 +74,9 @@ def where(i,own,T,P):
     (x,y)=P[i]; dx,dy=x-P[near][0],y-P[near][1]; a=(['','right','left'][(dx>0)-(dx<0)] if abs(dx)>abs(dy)*.4 else ''); b=(['','below','above'][(dy>0)-(dy<0)] if abs(dy)>abs(dx)*.4 else '')
     return '%s %s%s'%(' and '.join(filter(None,(b,a)))+(' of' if a else ''),T['nodes'][str(near)]['name'],', which you have' if near in own else '')
 def placed(p,T):
-    """The steps in click order, each with its passive and a hint where that is."""
-    steps=order(p); P=layout(T)[0]; own={n['id'] for n in p['orig']}
-    for k,n in steps: n['where']=where(n['id'],own,T,P); own.add(n['id']) if k=='take' else own.discard(n['id'])
+    """The steps in click order, each with its passive and a hint where that is. Attribute passives to change come right after what can be refunded first."""
+    steps=order(p); k=next((i for i,(a,_) in enumerate(steps) if a!='refund'),len(steps)); steps[k:k]=[('change',n) for n in p.get('change',())]; P=layout(T)[0]; own={n['id'] for n in p['orig']}
+    for k,n in steps: n['where']=where(n['id'],own,T,P); own.discard(n['id']) if k=='refund' else own.add(n['id'])
     return steps,[[k,n['name'],n['text'],n['id'],n['where']] for k,n in steps]
 def picture(p,steps,T,path):
     N=T['nodes']; P,E=layout(T); used={i for e in E for i in e}

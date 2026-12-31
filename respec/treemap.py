@@ -1,6 +1,6 @@
 """The passive tree in the overlay: drag it, zoom it, point at a passive to read it, click it to see what it would do for you."""
 import math,tkinter as tk
-from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,Look
+from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,INK,LINE,WIDE,Look
 from paint import Paint,roads
 from trees import landmark,layout,tree
 ZOOM,STEP,DARK=.21,1.4,'#0c0e13' # pixels per tree unit, what one turn of the wheel does
@@ -54,8 +54,8 @@ class Map(Look):
     # what you see
     def draw(s):
         """The tree with the game's own pictures and turned the same way, and your whole tree small in the corner."""
-        i,c,W,H=s.on,s.map,s.width,s.high; P,N=s.P,s.T['nodes']; own=s.own(i); done=i>=len(s.steps); t=None if done or s.steps[i][3] not in P else s.steps[i][3]; ring=GOOD if t is None or s.steps[i][0]=='take' else BAD; mark=t is not None and landmark(t,own,s.T,P) or None; k=s.scale(); f=max(.22,min(2,k/ZOOM)); at=t if t is not None else next((x[3] for x in reversed(s.steps) if x[3] in P),None) or next(n for n in own if n in P)
-        far=[P[mark][j]-P[at][j] if mark else 0 for j in(0,1)]; s.mid=s.mid or [P[at][j]+max(-m,min(m,far[j]/2)) for j,m in((0,(W/2-70)/k),(1,(H/2-60)/k))]; x0,y0=W/2-s.mid[0]*k,H/2-s.mid[1]*k; X=lambda q:(q[0]*k+x0,q[1]*k+y0); at={n:X(q) for n,q in P.items()}; near=lambda n,m=40:-m<at[n][0]<W+m and -m<at[n][1]<H+m; R=[e for e in s.roads if near(e[0],200) and near(e[1],200)]; see={n for a,b,_ in R for n in(a,b) if near(n)}|({t}-{None}); soon={x[3]:GOOD if x[0]=='take' else BAD for x in s.steps[i+1:s.now]}
+        i,c,W,H=s.on,s.map,s.width,s.high; P,N=s.P,s.T['nodes']; own=s.own(i); done=i>=len(s.steps); t=None if done or s.steps[i][3] not in P else s.steps[i][3]; ring=GOOD if t is None else INK[s.steps[i][0]]; mark=t is not None and landmark(t,own,s.T,P) or None; k=s.scale(); f=max(.22,min(2,k/ZOOM)); at=t if t is not None else next((x[3] for x in reversed(s.steps) if x[3] in P),None) or next(n for n in own if n in P)
+        far=[P[mark][j]-P[at][j] if mark else 0 for j in(0,1)]; s.mid=s.mid or [P[at][j]+max(-m,min(m,far[j]/2)) for j,m in((0,(W/2-70)/k),(1,(H/2-60)/k))]; x0,y0=W/2-s.mid[0]*k,H/2-s.mid[1]*k; X=lambda q:(q[0]*k+x0,q[1]*k+y0); at={n:X(q) for n,q in P.items()}; near=lambda n,m=40:-m<at[n][0]<W+m and -m<at[n][1]<H+m; R=[e for e in s.roads if near(e[0],200) and near(e[1],200)]; see={n for a,b,_ in R for n in(a,b) if near(n)}|({t}-{None}); soon={x[3]:INK[x[0]] for x in s.steps[i+1:s.now]}
         p=Paint(W,H,BG); p.pill(0,0,W-1,H-1,10,DARK); s.gone=[] if s.pick is None else lost(s.pick,own,s.plan['starts'],s.near) if s.pick in own else way(s.pick,own,s.near) or []; lit=set(s.gone)
         def road(e,c,w): a,b,q=e; p.arc(X(q[0]),q[3]*k,q[1],q[2],c,w) if q else p.line(at[a],at[b],c,w)
         for on in(0,1):
@@ -92,7 +92,7 @@ class Map(Look):
         w=max(c.bbox(i)[2] for i in o); x,z,r=at; x=x+r+18 if x+r+w+30<s.width else x-r-18-w; x=max(10,min(s.width-w-10,x)); z=max(10,min(s.high-y-8,z-10)); c.move('card',x,z); c.tag_lower(c.create_rectangle(x-10,z-7,x+w+10,z+y+4,fill=CARD,outline=LINE,tags='card'),o[0])
     def own(s,i):
         own={n['id'] for n in s.plan['orig']}|set(s.plan['starts'])
-        for a,_,_,n,*_ in s.steps[:i]: own.add(n) if a=='take' else own.discard(n)
+        for a,_,_,n,*_ in s.steps[:i]: own.discard(n) if a=='refund' else own.add(n)
         return own
 if __name__=='__main__':
     near={0:[1],1:[0,2,4],2:[1,3],3:[2],4:[1]}; assert way(3,{0,1},near)==[2,3] and way(9,{0},near) is None and lost(1,{0,1,2,3},[0],near)==[1,2,3] and lost(3,{0,1,2,3},[0],near)==[3]; print('ok')
