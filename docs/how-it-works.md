@@ -139,6 +139,7 @@ Press "Open the overlay" after you have a plan. A small panel stays on top of th
 - A click on a skill opens its page on the [PoE2 wiki](https://www.poe2wiki.net). "Buy" opens the search on the official trade site, for things your level can use.
 - Hover an item in the game and press Ctrl+C. It says if the item is better than what you wear, for damage, life and biggest hit, and what you would lose.
 - "I put it on" compares new items with that one until you close the overlay.
+- Drag a side or a corner to make it any size. The map grows along, and what does not fit scrolls. It opens at that size the next time. A double click on a side brings the normal size back.
 - "Hide" leaves only the title bar. An item you check still shows up there.
 - To record it in OBS, add a Window Capture, pick "PoE2 Respec overlay" and set the match to "Window title must match". Capturing only the game window leaves it out.
 

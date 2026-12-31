@@ -3,7 +3,7 @@ import math,tkinter as tk
 from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,Look
 from paint import Paint,roads
 from trees import landmark,layout,tree
-MW,MH,ZOOM,STEP,DARK=WIDE,270,.21,1.4,'#0c0e13' # map size, pixels per tree unit, what one turn of the wheel does. The big map is twice as wide and high
+ZOOM,STEP,DARK=.21,1.4,'#0c0e13' # pixels per tree unit, what one turn of the wheel does
 def way(t,own,near):
     """The passives to take for this one, nearest to the tree first, or None if there is no way."""
     back={t:None}; q=[t]
@@ -29,15 +29,15 @@ class Map(Look):
             if can(a) and can(b): s.near.setdefault(a,[]).append(b); s.near.setdefault(b,[]).append(a)
     def chart(s,i,now):
         """The map at this step, with the ones up to now marked."""
-        s.on,s.now=i,now; big=s.state.get('big'); s.wide,s.high=(2*MW,2*MH) if big else (MW,MH); c=s.map=tk.Canvas(s.view,bg=DARK,highlightthickness=0,width=s.wide,height=s.high); c.pack(pady=(10,0)); x=8
-        for t,f in(('Smaller' if big else 'Bigger',lambda:(s.state.update(big=not big),s.save(),s.show())),('\u2212',lambda:s.zoom(-1)),('+',lambda:s.zoom(1)),('Center',lambda:s.aim(None))): b=s.chip(c,t,FG,CARD,f); b.place(x=x,y=8); x+=s.size(t)[1]+4
-        c.bind('<ButtonPress-1>',s.hold); c.bind('<B1-Motion>',s.drag); c.bind('<ButtonRelease-1>',s.drop); c.bind('<Motion>',lambda e:s.point(s.under(e.x,e.y))); c.bind('<Leave>',lambda e:s.point(None)); c.bind('<MouseWheel>',lambda e:s.zoom(1 if e.delta>0 else -1,e.x,e.y)); s.draw()
+        s.on,s.now=i,now; big=s.width>1.5*WIDE; s.most=min(round(s.width*.726),s.root.winfo_screenheight()//2)+max(s.tall)-s.tall[i]; s.high=max(160,s.most-s.cut); c=s.map=tk.Canvas(s.view,bg=DARK,highlightthickness=0,width=s.width,height=s.high); c.pack(pady=(10,0)); x=8
+        for t,f in(('Smaller' if big else 'Bigger',lambda:s.resize(WIDE if big else 2*WIDE,s.fixed)),('\u2212',lambda:s.zoom(-1)),('+',lambda:s.zoom(1)),('Center',lambda:s.aim(None))): b=s.chip(c,t,FG,CARD,f); b.place(x=x,y=8); x+=s.size(t)[1]+4
+        c.bind('<ButtonPress-1>',s.hold); c.bind('<B1-Motion>',s.drag); c.bind('<ButtonRelease-1>',s.drop); c.bind('<Motion>',lambda e:s.point(s.under(e.x,e.y))); c.bind('<Leave>',lambda e:s.point(None)); c.bind('<MouseWheel>',lambda e:s.zoom(1 if e.delta>0 else -1,e.x,e.y) or 'break'); s.draw()
     def scale(s): return ZOOM*STEP**s.level
     # the mouse
     def aim(s,mid): s.mid=mid; s.draw()
     def zoom(s,d,x=None,y=None):
         """In or out. What is under the mouse stays there."""
-        k=s.scale(); s.level=max(-6,min(2,s.level+d)); z=s.scale(); x,y=((v if v is not None else w/2)-w/2 for v,w in((x,s.wide),(y,s.high))); s.aim([s.mid[0]+x/k-x/z,s.mid[1]+y/k-y/z])
+        k=s.scale(); s.level=max(-6,min(2,s.level+d)); z=s.scale(); x,y=((v if v is not None else w/2)-w/2 for v,w in((x,s.width),(y,s.high))); s.aim([s.mid[0]+x/k-x/z,s.mid[1]+y/k-y/z])
     def hold(s,e): s.down=e.x,e.y,*s.mid; s.moved=False
     def drag(s,e):
         x,y,a,b=s.down
@@ -54,7 +54,7 @@ class Map(Look):
     # what you see
     def draw(s):
         """The tree with the game's own pictures and turned the same way, and your whole tree small in the corner."""
-        i,c,W,H=s.on,s.map,s.wide,s.high; P,N=s.P,s.T['nodes']; own=s.own(i); done=i>=len(s.steps); t=None if done or s.steps[i][3] not in P else s.steps[i][3]; ring=GOOD if t is None or s.steps[i][0]=='take' else BAD; mark=t is not None and landmark(t,own,s.T,P) or None; k=s.scale(); f=max(.22,min(2,k/ZOOM)); at=t if t is not None else next((x[3] for x in reversed(s.steps) if x[3] in P),None) or next(n for n in own if n in P)
+        i,c,W,H=s.on,s.map,s.width,s.high; P,N=s.P,s.T['nodes']; own=s.own(i); done=i>=len(s.steps); t=None if done or s.steps[i][3] not in P else s.steps[i][3]; ring=GOOD if t is None or s.steps[i][0]=='take' else BAD; mark=t is not None and landmark(t,own,s.T,P) or None; k=s.scale(); f=max(.22,min(2,k/ZOOM)); at=t if t is not None else next((x[3] for x in reversed(s.steps) if x[3] in P),None) or next(n for n in own if n in P)
         far=[P[mark][j]-P[at][j] if mark else 0 for j in(0,1)]; s.mid=s.mid or [P[at][j]+max(-m,min(m,far[j]/2)) for j,m in((0,(W/2-70)/k),(1,(H/2-60)/k))]; x0,y0=W/2-s.mid[0]*k,H/2-s.mid[1]*k; X=lambda q:(q[0]*k+x0,q[1]*k+y0); at={n:X(q) for n,q in P.items()}; near=lambda n,m=40:-m<at[n][0]<W+m and -m<at[n][1]<H+m; R=[e for e in s.roads if near(e[0],200) and near(e[1],200)]; see={n for a,b,_ in R for n in(a,b) if near(n)}|({t}-{None}); soon={x[3]:GOOD if x[0]=='take' else BAD for x in s.steps[i+1:s.now]}
         p=Paint(W,H,BG); p.pill(0,0,W-1,H-1,10,DARK); s.gone=[] if s.pick is None else lost(s.pick,own,s.plan['starts'],s.near) if s.pick in own else way(s.pick,own,s.near) or []; lit=set(s.gone)
         def road(e,c,w): a,b,q=e; p.arc(X(q[0]),q[3]*k,q[1],q[2],c,w) if q else p.line(at[a],at[b],c,w)
@@ -89,7 +89,7 @@ class Map(Look):
         y=0; o=[]
         for t,f,col in say:
             if t: o.append(c.create_text(0,y,text=t,font=f,fill=col,width=250,anchor='nw',tags='card')); y=c.bbox(o[-1])[3]+3
-        w=max(c.bbox(i)[2] for i in o); x,z,r=at; x=x+r+18 if x+r+w+30<s.wide else x-r-18-w; x=max(10,min(s.wide-w-10,x)); z=max(10,min(s.high-y-8,z-10)); c.move('card',x,z); c.tag_lower(c.create_rectangle(x-10,z-7,x+w+10,z+y+4,fill=CARD,outline=LINE,tags='card'),o[0])
+        w=max(c.bbox(i)[2] for i in o); x,z,r=at; x=x+r+18 if x+r+w+30<s.width else x-r-18-w; x=max(10,min(s.width-w-10,x)); z=max(10,min(s.high-y-8,z-10)); c.move('card',x,z); c.tag_lower(c.create_rectangle(x-10,z-7,x+w+10,z+y+4,fill=CARD,outline=LINE,tags='card'),o[0])
     def own(s,i):
         own={n['id'] for n in s.plan['orig']}|set(s.plan['starts'])
         for a,_,_,n,*_ in s.steps[:i]: own.add(n) if a=='take' else own.discard(n)

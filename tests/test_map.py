@@ -1,9 +1,9 @@
 """python tests/test_map.py PLANFOLDER : drags, zooms and clicks the passive tree in the overlay, off screen, and checks that nothing moves from step to step."""
 import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec']
-import json,time,tkinter as tk
+import ctypes,json,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test
-O=os.path.abspath(sys.argv[1]); p=json.load(open(O+'/plan.json',encoding='utf8')); n=len(p['steps']); r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); st=dict(x=5000,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:None); o.open('Tree'); assert n,'this plan has no steps'
+O=os.path.abspath(sys.argv[1]); p=json.load(open(O+'/plan.json',encoding='utf8')); n=len(p['steps']); r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:None); o.open('Tree'); assert n,'this plan has no steps'
 def run(n,done):
     t=time.time()
     while not done(): assert time.time()-t<n and not broken,('nothing happened for %d seconds'%n,broken); r.update(); time.sleep(.02)
@@ -14,8 +14,8 @@ for _ in range(n): o.go(-1); every.append(places()); assert every[-1]==was,(o.at
 def mouse(t,x,y,**k): o.map.event_generate(t,x=int(x),y=int(y),**k); r.update()
 def click(x,y): mouse('<ButtonPress-1>',x,y); mouse('<ButtonRelease-1>',x,y)
 for big in(False,True):
-    st['big']=big; o.go(0); r.update(); a=list(o.mid); k=o.scale(); mouse('<ButtonPress-1>',150,200); mouse('<B1-Motion>',190,180); mouse('<ButtonRelease-1>',190,180); assert o.pick is None and [round((x-y)*k) for x,y in zip(a,o.mid)]==[40,-20],(a,o.mid)
-    spot=lambda x,y:((x-o.wide/2)/o.scale()+o.mid[0],(y-o.high/2)/o.scale()+o.mid[1]); a=spot(120,200); mouse('<MouseWheel>',120,200,delta=120); assert o.level==1 and max(abs(x-y) for x,y in zip(a,spot(120,200)))<1e-6; [mouse('<MouseWheel>',120,200,delta=-120) for _ in range(12)]; assert o.level==-6 and len(o.spots)>(3000 if big else 800),len(o.spots); o.level=0; o.go(0)
+    o.resize(744 if big else 372,None); o.go(0); r.update(); a=list(o.mid); k=o.scale(); mouse('<ButtonPress-1>',150,200); mouse('<B1-Motion>',190,180); mouse('<ButtonRelease-1>',190,180); assert o.pick is None and [round((x-y)*k) for x,y in zip(a,o.mid)]==[40,-20],(a,o.mid)
+    spot=lambda x,y:((x-o.width/2)/o.scale()+o.mid[0],(y-o.high/2)/o.scale()+o.mid[1]); a=spot(120,200); mouse('<MouseWheel>',120,200,delta=120); assert o.level==1 and max(abs(x-y) for x,y in zip(a,spot(120,200)))<1e-6; [mouse('<MouseWheel>',120,200,delta=-120) for _ in range(12)]; assert o.level==-6 and len(o.spots)>(3000 if big else 800),len(o.spots); o.level=0; o.go(0)
 # a click says what a passive does, with the same numbers as the plan
 k=next((k for k,(x,d) in enumerate(zip(p['steps'],p.get('each') or [])) if x[0]=='take' and x[3] in o.P and not o.T['nodes'][str(x[3])].get('isAttribute') and overlay.changes(d)),None)
 if k is not None:

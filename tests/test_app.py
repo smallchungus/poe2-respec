@@ -4,7 +4,7 @@ import json,shutil,tempfile,time,tkinter as tk
 import app
 src=os.path.abspath(sys.argv[1]); D=app.DATA=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
 p=json.load(open(O+'/plan.json',encoding='utf8')); first=dict(out=O,want=['Shroud'],gem=9,**{k:p['press'][n] for k,n in(('combo','boss'),('clear','pack'))}); json.dump(first,open(D+'/state.json','w'))
-r=tk.Tk(); r.geometry('+5000+40'); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); a=app.App(r); r.update()
+r=tk.Tk(); OFF=app.ctypes.windll.user32.GetSystemMetrics(76)+app.ctypes.windll.user32.GetSystemMetrics(78)+200; r.geometry('+%d+40'%OFF); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); a=app.App(r); r.update()
 def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
 def words(): return [x.cget('text') for x in every(r) if isinstance(x,tk.Label) and x.winfo_ismapped()]
 def click(t): r.update(); next(x for x in every(r) if isinstance(x,tk.Label) and x.cget('text')==t and str(x.cget('cursor'))=='hand2').event_generate('<Button-1>'); r.update(); assert not broken,(t,broken)
@@ -42,12 +42,17 @@ a.out=O; a.ready(); a.src.set(''); a.show(); click('Add to Build Planner'); asse
 Fake.code,Fake.why,Fake.part,over[:]=0,b'',True,[]; app.Overlay=lambda *k:over.append(k) or type('O',(),{})(); a.out=O; a.ready(); a.plan['level']=1; a.src.set('pobb.in/abc'); a.start(); t=time.time()
 while time.time()-t<1: r.update(); time.sleep(.02)
 assert 'level %d'%p['level'] in words()[0] and any(x.endswith(' s') and '...' in x for x in words()),words(); job=a.proc; click('Open the overlay'); assert a.proc is None and len(over)==1 and over[0][1]!=O and not broken; Fake.part=False; a.back(); r.update()
+# any size: the buttons go along, what does not fit scrolls, and it is that size again the next time
+def wide(): r.update(); return next(x for x in every(r) if isinstance(x,tk.Label) and x.cget('text')=='Open the overlay').winfo_width()
+a.open=True; a.show(); [r.update() for _ in range(3)]; assert a.port.yview()==(0,1) or r.winfo_height()>=r.winfo_screenheight()-121,(a.port.yview(),r.winfo_height())
+for w,h,b in((800,400,744),(420,300,372),(1500,900,744),(480,640,432)): r.geometry('%dx%d'%(w,h)); [r.update() for _ in range(4)]; assert wide()==b and (r.winfo_width(),r.winfo_height())==(w,h) and (h>600 or a.port.yview()[1]<1),(w,h,wide(),a.port.yview())
+a.shape(); assert json.load(open(D+'/state.json'))['win']=='480x640'; assert not broken,broken
 # a first start, without any plan
 a.plan=None; a.open=False; a.note=('',''); a.src.set(''); a.show(); r.update(); assert words()==['Your build','From pobb.in, poe.ninja, or Path of Building.','','Paste a build link or code','Paste','Make a plan','Options'],words(); click('Make a plan'); assert a.note[0]=='Paste a build first.'; click('Paste'); assert a.src.get()=='https://pobb.in/abc'
 app.subprocess.Popen=real; app.connect.client,app.connect.saved=connect
 if '--press' in sys.argv: # a build with a typed combo, and your own once more, where the real overlay takes over as soon as there is something to see
     app.connect.client=lambda:None; app.Overlay=Overlay; vars(a).update(start,out=O,auto=False); a.ready(); a.combo.set('Fire Trap, Dagger Stab x4'); a.clear.set(''); a.src.set(ROOT+'/tests/build.xml'); t=time.time(); a.start(); run(200); assert a.note[0]=='Your new plan is ready.',a.note; print('new build: %.0f s, %s'%(time.time()-t,words()[1:4]))
-    json.dump(dict(first,x=5000,y=40,want=json.load(open(O+'/road.json',encoding='utf8'))['want']),open(D+'/state.json','w')); a.state=json.load(open(D+'/state.json')); a.last(); vars(a).update(start); a.src.set(''); a.show(); t=time.time(); a.start(); old=a.old
+    json.dump(dict(first,x=OFF,y=40,want=json.load(open(O+'/road.json',encoding='utf8'))['want']),open(D+'/state.json','w')); a.state=json.load(open(D+'/state.json')); a.last(); vars(a).update(start); a.src.set(''); a.show(); t=time.time(); a.start(); old=a.old
     while not a.seen or a.plan is None or not os.path.isfile(a.out+'/plan.json') or not json.load(open(a.out+'/plan.json',encoding='utf8')).get('steps'): assert time.time()-t<150 and a.proc,a.note; r.update(); time.sleep(.05)
     [(r.update(),time.sleep(.05)) for _ in range(12)]; print('my build again: %.0f s, %s'%(time.time()-t,words()[1:5])); real=app.Overlay; got=[]; app.Overlay=lambda *k:got.append(real(*k)) or got[0]; new=a.out; a.play(); o=got[0]; assert o.job and o.steps and a.proc is None
     while o.job: assert time.time()-t<300; r.update(); time.sleep(.05)
