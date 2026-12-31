@@ -64,6 +64,7 @@ RULE={
   plays=60, -- how many fights a check with real dice plays
   fade=.2, -- a guess: a boss dies up to this much sooner or later, so what you do then counts for less and less. Else a combo looks better for one last hit that just fits in
   long=60, -- seconds a long one takes. Your mana and your life have to last that long, without a flask
+  pace={1,1.02,1.04,1.06}, -- a guess: how much longer your presses take than they could. One pace alone says that 1% more speed can be worth 8% more damage, when it is only luck that one more press fits in
   slip=.4, -- a guess: how often a stab out of Stealth does not count as one, because the enemy moved or you were already seen. A combo that only works with it is worth less
   full=.5, -- a guess: how much of the time you are on full life
   bars=3, -- a guess: how often a boss empties your life in that time, with flasks filling it again. Mana that takes hits for you is spent every time

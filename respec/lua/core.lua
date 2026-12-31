@@ -258,7 +258,7 @@ function still(t) if SHOT then return 1 end return math.max(0,math.min(1,.5+(1-t
 function span(t) local a,e=RULE.fight*(1-RULE.fade),RULE.fight*(1+RULE.fade) if SHOT or t<=a then return t end t=math.min(t,e) return t-(t-a)^2/2/(e-a) end
 -- Wounds from Impales taken out of a Poisoned enemy, a list of {when, how many}. How many it has now, after n more.
 function fester(L,now,n) if n and n>0 then L[#L+1]={now,n} end local sum=0 for i=#L,1,-1 do if now-L[i][1]>=RULE.woundtime then table.remove(L,i) else sum=sum+L[i][2] end end return math.min(RULE.wounds,sum) end
-local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,slunk,dark,lit,hidden=s.parts,{},0,-1,0,false,false,0,0,0 local cap=RULE.darkmax+(B.dark or 0) if B.darkregen and not B.slowdark then dark=cap end local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0 local beam,bc=s.beam and s.beam.x,1e9 local H=mood(true,0) local E,late=RULE.fight*(1+RULE.fade),0 -- late: how long until this press does something
+local function walk(s,B,slip,pace) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,slunk,dark,lit,hidden=s.parts,{},0,-1,0,false,false,0,0,0 local cap=RULE.darkmax+(B.dark or 0) if B.darkregen and not B.slowdark then dark=cap end local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0 local beam,bc=s.beam and s.beam.x,1e9 local H=mood(true,0) local E,late=RULE.fight*(1+RULE.fade),0 -- late: how long until this press does something
   local banner,swarm=s.banner,s.swarm local glory,gloried,flag=banner and banner.need*RULE.glory or 0,-9,-1 -- how full the Banner is, when it last got something, until when it stands
   local planned,placed,scraps=-1,0,0 -- Contingency Plan runs until then, Traps that wait in Stealth, Ordnance from Scrap Collector
   local deep=RULE.darkness*(1+(B.darkeff or 0)/100) -- what one Darkness adds to an Ambush
@@ -299,7 +299,7 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
       if p.darts then skip=not threw else threw=p.trap and not skip end if not skip then
       if p.eclipse and SHOT then eclipse,dark=now+p.t+RULE.eclipse,cap end local dim=now+p.t/p.n<=eclipse -- during Eclipse every attack counts as used from Stealth, and keeps Darkness
       local up,hits,quiet,amb=1,p.h,(hid or dim) and p.quiet,false local out=(hid or dim) and not (p.stealth or p.calm or p.quiet) if out then hid=false end
-      if past[i].rest and past[i].rest>now then pass(math.min(past[i].rest-now,SHOT and 99 or math.max(0,E-now))) end pass(p.t/p.n*quick*brisk(p,past[i],now)*rush(p,out and not slip,before==i)) local own=not out and p.torture and dark>=p.torture-1e-9 local much=own and p.torture or dark -- own: Dark Torture spends Darkness, and it counts as an attack out of Stealth -- Stealth ends when you start the skill
+      if past[i].rest and past[i].rest>now then pass(math.min(past[i].rest-now,SHOT and 99 or math.max(0,E-now))) end pass(p.t/p.n*pace*quick*brisk(p,past[i],now)*rush(p,out and not slip,before==i)) local own=not out and p.torture and dark>=p.torture-1e-9 local much=own and p.torture or dark -- own: Dark Torture spends Darkness, and it counts as an attack out of Stealth -- Stealth ends when you start the skill
       late=p.delay local g,many=still(now+late),1 -- many: how many Traps this throw brings
       -- Viper Strike out of Stealth: the next melee attacks are Empowered and also set off a Virulent Burst
       local final,m if p.copy then final,m=combo(p,(out or own) and not slip,before==i) hits=hits*m end if p.blade and before~=i then pass(p.blade.start*quick) end before=i
@@ -409,9 +409,12 @@ local function loop(s,get,ov) local B=tiers(s.B or impbonus(ov),false,s) local g
     if SNAKE[p.id] then local y=get(p.g,p.a+100*SNAKE[p.id],false) local q={h=2*p.hands,takes=p.takes,d=2*one(y)} s.most=math.max(s.most,venom(q,y)<100 and venom(q,y) or 1) q.kind="necrotic" p.snake=q end end
   if s.tox then local x,o={},get(s.tox.g,s.tox.a,false) venom(x,o) x.stale=1 if B.firstrot then stale(x,s.tox,get) end x.cool,x.time,x.blast=num(o.Cooldown),num(o.Duration)>0 and o.Duration or 4,one(get(s.tox.g,s.tox.a+100*CLOUD.ReleaseToxinsPlayer,false)) s.tox.x=x end
   if s.beam then local y=get(s.beam.g,s.beam.a,false) local q={h=num(y.HitChance or 100)/100,takes=1,d=one(y),cool=num(y.Cooldown),zap=num(y.ShockChance)/100,zapd=num(y.ShockEffectMod or 1)} s.most=math.max(s.most,venom(q,y)) s.beam.x=q end
-  local T,lit,hidden,W=walk(s,B)
-  if s.stealth and RULE.slip>0 then local K,was={"amb","ambx","pops","got","sum","snakes","novad"},{} for i,p in ipairs(s.parts) do was[i]={} for _,k in ipairs(K) do was[i][k]=p[k] end end local a,b,t,l,h,w=s.booms,s.toxes,T,lit,hidden,W
-    local function mix(x,y) return x*(1-RULE.slip)+y*RULE.slip end T,lit,hidden,W=walk(s,B,true) T,lit,hidden,s.booms,s.toxes=mix(t,T),mix(l,lit),mix(h,hidden),mix(a,s.booms),mix(b,s.toxes) for i,p in ipairs(s.parts) do for _,k in ipairs(K) do p[k]=mix(was[i][k],p[k]) end end for k in pairs(W) do W[k]=mix(w[k],W[k]) end end
+  -- The same fight at every pace in RULE.pace, and what they bring on average. If the first stab out of Stealth may fail, every second one is a fight where it does.
+  local T,lit,hidden,W local paces,slips=SHOT and {1} or RULE.pace,s.stealth and RULE.slip>0 if slips and #paces<2 then paces={paces[1],paces[1]} end local K,sum={"amb","ambx","pops","got","sum","snakes","novad"},nil
+  for n,pace in ipairs(paces) do local miss=slips and n%2==0 local part=slips and (miss and RULE.slip/math.floor(#paces/2) or (1-RULE.slip)/math.ceil(#paces/2)) or 1/#paces
+    local now={walk(s,B,miss,pace)} now[5],now[6]=s.booms,s.toxes for i,p in ipairs(s.parts) do for _,k in ipairs(K) do now[#now+1]=p[k] end end local w=now[4] now[4]=0
+    if not sum then sum,W={},{} for i=1,#now do sum[i]=0 end for k in pairs(w) do W[k]=0 end end for i=1,#now do sum[i]=sum[i]+now[i]*part end for k,x in pairs(w) do W[k]=(W[k] or 0)+x*part end end
+  T,lit,hidden,s.booms,s.toxes=sum[1],sum[2],sum[3],sum[5],sum[6] local at=6 for i,p in ipairs(s.parts) do for _,k in ipairs(K) do at=at+1 p[k]=sum[at] end end
   for _,p in ipairs(s.parts) do p.use=p.hit*p.sum+p.novad if p.amb>0 then p.boost=p.ambr*p.less*p.ambx/p.amb end end
   -- ponytail: bleeding and other stacks are cut by the share of time spent dodging. Too harsh for long bleeds, model durations if that matters.
   dot=dot*(1-gap/T)
