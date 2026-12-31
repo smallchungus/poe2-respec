@@ -2,7 +2,7 @@
 dofile((LIB:gsub('lib.lua','core.lua')))
 do local ffi=require("ffi") ffi.cdef"void Sleep(uint32_t);" local t=os.clock() ffi.C.Sleep(300) assert(os.clock()-t<.1,"waiting counts as work, so a busy computer gets worse answers") end
 local s=SKILLS[1] local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
-local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=1500,true,0 -- first the rules, on a fight so long that how it starts does not matter
+local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3000,true,0 -- first the rules, on a fight so long that how it starts does not matter
 local d=skilldmg(s,get,true,{}) local P={} for _,p in ipairs(s.parts) do P[p.name]=p end local function near(a,b,w) assert(math.abs(a-b)<=math.abs(b)*.002+.01,w..": "..a.." is not "..b) end
 local function hit(n,part) local o=get(P[n].g,P[n].a+100*(part or 0)) return num(o.AverageDamage),o end
 for n,p in pairs(P) do if n:find("Trap") then pickskill(p.g,p.a) out() assert(build.calcsTab.mainEnv.weaponSet==2,n.." must use the trap weapon") end end

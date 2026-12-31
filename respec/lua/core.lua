@@ -99,6 +99,13 @@ local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.m
 -- a passive that lets you pick one of several: takes the i-th. Its list of effects is the same one every time, so what this adds to it is only added once
 function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
 for _,n in pairs(sp.nodes) do tell(n) end
+-- the passives of one ascendancy of your class, nearest first, how many points away each is, and the one before it. Also makes that the ascendancy of the build
+function ascendancy(id) if id~=sp.curAscendClassId then sp:SelectAscendClass(id) end local c=sp.curClass.classes[id] local root=sp.nodes[c.startNodeId] local d,p,q,h={[root]=0},{},{root},1
+  while q[h] do local n=q[h] h=h+1 for _,m in ipairs(n.linked) do if d[m]==nil and m.ascendancyName==c.name then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end return q,d,p,root end
+-- ASCEND: the build with these ascendancy passives instead, written like buffs.lua writes a set: "Name 123:1 456:2", every big passive with the choice in it
+if env("ASCEND") then for _,n in pairs(sp.allocNodes) do if n.ascendancyName then n.alloc=false sp.allocNodes[n.id]=nil end end local name=env("ASCEND"):gsub(" %d+:%d+","")
+  for id,c in pairs(sp.curClass.classes) do if c.name==name and c.startNodeId then local q,_,p,root=ascendancy(id) local on={[root]=true} for i,o in env("ASCEND"):gmatch(" (%d+):(%d+)") do for _,n in ipairs(q) do if n.id==tonumber(i) then if n.options then choose(n,tonumber(o)) end while n and not on[n] do on[n]=true n=p[n] end break end end end
+    for n in pairs(on) do n.alloc=true sp.allocNodes[n.id]=n end out() end end end
 do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=function(self) local f,base=make(self)
     return function(ov,...) local c={"Hurt",NOW} if NOW=="Shade" then c[3]="Ambushing" elseif NOW=="Whispers" or NOW=="Infernal" then c[3]="Empowered" end for k in pairs(ON) do c[#c+1]=k end for i=1,SHARDS do c[#c+1]="Shard"..i end for i=1,TALLY[1] do c[#c+1]="Haz"..i end for i=1,TALLY[2] do c[#c+1]="Pois"..i end if #c>0 then local x={} for k,v in pairs(ov or {}) do x[k]=v end x.conditions=c ov=x end
       local _,fast,skip=... if fast then skip=fast.skipEHP and not fast.whole end if skip then return few(f,ov,...) end return f(ov,...) end,base end end
@@ -285,8 +292,8 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
       if p.h>0 then jolt(H,p.zap,p.zapd,hits,now) end if p.boil then boil={p=p,at=now+RULE.vent,till=now+RULE.ventfor} end
       if p.cloud then gas,gone=RULE.clouds*ill(v,now),now+RULE.cloudtime local x for _,y in ipairs(v) do if not x or y[2]>x[2] then x=y end end if x then local old=0 for _,y in ipairs(v) do if y[5]=="gas" and y[3]>now then old=y[1] end end W.venom=W.venom-late*g*math.max(0,gas-old)*x[2] infect(v,s.most,gas,x[2],now,x[4],"gas") end elseif p.boom and gas>0 then if now<gone then s.booms=s.booms+gas*g end gas=0 end
       -- the strongest Ignite lasts until it runs out or is popped, and the pop can light the enemy again. "on" is the chance that it burns, "pow" how strong.
-      if p.pop and p.pop.ignite and til>now then p.pops=p.pops+on*g on=on*p.refire pow=p.reign til=now+p.burn2 elseif p.fire*p.ign>0 then if til<=now then on=0 end local fire=1-(1-p.fire)^many lit=lit-late*g*fire*((1-on)*p.ign*up+on*math.max(0,p.ign*up-pow)) -- it burns from when the Trap lands
-        on,pow,til=kindle(on,pow,til,now,fire,p.ign*up,late+p.burn+(held>0 and H.totem-now or 0)) end late=0 end end laps=laps+(was+still(now))/2/#s.seq end end
+      local burst=p.pop and p.pop.ignite and til>now if burst or p.fire*p.ign>0 then if til<=now then on=0 end local old=on*pow*math.min(late,math.max(0,til-now)) -- a Trap lights or pops when it lands. Until then the last burn goes on
+        if burst then p.pops=p.pops+on*g on=on*p.refire pow=p.reign til=now+late+p.burn2 else on,pow,til=kindle(on,pow,til,now,1-(1-p.fire)^many,p.ign*up,late+p.burn+(held>0 and H.totem-now or 0)) end lit=lit+(old-late*on*pow)*g end late=0 end end laps=laps+(was+still(now))/2/#s.seq end end
   if SHOT then W.venom=W.venom+bane(v,now,99) lit=lit+on*pow*math.max(0,til-now) end -- what still ticks after the last press
   local real=span(now)/math.max(now,1e-9) W.numbs,W.blind,W.made=H.numbs*real,H.blinded*real,H.made*real laps=math.max(laps,1e-3)
   for _,p in ipairs(P) do for _,k in ipairs{"amb","ambx","pops","got","sum","snakes","novad"} do p[k]=p[k]/laps end end for k in pairs(W) do W[k]=W[k]/laps end s.booms=s.booms/laps s.toxes=s.toxes/laps return math.max(span(now)/laps,1e-3),lit/laps,hidden/laps,W end
@@ -334,7 +341,7 @@ local function loop(s,get,ov) local B=tiers(s.B or impbonus(ov),false,s) local g
     local hit,chill=one(o),num(o.FreezeBuildupAvg) if p.extra then local x=get(p.g,p.a+100*p.extra.part,false) hit=hit+one(x)*p.extra.n chill=chill+num(x.FreezeBuildupAvg)*p.extra.n end
     if p.cloud then s.blast=one(get(p.g,p.a+100*p.cloud,false)) end s.most=math.max(s.most,venom(p,o)) if p.turns=="own" then venom(p,get(p.g,p.a+4e4,false)) p.vk=0 end s.tough=num(o.EnemyAilmentThreshold)>0 and o.EnemyAilmentThreshold or s.tough or 1
     local fan=p.fan*p.multi p.hit=hit*p.strikes*again*fan p.use=p.hit*p.n p.t=t*p.strikes*p.n time=time+p.t p.chill=chill*p.strikes*again*p.multi cold=cold+p.chill*p.n p.zap,p.zapd=num(o.ShockChance)/100,num(o.ShockEffectMod or 1) mark=p.mark or mark
-    p.ign=math.min(num(o.IgniteDPS),num(o.TotalDotDPS)) p.burn=num(o.IgniteDuration) p.fire=math.min(1,num(o.IgniteChance)/100) if p.pop then local y=get(p.g,p.a+100*p.pop.ignite,false) p.refire,p.reign,p.burn2=math.min(1,num(y.IgniteChance)/100),num(y.IgniteDPS),num(y.IgniteDuration) end dot=math.max(dot,num(o.TotalDotDPS)-p.ign-num(o.PoisonDPS))
+    p.ign=math.min(num(o.IgniteDPS),num(o.TotalDotDPS)) p.burn=num(o.IgniteDuration) p.fire=math.min(1,num(o.IgniteChance)/100)*num(o.HitChance or 100)/100 if p.pop then local y=get(p.g,p.a+100*p.pop.ignite,false) p.refire,p.reign,p.burn2=math.min(1,num(y.IgniteChance)/100),num(y.IgniteDPS),num(y.IgniteDuration) end dot=math.max(dot,num(o.TotalDotDPS)-p.ign-num(o.PoisonDPS))
     p.h=p.strikes*again*fan*p.hands*num(o.HitChance or 100)/100 p.hits=p.h*p.n p.ext,p.store,p.snake,p.burst,p.empr,p.ambr=0,0,nil,nil,nil,nil if p.mark or p.ismark or p.emp or p.plan or p.totem or p.stealth and not p.attack then p.h=0 end p.extratraps=s.plan or 0
     p.brk=s.swarm and p.keep>0 and 1+solid(o)*((1+RULE.broken)/p.keep-1) or 1 if s.banner and not p.mark and not p.ismark then local x=get(p.g,p.a+1e4*IDX.Banner,false) p.band,p.bant=p.attack and one(o)>0 and one(x)/one(o) or 1,math.min(1,usetime(x,p,main)/math.max(t,1e-9)) end
     if B.empputs and p.attack then p.estore=num(o.PhysicalStoredCombinedAvg)*RULE.impale*(1+(p.inc+(B.mag or 0))/100)*p.more end p.wardcost=num(o.WardCost)
@@ -517,7 +524,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   x=s.aids.swarm if x then local e=data.skills.RavenousSwarmAttack.statSets[1].levels[x.lv][1] local n=gemstat(x,"ravenous_swarm_maximum_swarm_count") look() s.swarm={n=n,at=1+num(build.calcsTab.mainEnv.enemyDB:Sum("BASE",nil,"Armour"))/math.max(1,e*n/data.minions.RavenousSwarm.attackTime)} end return s end
 dofile(HERE.."/packs.lua")
 -- the combos you typed become the scored entries. audit.lua calls it again after it changed a gem.
--- ALSO: other combos that may turn out better, like "boss:Skill A x3|pack:Skill B". Only opt.lua reads those.
+-- ALSO: other combos that may turn out better, like "boss:Skill A x3|pack:Skill B". Only opt.lua and buffs.lua read those.
 function entries() KNOWN={} SKILLS={} local was={} local function add(text,kind) if text then local s=setcombo(text,kind) SKILLS[#SKILLS+1]=s s.w=env("COMBO") and env("CLEAR") and .5 or 1 for _,n in ipairs{"IMPALE","STEALTH","FREEZE","TRAPS","POISON"} do was[n]=was[n] or _G[n] _G[n]=was[n] end end end add(env("COMBO"),"boss") add(env("CLEAR"),"pack") for kind,text in (env("ALSO") or ""):gmatch("(%a+):([^|]+)") do add(text,kind) SET[#SKILLS]=SKILLS[#SKILLS] end for i=2,1,-1 do if SKILLS[i] then SET[SKILLS[i].kind]=SKILLS[i] end end PACKS=env("CLEAR")~=nil CUR=nil use(SKILLS[1].kind) CF=build.calcsTab:GetMiscCalculator() end
 if env("COMBO") or env("CLEAR") then entries() end
 -- damage of one scored entry, and the main skill's full output. calc(g,a,skipEHP) runs the calculator. A fight asks for some numbers twice, and those are only worked out once.
