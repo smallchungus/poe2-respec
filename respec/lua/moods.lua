@@ -4,7 +4,7 @@
 -- H.inc: critical hit chance that grows until you crit. H.tox: Neurotoxin in percent. H.hit: when the enemy hits you next.
 -- What each condition gives while it holds. perks() in core.lua measures them for every skill.
 MOODS={Omen="40% increased Critical Hit Chance",Hush="30% increased Chaos Damage",Boost=RULE.vamp.."% more Physical Damage",Rot="10% increased Magnitude of Poison you inflict",Primed="25% increased Critical Damage Bonus"}
-function mood(boss,now) return {boss=boss,shade={},weak={},blind=-1,blinded=0,broke=-99,hush=-1,spent=0,inc=0,at=now,tox=0,toxat=-99,numb=-1,rest=-1,numbs=0,boost=now,hit=now+RULE.hurt,goat=-99,slink=now,made=0,totem=-1,zap=0,zapd=0,zapt=-1} end
+function mood(boss,now) return {boss=boss,shade={},weak={},blind=-1,blinded=0,broke=-99,hush=-1,spent=0,inc=0,at=now,tox=0,toxat=-99,numb=-1,rest=-1,numbs=0,gloom=-1,boost=now,hit=now+RULE.hurt,goat=-99,slink=now,made=0,totem=-1,zap=0,zapd=0,zapt=-1} end
 local function count(t,now) local n=0 for i=#t,1,-1 do if t[i][2]>now then n=n+t[i][1] else table.remove(t,i) end end return n end
 function ghosts(H,now) return count(H.shade,now) end
 function weaken(H,n,now) H.weak[#H.weak+1]={n,now+RULE.weaktime} end
@@ -12,6 +12,11 @@ function weaken(H,n,now) H.weak[#H.weak+1]={n,now+RULE.weaktime} end
 function conjure(H,B,now) count(H.shade,now) local t=H.shade H.made=H.made+1 t[#t+1]={1,now+RULE.shadetime*(1+(B.shadetime or 0)/100)} if #t>RULE.shades+(B.shades or 0) then table.remove(t,1) end if B.weakshade then weaken(H,B.weakshade,now) end end
 -- Shroud Blinds a boss, but not one on High Alert, so not within 8 seconds after you came out of Stealth. Other enemies it always Blinds.
 function dazzle(H,B,now) if H.boss and now-H.broke<RULE.alert then return end local till=now+RULE.blind*(1+(B.blindtime or 0)/100) H.blinded=H.blinded+till-math.max(now,H.blind) H.blind=till end
+-- Engulfed in Darkness: Z, which is H or one enemy of a pack, is Blinded for as long, and every Impale you leave in it gives 1 Darkness
+-- ponytail: the blast at the end and the 3 Darkness it drops are left out, since nothing in these combos spends the Debuff
+function engulf(H,Z,now) Z.gloom=now+RULE.engulf if H.boss and now-H.broke<RULE.alert then return end H.blinded=H.blinded+math.max(0,Z.gloom-math.max(now,H.blind)) H.blind=math.max(H.blind,Z.gloom) end
+-- Cadence: every use in the past 4 seconds makes the next one faster, and too many of them make the skill rest. past: when it was used, past.rest: until when it rests. Gives the share of the time a use still takes
+function brisk(p,past,now) if not p.beat then return 1 end for k=#past,1,-1 do if past[k]<=now-RULE.recent then table.remove(past,k) end end local n=#past past[n+1]=now if n+1>=p.beat[2] and not FREEMANA then past.rest=now+p.beat[3] end return 1/(1+p.beat[1]*math.min(n,p.beat[2])) end
 -- Darkness that an Ambush spends, for passives that count it for 8 seconds
 function spend(H,dark,now) if dark>0 then H.spent,H.hush=math.min(30,dark),now+8 end end
 -- The enemy hits you every RULE.hurt seconds. That can leave a Shade next to you (Scapegoat), or hide you (Into the Shadows): then it returns true.

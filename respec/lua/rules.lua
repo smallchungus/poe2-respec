@@ -10,6 +10,7 @@ RULE={
   burst=read("Impale","equal to (%d+)%% of the stored damage")/100, spectral=read("SpectralImpale","equal to (%d+)%% of the stored damage")/100, burstradius=read("Impale","within ([%d.]+) metres"), -- taking one out of a Poisoned enemy
   wound=read("FesteringWounds","(%d+)%% more")/100, wounds=read("FesteringWounds","up to (%d+)"), woundtime=read("FesteringWounds","lasts for (%d+) seconds"),
   darkness=read("Darkness","deal (%d+)%% more damage per")/100, darkmax=read("Darkness","have (%d+) maximum Darkness"),
+  recent=read("Recently","past (%d+) seconds"), engulf=constant("EngulfedInDarknessPlayer","base_skill_effect_duration")/1000,
   shades=read("Shade","Limit of (%d+)"), shadetime=read("Shade","duration of (%d+) seconds"),
   freeze=read("Freeze","lasts (%d+) seconds on non%-players"), bosspops=1+read("Freeze","or (%d+) additional times from Unique"),
   shock=read("Shock","take (%d+)%% increased damage")/100, shocktime=read("Shock","or (%d+) seconds on non%-players"),

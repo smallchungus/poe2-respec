@@ -47,6 +47,8 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Buffs and exposure only count from skills you type, and from ones that are always on, like Heralds.
 - Curses (Despair, Vulnerability, Elemental Weakness) are tried on bosses. One counts for as long as it lasts, starts after its delay, and does nothing to enemies above the level on the gem. That level goes up with the gem level, so a curse gem that is too low is not suggested.
 - Traps thrown out of Stealth wait until you come out. If Detonate is what brings you out, every one of them counts as an Ambush and gets the bonus of your Darkness.
+- Dark Torture makes a stab count as an Ambush for 30 Darkness, without Stealth. Darkness comes from passives, from Grim Bargain, and from Impales in an enemy that Blade of Night or Null Trap Engulfed in Darkness.
+- Cadence makes a skill faster for each use in the past 4 seconds, and stops it for 10 seconds after 6 of them.
 - Traps are always thrown with a trap weapon, as in the game.
 - Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance, 4 seconds later. The chance is rolled once per Trap.
 - What takes time counts when it happens: the Impales of a Trap are there when it goes off, not when you throw it, and the wounds that make Poison stronger build up during the fight and last 8 seconds each. In a fight of 10 seconds that matters a lot.

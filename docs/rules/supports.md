@@ -2,7 +2,7 @@
 
 A ticked line is in the math. A line without a tick is not, and says why. Made by `python tools/rules.py`, so do not change it by hand.
 
-## Something is missing (41)
+## Something is missing (39)
 
 ### Armour Explosion
 
@@ -98,14 +98,6 @@ Uncut support gem level 2.
 - [ ] This Skill is Triggered when an Enemy Dies with Plague on it (MISSING: Bursting Plague: Poisoned enemies explode when they die. For packs)
 - [x] Burst radius is 1.8 metres
 
-### Cadence
-
-Uncut support gem level 2.
-
-- Supports Attacks you use yourself. Supported Skills gain more Attack speed each time you use them, but will become unusable if used too frequently in a short time frame. Sustained Skills will instead gain Attack speed periodically while being used.
-- [ ] Supported Skills have 8% more Attack speed for each time they've been used Recently (MISSING: Cadence: faster each time, then a break of 10 seconds. Good for a short fight)
-- [ ] Supported Skills are unusable for 10 seconds after being used 6 or more times within four seconds (MISSING: Cadence: faster each time, then a break of 10 seconds. Good for a short fight)
-
 ### Charged Mark
 
 Uncut support gem level 5.
@@ -180,14 +172,6 @@ Uncut support gem level 4.
 - Supports Strikes that perform a Final Strike at the end of a combination of attacks, allowing you to use the Final Strike twice in succession, and causing Non-Final Strike Attacks to be faster.
 - [ ] Final Strike of Supported Skills can / be performed twice in succession (MISSING: Crescendo: Shadow Assault ends twice)
 - [x] Attacks with Supported Skills that are not Final Strikes have 25% increased Attack Speed
-
-### Dark Torture
-
-Uncut support gem level 5.
-
-- Supports Melee Attacks, causing them to spend Darkness to count as Attacking from Stealth.
-- [ ] Supported Skills have 30% less effect of Darkness (MISSING: Part of Dark Torture)
-- [ ] Supported Skills spend 30 Darkness if possible to / count as Attacking from Stealth (MISSING: Dark Torture: every stab can be an Ambush while you have Darkness)
 
 ### Delayed Gratification
 
@@ -393,7 +377,7 @@ Uncut support gem level 1.
 - [x] Chance to inflict Withered on Hit with Supported / Skills can Surpass 100%
 - [x] Supported Skills have 1% chance to inflict / Withered on Hit for every 0.57% of enemy / Ailment Threshold dealt as Chaos damage
 
-## Nothing is missing (268)
+## Nothing is missing (270)
 
 ### Abundant Remnants I
 
@@ -617,6 +601,14 @@ Uncut support gem level 4.
 - [x] Supported Skills fire 6 additional Projectiles
 - [ ] Supported Skills fire Projectiles in a circle (left out: Only when something dies, and too small or too rare for the pack score)
 - [x] Supported Skills deal 50% less Damage
+
+### Cadence
+
+Uncut support gem level 2.
+
+- Supports Attacks you use yourself. Supported Skills gain more Attack speed each time you use them, but will become unusable if used too frequently in a short time frame. Sustained Skills will instead gain Attack speed periodically while being used.
+- [x] Supported Skills have 8% more Attack speed for each time they've been used Recently
+- [x] Supported Skills are unusable for 10 seconds after being used 6 or more times within four seconds
 
 ### Calculated Traps
 
@@ -882,6 +874,14 @@ Uncut support gem level 5.
 - Supports Melee Attack Skills you use yourself that Hit. Supported Skills gain Combo when you successfully Strike targets with other Melee Attacks. Supported Skills reset their Combo on use, dealing more damage the higher Combo you had on use. Cannot Support Skills which already gain Combo.
 - [x] Supported Skills can gain up to 10 Combo / Supported Skills expend all Combo on use
 - [x] Supported Skills deal 4% more Damage per Combo expended
+
+### Dark Torture
+
+Uncut support gem level 5.
+
+- Supports Melee Attacks, causing them to spend Darkness to count as Attacking from Stealth.
+- [x] Supported Skills have 30% less effect of Darkness
+- [x] Supported Skills spend 30 Darkness if possible to / count as Attacking from Stealth
 
 ### Deadly Poison I
 

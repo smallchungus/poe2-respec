@@ -54,8 +54,8 @@ gem Voltaic Mark | missing | 30% of damage as extra Lightning for 10 seconds onc
 gem Detonate | counted | The plan tries it. Out of Stealth every Trap that waits counts as an Ambush and gets the Darkness bonus
 gem Weaver's Trap | missing | Throws all Traps in it at once
 gem Electrocution Trap | missing | Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
-gem Blade of Night | missing | Plays as a normal stab. The Darkness from enemies Engulfed in Darkness is not read
-gem Null Trap | missing | Plays as a normal Trap. The Darkness from enemies Engulfed in Darkness is not read
+gem Blade of Night | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
+gem Null Trap | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
 gem Shadow Extraction | missing | Plays as a normal attack. The extra Shade on enemies Engulfed in Darkness is not read
 gem Shadow Assault | missing | Plays as a normal attack. The dash of the other Shades is not read
 gem Duplicity | missing | Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
@@ -106,8 +106,8 @@ line cause \d+% more Freeze buildup | counted | On a marked boss
 line more Radius per second | counted | Clouds of Pestilent Volley grow until a Trap sets them off. Poison Trap grows too, but one enemy gets hit the same way
 line Damage per pulse performed | out | Needs Shock, which is rare with these skills
 line trigger Volcanic Eruption | missing | Volcanic Eruption: strikes on a burning enemy set off an extra blast
-line spend \d+ Darkness if possible | missing | Dark Torture: every stab can be an Ambush while you have Darkness
-line less effect of Darkness | missing | Part of Dark Torture
+line spend \d+ Darkness if possible | counted | Dark Torture: a stab that spends 30 Darkness counts as an Ambush, without Stealth
+line less effect of Darkness | counted | Part of Dark Torture
 line not Consumed the ?;? ?first time | missing | Eternal Mark: Freezing Mark would work twice
 line Vampirically Boosted | missing | One Boosted strike every few seconds. Counts from the passive, not from the gem
 line Breaks? Armour|Fully Break|Broken Armour | missing | Fully Broken Armour is 25% more Physical damage from Hits, and takes the Armour away. Only Ravenous Swarm plays it so far
@@ -117,7 +117,7 @@ line Corrupted Cry|Echo \d+ times|per time they have Echoed|less Power|less Area
 line Plague | missing | Bursting Plague: Poisoned enemies explode when they die. For packs
 line Buried Blade|active Blades|Zaps | missing | Blade Eruption: a blade in the ground that hits now and then
 line Vipers? | missing | Cloud of Vipers: extra bites in a gas cloud
-line for each time they've been used Recently|unusable for \d+ seconds after being used | missing | Cadence: faster each time, then a break of 10 seconds. Good for a short fight
+line for each time they've been used Recently|unusable for \d+ seconds after being used | counted | Cadence: faster for each use in the past 4 seconds, and a break of 10 seconds after 6 of them
 line each Elemental Ailment on Enemies | missing | Elemental Confluence: a few percent on burning or frozen enemies
 line refresh Ignite duration | missing | Inferno: burns last longer with Critical Hits
 line Voltaic Charge | missing | Volt: extra Lightning damage after walking. Good for one big hit

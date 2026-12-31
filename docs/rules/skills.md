@@ -4,7 +4,7 @@ All that come out of an uncut gem and work with a dagger, a Trap or no weapon. A
 
 ## Nobody has looked (0)
 
-## Missing (15)
+## Missing (13)
 
 ### Blade Vortex
 
@@ -28,19 +28,6 @@ Blades made out of Impales, for walking around. Needs a level 11 gem. Not in the
 - Spectral blades Gain 50% of damage as Chaos damage
 - Electrified blades Gain 50% of damage as / Lightning damage, and their Lightning / damage Contributes to Electrocution Buildup
 - Blades deal 100% more damage for each additional / Impale Extracted to create them
-
-### Blade of Night
-
-Plays as a normal stab. The Darkness from enemies Engulfed in Darkness is not read. Gem level 3.
-
-- Cleave with your dagger, Triggering Grasp of Darkness on enemies Hit. When Ambushing, dash to your target and Hit all enemies within a wide swathe.
-- [x] +0.5 metres to Melee Strike Range
-- [x] 30% more attack speed while Dual Wielding
-- [x] 40% more Attack Speed
-- [x] While Dual Wielding, both weapons Hit separately with 35% / less damage
-- [ ] Remnants last for 12 seconds (left out: Things to pick up after a kill)
-- [x] Explosion radius is 1.8 metres
-- [x] Engulfed in Darkness duration is 6 seconds
 
 ### Contagion
 
@@ -123,17 +110,6 @@ Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Sh
 - [x] Demon Shade duration is 15 seconds
 - [x] 30% more attack speed while Dual Wielding
 
-### Null Trap
-
-Plays as a normal Trap. The Darkness from enemies Engulfed in Darkness is not read. Gem level 11.
-
-- Throws a Trap that rips a hole in space when Triggered, dealing chaos damage and Triggering Grasp of Darkness on each target Hit.
-- [x] Converts 100% of Physical damage to Chaos damage
-- [x] Explosion radius is 3.2 metres
-- [ ] Remnants last for 12 seconds (left out: Things to pick up after a kill)
-- [x] Explosion radius is 1.8 metres
-- [x] Engulfed in Darkness duration is 6 seconds
-
 ### Shadow Assault
 
 Plays as a normal attack. The dash of the other Shades is not read. Gem level 5.
@@ -180,7 +156,20 @@ Throws all Traps in it at once. Gem level 13.
 - Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
 - This Skill's base cost is equal to 70% of the base / costs of Socketed Skills
 
-## Counted (22)
+## Counted (24)
+
+### Blade of Night
+
+The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out. Gem level 3.
+
+- Cleave with your dagger, Triggering Grasp of Darkness on enemies Hit. When Ambushing, dash to your target and Hit all enemies within a wide swathe.
+- [x] +0.5 metres to Melee Strike Range
+- [x] 30% more attack speed while Dual Wielding
+- [x] 40% more Attack Speed
+- [x] While Dual Wielding, both weapons Hit separately with 35% / less damage
+- [ ] Remnants last for 12 seconds (left out: Things to pick up after a kill)
+- [x] Explosion radius is 1.8 metres
+- [x] Engulfed in Darkness duration is 6 seconds
 
 ### Cluster Trap
 
@@ -339,6 +328,17 @@ The plan tries it. You press it when it is ready, and it ends Stealth. Gem level
 - [ ] Empowered Attacks Trigger a Shockwave on up to the first 6 enemies Hit (left out: Needs Shock, which is rare with these skills)
 - [x] 100% more Stun buildup
 - [x] Explosion radius is 1.4 metres
+
+### Null Trap
+
+The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out. Gem level 11.
+
+- Throws a Trap that rips a hole in space when Triggered, dealing chaos damage and Triggering Grasp of Darkness on each target Hit.
+- [x] Converts 100% of Physical damage to Chaos damage
+- [x] Explosion radius is 3.2 metres
+- [ ] Remnants last for 12 seconds (left out: Things to pick up after a kill)
+- [x] Explosion radius is 1.8 metres
+- [x] Engulfed in Darkness duration is 6 seconds
 
 ### Pestilent Volley
 
