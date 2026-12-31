@@ -5,15 +5,15 @@
 -- To go faster, several of these run side by side: PART n of OF gives its share of all pairs of skills, and of the best pairs with a third one, a quick score, and works on from the best ones. CAP is when to stop, in seconds.
 -- After the quick scores and after the longer look, the parts tell each other their best scores, so that only the best of all of them get more time.
 -- Skills that change other skills, like Freezing Mark, make every answer different, so sets with the same ones of those go to the same process.
--- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each.
+-- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each. A plain attack takes a key and its own supports too, and has to be worth 10%.
 -- LAST: with PART, the combo of the last plan. It gets a score of its own, and the look starts from it too. SHARE n of OF: with a typed combo, this process only tries its share of the first changes to it.
--- SETS: the sets that were good last time, split by "|". Then only those get a look, all with a skill in FRESH, and with ROUND every fifth of the others: which ones depends on that number. Without it every set gets one. SETS|score=set|... says which were good.
+-- SETS|score=set|... says which sets were good.
 -- LOOSE: nobody typed the combo, so it sets no limits.
 -- SAME: only look for a better order and better counts of the skills in the typed combo.
 dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
-local SHARE=tonumber(os.getenv("SHARE") or "") local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=true end
+local SHARE=tonumber(os.getenv("SHARE") or "") local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=.05 end
 MEMO={} local T0=os.clock()-1 local kind=os.getenv("KIND")=="pack" and "pack" or "boss" local PACK=kind=="pack" local text=os.getenv(PACK and "CLEAR" or "COMBO") if text=="" then text=nil end local typed=text~=nil
-dofile(HERE.."/climb.lua") local can,seen,stands=pressable(kind) local function stops(set) local n=0 for k in pairs(set) do n=n+(stands[k] and 1 or 0) end return n>1 end
+if os.getenv("LOOSE") then for n in pairs(PLAIN) do EXTRA[n]=.1 end end dofile(HERE.."/climb.lua") local can,seen,stands=pressable(kind) local function stops(set) local n=0 for k in pairs(set) do n=n+(stands[k] and 1 or 0) end return n>1 end
 if #can==0 and not typed then print("RES none") return end
 local strong for _,f in ipairs(ALL) do if seen[f.name] and (not strong or f.d>strong.d) then strong=f end end
 local C=climber(text or PACK and can[1] or strong.name.." x4",kind,typed and not os.getenv("LOOSE"),EXTRA) local base,now,memo,MANY=C.base,C.now,C.memo,C.many local blocks,limits,rate,key,getter,show=C.blocks,C.limits,C.rate,C.key,C.getter,C.show
@@ -30,14 +30,13 @@ local best=climb(names)
 local function val(r) return r.o*(r.aid and TAX or 1) end
 local function heard(k,t) local m={} for i=1,math.min(k,#t) do m[i]=t[i].o>-1e8 and string.format("%.17g=%s",val(t[i]),key(t[i].set)) or nil end if OF<2 then local L={} for i=1,#m do L[i]=t[i].set end return -1e99,L end
   io.stdout:write("\nASK|",k,"|",table.concat(m,"|"),"\n") io.stdout:flush() local least,sets=io.read("*l"):match("^(.-)|(.*)$") local L={} for x in sets:gmatch("[^|]+") do local set={} for n in (x..", "):gmatch("(.-), ") do set[n]=true end L[#L+1]=set end return tonumber(least),L end
-local todo,top={},{0,{o=-1e9,set={}}} if PART then local list,i,mine,every,round={},0,nil,0,tonumber(os.getenv("ROUND") or "") table.sort(can) local room=MANY-#WITH local good=os.getenv("SETS") if good then local t={} for x in good:gmatch("[^|]+") do t[x]=true end good=t end local fresh={} for x in (os.getenv("FRESH") or ""):gmatch("[^|]+") do fresh[x]=true end
-  local had={} local function seed(add,to,all) local set={} for _,n in ipairs(WITH) do set[n]=true end for n in pairs(to or {}) do set[n]=true end for _,n in ipairs(add) do set[n]=true end local k=key(set) if had[k] or stops(set) then return end had[k]=true every=every+1 if good and not good[k] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
+local todo,top={},{0,{o=-1e9,set={}}} if PART then local list,i,mine={},0,nil table.sort(can) local room=MANY-#WITH
+  local had={} local function seed(add,to,all) local set={} for _,n in ipairs(WITH) do set[n]=true end for n in pairs(to or {}) do set[n]=true end for _,n in ipairs(add) do set[n]=true end local k=key(set) if had[k] or stops(set) then return end had[k]=true i=i+1
     if (all or i%OF==PART) and os.clock()-T0<CAP*.6 then list[#list+1]=climb(set,nil,{}) end end
   local function sorted() table.sort(list,function(a,b) return a.o>b.o end) return list end
   if room>1 then for x=1,#can do for y=x+1,#can do seed{can[x],can[y]} end end elseif room>0 then for _,n in ipairs(can) do seed{n} end end
-  -- three together are only tried on top of the best pairs, and of the threes that were good last time. All of them would take five times as long
-  if room>2 then local t={} for k in pairs(good or {}) do t[#t+1]=k end table.sort(t) for _,k in ipairs(t) do local s={} for n in (k..", "):gmatch("(.-), ") do s[#s+1]=n end if #s==#WITH+3 then seed(s) end end
-    local _,L=heard(24,sorted()) for _,set in ipairs(L) do for _,n in ipairs(can) do if not set[n] then seed({n},set,true) end end end end
+  -- three together are only tried on top of the best pairs. All of them would take five times as long
+  if room>2 then local _,L=heard(24,sorted()) for _,set in ipairs(L) do for _,n in ipairs(can) do if not set[n] then seed({n},set,true) end end end end
   local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do if not p.dart then set[p.name]=true fit=fit and seen[p.name] end end
     local r=fit and whole(set) and climb(set,b,{}) if r and r.b then mine=climb(set,b) s.B=impbonus({}) rate(s,getter()) print(string.format("LAST|%.6g|%.6g|%s",r.o,r.d,PACK and s.pack.wait or not PACK and s.info.lasts or "")) list[#list+1]=mine end end
   sorted() do local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end

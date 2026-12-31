@@ -1,11 +1,11 @@
 """PoE2 Respec window: your last plan, and a box for a new build. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,time,tkinter as tk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from calc import WEIGHT; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,page; from paint import icon,pill; from trees import placed,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from calc import WEIGHT; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,end,page; from paint import icon,pill; from trees import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); HINT='Paste a build link or code'
 def documents(): b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); return b.value
 class App(Look):
     def __init__(s,r):
-        s.r,s.proc,s.out,s.plan=r,None,None,None; r.title('PoE2 Respec'); r.config(bg=BG); r.minsize(WIDE+48,260); r.protocol('WM_DELETE_WINDOW',s.close); s.fonts(r); s.note=('',DIM); s.open=False
+        s.r,s.proc,s.tail,s.out,s.plan=r,None,None,None,None; r.title('PoE2 Respec'); r.config(bg=BG); r.minsize(WIDE+48,260); r.protocol('WM_DELETE_WINDOW',s.close); s.fonts(r); s.note=('',DIM); s.open=False
         s.icon=[tk.PhotoImage(data=icon(n).png()) for n in(64,32,16)]; r.iconphoto(True,*s.icon)
         s.w,s.points,s.refund,s.auto,s.free=WEIGHT,None,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.port,s.f=s.scroll(r,-8); s.f.config(padx=24,pady=20); s.port.config(width=WIDE+48); s.port.pack(fill='both',expand=True)
         s.least=WIDE; s.f.bind('<Configure>',lambda e:r.after_idle(s.grown),add='+'); s.port.bind('<Configure>',s.sized,add='+') # as big as what is in it, until you drag it to another size
@@ -83,6 +83,7 @@ class App(Look):
         if p['steps'] and len(p['steps'][0])<4: p['steps']=placed(p,tree(p['class'],p['ascendancy']))[1]; json.dump(p,open(f,'w',encoding='utf8')) # a plan from before the map
         s.shape(); s.state['over']=True; s.save(); s.r.withdraw(); s.proc and s.state.update(s.wishes()); o=Overlay(s.r,s.out,s.state,s.save,s.back)
         if s.proc: o.job=dict(out=s.out,old=s.old,auto=None,seen=0,t=s.t,say='Working on it',log=s.out+'/log.txt',p=s.proc); s.proc=None # still working on the rest: the overlay shows it as it comes in
+        elif s.tail: o.tail=dict(s.tail,seen=0); s.tail=None
     def last(s):
         s.out=s.state['out']; s.w=s.state.get('lean',WEIGHT); s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.want.set(', '.join(s.state.get('want') or [])); s.ready()
     def back(s): s.state['over']=False; s.save(); s.last(); s.show(); s.r.deiconify()
@@ -94,6 +95,7 @@ class App(Look):
         if s.proc: return
         if not t: t=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),'') if s.plan else ''; mine=bool(t)
         else: mine=False
+        end(s.tail); s.tail=None
         if not t: return s.tell('Paste a build first.' if not s.plan else 'The character of this plan is gone. Paste your build again.',BAD)
         if re.match(r'(www\.)?(pobb\.in|poe\.ninja)/',t): t='https://'+t
         s.out=os.path.join(DATA,time.strftime('%Y%m%d-%H%M%S')); os.makedirs(s.out,exist_ok=True); f=s.out+'/build.txt'
@@ -106,12 +108,13 @@ class App(Look):
     def wait(s):
         if not s.proc: return
         f=s.out+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
-        if s.proc.poll() is None:
+        q=connect.load(f) if t!=s.seen else {}
+        if s.proc.poll() is None and not q.get('done'):
             if t!=s.seen: # the plan grows while the rest is still being worked out
-                s.seen=t; q=s.doing=connect.load(f)
+                s.seen=t; s.doing=q
                 if q.get('steps') and 'after' in q: s.ready(); s.show()
             t,c=doing(s.doing if s.seen else {},'Trying every set of skills' if s.auto else 'Trying thousands of trees',s.t); s.busy.config(text=t,fg=c); return s.r.after(200,s.wait)
-        code,s.proc=s.proc.returncode,None
+        code=s.proc.returncode; s.tail=None if s.proc.returncode is not None else dict(p=s.proc,out=s.out,log=s.out+'/log.txt'); s.proc=None # what is left is for later, see quiet() in calc.py
         if code or not os.path.isfile(s.out+'/plan.html'):
             e=open(s.out+'/log.txt',encoding='utf8',errors='replace').read().strip().splitlines(); s.out=s.old; s.plan and s.ready(); return s.tell('That did not work. '+(e[-1][:400] if e else 'No reason was given.'),BAD)
         q=connect.load(s.out+'/plan.json')['press']; s.combo.set(q['boss']); s.clear.set(q['pack'])
@@ -128,7 +131,7 @@ class App(Look):
         s.tell('Added as "%s". Open the Build Planner in the game to use it.'%q['name'],GOOD)
     def close(s):
         s.shape()
-        if s.proc: subprocess.run(['taskkill','/T','/F','/PID',str(s.proc.pid)],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+        s.proc and end(dict(p=s.proc)); end(s.tail)
         s.r.destroy()
 if __name__=='__main__':
     ctypes.windll.shcore.SetProcessDpiAwareness(1); r=tk.Tk(); App(r); r.mainloop()

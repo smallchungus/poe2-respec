@@ -29,7 +29,7 @@ def free():
 def playing(): return bool(ctypes.windll.user32.FindWindowW(None,'Path of Exile 2'))
 CORES=min(32,max(1,(os.cpu_count() or 4)//2)); CALCS=max(2,min(8,max(3,CORES-2*playing()),int(free()/.7))) # how many calculators work together, each on a core of its own. Each takes up to 0.7 GB, and the game needs its memory and two cores too
 WEIGHT=.8 # how much damage counts when nobody says otherwise. The rest is life, so 1% more damage is worth 4% less life. A tree never costs more than 3% of either
-IDLE=[]; ALL=set(); ON={}; TURN=threading.Lock(); ROOM=threading.Condition(); SEATS=[max(4,min(CALCS+2,CORES))]*2; RUSH=[0] # SEATS: how many more may work now, and at most
+IDLE=[]; ALL=set(); ON={}; LOW=[0x4000]; TURN=threading.Lock(); ROOM=threading.Condition(); SEATS=[max(4,min(CALCS+2,CORES))]*2; RUSH=[0] # SEATS: how many more may work now, and at most
 def sit(n=1,front=False):
     """Waits until n more calculators may work, and takes all of those places at once, so nobody holds some while waiting for the rest. While the list is still being made, RUSH places are kept for what it waits for, which says front. That may also squeeze in with two more than there is room for, since it is short."""
     with ROOM:
@@ -38,11 +38,15 @@ def leave(n=1):
     with ROOM: SEATS[0]+=n; ROOM.notify_all()
 def rush(n):
     with ROOM: RUSH[0]=n; ROOM.notify_all()
+def quiet(n):
+    """For what comes after a finished plan: only n calculators, and every other program goes first. Nothing may be running when this is called."""
+    LOW[0]=0x40; RUSH[0]=0; SEATS[:]=[n,n]
+    while IDLE: drop(IDLE.pop())
 def pin(p):
     """Gives a calculator the core with the fewest others. Windows likes to put two on one core while others do nothing, and then each works at 60% of its speed."""
     with TURN: ON.pop(p,None); used=[*ON.values()]; c=ON[p]=min(range(CORES-1,-1,-1),key=used.count)
     ctypes.windll.kernel32.SetProcessAffinityMask(ctypes.c_void_p(int(p._handle)),ctypes.c_uint64(3<<2*c)); return p # ponytail: takes two threads for one core. Where a core has only one, this is two cores, which is fine too
-def start(): p=subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=0x4000); ALL.add(p); return pin(p)
+def start(): p=subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=LOW[0]); ALL.add(p); return pin(p)
 def warm(n):
     """Starts calculators ahead of time. Loading Path of Building takes one about two seconds, and it can do that while others work."""
     while len(ALL)<min(n,SEATS[1]): IDLE.append(start())

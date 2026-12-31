@@ -17,7 +17,11 @@ o=[n(1,[0,3]),n(2,[0,3]),{**n(3,[1,2]),'needs':[1,2]}]
 try: order(dict(starts=[0],points=0,orig=o,take=[],refund=[o[0]],final=[{'id':2,'mode':0},{'id':3,'mode':0}])); raise SystemExit('should have refused')
 except AssertionError: pass
 # a next level may take a passive again that the plan refunds now
-from optimize import later
+from optimize import later,marks
+import copy,json,tempfile
+c=dict(equipment=[dict(id=1)],jewels=[],passives=dict(hashes=[4])); f=tempfile.mkdtemp()+'/c.json'
+def mark(c,boss='Viper Strike, Shroud'): json.dump(c,open(f,'w')); return marks(f,boss,'Fire Trap x2',.8)
+m=mark(c); d=copy.deepcopy(c); d['passives']['hashes']+=[4083]; assert mark(d)==m==mark(c,'Shroud, Viper Strike x3'); d['equipment'][0]['id']=2; assert mark(d)['gear']!=m['gear'] and mark(d)['asc']==m['asc'] and mark(c,'Shroud')['asc']!=m['asc'] # another tree or press order leaves the advice as it was, other gear or skills do not
 assert later('-1,3,4,5','-1,-2,3')=={2,4,5}
 # a plan can be replaced while a window is reading it
 import connect,tempfile,threading

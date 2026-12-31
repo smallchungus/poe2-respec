@@ -73,6 +73,10 @@ if o.log.name:
 for sure in(1,0):
     N=D+'/late%d'%sure; shutil.copytree(O,N); q=json.load(open(N+'/plan.json',encoding='utf8')); q['sure']=bool(sure); json.dump(q,open(N+'/plan.json','w',encoding='utf8')); open(N+'/log.txt','w').write('Traceback\nAssertionError: late'); Dead=type('Dead',(),dict(returncode=1,poll=lambda s:1))
     o.job=dict(out=N,old=O,auto=False,seen=0,t=time.time(),say='',log=N+'/log.txt',p=Dead()); o.watch(); assert not o.job and o.out==st['out']==(N if sure else O) and 'late' in o.note and ('ready' in o.note)==bool(sure),(sure,o.out,o.note); o.load(O); st['out']=O; o.note=''
+# a finished plan is yours at once, while the same run goes on in the background with what is for later. Closing stops that
+N=D+'/quiet'; shutil.copytree(O,N); L=N+'/plan.json'; q=json.load(open(L,encoding='utf8')); q.update(done=True,busy=''); q.pop('more',None); json.dump(q,open(L,'w',encoding='utf8')); open(N+'/log.txt','w').close(); Busy=type('Busy',(),dict(returncode=None,pid=0,poll=lambda s:s.returncode)); b=Busy()
+o.job=dict(out=N,old=O,auto=True,seen=0,t=time.time(),say='',log=N+'/log.txt',p=b); o.watch(); assert not o.job and o.tail and o.out==st['out']==N,(o.job,o.out); o.trail(); assert o.tail; q['more']='A deeper look found something.'; json.dump(q,open(L,'w',encoding='utf8')); o.trail(); assert o.tail and q['more'] in words(o.view),words(o.view)
+b.returncode=0; o.trail(); assert not o.tail and not o.note; o.load(O); st['out']=O
 if '--press' in sys.argv:
     t=time.time(); o.optimize(); assert o.job; run(60,lambda:o.out!=O); print('combos after %.0f s: %s | %s'%(time.time()-t,o.press['boss'],o.press['pack'])); run(400,lambda:not o.job); assert not o.note and st['out']==o.out!=O and o.steps and o.coach.get('gear'),o.note; print('all after %.0f s'%(time.time()-t))
 assert not broken,broken; o.close(); assert back; r.destroy(); shutil.rmtree(D,ignore_errors=True); print('ok')
