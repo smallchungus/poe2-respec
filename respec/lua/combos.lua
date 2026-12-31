@@ -17,7 +17,7 @@ dofile(HERE.."/climb.lua") local can,seen=pressable(kind)
 if #can==0 and not typed then print("RES none") return end
 local strong for _,f in ipairs(ALL) do if seen[f.name] and (not strong or f.d>strong.d) then strong=f end end
 local C=climber(text or PACK and can[1] or strong.name.." x4",kind,typed and not os.getenv("LOOSE"),EXTRA) local base,now,memo,MANY=C.base,C.now,C.memo,C.many local blocks,limits,rate,key,getter,climb,show=C.blocks,C.limits,C.rate,C.key,C.getter,C.climb,C.show
-local names={} for _,p in ipairs(base.parts) do names[p.name]=true if not seen[p.name] then can[#can+1]=p.name seen[p.name]=true end end
+local names={} for _,p in ipairs(base.parts) do names[p.name]=not p.dart or nil if not p.dart and not seen[p.name] then can[#can+1]=p.name seen[p.name]=true end end
 -- add, drop or swap one skill at a time until nothing helps. ponytail: a trio that only pays off together can be missed
 local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] then t[#t+1]=n end end WITH=t end for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end
 if not typed and #WITH>0 then names={} for _,n in ipairs(WITH) do names[n]=true end end
@@ -29,7 +29,7 @@ if PART then local list,i,mine,every,round={},0,nil,0,tonumber(os.getenv("ROUND"
   local function seed(...) local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end every=every+1 if good and not good[key(set)] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
     if i%OF==PART and os.clock()-T0<CAP*.6 then list[#list+1]=climb(set,nil,{}) end end
   if room>1 then for x=1,#can do for y=x+1,#can do seed(can[x],can[y]) if room>2 then for z=y+1,#can do seed(can[x],can[y],can[z]) end end end end elseif room>0 then for _,n in ipairs(can) do seed(n) end end
-  local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do set[p.name]=true fit=fit and seen[p.name] end
+  local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do if not p.dart then set[p.name]=true fit=fit and seen[p.name] end end
     local r=fit and whole(set) and climb(set,b,{}) if r and r.b then mine=climb(set,b) s.B=impbonus({}) rate(s,getter()) print(string.format("LAST|%.6g|%.6g|%s",r.o,r.d,PACK and s.pack.wait or not PACK and s.info.lasts or "")) list[#list+1]=mine end end
   table.sort(list,function(a,b) return a.o>b.o end) do local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end
   if PART>0 or not typed then best={o=-1e9,set={}} end if mine and mine.o>best.o then best=mine end local _,sets=heard(PACK and 10 or 16,list)

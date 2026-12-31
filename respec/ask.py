@@ -53,19 +53,20 @@ def priority(IN,**k):
 def toohigh(IN,up,**k):
     """The skills whose higher level costs more mana than it is worth. up: {skill: (your level, the higher one)}"""
     return re.findall(r'^HOLD\|(.*?)\s*$',lua('buffs.lua',IN=IN,LEVELS='|'.join('%s=%d'%(n,v) for n,(v,_) in up.items()),**k),re.M) if up else []
-def ascend(IN,n=CALCS,prior='',**k):
+def ascend(IN,n=CALCS,prior='',old=(),ALSO='',**k):
     """Where the ascendancy points belong, out of every set of big passives of every ascendancy of the class: your points now if they should move, the next two, and all 8.
-    "others" is the best that each other ascendancy could do, and "for" how many points a line is about. "prior" is what it learned, which makes the next look with the same combos quicker."""
+    "others" is the best that each other ascendancy could do, and "for" how many points a line is about. "prior" is what it learned, which makes the next look with the same combos quicker. "orders" are the combos of the best sets, like "boss:Skill A, Skill B": as "old" they halve the next look."""
     turn=meet(n,True) # nothing takes as long in one go, so it may start before what is shorter
     def one(i):
-        try: return lua('buffs.lua',turn,IN=IN,ASC=1,PART=i,OF=n,PRIOR=prior,**k)
+        try: return lua('buffs.lua',turn,IN=IN,ASC=1,PART=i,OF=n,PRIOR=prior,LEAN=1 if old else None,ALSO='|'.join(filter(None,[ALSO,*old])),**k)
         except BaseException: turn.stop(); raise
     with ThreadPoolExecutor(n) as ex: rows=[x.strip('\r\n').split('|') for t in ex.map(one,range(n)) for x in t.splitlines()]
     _,mine,used,own=next(x for x in rows if x[0]=='OWN'); used=int(used); own=[x for x in own.split(';') if x]; best={}
     for x in rows:
         if x[0]=='SET': d=dict(name=x[2],points=int(x[3]),big=x[4].split(';'),v=float(x[5]),boss=float(x[6]),pack=float(x[7]),life=float(x[8]),miss=x[9],set=x[10],press=x[11:13]); d['for']=int(x[1]); o=best.get((d['for'],x[2])); best[d['for'],x[2]]=max(o,d,key=lambda d:(d['v'],d['big'])) if o else d
     prior='|'.join(next(x for x in rows if x[0]=='LEARNED')[1:])
-    if not best: return dict(used=used,plan=[],others=[],prior=prior)
+    orders=sorted({'%s:%s'%x for d in best.values() for x in zip(('boss','pack'),d['press']) if x[1]})
+    if not best: return dict(used=used,plan=[],others=[],prior=prior,orders=orders)
     last=max(s for s,_ in best); mine=mine if any(a==mine for _,a in best) else max((d for (s,_),d in best.items() if s==last),key=lambda d:d['v'])['name']; plan=[]; has=own
     for s in sorted({s for s,_ in best}):
         d=best[s,mine]; plain=[x.split(' (')[0] for x in d['big']]
@@ -73,7 +74,7 @@ def ascend(IN,n=CALCS,prior='',**k):
         d['take']=', '.join(x for x,p in zip(d['big'],plain) if s==last or p not in has and x not in has); gone=[x for x in has if x not in plain and x.split(' (')[0] not in plain]
         if s!=last and gone: d['take']+=', instead of '+', '.join(gone)
         if d['take']: plan.append(d); has=d['big']
-    return dict(used=used,plan=plan,prior=prior,others=[dict(d,gap=d['v']-(best[s,mine]['v'] if s!=used or best[s,mine]['v']>=.02 else 0)) for (s,a),d in sorted(best.items(),key=lambda x:x[0]) if a!=mine])
+    return dict(used=used,plan=plan,prior=prior,orders=orders,others=[dict(d,gap=d['v']-(best[s,mine]['v'] if s!=used or best[s,mine]['v']>=.02 else 0)) for (s,a),d in sorted(best.items(),key=lambda x:x[0]) if a!=mine])
 def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list)) else x) for n,x in d.items())
 def shopping(IN,combo,clear,w,n=4,dull=()):
     """Lines and uniques to look for, best first, per piece of gear. "dull" are the lines that change nothing, which makes the next look with the same combos quicker."""

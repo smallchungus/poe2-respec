@@ -17,7 +17,7 @@ local function play(text,k,ov) ov=ov or {} local c=setcombo(text,KIND[k]) local 
 local FOUND={} -- combos that were found for one weapon. They are tried with your own weapon too, so that a better combo is not mistaken for a better weapon
 -- how good the build is now, with the best of the combos. ov: with something that is only worn in the calculation, which is quicker. more: also looks for the best presses, and for a skill in the place of one that went away
 local function measure(more,ov) local has,r=names(),{by={}} for k=1,2 do local best for _,x in ipairs(PLAY) do if x[1] and x[2]==k then local text=without(x[1],has) if text then local ok,d,safe,o=pcall(play,text,k,ov) if ok and (not best or d>best[1]) then best={d,safe,text} end if ok and k==1 then r.o=o end end end end
-    if best and more then refresh() local C=climber(best[3],KIND[k],true) local on={} for _,p in ipairs(C.base.parts) do on[p.name]=true end local x=C.climb(on,C.blocks(C.base))
+    if best and more then refresh() local C=climber(best[3],KIND[k],true) local on={} for _,p in ipairs(C.base.parts) do on[p.name]=not p.dart or nil end local x=C.climb(on,C.blocks(C.base))
       for _,n in ipairs(pressable(KIND[k])) do local t,c={},0 for y in pairs(on) do t[y]=true c=c+1 end if not t[n] and c<C.many then t[n]=true local y=C.climb(t,nil,{}) if y.o>x.o then y=C.climb(t,y.b) if y.o>x.o then x=y end end end end
       MEMO,CARE=nil,nil KNOWN={} if x.b and x.d>best[1]*1.001 then local text=C.show(x.b) local d,safe=play(text,k) if d>best[1] then best={d,safe,text} FOUND[#FOUND+1]={text,k} end end end
     r[k]=best and best[1] or 1e-9 r.by[k]=best and best[3] or "" if k==1 and best then r[3],r[4]=best[2][1],best[2][2] end end r[3]=r[3] or 1 r[4]=r[4] or 1 return r end
