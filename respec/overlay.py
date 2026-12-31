@@ -15,7 +15,7 @@ MIX=GOLD
 WORN={'Main hand':'Weapon','Off hand':'Offhand','Second weapon set':'Weapon2','Ring 1':'Ring','Ring 2':'Ring2','Body Armour':'BodyArmour','Helmet':'Helm'} # what the game calls these places
 KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
 WIKI,TRADE='https://www.poe2wiki.net/index.php?search=','https://www.pathofexile.com/'
-def wiki(n): return WIKI+urllib.parse.quote_plus(n) # the wiki's search goes straight to a page with that name, and lists others if there is none
+def wiki(n): return WIKI+urllib.parse.quote_plus(n.split(' (')[0]) # the wiki's search goes straight to a page with that name, and lists others if there is none
 def browse(u): u.startswith((WIKI,TRADE)) and os.startfile(u) # a plan is a file, so never open just anything it names
 def page(f):
     """Opens a page in the web browser. Windows may have another program for .html files, like a video player."""
@@ -173,7 +173,7 @@ class Overlay(Map):
         if len(todo)>5: s.say(s.view,'%d more after these.'%(len(todo)-5),9,DIM)
         if g.get('buffs'):
             s.head('Keep on')
-            for d in g['buffs']: s.line(d['skill'],d['gain'],rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'%d Spirit. %s'%(d['spirit'],'Plant it at a boss when it is full, and stay next to it.' if 'Banner' in d['skill'] else 'Leave its support socket empty.'),9,DIM)
+            for d in g['buffs']: s.line(d['skill'],d['gain'],rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'%d Spirit. %s'%(d['spirit'],'Plant it at a boss when it is full, and stay next to it.' if 'Banner' in d['skill'] else 'The Curse goes in the gem. Everything near you is cursed.' if '(' in d['skill'] else 'Leave its support socket empty.'),9,DIM)
             m=g.get('more'); r=m and next((r for r in s.rows() if 'Spirit' in s.prize(r)),None)
             if m: s.line('Next: '+m['skill'],m['gain'],rfg=GOOD,link=m['skill'],pady=(5,0)); s.say(s.view,'Uncut spirit gem, level %d or higher, and 30 more Spirit%s.'%(m['level'],' from %s, Act %d'%(r.where,r.act) if r else ''),9,DIM)
         s.head('Supports to end up with')

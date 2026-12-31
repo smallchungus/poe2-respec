@@ -42,6 +42,10 @@ def weapons(_): # every weapon you can use, really put on and taken off again. S
     with ThreadPoolExecutor(2) as ex: a,b=ex.map(lambda n:wearable(IN,'Fire Trap x2, Dagger Stab x4','Fire Trap',.5,n,EVERY=1),(1,3))
     by={d['name']:d for d in a['bases']}; c,u=by['Conduit Trap'],by['Urn Trap']; assert a==b and any(c['press']+u['press']) and c['boss']>.1>u['boss'] and 'Conduit' in c['why'] and 'Release Toxins' in u['why'] and abs(c['life'])<.05,(c,u,a==b); return '%d weapons, each with its own combo'%len(a['bases'])
 def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml',NEW="Infernal Cry|Intimidate|Sniper's Mark|Blade Vortex"); return 'spirit gems that need more than a number hold'
+def cursed(_): # Blasphemy turns a Curse into an aura. It is tried with each Curse, holds one at a time, and keeps its name when the build is saved. The Curse can still be a skill to press as well
+    D=tempfile.mkdtemp(); a=grow(fit('+200 to all Attributes\n+60 to Spirit',D+'/s.xml'),D+'/a.xml',LEVEL=60,NEW='Blasphemy (Despair)'); b=grow(D+'/a.xml',D+'/b.xml',NEW='Despair'); k=dict(COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap',W=.8,AMONG='|'.join('Blasphemy (%s)'%x for x in('Despair','Vulnerability','Elemental Weakness')))
+    assert 'Blasphemy (Despair)' in a['new'] and b['have']['Blasphemy (Despair)']==(['Despair'],True) and 'Despair' in b['new'],(a['new'],b['new'],b['have']); on,off,_=buffs(D+'/a.xml',**k); assert len(on)==1 and on[0]['skill'].startswith('Blasphemy (') and on[0]['spirit']==60 and on[0]['boss']>.02,(on,off)
+    return '%s gives %+.0f%% on a boss for 60 Spirit'%(on[0]['skill'],on[0]['boss']*100)
 def hurt(_): lua(ROOT+'/tests/hurt.lua',IN=ROOT+'/tests/build.xml'); return 'bonuses for after a hit count for defences only'
 def worn(_): # the item check: it knows what you wear from an import, and says what changes
     ring=dict(id='a',inventoryId='Ring',frameType=2,name='Test Loop',typeLine='Iron Ring',baseType='Iron Ring',ilvl=30,explicitMods=['+40 to maximum Life']); f=tempfile.mkdtemp()+'/worn.json'; text='Item Class: Rings\1Rarity: Rare\1Other Loop\1Iron Ring\1--------\1Item Level: 30\1--------\1+%d to maximum Life'
@@ -178,7 +182,7 @@ C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,road,modest,third,stays,extras,guess,choice,selected,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds,settled)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,swarms,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
+        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,road,modest,third,stays,extras,guess,choice,selected,cursed,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds,settled)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,swarms,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
         if any(f is tree for f,_ in JOBS): best=ex.submit(pick,IN,None,None)
         def timed(f,x): t=time.time(); r=f(x); return '%s  (%s, %.0f s)'%(r,f.__name__,time.time()-t)
         for f,j in [(f,ex.submit(timed,f,x)) for f,x in JOBS]:

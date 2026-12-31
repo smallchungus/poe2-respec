@@ -2,7 +2,7 @@
 
 A ticked line is in the math. A line without a tick is not, and says why. Made by `python tools/rules.py`, so do not change it by hand.
 
-## Something is missing (23)
+## Something is missing (25)
 
 ### Armour Explosion
 
@@ -197,6 +197,26 @@ Uncut support gem level 3.
 - Supports any Skill that Hits, causing targets Pinned by Supported Skills to also take increased Physical damage while Pinned.
 - [ ] Enemies Pinned by Supported Skills take 20% increased Physical damage while Pinned (MISSING: Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet)
 
+### Spell Cascade
+
+Uncut support gem level 1.
+
+- Supports Cascadable Spells, causing them to Cascade to either side of the target area, along a randomly chosen axis.
+- [x] Supported Skills have 20% less Area of Effect
+- [ ] Cascades from Supported Skills have 20% less Area of Effect (MISSING: Supports for Whispers of the Damned)
+- [x] Supported Skills deal 30% less Damage
+- [x] Supported Skills Cascade to either side of the targeted Area along a random axis
+
+### Unleash
+
+Uncut support gem level 1.
+
+- Supports Repeatable Spells you cast yourself, Sealing them over time. The Seals are broken when cast, each causing the Spell to Repeat. Cannot Support Skills with a Cooldown or which already gain Seals.
+- [x] Supported Spells gain a Seal every 200% of cast time
+- [x] Supported Skills have a maximum of 2 Seals
+- [ ] Supported Skills Repeat 1 time per Seal broken (MISSING: Salvo: saves up projectiles between uses)
+- [x] Supported Skills deal 50% less Damage when Repeating
+
 ### Volatile Shades
 
 Uncut support gem level 1.
@@ -215,7 +235,14 @@ Uncut support gem level 2.
 - [ ] Supported Skills Chain 1 time per 40 Voltaic Charge consumed (MISSING: Volt: extra Lightning damage after walking. Good for one big hit)
 - [ ] Supported Skills gain 1% of Damage as extra Lightning Damage per Voltaic Charge consumed (MISSING: Volt: extra Lightning damage after walking. Good for one big hit)
 
-## Nothing is missing (294)
+## Nothing is missing (307)
+
+### Abiding Hex
+
+Uncut support gem level 2.
+
+- Supports Curse Skills you cast yourself. Supported Skills will consume a Power Charge on use, gaining significant Curse duration if they do. Cannot Support Skills which already consume Power Charges.
+- [ ] Supported Skills consume a Power Charge on use / Supported Skills have 80% more duration when consuming a Power Charge (left out: No skill in these combos spends Charges)
 
 ### Abundant Remnants I
 
@@ -459,6 +486,14 @@ Uncut support gem level 4.
 
 - Supports Channelling Skills you use yourself, causing them to deal more damage the longer they have been Channelled.
 - [x] Supported Skills deal 20% more Damage per second spent Channelling, up to 40%
+
+### Burning Inscription
+
+Uncut support gem level 4.
+
+- Supports any Skill which creates Runic Inscriptions when Cast, causing those Runic Inscriptions to trigger Burning Inscription when they expire. Burning Inscription is a Spell which creates Ignited Ground based off of your Maximum Mana.
+- [x] Ignited Ground radius is 2 metres
+- [x] Ignited Ground duration is 4 seconds
 
 ### Burst Nova
 
@@ -780,6 +815,14 @@ Uncut support gem level 5.
 - [x] Supported Skills can gain up to 10 Combo / Supported Skills expend all Combo on use
 - [x] Supported Skills deal 4% more Damage per Combo expended
 
+### Cursed Ground
+
+Uncut support gem level 3.
+
+- Supports Curse Skills. Supported Curse Skills create areas which Curse targets so long as they are within them.
+- [x] Supported Skills create Cursed Ground / Enemies on the Cursed Ground from a Supported Skill are Cursed while within it
+- [x] Limit 2 areas of Cursed Ground
+
 ### Dark Torture
 
 Uncut support gem level 5.
@@ -823,6 +866,15 @@ Uncut support gem level 4.
 - Supports Skills that grant Stealth, causing them to consume nearby corpses when you enter Stealth to recover Life and Mana.
 - [ ] Supported Skills consume 15 Corpses within 5 metres when entering Stealth (left out: Needs corpses)
 - [ ] Supported Skills recover 1% of maximum Life per Corpse consumed / Supported Skills recover 1% of maximum Mana per Corpse consumed (left out: Needs corpses)
+
+### Decaying Hex
+
+Uncut support gem level 3.
+
+- Supports Curse Skills. Supported Skills Trigger Profane Decay on each target they curse to inflict a non-damaging Debuff that inflicts Decay.
+- [ ] Supported Skills trigger Profane Decay on each target Cursed (left out: At most 89 damage a second on what you Curse, too little to matter)
+- [x] Debuff inflicts 4.1 Decay per second
+- [x] Debuff duration is 8 seconds
 
 ### Deep Cuts I
 
@@ -1089,6 +1141,15 @@ Uncut support gem level 5.
 - [x] Supported Skills deal 30% more Damage with Hits while you are on Low Life
 - [x] Supported Skills deal 30% more Damage with Hits against Enemies that are on Low Life
 
+### Expand
+
+Uncut support gem level 5.
+
+- Supports Spells you cast yourself, Sealing them over time. The Seals are broken when cast, increasing area of effect. Cannot Support Channelling Skills or Skills with a Cooldown or which already gain Seals.
+- [x] Supported Spells gain a Seal every 200% of cast time
+- [x] Supported Skills have a maximum of 3 Seals
+- [x] Supported Skills get 30% increased area of effect per Seal broken
+
 ### Expanse
 
 Uncut support gem level 1.
@@ -1191,6 +1252,13 @@ Uncut support gem level 3.
 - Supports Skills which Trigger other Skills. Skills Triggered by Supported Skills have their damage randomly raised or lowered when Triggered, as well as recovering a random percentage of their cost when Triggered.
 - [ ] Skills Triggered by Supported Skills deal between 40% less and 60% more Damage (left out: Only when something dies, and too small or too rare for the pack score)
 - [ ] Skills Triggered by Supported Skills recover between 0% and 20% of cost on use (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Focused Curse
+
+Uncut support gem level 2.
+
+- Supports Curse Skills, causing them to Curse targets more quickly after being cast.
+- [x] Curse zones from Supported / Skills erupt after 50% less delay
 
 ### Fork
 
@@ -1340,6 +1408,20 @@ Uncut support gem level 2.
 - Supports any Skill that consume Charges, granting a chance for benefits of that consumption to be doubled.
 - [x] Benefits from consuming Charges for Supported Skill have 25% chance to be doubled
 
+### Heightened Curse
+
+Uncut support gem level 5.
+
+- Supports Curse Skills, magnifying their power.
+- [x] Supported Curses have 25% increased Magnitudes
+
+### Hex Bloom
+
+Uncut support gem level 2.
+
+- Supports Curses, spreading their effects when a Cursed target dies.
+- [ ] Curses from Supported Skills spread to enemies within 3 metres when a Cursed enemy dies (left out: Only when something dies, and too small or too rare for the pack score)
+
 ### Hit and Run
 
 Uncut support gem level 4.
@@ -1398,6 +1480,17 @@ Uncut support gem level 5.
 - [x] Ignites from Supported Skills deal Damage 30% faster
 - [x] Supported Skills have 50% more Flammability Magnitude
 
+### Imminent Doom
+
+Uncut support gem level 1.
+
+- Supports Curse Skills you cast yourself, causing them to trigger Doom Blast shortly after their Curses are removed from targets.
+- [x] Trigger Doom Blast when Curses from Supported Skills are removed
+- [ ] Doom Blast Trigger has up to 0.4 seconds delay (left out: The blast deals 10 to 18 damage, too little to matter)
+- [x] Supported Skills have 60% less Curse Duration
+- [x] Deals 10 to 18 Chaos Damage
+- [x] Blast radius is 2 metres
+
 ### Immolate
 
 Uncut support gem level 3.
@@ -1442,6 +1535,15 @@ Uncut support gem level 5.
 - Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you, Impaling them.
 - [x] Impales 3 times on Hit
 - [x] Blade length is 4.5 metres
+
+### Impending Doom
+
+Uncut support gem level 1.
+
+- Supports Curse Skills you cast yourself, causing them to trigger Doom Blast when Cursed targets die.
+- [ ] Trigger Doom Blast when targets Cursed by Supported Skills are killed (left out: Only when something dies, and too small or too rare for the pack score)
+- [x] Deals 10 to 18 Chaos Damage
+- [x] Blast radius is 2.5 metres
 
 ### Infernal Empowerment
 
@@ -2201,6 +2303,14 @@ Uncut support gem level 2.
 - Supports Skills which deal damage, raising Elemental damage dealt for each Elemental Type of Skills used in the past 8 seconds. Cannot Support Skills used by Minions.
 - [x] Supported Skills deal 12% more Elemental Damage for each / Elemental Type of Skills used in the past 8 seconds
 
+### Ritualistic Curse
+
+Uncut support gem level 3.
+
+- Supports Curse Skills, causing them to cover a larger area but take longer to Curse targets.
+- [x] Supported Skills have 50% increased Area of Effect
+- [x] Curse zones from Supported / Skills erupt after 30% more delay
+
 ### Sand and Death
 
 Uncut support gem level 4.
@@ -2331,6 +2441,15 @@ Uncut support gem level 3.
 
 - Supports any Skill that Hits, causing you to recover Mana when it Culls a target.
 - [ ] Recover 12% of maximum Mana over four seconds when Supported Skills Cull an Enemy (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Spell Echo
+
+Uncut support gem level 2.
+
+- Supports Cascadable Spells you use yourself. Supported Spells Echo.
+- [x] Supported Spells Echo 1 time
+- [x] Supported Skills have 30% less Cast Speed
+- [x] Echoes from Supported Spells have 40% increased Area of Effect
 
 ### Static Shocks
 
@@ -2503,6 +2622,15 @@ Uncut support gem level 2.
 - [x] Converts 80% of Physical damage to Fire damage
 - [x] Impact radius is 1 metre
 - [x] Fires 4 Molten Projectiles
+
+### Wasting Hex
+
+Uncut support gem level 3.
+
+- Supports Curse Skills. Supported Skills Trigger Wasting Torment on each target they curse to inflict a damaging Debuff.
+- [ ] Supported Skills trigger Wasting Torment on each target Cursed (left out: At most 89 damage a second on what you Curse, too little to matter)
+- [x] Deals 89.2 Chaos damage per second
+- [x] Debuff duration is 8 seconds
 
 ### Wildfire
 

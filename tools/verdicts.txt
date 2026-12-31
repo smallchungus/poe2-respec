@@ -10,9 +10,9 @@ gem Grim Bargain | counted | The plan tries it with your Spirit. You are taken t
 gem Scrap Collector | counted | The plan tries it with your Spirit. You are taken to pick up every scrap
 gem Herald of Ash | counted | The plan tries it with your Spirit. Only on packs
 gem Overwhelming Presence | counted | The plan tries it with your Spirit. Bosses Freeze, Shock and burn sooner. Being easier to Stun is left out
-gem Trail of Caltrops | missing | 3 caltrops with each dodge. They Hit with their own damage, not the weapon's
+gem Trail of Caltrops | missing | 3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's. The plan does not know how often you dodge on packs
 gem Herald of Thunder | missing | Needs Shocked enemies. Matters only with Electrocution or Lightning damage
-gem Herald of Blood | out | Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed
+gem Herald of Blood | out | Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed. Poison is Chaos damage, and the game counts Corrupted Blood of an Ambush as a debuff of its own
 gem Cloak of Darkness | missing | 8 Guard for each Darkness an Ambush spends. Defence only
 gem Ghost Dance | missing | Energy Shield back after a Hit. Defence only
 gem Barkskin | out | Armour from lost Energy Shield. The life score is about the first big hit
@@ -43,7 +43,7 @@ gem Rhoa Mount | out | Needs a Bow or a Spear
 gem Grim Feast | out | Needs Minions
 gem Sacrifice | out | Needs Minions
 gem Wolf Pack | out | Minions. The score is only about your own hits
-gem Blasphemy | out | Turns a Curse into an aura for 60 Spirit. With Despair it gave less than Jagged Edge for 30
+gem Blasphemy | counted | The plan tries it with your Spirit, once with each of Despair, Vulnerability and Elemental Weakness in it, and only if that gem reaches the enemy's level. Enfeeble and Temporal Chains are left out, since they are for defence
 gem Arctic Armour | out | Only hurts enemies that hit you
 # --- skills to press
 gem Infernal Cry | counted | The plan tries it. You press it when it is ready, and it ends Stealth. The burst on corpses is left out
@@ -84,10 +84,12 @@ gem Frost Bomb | missing | Exposure for Cold, Fire and Lightning damage. The pla
 # every other skill a Shadow could use is a Spell with its own damage, which a dagger does not make stronger
 type Meta | out | Casts Spells for you, and these combos have none
 type Spell | out | A Spell with its own damage. A dagger and attack passives do not make it stronger, so the plan does not look at it
-type Minion | out | Minions. The score is only about your own hits
+type Minion | out | Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second
 type SummonsTotem | missing | Totems are not in the math
 
 # --- lines of gems the plan does try
+line trigger (Wasting Torment|Profane Decay) | out | At most 89 damage a second on what you Curse, too little to matter
+line Doom Blast Trigger has | out | The blast deals 10 to 18 damage, too little to matter
 line Poison inflicted is Necrotic | counted | Necrotic Poison has no limit
 line Gain a stage every | counted | As many stages as you have on average between two hits on you
 line ^Explosion radius | out | Goes off when something hits you, and that damage is left out
