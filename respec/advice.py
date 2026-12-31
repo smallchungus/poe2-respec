@@ -1,7 +1,9 @@
 """Turns the answers into lists a player can follow: gems, gear, keys, searches for the trade site and for vendors."""
 import base64,gzip,json,re,urllib.parse
 from ask import ROOM,names
-def gains(d): return ', '.join('%s %+.0f%%'%(n,d[k]*100) for k,n in(('boss','boss'),('pack','packs'),('life','life')) if abs(d.get(k,0))>=.005)
+def gains(d):
+    """More than twice as much means that the combo is built on it. Without it you would press something else, so that number would say too much."""
+    return 'your combo needs it' if max(d.get('boss',0),d.get('pack',0))>1 else ', '.join('%s %+.0f%%'%(n,d[k]*100) for k,n in(('boss','boss'),('pack','packs'),('life','life')) if abs(d.get(k,0))>=.005)
 def played(d):
     """The presses that go with an ascendancy set or a weapon, if they are other ones than now."""
     return [[dict(boss='a boss').get(k,k),x] for k,x in zip(('boss','packs'),d.get('press') or ()) if x]

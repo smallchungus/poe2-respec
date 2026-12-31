@@ -4,7 +4,7 @@ import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkin
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from advice import changes,fits,lines,rises,wished
 from ask import names
-from calc import H,ROOT,WEIGHT
+from calc import H,MATH,ROOT,WEIGHT
 from trees import landmark
 from treemap import Map
 import connect,quests as Q
@@ -44,6 +44,7 @@ class Overlay(Map):
         for x in(f,g): x.bind('<Button-1>',s.press_); x.bind('<B1-Motion>',s.pull); x.bind('<ButtonRelease-1>',s.let); x.bind('<Double-Button-1>',lambda e:any(s.edge(e)) and s.resize(WIDE,None))
         f.bind('<Motion>',lambda e:f.config(cursor={(0,0):'',(0,1):'size_ns',(1,1):'size_nw_se',(-1,1):'size_ne_sw'}.get(s.edge(e),'size_we')))
         s.load(out); s.check(); w.title('PoE2 Respec overlay'); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)&~0x80|0x08000000); [ctypes.windll.dwmapi.DwmSetWindowAttribute(h,k,ctypes.byref(ctypes.c_int(v)),4) for k,v in((33,2),(34,int(LINE[5:7]+LINE[3:5]+LINE[1:3],16)))]; s.tick() # never takes focus from the game, and is not a tool window: OBS does not list those. 33 and 34: round corners and a thin edge, on Windows 11
+        s.renew()
     def flow(s,chips):
         """Chips next to each other, on as many lines as they need."""
         left=0
@@ -248,6 +249,11 @@ class Overlay(Map):
         if connect.gist(c)['equipment']==s.worn: return
         f=s.out+'/worn.json'; json.dump(c,open(f,'w',encoding='utf8')); t=s.last; s.check(f)
         if t: s.last=t; s.ask(t)
+    def renew(s):
+        """After an update nothing that was worked out before counts, and the first plan takes the longest. So that one is made right away, while you play."""
+        try: old=json.load(open(s.out+'/road.json',encoding='utf8')).get('math'); c=json.load(open(s.out+'/input.json',encoding='utf8'))
+        except (OSError,ValueError): return
+        if old!=MATH: s.optimize(c)
     def optimize(s,c=None):
         """With c, a character that was just imported, it works in the background: at low priority, so that the game goes first, and your plan stays on screen until the new one is done."""
         if s.job: return
