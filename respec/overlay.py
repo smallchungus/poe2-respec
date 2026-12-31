@@ -99,7 +99,7 @@ class Overlay(Map):
             r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(4,0)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
         if os.path.isfile(s.out+'/plan.html'): s.link(s.view,'Open the full plan in your browser',lambda:page(s.out+'/plan.html'),DIM,pady=(8,0))
     def tree(s):
-        s.steptree(); asc=[] if s.list else rises(s.coach.get('asc'))[:3]
+        s.steptree(); asc=[] if s.list else [x for x in rises(s.coach.get('asc')) if not x[0].startswith('All')][:3] # what is far away is in the full plan
         if asc: s.head('Ascendancy')
         for t,take,g in asc: s.line('%s: %s'%(t,take),max(g.split(', '),key=lambda t:float((re.findall(r'[\d.]+',t) or [0])[-1])),rfg=GOOD,size=9)
     def steptree(s):
