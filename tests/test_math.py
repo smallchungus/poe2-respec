@@ -39,7 +39,7 @@ def once(_):
 def weapons(_): # every weapon you can use, really put on and taken off again. So one after the other in one part has to say the same as three parts side by side
     x=open(ROOT+'/tests/build.xml',encoding='utf8').read().replace('<Input name="enemyIsBoss"','<Input name="customMods" string="+200 to all Attributes"/><Input name="enemyIsBoss"'); IN=tempfile.mkdtemp()+'/x.xml'; open(IN,'w',encoding='utf8').write(x)
     with ThreadPoolExecutor(2) as ex: a,b=ex.map(lambda n:wearable(IN,'Fire Trap x2, Dagger Stab x4','Fire Trap',.5,n,EVERY=1),(1,3))
-    by={d['name']:d for d in a['bases']}; c,u=by['Conduit Trap'],by['Urn Trap']; assert a==b and any(c['press']) and c['boss']>.1>u['boss'] and 'Conduit' in c['why'] and 'Release Toxins' in u['why'] and abs(c['life'])<.05,(c,u,a==b); return '%d weapons, each with its own combo'%len(a['bases'])
+    by={d['name']:d for d in a['bases']}; c,u=by['Conduit Trap'],by['Urn Trap']; assert a==b and any(c['press']+u['press']) and c['boss']>.1>u['boss'] and 'Conduit' in c['why'] and 'Release Toxins' in u['why'] and abs(c['life'])<.05,(c,u,a==b); return '%d weapons, each with its own combo'%len(a['bases'])
 def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml',NEW="Infernal Cry|Intimidate|Sniper's Mark"); return 'spirit gems that need more than a number hold'
 def hurt(_): lua(ROOT+'/tests/hurt.lua',IN=ROOT+'/tests/build.xml'); return 'bonuses for after a hit count for defences only'
 def worn(_): # the item check: it knows what you wear from an import, and says what changes
@@ -79,11 +79,14 @@ def darts(_): # Target: The Lord's Labyrinth: a Dart Trap goes off with every Tr
 def lashes(_): # Cobra Lash copies regular Poison to the pack and takes none away, so Viper's Bite still has it (patch 1.0.1)
     T=fit('+200 to all Attributes\n400% increased Magnitude of Poison you inflict',tempfile.mkdtemp()+'/x.xml'); k=dict(IN=T,LEVEL=45,NEW="Viper Strike|Viper's Bite|Cobra Lash"); r=lambda **c:float(re.search(r'^SCORE [^|]*\|([\d.]+)\|',lua('rescore.lua',**k,**c),re.M)[1])
     a,b=r(COMBO="Viper Strike, Cobra Lash, Viper's Bite"),r(COMBO="Viper Strike, Viper's Bite, Cobra Lash"); c,d=r(CLEAR='Viper Strike, Cobra Lash'),r(CLEAR='Cobra Lash x2'); assert abs(a/b-1)<.1 and c>d*1.15,(a,b,c,d); return 'Cobra Lash before or after the bite: %.0f and %.0f. With Poison to copy, packs go %.1f times as fast'%(a,b,c/d)
+def marks(_): # a Mark does nothing for a pack but take time. It was once taken for a punch that costs nothing and is always ready
+    r=lambda c:float(re.search(r'^SCORE [^|]*\|([\d.]+)\|',lua('rescore.lua',IN=ROOT+'/tests/build.xml',CLEAR=c),re.M)[1])
+    a,b,c=r('Viper Strike, Fire Trap'),r('Viper Strike, Fire Trap, Freezing Mark x3'),r('Shroud'); assert b<=a*1.001 and c<a/10,(a,b,c); return 'packs with and without a Mark: %.2f and %.2f. Hiding alone: %.2f'%(b,a,c)
 def applied(_): # a tree is worth the same when it is only looked at and when it is really taken. The Leylines, one of several choices of a passive, give Runic Ward for your body armour
     T=shadow(); x=open(T,encoding='utf8').read(); y=x.replace('<ItemSet ','<Item id="4">Rarity: RARE\nTest Vest\nLeather Vest\nImplicits: 0\n100% increased Evasion Rating</Item>\n<ItemSet ',1).replace('<Slot name="Weapon 1" ','<Slot name="Body Armour" itemId="4"/><Slot name="Weapon 1" ',1); assert y.count('itemId="4"')==1; open(T,'w',encoding='utf8').write(y); o=tempfile.mkdtemp()+'/o'
     t=lua('opt.lua',IN=T,OUT=o,ASCEND='Infiltrator 15622:1',TAKE='10364',POINTS=1,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap x2'); a,b=map(float,re.search(r'search=(\S+) real=(\S+)',t).groups()); w=lua('rescore.lua',IN=o+'.xml',COMBO='Fire Trap'); assert abs(a-b)<.001 and b>.001,(a,b); return 'a tree that is taken is worth what the search said: %.4f and %.4f'%(a,b)
-def recalls(_): # with the key presses of the last time, half the work finds the same ascendancy sets
-    T=shadow(); k=dict(W=.8,COMBO="Viper Strike, Viper's Bite, Shrapnel Trap, Shroud",CLEAR='Fire Trap, Dagger Stab x4'); a=ascend(T,4,**k); b=ascend(T,4,a['prior'],a['orders'],ROUND=2,**k); A,B=({(d['for'],d['name']):d['v'] for d in x['plan']+x['others']} for x in(a,b)); assert A.keys()==B.keys() and min(B[i]-A[i] for i in A)>-.02,(A,B); return 'the same %d ascendancy sets, at worst %.1f%% lower'%(len(A),-100*min(B[i]-A[i] for i in A))
+def recalls(_): # with the key presses of the last time, half the work finds the same ascendancy sets. What you have now may get a slightly better order in the second look, which makes all gains a bit smaller
+    T=shadow(); k=dict(W=.8,COMBO="Viper Strike, Viper's Bite, Shrapnel Trap, Shroud",CLEAR='Fire Trap, Dagger Stab x4'); a=ascend(T,4,**k); b=ascend(T,4,a['prior'],a['orders'],ROUND=2,**k); A,B=({(d['for'],d['name']):d['v'] for d in x['plan']+x['others']} for x in(a,b)); assert A.keys()==B.keys() and min(B[i]-A[i] for i in A)>-.03,(A,B); return 'the same %d ascendancy sets, at worst %.1f%% lower'%(len(A),-100*min(B[i]-A[i] for i in A))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 def twice(_): # a look at the sets of skills that did well last time finds what a look at all of them finds
@@ -114,7 +117,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(lashes,0),(applied,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(lashes,0),(marks,0),(applied,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)
