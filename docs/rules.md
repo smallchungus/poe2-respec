@@ -8,8 +8,8 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 | | In the math | Missing | Left out |
 | --- | --- | --- | --- |
 | [Spirit gems](rules/spirit.md) | 12 | 5 | 45 |
-| [Skills you press](rules/skills.md) | 22 | 15 | 44 |
-| [Support gems](rules/supports.md) | 268 | 41 | |
+| [Skills you press](rules/skills.md) | 24 | 13 | 44 |
+| [Support gems](rules/supports.md) | 270 | 39 | |
 | [Lines on passives](rules/passives.md) | 2101 | | 417 |
 <!-- end -->
 
@@ -33,7 +33,8 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Traps you place in Stealth wait, and go off in order when Stealth ends.
 - [x] Killing an enemy gives you Shroud back.
 - [x] A stab out of Stealth fails 4 times in 10. This is a guess.
-- [ ] Enemies Engulfed in Darkness give Darkness when you Impale them (Blade of Night, Null Trap).
+- [x] Enemies Engulfed in Darkness give 1 Darkness for each Impale you put in them (Blade of Night, Null Trap).
+- [x] Dark Torture spends 30 Darkness to make a stab count as an Ambush. It does not hide you.
 - [x] Detonate out of Stealth makes every Trap that waits an Ambush.
 
 ## Impale
@@ -113,7 +114,6 @@ Spirit gems:
 Skills:
 
 - [ ] **Blade Vortex**: Blades made out of Impales, for walking around. Needs a level 11 gem. Not in the math yet
-- [ ] **Blade of Night**: Plays as a normal stab. The Darkness from enemies Engulfed in Darkness is not read
 - [ ] **Contagion**: Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps
 - [ ] **Dark Effigy**: A Totem that shoots Poisoned enemies. Totems are not in the math
 - [ ] **Duplicity**: Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
@@ -121,7 +121,6 @@ Skills:
 - [ ] **Electrocution Trap**: Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
 - [ ] **Frost Bomb**: Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
 - [ ] **Nightmare**: Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
-- [ ] **Null Trap**: Plays as a normal Trap. The Darkness from enemies Engulfed in Darkness is not read
 - [ ] **Shadow Assault**: Plays as a normal attack. The dash of the other Shades is not read
 - [ ] **Shadow Extraction**: Plays as a normal attack. The extra Shade on enemies Engulfed in Darkness is not read
 - [ ] **Shockwave Totem**: Totems are not in the math
@@ -133,10 +132,8 @@ Support gems:
 - [ ] A burst of Lightning when a Mark goes off
 - [ ] Blade Eruption: a blade in the ground that hits now and then
 - [ ] Bursting Plague: Poisoned enemies explode when they die. For packs
-- [ ] Cadence: faster each time, then a break of 10 seconds. Good for a short fight
 - [ ] Cloud of Vipers: extra bites in a gas cloud
 - [ ] Crescendo: Shadow Assault ends twice
-- [ ] Dark Torture: every stab can be an Ambush while you have Darkness
 - [ ] Delayed Gratification: Eclipse or a Banner twice
 - [ ] Elemental Confluence: a few percent on burning or frozen enemies
 - [ ] Frostfire: a stronger burn for what is left of a Freeze
@@ -145,7 +142,6 @@ Support gems:
 - [ ] Inferno: burns last longer with Critical Hits
 - [ ] Nothing plays Electrocution yet
 - [ ] One Boosted strike every few seconds. Counts from the passive, not from the gem
-- [ ] Part of Dark Torture
 - [ ] Salvo: saves up projectiles between uses
 - [ ] Shades that explode
 - [ ] Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet

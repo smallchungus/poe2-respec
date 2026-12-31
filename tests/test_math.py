@@ -28,6 +28,7 @@ def gas(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Release To
 def beam(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Conduit',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',BEAM=1); return 'beam from a trap weapon holds'
 def hexes(_): return 'a curse counts while it lasts '+re.search(r'^HEX.*',lua(ROOT+'/tests/rules.lua',IN=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',NEW="Despair|Viper Strike|Viper's Bite",HEX=1),re.M)[0]
 def late(_): return 'short fights hold, Detonate out of Stealth too: '+re.findall(r'^LATE.*',lua(ROOT+'/tests/rules.lua',IN=fit('+200 to all Attributes\nTraps have 50% Surpassing Chance to Rearm',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',NEW="Detonate|Viper Strike|Viper's Bite|Shroud",LATE=1),re.M)[-1]
+def dusk(_): return 'Dark Torture and Cadence hold: '+re.search(r'^DUSK.*',lua(ROOT+'/tests/rules.lua',IN=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',NEW="Blade of Night|Viper Strike|Viper's Bite",SUP="Viper Strike=Dark Torture|Viper's Bite=Cadence",DUSK=1),re.M)[0]
 def weapons(_): # every weapon you can use, really put on and taken off again. So one after the other in one part has to say the same as three parts side by side
     x=open(ROOT+'/tests/build.xml',encoding='utf8').read().replace('<Input name="enemyIsBoss"','<Input name="customMods" string="+200 to all Attributes"/><Input name="enemyIsBoss"'); IN=tempfile.mkdtemp()+'/x.xml'; open(IN,'w',encoding='utf8').write(x)
     with ThreadPoolExecutor(2) as ex: a,b=ex.map(lambda n:wearable(IN,'Fire Trap x2, Dagger Stab x4','Fire Trap',.5,n,EVERY=1),(1,3))
@@ -90,7 +91,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)
