@@ -47,7 +47,8 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Freezing Trap takes out 2 at once, and that throws Ice Fragments.
 - [x] Jagged Edge: every Impale you take out leaves a shard for 8 seconds, and shards add damage to melee hits.
 - [ ] Electrified Impales (Electrocution Trap) explode for 40% as Lightning damage.
-- [ ] Blade Vortex makes blades out of Impales.
+- [x] Blade Vortex makes a blade out of every Impale it takes out, up to 50. Blades from a Poisoned enemy make Poison that is 500% stronger.
+- [x] It is no lasting buff. A blade breaks after 6 to 12 hits, depending on the level of the gem, and it hits a boss 1.5 times a second. Normal and magic monsters use up only 15% of a hit.
 
 ## Poison
 

@@ -73,9 +73,17 @@ def where(i,own,T,P):
     if near is None: return ''
     (x,y)=P[i]; dx,dy=x-P[near][0],y-P[near][1]; a=(['','right','left'][(dx>0)-(dx<0)] if abs(dx)>abs(dy)*.4 else ''); b=(['','below','above'][(dy>0)-(dy<0)] if abs(dy)>abs(dx)*.4 else '')
     return '%s %s%s'%(' and '.join(filter(None,(b,a)))+(' of' if a else ''),T['nodes'][str(near)]['name'],', which you have' if near in own else '')
+def road(p):
+    """What an attribute passive is for: the first big passive after it that you only get to through it. ponytail: weapon sets are not looked at"""
+    L={n['id']:set(n['links']) for k in('orig','take') for n in p[k]}; every={f['id'] for f in p['final']}&set(L); big=[n for n in p['take'] if n.get('notable')]
+    for n in p['take']:
+        if n['name'] not in('Strength','Dexterity','Intelligence') or n.get('to'): continue
+        got=set(p['starts']); new=got
+        while new: new={i for i in every-got-{n['id']} if L[i]&got}; got|=new
+        n['to']=next((b['name'] for b in big if b['id'] not in got),False)
 def placed(p,T):
     """The steps in click order, each with its passive and a hint where that is. Attribute passives to change come right after what can be refunded first."""
-    steps=order(p); k=next((i for i,(a,_) in enumerate(steps) if a!='refund'),len(steps)); steps[k:k]=[('change',n) for n in p.get('change',())]; P=layout(T)[0]; own={n['id'] for n in p['orig']}
+    road(p); steps=order(p); k=next((i for i,(a,_) in enumerate(steps) if a!='refund'),len(steps)); steps[k:k]=[('change',n) for n in p.get('change',())]; P=layout(T)[0]; own={n['id'] for n in p['orig']}
     for k,n in steps: n['where']=where(n['id'],own,T,P); own.discard(n['id']) if k=='refund' else own.add(n['id'])
     return steps,[[k,n['name'],n['text'],n['id'],n['where']] for k,n in steps]
 def picture(p,steps,T,path):
