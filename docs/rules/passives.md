@@ -1,6 +1,6 @@
 # Every line on the passive tree
 
-The whole tree and both ascendancies of the Shadow: 2518 different lines. Path of Building reads 1948, this tool 153 more, and 417 are left out. A ticked line is in the math. A line without a tick is not, and says why. Made by `python tools/rules.py`, so do not change it by hand.
+The whole tree and both ascendancies of the Shadow: 2518 different lines. Path of Building reads 1945, this tool 156 more, and 417 are left out. A ticked line is in the math. A line without a tick is not, and says why. Made by `python tools/rules.py`, so do not change it by hand.
 
 ## Left out: A story line, or something outside a fight (8)
 
@@ -497,7 +497,7 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [ ] Defend with 120% of Armour against Projectile Attacks (Projectile Bulwark)
 - [ ] Defend with 150% of Armour against Hits from Enemies that are further than 6m away (Impenetrable Shell)
 
-## Counted by this tool (153)
+## Counted by this tool (156)
 
 - [x] +1 to Shade Limit (Deceptive Coin, Dissimulation)
 - [x] +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour (Target: Cadigan's Forge)
@@ -553,6 +553,7 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] 30% increased Cooldown Recovery Rate (Expert Planning)
 - [x] 30% increased Damage against High Alert Enemies (Eye for Trouble)
 - [x] 30% increased Damage with Hits against Enemies affected by Ailments (Wasting)
+- [x] 30% increased Magnitude of Poison you inflict on targets that are not Poisoned (First Sting)
 - [x] 30% increased damage against Undead enemies (Necromantic Ward)
 - [x] 30% increased effect of Intimidate inflicted by Boosted Skills (For Justice)
 - [x] 33% increased Damage with Hits against Enemies affected by Ailments (Vile Wounds)
@@ -566,6 +567,7 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] 5% increased Cooldown Recovery Rate (Cooldown Recovery Rate)
 - [x] 5% increased Physical Damage per Blinded Enemy in your Presence (Blistering Sandstorm)
 - [x] 50% chance for Projectiles to Pierce Enemies within 3m distance of you (Close Confines)
+- [x] 50% chance to Poison on Hit against Enemies that are not Poisoned (First Sting)
 - [x] 50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills (Blighted Blade)
 - [x] 50% increased Blind Effect (Pocket Sand)
 - [x] 50% increased Immobilisation buildup against Constructs (Hunter)
@@ -576,6 +578,7 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] 6% increased Cooldown Recovery Rate (Cooldown Recovery Rate)
 - [x] 6% increased Cooldown Recovery Rate for throwing Traps (Hazard Area of Effect and Trap Cooldown Recovery Rate)
 - [x] 6% increased Impale Magnitude (Impale Magnitude and Poison Damage)
+- [x] 60% increased Magnitude of Poison you inflict on targets that are not Poisoned (Low Tolerance)
 - [x] 7% chance to Avoid Death from Hits (Corruption Endures)
 - [x] 8% increased Cooldown Recovery Rate (Cooldown Recovery Rate)
 - [x] 8% increased Damage with Ambushing Skills (Ambush Damage and Maximum Darkness)
@@ -653,7 +656,7 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] You have Stolen Sight while a Blinded enemy is in your Presence (Stolen Sight)
 - [x] Your Shades are Spectral (Veil Beyond Death)
 
-## Counted by Path of Building (1948)
+## Counted by Path of Building (1945)
 
 - [x] +0.1 metres to Melee Strike Range with Swords (Sword Range)
 - [x] +0.1% to Critical Hit Chance per 10 Item Energy Shield on Equipped Armour Items (Hollow Palm Technique)
@@ -1642,7 +1645,6 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] 30% increased Magnitude of Non-Damaging Ailments you inflict (Breaking Point)
 - [x] 30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits (Tainted Strike)
 - [x] 30% increased Magnitude of Poison you inflict (Leeching Toxins)
-- [x] 30% increased Magnitude of Poison you inflict on targets that are not Poisoned (First Sting)
 - [x] 30% increased Magnitude of Shock you inflict (Frazzled)
 - [x] 30% increased Mana Cost Efficiency of Skills used by Totems (Ancestral Boon)
 - [x] 30% increased Mana Recovery from Flasks (Goddess of Justice, Mana Flask Recovery)
@@ -1876,7 +1878,6 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] 5% reduced effect of Curses on you (Curse Effect on you and Life Regeneration Rate)
 - [x] 5% reduced maximum Life (Forbidden Path)
 - [x] 50% chance to Avoid being Stunned while Channelling (Perpetual Motion)
-- [x] 50% chance to Poison on Hit against Enemies that are not Poisoned (First Sting)
 - [x] 50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds (Forager)
 - [x] 50% increased Armour while Bleeding (Unfettered, Vale Dweller)
 - [x] 50% increased Armour while Ignited (Molten Carapace)
@@ -1982,7 +1983,6 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 - [x] 60% increased Flammability Magnitude (Incendiary)
 - [x] 60% increased Freeze Threshold (Warm the Heart)
 - [x] 60% increased Life and Mana Recovery from Flasks while you have an active Charm (Efficient Alchemy)
-- [x] 60% increased Magnitude of Poison you inflict on targets that are not Poisoned (Low Tolerance)
 - [x] 60% increased Mana Cost Efficiency of Marks (Marked Agility)
 - [x] 60% increased Stun Threshold while Channelling (Meditative Focus)
 - [x] 60% reduced Ice Crystal Life (Shattered Crystal)
