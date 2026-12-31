@@ -3,7 +3,8 @@
 --    BUFF|name|gem level it needs|Spirit|score|boss gain|pack gain|life gain|your level or 0|level it is judged at. OWN|name|level|boss|pack|life is one of yours as it is now. One that moves no number is not listed: this tool cannot judge it. One may cost up to 30 Spirit more than you have, since the campaign gives that much at a time.
 -- ponytail: each buff is judged alone, and Meta gems are left out. With Jagged Edge on, Attrition gives 7.2% instead of 7.6%, and Blasphemy with Despair, for all 60 Spirit, less than Jagged Edge alone for 30
 -- ponytail: supports on a buff are not tried. Of all that fit a buff and drop in the campaign, none changed a number, and most cost 10 to 40 Spirit
--- 2. With ASC, every ascendancy of your class, with every set of big passives that you can pay for: with the points you have used, with two more, and with all 8. PART n of OF.
+-- 2. With ASC, every ascendancy of your class, with the best sets of big passives that you can pay for: with the points you have used, with two more, and with all 8. PART n of OF. The parts tell each other what they found, see meet() in calc.py.
+--    LEARNED|gain=set|... is what it knows about the sets then. The next time that can come in PRIOR, and ROUND is a number that goes up each time.
 --    OWN|ascendancy|points used|big passives, then SET|points|ascendancy|points it needs|big passives|score|boss gain|pack gain|life gain|lines that are not in the math. Gains are seen from what you have now.
 -- 3. With ORDER, which gem to get first. FINAL is the supports you should end up with, like SUP. UP levels, like "Skill=8|Skill=7". ADD new buffs, and OFF the ones that go when those come. Prints STEP|skill|sup, up or on|what|boss gain|pack gain|life gain, best next one first.
 -- 4. With LEVELS, which of these higher levels, like "Skill=7|Skill=8" with the level you have, cost more mana than they are worth. Prints HOLD|skill.
@@ -17,23 +18,47 @@ if os.getenv("ASC") then dofile(HERE.."/skips.lua") edge() CF=build.calcsTab:Get
   -- The dart trap goes off with every trap. ponytail: one dart of the cross is taken to hit
   local function darts(t) local function has(set) for n in pairs(set) do if n.dn=="Target: The Lord's Labyrinth" then return true end end end return has(t) and function(text) return (text:gsub("([^,]*Trap)( ?x?%d*)",function(a,b) return a..b..", Dart Traps"..b end)) end end
   local function put(t,on) for n in pairs(t) do n.alloc=on or false sp.allocNodes[n.id]=on and n or nil end end
-  local function apply() out() edge() CF=build.calcsTab:GetMiscCalculator() KNOWN={} for i=#ALL,1,-1 do if ALL[i].name=="Dart Traps" then table.remove(ALL,i) end end
+  local heavy=true -- only a skill that comes or goes needs the full refresh, which takes as long as playing the set
+  local function apply(t) local now=false for n in pairs(t) do for _,l in ipairs(n.sd or {}) do now=now or l:find("^Grants Skill")~=nil end end if now or heavy then out() end heavy=now edge() CF=build.calcsTab:GetMiscCalculator() KNOWN={} for i=#ALL,1,-1 do if ALL[i].name=="Dart Traps" then table.remove(ALL,i) end end
     for i,g in ipairs(G) do for j,k in ipairs(g.displaySkillList or {}) do if k.activeEffect.grantedEffect.name=="Dart Traps" then ALL[#ALL+1]={name="Dart Traps",g=i,a=j,d=1,w=1} end end end end
   local function order(a,b) if a[1].id~=b[1].id then return a[1].id<b[1].id end return a[2]<b[2] end
   local names={} for n in pairs(own) do if n.type=="Notable" then names[#names+1]=n.dn end end print(string.format("OWN|%s|%d|%s",mine,used,table.concat(names,";")))
-  -- Every set is played, so a passive that only pays off with another one is seen. A set that could take one more big passive for the same points is left out.
-  local B,turn,sizes=measure(nil,darts(own)),0,{} for _,x in ipairs{used,used+2,8} do if x>1 and x<=8 then sizes[x]=true end end
+  -- A set is worth what its big passives add, alone and in twos. So each of them is played alone, and then enough sets that every two were together at least once: a passive that only pays off with another one shows there.
+  -- That says what every other set should give. The ones that look best are played too, until none that was not played looks better. A set that could take one more big passive for the same points is left out.
+  local B,sizes,jobs,groups,first,V,said=measure(nil,darts(own)),{},{},{},{},{},{} for _,x in ipairs{used,used+2,8} do if x>1 and x<=8 then sizes[x]=true end end
+  local function key(asc,picks) local k={asc} for i,y in ipairs(picks) do k[i+1]=y[1].id..":"..y[2] end return table.concat(k," ") end
   for id,class in pairs(sp.curClass.classes) do if class.startNodeId then sp:SelectAscendClass(id) local asc,root=class.name,sp.nodes[class.startNodeId]
     -- d: how many points away a passive is, p: the one before it
     local d,p,q,h={[root]=0},{},{root},1 while q[h] do local n=q[h] h=h+1 for _,m in ipairs(n.linked) do if d[m]==nil and m.ascendancyName==asc then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end
     local big={} for _,n in ipairs(q) do if n.type=="Notable" then for i=1,n.options and #n.options or 1 do big[#big+1]={n,i} end end end table.sort(big,order)
-    for size=1,8 do if sizes[size] then local seen={}
-      local function play(set,points,picks) turn=turn+1 if turn%of~=part then return end local names,dead={},{} for i,b in ipairs(picks) do if b[1].options then choose(b[1],b[2]) end names[i]=called(b[1],b[2]) end
-        for n in pairs(set) do for _,l in ipairs(n.sd or {}) do local mods,rest=modLib.parseMod(l) if not impline(l) and not condline(l) and (not mods or rest) and not skipped(l) then dead[#dead+1]=l end end end
-        put(set,true) apply() local ok,r=pcall(measure,nil,darts(set)) set[root]=nil put(set) if ok then print(string.format("SET|%d|%s|%d|%s|%.4f|%.4f|%.4f|%.4f|%s",size,asc,points,table.concat(names,";"),gain(r,B),r[1]/B[1]-1,r[2]/B[2]-1,r[3]/B[3]-1,table.concat(dead," / "))) end end
+    local function job(set,points,picks) return {id=id,asc=asc,root=root,set=set,points=points,picks=picks,k=key(asc,picks)} end
+    first[#first+1]=job({[root]=true},0,{}) for _,b in ipairs(big) do if d[b[1]]<=8 then local t,m,picks={[root]=true},b[1],{b} while not t[m] do t[m]=true m=p[m] if m.type=="Notable" then picks[#picks+1]={m,1} end end table.sort(picks,order) first[#first+1]=job(t,d[b[1]],picks) end end
+    local last={} for size=1,8 do if sizes[size] then local seen,L={},{} groups[#groups+1]=L last=L
       local function grow(set,points,picks) local more for _,b in ipairs(big) do if not set[b[1]] then local t,c,m={},points,b[1] for n in pairs(set) do t[n]=true end while not t[m] do t[m]=true c=c+1 m=p[m] end
-          if c<=size then more=true local x,k={b,unpack(picks)},{} table.sort(x,order) for i,y in ipairs(x) do k[i]=y[1].id..":"..y[2] end k=table.concat(k," ") if not seen[k] then seen[k]=true grow(t,c,x) end end end end if not more and #picks>0 then play(set,points,picks) end end
-      grow({[root]=true},0,{}) end end end end
+          if c<=size then more=true local x={b,unpack(picks)} table.sort(x,order) local k=key(asc,x) if not seen[k] then seen[k]=true grow(t,c,x) end end end end
+        if not more and #picks>0 then local x=job(set,points,picks) x.size=size L[#L+1]=x jobs[#jobs+1]=x end end
+      grow({[root]=true},0,{}) table.sort(L,function(a,b) return a.k<b.k end) end end
+    local new={} local function twos(x,f) for i=2,#x.picks do for j=1,i-1 do f(x.picks[j][1].id..":"..x.picks[j][2].." "..x.picks[i][1].id..":"..x.picks[i][2]) end end end
+    for _,x in ipairs(last) do twos(x,function(two) new[two]=true end) end while next(new) do local best,most=nil,0 for _,x in ipairs(last) do local n=0 twos(x,function(two) n=n+(new[two] and 1 or 0) end) if n>most then best,most=x,n end end first[#first+1]=best twos(best,function(two) new[two]=nil end) end end end
+  local function play(x) if x.id~=sp.curAscendClassId then sp:SelectAscendClass(x.id) end local names,dead={},{} for i,b in ipairs(x.picks) do if b[1].options then choose(b[1],b[2]) end names[i]=called(b[1],b[2]) end
+    for n in pairs(x.set) do for _,l in ipairs(n.sd or {}) do local mods,rest=modLib.parseMod(l) if not impline(l) and not condline(l) and (not mods or rest) and not skipped(l) then dead[#dead+1]=l end end end
+    put(x.set,true) apply(x.set) local ok,r=pcall(measure,nil,darts(x.set)) x.set[x.root]=nil put(x.set) x.set[x.root]=true if not ok then return -1e9 end
+    said[x.k]=string.format("%s|%d|%s|%.4f|%.4f|%.4f|%.4f|%s",x.asc,x.points,table.concat(names,";"),gain(r,B),r[1]/B[1]-1,r[2]/B[2]-1,r[3]/B[3]-1,table.concat(dead," / ")) return gain(r,B) end
+  local function run(list) local L,done,mine={},{},{} for _,x in ipairs(list) do if not V[x.k] and not done[x.k] then done[x.k]=true L[#L+1]=x end end table.sort(L,function(a,b) return a.k<b.k end)
+    for i,x in ipairs(L) do if i%of==part then V[x.k]=play(x) mine[#mine+1]=string.format("%.17g=%.17g:%s",V[x.k],V[x.k],x.k) end end
+    if of>1 then print("ASK|0|"..table.concat(mine,"|")) io.stdout:flush() for v,k in io.read():gmatch("|([^:|]+):([^|]+)") do V[k]=tonumber(v) end end return #L end
+  -- What it learned the last time still says how the sets compare, even when all of them moved a bit. So then only a fourth of the first ones are played again, other ones each time.
+  local prior,shift,round={},{},tonumber(os.getenv("ROUND") or "") or 0 for v,k in (os.getenv("PRIOR") or ""):gmatch("([^=|]+)=([^|]+)") do prior[k]=tonumber(v) end
+  local function value(x) return V[x.k] or prior[x.k] and prior[x.k]+(shift[x.asc] or 0) end
+  local function moved() local s,n={},{} for _,L in ipairs{first,jobs} do for _,x in ipairs(L) do if V[x.k] and prior[x.k] then s[x.asc]=(s[x.asc] or 0)+V[x.k]-prior[x.k] n[x.asc]=(n[x.asc] or 0)+1 end end end for asc,v in pairs(s) do shift[asc]=v/n[asc] end end
+  local one,two -- what a big passive adds, and what two of them add on top of that
+  local function guess(x) local v=value{k=x.asc,asc=x.asc} for i,a in ipairs(x.picks) do local p=a[1].id..":"..a[2] v=v+(one[p] or 0) for j=1,i-1 do v=v+(two[x.picks[j][1].id..":"..x.picks[j][2].." "..p] or 0) end end return v end
+  local function learn() moved() one,two={},{} table.sort(first,function(a,b) if #a.picks~=#b.picks then return #a.picks<#b.picks end return a.k<b.k end)
+    for _,x in ipairs(first) do if not x.size and #x.picks>0 then for _,a in ipairs(x.picks) do local p=a[1].id..":"..a[2] if not one[p] then one[p]=0 one[p]=value(x)-guess(x) end end end end
+    for _=1,30 do for _,x in ipairs(jobs) do local n=#x.picks if n>1 and value(x) then local e=(value(x)-guess(x))/(n*(n-1)/2) for i=2,n do for j=1,i-1 do local t=x.picks[j][1].id..":"..x.picks[j][2].." "..x.picks[i][1].id..":"..x.picks[i][2] two[t]=(two[t] or 0)+e end end end end end end
+  local start={} for i,x in ipairs(first) do if not prior[x.k] or #x.picks==0 or (i+round)%4==0 then start[#start+1]=x end end
+  local tries=run(start) for _=1,8 do learn() local list={} for _,L in ipairs(groups) do for _,x in ipairs(L) do x.v=value(x) or guess(x) end local t={unpack(L)} table.sort(t,function(a,b) if a.v~=b.v then return a.v>b.v end return a.k<b.k end) for i=1,math.min(#t,6) do if not V[t[i].k] then list[#list+1]=t[i] end end end if #list==0 then break end tries=tries+run(list) end
+  for _,x in ipairs(jobs) do if said[x.k] then print("SET|"..x.size.."|"..said[x.k]) end end if part==0 then print("TRIES|"..tries.."|"..#jobs) local t,had={},{} moved() for _,L in ipairs{first,jobs} do for _,x in ipairs(L) do local v=value(x) if v and not had[x.k] then had[x.k]=true t[#t+1]=string.format("%.5f=%s",v,x.k) end end end print("LEARNED|"..table.concat(t,"|")) end
   return end
 local KEEP={} for i,g in ipairs(G) do KEEP[i]=g end
 -- the build with one more gem or without. Some skills bring a second one along, so everything that was not there before has to go again

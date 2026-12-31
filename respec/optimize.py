@@ -9,10 +9,11 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gearlist,gemlist,keys,trade
 from ask import ascend,better,buffs,grow,missing,names,packed,pick,priority,rewards,shopping,supports,toohigh,worth
-from calc import CALCS,ROOT,lua,read,warm
-from report import report
+from calc import CALCS,ROOT,lua,read,rush,warm
+from report import report,scores
 from search import Search,columns,ids,moved
 from trees import buildfile,picture,placed,tree
+CREW=max(2,min(5,CALCS-1)) # how many look for the tree
 LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
 def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,hashlib.sha1(json.dumps(key).encode()).hexdigest()[:12]))
 def kept(O,name,key,make):
@@ -27,7 +28,7 @@ def late(IN,O,want,w,L):
     boss,pack=pick(O+'/late0.xml',None,None,BURST,have,SUP=packed(alone)); use=names(boss[0],pack[0])
     new=[n for n in A['new'] if n in use]; B=grow(IN,O+'/late.xml',LEVEL=L,NEW='|'.join(new),SUP=packed({n:x for n,x in alone.items() if n in use})); pts=max(1,L-1+24-B['used'])
     S=Search(CALCS,IN=O+'/late.xml',POINTS=pts,W=w,COMBO=boss[0],CLEAR=pack[0],SHOT=BURST); _,plan=S.best(pts,20,15); p=S.done(plan,O+'/late').result(); S.close()
-    return dict(level=L,boss=boss[0],pack=pack[0],new={n:A['new'][n] for n in new},asc=ascend(O+'/late.xml',COMBO=boss[0],CLEAR=pack[0],W=w,SHOT=BURST),big=list(dict.fromkeys(n['name'] for n in p['take'] if n['notable'])) if p['legal'] and not p['lost'] else [])
+    return dict(level=L,boss=boss[0],pack=pack[0],new={n:A['new'][n] for n in new},asc={k:v for k,v in ascend(O+'/late.xml',COMBO=boss[0],CLEAR=pack[0],W=w,SHOT=BURST).items() if k!='prior'},big=list(dict.fromkeys(n['name'] for n in p['take'] if n['notable'])) if p['legal'] and not p['lost'] else [])
 def character(IN):
     """The build without what changes all the time and moves nothing, like experience."""
     t=open(IN,encoding='utf8').read()
@@ -50,14 +51,15 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
     want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; warm(8); k=dict(NEW='any',GEM=a.gem,RAISE=1)
     old=Q and Q.get('near') and not os.path.isfile(keep(O,'supports',single(IN,a)))
     with ThreadPoolExecutor(2) as ex: A=ex.submit(grow,IN,O+'/could.xml',WANT='|'.join(want),**k); S=None if old else ex.submit(apart,IN,a,O); A=A.result(); old=old and A['who']==Q['who']; alone,close=Q and Q.get('alone'),Q and Q.get('near')
-    skills=[*A['new'],*A['have']]
+    skills=[*A['new'],*A['have']]; due=[]; turn=(Q.get('turn') or 0)+1 if old else 0
     if old: # only the skills that are new since then
         new=[n for n in skills if n not in Q['skills']]
         if new: x,y,_=supports(IN,a.weight,5,new,**k); alone,close={**alone,**x},{**close,**y}
+        due=sorted(n for n in skills if n not in new); due=(due*2)[turn*2%len(due):][:2] if due else [] # and two of the others in turns, for the next plan. See others()
     else: alone,close,_=S.result() if S else apart(IN,a,O)
     if a.quest is not None: a.points=max(0,a.quest+A['level']-1-A['used'])
     have=[n for n in want if n in A['new'] or n in A['have']]
-    first,near,found={},{},{}; good=old and not any(fixed) and Q.get('sets') # the sets of skills that did well last time are enough to look at, with those of new skills. All others get their look once the plan is done
+    first,near,found={},{},{}; good=old and not any(fixed) and Q.get('sets') # the sets of skills that did well last time are enough to look at, with those of new skills and a fifth of all others in turns
     def inside(boss,pack,was=None):
         """The gems for these two combos, and the combos for those gems. was: the last plan, when it had the same skills. Its gems are where this starts, instead of a first look."""
         use=names(boss[0],pack[0]); new={n:v for n,v in A['new'].items() if n in use}; k=dict(GEM=a.gem,RAISE=1); warm(8); mine=lambda n:A['have'].get(n,([],0))[0]; missing_=lambda n,every_:','.join(x for x in every_.split(',') if x not in mine(n))
@@ -78,20 +80,22 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
         return k,boss,pack,up,hold,new,sup,idle,*on,add
     with ThreadPoolExecutor(1) as ex: # the combos of the last plan often stay, so their gems are worked out while every other combo gets its look
         same=old and {*names(Q['boss'],Q['pack'])}<={*skills} and not any(fixed); early=ex.submit(inside,(Q['boss'],),(Q['pack'],),Q) if same else None
-        boss,pack=combos(IN,a,A,want,alone,first,found,Q and (Q['boss'],Q['pack']),fixed,**(dict(sets=good,parts=2,FRESH='|'.join(n for n in skills if n not in Q['skills'])) if good else {})); worth_=[boss[1],pack[1]]
+        boss,pack=combos(IN,a,A,want,alone,first,found,Q and (Q['boss'],Q['pack']),fixed,**(dict(sets=good,parts=2,ROUND=turn,FRESH='|'.join(n for n in skills if n not in Q['skills'])) if good else {})); worth_=[boss[1],pack[1]]
         could=sorted(set(A['new'])|{n for n,(_,on) in A['have'].items() if not on}); wait={n:v for n,v in A['want'].items() if n not in have}
         shown=dict(level=A['level'],press=dict(boss=boss[0],pack=pack[0]),worth=[boss[1],pack[1]],want=want,wait={n:v for n,(v,_) in wait.items()},could=could,ask=dict(points=a.points,limit=a.refund,gem=a.gem,quest=A['used']+a.points-A['level']+1),keys=keys(names(pack[0],boss[0]),A['kind']),steps=[],mana=[boss[3],pack[3]],busy='Next: support gems'); show(**shown)
         got=early and early.result()
         if not got or not {*names(boss[0],pack[0])}<={*names(Q['boss'],Q['pack'])}: got=inside(boss,pack)
     k,boss,pack,up,hold,new,sup,idle,on,off,soon,add=got; use=names(boss[0],pack[0]); k.update(SUP=packed(sup),HOLD='|'.join(hold) or None); B=grow(IN,O+'/next.xml',**k)
     close_,close=close,sorted(((v/max(x for (q,_),x in L.items() if q==kind),kind,c) for L in(near,first) for (kind,c),v in L.items()),reverse=True) # combos that come close to the best one, in the finished setup and in the first look
-    return dict(k=k,close=close,shown=shown,used=A['used'],xml=open(O+'/next.xml',encoding='utf8').read(),boss=boss[0],pack=pack[0],first=worth_,alone=alone,near=close_,skills=skills,sets=good or found,old=bool(old),add=add,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,idle=idle,buffs=on,off=off,more=soon,steps=[],drop=[(s,n) for n,(ss,_) in A['have'].items() if n in use for s in ss if s.startswith('Ambrosia')],mana=[boss[3],pack[3]],raised={n:v for n,v in up.items() if n not in hold},have=B['have'],could=could,want=want,wait=wait,level=A['level'])
+    return dict(k=k,close=close,shown=shown,used=A['used'],xml=open(O+'/next.xml',encoding='utf8').read(),boss=boss[0],pack=pack[0],first=worth_,alone=alone,near=close_,skills=skills,sets=found,turn=turn,due=due,add=add,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,idle=idle,buffs=on,off=off,more=soon,steps=[],drop=[(s,n) for n,(ss,_) in A['have'].items() if n in use for s in ss if s.startswith('Ambrosia')],mana=[boss[3],pack[3]],raised={n:v for n,v in up.items() if n not in hold},have=B['have'],could=could,want=want,wait=wait,level=A['level'])
 def upgrade(IN,a,R,league):
     """Skills your level allows but your uncut gems do not, when one of them would make a clearly better combo."""
     if not a.gem: return []
     A=grow(IN,os.path.join(os.path.abspath(a.out),'could.xml'),NEW='any',RAISE=1); more=[n for n in A['new'] if n not in R['could']]
     if not more: return []
-    alone,*_=supports(IN,a.weight,3,more,NEW='any',RAISE=1); got=pick(IN,None,None,None,[n for n in R['want'] if n in R['could']],2,NEW='any',RAISE=1,EXTRA='|'.join(A['new']),SUP=packed({**R['alone'],**alone}))
+    todo=[n for n in more if n not in R['alone']]
+    if todo: R['alone']={**R['alone'],**supports(IN,a.weight,3,todo,NEW='any',RAISE=1)[0]}
+    got=pick(IN,None,None,None,[n for n in R['want'] if n in R['could']],2,sets=dict(boss=[],pack=[]),FRESH='|'.join(more),NEW='any',RAISE=1,EXTRA='|'.join(A['new']),SUP=packed(R['alone']))
     return [dict(skill=n,why='needs a level %d uncut gem. %s damage %+.0f%%'%(A['new'][n][0],k,(g[1]/w-1)*100),url=trade(league,A['level'],type=n) if league else None) for g,w,k in zip(got,R['first'],('Boss','Pack')) for n in more if n in names(g[0]) and g[1]>w*1.15]
 def before(last):
     """What the last plan said, as plans to start from: its steps, and then one more of its next levels each time."""
@@ -100,11 +104,11 @@ def before(last):
 def seek(IN,a,O,free,first=(),also=None,wide=None):
     """The best tree for this build, written to plan.xml. Returns the plan, the same as text, and the calculators that are still open.
     also: the combos are not settled yet, and these (kind, combo) come close to them. All of them look for a tree in one search, in the build wide, which has the gems for all. a gets the combos that win. If those have other skills there is no plan, only the tree."""
-    mine={*names(a.combo,a.clear)}; S=Search(CALCS if also is None else max(2,CALCS-1),also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3); [x.result() for x in S.up]
+    mine={*names(a.combo,a.clear)}; S=Search(CREW,also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3); rush(1); [x.result() for x in S.up]
     get=lambda plans:(S.real(plans,a.points,a.refund) or (0,''))[1]; start=get(list(first))
     if also is not None: # How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So first comes a tree that may cost one of the two fights a lot, then the best presses on that tree, and then the tree for those
-        _,loose=S.best(a.points,a.refund,10,start=start,rough=True); two=S.pair(loose); tops=S.top(12,a.points,a.refund); win=dict(S.combos[i] for i in two)
-        new=dict(zip(('boss','pack'),pick(wide or IN,win.get('boss'),win.get('pack'),SAME=1,TREE=loose or None))); S.play({*two}|S.near(.03),.03)
+        _,loose=S.best(a.points,a.refund,10,start=start,rough=True); fresh=S.ex.submit(S.values,loose); two=S.pair(loose); tops=S.top(12,a.points,a.refund); win=dict(S.combos[i] for i in two)
+        new=dict(zip(('boss','pack'),pick(wide or IN,win.get('boss'),win.get('pack'),SAME=1,TREE=loose or None))); fresh.result(); S.play({*two}|S.near(.03),.03)
         for j in two:
             kind,c=S.combos[j]
             if new[kind][0]!=c: S.swap(next((i for i,(k,_) in enumerate(S.combos) if k==kind and i not in S.live),j),new[kind][0],j)
@@ -117,7 +121,7 @@ def seek(IN,a,O,free,first=(),also=None,wide=None):
         if not {*names(a.combo,a.clear)}<=mine: S.close(); return None,plan,None
     open(O+'/moves.txt','w').write(Search.rows); val=S.worth(plan)
     for x in rest: # for real, with a choice for every attribute passive
-        lua('opt.lua',IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); p=json.load(open(O+'/try.json',encoding='utf8'))
+        lua('opt.lua',front=True,IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); p=json.load(open(O+'/try.json',encoding='utf8'))
         if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take']): break
     else: raise AssertionError('no plan survived being applied')
     connect.swap(O+'/try.xml',O+'/plan.xml'); os.remove(O+'/try.json')
@@ -130,7 +134,7 @@ def rivals(src,a,O,R):
         k=(kind,*sorted(names(c)))
         if v>.6 and k not in seen and sum(x==kind for x,_ in also)<3 and all(n in R['sup'] or n in R['alone'] or n in R['have'] for n in names(c)) and not {n for n in R['want'] if n in names(R[kind])}-{*names(c)}: seen.add(k); also.append((kind,c))
     more=[n for n in names(*(c for _,c in also)) if n not in R['sup'] and n in R['alone']]
-    if more: grow(src,D+'/next.xml',**dict(R['k'],NEW='|'.join(filter(None,[R['k']['NEW'],*(n for n in more if n not in R['have'])])),SUP=packed({**R['sup'],**{n:R['alone'][n] for n in more}})))
+    if more: grow(src,D+'/next.xml',front=True,**dict(R['k'],NEW='|'.join(filter(None,[R['k']['NEW'],*(n for n in more if n not in R['have'])])),SUP=packed({**R['sup'],**{n:R['alone'][n] for n in more}})))
     return D+'/next.xml' if more else O+'/next.xml',also
 def later(far,start):
     """What far takes on top of start. That can be a passive that start refunds: with more points it may be worth taking again."""
@@ -142,7 +146,7 @@ def ahead(IN,a,O,p,plan,S):
     except (TypeError,OSError,ValueError,KeyError,IndexError): old=[]
     _,far=S.best(a.points+10,len(p['refund']),10,start=start,hold=True,rough=True,stay=','.join(map(str,sorted(ids(start)|set(old)))) if old else None); new=later(far,start)
     if not new: return None
-    lua('opt.lua',IN=O+'/plan.xml' if start else IN,OUT=O+'/ahead',TAKE=','.join(map(str,sorted(new))),TURN=1,POINTS=a.points+10,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/ahead.json',encoding='utf8'))
+    lua('opt.lua',front=True,IN=O+'/plan.xml' if start else IN,OUT=O+'/ahead',TAKE=','.join(map(str,sorted(new))),TURN=1,POINTS=a.points+10,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/ahead.json',encoding='utf8'))
     return q if q['legal'] and not q['lost'] and q['take'] else None
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
@@ -176,26 +180,37 @@ def main():
             if far and not p['refund']: # nothing to refund: spend the free points on the way to what the next levels bring
                 now=min(a.points,len(s))
                 if now:
-                    lua('opt.lua',IN=IN,OUT=O+'/now',TAKE=','.join(str(n['id']) for _,n in s[:now]),POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/now.json',encoding='utf8'))
+                    lua('opt.lua',front=True,IN=IN,OUT=O+'/now',TAKE=','.join(str(n['id']) for _,n in s[:now]),POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear); q=json.load(open(O+'/now.json',encoding='utf8'))
                     if q['legal'] and not q['lost']: p,steps,clicks=q,s[:now],every[:now]; connect.swap(O+'/now.xml',O+'/plan.xml')
                 if len(p['take'])==now: nxt=[(n,x) for (_,n),x in zip(s[now:],every[now:])]
             elif far: nxt=[(n,x) for (_,n),x in zip(s,every)]
             to=[n.get('to') or '' for _,n in steps]+[n.get('to') or '' for n,_ in nxt]; nxt=[x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,(_,x) in enumerate(nxt,1)]; every=clicks+nxt
-            each=[dict(d,to=t) for d,t in zip(worth(IN,every,a.combo,a.clear),to)] if a.combo or a.clear else []
+            each=[dict(d,to=t) for d,t in zip(worth(IN,every,a.combo,a.clear),to)] if a.combo or a.clear else []; rush(0)
             find=find and find.result(); walk=walk and walk.result()
-        gems and gems.result(); put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'steps':every,'busy':''}); buildfile(p,steps,T,O+'/plan.build')
+        gems and gems.result(); put(**{**p,'coach':C,'each':each,'press':dict(boss=a.combo or '',pack=a.clear or ''),'better':find,'better_clear':walk,'steps':every,**(dict(sure=True,busy='the rest') if R else dict(busy=''))}); buildfile(p,steps,T,O+'/plan.build')
         return O,IN,a,p,steps,each,nxt,C,[],walk,find,picture(p,steps,T,O+'/plan.svg')
-    def others(got,R=None):
-        """Everything that does not change the list: items, what the area gives, and lines the calculator cannot read. So it waits until the list is final."""
-        IN,C=got[1],got[7]
-        with ThreadPoolExecutor(4) as ex:
-            gaps,gifts=ex.submit(missing,IN,a.combo,a.clear),ex.submit(rewards,IN,a.combo,a.clear)
-            if R: shop,up=ex.submit(shopping,IN,a.combo,a.clear,a.weight),ex.submit(upgrade,src,a,R,league); C.update(gear=gearlist(shop.result(),R['level'],league),buy=up.result()); put(coach=C)
-            put(missing=gaps.result(),quests=gifts.result()); return (*got[:8],gaps.result(),*got[9:])
+    def note(C,**k):
+        with one: C.update(k)
+        put(coach=C)
+    def others(IN,boss,pack,C,R=None):
+        """Everything that does not change the list: items, the ascendancy, what the area gives, and lines the calculator cannot read. It only needs the combos and their gems, so with R it is worked out while others look for the tree. Shows nothing if the tree brings other combos."""
+        try: seen=json.load(open(a.last+'/seen.json',encoding='utf8')); seen=seen if seen['for']==[boss,pack] else {}
+        except (TypeError,OSError,ValueError): seen={}
+        now={'for':[boss,pack],'round':seen.get('round',0)+1} # what it learned about the lines and passives of this character, so that the next plan has less to try
+        still=lambda:not R or (boss,pack)==(a.combo,a.clear)
+        with ThreadPoolExecutor(6) as ex:
+            if R: # the ascendancy goes first, since its parts wait for each other
+                key=[open(IN,encoding='utf8').read(),boss,pack,a.weight,3]; asc=ex.submit(kept,O,'asc',key,lambda:ascend(IN,2,seen.get('asc',''),COMBO=boss,CLEAR=pack,W=a.weight,ROUND=now['round'])); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
+            if R:
+                shop,up=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())),ex.submit(upgrade,src,a,R,league)
+                for k,v in(('gear',lambda:gearlist(shop.result(),R['level'],league)),('buy',up.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
+                now.update(dull=shop.result()['dull'],asc=asc.result().get('prior',''))
+                if due: x,y,_=due.result(); R.update(alone={**R['alone'],**x},near={**R['near'],**y},due=[])
+            gaps,now['sure']=gaps.result(); json.dump(now,open(O+'/seen.json','w',encoding='utf8')); gifts=gifts.result(); still() and put(missing=gaps,quests=gifts); return gaps
     try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(moved(Search.rows)) # what each passive did for the last plan
     except (TypeError,OSError): pass
-    if not a.auto: return report(*others(plan(IN,None,None)))
-    src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),13]
+    if not a.auto: got=plan(IN,None,None); return report(*got[:8],others(IN,a.combo,a.clear,{}),*got[9:])
+    src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),14]
     def full(R,first=(),**k):
         """The whole plan for the combo and the gems in R."""
         if a.quest is not None: a.points=max(0,a.quest+R['level']-1-R['used'])
@@ -203,20 +218,19 @@ def main():
         put(**{**R['shown'],'level':R['level'],'ask':dict(points=a.points,limit=a.refund,gem=a.gem,quest=R['used']+a.points-R['level']+1),'press':dict(boss=a.combo,pack=a.clear),'worth':R['score'],'mana':R['mana'],'steps':shown.get('steps') or [],'busy':'Next: your passive tree'})
         if not R.get('tested'): k['wide'],k['also']=rivals(src,a,O,R)
         def gems(boss,pack): # which gem to get first. The list does not depend on it, so it comes from one calculator while the others look for the tree
-            if not R['steps']: R['steps']=priority(src,W=a.weight,COMBO=boss,CLEAR=pack,GEM=a.gem,NEW=R['k']['NEW'],FINAL=packed(R['sup']),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in R['raised'].items()),ADD='|'.join(R['add']),OFF='|'.join(R['off']))
-            C['gems']=gemlist(R,R['level'],league); put(coach=C)
-        with ThreadPoolExecutor(1) as ex: got=plan(O+'/next.xml',R,C,first,ex.submit(gems,R['boss'],R['pack']),**k)
-        json.dump(R,open(O+'/road.json','w',encoding='utf8')); return got
+            if not R['steps']: R['steps']=priority(src,front=True,W=a.weight,COMBO=boss,CLEAR=pack,GEM=a.gem,NEW=R['k']['NEW'],FINAL=packed(R['sup']),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in R['raised'].items()),ADD='|'.join(R['add']),OFF='|'.join(R['off']))
+            note(C,gems=gemlist(R,R['level'],league))
+        rush(CREW+1); IN=O+'/next.xml'; was=a.combo,a.clear # the search gets its places first
+        with ThreadPoolExecutor(2) as ex:
+            rest=ex.submit(others,IN,*was,C,R); got=plan(IN,R,C,first,ex.submit(gems,*was),**k)
+            if isinstance(got,str): rush(0); return got
+            nums=ex.submit(scores,O,IN,a,got[3]); gaps=rest.result() if was==(a.combo,a.clear) else others(IN,a.combo,a.clear,C,R)
+            return *got[:8],gaps,*got[9:],nums.result()
     R=kept(O,'road',key,lambda:road(src,a,O,put,earlier(a.last,want,a.gem))); got=full(R)
     if isinstance(got,str): # Combos of other skills are better once they have their own tree. Now they get the supports that are best for them together
         R=road(src,a,O,Q=R,fixed=(a.combo,a.clear)); R['close']=[]; got=full(R,[got])
-    R['tested']=True; save=lambda:[json.dump(R,open(f,'w',encoding='utf8')) for f in(keep(O,'road',key),O+'/road.json')]; save()
-    # these take a while the first time, and nothing above waits for them
-    put(sure=True,busy='items'); got=others(got,R); C=got[7]; key=[open(got[1],encoding='utf8').read(),a.combo,a.clear,a.weight,2]; put(busy='' if os.path.isfile(keep(O,'asc',key)) else 'your ascendancy'); C['asc']=kept(O,'asc',key,lambda:ascend(got[1],COMBO=a.combo,CLEAR=a.clear,W=a.weight)); put(coach=C)
+    R['tested']=True; [json.dump(R,open(f,'w',encoding='utf8')) for f in(keep(O,'road',key),O+'/road.json')]; C=got[7]
     aim=goal(want,R); put(busy='' if os.path.isfile(keep(O,'late',aim)) else 'level %d'%LATE); q=kept(O,'late',aim,lambda:late(src,O,want,a.weight,aim[1]))
     C['later']=[[n,('From level %d. '%v if v>R['level'] else '')+d+' It is not in the math yet, so the combos below are without it.'] for n,(v,d) in R['wait'].items()]+[['Boss at level %d, about %d seconds'%(q['level'],BURST),q['boss']],['Packs at level %d'%q['level'],q['pack']]]+[[n,'From level %d'%v] for n,(_,v) in q['new'].items() if v>R['level'] and n not in R['wait']]+([['Ascendancy by then',', '.join(q['asc']['plan'][-1]['big']).replace('Target: ','')]] if q['asc']['plan'] else [])+([['Big passives on the way',', '.join(q['big'])]] if q['big'] else []); put(coach=C,busy='')
-    if R['old']: # The supports and the good sets of the last plan did for now. This is for the next one
-        A=grow(src,O+'/could.xml',NEW='any',GEM=a.gem,RAISE=1); R['alone'],R['near'],_=apart(src,a,O); R['old']=False; found={}; new=[c for c,*_ in combos(src,a,A,want,R['alone'],None,found,(R['boss'],R['pack']))]; old=R['sets']; R['sets']=found; save()
-        if any({*names(c)}!={*names(R[kind])} and ', '.join(sorted(names(c))) not in old.get(kind,[]) for kind,c in zip(('boss','pack'),new)): os.remove(keep(O,'road',key)) # something that nobody looked at is better now, so the next click starts over
     report(*got)
 if __name__=='__main__': main()

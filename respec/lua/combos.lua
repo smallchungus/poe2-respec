@@ -7,7 +7,7 @@
 -- Skills that change other skills, like Freezing Mark, make every answer different, so sets with the same ones of those go to the same process.
 -- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each.
 -- LAST: with PART, the combo of the last plan. It gets a score of its own, and the look starts from it too. SHARE n of OF: with a typed combo, this process only tries its share of the first changes to it.
--- SETS: the sets that were good last time, split by "|". Then only those get a look, and all with a skill in FRESH. Without it every set gets one, and SETS|score=set|... says which were good.
+-- SETS: the sets that were good last time, split by "|". Then only those get a look, all with a skill in FRESH, and with ROUND every fifth of the others: which ones depends on that number. Without it every set gets one. SETS|score=set|... says which were good.
 -- SAME: only look for a better order and better counts of the skills in the typed combo.
 dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
 local SHARE=tonumber(os.getenv("SHARE") or "") local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=true end
@@ -64,13 +64,13 @@ local best=climb(names)
 -- The k best sets of skills out of what all parts found. t: the best ones of this part. Says what the last of those k scores, and which ones this part should work on.
 local function heard(k,t) local m={} for i=1,math.min(k,#t) do m[i]=t[i].o>-1e8 and string.format("%.17g=%s",t[i].o,key(t[i].set)) or nil end if OF<2 then local L={} for i=1,#m do L[i]=t[i].set end return -1e99,L end
   io.stdout:write("\nASK|",k,"|",table.concat(m,"|"),"\n") io.stdout:flush() local least,sets=io.read("*l"):match("^(.-)|(.*)$") local L={} for x in sets:gmatch("[^|]+") do local set={} for n in (x..", "):gmatch("(.-), ") do set[n]=true end L[#L+1]=set end return tonumber(least),L end
-if PART then local list,i,mine={},0 table.sort(can) local room=MANY-#WITH local good=os.getenv("SETS") if good then local t={} for x in good:gmatch("[^|]+") do t[x]=true end good=t end local fresh={} for x in (os.getenv("FRESH") or ""):gmatch("[^|]+") do fresh[x]=true end
-  local function seed(...) local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end if good and not good[key(set)] then local new for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
+if PART then local list,i,mine,every,round={},0,nil,0,tonumber(os.getenv("ROUND") or "") table.sort(can) local room=MANY-#WITH local good=os.getenv("SETS") if good then local t={} for x in good:gmatch("[^|]+") do t[x]=true end good=t end local fresh={} for x in (os.getenv("FRESH") or ""):gmatch("[^|]+") do fresh[x]=true end
+  local function seed(...) local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end every=every+1 if good and not good[key(set)] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
     if i%OF==PART and os.clock()-T0<CAP*.6 then list[#list+1]=climb(set,nil,{}) end end
   if room>1 then for x=1,#can do for y=x+1,#can do seed(can[x],can[y]) if room>2 then for z=y+1,#can do seed(can[x],can[y],can[z]) end end end end elseif room>0 then for _,n in ipairs(can) do seed(n) end end
   local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do set[p.name]=true fit=fit and seen[p.name] end
     local r=fit and whole(set) and climb(set,b,{}) if r and r.b then mine=climb(set,b) s.B=impbonus({}) rate(s,getter()) print(string.format("LAST|%.6g|%.6g|%s",r.o,r.d,PACK and s.pack.wait or not PACK and s.info.lasts or "")) list[#list+1]=mine end end
-  table.sort(list,function(a,b) return a.o>b.o end) if not good then local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end
+  table.sort(list,function(a,b) return a.o>b.o end) do local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end
   if PART>0 or not typed then best={o=-1e9,set={}} end if mine and mine.o>best.o then best=mine end local _,sets=heard(PACK and 10 or 16,list)
   for _,set in ipairs(sets) do if os.clock()-T0>CAP*.8 then break end local r=climb(set) if r.o>best.o then best=r end end SAME=best.o<heard(1,{best}) if os.getenv("TIMES") then print(string.format("TIMES|%d|%d|%.1f",i,#list,os.clock()-T0-1)) end end
 -- like a chess program: a quick look at every change, a longer one at the best few and at every added skill, since those need the counts to shift, and then every start for the best three

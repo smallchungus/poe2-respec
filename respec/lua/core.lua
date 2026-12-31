@@ -472,6 +472,7 @@ dofile(HERE.."/packs.lua")
 -- ALSO: other combos that may turn out better, like "boss:Skill A x3|pack:Skill B". Only opt.lua reads those.
 function entries() KNOWN={} SKILLS={} local was={} local function add(text,kind) if text then local s=setcombo(text,kind) SKILLS[#SKILLS+1]=s s.w=env("COMBO") and env("CLEAR") and .5 or 1 for _,n in ipairs{"IMPALE","STEALTH","FREEZE","TRAPS","POISON"} do was[n]=was[n] or _G[n] _G[n]=was[n] end end end add(env("COMBO"),"boss") add(env("CLEAR"),"pack") for kind,text in (env("ALSO") or ""):gmatch("(%a+):([^|]+)") do add(text,kind) SET[#SKILLS]=SKILLS[#SKILLS] end for i=2,1,-1 do if SKILLS[i] then SET[SKILLS[i].kind]=SKILLS[i] end end PACKS=env("CLEAR")~=nil CUR=nil use(SKILLS[1].kind) CF=build.calcsTab:GetMiscCalculator() end
 if env("COMBO") or env("CLEAR") then entries() end
--- damage of one scored entry, and the main skill's full output. calc(g,a,skipEHP) runs the calculator.
-function skilldmg(s,calc,skip,ov) if s.parts then if SET[s.kind]~=s then SET[s.kind]=s CUR=nil end return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) return calc(g,a,skip or not main) end,ov) end
+-- damage of one scored entry, and the main skill's full output. calc(g,a,skipEHP) runs the calculator. A fight asks for some numbers twice, and those are only worked out once.
+function skilldmg(s,calc,skip,ov) if s.parts then if SET[s.kind]~=s then SET[s.kind]=s CUR=nil end local had={}
+    return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) local light=skip or not main local k=table.concat({g,a,SHARDS,TALLY[1],TALLY[2]}," ") local h=had[k] if not h or h.light and not light then h={calc(g,a,light)} h.light=light had[k]=h end return h[1],h[2] end,ov) end
   local rate if s.thr then rate=num(calc(s.g,s.thr,true).Speed) end local o=calc(s.g,s.a,skip) return sustained(o,rate),o end

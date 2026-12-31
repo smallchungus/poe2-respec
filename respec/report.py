@@ -17,14 +17,17 @@ def page(L,svg,path):
         elif l: o.append('<p>'+t+'</p>')
     if end: o.append('</%s>'%end)
     open(path,'w',encoding='utf8').write('<!doctype html><html lang="en"><meta charset="utf-8"><title>PoE2 Respec plan</title><style>body{background:#12141a;color:#e8e6e0;font:17px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:16px}svg{width:100%;height:auto;max-height:85vh}td{padding:4px 24px 4px 0}h1,h2{color:#d8b45a}li{margin:6px 0}</style>'+(open(svg,encoding='utf8').read() if svg else '')+'\n'.join(o)+'<p><small>Scores come from Path of Building Community. This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.</small></p></html>')
-def report(O,IN,a,p,steps,each,nxt,C,gaps,walk,find,pic):
-    """Scores the saved plan once more, and writes down everything there is to say about it."""
-    sk=p['skills'][0]['name'] if IN.endswith('.xml') or a.skill or a.combo or a.clear else None
+def scores(O,IN,a,p):
+    """Scores the saved plan once more: before and after without enemy resistance, after, and that on packs. Nothing if there is no skill to go by."""
+    if not (IN.endswith('.xml') or a.skill or a.combo or a.clear): return []
+    sk=p['skills'][0]['name']
     sc=lambda f,r=None,clear=not a.combo:[float(v) for v in re.search(r'SCORE [^|]*\|(.*)',lua('rescore.lua',IN=f,SKILL=None if a.combo or a.clear else sk,COMBO=None if clear else a.combo,CLEAR=a.clear if clear else None,RES=r))[1].split('|')]
-    w=[]
-    if sk:
-        with ThreadPoolExecutor(4) as ex: b0,n0,n1,*n2=ex.map(lambda t:sc(*t),((IN,0),(O+'/plan.xml',0),(O+'/plan.xml',None))+((O+'/plan.xml',None,True),)*bool(a.combo and a.clear))
-        got=p['skills'][0]['after']; assert abs(n1[0]/got-1)<.02,('saved file scores differently',n1[0],got); assert not n2 or abs(n2[0][0]/p['skills'][1]['after']-1)<.02,('saved file clears differently',n2,p['skills'][1]); p['dmg0']=n0[0]/max(b0[0],1)-1
+    with ThreadPoolExecutor(4) as ex: return list(ex.map(lambda t:sc(*t),((IN,0),(O+'/plan.xml',0),(O+'/plan.xml',None))+((O+'/plan.xml',None,True),)*bool(a.combo and a.clear)))
+def report(O,IN,a,p,steps,each,nxt,C,gaps,walk,find,pic,nums=None):
+    """Writes down everything there is to say about the plan. nums: what scores() says about it."""
+    nums=scores(O,IN,a,p) if nums is None else nums; w=[]
+    if nums:
+        b0,n0,n1,*n2=nums; got=p['skills'][0]['after']; assert abs(n1[0]/got-1)<.02,('saved file scores differently',n1[0],got); assert not n2 or abs(n2[0][0]/p['skills'][1]['after']-1)<.02,('saved file clears differently',n2,p['skills'][1]); p['dmg0']=n0[0]/max(b0[0],1)-1
         if not a.clear and p['dmg']>.05 and p['dmg0']<p['dmg']*.6: w.append('Most of the damage gain is resistance penetration. If curses or exposure already lower enemy resistance, expect about %+.0f%%, not %+.0f%%.'%(p['dmg0']*100,p['dmg']*100))
     if p.get('impale'): w.append('This build uses Impale. Path of Building does not count Impale damage yet, so the real damage is higher, and Impale passives and items look worse here than they are. Fill in the combo you use, and Impale gets counted.')
     pc=lambda k:(p['after'][k]/p['before'][k]-1)*100 if p['before'][k] else 0

@@ -25,8 +25,16 @@ def read(src,out):
 def free():
     """Memory that no program is using, in GB."""
     m=(ctypes.c_uint64*8)(); m[0]=64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return m[2]/2**30
-CORES=min(32,max(1,(os.cpu_count() or 4)//2)); CALCS=max(2,min(8,max(3,CORES-2),int(free()/.7))) # how many calculators work together, each on a core of its own. Each takes up to 0.7 GB, and the game needs its memory and two cores too
-IDLE=[]; ALL=set(); BUSY=threading.Semaphore(CALCS+2); ON={}; TURN=threading.Lock()
+def playing(): return bool(ctypes.windll.user32.FindWindowW(None,'Path of Exile 2'))
+CORES=min(32,max(1,(os.cpu_count() or 4)//2)); CALCS=max(2,min(8,max(3,CORES-2*playing()),int(free()/.7))) # how many calculators work together, each on a core of its own. Each takes up to 0.7 GB, and the game needs its memory and two cores too
+IDLE=[]; ALL=set(); ON={}; TURN=threading.Lock(); ROOM=threading.Condition(); SEATS=[max(4,min(CALCS+2,CORES))]*2; RUSH=[0] # SEATS: how many more may work now, and at most
+def sit(n=1,front=False):
+    """Waits until n more calculators may work, and takes all of those places at once, so nobody holds some while waiting for the rest. While the list is still being made, RUSH places are kept for what it waits for, which says front."""
+    with ROOM: ROOM.wait_for(lambda:SEATS[0]>=n+(0 if front else RUSH[0])); SEATS[0]-=n
+def leave(n=1):
+    with ROOM: SEATS[0]+=n; ROOM.notify_all()
+def rush(n):
+    with ROOM: RUSH[0]=n; ROOM.notify_all()
 def pin(p):
     """Gives a calculator the core with the fewest others. Windows likes to put two on one core while others do nothing, and then each works at 60% of its speed."""
     with TURN: ON.pop(p,None); used=[*ON.values()]; c=ON[p]=min(range(CORES-1,-1,-1),key=used.count)
@@ -34,12 +42,12 @@ def pin(p):
 def start(): p=subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=0x4000); ALL.add(p); return pin(p)
 def warm(n):
     """Starts calculators ahead of time. Loading Path of Building takes one about two seconds, and it can do that while others work."""
-    while len(IDLE)<min(n,CALCS+1): IDLE.append(start())
+    while len(ALL)<min(n,SEATS[1]): IDLE.append(start())
 def take():
     """A calculator, one that already did some work if there is one: those are faster."""
     try: return pin(IDLE.pop(0))
     except IndexError: return start()
-def back(p): ON.pop(p,None); IDLE.insert(0,p) if len(IDLE)<=CALCS+1 else drop(p)
+def back(p): ON.pop(p,None); IDLE.insert(0,p)
 def drop(p): p.kill(); ALL.discard(p); ON.pop(p,None)
 def tell(p,script,env): p.stdin.write(json.dumps([os.path.join(H,'lua',script),{k:str(v) for k,v in env.items() if v is not None}]).encode()+b'\n'); p.stdin.flush()
 def hear(p,end):
@@ -52,20 +60,19 @@ def hear(p,end):
     return '\n'.join(t),None
 def wrong(t): m=re.search(r'USERMSG (.*)',t); raise SystemExit(m[1].strip() if m else 'calculator failed: '+t[-600:])
 atexit.register(lambda:[p.kill() for p in ALL])
-GROUP=threading.Lock()
-def meet(n):
-    """n scripts that share one job wait here for each other. Each says ASK|k|score=what|score=what, and hears the k-th best score of all of them, and its share of the k best. They all get their places first, so none waits for one that cannot start."""
-    with GROUP: [BUSY.acquire() for _ in range(n)]
-    said=[]; best=[]
-    def count(): k=int(said[0].split('|')[0]); best[:]=sorted({w:(v,w) for v,w in sorted((float(v),w) for s in said for v,_,w in (x.partition('=') for x in s.split('|')[1:] if x))}.values(),reverse=True)[:k]; said.clear()
+def meet(n,front=False):
+    """n scripts that share one job wait here for each other. Each says ASK|k|score=what|score=what, and hears the k-th best score of all of them, and its share of the k best. With 0 for k it hears everything. They all get their places first, so none waits for one that cannot start."""
+    sit(n,front)
+    said=[]; best=[]; K=[0]
+    def count(): k=K[0]=int(said[0].split('|')[0]); best[:]=sorted({w:(v,w) for v,w in sorted((float(v),w) for s in said for v,_,w in (x.partition('=') for x in s.split('|')[1:] if x))}.values(),reverse=True)[:k or None]; said.clear()
     B=threading.Barrier(n,count)
-    def turn(x): said.append(x); i=B.wait(300); return '%r|%s'%(best[-1][0] if best else -1e99,'|'.join(w for _,w in best[i::n]))
+    def turn(x): said.append(x); i=B.wait(300); return '%r|%s'%(best[-1][0] if best else -1e99,'|'.join(w for _,w in (best[i::n] if K[0] else best)))
     turn.stop=B.abort; return turn
-def lua(script,turn=None,**env):
-    """The answer of a script. turn: for scripts that talk with each other while they work, see meet()."""
-    if not turn: BUSY.acquire() # those that talk got their places together
+def lua(script,turn=None,front=False,**env):
+    """The answer of a script. turn: for scripts that talk with each other while they work, see meet(). front: the list waits for it, see sit()."""
+    if not turn: sit(1,front) # those that talk got their places together
     try: return ask(script,env,turn)
-    finally: BUSY.release()
+    finally: leave()
 def ask(script,env,turn=None):
     p=take(); late=threading.Timer(600,p.kill); late.start(); t=''
     try:
