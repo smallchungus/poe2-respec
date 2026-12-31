@@ -38,7 +38,7 @@ def report(O,IN,a,p,steps,each,nxt,C,gaps,walk,find,pic,nums=None):
         i=L.index('## Steps'); per=p['skills'][0]
         T=['## Your combo','','%s: %s to %s damage per second.'%(per['name'],format(round(per['before']),','),format(round(per['after']),',')),'']+['- %s: %.0f%% of the damage, %.1f seconds'%(x['name']+(' x%d'%x['n'] if x['n']>1 else ''),x['share']*100,x['time']) for x in q['parts']]
         T+=['- %s pops a burn %d of %d times'%(x['name'],x['pops'],x['n']) for x in q['parts'] if x.get('pops')]+(['- %s pops a freeze, about one freeze every %.0f seconds'%(x['name'],p['thaw']) for x in q['parts'] if x.get('shatters',0)>=.05])
-        T+=['- %s out of Stealth: %d per loop, worth %.1f normal ones each'%(x['name'],x['amb'],x['boost']) for x in q['parts'] if x.get('amb')]+['- %s makes %.1f Ice Fragments that hit'%(x['name'],x['frags']) for x in q['parts'] if x.get('frags',0)>=.05]
+        T+=['- %s out of Stealth: %.1f per loop, worth %.1f normal ones each'%(x['name'],x['amb'],x['boost']) for x in q['parts'] if x.get('amb')]+['- %s makes %.1f Ice Fragments that hit'%(x['name'],x['frags']) for x in q['parts'] if x.get('frags',0)>=.05]
         if q['after']>.005: T.append('- Buffs that start with a freeze: %.0f%% more hit damage on average'%(q['after']*100))
         if q['sick']>.005: T.append('- The enemy is poisoned %.0f%% of the time, so that share of the Impales also explodes'%(q['sick']*100))
         if q['dot']>.005: T.append('- Burn, poison and other damage over time: %.0f%% of the damage'%(q['dot']*100))

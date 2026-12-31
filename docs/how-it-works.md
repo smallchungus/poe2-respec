@@ -25,7 +25,7 @@ The app works out what to press by itself, one combo for bosses and one for pack
 7. It puts all gem changes in order, the best next one first, each counted on top of the ones before it. One that costs more mana than it is worth is left out.
 8. It lists the lines and uniques to look for with links to the trade site, and the points of your next levels.
 
-Name the skills you want to play with, like `Shroud, Blade Vortex`, and the combos are built around those. One you are too low for becomes a goal for later. Channelling skills like Blade Vortex, totems and most Glory skills are not in the math yet, so they are never suggested.
+Name the skills you want to play with, like `Shroud, Blade Vortex`, and the combos are built around those. One you are too low for becomes a goal for later. Totems, most Glory skills and channelling skills other than Blade Vortex are not in the math yet, so they are never suggested.
 
 Pick "I type it" under Options, or leave out `--auto`, to have your own combos scored as they are.
 
