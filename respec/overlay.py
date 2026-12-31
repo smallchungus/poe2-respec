@@ -189,6 +189,8 @@ class Overlay(Map):
     def gear(s):
         g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
         if V: s.head('Vendor search: click, then Ctrl+V in the shop'); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V])
+        if g.get('cheap'): s.head('Upgrade what you have')
+        for d in (g.get('cheap') or [])[:3]: s.line('%s: %s'%(d['on'],d['name']),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=0); s.say(s.view,d['why'],9,DIM,pady=(0,4))
         if B or g['uniques']: s.head('Buy')
         for d in B[:2]:
             n,old=s.swap(d); s.line(n,d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,' '.join([old]+['Then on %s: %s.'%(t,x) for t,x in d.get('play') or []]),9,DIM,pady=(0,5))

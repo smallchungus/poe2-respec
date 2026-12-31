@@ -1,5 +1,5 @@
 """One function for each question to the calculator: which combo, which gems, what a passive or an item adds."""
-import re,subprocess
+import json,re,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from calc import CALCS,lua,meet
 def better(IN,text,kind='boss'):
@@ -36,9 +36,14 @@ def grow(IN,OUT,**k):
     t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
     return dict(level=level,used=used,need={n:int(v) for n,v in re.findall(r'^NEED\|(\w+)\|(\d+)',t,re.M)},at={n:int(l) for n,l in re.findall(r'^HAVE\|(.*?)\|(\d+)\|',t,re.M)},new={n:(int(t),int(v)) for n,t,v in re.findall(r'^NEW\|(.*?)\|\d+\|(\d+)\|(\d+)',t,re.M)},raised={n:(int(f),int(t)) for n,f,t in re.findall(r'^RAISE\|(.*?)\|(\d+)\|(\d+)',t,re.M)},kind=dict(re.findall(r'^KIND\|(.*?)\|(\w+)',t,re.M)),have={n:([x for x in s.split(',') if x],k=='on') for n,s,k in re.findall(r'^HAVE\|(.*?)\|\d+\|(.*?)\|(\w+)',t,re.M)},want={n:(int(v),d) for n,v,d in re.findall(r'^WANT\|(.*?)\|\d+\|(\d+)\|(.*?)\s*$',t,re.M)},who=re.search(r'^WHO\|(.*?)\s*$',t,re.M)[1])
 def names(*combos): return list(dict.fromkeys(re.sub(r'\s+x\d+$','',x.strip()) for c in combos for x in (c or '').split(',') if x.strip() and not x.strip().lower().startswith('dodge')))
+ROOM={} # how many support sockets each of your gems has, if that is more than the 2 that every gem has
+def sockets(IN):
+    """Counts the support sockets of the gems in a character file into ROOM. A build from anywhere else does not say."""
+    for s in json.load(open(IN,encoding='utf8')).get('skills') or [] if IN.endswith('.json') else ():
+        n=len(s.get('gemSockets') or ()); n>ROOM.get(s['typeLine'],2) and ROOM.update({s['typeLine']:n})
 def supports(IN,w,n=7,only=None,**k):
     """The best support gems: {skill: (all of them, the new ones, gain on a boss, gain on packs)}, which ones came close, and which of yours do nothing. For the skills in only, or for all."""
-    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('gems.lua',IN=IN,W=w,**{'PART':i,'OF':n,'GEMS':'all',**({'GEMS':i} if only else {}),**k}),only or range(n)))
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('gems.lua',IN=IN,W=w,**{'ROOM':'|'.join('%s=%d'%x for x in sorted(ROOM.items())),'PART':i,'OF':n,'GEMS':'all',**({'GEMS':i} if only else {}),**k}),only or range(n)))
     return {m[0]:(m[1],m[2],float(m[3]),float(m[4])) for m in re.findall(r'^SUP\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)},dict(re.findall(r'^TOP\|(.*?)\|(.*?)\s*$',t,re.M)),re.findall(r'^IDLE\|(.*?)\|(.*?)\s*$',t,re.M)
 def buffs(IN,n=3,**k):
     """The buffs worth your Spirit, best first, as many as fit, whether you have them or not. "has" and "now" are your own level and what it gives. Then the ones to turn off, and the best one for the next 30 Spirit."""
@@ -79,7 +84,13 @@ def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list))
 def shopping(IN,combo,clear,w,n=4,dull=()):
     """Lines and uniques to look for, best first, per piece of gear. "dull" are the lines that change nothing, which makes the next look with the same combos quicker."""
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n,DULL='|'.join(dull)),range(n)))
-    L=[x.strip().split('|') for x in t.splitlines()]; return dict(dull=[x[1] for x in L if x[0]=='DULL'],kinds=sorted({x[1] for x in L if x[0]=='KIND'}),runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
+    L=[x.strip().split('|') for x in t.splitlines()]; return dict(finer=[dict(on=x[1],kind=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='QUALITY'],dull=[x[1] for x in L if x[0]=='DULL'],kinds=sorted({x[1] for x in L if x[0]=='KIND'}),runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
+ORBS={2:("Lesser Jeweller's Orb",25),3:("Greater Jeweller's Orb",45),4:("Perfect Jeweller's Orb",65)} # which one gives a gem with so many sockets another, and the level from which it drops
+def deeper(IN,combo,clear,w,level,near):
+    """What one more support socket does for each skill you press, with the support that belongs in it."""
+    use=[n for n in names(combo,clear) if ROOM.get(n,2) in ORBS and ORBS[ROOM.get(n,2)][1]<=level]
+    sup=supports(IN,w,4,use,ONLY=packed({n:x for n,x in near.items() if n in use}),COMBO=combo,CLEAR=clear,ROOM='|'.join('%s=%d'%(n,ROOM.get(n,2)+1) for n in use))[0] if use else {}
+    return [dict(on=n,orb=ORBS[ROOM.get(n,2)][0],sup=new.split(','),v=w*(b+p)/2,dmg=(b+p)/2,life=0) for n,(every,new,b,p) in sup.items() if len(every.split(','))>ROOM.get(n,2)]
 def wearable(IN,combo,clear,w,n=4,**k):
     """Which kinds of weapons and armour suit the build, each weapon with the combo that is best for it, and uniques that bring a skill along."""
     with ThreadPoolExecutor(n) as ex: L=[x.strip('\r\n').split('|') for t in ex.map(lambda i:lua('gear.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,PART=i,OF=n,**k),range(n)) for x in t.splitlines()]
