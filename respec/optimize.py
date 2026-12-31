@@ -94,9 +94,13 @@ def upgrade(IN,a,R,league):
     A=grow(IN,os.path.join(os.path.abspath(a.out),'could.xml'),front='next',NEW='any',RAISE=1); more=[n for n in A['new'] if n not in R['could']]
     if not more: return []
     todo=[n for n in more if n not in R['alone']]
-    if todo: R['alone']={**R['alone'],**supports(IN,a.weight,3,todo,front='next',NEW='any',RAISE=1)[0]}
+    if todo: x,y,_=supports(IN,a.weight,3,todo,front='next',NEW='any',RAISE=1); R['alone']={**R['alone'],**x}; R['near']={**R['near'],**y}
     got=pick(IN,None,None,None,[n for n in R['want'] if n in R['could']],2,sets=dict(boss=[],pack=[]),front='next',FRESH='|'.join(more),NEW='any',RAISE=1,EXTRA='|'.join(A['new']),SUP=packed(R['alone']))
-    return [dict(skill=n,why='needs a level %d uncut gem. %s damage %+.0f%%'%(A['new'][n][0],k,(g[1]/w-1)*100),url=trade(league,A['level'],type=n) if league else None) for g,w,k in zip(got,R['first'],('Boss','Pack')) for n in more if n in names(g[0]) and g[1]>w*1.15]
+    if not any(g[1]>w*1.15 and {*more}&{*names(g[0])} for g,w in zip(got,R['first'])): return []
+    # so far without supports that fit the combo, and those can double it. The plan has them, so the new combo gets them too before the two are compared
+    use=names(got[0][0],got[1][0]); k=dict(NEW='|'.join([*more,*A['new']]),RAISE=1,front='next'); sup=supports(IN,a.weight,4,use,ONLY=packed({n:x for n,x in R['near'].items() if n in use}),COMBO=got[0][0],CLEAR=got[1][0],**k)[0]
+    got=pick(IN,got[0][0],got[1][0],SAME=1,SUP=packed(sup),**k)
+    return [dict(skill=n,why='needs a level %d uncut gem. %s damage %+.0f%%'%(A['new'][n][0],k,(g[1]/w-1)*100),url=trade(league,A['level'],type=n) if league else None) for g,w,k in zip(got,R['score'],('Boss','Pack')) for n in more if n in names(g[0]) and g[1]>w*1.05]
 def before(last):
     """What the last plan said, as plans to start from: its steps, and then one more of its next levels each time."""
     try: L=json.load(open(last+'/plan.json',encoding='utf8'))['steps']; now=[x for x in L if len(x)<6]; far=[x for x in L if len(x)>5]; return [','.join('%s%d'%('-'*(x[0]=='refund'),x[3]) for x in now+far[:n]) for n in range(len(far),-1,-1)]
@@ -211,7 +215,7 @@ def main():
             if R: # the ascendancy goes first, since its parts wait for each other
                 asc=ex.submit(kept,O,'asc',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,5],lambda:ascend(wide or IN,2,seen.get('asc',''),ALSO=also,COMBO=boss,CLEAR=pack,W=a.weight,ROUND=now['round'])); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
             if R:
-                up=ex.submit(kept,O,'better',[key,R['first'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
+                up=ex.submit(kept,O,'better',[key,R['first'],R['score'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
                 for k,v in(('gear',lambda:gearlist(joined(shop.result(),kinds.result()),R['level'],league)),('buy',up.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
                 now.update(dull=shop.result()['dull'],asc=asc.result().get('prior',''))
                 if due: x,y,_=due.result(); R.update(alone={**R['alone'],**x},near={**R['near'],**y},due=[])
