@@ -8,6 +8,7 @@
 -- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each.
 -- LAST: with PART, the combo of the last plan. It gets a score of its own, and the look starts from it too. SHARE n of OF: with a typed combo, this process only tries its share of the first changes to it.
 -- SETS: the sets that were good last time, split by "|". Then only those get a look, all with a skill in FRESH, and with ROUND every fifth of the others: which ones depends on that number. Without it every set gets one. SETS|score=set|... says which were good.
+-- LOOSE: nobody typed the combo, so it sets no limits.
 -- SAME: only look for a better order and better counts of the skills in the typed combo.
 dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
 local SHARE=tonumber(os.getenv("SHARE") or "") local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=true end
@@ -15,7 +16,7 @@ MEMO={} local T0=os.clock()-1 local kind=os.getenv("KIND")=="pack" and "pack" or
 dofile(HERE.."/climb.lua") local can,seen=pressable(kind)
 if #can==0 and not typed then print("RES none") return end
 local strong for _,f in ipairs(ALL) do if seen[f.name] and (not strong or f.d>strong.d) then strong=f end end
-local C=climber(text or PACK and can[1] or strong.name.." x4",kind,typed,EXTRA) local base,now,memo,MANY=C.base,C.now,C.memo,C.many local blocks,limits,rate,key,getter,climb,show=C.blocks,C.limits,C.rate,C.key,C.getter,C.climb,C.show
+local C=climber(text or PACK and can[1] or strong.name.." x4",kind,typed and not os.getenv("LOOSE"),EXTRA) local base,now,memo,MANY=C.base,C.now,C.memo,C.many local blocks,limits,rate,key,getter,climb,show=C.blocks,C.limits,C.rate,C.key,C.getter,C.climb,C.show
 local names={} for _,p in ipairs(base.parts) do names[p.name]=true if not seen[p.name] then can[#can+1]=p.name seen[p.name]=true end end
 -- add, drop or swap one skill at a time until nothing helps. ponytail: a trio that only pays off together can be missed
 local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] then t[#t+1]=n end end WITH=t end for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end

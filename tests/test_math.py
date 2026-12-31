@@ -63,6 +63,10 @@ def extras(_): # a buff that fits, ascendancy points in order, and runes, each w
     assert more is None or more['skill'] not in n,more
     d=a['plan'][-1]; p=[u or v for u,v in zip(d['press'],(k['COMBO'],k['CLEAR']))]; g=pick(T,*p,parts=2,SAME=1,ASCEND=d['set']); assert [x[0] for x in g]==p,('a set was judged with a combo that is not its best',d,g)
     return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],['%d: %s'%(x['for'],x['take']) for x in a['plan']],len(r))
+def orders(_): # the best ascendancy does not depend on the order in which you press the same skills now, since each set gets the order that is best for it
+    T=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read().replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="45406" treeVersion="1_0"/></Tree>\n<Skills ',1); open(T,'w',encoding='utf8').write(x)
+    L=[{(d['for'],d['name']):d['v'] for d in a['plan']+a['others']} for a in (ascend(T,4,W=.8,COMBO=c,CLEAR='Fire Trap, Dagger Stab x4') for c in("Viper Strike, Viper's Bite, Shrapnel Trap, Shroud","Shrapnel Trap x3, Shroud, Viper Strike, Viper's Bite x3, Viper Strike, Viper's Bite"))]
+    far=max(abs(L[0][k]-L[1][k]) for k in L[0]); assert L[0].keys()==L[1].keys() and far<.03,L; return 'two orders of the same skills give the same %d ascendancy sets, within %.1f%%'%(len(L[0]),far*100)
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 def twice(_): # a look at the sets of skills that did well last time finds what a look at all of them finds
@@ -93,7 +97,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

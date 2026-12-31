@@ -1,6 +1,6 @@
 """Optimize the passive tree of any PoE2 build.
 python respec/optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--skill "Name"] [--combo "Skill A, Skill B x4"] [--clear "Skill A, Skill B"] [--auto] [--want "Skill A, Skill B"] [--gem N] [--secs N] [--free] [--fresh] [--quest N] [--out DIR]
-BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all defence.
+BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all life, and without it damage counts for 80%.
 --combo is what you press on a boss, --clear what you press on packs while you walk. --auto works those out, with the skills in --want in them, and the gems, buffs, items, ascendancy and later levels too.
 --fresh gets the character from pathofexile.com first (see connect.py). --quest is how many passive points came from quests, so that the free ones follow from your level."""
 import argparse,hashlib,json,os,sys,threading
@@ -9,7 +9,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gearlist,gemlist,joined,keys,trade
 from ask import ascend,better,buffs,grow,missing,names,packed,pick,priority,rewards,shopping,supports,toohigh,wearable,worth
-from calc import CALCS,ROOT,lua,read,rush,warm
+from calc import CALCS,ROOT,WEIGHT,lua,read,rush,warm
 from report import report,scores
 from search import Search,columns,ids,moved
 from trees import buildfile,picture,placed,tree
@@ -154,7 +154,7 @@ def ahead(IN,a,O,plan,S):
     return q if q['legal'] and not q['lost'] and q['take'] else None
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('build')
-    for f,t,d in(('points',int,0),('refund',int,99),('weight',float,.5),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,40),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
+    for f,t,d in(('points',int,0),('refund',int,99),('weight',float,WEIGHT),('skill',str,None),('combo',str,None),('clear',str,None),('want',str,None),('gem',int,None),('quest',int,None),('secs',int,40),('last',str,None),('out',str,'out')): a.add_argument('--'+f,type=t,default=d)
     a.add_argument('--auto',action='store_true',help='also work out what to press, on a boss and on packs, and plan the tree for that')
     a.add_argument('--fresh',action='store_true',help='get the character from pathofexile.com first'); a.add_argument('--free',action='store_true',help='also allow refunding nodes the calculator sees no value in'); a=a.parse_args()
     if not os.path.isfile(ROOT+'/pob/runtime/lua51.dll'): raise SystemExit('Path of Building is missing. Run the setup commands in README.md first.')
@@ -203,10 +203,11 @@ def main():
         now={'for':[boss,pack],'round':seen.get('round',0)+1} # what it learned about the lines and passives of this character, so that the next plan has less to try
         still=lambda:not R or (boss,pack)==(a.combo,a.clear)
         with ThreadPoolExecutor(6) as ex:
+            also='|'.join('%s:%s'%x for x in also or ())
             if R: # the ascendancy goes first, since its parts wait for each other
-                asc=ex.submit(kept,O,'asc',[open(IN,encoding='utf8').read(),boss,pack,a.weight,4],lambda:ascend(IN,2,seen.get('asc',''),COMBO=boss,CLEAR=pack,W=a.weight,ROUND=now['round'])); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
+                asc=ex.submit(kept,O,'asc',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,5],lambda:ascend(wide or IN,2,seen.get('asc',''),ALSO=also,COMBO=boss,CLEAR=pack,W=a.weight,ROUND=now['round'])); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
             if R:
-                up=ex.submit(kept,O,'better',[key,R['first'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); also='|'.join('%s:%s'%x for x in also or ()); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
+                up=ex.submit(kept,O,'better',[key,R['first'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
                 for k,v in(('gear',lambda:gearlist(joined(shop.result(),kinds.result()),R['level'],league)),('buy',up.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
                 now.update(dull=shop.result()['dull'],asc=asc.result().get('prior',''))
                 if due: x,y,_=due.result(); R.update(alone={**R['alone'],**x},near={**R['near'],**y},due=[])
@@ -214,7 +215,7 @@ def main():
     try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(moved(Search.rows)) # what each passive did for the last plan
     except (TypeError,OSError): pass
     if not a.auto: got=plan(IN,None,None); return report(*got[:8],others(IN,a.combo,a.clear,{}),*got[9:])
-    src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),15]
+    src,league=IN,json.load(open(IN,encoding='utf8')).get('league') if IN.endswith('.json') else None; want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; key=[character(IN),a.gem,a.weight,sorted(want),16]
     def full(R,first=(),**k):
         """The whole plan for the combo and the gems in R."""
         if a.quest is not None: a.points=max(0,a.quest+R['level']-1-R['used'])

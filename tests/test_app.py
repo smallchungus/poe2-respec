@@ -3,7 +3,7 @@ import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
 import json,shutil,tempfile,time,tkinter as tk
 import app
 src=os.path.abspath(sys.argv[1]); D=app.DATA=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
-p=json.load(open(O+'/plan.json',encoding='utf8')); first=dict(out=O,want=['Shroud'],gem=9,w=.5,**{k:p['press'][n] for k,n in(('combo','boss'),('clear','pack'))}); json.dump(first,open(D+'/state.json','w'))
+p=json.load(open(O+'/plan.json',encoding='utf8')); first=dict(out=O,want=['Shroud'],gem=9,**{k:p['press'][n] for k,n in(('combo','boss'),('clear','pack'))}); json.dump(first,open(D+'/state.json','w'))
 r=tk.Tk(); r.geometry('+5000+40'); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); a=app.App(r); r.update()
 def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
 def words(): return [x.cget('text') for x in every(r) if isinstance(x,tk.Label) and x.winfo_ismapped()]
