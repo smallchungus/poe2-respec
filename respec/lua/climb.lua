@@ -5,29 +5,29 @@ function pressable(kind) local PACK=kind=="pack" local can,seen={},{} for _,f in
   local e=k and k.activeEffect local gd=e and e.srcInstance and e.srcInstance.gemData local half=gd and gd.grantedEffectId and gd.grantedEffectId~=e.grantedEffect.id and not t[SkillType.Trapped]
   if k and not half and not (PACK and t[SkillType.AppliesCurse] and not t[SkillType.Mark]) and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then local s=PACK and setcombo(f.name,kind) if not PACK or not s.parts[1].still then seen[f.name]=true can[#can+1]=f.name end end end end return can,seen end
 -- C: what it gives back, see its end
-function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra or {} local base=setcombo(text,kind) C.base=base
+function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra or {} local base=setcombo(text,kind) C.base=base local function size(s) local n=0 for _,p in ipairs(s.parts) do n=n+(p.dart and 0 or 1) end return n end
   -- a combo is a list of blocks {skill, times}. Skill 0 is half a second of dodging.
-  function C.blocks(s) local b={} for _,i in ipairs(s.seq) do local n,k=0,1 if i<0 then k=math.ceil(-i*2) else n=s.parts[i].name end if b[#b] and b[#b][1]==n then b[#b][2]=b[#b][2]+k else b[#b+1]={n,k} end end return b end
+  function C.blocks(s) local b={} for _,i in ipairs(s.seq) do local n,k=0,1 if i<0 then k=math.ceil(-i*2) else n=not s.parts[i].dart and s.parts[i].name end if not n then elseif b[#b] and b[#b][1]==n then b[#b][2]=b[#b][2]+k else b[#b+1]={n,k} end end return b end
   local START,DODGE=C.blocks(base),typed and not PACK
   function C.getter() local m={} return function(g,a) local k=g*1e7+a+SHARDS*1e9+TALLY[1]*1e11+TALLY[2]*1e12 if not m[k] then m[k]=ask(g,a) end return m[k] end end
   function C.limits(s) local still,run,most=0,0,0 for _,p in ipairs(s.parts) do if p.still then still=still+p.t end end
-    for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) else run=0 end end end if not typed and run>=2*#s.seq then most=99 end return still/s.info.time,most,s.gap/s.info.time end
+    for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) elseif i<0 or not s.parts[i].dart then run=0 end end end if not typed and run>=2*#s.seq then most=99 end return still/s.info.time,most,s.gap/s.info.time end
   function C.rate(s,get) if PACK then if not s.X then packread(s,get) end return (packs(s,get,{})) end return (loopdmg(s,get,{})) end
   CARE=cares() base.B=impbonus({}) C.now=C.rate(base,C.getter()) local now=C.now local STILL,RUN,GAP=1,4,0 if typed and not PACK then STILL,RUN,GAP=C.limits(base) end
-  local MANY=math.max(PACK and 3 or 4,#base.parts) local WIDE,LONG=math.max(PACK and 4 or 6,#START+2),PACK and 10 or 24 C.many,C.evals,C.memo=MANY,0,{}
+  local MANY=math.max(PACK and 3 or 4,size(base)) local WIDE,LONG=math.max(PACK and 4 or 6,#START+2),PACK and 10 or 24 C.many,C.evals,C.memo=MANY,0,{}
   function C.key(set) local t={} for n in pairs(set) do t[#t+1]=n end table.sort(t) return table.concat(t,", ") end
   local limits,rate,key,getter,memo=C.limits,C.rate,C.key,C.getter,C.memo
   -- best order and counts for one set of skills. quick: only score a few obvious orders, these ones included
-  function C.climb(set,from,quick,full) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) local r=memo[k] if r and not from and (r.full or not full) then return r end r=r or {d=0,o=-1e9,set=set} r.full=r.full or not from and not quick if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} for i,p in ipairs(s.parts) do at[p.name]=i end
+  function C.climb(set,from,quick,full) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) local r=memo[k] if r and not from and (r.full or not full) then return r end r=r or {d=0,o=-1e9,set=set} r.full=r.full or not from and not quick if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} local dart for i,p in ipairs(s.parts) do at[p.name]=i dart=p.dart and i or dart end
     local TRIED={} local try local function test(b) local k={} for i,x in ipairs(b) do k[i]=x[1]..x[2] end k=table.concat(k,",") local r=TRIED[k] if not r then r={try(b)} TRIED[k]=r end return r[1],r[2],r[3] end -- many changes lead to the same presses
     function try(b) C.evals=C.evals+1 if USES then s.tally=nil end for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
-      for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 end end
+      for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 if dart and x[1]:find("Trap$") then s.seq[#s.seq+1]=dart s.parts[dart].n=s.parts[dart].n+1 end end end
       for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
-      if PACK then local d=rate(s,get) return d*cost-now*(.004*uses+.01*#b+.03*#s.parts),d,true end -- a pack is over in seconds: simple wins
+      if PACK then local d=rate(s,get) return d*cost-now*(.004*uses+.01*#b+.03*size(s)),d,true end -- a pack is over in seconds: simple wins
       local top,main=-1 for _,p in ipairs(s.parts) do p.main=nil local x=(p.mark or p.bare) and 0 or p.n*p.strikes*one(get(p.g,p.a)) if x>top then top,main=x,p end end main.main=true -- the same choice setcombo makes
       local d=loopdmg(s,get,{}) local still,run,gap=limits(s) local bad=math.max(0,still-STILL-1e-6)+math.max(0,GAP-gap-1e-6)+math.max(0,run-RUN)*.2
       -- every extra press and skill has to earn its place: nobody wants a longer combo for nothing
-      return d*cost*(1-5*bad)-now*(.001*uses+.003*#b+.02*#s.parts)-(bad>0 and now*.02 or 0),d,bad==0 end
+      return d*cost*(1-5*bad)-now*(.001*uses+.003*#b+.02*size(s))-(bad>0 and now*.02 or 0),d,bad==0 end
     local function tidy(b) local t={} for _,x in ipairs(b) do if x[2]>0 then if t[#t] and t[#t][1]==x[1] then t[#t]={x[1],t[#t][2]+x[2]} else t[#t+1]=x end end end return t end
     local kinds={} for n in pairs(set) do kinds[#kinds+1]=n end table.sort(kinds) local first={} for _,x in ipairs(START) do if x[1]==0 or set[x[1]] then first[#first+1]=x end end for _,n in ipairs(kinds) do local has for _,x in ipairs(first) do has=has or x[1]==n end if not has then table.insert(first,1,{n,1}) end end
     if DODGE then kinds[#kinds+1]=0 end local flat={} for i,n in ipairs(kinds) do flat[i]={n,1} end

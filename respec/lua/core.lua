@@ -548,14 +548,16 @@ KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) few(look) lo
   if p.orbit then p.move=RULE.vortexwalk p.cost=num(o.ManaPerSecondCost)*p.strikes/math.max(.1,num(o.Speed)) end
   if p.cloud then p.move=0 end return p end -- you jump back, so it does not get you further
 function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind) setflags(FIRST) ON={} local PACK=kind=="pack" and 1e6 or 0 local parts,names,seq,gap={},{},{},0 for _,f in ipairs(ALL) do if not names[f.name] then names[f.name]=true names[#names+1]=f.name end end
+  -- Target: The Lord's Labyrinth: every Trap lets a Dart Trap go off. You do not press that, so it is not in the text of a combo. ponytail: one dart of the cross is taken to hit
+  local dart for _,f in ipairs(ALL) do if f.name=="Dart Traps" then dart=f end end
+  local function add(f,n) for i,p in ipairs(parts) do if p.g==f.g and p.a==f.a+PACK then p.n=p.n+n return i end end parts[#parts+1]={g=f.g,a=f.a+PACK,n=n,name=f.name,dart=f==dart} return #parts end
   local function stop(m) error("USERMSG "..m.." Skills in this build: "..table.concat(names,", ")..".",0) end
   for w in text:gmatch("[^,;+>\n]+") do w=w:gsub("^%s+",""):gsub("%s+$","") local c=w:match("%s[xX*]%s*(%d+)$") local n=tonumber(c or w:match("^(%d+)%s*[xX*]%s") or 1) w=w:gsub("%s[xX*]%s*%d+$",""):gsub("^%d+%s*[xX*]%s+","")
     if w:lower():match("^dodge") then local d=tonumber(w:match("(%d*%.?%d+)%s*%a*$")) if not d or d<=0 or d>30 then stop("Say how many seconds you dodge, like: Dodge 2s.") end gap=gap+d seq[#seq+1]=-d
     elseif w~="" then local hit,part for _,f in ipairs(ALL) do if f.name:lower()==w:lower() and (not hit or f.d>hit.d) then hit=f elseif f.name:lower():find(w:lower(),1,true) and (not part or f.d>part.d) then part=f end end hit=hit or part
       if not hit then stop("There is no skill called \""..w:sub(1,40).."\".") end if n<1 or n>50 then stop("Use between 1 and 50 of each skill.") end
-      local old for _,p in ipairs(parts) do if p.g==hit.g and p.a==hit.a+PACK then old=p end end if #seq+n>200 then stop("That combo is too long.") end if old then old.n=old.n+n else parts[#parts+1]={g=hit.g,a=hit.a+PACK,n=n,name=hit.name} end
-      local at for i,p in ipairs(parts) do if p.g==hit.g and p.a==hit.a+PACK then at=i end end for _=1,n do seq[#seq+1]=at end end end
-  if #parts==0 or #parts>8 then stop("Type 1 to 8 skills, like: Skill A, Skill B x3.") end
+      if #seq+n>200 then stop("That combo is too long.") end local at,too=add(hit,n),dart and hit.name:find("Trap$") and add(dart,n) for _=1,n do seq[#seq+1]=at seq[#seq+1]=too or nil end end end
+  if #parts==0 or #parts>(dart and 9 or 8) then stop("Type 1 to 8 skills, like: Skill A, Skill B x3.") end
   -- Only skills you press, and ones that are always on, may give their buffs, curses or exposure. Freezing Mark is handled in the loop.
   local used={} for _,p in ipairs(parts) do used[p.g]=true end
   local function mute(g) for _,x in ipairs(g.gemList) do x.enableGlobal1=false x.enableGlobal2=false end end
@@ -570,7 +572,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   local own=impbonus({}) if own.slink then STEALTH=true end -- hits you take hide you, with or without Shroud
   -- ponytail: "Recently" is 4 seconds, and a Shroud loop takes 6 or more, so this is a bit too kind
   for _,p in ipairs(parts) do if p.mark or p.hex and p.hex[3]<num(build.calcsTab.mainEnv.enemyLevel) then mute(G[p.g]) p.hex=nil end end
-  best[2].main=true local t,puts,takes={},false,false for i,p in ipairs(parts) do t[i]=p.name..(p.n>1 and " x"..p.n or "") puts=puts or p.puts>0 takes=takes or p.takes>0 end IMPALE=puts and takes if gap>0 then t[#t+1]=string.format("Dodge %gs",gap) end
+  best[2].main=true local t,puts,takes={},false,false for _,p in ipairs(parts) do if not p.dart then t[#t+1]=p.name..(p.n>1 and " x"..p.n or "") end puts=puts or p.puts>0 takes=takes or p.takes>0 end IMPALE=puts and takes if gap>0 then t[#t+1]=string.format("Dodge %gs",gap) end
   -- ponytail: on a boss with an ailment every hit counts as one on an enemy with ailments, the first of the fight too. On packs none does
   ON.DodgeRolledRecently=gap>0 or nil ON.Extracted=IMPALE or nil ON.Ailment=ail or nil ON.StealthBrokenRecently=STEALTH or nil ON.Alert=STEALTH or nil ON.KillsPoisoned=PACK>0 and POISON or nil for i=1,4 do ON["Cast"..i]=casts>=i or nil ON["Stab"..i]=stabs>=i or nil end for _,x in ipairs(RULE.streaks) do ON["Streak"..x[1]]=streak(PACK>0)>=x[1] or nil end EMPOWERS=nova and STEALTH or emp~=nil ON.Ailing=ail and PACK==0 or nil ON.BoostKills=PACK>0 and own.boost and best[2].strike or nil ON.Lit=burns and PACK>0 or nil ON.Burns=burns and PACK==0 or nil ON.KilledRecently=PACK>0 or nil for _,p in ipairs(parts) do if p.attack and p.hits0 and not(p.stealth and PACK>0) then if p.melee then ON.HitMeleeRecently=true elseif p.proj then ON.HitProjectileRecently=true end end end if redo then fresh() end
   local real=STEALTH STEALTH=STEALTH or dusk or false -- lines about Darkness and Ambushes count with Dark Torture too, but it does not hide you

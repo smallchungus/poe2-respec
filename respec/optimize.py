@@ -4,7 +4,7 @@ BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 =
 --combo is what you press on a boss, --clear what you press on packs while you walk. --auto works those out, with the skills in --want in them, and the gems, buffs, items, ascendancy and later levels too.
 --fresh gets the character from pathofexile.com first (see connect.py). --quest is how many passive points came from quests, so that the free ones follow from your level."""
 import argparse,hashlib,json,os,sys,threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future,ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gearlist,gemlist,joined,keys,trade
@@ -183,13 +183,14 @@ def main():
     def put(**k):
         """plan.json grows while the rest is still being worked out, so that the overlay can already show what is there."""
         with one: shown.update(k); json.dump(shown,open(O+'/plan.tmp','w',encoding='utf8')); connect.swap(O+'/plan.tmp',O+'/plan.json')
-    def plan(IN,R,C,first=(),gems=None,**k):
+    def plan(IN,R,C,first=(),gems=None,done=None,**k):
         """The tree and the next levels, and with R (a combo and gems from road) all other advice, for one setup. Only the tree if other combos win, see seek()."""
         nxt=[]; p,text,S=seek(IN,a,O,a.free or R,first or before(a.last),**k)
         if not p: return text
         if R: R.update(boss=a.combo,pack=a.clear); put(press=dict(boss=a.combo,pack=a.clear))
         T=tree(p['class'],p['ascendancy']); steps,clicks=placed(p,T)
         if R and p['refund']: put(**p,steps=clicks,each=[],sure=True,busy='your next levels') # with nothing to refund, the next levels decide where the free points go
+        if done and p['refund']: done.set_result(p)
         with ThreadPoolExecutor(8) as ex:
             each=ex.submit(lambda:put(each=worth(IN,clicks,a.combo,a.clear))) if R and p['refund'] else None; far=ex.submit(ahead,IN,a,O,text,S) if R else None
             find=ex.submit(better,IN,a.combo) if not R and (a.combo or not (a.skill or a.clear)) else None; walk=ex.submit(better,IN,a.clear,'pack') if not R and (a.clear or not a.skill) else None
@@ -202,6 +203,7 @@ def main():
                     if q['legal'] and not q['lost']: p,steps,clicks=q,s[:now],every[:now]; connect.swap(O+'/now.xml',O+'/plan.xml')
                 if len(p['take'])==now: nxt=[(n,x) for (_,n),x in zip(s[now:],every[now:])]
             elif far: nxt=[(n,x) for (_,n),x in zip(s,every)]
+            if done and not done.done(): done.set_result(p)
             to=[n.get('to') or '' for _,n in steps]+[n.get('to') or '' for n,_ in nxt]; nxt=[x+['Point %d from your next levels'%k if k>1 else 'Next level'] for k,(_,x) in enumerate(nxt,1)]; every=clicks+nxt
             each=[dict(d,to=t) for d,t in zip(worth(IN,every,a.combo,a.clear),to)] if a.combo or a.clear else []; rush(0)
             find=find and find.result(); walk=walk and walk.result()
@@ -210,20 +212,26 @@ def main():
     def note(C,**k):
         with one: C.update(k)
         put(coach=C)
-    def others(IN,boss,pack,C,R=None,wide=None,also=()):
-        """Everything that does not change the list: items, the ascendancy, what the area gives, and lines the calculator cannot read. It only needs the combos and their gems, so with R it is worked out while others look for the tree. Shows nothing if the tree brings other combos."""
-        try: seen=json.load(open(a.last+'/seen.json',encoding='utf8')); seen=seen if seen['for']==[boss,pack] else {}
+    def others(IN,boss,pack,C,R=None,wide=None,also=(),done=None):
+        """Everything that does not change the list: items, the ascendancy, what the area gives, and lines the calculator cannot read. Most of it only needs the combos and their gems, so with R it is worked out while others look for the tree. Shows nothing if the tree brings other combos.
+        done: brings the finished plan. The ascendancy waits for that: a small lead that a set has on your old tree can be gone on the new one."""
+        try: seen=json.load(open(a.last+'/seen.json',encoding='utf8')); seen=seen if seen['for']==[boss,pack,2] else dict(orders=seen.get('orders',[]))
         except (TypeError,OSError,ValueError): seen={}
-        now={'for':[boss,pack],'round':seen.get('round',0)+1} # what it learned about the lines and passives of this character, so that the next plan has less to try
+        old=[x for x in seen.get('orders',[]) if {*names(x.split(':',1)[1])}<={*names(boss,pack)}]; now={'for':[boss,pack,2],'round':seen.get('round',0)+1} # what it learned about the lines and passives of this character, so that the next plan has less to try
         still=lambda:not R or (boss,pack)==(a.combo,a.clear)
-        with ThreadPoolExecutor(7) as ex:
-            also='|'.join('%s:%s'%x for x in also or ())
-            if R: # the ascendancy goes first, since its parts wait for each other
-                asc=ex.submit(kept,O,'asc',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,5],lambda:ascend(wide or IN,2,seen.get('asc',''),ALSO=also,COMBO=boss,CLEAR=pack,W=a.weight,ROUND=now['round'])); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
+        with ThreadPoolExecutor(8) as ex:
+            also='|'.join('%s:%s'%x for x in also or ()); ready=lambda:done.result() if done else True
+            def rises():
+                p=ready(); f=O+'/plan.xml'
+                if not p: return None
+                if done and wide and wide!=IN: lua('opt.lua',front=True,IN=wide,OUT=O+'/rival/plan',TAKE=','.join(['%d'%x['id'] for x in p['take']]+['-%d'%x['id'] for x in p['refund']]),TURN=1,POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear); f=O+'/rival/plan.xml'
+                return kept(O,'asc',[open(f,encoding='utf8').read(),a.combo,a.clear,a.weight,also,6],lambda:ascend(f,4,seen.get('asc',''),old,ALSO=also,COMBO=a.combo,CLEAR=a.clear,W=a.weight,ROUND=now['round']))
             if R:
-                up=ex.submit(kept,O,'better',[key,R['first'],R['score'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); cost=ex.submit(wish,IN,boss,pack,R['want']); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
-                for k,v in(('gear',lambda:gearlist(joined(shop.result(),kinds.result()),R['level'],league)),('buy',up.result),('asc',asc.result),('wish',cost.result)): v=v(); still() and note(C,**{k:v})
-                now.update(dull=shop.result()['dull'],asc=asc.result().get('prior',''))
+                asc=ex.submit(rises); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
+            if R:
+                up=ex.submit(kept,O,'better',[key,R['first'],R['score'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); cost=ex.submit(lambda:ready() and wish(O+'/plan.xml',a.combo,a.clear,R['want'])); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
+                for k,v in(('gear',lambda:gearlist(joined(shop.result(),kinds.result()),R['level'],league)),('buy',up.result),('wish',cost.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
+                now.update(dull=shop.result()['dull'],asc=(asc.result() or {}).get('prior',''),orders=(asc.result() or {}).get('orders') or old)
                 if due: x,y,_=due.result(); R.update(alone={**R['alone'],**x},near={**R['near'],**y},due=[])
             gaps,now['sure']=gaps.result(); json.dump(now,open(O+'/seen.json','w',encoding='utf8')); gifts=gifts.result(); still() and put(missing=gaps,quests=gifts); return gaps
     try: Search.rows=open(a.last+'/moves.txt').read(); Search.known=','.join(moved(Search.rows)) # what each passive did for the last plan
@@ -241,7 +249,9 @@ def main():
             note(C,gems=gemlist(R,R['level'],league))
         rush(CREW+1); IN=O+'/next.xml'; was=a.combo,a.clear # the search gets its places first
         with ThreadPoolExecutor(2) as ex:
-            rest=ex.submit(others,IN,*was,C,R,k.get('wide'),k.get('also')); got=plan(IN,R,C,first,ex.submit(gems,*was),**k)
+            done=Future(); rest=ex.submit(others,IN,*was,C,R,k.get('wide'),k.get('also'),done)
+            try: got=plan(IN,R,C,first,ex.submit(gems,*was),done=done,**k)
+            finally: done.done() or done.set_result(None)
             if isinstance(got,str): rush(0); return got
             nums=ex.submit(scores,O,IN,a,got[3]); gaps=rest.result() if was==(a.combo,a.clear) else others(IN,a.combo,a.clear,C,R)
             return *got[:8],gaps,*got[9:],nums.result()

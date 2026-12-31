@@ -58,6 +58,8 @@ def gems(_): # nothing you cannot get yet, and supports that really help
     t=tempfile.mkdtemp(); assert set(grow(ROOT+'/tests/build.xml',t+'/weak.xml',NEW='any')['new'])<set(grow(fit('+200 to all Attributes',t+'/in.xml'),t+'/fit.xml',NEW='any')['new']),'a gem you lack the attributes for is not one you can get'
     IN=t+'/in.xml'; a,b=(grow(IN,t+'/%s.xml'%g,NEW='any',GEM=g) for g in(None,5)); assert a['new'] and all(v<=a['level'] for _,v in a['new'].values()) and all(n<=5 for n,_ in b['new'].values()) and set(b['new'])<set(a['new']),(a['new'],b['new'])
     s,*_=supports(IN,.5,1,GEMS='Pestilent Volley',NEW='Pestilent Volley'); assert max(s['Pestilent Volley'][2:])>.05 and len(s['Pestilent Volley'][0].split(','))==2,s; return '%d new skills at level %d, %d with a level 5 gem'%(len(a['new']),a['level'],len(b['new']))
+def shadow(): # the practice build as an Infiltrator who has not spent a point there
+    T=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read().replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="45406" treeVersion="1_0"/></Tree>\n<Skills ',1); open(T,'w',encoding='utf8').write(x); return T
 def extras(_): # a buff that fits, ascendancy points in order, and runes, each with what it adds
     k=dict(COMBO="Whirling Blades, Viper Strike, Viper's Bite, Dagger Stab x2",CLEAR='Fire Trap, Dagger Stab x4',W=.5); T=fit('+500 to Spirit\n+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read()
     x=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="" treeVersion="1_0"/></Tree>\n<Skills ',1).replace('<ItemSet ','<Item id="4">Rarity: RARE\nTest Gloves\nGauze Wraps\nImplicits: 0\n+10 to maximum Life</Item>\n<ItemSet ',1).replace('</ItemSet>','<Slot name="Gloves" itemId="4"/></ItemSet>',1); open(T,'w',encoding='utf8').write(x); b,_,more=buffs(T,2,GEM=8,**k); n=[y['skill'] for y in b]; assert 'Jagged Edge' in n and 'Withering Presence' in n,n # one before and one after the buffs that bring a second skill along
@@ -69,9 +71,13 @@ def extras(_): # a buff that fits, ascendancy points in order, and runes, each w
     d=a['plan'][-1]; p=[u or v for u,v in zip(d['press'],(k['COMBO'],k['CLEAR']))]; g=pick(T,*p,parts=2,SAME=1,ASCEND=d['set']); assert [x[0] for x in g]==p,('a set was judged with a combo that is not its best',d,g)
     return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],['%d: %s'%(x['for'],x['take']) for x in a['plan']],len(r))
 def orders(_): # the best ascendancy does not depend on the order in which you press the same skills now, since each set gets the order that is best for it
-    T=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read().replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="45406" treeVersion="1_0"/></Tree>\n<Skills ',1); open(T,'w',encoding='utf8').write(x)
-    L=[{(d['for'],d['name']):d['v'] for d in a['plan']+a['others']} for a in (ascend(T,4,W=.8,COMBO=c,CLEAR='Fire Trap, Dagger Stab x4') for c in("Viper Strike, Viper's Bite, Shrapnel Trap, Shroud","Shrapnel Trap x3, Shroud, Viper Strike, Viper's Bite x3, Viper Strike, Viper's Bite"))]
+    T=shadow(); L=[{(d['for'],d['name']):d['v'] for d in a['plan']+a['others']} for a in (ascend(T,4,W=.8,COMBO=c,CLEAR='Fire Trap, Dagger Stab x4') for c in("Viper Strike, Viper's Bite, Shrapnel Trap, Shroud","Shrapnel Trap x3, Shroud, Viper Strike, Viper's Bite x3, Viper Strike, Viper's Bite"))]
     far=max(abs(L[0][k]-L[1][k]) for k in L[0]); assert L[0].keys()==L[1].keys() and far<.03,L; return 'two orders of the same skills give the same %d ascendancy sets, within %.1f%%'%(len(L[0]),far*100)
+def darts(_): # Target: The Lord's Labyrinth: a Dart Trap goes off with every Trap, wherever a combo is played, and you never have to press it
+    T=shadow(); a,b=(re.search(r'^SCORE ([^|]*)\|([\d.]+)\|',lua('rescore.lua',IN=T,COMBO='Fire Trap x2',ASCEND='Infiltrator '+s),re.M).groups() for s in('56451:1','38263:1')); more=float(b[1])/float(a[1])-1
+    assert b[0]=='Fire Trap x2' and .05<more<.3,(a,b); return 'a dart with every Fire Trap adds %.0f%%'%(100*more)
+def recalls(_): # with the key presses of the last time, half the work finds the same ascendancy sets
+    T=shadow(); k=dict(W=.8,COMBO="Viper Strike, Viper's Bite, Shrapnel Trap, Shroud",CLEAR='Fire Trap, Dagger Stab x4'); a=ascend(T,4,**k); b=ascend(T,4,a['prior'],a['orders'],ROUND=2,**k); A,B=({(d['for'],d['name']):d['v'] for d in x['plan']+x['others']} for x in(a,b)); assert A.keys()==B.keys() and min(B[i]-A[i] for i in A)>-.02,(A,B); return 'the same %d ascendancy sets, at worst %.1f%% lower'%(len(A),-100*min(B[i]-A[i] for i in A))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
 def twice(_): # a look at the sets of skills that did well last time finds what a look at all of them finds
@@ -102,7 +108,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

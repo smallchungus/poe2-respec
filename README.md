@@ -50,7 +50,7 @@ The full plan opens in your browser, with every step numbered:
 
 **Does it send my data anywhere?** No. It goes online to fetch the build you paste, and to open the wiki and trade pages you click.
 
-**Which classes work?** You can paste any build. The math for combos knows the Shadow and its two ascendancies best. Channelling skills like Blade Vortex, totems and most Glory skills are not in it yet, so they are never suggested.
+**Which classes work?** You can paste any build. The math for combos knows the Shadow and its two ascendancies best. Totems and most Glory skills are not in it yet, so they are never suggested. [The full list](docs/rules.md#missing-the-full-list) says what else is missing.
 
 **Is the plan the best one possible?** It is a good one, not a proven best. A few effects are guesses, and the plan lists what it could not count. See the [limits](docs/how-it-works.md#limits).
 
