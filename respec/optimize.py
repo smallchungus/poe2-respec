@@ -146,9 +146,10 @@ def seek(IN,a,O,free,first=(),also=None,wide=None,told=None):
             assert fit,'no plan survived being applied'; x=max(fit,key=fit.get); p=real(x)
         if not a.auto or not p['refund']: break
         if x!=plan: S.next[1].result(); S.next=x,S.ex.submit(further,a,x,S)
-        again=S.next[1].result()[1]&{n['id'] for n in p['refund']} # a passive that the next levels would take right back is not refunded in the first place
+        new=S.next[1].result()[1]; again=new&{n['id'] for n in p['refund']}
         if not again: break
-        S.keep(again); _,plan=S.best(a.points,a.refund,10,start=(S.top(1,a.points,a.refund) or [''])[0]); rest=[plan]+[y for y in S.top(3,a.points,a.refund) if y!=plan]
+        # A passive that the next levels would take right back is not refunded in the first place. With only that one kept, another one would go in its place and come back too. So everything stays that a tree with those levels still has when all of it may move.
+        _,far=S.best(a.points+10,a.refund,10,start=','.join(map(str,sorted((ids(x)|new)-again-{-i for i in again}))),rough=True); S.keep(again|{n['id'] for n in p['orig']}-{-i for i in ids(far)}); _,plan=S.best(a.points,a.refund,6,start=(S.top(1,a.points,a.refund) or [''])[0]); rest=[plan]+[y for y in S.top(3,a.points,a.refund) if y!=plan]
     connect.swap(O+'/try.xml',O+'/plan.xml'); os.remove(O+'/try.json')
     for n in p['take']+p['refund']+p['orig']: n['val']=val.get(n['id'],0)
     return p,x,S
