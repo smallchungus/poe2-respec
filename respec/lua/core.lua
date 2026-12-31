@@ -61,9 +61,9 @@ do local parse=modLib.parseMod modLib.parseMod=function(l,...) local x,v=condlin
     if x[5] then return {modLib.createMod(x[2],x[3],v,"",when(x[4])),modLib.createMod(x[2],x[3],-v/2,"",when(x[4]),when("DualWielding"))} end return {modLib.createMod(x[2],x[3],v,"",when(x[4]))} end end
 local IN=env("IN"); ISJSON=IN:match("%.json$")~=nil
 function out() build.buildFlag=true runCallback("OnFrame") return build.calcsTab.mainOutput end
--- A full refresh takes 100 ms, mostly for windows nobody sees and mana warnings. look() only works out the chosen skill (3 ms).
+-- A full refresh takes 100 ms, mostly for windows nobody sees and mana warnings. look() only works out the chosen skill (2 ms), without the texts that explain each number.
 -- The calculator reads the build again every time, so fresh() only has to forget old results.
-function look() local C=build.calcsTab C.mainEnv=C.calcs.initEnv(build,"MAIN") C.calcs.perform(C.mainEnv,true) C.mainOutput=C.mainEnv.player.output return C.mainOutput end
+function look() local C=build.calcsTab C.mainEnv=C.calcs.initEnv(build,"MAIN") C.mainEnv.buildBreakdown=false C.calcs.perform(C.mainEnv,true) C.mainOutput=C.mainEnv.player.output return C.mainOutput end
 -- Path of Building works out every skill you have for every number, and all of your other weapon set if a skill uses that. few() leaves out the ones that cannot change the chosen skill:
 -- not always on, and with nothing that reaches other skills, or with that switched off. Takes half the time. What it cannot tell is how many attributes your gems need
 function lasting(g) for _,k in ipairs(g.displaySkillList or {}) do if k.skillTypes[SkillType.Persistent] or k.skillTypes[SkillType.HasReservation] then return true end end end
@@ -507,7 +507,10 @@ EMPS={"Whispers","Infernal"} -- what makes the next attacks stronger
 -- What the loop needs to know about one skill, read once from its own text and numbers
 READ={["cannot_extract_impale"]=true,["active_skill_impale_magnitude_+%_final"]=true} -- gem stats this file reads itself, for audit.lua
 ENGULF={BladeOfNightPlayer=true,NullTrapPlayer=true} -- they leave enemies Engulfed in Darkness
-KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) few(look) local env=build.calcsTab.mainEnv local k=env.player.mainSkill local e=k.activeEffect local id=e.grantedEffect.id local function is(t) return k.skillTypes[SkillType[t]] and true or false end
+-- The first answer for a skill also has everything that facts() reads, so with MEMO on that costs nothing extra
+local ENV do local C=build.calcsTab.calcs local perform=C.perform C.perform=function(e,...) perform(e,...) ENV=e end end
+local function first(g,a) if not MEMO then few(look) return end local C,all=build.calcsTab,MEMO MEMO={} ask(g,a) for k,o in pairs(MEMO) do all[k]=o end MEMO=all C.mainEnv,C.mainOutput=ENV,ENV.player.output end
+KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) first(g,a) local env=build.calcsTab.mainEnv local k=env.player.mainSkill local e=k.activeEffect local id=e.grantedEffect.id local function is(t) return k.skillTypes[SkillType[t]] and true or false end
   p.id=id p.dual=num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 p.strikes=k.skillData.averageBurstHits or 1 p.fan=FAN[id] and RULE[FAN[id]] or 1 p.turns,p.spreads=TURNS[id],SPREADS[id] p.quiet=is"DoesNotBreakStealth" p.hands=k.skillData.doubleHitsWhenDualWielding and num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 and 2 or 1 p.time=num(e.grantedEffect.castTime) p.puts,p.inc,p.more,p.takes,p.spell=0,0,1,is"Attack" and 1 or 0,not is"Attack"
   p.attack,p.melee,p.trap,p.ismark,p.stealth,p.dark,p.less=is"Attack",is"Melee",is"Trapped" or is"ThrowsTrap",is"Mark",is"GrantsStealth",0,1 p.still=not(p.trap or p.ismark or p.stealth or is"UsableWhileMoving" or is"Travel")
   p.eclipse=id=="EclipsePlayer" p.cloud=CLOUD[id] p.deton=is"Detonator" p.firearea=is"Area" and is"Fire" and not is"Persistent" p.strike=is"Strike" p.dagger=e.grantedEffect.weaponTypes and e.grantedEffect.weaponTypes.Dagger or false p.blinds=id=="ShroudPlayer" p.prey=id=="BloodstalkerPlayer" p.darts=id=="ReleaseDartsPlayer" p.calm=p.trap or p.ismark or p.darts p.isspell=is"Spell" p.instant=is"Instant"

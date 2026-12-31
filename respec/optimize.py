@@ -114,10 +114,10 @@ def before(last):
     """What the last plan said, as plans to start from: its steps, and then one more of its next levels each time."""
     try: L=json.load(open(last+'/plan.json',encoding='utf8'))['steps']; now=[x for x in L if len(x)<6]; far=[x for x in L if len(x)>5]; return [','.join('%s%d'%('-'*(x[0]=='refund'),x[3]) for x in now+far[:n] if x[0]!='change') for n in range(len(far),-1,-1)]
     except (TypeError,OSError,ValueError,KeyError,IndexError): return []
-def seek(IN,a,O,free,first=(),also=None,wide=None):
+def seek(IN,a,O,free,first=(),also=None,wide=None,told=None):
     """The best tree for this build, written to plan.xml. Returns the plan, the same as text, and the calculators that are still open.
-    also: the combos are not settled yet, and these (kind, combo) come close to them. All of them look for a tree in one search, in the build wide, which has the gems for all. a gets the combos that win. If those have other skills there is no plan, only the tree."""
-    mine={*names(a.combo,a.clear)}; S=Search(CREW,also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3); rush(1); [x.result() for x in S.up]
+    also: the combos are not settled yet, and these (kind, combo) come close to them. All of them look for a tree in one search, in the build wide, which has the gems for all. a gets the combos that win. If those have other skills there is no plan, only the tree. told: gets the combos as soon as it is likely that they stay, or None when other skills are ahead."""
+    mine={*names(a.combo,a.clear)}; also is None and told and told((a.combo,a.clear)); S=Search(CREW,also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3); rush(1); [x.result() for x in S.up]
     get=lambda plans:(S.real(plans,a.points,a.refund) or (0,''))[1]; start=get(list(first))
     if also is not None: # How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So first comes a tree that may cost one of the two fights a lot, then the best presses on that tree, and then the tree for those
         _,loose=S.best(a.points,a.refund,10,start=start,rough=True); two=S.pair(loose); tops=S.top(12,a.points,a.refund); win=dict(S.combos[i] for i in two); S.play({*two}|S.near(.03),.03); fresh=S.ex.submit(S.values,loose) # what each passive does is only worked out for combos that still can win, since that takes the longest
@@ -125,7 +125,7 @@ def seek(IN,a,O,free,first=(),also=None,wide=None):
         for j in two:
             kind,c=S.combos[j]
             if new[kind][0]!=c: S.swap(next((i for i,(k,_) in enumerate(S.combos) if k==kind and i not in S.live),j),new[kind][0],j)
-        start=get([*tops,*first])
+        now=[win.get(k) and new[k][0] or '' for k in('boss','pack')]; told and told(tuple(now) if {*names(*now)}<=mine else None); start=get([*tops,*first])
     _,plan=S.best(a.points,a.refund,a.secs,start=start); rest=[plan]+[x for x in S.top(3,a.points,a.refund) if x!=plan]
     if also is not None:
         two=S.pair(plan); win=dict(S.combos[i] for i in two); a.combo,a.clear=win.get('boss',''),win.get('pack','')
@@ -215,7 +215,7 @@ def main():
     def note(C,**k):
         with one: C.update(k)
         put(coach=C)
-    def others(IN,boss,pack,C,R=None,wide=None,also=(),done=None):
+    def others(IN,boss,pack,C,R=None,wide=None,also=(),done=None,up=None):
         """Everything that does not change the list: items, the ascendancy, what the area gives, and lines the calculator cannot read. Most of it only needs the combos and their gems, so with R it is worked out while others look for the tree. Shows nothing if the tree brings other combos.
         done: brings the finished plan. The ascendancy waits for that: a small lead that a set has on your old tree can be gone on the new one."""
         try: seen=json.load(open(a.last+'/seen.json',encoding='utf8')); seen=seen if seen['for']==[boss,pack,MATH] else dict(orders=seen.get('orders',[]))
@@ -226,13 +226,13 @@ def main():
             also='|'.join('%s:%s'%x for x in also or ()); ready=lambda:done.result() if done else True
             def rises():
                 p=ready(); f=O+'/plan.xml'
-                if not p: return None
+                if not p or not still(): return None
                 if done and wide and wide!=IN: lua('opt.lua',front=True,IN=wide,OUT=O+'/rival/plan',TAKE=','.join(['%d'%x['id'] for x in p['take']]+['-%d'%x['id'] for x in p['refund']]),TURN=1,POINTS=a.points,W=a.weight,COMBO=a.combo,CLEAR=a.clear); f=O+'/rival/plan.xml'
                 return kept(O,'asc',[open(f,encoding='utf8').read(),a.combo,a.clear,a.weight,also,6],lambda:ascend(f,4,seen.get('asc',''),old,ALSO=also,COMBO=a.combo,CLEAR=a.clear,W=a.weight,ROUND=now['round']))
             if R:
                 asc=ex.submit(rises); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
             if R:
-                up=ex.submit(kept,O,'better',[key,R['first'],R['score'],league],lambda:upgrade(src,a,R,league)); shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); cost=ex.submit(lambda:ready() and wish(O+'/plan.xml',a.combo,a.clear,R['want'])); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
+                shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); cost=ex.submit(lambda:ready() and wish(O+'/plan.xml',a.combo,a.clear,R['want'])); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
                 for k,v in(('gear',lambda:gearlist(joined(shop.result(),kinds.result()),R['level'],league)),('buy',up.result),('wish',cost.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
                 now.update(dull=shop.result()['dull'],asc=(asc.result() or {}).get('prior',''),orders=(asc.result() or {}).get('orders') or old)
                 if due: x,y,_=due.result(); R.update(alone={**R['alone'],**x},near={**R['near'],**y},due=[])
@@ -250,13 +250,13 @@ def main():
         def gems(boss,pack): # which gem to get first. The list does not depend on it, so it comes from one calculator while the others look for the tree
             if not R['steps']: R['steps']=priority(src,front=True,W=a.weight,COMBO=boss,CLEAR=pack,GEM=a.gem,NEW=R['k']['NEW'],FINAL=packed(R['sup']),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in R['raised'].items()),ADD='|'.join(R['add']),OFF='|'.join(R['off']))
             note(C,gems=gemlist(R,R['level'],league))
-        rush(CREW+1); IN=O+'/next.xml'; was=a.combo,a.clear # the search gets its places first
-        with ThreadPoolExecutor(2) as ex:
-            done=Future(); rest=ex.submit(others,IN,*was,C,R,k.get('wide'),k.get('also'),done)
-            try: got=plan(IN,R,C,first,ex.submit(gems,*was),done=done,**k)
-            finally: done.done() or done.set_result(None)
+        rush(CREW+1); IN=O+'/next.xml'; was,mid=(a.combo,a.clear),Future() # the search gets its places first. mid: the press orders can still change for the new tree, and items and the like depend on them, so those wait until that is settled
+        with ThreadPoolExecutor(3) as ex:
+            up=ex.submit(kept,O,'better',[key,R['first'],R['score'],league],lambda:upgrade(src,a,R,league)); done=Future(); rest=ex.submit(lambda:mid.result() and others(IN,*mid.result(),C,R,k.get('wide'),k.get('also'),done,up))
+            try: got=plan(IN,R,C,first,ex.submit(gems,*was),done=done,told=mid.set_result,**k)
+            finally: mid.done() or mid.set_result(None); done.done() or done.set_result(None)
             if isinstance(got,str): rush(0); return got
-            nums=ex.submit(scores,O,IN,a,got[3]); gaps=rest.result() if was==(a.combo,a.clear) else others(IN,a.combo,a.clear,C,R)
+            nums=ex.submit(scores,O,IN,a,got[3]); gaps=rest.result() if mid.result()==(a.combo,a.clear) else others(IN,a.combo,a.clear,C,R,up=up)
             return *got[:8],gaps,*got[9:],nums.result()
     R=kept(O,'road',key,lambda:road(src,a,O,put,earlier(a.last,want,a.gem))); got=full(R)
     if isinstance(got,str): # Combos of other skills are better once they have their own tree. Now they get the supports that are best for them together
