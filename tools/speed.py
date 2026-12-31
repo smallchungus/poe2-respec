@@ -12,7 +12,7 @@ if hasattr(calc,'tell'): # calculators that stay open: count from one question t
     def tell2(p,script,env): at[p]=(script+' '+(env.get('KIND') or env.get('GEMS') and 'gems' or env.get('SERVE') and 'search' or ''),cpu(p._handle),time.time()); return tell(p,script,env)
     def hear2(p,end):
         r=hear(p,end)
-        if end=='END' and p in at: s,c,t=at.pop(p); rows.append((*s.split(' ',1),t-T0,time.time()-t,cpu(p._handle)-c))
+        if r[1] and r[1].startswith('END') and p in at: s,c,t=at.pop(p); rows.append((*s.split(' ',1),t-T0,time.time()-t,cpu(p._handle)-c))
         return r
     calc.tell,calc.hear=tell2,hear2; import search
 else:
