@@ -10,7 +10,7 @@ class Search:
     def __init__(s,n,also=(),**env):
         """also: other combos to do it for at the same time, as (kind, combo). A tree is worth what the best combo of each kind does with it."""
         s.combos=[(k,env[n]) for k,n in(('boss','COMBO'),('pack','CLEAR')) if env.get(n)]; s.main=[*range(len(s.combos))]; s.combos+=also; s.live=[*range(len(s.combos))]; env['ALSO']='|'.join('%s:%s'%x for x in also) or None
-        calc.sit(n,True); calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rough=set(); s.rounds=0; s.seen=s.part=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
+        calc.sit(n,True); calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rough=set(); s.rounds=0; s.seen=s.part=None; s.calm=2; s.sure=False; s.kept=set(); s.strict=env.get('FREE') is None
         def start(i): calc.tell(s.P[i],'opt.lua',dict(env,SERVE=1)); return s.answer(i)
         s.up=[s.ex.submit(start,i) for i in range(n)]
     def answer(s,i):
@@ -48,6 +48,12 @@ class Search:
         """What each passive is worth, seen from this plan."""
         if s.seen!=plan: s.use(plan,Search.rows)
         return {int(i):float(v) for i,v in (x.split(':') for x in s.ask(0,'WORTH')[0].split(';') if x)}
+    def keep(s,passives):
+        """These are not refunded from now on."""
+        s.kept|=passives; s.all(lambda _:('KEEP',','.join(map(str,sorted(s.kept)))))
+    def fits(s,p,points,refunds):
+        """Whether a plan that got a real score keeps the rules."""
+        _,ok,size,back=s.tried[p][:4]; return ok and size<=points and back<=refunds and not (s.kept and s.kept&{-i for i in ids(p)})
     def forget(s): s.tried={}; s.rough=set(); s.seen=s.part=None; s.sure=False
     def real(s,plans,points,refunds):
         """The best of these plans that keeps the rules, as (score, plan). When there are many, all get a glance, and the best ones a proper look, until the best one is a proper one."""
@@ -60,7 +66,7 @@ class Search:
         if len(new)>len(s.P): ask('GLANCE',new); s.rough|=set(new)
         elif new: ask('TRY',new)
         while True:
-            good=sorted(((v,p) for p in dict.fromkeys(plans) for v,ok,size,back in [s.tried[p][:4]] if ok and size<=points and back<=refunds),reverse=True)
+            good=sorted(((s.tried[p][0],p) for p in dict.fromkeys(plans) if s.fits(p,points,refunds)),reverse=True)
             if not good or good[0][1] not in s.rough: return good[0] if good else None
             new=[p for _,p in good[:len(s.P)] if p in s.rough]; ask('TRY',new); s.rough-=set(new)
     def best(s,points,refunds,secs,start='',hold=False,stay=None,rounds=99,rough=False):
@@ -97,7 +103,7 @@ class Search:
         return list(dict.fromkeys(L[:many*len(s.P)]+tops+list(size.values())))
     def top(s,n,points,refunds):
         """The n best plans that keep the rules, out of all that got a real score."""
-        return [p for p,(v,ok,size,back,*_) in sorted(s.tried.items(),key=lambda x:-x[1][0]) if ok and size<=points and back<=refunds][:n]
+        return [p for p in sorted(s.tried,key=lambda p:-s.tried[p][0]) if s.fits(p,points,refunds)][:n]
     def done(s,plan,out):
         """Starts to work a plan out and to write it, and returns a future with it. One calculator does this and answers no more questions here. The last one stays: somebody may still ask, so then another one has to do it."""
         q=s.P.pop() if len(s.P)>1 else None

@@ -1,14 +1,14 @@
 """python tests/test_math.py [BUILD.xml] : every check of the combo math, side by side. About two minutes. Run it after any change to rules.lua, core.lua or packs.lua, and after a new Path of Building.
 PART=2/6 in the environment runs the second of six parts, one for each computer on GitHub."""
 import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
-import json,os,re,subprocess,sys,tempfile,time
+import argparse,json,os,re,subprocess,sys,tempfile,time
 from concurrent.futures import ThreadPoolExecutor
 from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports,wearable,worth
-import calc
+import calc,optimize
 from calc import CALCS,lua
 from quests import ROWS
 from search import Search,ids
-from trees import placed,tree as map_
+from trees import order,placed,tree as map_
 IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else ROOT+'/tests/build.xml'
 def rules(combo): lua(ROOT+'/tests/rules.lua',IN=ROOT+'/tests/build.xml',COMBO=combo); return 'rules hold for '+combo
 def agree(seed): # the formula against the same fight played with dice, once more with Jagged Edge on
@@ -131,7 +131,14 @@ def twice(_): # a look at the sets of skills that did well last time finds what 
     F={}; k=dict(NEW='any',GEM=9,RAISE=1); a=pick(IN,None,None,found=F,**k); b=pick(IN,None,None,parts=2,sets=F,was=(a[0][0],a[1][0]),**k); assert [x[0] for x in a]==[x[0] for x in b],(a,b); return '%d good sets are enough to find %s again'%(sum(map(len,F.values())),a[0][0])
 def finds(_): # the search for a tree: what it says a plan is worth is what it is worth once applied, it keeps to the limits, and one that must be kept is kept
     O=tempfile.mkdtemp(); S=Search(2,IN=ROOT+'/tests/build.xml',POINTS=6,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); v,plan=S.best(6,2,3); more,far=S.best(9,2,2,start=plan,hold=True); assert v>.02 and more>v and ids(plan)<ids(far) and len(ids(far))==len(ids(plan))+3,(v,plan,more,far)
-    p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.0003*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
+    p=S.done(plan,O+'/p').result(); S.close(); assert p['legal'] and not p['lost'] and len(p['take'])-len(p['refund'])<=6 and len(p['refund'])<=2 and abs(p['search']-.004*len(p['refund'])-v)<1e-3 and p['score']>=p['search']-.02,(v,p['search'],p['score']); return 'a tree with %d to take scores %.3f, as the search said'%(len(p['take']),p['score'])
+def settled(_): # a plan refunds nothing that its next levels would take right back, and all of its refunds come before the first new passive. It once refunded 8 passives and then asked for 7 of them again
+    O=tempfile.mkdtemp(); k=dict(COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap',FREE=1); lua('opt.lua',IN=ROOT+'/tests/build.xml',OUT=O+'/a',TAKE='6772,16460,18818,21314,28992,29517,31855,37408,38143,43746,45712,56651,60505,65009',POINTS=14,W=.3,**k); a=argparse.Namespace(points=2,refund=99,weight=.9,skill=None,combo=k['COMBO'],clear=k['CLEAR'],auto=True,last=None,secs=3)
+    real=optimize.further; asked=[]
+    def once(a,plan,S): # the first time, the next levels want one of the refunded passives back
+        start,new=real(a,plan,S); asked or asked.append(-min(ids(plan))); return start,new|({asked[0]} if len(asked)==1 and not S.kept else set())
+    optimize.further=once; p,plan,S=optimize.seek(O+'/a.xml',a,O,1); optimize.further=real; new=S.next[1].result()[1]; S.close(); gone={n['id'] for n in p['refund']}; L=[k for k,_ in order(p)]
+    assert asked[0]>0 and gone and asked[0] not in gone and not new&gone and L==sorted(L),(asked,gone,new,L); return '%d refunds first, then %d to take, and none of them comes back'%(len(gone),len(p['take']))
 def guess(_): # the search guesses what a skill does behind a War Banner from what it did before. A passive that does nothing changes nothing there. It once looked like every one of them cost damage, since the guess forgot the speed
     o=tempfile.mkdtemp()+'/b.xml'; grow(ROOT+'/tests/build.xml',o,NEW='War Banner',GEM=11); S=Search(1,IN=o,POINTS=5,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); [x.result() for x in S.up]; S.values(''); rows=re.findall(r'[+-](\d+):([^;]+)',Search.rows); S.close(); Search.rows=Search.known=''
     N=map_('Ranger')['nodes']; idle=[N[i]['name'] for i,_ in rows if all(re.search('Flask|Blind|Cost Efficiency',l) for l in N[i].get('stats') or [''])]; assert rows and not idle,(len(rows),idle[:9]); return '%d passives do something next to a War Banner, and none of those are for flasks, blinding or costs'%len(rows)
@@ -157,7 +164,7 @@ C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,road,modest,third,stays,extras,guess,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,swarms,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
+        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,road,modest,third,stays,extras,guess,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds,settled)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,swarms,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
         if any(f is tree for f,_ in JOBS): best=ex.submit(pick,IN,None,None)
         def timed(f,x): t=time.time(); r=f(x); return '%s  (%s, %.0f s)'%(r,f.__name__,time.time()-t)
         for f,j in [(f,ex.submit(timed,f,x)) for f,x in JOBS]:
