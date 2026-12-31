@@ -27,7 +27,7 @@ def report(O,IN,a,p,steps,each,nxt,C,gaps,walk,find,pic,nums=None):
     """Writes down everything there is to say about the plan. nums: what scores() says about it."""
     nums=scores(O,IN,a,p) if nums is None else nums; w=[]
     if nums:
-        b0,n0,n1,*n2=nums; got=p['skills'][0]['after']; assert abs(n1[0]/got-1)<.02,('saved file scores differently',n1[0],got); assert not n2 or abs(n2[0][0]/p['skills'][1]['after']-1)<.02,('saved file clears differently',n2,p['skills'][1]); p['dmg0']=n0[0]/max(b0[0],1)-1
+        b0,n0,n1,*n2=nums; got=p['skills'][0]['after']; w+=['The saved build gives %.4g when it is opened again, and the plan said %.4g. Something is worked out in two ways, so please report it.'%x for x in [(n1[0],got)]+[(n[0],p['skills'][1]['after']) for n in n2] if abs(x[0]/x[1]-1)>.02]; p['dmg0']=n0[0]/max(b0[0],1)-1
         if not a.clear and p['dmg']>.05 and p['dmg0']<p['dmg']*.6: w.append('Most of the damage gain is resistance penetration. If curses or exposure already lower enemy resistance, expect about %+.0f%%, not %+.0f%%.'%(p['dmg0']*100,p['dmg']*100))
     if p.get('impale'): w.append('This build uses Impale. Path of Building does not count Impale damage yet, so the real damage is higher, and Impale passives and items look worse here than they are. Fill in the combo you use, and Impale gets counted.')
     pc=lambda k:(p['after'][k]/p['before'][k]-1)*100 if p['before'][k] else 0

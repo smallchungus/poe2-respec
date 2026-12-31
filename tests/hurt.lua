@@ -9,4 +9,7 @@ local dmg=get("100% increased Damage if you have been Hit Recently") assert(same
 do local IT=build.itemsTab get() local s=setcombo("Viper Strike x3") local function sick(slot) local ov={} if slot then local it=new("Item"):Item(IT.items[IT.slots[slot].selItemId]:BuildRaw().."\n200% increased Physical Damage") it:BuildModList() ov={repSlotName=slot,repItem=it} end
     local p,x=s.parts[1],{} pickskill(p.g,p.a) venom(x,CF(ov,false,nil,true)) return x.vd,x.keep end
   local none,main,off=sick(),sick("Weapon 1"),sick("Weapon 2") assert(none>0 and main>none*1.2 and math.abs(main/off-1)<.01,"Poison of two weapons: "..none..", better main hand "..main..", better off hand "..off) end
+-- A long line comes in two halves. They count as one, also after the item was saved, and each of two weapons only does it for its own Hits
+do local IT=build.itemsTab local raw=IT.items[IT.slots["Weapon 1"].selItemId]:BuildRaw().."\nAmbushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to 30% of Damage dealt" local function blood(r) local it=new("Item"):Item(r) return impbonus({repSlotName="Weapon 1",repItem=it}).blood,it:BuildRaw() end
+  local once,saved=blood(raw) local again=blood(saved) assert(once==15 and again==15 and saved:find("Corrupted Blood on Hit equal"),"Corrupted Blood of one of two weapons: "..tostring(once).." and "..tostring(again)) end
 print("RES ok")
