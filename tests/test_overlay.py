@@ -4,7 +4,7 @@ import copy as cp,ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test
 src=os.path.abspath(sys.argv[1]); D=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
-r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; st=dict(x=5000,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1)); seen=[]; browse=overlay.browse; overlay.browse=seen.append
+r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1),'no game'); seen=[]; browse=overlay.browse; overlay.browse=seen.append
 def words(w): return [x.cget('text') for x in w.winfo_children() if isinstance(x,tk.Label)]+[t for x in w.winfo_children() for t in words(x)]
 def run(n,done):
     t=time.time()
@@ -14,15 +14,17 @@ for t in('Combo','Tree','Gems','Gear','Quests'): o.open(t); r.update(); size.app
 assert len({w for w,_ in size})==1,size # it does not change width when you switch
 V=p['coach'].get('gear',{}).get('search') or []; got=[]; copy,o.copy=o.copy,got.append; o.open('Gear'); r.update() # not the real clipboard, somebody may be using it
 for w,t in V: next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==w).event_generate('<Button-1>'); r.update(); assert got[-1]==t and w+': copied' in words(o.view),(w,got)
-o.copy=copy
+o.copy=copy; was,o.worn=o.worn,[dict(inventoryId='Ring',name='Icefang Orbit',baseType='Iron Ring',rarity='Unique'),dict(inventoryId='Ring2',name='',baseType='Sapphire Ring',rarity='Magic')]; q=dict(name='Icefang Orbit',slot='Ring 2')
+assert o.swap(q)==('Second Icefang Orbit','Instead of your Sapphire Ring.') and o.swap(dict(q,slot='Ring 1'))==('Icefang Orbit','Instead of your Icefang Orbit.') and o.swap(dict(q,name='Beetlebite',slot='Boots'))==('Beetlebite','Boots.'); o.worn=was
 # every button and link there is, one at a time
 def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
 def buttons(): return [x for x in every(o.body) if str(x.cget('cursor'))=='hand2' and x.winfo_manager()]
 pages=[]; page,overlay.page=overlay.page,pages.append; o.copy=lambda t=None:got.append(t or o.word(o.at)); was=cp.deepcopy(st); n=0; late=next((k for k,x in enumerate(p['steps']) if len(x)>5),0)
 for tab,at,k in[(t,0,{}) for t in('Combo','Tree','Gems','Gear','Quests')]+[('Combo',0,dict(all=True)),('Tree',2,dict(list=True)),('Tree',late,{}),('Tree',len(p['steps']),{})]+[('Tree',1,dict(big=True))]:
+    o.resize(744 if 'big' in k else 372,None); was.update(wide=o.width)
     i=0
     while True:
-        st.clear(); st.update(cp.deepcopy(was),big='big' in k); o.all,o.list,o.at,o.got=k.get('all',False),k.get('list',False),min(at,len(p['steps'])),None; o.open(tab); o.level=0; o.mid=[0,0]; r.update(); b=buttons()
+        st.clear(); st.update(cp.deepcopy(was)); o.width==was['wide'] or o.resize(was['wide'],None); o.all,o.list,o.at,o.got=k.get('all',False),k.get('list',False),min(at,len(p['steps'])),None; o.open(tab); o.level=0; o.mid=[0,0]; r.update(); b=buttons()
         if i>=len(b): break
         name=b[i].cget('text'); look=lambda:(o.tab,o.at,o.level,str(o.mid),o.all,o.list,o.spare,len(seen),len(pages),len(got),json.dumps(st)); a=look(); b[i].event_generate('<Enter>'); b[i].event_generate('<Button-1>'); r.update(); assert not broken,(tab,name,broken); assert look()!=a or name==tab or name=='Back' and not o.at or name=='Next' and o.at==len(p['steps']),(tab,at,name,'does nothing'); i+=1; n+=1
 assert pages and set(pages)=={o.out+'/plan.html'} and all(u.startswith((overlay.WIKI,overlay.TRADE)) for u in seen),(pages,seen); print('%d buttons work, %d different links'%(n,len(set(seen)))); '--links' in sys.argv and print('\n'.join(sorted(set(seen))))
@@ -31,6 +33,21 @@ o.open('Tree'); n=len(p['steps']); [o.go(1) for _ in range(n+3)]; assert o.at==n
 if n>2: o.list=True; o.show(); r.update(); names=[x[1] for x in p['steps']]; k=next(k for k in range(1,n) if names[k] in words(o.view) and names.count(names[k])==1); next(x for f in o.view.winfo_children() if isinstance(f,tk.Frame) for x in f.winfo_children() if x.cget('text')==names[k]).event_generate('<Button-1>'); r.update(); assert o.at==k and not o.list; o.go(-k) # the list opens a step on the map
 look=ctypes.windll.user32.GetWindowLongW(ctypes.c_void_p(int(o.w.frame(),16)),-20); assert look&0x08000000 and not look&0x80 and o.w.title()!=r.title(),hex(look) # OBS can record it, and it still never takes focus
 o.open('Combo'); r.update(); tall=o.w.winfo_height(); o.hide(); r.update(); assert o.w.winfo_height()<60; o.result(['ok','Ring 2','Old Ring','5','2','2','']); assert 'Better' in o.title.cget('text'); o.hide(); r.update(); assert o.w.winfo_height()>=tall
+# any size you drag it to: nothing sticks out, what does not fit scrolls, the map takes the rest, and it is still that size the next time
+def pull(x,y,dx,dy):
+    a,b=o.w.winfo_rootx()+x,o.w.winfo_rooty()+y; [o.grip.event_generate(t,rootx=a+i*dx//4,rooty=b+i*dy//4) for t,i in(('<Button-1>',0),*(('<B1-Motion>',i) for i in(1,2,3,4)),('<ButtonRelease-1>',4))]; [r.update() for _ in range(3)]; assert not broken,broken
+def inside():
+    out=[(x.cget('text'),x.winfo_rootx()+x.winfo_reqwidth()-o.port.winfo_rootx()-o.width) for x in every(o.view) if isinstance(x,tk.Label) and x.winfo_ismapped() and x.winfo_rootx()+x.winfo_reqwidth()>o.port.winfo_rootx()+o.width+2 and x.master is not o.map]; assert not out,(o.tab,o.width,out)
+def dims(): return o.w.winfo_width(),o.w.winfo_height()
+o.resize(372,None); o.open('Combo'); r.update(); w,h=dims()
+for wide in(324,372,540,744):
+    o.resize(wide,None); wide=max(wide,o.least)
+    for t in('Combo','Tree','Gems','Gear','Quests'): o.open(t); [r.update() for _ in range(3)]; inside(); assert o.w.winfo_width()==wide+32 and o.w.winfo_rooty()+o.w.winfo_height()<=r.winfo_screenheight(),(t,wide,dims())
+o.resize(372,None); o.open('Tree'); [r.update() for _ in range(3)]; w,h=dims(); m=o.high; pull(w-5,h-5,120,90); assert dims()==(w+120,h+90) and o.high>m+60 and (st['wide'],st['tall'])==(492,h+90),(dims(),w,h,o.high,m,st)
+right=o.w.winfo_x()+dims()[0]; pull(4,200,-48,0); assert dims()[0]==w+168 and o.w.winfo_x()+dims()[0]==right,(dims(),right)
+o.open('Gems'); r.update(); pull(200,dims()[1]-4,0,-900); assert dims()[1]<300 and o.port.yview()[1]<1,(dims(),o.port.yview()); o.view.event_generate('<MouseWheel>',delta=-120); r.update(); assert o.port.yview()[0]>0; o.open('Combo'); r.update(); assert o.port.yview()[0]==0
+x=dict(st); two=overlay.Overlay(r,O,x,lambda:None,lambda:None,'no game'); [r.update() for _ in range(3)]; assert two.w.winfo_width()==dims()[0] and two.w.winfo_height()<300,'it forgot its size'; two.live=False; two.p.kill(); two.w.destroy()
+o.hide(); [r.update() for _ in range(2)]; assert dims()[1]<60; o.hide(); [r.update() for _ in range(2)]; assert 100<dims()[1]<300; o.resize(372,None); [r.update() for _ in range(3)]; assert dims()[0]==w and st['tall'] is None
 # the log: a new area, a level and a quest book show up while you play
 import quests
 f=D+'/Client.txt'; o.log=quests.Log(o.log.name or 'Someone',f); say=lambda k,t:open(f,'a',encoding='utf8').write('2026/12/25 15:37:32 1 a [%s Client 1] %s\n'%(k,t)); say('INFO',': %s (Shadow) is now level 2'%o.log.name); o.log.read(); q=p['ask']; n=o.free()

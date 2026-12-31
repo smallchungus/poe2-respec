@@ -8,10 +8,11 @@ from calc import H,ROOT,WEIGHT
 from trees import landmark
 from treemap import Map
 import connect,quests as Q
-from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,doing
+from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LEAST,LINE,WIDE,doing
 from paint import Paint
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
 MIX=GOLD
+WORN={'Main hand':'Weapon','Off hand':'Offhand','Second weapon set':'Weapon2','Ring 1':'Ring','Ring 2':'Ring2','Body Armour':'BodyArmour','Helmet':'Helm'} # what the game calls these places
 KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
 WIKI,TRADE='https://www.poe2wiki.net/index.php?search=','https://www.pathofexile.com/'
 def wiki(n): return WIKI+urllib.parse.quote_plus(n) # the wiki's search goes straight to a page with that name, and lists others if there is none
@@ -22,8 +23,10 @@ def page(f):
     os.startfile(f) if bad or not os.path.isfile(b.value) else subprocess.Popen([b.value,pathlib.Path(f).absolute().as_uri()])
 def verdict(d,life,hit,warn):
     """Percent changes -> (headline, colour). Defence is the mean of effective life and biggest hit survived."""
-    s=(life+hit)/2
+    s=(life+hit)/2; less=re.search(r'\d charm slots? less',warn)
     if 'needs level' in warn or 'short ' in warn: return "Can't wear it yet",MIX
+    if less and max(d,s)<5: return 'Not worth it: '+less[0],BAD # ponytail: nothing counts what your charms do, so a slot is taken as worth 5%
+    if abs(d)<.5 and min(life,hit)<-.5 and max(life,hit)>.5: return 'Better for %s hits, worse for %s ones'%(('big','small') if hit>life else ('small','big')),MIX
     if abs(d)<.5 and abs(s)<.5: return 'No real change',DIM
     if d>-.5 and s>-.5: return 'Better',GOOD
     if d<.5 and s<.5: return 'Worse',BAD
@@ -32,27 +35,30 @@ def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay(Map):
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.map=s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.map=s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0; s.due=s.held=None; s.cut=0; s.fixed=state.get('tall')
         w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.fonts(root)
-        f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
-        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
+        f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); s.base=tk.Frame(f,bg=BG); s.base.pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
+        s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'PoE2 Respec',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
         t.bind('<Button-1>',lambda e:setattr(s,'grab',(e.x_root-w.winfo_x(),e.y_root-w.winfo_y()))); t.bind('<B1-Motion>',lambda e:w.geometry('+%d+%d'%(e.x_root-s.grab[0],e.y_root-s.grab[1]))); t.bind('<ButtonRelease-1>',lambda e:s.keep())
-        s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,s.view,foot=(tk.Frame(s.body,bg=BG) for _ in range(3)); s.tabs.pack(fill='x',pady=(10,0)); s.view.pack(fill='x',pady=(12,0)); foot.pack(fill='x',pady=(14,0))
+        w.update_idletasks(); s.least=max(LEAST,-(-bar.winfo_reqwidth()//12)*12); s.width=s.fits(state.get('wide') or WIDE); s.body=tk.Frame(f,bg=BG); s.body.pack(fill='x'); s.tabs,foot=(tk.Frame(s.body,bg=BG) for _ in range(2)); s.port,s.view=s.scroll(s.body,6); s.tabs.pack(fill='x',pady=(10,0)); s.port.pack(pady=(12,0)); foot.pack(fill='x',pady=(14,0))
         tk.Frame(foot,bg=CARD,height=1).pack(fill='x',pady=(0,8)); s.item=s.say(foot,'',10,DIM); s.more=s.say(foot,'',9,DIM); s.wear=s.chip(foot,'I put it on',FG,CARD,lambda:s.ask('WEAR'))
+        p=Paint(14,14,BG); [p.disc(x,y,1.3,'#5b6478') for x,y in((11,3),(7,7),(11,7),(3,11),(7,11),(11,11))]; s.dots=p.photo(); g=s.grip=tk.Label(w,image=s.dots,bg=BG,bd=0,cursor='size_nw_se'); [x.bind('<Configure>',s.later,add='+') for x in(s.view,foot,bar)]
+        for x in(f,g): x.bind('<Button-1>',s.press_); x.bind('<B1-Motion>',s.pull); x.bind('<ButtonRelease-1>',s.let); x.bind('<Double-Button-1>',lambda e:any(s.edge(e)) and s.resize(WIDE,None))
+        f.bind('<Motion>',lambda e:f.config(cursor={(0,0):'',(0,1):'size_ns',(1,1):'size_nw_se',(-1,1):'size_ne_sw'}.get(s.edge(e),'size_we')))
         s.load(out); s.check(); w.title('PoE2 Respec overlay'); w.update_idletasks(); h=ctypes.c_void_p(int(w.frame(),16)); U.SetWindowLongW(h,-20,U.GetWindowLongW(h,-20)&~0x80|0x08000000); [ctypes.windll.dwmapi.DwmSetWindowAttribute(h,k,ctypes.byref(ctypes.c_int(v)),4) for k,v in((33,2),(34,int(LINE[5:7]+LINE[3:5]+LINE[1:3],16)))]; s.tick() # never takes focus from the game, and is not a tool window: OBS does not list those. 33 and 34: round corners and a thin edge, on Windows 11
     def flow(s,chips):
         """Chips next to each other, on as many lines as they need."""
         left=0
         for k in chips:
             n=s.size(k[0],k[4] if len(k)>4 else None)[1]+6
-            if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE
+            if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=s.width
             s.chip(row,*k).pack(side='left',padx=(0,6)); left-=n
     def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10,cmd=None,at=None):
         """Something on the left, a short word on the right, and maybe a place to buy it."""
         r=tk.Frame(at or s.view,bg=BG); r.pack(fill='x',pady=pady)
         if url: s.link(r,'Buy',lambda:browse(url),side='right',padx=(10,0))
         if right: s.link(r,right,cmd,rfg,side='right',padx=(10,0)) if cmd else s.say(r,right,9,rfg,side='right',padx=(10,0))
-        l=s.say(r,left,size,fg,bold,wrap=WIDE-(s.font.measure(right)+14 if right else 0)-(40 if url else 0),side='left')
+        l=s.say(r,left,size,fg,bold,wrap=s.width-(s.font.measure(right)+14 if right else 0)-(40 if url else 0),side='left')
         if link: l.config(cursor='hand2'); l.bind('<Button-1>',lambda e:browse(wiki(link)))
     def head(s,t,right='',cmd=None): s.line(t,right,DIM,GOLD,True,pady=(14 if s.view.winfo_children() else 0,5),size=9,cmd=cmd)
     # what is on screen
@@ -62,9 +68,11 @@ class Overlay(Map):
         f=out+'/input.json'; name=json.load(open(f,encoding='utf8')).get('name') if os.path.isfile(f) else None
         if s.log is None or s.log.name!=name: s.log=Q.Log(name); s.log.read()
         s.spare=s.free()
-        if s.steps:
-            s.grow(p); every=[tk.Frame(s.root,bg=BG) for _ in s.steps]; [s.about(f,i,len(s.steps)) for i,f in enumerate(every)]; s.root.update_idletasks(); s.tall=max(f.winfo_reqheight() for f in every); [f.destroy() for f in every] # room for the longest text, so that nothing moves from step to step
+        if s.steps: s.grow(p); s.room()
         s.show()
+    def room(s):
+        """How high the text of each step is. The map is higher over a short one, so that nothing else moves from one to the next."""
+        every=[tk.Frame(s.root,bg=BG) for _ in range(len(s.steps)+1)]; [s.about(f,i,len(s.steps)) for i,f in enumerate(every[:-1])]; s.say(every[-1],'All done.',13,GOOD,True); s.root.update_idletasks(); s.tall=[f.winfo_reqheight() for f in every]; [f.destroy() for f in every]
     def show(s):
         have=['Combo','Tree']+[t for t,k in(('Gems','gems'),('Gear','gear')) if s.coach.get(k)]+['Quests']*bool(s.gifts); s.tab=s.tab if s.tab in have else 'Combo'
         for x in s.tabs.winfo_children()+s.view.winfo_children(): x.destroy()
@@ -76,7 +84,40 @@ class Overlay(Map):
         else: s.go_.pack(side='right',padx=(0,6))
         if not s.small and not s.job: s.title.config(text='PoE2 Respec',fg=DIM)
         if s.note and not s.job: s.say(s.view,s.note,9,BAD,pady=(10,0))
-    def open(s,t): s.tab=t; s.show()
+        s.later()
+    def open(s,t): s.tab=t; s.port.yview_moveto(0); s.show()
+    # its size
+    def fits(s,wide): return max(s.least,min(s.root.winfo_screenwidth()-60,wide//12*12))
+    def later(s,*_): s.due=s.due or s.root.after_idle(s.fit)
+    def fit(s):
+        """As high as what is in it, or as you dragged it. What does not fit scrolls, but first the map gives way, or takes what is left."""
+        if not s.live: return
+        s.base.config(width=min(s.width,WIDE)); s.port.itemconfig('all',width=s.width); s.w.update_idletasks(); s.due=None
+        if s.small: return s.grip.place_forget()
+        c,m=s.port,s.map; need=s.view.winfo_reqheight(); room=(s.fixed or max(300,s.root.winfo_screenheight()-s.w.winfo_y()-48))-s.w.winfo_reqheight()+c.winfo_reqheight(); s.grip.place(relx=1,rely=1,x=-4,y=-4,anchor='se')
+        if m and m.winfo_exists():
+            high=max(160,s.high+room-need); high=high if s.fixed else min(high,s.most)
+            if high!=s.high: need+=high-s.high; s.high=high; s.cut=s.most-high; m.config(height=high); s.draw()
+        c.config(width=s.width,height=max(60,room if s.fixed else min(room,need)))
+    def resize(s,wide,tall,done=True):
+        """Everything again at another size. tall: None for as high as it needs. While you still drag, what is slow waits."""
+        wide=s.fits(wide); new=wide!=s.width; s.width,s.fixed=wide,tall and max(260,tall); [l.config(wraplength=wide) for l in(s.title,s.item,s.more)]
+        if not tall: s.cut=0
+        s.due=s.due or 'now'
+        if done and s.steps: s.room()
+        if new or done: s.show()
+        s.fit(); done and s.keep()
+    def edge(s,e):
+        """The side of the window under the mouse: -1 for left and 1 for right, and 1 for the bottom."""
+        x,y,w,h=e.x_root-s.w.winfo_rootx(),e.y_root-s.w.winfo_rooty(),s.w.winfo_width(),s.w.winfo_height(); n=28 if y>h-12 else 14; a=0 if s.small else -1 if x<n else x>w-n; return int(a),int(not s.small and y>h-(28 if a else 12))
+    def press_(s,e): s.held=(*s.edge(e),e.x_root,e.y_root,s.width,s.w.winfo_height(),s.w.winfo_x()+s.w.winfo_width()); s.moved=False
+    def pull(s,e):
+        a,d,x,y,w,h,right=s.held
+        if not(a or d): return
+        s.moved=True; s.resize(w+a*(e.x_root-x),h+e.y_root-y if d else s.fixed,False)
+        if a<0: s.w.geometry('+%d+%d'%(right-s.width-32,s.w.winfo_y()))
+        s.w.update_idletasks()
+    def let(s,e): s.moved and s.resize(s.width,s.fixed)
     def combo(s):
         p=s.plan; g=s.coach.get('gems') or {}; need={d['skill'] for d in g.get('list') or [] if d['new']}; keys={n:KEYS.get(k,k) for k,n in p.get('keys') or []}; done=[x.get('after') for x in p.get('skills') or [] if isinstance(x,dict)]; worth=done if len(done)==2 else p.get('worth') or [0,0]
         dry,wait=(p.get('mana') or [None,None])[:2]; low=any(d['gain']=='mana' or 'not mana' in d['note'] for d in g.get('todo') or [])
@@ -110,10 +151,10 @@ class Overlay(Map):
         r=tk.Frame(s.view,bg=BG); r.pack(fill='x'); wide=max(s.size(t)[1] for t in('%d of %d'%(n,n),'Next levels')); s.chip(r,'Back',FG if i else DIM,CARD,lambda:s.go(-1)).pack(side='left'); s.chip(r,'%d of %d'%(i+1,now) if i<now else 'Next levels' if i<n else 'List',DIM,BG,lambda:(setattr(s,'list',not s.list),s.show()),wide=wide).pack(side='left'); s.chip(r,'Next',BG if i<n else DIM,GOLD if i<n else CARD,lambda:s.go(1)).pack(side='left')
         if i<n: s.chip(r,'Copy name',FG,CARD,s.copy).pack(side='right')
         if s.list: return s.listed(now)
-        s.chart(i,now); f=tk.Frame(s.view,bg=BG,height=s.tall); f.pack_propagate(False); f.pack(fill='x',pady=(10,0)); s.about(f,i,now) if i<n else s.say(f,'All done.',13,GOOD,True)
+        s.chart(i,now); f=tk.Frame(s.view,bg=BG); f.pack(fill='x',pady=(10,0)); s.about(f,i,now) if i<n else s.say(f,'All done.',13,GOOD,True)
     def about(s,f,i,now):
         """What a step is, and what it does for you."""
-        a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=WIDE-60); s.say(r,name,13,FG,True,wrap=WIDE-60)
+        a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=s.width-60); s.say(r,name,13,FG,True,wrap=s.width-60)
         for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1),at=f)
         if d and a=='take': r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
         if w and w[0]: s.say(f,w[0][:1].upper()+w[0][1:],9,DIM,pady=(6,0))
@@ -137,14 +178,17 @@ class Overlay(Map):
         if g['unused']: s.say(s.view,'Not needed: '+', '.join(g['unused']),9,DIM,pady=(6,0))
         if s.coach.get('buy'): s.head('Worth getting')
         for d in s.coach.get('buy') or []: s.line(d['skill'],url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
+    def swap(s,d):
+        """What to buy, and which of the things you wear it is for."""
+        on={i.get('inventoryId'):i for i in s.worn or []}; old=on.pop(WORN.get(d['slot'],d['slot']),None); two=any(i.get('name')==d['name'] for i in on.values())
+        return 'Second '*two+d['name'],'Instead of your %s.'%(old['name'] if old.get('rarity')=='Unique' else old.get('baseType') or old['typeLine']) if old else d['slot']+'.'
     def gear(s):
         g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
         if V: s.head('Vendor search: click, then Ctrl+V in the shop'); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V])
         if B or g['uniques']: s.head('Buy')
         for d in B[:2]:
-            s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=(0,0 if d.get('play') else 4))
-            for t,x in d.get('play') or []: s.say(s.view,'Then on %s: %s'%(t,x),9,DIM,pady=(0,4))
-        for d in g['uniques'][:3]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
+            n,old=s.swap(d); s.line(n,d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,' '.join([old]+['Then on %s: %s.'%(t,x) for t,x in d.get('play') or []]),9,DIM,pady=(0,5))
+        for d in g['uniques'][:3]: n,old=s.swap(d); s.line(n,d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=0); s.say(s.view,old,9,DIM,pady=(0,5))
         A=[d for d in g.get('armour') or [] if d['gain']][:2]
         if g['lines'] or A: s.head('Look for')
         for d in A: s.line('%s: %s'%(d['slot'],d['kind'].lower()),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=(0,3))
@@ -259,13 +303,13 @@ class Overlay(Map):
         if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',DIM,''
         elif r[0]=='worn': h,c,m='Hover an item, press Ctrl+C',DIM,'Compared with what you wear now.'
         elif r[0]=='ok':
-            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life %+.0f%%    Biggest hit %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
+            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life: small hits %+.0f%%, big hits %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
         else: h,c,m=r[1],DIM,''
         s.item.config(text=h,fg=c,font=('Segoe UI Semibold',12) if r[0]=='ok' else ('Segoe UI',10)); s.more.config(text=m)
         if s.small and r[0]=='ok': s.title.config(text='%s: damage %+.0f%%, life %+.0f%%'%(h,d,l),fg=c)
     def hide(s):
         """Down to the title bar and back. An item you check still shows up there."""
-        s.small=not s.small; s.body.pack_forget() if s.small else s.body.pack(fill='x'); s.min.config(text='Show' if s.small else 'Hide'); s.title.config(text='PoE2 Respec',fg=DIM)
+        s.small=not s.small; s.body.pack_forget() if s.small else s.body.pack(fill='x'); s.min.config(text='Show' if s.small else 'Hide'); s.title.config(text='PoE2 Respec',fg=DIM); s.later()
     def word(s,i):
         """What to search for in the game's tree. Small passives share their names, so then it is the big one next to it."""
         n=s.steps[i][3]; return s.steps[i][1].split(' (borrowed')[0] if n not in s.P or s.T['nodes'][str(n)].get('isNotable') else s.T['nodes'][str(landmark(n,s.own(i),s.T,s.P))]['name']
@@ -273,7 +317,7 @@ class Overlay(Map):
         s.at=max(0,min(s.at+d,len(s.steps))); s.mid=s.pick=s.over=None; s.show()
         if s.out==s.state.get('out'): s.state['step']=s.at; s.save()
     def copy(s,t=None): s.root.clipboard_clear(); s.root.clipboard_append(t or s.word(s.at)); s.root.update(); s.seq=U.GetClipboardSequenceNumber()
-    def keep(s): s.state.update(x=s.w.winfo_x(),y=s.w.winfo_y()); s.save()
+    def keep(s): s.state.update(x=s.w.winfo_x(),y=s.w.winfo_y(),wide=s.width,tall=s.fixed); s.save(); s.later()
     def close(s):
         s.live=False; s.p.kill()
         if s.job and s.job['p'].poll() is None: subprocess.run(['taskkill','/T','/F','/PID',str(s.job['p'].pid)],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
