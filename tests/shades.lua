@@ -1,5 +1,5 @@
 -- Shades that act by themselves, and the blades of Blade Vortex. Each part of the fight is counted by hand here.
-dofile((LIB:gsub('lib.lua','core.lua'))) RULE.slip=0 local get=function(g,a) pickskill(g,a) return CF({},false,nil,true) end
+dofile((LIB:gsub('lib.lua','core.lua'))) RULE.slip,RULE.pace=0,{1} local get=function(g,a) pickskill(g,a) return CF({},false,nil,true) end
 local function v(text,near) local c=setcombo(text) c.B=impbonus({}) local a=skilldmg(c,get,true,{}) local b=replay(c,get,{}) assert(math.abs(b/a-1)<(near or .1),text..": formula "..a.." and replay "..b.." disagree") local P={} for _,p in ipairs(c.parts) do P[p.name]=p end return a,c,P end
 -- Supports that do something of their own. GEMS: what sits on which skill, formula next to dice, and on packs that it helps.
 if os.getenv("GEMS") then local function put(skill,...) for _,g in ipairs(G) do if g.gemList[1] and g.gemList[1].nameSpec==skill then local L=g.gemList while #L>1 do table.remove(L) end for _,name in ipairs{...} do for id,d in pairs(data.gems) do if d.name==name then L[#L+1]={nameSpec=name,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1,gemId=id,skillId=d.grantedEffectId,variantId=d.variantId} end end end assert(#L==1+select("#",...),skill) build.skillsTab:ProcessSocketGroup(g) KNOWN={} fresh() return end end error("no "..skill) end

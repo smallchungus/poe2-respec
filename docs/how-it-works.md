@@ -29,7 +29,7 @@ Name the skills you want to play with, like `Shroud, Blade Vortex`, and the comb
 
 Pick "I type it" under Options, or leave out `--auto`, to have your own combos scored as they are.
 
-To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. It is scored over one boss fight of about 10 seconds: every charge is ready at the start, then the combo repeats, and all damage is divided by all time. The boss may die up to 2 seconds sooner or later, so what you do near the end counts for less. Passives are then picked for the combo and not for one skill.
+To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab x4`. It is scored over one boss fight of about 10 seconds: every charge is ready at the start, then the combo repeats, and all damage is divided by all time. The boss may die up to 2 seconds sooner or later, so what you do near the end counts for less. Nobody presses keys perfectly either, so the fight is played at four paces, up to 6% slower than possible, and the damage is the average. That is a guess too. Passives are then picked for the combo and not for one skill.
 
 - Add the time you spend moving, like `Dagger Stab x4, Dodge 2s`. You deal no hits then, but burns keep ticking and cooldowns keep running. If you were waiting for a cooldown anyway, dodging costs nothing. Poison keeps ticking until it runs out.
 - Some skills can be used while walking, like Cobra Lash or traps. Type those in place of the dodge, for example `Dagger Stab x4, Cobra Lash x4`.
