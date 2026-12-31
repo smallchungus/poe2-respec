@@ -8,7 +8,7 @@ def doing(q,say,since):
     """What to show while a plan is being made, and its color. Nobody has to wait for what comes after the final list, so that is without the seconds."""
     return ('Your list is final. Adding %s'%q['busy'],GOOD) if q.get('sure') and q.get('busy') else ('%s... %d s'%(q.get('busy') or say,time.time()-since),GOLD)
 class Look:
-    def fonts(s,root): s.font=fonts.Font(root,font=('Segoe UI',10)); s.bold=fonts.Font(root,font=('Segoe UI Semibold',9))
+    def fonts(s,root): s.font=fonts.Font(root,font=('Segoe UI',10)); s.bold=fonts.Font(root,font=('Segoe UI Semibold',9)); s.tiny=fonts.Font(root,font=('Segoe UI',9))
     def say(s,at,text,size=10,fg=FG,bold=False,pady=0,wrap=WIDE,**k):
         l=tk.Label(at,text=text,bg=at['bg'],fg=fg,font=('Segoe UI Semibold' if bold else 'Segoe UI',size),justify='left',anchor='w',wraplength=wrap,bd=0,padx=0,pady=0); l.pack(fill='x',pady=pady,**k); return l
     def chip(s,at,text,fg,bg,cmd=None,key=None,wide=None,high=28):

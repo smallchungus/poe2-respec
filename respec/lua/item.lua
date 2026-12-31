@@ -1,4 +1,4 @@
--- Item check for the overlay. env: IN build, W damage weight, COMBO, CLEAR and GEAR as in core.lua and opt.lua. One line in = item text with "\1" for line breaks, or WEAR. One line out = "ITEM ..."
+-- Item check for the overlay. env: IN build, W damage weight, COMBO, CLEAR and GEAR as in core.lua and opt.lua. One line in = item text with "\1" for line breaks, or WEAR, or TREE key|what is different from this tree|the same after a change, like "+12,-34". One line out = "ITEM ..."
 dofile((LIB:gsub('lib.lua','core.lua')))
 local W,IT=tonumber(os.getenv("W") or "") or .5,build.itemsTab
 local function say(...) io.stdout:write("ITEM ",table.concat({...},"|"),"\n") io.stdout:flush() end
@@ -29,8 +29,12 @@ local function check(raw)
   local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}
   local t={} for _,x in ipairs{{"EvadeChance","Dodge","%"},{"Armour","Armour",""},{"EnergyShield","Energy shield",""}} do local was,now=num(b[x[1]]),num(o[x[1]]) if math.floor(was+.5)~=math.floor(now+.5) then t[#t+1]=string.format("%s %.0f to %.0f%s",x[2],was,now,x[3]) end end
   say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", "),table.concat(t,", ")) end
+-- ponytail: a "+5 to any Attribute" passive on the way counts as nothing here, since nobody chose one yet
+local from,A local function tree(key,a,b) local function with(l) local o={addNodes={},removeNodes={}} for sign,id in l:gmatch("([+-])(%d+)") do local n=sp.nodes[tonumber(id)] if n then o[sign=="+" and "addNodes" or "removeNodes"][n]=true end end return measure(o) end
+  if a~=from then from,A=a,a=="" and B or with(a) end local r,t=with(b),{} for i,s in ipairs(SKILLS) do t[i]=string.format("%s %+.1f%%",s.kind=="pack" and "Packs" or "Boss",(r.d[i]/math.max(A.d[i],1)-1)*100) end say("tree",key,table.concat(t,"|"),string.format("Life %+.1f%%",(r.ehp/math.max(A.ehp,1)-1)*100)) end
 say("ready",SKILLS[1].name..(SKILLS[2] and SKILLS[2].kind=="pack" and ", and packs: "..SKILLS[2].name or ""),build.characterLevel)
 for line in io.stdin:lines() do local ok,e=true
-  if line=="WEAR" then if last then ok,e=pcall(function() IT:AddItem(last.item,true) last.slot:SetSelItemId(last.item.id) IT:PopulateSlots() out() CF=build.calcsTab:GetMiscCalculator() B=measure({}) last=nil say("worn") end) end
+  local key,a,b=line:match("^TREE ([%d:]+)|([%d,+-]*)|([%d,+-]*)") if key then ok,e=pcall(tree,key,a,b) if not ok then io.stdout:write("LUA "..tostring(e).."\n") say("tree",key,"Could not work it out") ok=true end
+  elseif line=="WEAR" then if last then ok,e=pcall(function() IT:AddItem(last.item,true) last.slot:SetSelItemId(last.item.id) IT:PopulateSlots() out() CF=build.calcsTab:GetMiscCalculator() B=measure({}) last,from=nil,nil say("worn") end) end
   else ok,e=pcall(check,(line:gsub("\r",""):gsub("\1","\n"))) end
   if not ok then io.stdout:write("LUA "..tostring(e).."\n") say("none","Could not check that item.") end end

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:   # test_overlay.py and test_app.py are not here: they need the finished plan of a real character
+        include:   # test_overlay.py, test_map.py and test_app.py are not here: they need the finished plan of a real character
           - name: math
             run: python tests/test_math.py
           - name: quick

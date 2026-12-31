@@ -55,7 +55,7 @@ python tools/gamedata.py viper poison
 | the math or the search | `python tests/test_math.py` (about two minutes) |
 | how a plan is made | `python tests/test_optimize.py` |
 | the window | `python tests/test_app.py PLANFOLDER` |
-| the overlay | `python tests/test_overlay.py PLANFOLDER` and `python respec/paint.py` |
+| the overlay | `python tests/test_overlay.py PLANFOLDER`, `python tests/test_map.py PLANFOLDER`, `python respec/paint.py` and `python respec/treemap.py` |
 | the damage reader | `python tests/test_damage.py` (needs ffmpeg) |
 | `gamedata/` | `python tests/test_gamedata.py` |
 | the setup | `python tools/build_app.py`, then `python tests/test_setup.py dist` |
