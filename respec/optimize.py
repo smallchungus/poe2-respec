@@ -121,10 +121,14 @@ def seek(IN,a,O,free,first=(),also=None,wide=None):
         if not {*names(a.combo,a.clear)}<=mine: S.close(); return None,plan,None
     open(O+'/moves.txt','w').write(Search.rows); val=S.worth(plan)
     if a.auto: S.next=plan,S.ex.submit(further,a,plan,S) # the next levels, while the plan is still being checked
+    def real(x): lua('opt.lua',front=True,IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); return json.load(open(O+'/try.json',encoding='utf8'))
+    fit={}
     for x in rest: # for real, with a choice for every attribute passive
-        lua('opt.lua',front=True,IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); p=json.load(open(O+'/try.json',encoding='utf8'))
-        if p['legal'] and not p['lost'] and abs(p['score']-p['search'])<.02+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take']): break
-    else: raise AssertionError('no plan survived being applied')
+        p=real(x)
+        if p['legal'] and not p['lost']: fit[x]=p['score']
+        if x in fit and abs(p['score']-p['search'])<.04*a.weight+.02*sum(n['name'] in('Strength','Dexterity','Intelligence') for n in p['take']): break
+    else: # the search was off for all of them, for example because faster attacks make the fight fall out another way. What counts is how good they really are
+        assert fit,'no plan survived being applied'; p=real(max(fit,key=fit.get))
     connect.swap(O+'/try.xml',O+'/plan.xml'); os.remove(O+'/try.json')
     for n in p['take']+p['refund']+p['orig']: n['val']=val.get(n['id'],0)
     return p,x,S
