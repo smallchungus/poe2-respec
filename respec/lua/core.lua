@@ -95,7 +95,9 @@ if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then
 for _,n in pairs(sp.tree.nodes) do for _,o in ipairs(n.options or {}) do if o.name=="Maligaro's Perfection" then o.sd={"Extract an additional Impale on Hit"} end end end for _,n in pairs(sp.nodes) do if n.dn=="Maligaro's Perfection" then n.sd={"Extract an additional Impale on Hit"} end end
 -- adds a bonus to a list that belongs to the tree. The next question may be about another build, so again.lua cuts the lists back to how long they were
 modLib.added=modLib.added or {} local function give(l,m) modLib.added[l]=modLib.added[l] or #l l:AddMod(m) end
-local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true hurt(n.modList) for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" give(n.modList,m) end end end end
+-- It may have the bonus already: Path of Building reads every ascendancy passive you have again when it opens a build, with the lines above added to what it knows
+local function has(l,m) for _,x in ipairs(l) do if x.value==m.value and modLib.compareModParams(x,m) then return true end end end
+local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.modList]=true hurt(n.modList) for _,l in ipairs(n.sd or {}) do if condline(l) then for _,m in ipairs(modLib.parseMod(l)) do m.source="Combo" if not has(n.modList,m) then give(n.modList,m) end end end end end
 -- a passive that lets you pick one of several: takes the i-th. Its list of effects is the same one every time, so what this adds to it is only added once
 function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
 for _,n in pairs(sp.nodes) do tell(n) end
