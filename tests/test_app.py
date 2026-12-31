@@ -3,7 +3,7 @@ import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
 import json,shutil,tempfile,time,tkinter as tk
 import app
 src=os.path.abspath(sys.argv[1]); D=app.DATA=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
-p=json.load(open(O+'/plan.json',encoding='utf8')); first=dict(out=O,want=['Shroud'],gem=9,**{k:p['press'][n] for k,n in(('combo','boss'),('clear','pack'))}); json.dump(first,open(D+'/state.json','w'))
+p=json.load(open(O+'/plan.json',encoding='utf8')); first=dict(out=O,want=['Shroud'],**{k:p['press'][n] for k,n in(('combo','boss'),('clear','pack'))}); json.dump(first,open(D+'/state.json','w'))
 r=tk.Tk(); OFF=app.ctypes.windll.user32.GetSystemMetrics(76)+app.ctypes.windll.user32.GetSystemMetrics(78)+200; r.geometry('+%d+40'%OFF); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); a=app.App(r); r.update()
 def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
 def words(): return [x.cget('text') for x in every(r) if isinstance(x,tk.Label) and x.winfo_ismapped()]
@@ -22,18 +22,18 @@ class Fake:
         if Fake.part or time.time()-s.t<.3: return None
         s.err.write(Fake.why); s.err.close(); s.returncode=Fake.code; return Fake.code
 app.subprocess.Popen=Fake
-start=dict(w=.5,refund=10,points=None,gem=9,auto=True,free=False,note=('','#000000'),proc=None); n=0
-for k in(dict(open=False),dict(open=True),dict(open=True,auto=False),dict(open=True,points=0,gem=None)):
+start=dict(w=.5,refund=10,points=None,auto=True,free=False,note=('','#000000'),proc=None); n=0
+for k in(dict(open=False),dict(open=True),dict(open=True,auto=False),dict(open=True,points=0)):
     i=0
     while True:
         vars(a).update(start,out=O,**{x:v for x,v in k.items()}); a.ready(); a.src.set(''); a.show(); r.deiconify(); r.update(); b=[x for x in every(r) if str(x.cget('cursor'))=='hand2']
         if i>=len(b): break
-        look=lambda:(a.w,a.refund,a.points,a.gem,a.auto,a.free,a.open,a.src.get(),a.note,len(pages),len(opened),len(over),len(ran)); was=look(); t=b[i].cget('text'); b[i].event_generate('<Enter>'); b[i].event_generate('<Button-1>'); r.update(); run(20)
-        assert not broken,(k,t,broken); assert look()!=was or t in('Both','Find it for me','I type it','Keep') or t=='\u2212' and None in(a.points,a.gem),(k,t,'does nothing'); i+=1; n+=1
+        look=lambda:(a.w,a.refund,a.points,a.auto,a.free,a.open,a.src.get(),a.note,len(pages),len(opened),len(over),len(ran)); was=look(); t=b[i].cget('text'); b[i].event_generate('<Enter>'); b[i].event_generate('<Button-1>'); r.update(); run(20)
+        assert not broken,(k,t,broken); assert look()!=was or t in('Both','Find it for me','I type it','Keep') or t=='\u2212' and a.points is None,(k,t,'does nothing'); i+=1; n+=1
 assert pages==[O+'/plan.html']*4 and set(opened)=={O} and len(over)==4,(pages,opened,len(over)); print('%d buttons work'%n)
 # what a click starts: the same character again, a new build, and a combo you typed
 def begin(**k): vars(a).update(start,out=O,**k); a.ready(); a.src.set(k.pop('text','')); a.show(); a.start(); run(20); return ran[-1]
-k=begin(); assert {'--auto','--fresh','--last='+O,'--quest=%d'%p['ask']['quest'],'--gem=9','--want=Shroud','--points=0'}<=set(k) and k[3].endswith('/input.json') and a.note[0]=='Your new plan is ready.' and a.out!=O and json.load(open(D+'/state.json'))['out']==a.out,k
+k=begin(); assert {'--auto','--fresh','--last='+O,'--quest=%d'%p['ask']['quest'],'--want=Shroud','--points=0'}<=set(k) and k[3].endswith('/input.json') and a.note[0]=='Your new plan is ready.' and a.out!=O and json.load(open(D+'/state.json'))['out']==a.out,k
 a.src.set('pobb.in/abc'); vars(a).update(start,points=3); a.start(); run(20); k=ran[-1]; assert '--points=3' in k and not any(x.startswith(('--last','--quest','--fresh')) for x in k) and open(k[3]).read()=='https://pobb.in/abc' and a.src.get()=='',k
 vars(a).update(start,auto=False,free=True); a.combo.set('Stab x4, Dodge 2s'); a.src.set(ROOT+'/tests/build.xml'); a.start(); run(20); k=ran[-1]; assert {'--free','--combo=Stab x4, Dodge 2s'}<=set(k) and '--auto' not in k and k[3].endswith('/input.xml'),k
 Fake.code,Fake.why=1,b'Traceback\nCould not read that build.'; was=a.out; a.src.set('nonsense'); a.start(); run(20); assert a.note[0]=='That did not work. Could not read that build.' and a.out==was and a.src.get()=='nonsense',a.note
