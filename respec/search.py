@@ -55,8 +55,8 @@ class Search:
         """Whether a plan that got a real score keeps the rules."""
         _,ok,size,back=s.tried[p][:4]; return ok and size<=points and back<=refunds and not (s.kept and s.kept&{-i for i in ids(p)})
     def forget(s): s.tried={}; s.rough=set(); s.seen=s.part=None; s.sure=False
-    def real(s,plans,points,refunds):
-        """The best of these plans that keeps the rules, as (score, plan). When there are many, all get a glance, and the best ones a proper look, until the best one is a proper one."""
+    def real(s,plans,points,refunds,back=0):
+        """The best of these plans that keeps the rules, as (score, plan). back: what every refund counts more for. When there are many, all get a glance, and the best ones a proper look, until the best one is a proper one."""
         def ask(how,new):
             n=len(s.P)
             for i,x in enumerate(s.all(lambda i:(how,*new[i::n]))):
@@ -66,13 +66,13 @@ class Search:
         if len(new)>len(s.P): ask('GLANCE',new); s.rough|=set(new)
         elif new: ask('TRY',new)
         while True:
-            good=sorted(((s.tried[p][0],p) for p in dict.fromkeys(plans) if s.fits(p,points,refunds)),reverse=True)
+            good=sorted(((s.tried[p][0]+back*s.tried[p][3],p) for p in dict.fromkeys(plans) if s.fits(p,points,refunds)),reverse=True)
             if not good or good[0][1] not in s.rough: return good[0] if good else None
             new=[p for _,p in good[:len(s.P)] if p in s.rough]; ask('TRY',new); s.rough-=set(new)
     def best(s,points,refunds,secs,start='',hold=False,stay=None,rounds=99,rough=False):
         """The best plan it can find, as (score, plan). It stops when two rounds in a row bring nothing with fresh values, where the first one also tries every small change of the plan, after that many rounds, or after that many seconds.
-        hold: start itself stays as it is and only gets passives added. stay: what the last plan said, which is kept unless something is clearly better. rough: without fresh values and the small changes."""
-        [x.result() for x in s.up]; new=s.real([start],points,refunds); score,plan=new or (0,''); same=0
+        hold: start itself stays as it is and only gets passives added. The score of a plan has the price of its refunds in it, so one that takes a refunded passive back would look like it saved something. It does not: that costs as much as another refund. stay: what the last plan said, which is kept unless something is clearly better. rough: without fresh values and the small changes."""
+        up=[x.result() for x in s.up]; back=2*float(up[0][-1])*hold; new=s.real([start],points,refunds,back); score,plan=new or (0,''); same=0
         if s.seen is None and s.strict: s.values('')
         if s.seen!=start:
             if Search.rows: s.use(start,Search.rows); s.sure=False # what the passives did for another plan is good enough to begin with
@@ -82,11 +82,11 @@ class Search:
             s.rounds+=1; ms=(250 if s.sure else 125)*min(4,1+same); # a rough guess does not deserve a long look
             said=s.all(lambda i:('SEARCH',s.rounds*100+i,ms,points,refunds,1 if hold else 0,s.focus(i,plan),150 if s.sure and i==0 and not hold else ''))
             got=s.most([x[0] for x in said],plan,4+4*same)+[x.split(':')[0] for x in said[0][3].split(';') if x]
-            new=s.real([plan]+got,points,refunds)
+            new=s.real([plan]+got,points,refunds,back)
             if new and new[0]>score+1e-6: (score,plan),same=new,0; s.values(plan,','.join({i.strip('-') for p in sorted(got,key=lambda p:-s.tried[p][0])[:40]+[plan] for i in p.split(',')}-{''})) # only what the good trees do not agree on
             elif same and not s.sure and not rough: s.values(plan) # nothing better: look at everything once more before it counts
             else: same+=1
-        old=s.real([stay],points,refunds) if stay else None
+        old=s.real([stay],points,refunds,back) if stay else None
         return old if old and old[0]>score-.01 else (score,plan)
     def focus(s,i,plan):
         """The combos that helper i looks for a tree for: half of them for the best ones, the others for the rest in turns."""

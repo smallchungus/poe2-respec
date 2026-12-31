@@ -138,7 +138,14 @@ def settled(_): # a plan refunds nothing that its next levels would take right b
     def once(a,plan,S): # the first time, the next levels want one of the refunded passives back
         start,new=real(a,plan,S); asked or asked.append(-min(ids(plan))); return start,new|({asked[0]} if len(asked)==1 and not S.kept else set())
     optimize.further=once; p,plan,S=optimize.seek(O+'/a.xml',a,O,1); optimize.further=real; new=S.next[1].result()[1]; S.close(); gone={n['id'] for n in p['refund']}; L=[k for k,_ in order(p)]
-    assert asked[0]>0 and gone and asked[0] not in gone and not new&gone and L==sorted(L),(asked,gone,new,L); return '%d refunds first, then %d to take, and none of them comes back'%(len(gone),len(p['take']))
+    assert asked[0]>0 and gone and asked[0] not in gone and not new&gone and L==sorted(L),(asked,gone,new,L)
+    json.dump(dict(level=30,take=[dict(id=60505)],refund=[dict(id=1)],told={'7':25,'-60505':29}),open(O+'/plan.json','w')); said=optimize.recent(O); assert said=={60505:30,-1:30} and optimize.recent(None)=={},said # the newest word counts, and an old one is forgotten
+    def cost(plans,told=None):
+        S=Search(1,IN=O+'/a.xml',POINTS=0,W=.9,TOLD=told,**k)
+        try: [x.result() for x in S.up]; return S.real(plans,0,99)
+        finally: S.close()
+    v,x=cost(['-%d'%n['id'] for n in p['orig']+p['refund']]); w,_=cost([x],x[1:]); assert .007<v-w<.009,(x,v,w) # you took it because the last plan said so, so it takes more to refund it again
+    return '%d refunds first, then %d to take, and none of them comes back'%(len(gone),len(p['take']))
 def guess(_): # the search guesses what a skill does behind a War Banner from what it did before. A passive that does nothing changes nothing there. It once looked like every one of them cost damage, since the guess forgot the speed
     o=tempfile.mkdtemp()+'/b.xml'; grow(ROOT+'/tests/build.xml',o,NEW='War Banner',GEM=11); S=Search(1,IN=o,POINTS=5,FREE=1,W=.5,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); [x.result() for x in S.up]; S.values(''); rows=re.findall(r'[+-](\d+):([^;]+)',Search.rows); S.close(); Search.rows=Search.known=''
     N=map_('Ranger')['nodes']; idle=[N[i]['name'] for i,_ in rows if all(re.search('Flask|Blind|Cost Efficiency',l) for l in N[i].get('stats') or [''])]; assert rows and not idle,(len(rows),idle[:9]); return '%d passives do something next to a War Banner, and none of those are for flasks, blinding or costs'%len(rows)

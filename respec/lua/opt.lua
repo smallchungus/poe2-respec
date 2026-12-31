@@ -103,7 +103,10 @@ local function refunds(s) local c=0 for n in pairs(ORIG) do if not s[n] then c=c
 local PAY=E("PAY",.004) -- what a refund has to bring: about 1% more damage in one of the two fights. With nearly nothing here a plan refunded 8 passives for 1% in total
 local BRIDGE=conn(ORIG) and E("BRIDGE",.05) or 0 -- the game refunds nothing that other passives hang on. So a plan where something new has to be taken before the last refund costs this much, and all refunds can come first
 local function split(s) local t={} for n in pairs(ORIG) do t[n]=s[n] end return not conn(t) end
-local function pay(s) return PAY*refunds(s)+(BRIDGE>0 and split(s) and BRIDGE or 0) end
+-- TOLD: what the last plans said and you did, "5" for a passive you took and "-5" for one you refunded. Another tree that is about as good is not worth going back on that, so it costs three refunds
+local TOLD={} for sign,id in (os.getenv("TOLD") or ""):gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n and (ORIG[n]~=nil)==(sign=="") then TOLD[n]=sign=="" end end
+local function undone(s) local c=0 for n,has in pairs(TOLD) do if (s[n]~=nil)~=has then c=c+2 end end return c end
+local function pay(s) return PAY*(refunds(s)+undone(s))+(BRIDGE>0 and split(s) and BRIDGE or 0) end
 local function plan(s) local k={} for n in pairs(s) do if not ORIG[n] then k[#k+1]=n.id end end for n in pairs(ORIG) do if not s[n] then k[#k+1]=-n.id end end table.sort(k) return table.concat(k,",") end
 local function parse(t) local s=copy(ORIG) for sign,id in t:gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then s[n]=sign=="" or nil end end return s end
 -- a passive with a line that nobody reads may be taken for its other lines, but not if that line sounds like a price you pay
@@ -156,10 +159,11 @@ local function walk(s) stamp=stamp+1 local q,h=0,0 for i=1,#RT do local r=RT[i] 
   while h<q do local i=ORD[h] h=h+1 local a=ADJ[i] local k=#a local o=k>1 and rand(k) or 0 for x=1,k do local j=a[(x+o)%k+1] if s[j]==1 and SEEN[j]~=stamp then SEEN[j]=stamp PAR[j]=i ORD[q]=j q=q+1 end end end return q-#RT end
 -- Does what is left of your tree hold together by itself, before anything new is taken? n: how many passives that are
 local function whole(s,n) stamp=stamp+1 local q,h=0,0 for i=1,#RT do SEEN[RT[i]]=stamp Q[q]=RT[i] q=q+1 end while h<q do local a=ADJ[Q[h]] h=h+1 for x=1,#a do local j=a[x] if s[j]==1 and INB[j]==1 and SEEN[j]~=stamp then SEEN[j]=stamp Q[q]=j q=q+1 end end end return q-#RT==n end
+local ODD,LIKE,COST={},{},{} -- passives that cost something extra when they are not like this. For the next levels those are the ones that the plan refunds: to take one back costs as much as a refund did, or half of a plan would come back later for next to nothing
 -- What a tree of c passives is worth: for real, and with the shaken values. Then how many passives it changes. Nothing if it does not hold together.
 local function guess(s,c) if walk(s)~=c then return end for k=0,NUM-1 do SUM[k]=ZERO[k] end local shook,inx,inb=0,0,0
   for x=#RT,c+#RT-1 do local i=ORD[x] local at=i*NUM for k=0,NUM-1 do SUM[k]=SUM[k]+C[at+k] end shook=shook+H[i]-TRUE[i] inx=inx+INX[i] inb=inb+INB[i] local d=NEED[i] if d then for y=1,#d do if s[d[y]]~=1 then return end end end end
-  local o=worth(SUM)-(BASE==ORIG and PAY*(NB-inb)+(BRIDGE>0 and inb<NB and not whole(s,inb) and BRIDGE or 0) or 0) return o,o+shook,c-inx+NX-inx end
+  local o=worth(SUM)-(BASE==ORIG and PAY*(NB-inb)+(BRIDGE>0 and inb<NB and not whole(s,inb) and BRIDGE or 0) or 0) for y=1,#ODD do if s[ODD[y]]~=LIKE[y] then o=o-COST[y] end end return o,o+shook,c-inx+NX-inx end
 -- Takes branches off until the tree fits: those that lose the least for every point that has to go. KEEP: what was only just added.
 local function trim(s,c,keep) local r0=#RT local have=0 for i=1,NN do if s[i]==1 then have=have+INB[i] end end
   while c>BUDGET do if walk(s)~=c then return end for x=0,c+r0-1 do local i=ORD[x] SZ[i],SV[i],SB[i],SF[i]=1,H[i],INB[i],(FIX[i]==1 or KEEP[i]==keep) and 1 or 0 end
@@ -200,8 +204,8 @@ local function moves(x0,most) local late=os.clock()+.5 local c=walk(x0) local v0
     if l<=R then local v=guess(s,c+n-#o) local id=v and string.format("%.9f",v) if v and v>v0-.05 and not seen[id] then seen[id]=true L[#L+1]={v,s} end end end end end
   table.sort(L,function(a,b) return a[1]>b[1] end) for i=#L,most+1,-1 do L[i]=nil end return L end
 local function search(seed,ms,hold,pair,near) math.randomseed(seed) if pair then PAIR={} for i in pair:gmatch("%d+") do PAIR[#PAIR+1]=tonumber(i) end end BASE=hold and X or ORIG local late,rounds=os.clock()+ms/1000,0
-  ffi.fill(C,ffi.sizeof(C)) for k=0,NUM-1 do ZERO[k]=XF[k+1] end NX,NB=0,0 local x0,w0=flags(),worth(ZERO)
-  for i,n in ipairs(NODES) do local inx,d=X[n],nil INX[i]=inx and 1 or 0 INB[i]=BASE[n] and 1 or 0 FIX[i]=(LOCK[n] or R==0 and BASE[n]) and 1 or 0 x0[i]=INX[i] NX=NX+INX[i] NB=NB+INB[i] TRUE[i]=0
+  ffi.fill(C,ffi.sizeof(C)) for k=0,NUM-1 do ZERO[k]=XF[k+1] end NX,NB=0,0 local x0,w0=flags(),worth(ZERO) ODD,LIKE,COST={},{},{} local function odd(i,like,cost) ODD[#ODD+1],LIKE[#LIKE+1],COST[#COST+1]=i,like,cost end
+  for i,n in ipairs(NODES) do local inx,d=X[n],nil INX[i]=inx and 1 or 0 INB[i]=BASE[n] and 1 or 0 FIX[i]=(LOCK[n] or R==0 and BASE[n]) and 1 or 0 x0[i]=INX[i] if hold and ORIG[n] and not X[n] then odd(i,0,PAY) end if TOLD[n]~=nil then odd(i,TOLD[n] and 1 or 0,2*PAY) end NX=NX+INX[i] NB=NB+INB[i] TRUE[i]=0
     d=D[text(n,inx and "-" or "+")] if d and not ISROOT[n] then for k=1,NUM do SUM[k-1]=XF[k]+d[k] end TRUE[i]=max(0,(worth(SUM)-w0)*(inx and -1 or 1)) for k=1,NUM do if inx then ZERO[k-1]=ZERO[k-1]+d[k] C[i*NUM+k-1]=-d[k] else C[i*NUM+k-1]=d[k] end end end H[i]=TRUE[i] end
   local w=near and moves(x0,near) or {} learn() local pool,by={},{} local best,bo -- by: the best tree for every number of changes, because a small change is guessed better than a big one
   local function keep(s,c,o,d) if not s then return end if not bo or o>bo+1e-9 then best,bo=s,o end local k=d<=4 and d or math.floor(math.log(d)*3+.5) if d>0 and (not by[k] or o>by[k][1]) then by[k]={o,s} end
@@ -218,7 +222,7 @@ local function search(seed,ms,hold,pair,near) math.randomseed(seed) if pair then
   local function said(s,o) local t={} for i,n in ipairs(NODES) do if s[i]==1 and not ISROOT[n] then t[n]=true end end return plan(t)..string.format(":%.7g",o) end
   local t={said(best,bo)} for _,x in pairs(by) do t[#t+1]=said(x[2],x[1]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2],x[1]) end for i,x in ipairs(w) do w[i]=said(x[2],x[1]) end return t,bo,rounds,w end
 local best=copy(ORIG) local bs=0
-if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",table.concat({...},"|"),"\n") io.stdout:flush() end say("READY",N0,#SKILLS)
+if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",table.concat({...},"|"),"\n") io.stdout:flush() end say("READY",N0,#SKILLS,PAY)
   while true do local l=io.read("*l") if not l then os.exit(0) elseif l=="QUIT" then return end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
     if c[1]=="VALUE" then say("VAL",table.concat(value(parse(c[2]),tonumber(c[3]),tonumber(c[4]),texts(c[5]),texts(c[6]),texts(c[7])),";"),evals)
     elseif c[1]=="SET" then set(parse(c[2]),c[3],texts(c[4])) say("SET")

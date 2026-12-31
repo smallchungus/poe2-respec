@@ -116,10 +116,14 @@ def before(last):
     """What the last plan said, as plans to start from: its steps, and then one more of its next levels each time."""
     try: L=json.load(open(last+'/plan.json',encoding='utf8'))['steps']; now=[x for x in L if len(x)<6]; far=[x for x in L if len(x)>5]; return [','.join('%s%d'%('-'*(x[0]=='refund'),x[3]) for x in now+far[:n] if x[0]!='change') for n in range(len(far),-1,-1)]
     except (TypeError,OSError,ValueError,KeyError,IndexError): return []
+def recent(last,levels=5):
+    """What the last plans said to take and to refund, as {passive: level}, a refunded one with a minus. After a few levels it is forgotten."""
+    try: q=json.load(open(last+'/plan.json',encoding='utf8')); said={**{int(i):l for i,l in q.get('told',{}).items()},**{k*n['id']:q['level'] for k,x in((1,'take'),(-1,'refund')) for n in q[x]}}; return {i:l for i,l in said.items() if q['level']-l<levels and said.get(-i,-1)<l}
+    except (TypeError,OSError,ValueError,KeyError): return {}
 def seek(IN,a,O,free,first=(),also=None,wide=None,told=None):
     """The best tree for this build, written to plan.xml. Returns the plan, the same as text, and the calculators that are still open.
     also: the combos are not settled yet, and these (kind, combo) come close to them. All of them look for a tree in one search, in the build wide, which has the gems for all. a gets the combos that win. If those have other skills there is no plan, only the tree. told: gets the combos as soon as it is likely that they stay, or None when other skills are ahead."""
-    mine={*names(a.combo,a.clear)}; also is None and told and told((a.combo,a.clear)); S=Search(CREW,also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3); rush(1); [x.result() for x in S.up]
+    said=recent(a.last); TOLD=','.join(map(str,said)) or None; mine={*names(a.combo,a.clear)}; also is None and told and told((a.combo,a.clear)); S=Search(CREW,also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3,TOLD=TOLD); rush(1); [x.result() for x in S.up]
     get=lambda plans:(S.real(plans,a.points,a.refund) or (0,''))[1]; start=get(list(first))
     if also is not None: # How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So first comes a tree that may cost one of the two fights a lot, then the best presses on that tree, and then the tree for those
         _,loose=S.best(a.points,a.refund,10,start=start,rough=True); two=S.pair(loose); tops=S.top(12,a.points,a.refund); win=dict(S.combos[i] for i in two); S.play({*two}|S.near(.03),.03); fresh=S.ex.submit(S.values,loose) # what each passive does is only worked out for combos that still can win, since that takes the longest
@@ -134,7 +138,7 @@ def seek(IN,a,O,free,first=(),also=None,wide=None,told=None):
         if len(S.live)>len(two): S.play(two,.03)
         Search.rows=columns(Search.rows,two)
         if not {*names(a.combo,a.clear)}<=mine: S.close(); return None,plan,None
-    def real(x): lua('opt.lua',front=True,IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None); return json.load(open(O+'/try.json',encoding='utf8'))
+    def real(x): lua('opt.lua',front=True,IN=IN,OUT=O+'/try',TAKE=x,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,TOLD=TOLD); return json.load(open(O+'/try.json',encoding='utf8'))
     while True:
         open(O+'/moves.txt','w').write(Search.rows); val=S.worth(plan); fit={}
         if a.auto: S.next=plan,S.ex.submit(further,a,plan,S) # the next levels, while the plan is still being checked
@@ -152,7 +156,7 @@ def seek(IN,a,O,free,first=(),also=None,wide=None,told=None):
         _,far=S.best(a.points+10,a.refund,10,start=','.join(map(str,sorted((ids(x)|new)-again-{-i for i in again}))),rough=True); S.keep(again|{n['id'] for n in p['orig']}-{-i for i in ids(far)}); _,plan=S.best(a.points,a.refund,6,start=(S.top(1,a.points,a.refund) or [''])[0]); rest=[plan]+[y for y in S.top(3,a.points,a.refund) if y!=plan]
     connect.swap(O+'/try.xml',O+'/plan.xml'); os.remove(O+'/try.json')
     for n in p['take']+p['refund']+p['orig']: n['val']=val.get(n['id'],0)
-    return p,x,S
+    p['told']=said; return p,x,S
 def rivals(src,a,O,R):
     """Combos of other skills that come close, and the build with the gems for all of them."""
     D=O+'/rival'; os.makedirs(D,exist_ok=True); seen={('boss',*sorted(names(R['boss']))),('pack',*sorted(names(R['pack'])))}; also=[]
