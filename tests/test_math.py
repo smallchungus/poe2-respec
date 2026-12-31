@@ -79,7 +79,9 @@ def darts(_): # Target: The Lord's Labyrinth: a Dart Trap goes off with every Tr
     assert b[0]=='Fire Trap x2' and .05<more<.3,(a,b); return 'a dart with every Fire Trap adds %.0f%%'%(100*more)
 def lashes(_): # Cobra Lash copies regular Poison to the pack and takes none away, so Viper's Bite still has it (patch 1.0.1)
     T=fit('+200 to all Attributes\n400% increased Magnitude of Poison you inflict',tempfile.mkdtemp()+'/x.xml'); k=dict(IN=T,LEVEL=45,NEW="Viper Strike|Viper's Bite|Cobra Lash"); r=lambda **c:float(re.search(r'^SCORE [^|]*\|([\d.]+)\|',lua('rescore.lua',**k,**c),re.M)[1])
-    a,b=r(COMBO="Viper Strike, Cobra Lash, Viper's Bite"),r(COMBO="Viper Strike, Viper's Bite, Cobra Lash"); c,d=r(CLEAR='Viper Strike, Cobra Lash'),r(CLEAR='Cobra Lash x2'); assert abs(a/b-1)<.1 and c>d*1.15,(a,b,c,d); return 'Cobra Lash before or after the bite: %.0f and %.0f. With Poison to copy, packs go %.1f times as fast'%(a,b,c/d)
+    a,b=r(COMBO="Viper Strike, Cobra Lash, Viper's Bite"),r(COMBO="Viper Strike, Viper's Bite, Cobra Lash"); c,d=r(CLEAR='Viper Strike, Cobra Lash'),r(CLEAR='Cobra Lash x2'); assert abs(a/b-1)<.1 and c>d*1.15,(a,b,c,d)
+    e,g=(float(re.search(r'^SCORE [^|]*\|([\d.]+)\|',lua('rescore.lua',**dict(k,IN=fit('+200 to all Attributes\n400%% increased Magnitude of Poison you inflict\n%d%% more Damage'%m,tempfile.mkdtemp()+'/x.xml'),CLEAR='Viper Strike, Cobra Lash')),re.M)[1]) for m in(400,800)); assert g>e*.9,('more damage kills the one with the Poison, and then you Poison the next one',e,g)
+    return 'Cobra Lash before or after the bite: %.0f and %.0f. With Poison to copy, packs go %.1f times as fast'%(a,b,c/d)
 def marks(_): # a Mark does nothing for a pack but take time. It was once taken for a punch that costs nothing and is always ready
     r=lambda c:float(re.search(r'^SCORE [^|]*\|([\d.]+)\|',lua('rescore.lua',IN=ROOT+'/tests/build.xml',CLEAR=c),re.M)[1])
     a,b,c=r('Viper Strike, Fire Trap'),r('Viper Strike, Fire Trap, Freezing Mark x3'),r('Shroud'); assert b<=a*1.001 and c<a/10,(a,b,c); return 'packs with and without a Mark: %.2f and %.2f. Hiding alone: %.2f'%(b,a,c)

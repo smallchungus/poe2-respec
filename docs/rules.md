@@ -56,7 +56,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Viper's Bite needs a Poisoned enemy. It turns all regular Poison Necrotic, starts it again, and calls the serpent if that is enough damage. So you need new Poison before every bite.
 - [x] The serpent's explosion gets 5% bigger for each enemy that dies in it, up to 50%. In a pack it is taken as fully grown.
 - [x] Viper Strike out of Stealth gives your next 4 melee Attacks a Virulent Burst.
-- [x] Cobra Lash jumps from a Poisoned enemy to 4 to 6 more, depending on its level, and copies the regular Poison of the first one to all of them. The first one keeps it, so Viper's Bite works right after.
+- [x] Cobra Lash jumps from a Poisoned enemy to 4 to 6 more, depending on its level, and copies the regular Poison of the first one to all of them. The first one keeps it, so Viper's Bite works right after. If the Poisoned one dies first or its Poison runs out, there is nothing to copy, and you Poison the next one with Viper Strike.
 - [x] Pestilent Volley leaves a gas cloud on a Poisoned enemy, and Fire Trap blows it up.
 - [x] Herald of Plague: when a Poisoned enemy dies, its Poison goes to 4 enemies next to it. Nothing on a boss without other enemies.
 - [x] Plague Bearer saves up 6% of your Poison damage and lets it go on the next pack.

@@ -86,7 +86,7 @@ class Overlay(Map):
             if not x: continue
             s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else ''); c=[]
             for q in x.split(','): q=q.strip(); n=(names(q) or [None])[0]; c.append((q.replace(' x',' \u00d7') if q.rsplit(' x',1)[-1].isdigit() else q,GOOD if n in need else FG,CARD,n and (lambda n=n:browse(wiki(n))),keys.get(n)))
-            s.flow(c); tip=mana[k] or ("Each Viper's Bite needs a Viper Strike before it." if "Viper's Bite" in x and 'Viper Strike' in x else 'Traps you throw in Shroud wait for your next hit.' if 'Shroud' in x and 'Trap' in x else ''); tip and s.say(s.view,tip,9,DIM)
+            s.flow(c); tip=mana[k] or ("Each Viper's Bite needs a Viper Strike before it." if "Viper's Bite" in x and 'Viper Strike' in x else 'Poison one, then Cobra Lash spreads it. If that one dies first, Viper Strike another.' if 'Viper Strike' in x and 'Cobra Lash' in x else 'Traps you throw in Shroud wait for your next hit.' if 'Shroud' in x and 'Trap' in x else ''); tip and s.say(s.view,tip,9,DIM)
             if k=='boss' and any(d['skill']=='War Banner' for d in g.get('buffs') or []): s.say(s.view,'Plant War Banner as soon as it is full. Your hits fill it.',9,DIM)
         if need&set(names(*s.press.values())): s.say(s.view,'Green: get this gem first.',9,GOOD)
         # which skills to build around
