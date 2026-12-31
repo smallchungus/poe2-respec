@@ -128,7 +128,10 @@ class Overlay(Map):
             s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else ''); c=[]
             for q in x.split(','): q=q.strip(); n=(names(q) or [None])[0]; c.append((q.replace(' x',' \u00d7') if q.rsplit(' x',1)[-1].isdigit() else q,GOOD if n in need else FG,CARD,n and (lambda n=n:browse(wiki(n))),keys.get(n)))
             s.flow(c); tip=mana[k] or ("Each Viper's Bite needs a Viper Strike before it." if "Viper's Bite" in x and 'Viper Strike' in x else 'Poison one, then Cobra Lash spreads it. If that one dies first, Viper Strike another.' if 'Viper Strike' in x and 'Cobra Lash' in x else 'Traps you throw in Shroud wait for your next hit.' if 'Shroud' in x and 'Trap' in x else ''); tip and s.say(s.view,tip,9,DIM)
-            if k=='boss' and any(d['skill']=='War Banner' for d in g.get('buffs') or []): s.say(s.view,'Plant War Banner as soon as it is full. Your hits fill it.',9,DIM)
+            if 'Blade Vortex' in x: s.say(s.view,'Blades break after 4 to 8 seconds on a boss. Then press Blade Vortex again.' if k=='boss' else 'Blades last much longer on packs, and come along when you walk.',9,DIM)
+            on=[d['skill'] for d in g.get('buffs') or []] if k=='boss' else []; alone=[n for n in on if n in('Jagged Edge','Ravenous Swarm','Attrition') or n.startswith('Herald of ')]
+            if 'War Banner' in on: s.say(s.view,'Plant War Banner as soon as it is full. Your hits fill it.',9,DIM)
+            if alone: s.say(s.view,' and '.join(alone)+(' work' if alone[1:] else ' works')+' without a button.',9,DIM)
         if need&set(names(*s.press.values())): s.say(s.view,'Green: get this gem first.',9,GOOD)
         # which skills to build around
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
@@ -156,7 +159,7 @@ class Overlay(Map):
         """What a step is, and what it does for you."""
         a,name,text,t,*w=s.steps[i]; c=INK[a]; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=s.width-60); s.say(r,name,13,FG,True,wrap=s.width-60)
         for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1),at=f)
-        if d and a!='refund': r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
+        if d and a!='refund': r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or d.get('to') or s.say(r,'No change by itself',9,DIM); d.get('to') and s.say(f,'On the way to '+d['to'],9,DIM)
         if a=='change': s.say(f,'Change it in the refund window. Everything behind it stays.',9,DIM,pady=(6,0))
         if w and w[0]: s.say(f,w[0][:1].upper()+w[0][1:],9,DIM,pady=(6,0))
     def listed(s,now):
