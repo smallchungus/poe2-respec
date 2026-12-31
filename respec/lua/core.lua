@@ -67,7 +67,7 @@ function look() local C=build.calcsTab C.mainEnv=C.calcs.initEnv(build,"MAIN") C
 -- Path of Building works out every skill you have for every number, and all of your other weapon set if a skill uses that. few() leaves out the ones that cannot change the chosen skill:
 -- not always on, and with nothing that reaches other skills, or with that switched off. Takes half the time. What it cannot tell is how many attributes your gems need
 function lasting(g) for _,k in ipairs(g.displaySkillList or {}) do if k.skillTypes[SkillType.Persistent] or k.skillTypes[SkillType.HasReservation] then return true end end end
-local function apart(g) if not g.displaySkillList or lasting(g) then return false end for _,x in ipairs(g.gemList) do if x.enableGlobal1 or x.enableGlobal2 then for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then return false end end end end return true end
+function apart(g) if not g.displaySkillList or lasting(g) then return false end for _,x in ipairs(g.gemList) do if x.enableGlobal1 or x.enableGlobal2 then for _,e in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if e.hasGlobalEffect then return false end end end end return true end
 local function few(f,...) local main,off=G[build.mainSocketGroup],{} if main and not main.source and not lasting(main) then for _,g in ipairs(G) do if g~=main and g.enabled and apart(g) then off[g]=g.displaySkillList g.enabled=false end end end
   local ok,o=pcall(f,...) for g,l in pairs(off) do g.enabled=true g.displaySkillList=l end if not ok then error(o,0) end return o end
 function fresh() wipeGlobalCache() CF=CF or build.calcsTab:GetMiscCalculator() end
@@ -83,6 +83,8 @@ if ISJSON then I.enemyLevel=build.characterLevel I.enemyIsBoss="Boss" I.conditio
 if (look().CritChance or 0)>=10 then I.conditionCritRecently=true end -- stops "no recent crit" bonuses counting as always on
 build.configTab:BuildModList()
 sp=build.spec G=build.skillsTab.socketGroupList
+-- TREE: the build with this tree instead, written like opt.lua writes a plan
+if env("TREE") then for sign,id in env("TREE"):gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then n.alloc=sign=="" if n.alloc then n.allocMode=0 end sp.allocNodes[n.id]=n.alloc and n or nil end end sp:BuildAllDependsAndPaths() end
 -- the best level you can get a skill gem to now: with your best uncut one, your level and your attributes. "later" leaves out the attributes, since those grow
 function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local function ok(l) for _,k in ipairs{"Str","Dex","Int"} do if calcLib.getGemStatRequirement(l,d["req"..k] or 0,false)>num(o[k]) then return false end end return true end
   for l=1,math.min(20,math.max(1,max)) do local x=d.grantedEffect.levels[l] if x and num(x.levelRequirement)<=L and (later or ok(num(x.levelRequirement))) then b=l end end return b end
@@ -131,6 +133,7 @@ end
 SKILLS={}
 do local found,all={},{}
   wipeGlobalCache() look() -- fills in every group's list of skills
+  for _,g in ipairs(G) do if g.source and g.enabled~=false and #(g.displaySkillList or {})==0 then out() break end end -- a skill that the weapon of the other set brings along is still empty the first time
   for i,g in ipairs(G) do if g.enabled~=false and g.slotEnabled~=false and g.gemList[1] then
         local n=g.displaySkillList and #g.displaySkillList or 0 local best,thr
     for a=1,n do local s=g.displaySkillList[a] pickskill(i,a) local ok,o=pcall(CF,{},false,nil,true)
@@ -349,7 +352,7 @@ local function loop(s,get,ov) local B=tiers(s.B or impbonus(ov),false) local gap
   if s.wpay<1 then for _,p in ipairs(s.parts) do if p.boil and not s.paid then s.paid=s.wpay local d,m=loop(s,get,ov) s.paid=nil return d,m end end for _,p in ipairs(s.parts) do if p.wardcost>0 then dmg=dmg-p.use*(1-s.wpay)*(1+after)*ley end end end
   local pay=(FREEMANA or cost<=0) and 1 or math.min(1,(back+pool*(SHOT and 1 or T/RULE.long))/cost) s.pay=pay
   s.info={B=B,cowed=cowed*scary/RULE.intimidate*RULE.cowed,made=W.made/T,blind=W.blind/T,rotten=W.rotten/T,still=math.min(.9,(W.numbs*RULE.numb+(thaw>0 and T/thaw*RULE.freeze or 0))/T),cost=cost,back=back,lasts=not FREEMANA and cost>back and pool/(cost-back)*T or nil,time=T,busy=time,got=got,gap=gap,imp=imp/math.max(dmg,1),dmg=dmg,put=put,want=want,dot=dot/math.max(dot+dmg/T,1),thaw=thaw,after=after,sick=sick,poison=poison/math.max(dot+dmg/T,1),wound=wound,shards=shards/math.max(dmg,1),hidden=hidden,tally={math.min(5,math.floor(W.haz/T*8+.5)),math.min(10,math.floor(W.sick/T*4+.5))}} if SHOT then return (dmg+dot*T)*math.min(1,SHOT/T)*pay,main end return (dmg/T+dot)*pay,main end
--- Jagged Edge: every Impale you take out leaves a shard on your weapons for 8 seconds, and shards add physical damage to melee hits. SHARDS is how many the combo keeps up.
+-- Jagged Edge: every Impale you take out leaves a shard on your weapons for 8 seconds, and shards add physical damage to melee hits. SHARDS is how many the combo keeps up, and s.near a guess at that, which saves a second look when it is right.
 -- How many Impales come out does not depend on the shards, so the first round with all of them gives the number. ponytail: packs get none, they die before shards add up.
 -- Some buffs grow while you fight, and the calculator wants to be told how far they are. ponytail: a boss that stays close for the whole fight, and nothing on packs
 -- Wind Dancer gains a stage every so often and loses all of them when you are hit, so what counts is how many it has on average between two hits
@@ -365,8 +368,8 @@ local JAG,JAGTIME,ready=0,8,false function edge() look() growing() local db=buil
   if not ready then ready=true for _,n in pairs(sp.allocNodes) do if n.type=="ClassStart" then local function many(k,var,c) for i=1,k do give(n.modList,modLib.createMod(var,"BASE",1,"Combo",when(c..i))) end end many(40,"Multiplier:JaggedEdgeShards","Shard") many(5,"Multiplier:HazardsTriggeredPast8s","Haz") many(10,"Multiplier:PoisonAppliedRecently","Pois")
     give(n.modList,modLib.createMod("LuckyHitsChance","BASE",100,"Combo",when("Lucky"))) for k,text in pairs(MOODS) do for _,m in ipairs(modLib.parseMod(text)) do m[#m+1]=when(k) give(n.modList,m) end end CF=build.calcsTab:GetMiscCalculator() break end end end end
 edge()
-local function sharded(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end SHARDS=JAG local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
-  if s.shards<JAG then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
+local function sharded(s,get,ov) s.shards=0 if JAG==0 then return loop(s,get,ov) end local n=s.near or JAG SHARDS=n local d,m=loop(s,get,ov) s.shards=s.info.got>0 and math.min(JAG,math.floor(s.info.got/s.info.time*JAGTIME+.5)) or 0
+  if s.shards~=n then SHARDS=s.shards d,m=loop(s,get,ov) end SHARDS=0 return d,m end
 -- The first time a combo is played, its traps and Poisons are counted. From then on passives that need those get the number.
 function counting(s,play) TALLY=(USES or not MEMO) and s.tally or NONE local a,b,c=play() if not s.tally then s.tally=s.info and s.info.tally or c if USES then TALLY=s.tally a,b=play() end end TALLY=NONE return a,b end
 function loopdmg(s,get,ov) return counting(s,function() return sharded(s,get,ov) end) end
@@ -393,8 +396,10 @@ function cares() look() local c,e={},build.calcsTab.mainEnv local function see(m
   for _,k in ipairs(e.player.activeSkillList) do for _,l in ipairs{k.baseSkillModList,k.skillModList} do for _,m in ipairs(l) do see(m) end end end return c end
 -- The tree and the items stay as they are then too, so each skill has a calculator that keeps those
 local SAMETREE,quick={nodeAlloc=true,requirementsItems=true,skipEHP=true},{}
-local function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
-function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end
+function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
+-- Each shard of Jagged Edge adds the same damage, so what lies between none and all of them needs no calculator
+local function blend(a,b,t) local r={} for k,y in pairs(b) do local x=a[k] r[k]=type(y)=="number" and type(x)=="number" and x+(y-x)*t or (k=="MainHand" or k=="OffHand") and type(x)=="table" and type(y)=="table" and blend(x,y,t) or y end return r end
+function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end if SHARDS>0 and SHARDS<JAG then local n=SHARDS SHARDS=0 local lo=ask(g,a) SHARDS=JAG local hi=ask(g,a) SHARDS=n return lo==hi and lo or blend(lo,hi,n/JAG) end
   local t={} for k in pairs(ON) do if not CARE or CARE[k] then t[#t+1]=k end end table.sort(t) t[#t+1]=SHARDS t[#t+1]=TALLY[1] t[#t+1]=TALLY[2] for _,x in ipairs(WIDE) do t[#t+1]=x.enableGlobal1 and (x.enableGlobal2 and "3" or "1") or x.enableGlobal2 and "2" or "0" end
   t[#t+1]=g t[#t+1]=a local k=table.concat(t," ") MEMO[k]=MEMO[k] or again(g,a) return MEMO[k] end
 -- "Shrapnel Trap, Dagger Stab x4" -> one scored entry. May be called again with another combo.
@@ -464,8 +469,9 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   s.aids={} for i,g in ipairs(G) do for j,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do local e=k.activeEffect local id=e.grantedEffect.id if TRAPS and id=="ReleaseToxinsPlayer" then s.tox={g=i,a=j+PACK} CLOUDY=true elseif AIDS[id] then s.aids[AIDS[id]]={g=i,a=j,e=e.grantedEffect,lv=e.level} end end end return s end
 dofile(HERE.."/packs.lua")
 -- the combos you typed become the scored entries. audit.lua calls it again after it changed a gem.
-function entries() KNOWN={} SKILLS={} local was={} local function add(k,kind) if env(k) then local s=setcombo(env(k),kind) SKILLS[#SKILLS+1]=s s.w=env("COMBO") and env("CLEAR") and .5 or 1 for _,n in ipairs{"IMPALE","STEALTH","FREEZE","TRAPS","POISON"} do was[n]=was[n] or _G[n] _G[n]=was[n] end end end add("COMBO","boss") add("CLEAR","pack") PACKS=env("CLEAR")~=nil CUR=nil use(SKILLS[1].kind) CF=build.calcsTab:GetMiscCalculator() end
+-- ALSO: other combos that may turn out better, like "boss:Skill A x3|pack:Skill B". Only opt.lua reads those.
+function entries() KNOWN={} SKILLS={} local was={} local function add(text,kind) if text then local s=setcombo(text,kind) SKILLS[#SKILLS+1]=s s.w=env("COMBO") and env("CLEAR") and .5 or 1 for _,n in ipairs{"IMPALE","STEALTH","FREEZE","TRAPS","POISON"} do was[n]=was[n] or _G[n] _G[n]=was[n] end end end add(env("COMBO"),"boss") add(env("CLEAR"),"pack") for kind,text in (env("ALSO") or ""):gmatch("(%a+):([^|]+)") do add(text,kind) SET[#SKILLS]=SKILLS[#SKILLS] end for i=2,1,-1 do if SKILLS[i] then SET[SKILLS[i].kind]=SKILLS[i] end end PACKS=env("CLEAR")~=nil CUR=nil use(SKILLS[1].kind) CF=build.calcsTab:GetMiscCalculator() end
 if env("COMBO") or env("CLEAR") then entries() end
 -- damage of one scored entry, and the main skill's full output. calc(g,a,skipEHP) runs the calculator.
-function skilldmg(s,calc,skip,ov) if s.parts then return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) return calc(g,a,skip or not main) end,ov) end
+function skilldmg(s,calc,skip,ov) if s.parts then if SET[s.kind]~=s then SET[s.kind]=s CUR=nil end return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) return calc(g,a,skip or not main) end,ov) end
   local rate if s.thr then rate=num(calc(s.g,s.thr,true).Speed) end local o=calc(s.g,s.a,skip) return sustained(o,rate),o end

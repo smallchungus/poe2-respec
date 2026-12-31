@@ -1,7 +1,7 @@
 """One function for each question to the calculator: which combo, which gems, what a passive or an item adds."""
 import re,subprocess
 from concurrent.futures import ThreadPoolExecutor
-from calc import lua
+from calc import lua,meet
 def better(IN,text,kind='boss'):
     """A stronger combo from skills the build already has, or None. Both ways of playing it must agree that it is stronger. The plan does not depend on it."""
     try: t=lua('combos.lua',IN=IN,KIND=kind,**{'CLEAR' if kind=='pack' else 'COMBO':text})
@@ -11,21 +11,30 @@ def better(IN,text,kind='boss'):
     c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
-def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,**k):
-    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close."""
+def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,sets=None,found=None,**k):
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close. found: one that gets the sets of skills that did well in the first look, for each kind. sets: those of the last time, and then only they get a look."""
     def one(x):
-        text,kind,i,n=x; t=lua('combos.lua',IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),PART=None if text else i,OF=n,CAP=60 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
+        text,kind,i,n=x
+        try: t=lua('combos.lua',turn[kind],IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),**{'SHARE' if text else 'PART':i},OF=n,LAST=None if text else dict(zip(('boss','pack'),was or ())).get(kind),SETS='|'.join(sets[kind]) if sets and not text else None,CAP=60 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
+        except BaseException: turn[kind].stop(); raise
         m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M); low=[float(x) if x else None for x in re.search(r'^MANA\|(.*?)\|(.*?)\s*$',t,re.M).groups()] if m else [None]
         L=[(float(v),c) for v,c in re.findall(r'^LIST\|(.*?)\|.*?\|(.*?)\s*$',t,re.M)] if near is not None and m else []
         for v,c in L: near[kind,c]=max(v,near.get((kind,c),0))
+        old=re.search(r'^LAST\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)
+        if old: last[kind]=(dict(zip(('boss','pack'),was))[kind],float(old[2]),float(old[1]),float(old[3]) if old[3] else None)
+        if found is not None: good.setdefault(kind,[]).extend((float(v),w) for v,_,w in (x.partition('=') for x in (re.search(r'^SETS\|(.*?)\s*$',t,re.M) or ['',''])[1].split('|') if x))
         return (text or '',0,0,None) if not m else (text,float(m[2]),float(o[1])*float(m[2])/max(float(m[3]),1e-9),low[0]) if text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
-    jobs=[(t,kind,i,n) for t,kind,n in((combo,'boss',parts+1),(clear,'pack',max(1,parts-1))) for i in range(1 if t else n)]+[(t,kind,-1,1) for t,kind in zip(was or (),('boss','pack')) if t]
-    with ThreadPoolExecutor(len(jobs)) as ex: got=list(zip(jobs,ex.map(one,jobs)))
-    return tuple(max((g for j,g in got if j[1]==kind),key=lambda g,old=[g for j,g in got if j[1]==kind and j[2]<0]:g[2]*(1.02 if g in old else 1)) for kind in('boss','pack'))
+    last={}; good={}; turn={}; jobs=[]
+    with ThreadPoolExecutor(parts*2) as ex:
+        for t,kind,n in((combo,'boss',parts+1),(clear,'pack',max(1,parts-1))):
+            n=1 if k.get('SAME') else n; turn[kind]=meet(n); jobs+=[(kind,ex.submit(one,(t,kind,i,n))) for i in range(n)]
+        got=[(kind,j.result()) for kind,j in jobs]
+    for kind,L in good.items(): found[kind]=[w for _,w in sorted(L,reverse=True)[:150]]
+    return tuple(max([g for q,g in got if q==kind]+[last[kind] for _ in 'x' if kind in last],key=lambda g:g[2]*(1.02 if g is last.get(kind) else 1)) for kind in('boss','pack'))
 def grow(IN,OUT,**k):
     """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
     t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
-    return dict(level=level,used=used,new={n:(int(t),int(v)) for n,t,v in re.findall(r'^NEW\|(.*?)\|\d+\|(\d+)\|(\d+)',t,re.M)},raised={n:(int(f),int(t)) for n,f,t in re.findall(r'^RAISE\|(.*?)\|(\d+)\|(\d+)',t,re.M)},kind=dict(re.findall(r'^KIND\|(.*?)\|(\w+)',t,re.M)),have={n:([x for x in s.split(',') if x],k=='on') for n,s,k in re.findall(r'^HAVE\|(.*?)\|\d+\|(.*?)\|(\w+)',t,re.M)},want={n:(int(v),d) for n,v,d in re.findall(r'^WANT\|(.*?)\|\d+\|(\d+)\|(.*?)\s*$',t,re.M)},who=re.search(r'^WHO\|(.*?)\s*$',t,re.M)[1])
+    return dict(level=level,used=used,at={n:int(l) for n,l in re.findall(r'^HAVE\|(.*?)\|(\d+)\|',t,re.M)},new={n:(int(t),int(v)) for n,t,v in re.findall(r'^NEW\|(.*?)\|\d+\|(\d+)\|(\d+)',t,re.M)},raised={n:(int(f),int(t)) for n,f,t in re.findall(r'^RAISE\|(.*?)\|(\d+)\|(\d+)',t,re.M)},kind=dict(re.findall(r'^KIND\|(.*?)\|(\w+)',t,re.M)),have={n:([x for x in s.split(',') if x],k=='on') for n,s,k in re.findall(r'^HAVE\|(.*?)\|\d+\|(.*?)\|(\w+)',t,re.M)},want={n:(int(v),d) for n,v,d in re.findall(r'^WANT\|(.*?)\|\d+\|(\d+)\|(.*?)\s*$',t,re.M)},who=re.search(r'^WHO\|(.*?)\s*$',t,re.M)[1])
 def names(*combos): return list(dict.fromkeys(re.sub(r'\s+x\d+$','',x.strip()) for c in combos for x in (c or '').split(',') if x.strip() and not x.strip().lower().startswith('dodge')))
 def supports(IN,w,n=7,only=None,**k):
     """The best support gems: {skill: (all of them, the new ones, gain on a boss, gain on packs)}, which ones came close, and which of yours do nothing. For the skills in only, or for all."""
@@ -41,6 +50,9 @@ def buffs(IN,n=3,**k):
 def priority(IN,**k):
     """Which gem to get first: every support, level and buff that is still missing, the best next one on top of the others first."""
     return [dict(skill=m[1],kind=m[2],what=m[3],boss=float(m[4]),pack=float(m[5]),life=float(m[6])) for m in (x.strip().split('|') for x in lua('buffs.lua',IN=IN,ORDER=1,**k).splitlines() if x.startswith('STEP|'))]
+def toohigh(IN,up,**k):
+    """The skills whose higher level costs more mana than it is worth. up: {skill: (your level, the higher one)}"""
+    return re.findall(r'^HOLD\|(.*?)\s*$',lua('buffs.lua',IN=IN,LEVELS='|'.join('%s=%d'%(n,v) for n,(v,_) in up.items()),**k),re.M) if up else []
 def ascend(IN,n=6,**k):
     """Where the ascendancy points belong, out of every set of big passives of every ascendancy of the class: your points now if they should move, the next two, and all 8.
     "others" is the best that each other ascendancy could do, and "for" how many points a line is about."""

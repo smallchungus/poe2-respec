@@ -24,7 +24,7 @@ Scores come from [Path of Building](https://github.com/PathOfBuildingCommunity/P
 
 > The app is not signed, so Windows may say "Windows protected your PC". Click "More info", then "Run anyway". Rather not? [Run the code yourself](#run-it-from-the-code), it is the same.
 
-**2. Paste your build** and press "Make a plan". Links from pobb.in and poe.ninja work, and so do Path of Building codes. The first plan takes about a minute.
+**2. Paste your build** and press "Make a plan". Links from pobb.in and poe.ninja work, and so do Path of Building codes. The first plan takes a minute or two.
 
 <img src="docs/pictures/start.png" width="422" alt="The app with a build link pasted in, and the Make a plan button">
 
@@ -32,7 +32,7 @@ Scores come from [Path of Building](https://github.com/PathOfBuildingCommunity/P
 
 <img align="top" src="docs/pictures/app.png" width="422" alt="A finished plan: 19% more damage, 6 passives to take and 5 to refund"> <img align="top" src="docs/pictures/tree.png" width="404" alt="One step in the overlay: the passive to take, what it adds, and where it is on the tree">
 
-Changed something? "Update my plan" shows the new list in less than a minute on a fast PC, and takes a few minutes on a small one. "Add to Build Planner" saves the plan where the game's own Build Planner looks for it.
+Changed something? "Update my plan" shows the new list in about half a minute on a fast PC, and in about two minutes on a small one. "Add to Build Planner" saves the plan where the game's own Build Planner looks for it.
 
 ## More pictures
 

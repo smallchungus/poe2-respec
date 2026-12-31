@@ -45,7 +45,7 @@ class Overlay(Look):
         left=0
         for k in chips:
             n=s.size(k[0],k[4] if len(k)>4 else None)[1]+6
-            if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE+6
+            if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE
             s.chip(row,*k).pack(side='left',padx=(0,6)); left-=n
     def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10,cmd=None):
         """Something on the left, a short word on the right, and maybe a place to buy it."""

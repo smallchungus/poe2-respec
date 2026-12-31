@@ -1,11 +1,15 @@
--- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs, FLOOR
+-- Passive tree search for any build. env: IN build, OUT prefix, POINTS spare points, W damage weight, SKILL, COMBO what you press on a boss, CLEAR what you press on packs, FLOOR, ALSO other combos, see core.lua: a tree is worth what the best one of each kind does with it
 -- TAKE: a plan, as the numbers of the passives to take, split by commas, with a minus in front of the ones to refund. It is worked out and written to OUT.
 -- SERVE: stay open and answer questions, one a line. search.py asks several of these at the same time. A plan is written like TAKE, and is always the difference with the build in IN.
 --   VALUE|plan|share|shares|known|only   what taking or losing each passive does to every number the score looks at, seen from this plan. known: the passives that did something last time. only: just these
 --   SET|plan|rows|only              search from this plan with those values. With only, the values of the others stay
---   SEARCH|seed|ms|points|refunds|hold   thousands of trees, scored by adding those values up. The best ones, small changes and big ones. With hold the plan itself stays as it is
+--   SEARCH|seed|ms|points|refunds|hold|pair|near   pair: the two combos to do it for, as numbers. near: also that many of the trees that are one small change away.   thousands of trees, scored by adding those values up. The best ones, small changes and big ones, each with that score. With hold the plan itself stays as it is
 --   TRY|plan|plan...                the real score of each, if it keeps the rules, the points it needs, and its refunds
+--   GLANCE|plan|plan...             the same in half the time: how much a skill gains from Shroud and the like is taken from the plan the values belong to, if none of the passives between the two asks for that
 --   LEARN|plan:numbers;...          what TRY said about these trees, to guess better from now on
+--   PLAY|numbers|floor               only these combos count from now on, and how much one kind may lose
+--   WORTH                           what each passive is worth, seen from the plan of the last SET
+--   SWAP|number|combo                another combo in the place of this one
 --   DONE|plan|out                   works that plan out, writes it, and stops
 dofile((LIB:gsub('lib.lua','core.lua')))
 local E=function(k,d) return tonumber(os.getenv(k) or "") or d end
@@ -36,14 +40,22 @@ local function regen(o) return num(o.LifeRegenRecovery)+num(o.LifeLeechGainRate)
 local ALL evals=0
 -- PoB's fast mode reuses items and gems, which a passive change leaves alone. One calculator per skill, since each keeps its own state.
 -- It is only used to search: every new best plan is scored again by the full calculator.
-local FAST={requirementsItems=true,requirementsGems=true,skills=true} local fcf={}
+local FAST={requirementsItems=true,requirementsGems=true,skills=true} local fcf,WHO={},1 -- WHO: the mark of the combo that is being worked out, see MARK
 local function calc(g,a,ov,skip,fast) pickskill(g,a) if not fast then return CF(ov,false,nil,skip) end
-  local k=g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip FAST.whole=g==SKILLS[1].g and a==SKILLS[1].a return fcf[k](ov,false,FAST) end -- whole: it also says how many attributes you need
+  local k=WHO..":"..g.."/"..a if not fcf[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} fcf[k]=C:GetMiscCalculator() C.miscCalculator=was end FAST.skipEHP=skip FAST.whole=g==SKILLS[1].g and a==SKILLS[1].a return fcf[k](ov,false,FAST) end -- whole: it also says how many attributes you need
 local B,BF -- the starting build, scored in full and in fast mode
 -- from: only for a guess, see value(). The numbers of the tree that this one is a small change of (from.had). A calculation that only says how much better a skill is while something holds
 -- is taken from there, unless the change has to do with that (from.minds). With from.light the change does nothing for damage, so only the full look at the main skill is needed.
+-- TEAM: which kind each combo belongs to, as the number of the first one of that kind. LIVE: the ones that count.
+-- MARK: combos that switch the same skills and the same conditions on share their answers. Only conditions that a skill, an item or any passive asks for matter there.
+local MINDS={} local function minds(n) if not MINDS[n] then local c={} MINDS[n]=c local function see(m) for _,t in ipairs(m) do if t.var then c[t.var]=true end for _,v in ipairs(t.varList or {}) do c[v]=true end end if type(m.value)=="table" and m.value.mod then see(m.value.mod) end end for _,m in ipairs(n.modList or {}) do see(m) c.freeze=c.freeze or m.name:find("Freeze")~=nil end end return MINDS[n] end -- the conditions its lines ask for
+local TEAM,LIVE,MARK,IDS,CAN={},{},{},{} local function sign(i) local s=SKILLS[i] if not s.parts then return i end
+  if not CAN then CAN=cares() for _,n in pairs(sp.nodes) do for k in pairs(minds(n)) do CAN[k]=true end end end
+  local t={s.kind} for k in pairs(s.on) do if CAN[k] then t[#t+1]=k end end table.sort(t) for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do local f=s.flags[x] or {} t[#t+1]=(f[1] and 1 or 0)+(f[2] and 2 or 0) end end t=table.concat(t," ") if not IDS[t] then IDS[t]=t IDS[#IDS+1]=t IDS[t]=#IDS end return IDS[t] end
+local function enlist(i) MARK[i]=sign(i) TEAM[i]=i if LIVE[i]==nil then LIVE[i]=true end for j=1,i-1 do if SKILLS[i].parts and SKILLS[j].kind==SKILLS[i].kind then TEAM[i]=j break end end end for i in ipairs(SKILLS) do enlist(i) end
+local function tops(dmg) local t={} for i,d in ipairs(dmg) do if LIVE[i] then local k=TEAM[i] t[k]=math.max(t[k] or 0,d) end end return t end
 local TWICE={Shade="Ambushing",Whispers="Empowered"} local function sting(o) local t={} venom(t,o) return t.vd end
-local function key(g,a,fast) return g.."/"..a.."/"..SHARDS..tostring(fast) end
+local function key(g,a,fast) return WHO..":"..g.."/"..a.."/"..SHARDS..tostring(fast) end
 local function known(from,g,a,skip,fast,get) if not from or not skip then return end local v=from.had[key(g,a,fast)] if not v then return end if from.light then return v end
   local c=math.floor(a%1e6/1e4) local n=CONDS[c] if not n or n=="Venom" or from.minds[n] or from.minds[TWICE[n]] then return end
   local was=from.had[key(g,a-c*1e4,fast)] if not was then return end local now=get(g,a-c*1e4,true) was=was[1]
@@ -53,25 +65,26 @@ local function score(set,fast,from,had) evals=evals+1
   for n in pairs(set) do if not ORIG[n] then add[n]=true if n.isAttribute then flex=flex+1 end end end
   for n in pairs(ORIG) do if not set[n] then rem[n]=true end end
   local ov,r={addNodes=add,removeNodes=rem},{dmg={}} had=had or {} -- had: the boss fight and the pack fight ask for some of the same numbers
-  for i,s in ipairs(SKILLS) do local fast=fast and not s.slow
+  for i,s in ipairs(SKILLS) do if LIVE[i] or i==1 then local fast=fast and not s.slow WHO=MARK[i]
     local function get(g,a,skip) local k=key(g,a,fast) local h=had[k] if not h or h[3] and not skip then h=known(from,g,a,skip,fast,get) if not h then h={calc(g,a,ov,skip,fast)} h[3]=skip end had[k]=h end return h[1],h[2] end
-    local d,o=skilldmg(s,get,i>1,ov) r.dmg[i]=d
+    local d,o=skilldmg(s,get,i>1,ov) r.dmg[i]=LIVE[i] and d or 0 s.near=s.shards
     if i==1 then r.ehp,r.hit=safe(o,s)
       r.need=0 for _,a in ipairs{"Str","Dex","Int"} do r.need=r.need+math.max(0,num(o["Req"..a])-num(o[a])) end r.need=math.max(0,r.need-5*flex)
-      r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end end
+      r.life,r.es,r.mana,r.ms,r.rec,r.spirit,r.manafree=num(o.Life),num(o.EnergyShield),num(o.Mana),num(o.EffectiveMovementSpeedMod),regen(o),num(o.SpiritUnreserved),num(o.ManaUnreserved) r.stun,r.ail=num(o.StunThreshold),num(o.AilmentThreshold) end else r.dmg[i]=0 end end
   -- fast mode can be off by a fixed amount (it may count Spirit from granted skills twice), so measure from its own start
   if fast and BF then for k,v in pairs(r) do if k=="dmg" then for i,d in ipairs(v) do if BF.dmg[i]>0 then v[i]=d*B.dmg[i]/BF.dmg[i] end end
     elseif (k=="ehp" or k=="hit") and BF[k]>0 then r[k]=v*B[k]/BF[k] else r[k]=v+B[k]-BF[k] end end end
   return r end
-B=score(ORIG) score(ORIG,true) BF=score(ORIG,true) -- the first fast call builds its state in full, only the second shows the offset
+local BT -- the damage of the best combo of each kind
+B=score(ORIG) BT=tops(B.dmg) score(ORIG,true) BF=score(ORIG,true) -- the first fast call builds its state in full, only the second shows the offset
 for i,d in ipairs(B.dmg) do if math.abs(BF.dmg[i]-d)>d*.001 then SKILLS[i].slow=true end end BF=nil BF=score(ORIG,true) -- fast mode cannot do some triggered skills
 local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
-local function parts(r) local d=0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.dmg[i],B.dmg[i]) end return d,.5*ln(r.ehp,B.ehp)+.5*ln(r.hit,B.hit) end
+local function parts(r) local d=0 for k,x in ipairs(tops(r.dmg)) do d=d+SKILLS[k].w*ln(x,BT[k]) end return d,.5*ln(r.ehp,B.ehp)+.5*ln(r.hit,B.hit) end
 -- The numbers next to damage and defence, and how low each may go: LOW[i] is the floor, LOW[-i] what a miss is measured against.
 local ADDS={"need","mana","ms","rec","spirit","manafree","stun","ail"}
 local LOW={-B.need,B.mana*.9,B.ms-.001,B.rec-math.abs(B.rec)*.1,math.min(0,B.spirit),math.min(B.manafree,B.manafree*.85),B.stun*.9,B.ail*.9,[-1]=50,[-5]=50,[-6]=B.mana}
 -- Floors: things the score ignores must not quietly get worse. FLOOR is how much one of the two combos may lose.
-local FLOOR=E("FLOOR",.03) local function short(r) local d,s=parts(r) local t=0 if #SKILLS>1 and SKILLS[1].parts then for i in ipairs(SKILLS) do local x=ln(r.dmg[i],B.dmg[i]) if x<-FLOOR then t=t-FLOOR-x end end end local function need(v,floor,scale) if v<floor-1e-9 then t=t+(floor-v)/math.max(math.abs(scale or floor),1) end end
+local FLOOR=E("FLOOR",.03) local function short(r) local d,s=parts(r) local t=0 if #SKILLS>1 and SKILLS[1].parts then for k,x in ipairs(tops(r.dmg)) do x=ln(x,BT[k]) if x<-FLOOR then t=t-FLOOR-x end end end local function need(v,floor,scale) if v<floor-1e-9 then t=t+(floor-v)/math.max(math.abs(scale or floor),1) end end
   if d<-.03 then t=t-.03-d end if s<-.03 then t=t-.03-s end for i,k in ipairs(ADDS) do need(k=="need" and -r.need or r[k],LOW[i],LOW[-i]) end return t end
 local function legal(r) return short(r)==0 end
 local function val0(r) local d,s=parts(r) return W*d+(1-W)*s end
@@ -104,14 +117,15 @@ local function text(n,sign) return sign..(n.isAttribute and "attribute" or table
 local function texts(l) if not l or l=="" then return end local t={} for sign,id in l:gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then local k=text(n,"") t[k]=sign=="" or t[k] or "safe" end end return t end -- a list of numbers
 local function near(x) local t={} for _,n in ipairs(sorted(x)) do t[#t+1]={n,"-"} end local far=bfs(x,REACH) for _,n in ipairs(sorted(far)) do if far[n]>0 and #(n.sd or {})>0 then t[#t+1]={n,"+"} end end return t end
 -- Most passives do nothing for a build: minions, bows, warcries. known: the ones that did something last time. All others are tried twelve at once, and one by one only if that moves a number. With a minus in known it only did something for your defences. skip: what already has a value for this plan.
-local MINDS={} local function minds(n) if not MINDS[n] then local c={} MINDS[n]=c local function see(m) for _,t in ipairs(m) do if t.var then c[t.var]=true end for _,v in ipairs(t.varList or {}) do c[v]=true end end if type(m.value)=="table" and m.value.mod then see(m.value.mod) end end for _,m in ipairs(n.modList or {}) do see(m) c.freeze=c.freeze or m.name:find("Freeze")~=nil end end return MINDS[n] end -- the conditions its lines ask for
 local function moods(l) local c={} for _,n in ipairs(l) do for k in pairs(minds(n)) do c[k]=true end end return c end
+-- A passive that already has a value, from the last plan or the last round, is only looked at again if it does something else now. Up to eight small ones are tried at once, and if together they do about what they did before, each keeps its value.
+local X,XF,D,LAST,HX -- the plan the values belong to, its numbers, the values, and what the calculator said about that plan
 local function value(x,share,shares,known,only,skip) local seen,out,s,jobs,open,HAD={},{},copy(x),{},{},{} local b=flat(score(x,true,nil,HAD))
-  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true local kind=not known or known[text(e[1],"")] or "none" if kind==true then jobs[#jobs+1]={e} else local g=open[kind] if not g or #g==12 then g={} open[kind]=g jobs[#jobs+1]=g end g[#g+1]=e end end end
-  local function with(g,light) local l={} for i,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil l[i]=e[1] end local c=moods(l) local f=flat(score(s,true,{had=HAD,minds=c,light=light and not c.freeze})) local any,safe=nil,true for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true safe=safe and i>ND-2 end end return any and f,safe end
-  for i,g in ipairs(jobs) do if i%shares==share then local any,safe=true,false if #g>1 then any,safe=with(g) end for _,e in ipairs(any and g or {}) do local f=with({e},safe) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
-local X,XF,D,LAST -- the plan the values belong to, its numbers, and the values
-local function set(x,rows,only) X=x if only then for k in pairs(only) do D["+"..k],D["-"..k]=nil,nil end else D={} end XF=flat(score(x,true)) for sign,id,v in rows:gmatch("([+-])(%d+):([^;]+)") do local t={} for d in v:gmatch("[^,]+") do t[#t+1]=tonumber(d) end local n=sp.nodes[tonumber(id)] if n and #t==#XF then D[text(n,sign)]=t end end
+  for _,e in ipairs(near(x)) do local k=text(e[1],e[2]) if not seen[k] and (not only or only[text(e[1],"")]) and not (skip and skip[text(e[1],"")]) then seen[k]=true local d=D and D[k] if d then local size,most=math.abs(d[ND-1])+math.abs(d[ND]),{} for i=1,ND-2 do local k=TEAM[i] most[k]=math.max(most[k] or 0,math.abs(d[i])) end for _,v in pairs(most) do size=size+v end local g=open.old if not g or #g==8 or g.size+size>.15 then g={size=0,old=true} open.old=g jobs[#jobs+1]=g end g[#g+1]=e g.size=g.size+size else local kind=not known or known[text(e[1],"")] or "none" if kind==true then jobs[#jobs+1]={e} else local g=open[kind] if not g or #g==12 then g={} open[kind]=g jobs[#jobs+1]=g end g[#g+1]=e end end end end
+  local function with(g,light) local l={} for i,e in ipairs(g) do s[e[1]]=e[2]=="+" or nil l[i]=e[1] end local c=moods(l) local f=flat(score(s,true,{had=HAD,minds=c,light=light and not c.freeze})) local any,safe=nil,true for _,e in ipairs(g) do s[e[1]]=x[e[1]] end for i=1,#f do f[i]=f[i]-b[i] if math.abs(f[i])>1e-7 then any=true safe=safe and i>ND-2 end end return any and f,safe,f end
+  local function same(g,f) for i=1,#f do local sum,all=0,LIVE[i]==false and 1e9 or 0 for _,e in ipairs(g) do local v=D[text(e[1],e[2])][i] sum=sum+v all=all+math.abs(v) end if math.abs(f[i]-sum)>.25*all+(i<=ND and .004 or .02*LOW[ND-i]) then return false end end return true end
+  for i,g in ipairs(jobs) do if i%shares==share then local any,safe=true,false local f if g.old or #g>1 then any,safe,f=with(g) end if g.old and same(g,f) then for _,e in ipairs(g) do out[#out+1]=e[2]..e[1].id..":"..table.concat(D[text(e[1],e[2])],",") end any=nil elseif g.old then any=true end for _,e in ipairs(any and g or {}) do local f=with({e},safe) if f then for i=1,#f do f[i]=string.format("%.7g",f[i]) end out[#out+1]=e[2]..e[1].id..":"..table.concat(f,",") end end end end return out end
+local function set(x,rows,only) X=x if only then for k in pairs(only) do D["+"..k],D["-"..k]=nil,nil end else D={} end HX={} XF=flat(score(x,true,nil,HX)) for sign,id,v in rows:gmatch("([+-])(%d+):([^;]+)") do local t={} for d in v:gmatch("[^,]+") do t[#t+1]=tonumber(d) end local n=sp.nodes[tonumber(id)] if n and #t==#XF then D[text(n,sign)]=t end end
   local function with(d) local t={} for i=1,#XF do t[i]=XF[i]+d[i] end return unflat(t) end local r=unflat(XF) local v0,o0=val0(r),obj(r) val={}
   local first=not LAST LAST=true
   for _,e in ipairs(near(x)) do local n,sign=e[1],e[2] local d=D[text(n,sign)] local v,o=0,0 if d then local r=with(d) v,o=val0(r)-v0,obj(r)-o0 end
@@ -127,8 +141,8 @@ local function ints() return ffi.new("int32_t[?]",NN+2) end local function nums(
 local NUM=ND+#ADDS local ORD,PAR,SEEN,DIST,PREV,Q,SZ,SB,SF,KEEP=ints(),ints(),ints(),ints(),ints(),ints(),ints(),ints(),ints(),ints() local SV,GAIN,H,TRUE=nums(),nums(),nums(),nums() local INX,INB,FIX=flags(),flags(),flags()
 local C,ZERO,SUM,stamp,NX,NB=ffi.new("double[?]",(NN+2)*NUM),ffi.new("double[?]",NUM),ffi.new("double[?]",NUM),0,0,0 local rand,max,min=math.random,math.max,math.min
 -- the same as obj(unflat(t)), without making tables
-local SW,LB={},{} for i,x in ipairs(SKILLS) do SW[i],LB[i]=x.w,math.log(max(B.dmg[i],1)) end LB[ND-1],LB[ND]=math.log(max(B.ehp,1)),math.log(max(B.hit,1)) local TWO=#SKILLS>1 and SKILLS[1].parts and true or false for i=1,#ADDS do LOW[-i]=max(math.abs(LOW[-i] or LOW[i]),1) end
-local function worth(t) local d,miss=0,0 for i=1,ND-2 do local x=max(t[i-1],0)-LB[i] d=d+SW[i]*x if TWO and x<-FLOOR then miss=miss-FLOOR-x end end
+local SW,LB,PAIR={},{},{} local function base() for i,x in ipairs(SKILLS) do SW[i],LB[i]=x.w,math.log(max(BT[TEAM[i]],1)) end end base() for i in ipairs(SKILLS) do if TEAM[i]==i then PAIR[i]=i end end LB[ND-1],LB[ND]=math.log(max(B.ehp,1)),math.log(max(B.hit,1)) local TWO=#SKILLS>1 and SKILLS[1].parts and true or false for i=1,#ADDS do LOW[-i]=max(math.abs(LOW[-i] or LOW[i]),1) end
+local function worth(t) local d,miss=0,0 for k=1,#PAIR do local i=PAIR[k] local x=max(t[i-1],0)-LB[i] d=d+SW[i]*x if TWO and x<-FLOOR then miss=miss-FLOOR-x end end
   local s=.5*(max(t[ND-2],0)-LB[ND-1])+.5*(max(t[ND-1],0)-LB[ND]) if d<-.03 then miss=miss-.03-d end if s<-.03 then miss=miss-.03-s end
   for i=1,#ADDS do local v=t[ND+i-1] if i==1 then v=-max(0,v) end if v<LOW[i]-1e-9 then miss=miss+(LOW[i]-v)/LOW[-i] end end return W*d+(1-W)*s-3*miss end
 -- Walks through tree s from the start: ORD is the order, PAR where each came from. The order is a bit different each time. Returns how many passives it reaches.
@@ -164,13 +178,24 @@ local kept=0 local function fill(s,c,late,kick) local o,v,d=guess(s,c) if not o 
 -- Effects do not always add up: packs die in 3 hits or in 4. So every real score so far corrects the values of the passives that tree changed, the ones close to X the most.
 local OBS={} local function learn() local L={} for _,b in ipairs(OBS) do local e,t={},{} for k=0,ND-1 do e[k]=b.f[k+1]-ZERO[k] end for i=1,NN do if b.s[i]==1 then for k=0,ND-1 do e[k]=e[k]-C[i*NUM+k] end end if b.s[i]~=INX[i] then t[#t+1]=i end end if #t>0 and #t<=30 then L[#L+1]={s=b.s,e=e,t=t} end end
   local fix={} for k=0,ND-1 do for _=1,25 do for _,b in ipairs(L) do local t,e=b.t,b.e[k] for x=1,#t do local f=fix[t[x]] if f then e=e-(b.s[t[x]]==1 and f[k] or -f[k]) end end e=.5*e/(#t+3) for x=1,#t do local i=t[x] local f=fix[i] if not f then f={} for y=0,ND-1 do f[y]=0 end fix[i]=f end f[k]=f[k]+(b.s[i]==1 and e or -e) end end end end
-  for i,f in pairs(fix) do local v=0 for k=0,ND-1 do C[i*NUM+k]=C[i*NUM+k]+f[k] if INX[i]==1 then ZERO[k]=ZERO[k]-f[k] end v=v+f[k]*(k<ND-2 and W*SW[k+1] or (1-W)*.5) end TRUE[i]=max(0,TRUE[i]+v) H[i]=TRUE[i] end end
+  for i,f in pairs(fix) do local v=0 for k=0,ND-1 do C[i*NUM+k]=C[i*NUM+k]+f[k] if INX[i]==1 then ZERO[k]=ZERO[k]-f[k] end v=v+f[k]*(k>=ND-2 and (1-W)*.5 or PAIR[TEAM[k+1]]==k+1 and W*SW[k+1] or 0) end TRUE[i]=max(0,TRUE[i]+v) H[i]=TRUE[i] end end
 -- Many tries from everywhere, after Pajor, Uchoa and Werneck, "A robust and scalable algorithm for the Steiner problem in graphs": change the last tree a bit, grow one from nothing with shaken values that calm down, or merge two good ones.
-local MANY=40 local function search(seed,ms,hold) math.randomseed(seed) BASE=hold and X or ORIG local late,rounds=os.clock()+ms/1000,0
-  ffi.fill(C,ffi.sizeof(C)) for k=0,NUM-1 do ZERO[k]=XF[k+1] end NX,NB=0,0 local x0=flags()
-  for i,n in ipairs(NODES) do local inx,d=X[n],nil INX[i]=inx and 1 or 0 INB[i]=BASE[n] and 1 or 0 FIX[i]=(LOCK[n] or R==0 and BASE[n]) and 1 or 0 x0[i]=INX[i] NX=NX+INX[i] NB=NB+INB[i] TRUE[i]=val[n] or 0 H[i]=TRUE[i]
-    d=D[text(n,inx and "-" or "+")] if d and not ISROOT[n] then for k=1,NUM do if inx then ZERO[k-1]=ZERO[k-1]+d[k] C[i*NUM+k-1]=-d[k] else C[i*NUM+k-1]=d[k] end end end end
-  learn() local pool,by={},{} local best,bo -- by: the best tree for every number of changes, because a small change is guessed better than a big one
+local MANY=40
+-- Every small change of a tree: the way to one more passive, at most 4 long, for any 3 passives or fewer that can go. The sum of what passives do is wrong when two do the same job, like both giving enough mana,
+-- or when a bit more speed changes nothing until there is enough of it. So the best of these get a real score even when the tree itself looks better. Changes with the same sum are the same kind, and one of them is enough.
+local function moves(x0,most) local late=os.clock()+.5 local c=walk(x0) local v0,free,lost,L,seen=guess(x0,c),BUDGET-c,NB,{},{} if not v0 then return L end local off={[0]={{}}}
+  for i=1,NN do if x0[i]==1 then lost=lost-INB[i] end end
+  for k=1,3 do off[k]={} for _,r in ipairs(off[k-1]) do local s=dup(x0) for _,i in ipairs(r) do s[i]=0 end
+    for i=1,NN do if s[i]==1 and FIX[i]==0 and not ISROOT[NODES[i]] and #ADJ[i]>0 then local t={i,unpack(r)} table.sort(t) local id=table.concat(t,",") if not seen[id] then seen[id]=true s[i]=0 if walk(s)==c-k then off[k][#off[k]+1]=t end s[i]=1 end end end if os.clock()>late then break end end end
+  walk(x0) local W={{},{},{},{}} for x=c+#RT,ways(x0,c)-1 do local r,m={},Q[x] while DIST[m]>0 do r[#r+1]=m m=PREV[m] end if W[#r] then table.insert(W[#r],r) end end late=late+.5
+  for n=1,4 do for _,r in ipairs(W[n]) do if os.clock()>late then break end for _,o in ipairs(off[max(0,n-free)] or {}) do local s,l=dup(x0),lost for _,i in ipairs(o) do s[i]=0 l=l+INB[i] end for _,i in ipairs(r) do s[i]=1 l=l-INB[i] end
+    if l<=R then local v=guess(s,c+n-#o) local id=v and string.format("%.9f",v) if v and v>v0-.05 and not seen[id] then seen[id]=true L[#L+1]={v,s} end end end end end
+  table.sort(L,function(a,b) return a[1]>b[1] end) for i=#L,most+1,-1 do L[i]=nil end return L end
+local function search(seed,ms,hold,pair,near) math.randomseed(seed) if pair then PAIR={} for i in pair:gmatch("%d+") do PAIR[#PAIR+1]=tonumber(i) end end BASE=hold and X or ORIG local late,rounds=os.clock()+ms/1000,0
+  ffi.fill(C,ffi.sizeof(C)) for k=0,NUM-1 do ZERO[k]=XF[k+1] end NX,NB=0,0 local x0,w0=flags(),worth(ZERO)
+  for i,n in ipairs(NODES) do local inx,d=X[n],nil INX[i]=inx and 1 or 0 INB[i]=BASE[n] and 1 or 0 FIX[i]=(LOCK[n] or R==0 and BASE[n]) and 1 or 0 x0[i]=INX[i] NX=NX+INX[i] NB=NB+INB[i] TRUE[i]=0
+    d=D[text(n,inx and "-" or "+")] if d and not ISROOT[n] then for k=1,NUM do SUM[k-1]=XF[k]+d[k] end TRUE[i]=max(0,(worth(SUM)-w0)*(inx and -1 or 1)) for k=1,NUM do if inx then ZERO[k-1]=ZERO[k-1]+d[k] C[i*NUM+k-1]=-d[k] else C[i*NUM+k-1]=d[k] end end end H[i]=TRUE[i] end
+  local w=near and moves(x0,near) or {} learn() local pool,by={},{} local best,bo -- by: the best tree for every number of changes, because a small change is guessed better than a big one
   local function keep(s,c,o,d) if not s then return end if not bo or o>bo+1e-9 then best,bo=s,o end local k=d<=4 and d or math.floor(math.log(d)*3+.5) if d>0 and (not by[k] or o>by[k][1]) then by[k]={o,s} end
     for i=1,#pool do if math.abs(pool[i][1]-o)<1e-9 then return end end if #pool<MANY then pool[#pool+1]={o,s,c} else local w=1 for i=2,MANY do if pool[i][1]<pool[w][1] then w=i end end if o>pool[w][1] then pool[w]={o,s,c} end end end
   local s,c,o,d=fill(x0,NX,late) if not s then s,c=x0,NX o,_,d=guess(s,c) end assert(o,"the tree does not hold together") keep(s,c,o,d) local cs,cc,co=s,c,o
@@ -182,15 +207,19 @@ local MANY=40 local function search(seed,ms,hold) math.randomseed(seed) BASE=hol
       for _=1,#got>0 and rand(4) or 0 do local i=got[rand(#got)] for _=1,rand(5) do if t[i]==1 and FIX[i]==0 then t[i]=0 end local a=ADJ[i] if #a==0 then break end i=a[rand(#a)] end end n=join(t) if n and n>BUDGET then n=trim(t,n,-1) end end
     if t and n then local lost=NB for i=1,NN do if t[i]==1 then lost=lost-INB[i] end end if lost<=R then local s,c,o,d=fill(t,n,late,rand()<.3) if s then keep(s,c,o,d) if o>co or rand()<math.exp((o-co)/.004) then cs,cc,co=s,c,o end end end end
     if rand()<.05 then cs,co=best,bo cc=0 for i=1,NN do cc=cc+best[i] end end end
-  local function said(s) local t={} for i,n in ipairs(NODES) do if s[i]==1 and not ISROOT[n] then t[n]=true end end return plan(t) end
-  local t={said(best)} for _,x in pairs(by) do t[#t+1]=said(x[2]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2]) end return t,bo,rounds end
+  local function said(s,o) local t={} for i,n in ipairs(NODES) do if s[i]==1 and not ISROOT[n] then t[n]=true end end return plan(t)..string.format(":%.7g",o) end
+  local t={said(best,bo)} for _,x in pairs(by) do t[#t+1]=said(x[2],x[1]) end for _,x in ipairs(pool) do t[#t+1]=said(x[2],x[1]) end for i,x in ipairs(w) do w[i]=said(x[2],x[1]) end return t,bo,rounds,w end
 local best=copy(ORIG) local bs=0
 if os.getenv("SERVE") then local function say(...) io.stdout:write("\nSRV|",table.concat({...},"|"),"\n") io.stdout:flush() end say("READY",N0,#SKILLS)
   while true do local l=io.read("*l") if not l then os.exit(0) elseif l=="QUIT" then return end local c={} for x in (l.."|"):gmatch("(.-)|") do c[#c+1]=x end
     if c[1]=="VALUE" then say("VAL",table.concat(value(parse(c[2]),tonumber(c[3]),tonumber(c[4]),texts(c[5]),texts(c[6]),texts(c[7])),";"),evals)
     elseif c[1]=="SET" then set(parse(c[2]),c[3],texts(c[4])) say("SET")
-    elseif c[1]=="SEARCH" then BUDGET,R=N0+tonumber(c[4]),c[6]=="1" and 0 or tonumber(c[5]) local t,o,n=search(tonumber(c[2]),tonumber(c[3]),c[6]=="1") say("PLANS",table.concat(t,";"),o,n)
-    elseif c[1]=="TRY" then local t={} for i=2,#c do local s=parse(c[i]) local r=score(s,true) t[#t+1]=string.format("%.9g,%d,%d,%d",obj(r)-pay(s),conn(s) and legal(r) and 1 or 0,size(s)-N0,refunds(s)) local f=flat(r) for k=1,ND do t[#t]=t[#t]..string.format(",%.7g",f[k]) end end say("TRIED",table.concat(t,";"))
+    elseif c[1]=="SEARCH" then BUDGET,R=N0+tonumber(c[4]),c[6]=="1" and 0 or tonumber(c[5]) local t,o,n,w=search(tonumber(c[2]),tonumber(c[3]),c[6]=="1",c[7],tonumber(c[8])) say("PLANS",table.concat(t,";"),o,n,table.concat(w,";"))
+    elseif c[1]=="TRY" or c[1]=="GLANCE" then local t={} for i=2,#c do local s=parse(c[i]) local l=c[1]=="GLANCE" and HX and {} if l then for n in pairs(s) do if not X[n] then l[#l+1]=n end end for n in pairs(X) do if not s[n] then l[#l+1]=n end end end local r=score(s,true,l and {had=HX,minds=moods(l)}) t[#t+1]=string.format("%.9g,%d,%d,%d",obj(r)-pay(s),conn(s) and legal(r) and 1 or 0,size(s)-N0,refunds(s)) local f=flat(r) for k=1,ND do t[#t]=t[#t]..string.format(",%.7g",f[k]) end end say("TRIED",table.concat(t,";"))
+    elseif c[1]=="PLAY" then for i in ipairs(SKILLS) do LIVE[i]=false end for i in c[2]:gmatch("%d+") do LIVE[tonumber(i)]=true end FLOOR=tonumber(c[3]) BT=tops(B.dmg) base() say("PLAY")
+    elseif c[1]=="WORTH" then local t={} for n,v in pairs(val) do if v>0 then t[#t+1]=n.id..":"..string.format("%.4g",v) end end say("WORTH",table.concat(t,";"))
+    elseif c[1]=="SWAP" then local i=tonumber(c[2]) local s=setcombo(c[3],SKILLS[i].kind) s.w=SKILLS[i].w SKILLS[i],SET[i],LIVE[i]=s,s,true enlist(i) B.dmg[i],BF.dmg[i]=score(ORIG).dmg[i],0 score(ORIG,true) BF.dmg[i]=score(ORIG,true).dmg[i]
+      if math.abs(BF.dmg[i]-B.dmg[i])>B.dmg[i]*.001 then s.slow=true BF.dmg[i]=B.dmg[i] end BT=tops(B.dmg) base() say("SWAP")
     elseif c[1]=="LEARN" then for x,f in c[2]:gmatch("([^:;]*):([^;]+)") do local b={s=flags(),f={}} for v in f:gmatch("[^,]+") do b.f[#b.f+1]=tonumber(v) end for n in pairs(parse(x)) do if IX[n] then b.s[IX[n]]=1 end end OBS[#OBS+1]=b end say("LEARN")
     elseif c[1]=="DONE" then best=parse(c[2]) OUT=c[3] break end end end
 if TAKE then best=parse(TAKE) end assert(conn(best),"that plan does not hold together") bs=obj(score(best))-pay(best)
