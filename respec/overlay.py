@@ -21,16 +21,14 @@ def page(f):
     """Opens a page in the web browser. Windows may have another program for .html files, like a video player."""
     b=ctypes.create_unicode_buffer(999); bad=ctypes.windll.shlwapi.AssocQueryStringW(0,2,'https',None,b,ctypes.byref(ctypes.c_ulong(999)))
     os.startfile(f) if bad or not os.path.isfile(b.value) else subprocess.Popen([b.value,pathlib.Path(f).absolute().as_uri()])
-def verdict(d,life,hit,warn):
-    """Percent changes -> (headline, colour). Defence is the mean of effective life and biggest hit survived."""
-    s=(life+hit)/2; less=re.search(r'\d charm slots? less',warn)
+def verdict(d,life,hit,warn,lean=WEIGHT):
+    """Percent changes -> (what to do and why, colour). Life is the mean of effective life and biggest hit survived. When both sides weigh the same, clearly more life decides, since you feel that and not 1% of damage."""
+    s=(life+hit)/2; v=lean*d+(1-lean)*s; less=re.search(r'\d charm slots? less',warn)
     if 'needs level' in warn or 'short ' in warn: return "Can't wear it yet",MIX
-    if less and max(d,s)<5: return 'Not worth it: '+less[0],BAD # ponytail: nothing counts what your charms do, so a slot is taken as worth 5%
-    if abs(d)<.5 and min(life,hit)<-.5 and max(life,hit)>.5: return 'Better for %s hits, worse for %s ones'%(('big','small') if hit>life else ('small','big')),MIX
-    if abs(d)<.5 and abs(s)<.5: return 'No real change',DIM
-    if d>-.5 and s>-.5: return 'Better',GOOD
-    if d<.5 and s<.5: return 'Worse',BAD
-    return ('More damage, less defence' if d>0 else 'More defence, less damage'),MIX
+    if less and max(d,s)<5: return 'Keep yours: the new one has '+less[0],BAD # ponytail: nothing counts what your charms do, so a slot is taken as worth 5%
+    more,worse=(' and '.join('%s%s %s'%('a bit '*(abs(x)<3),w,n) for x,n in((d,'damage'),(s,'life')) if x*k>.5) for w,k in(('more',1),('less',-1)))
+    if v>.5 or v>-.5 and s>3: return 'Put it on: '+', but '.join(filter(None,(more,worse))),GOOD
+    return ('Keep yours: the new one has '+', but '.join(filter(None,(worse,more))),BAD) if v<-.5 else ('About the same',DIM)
 def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 class Overlay(Map):
@@ -309,10 +307,10 @@ class Overlay(Map):
         if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',DIM,''
         elif r[0]=='worn': h,c,m='Hover an item, press Ctrl+C',DIM,'Compared with what you wear now.'
         elif r[0]=='ok':
-            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life: small hits %+.0f%%, big hits %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
+            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6],s.state.get('lean',WEIGHT)); m='Damage %+.0f%%    Life: small hits %+.0f%%, big hits %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
         else: h,c,m=r[1],DIM,''
         s.item.config(text=h,fg=c,font=('Segoe UI Semibold',12) if r[0]=='ok' else ('Segoe UI',10)); s.more.config(text=m)
-        if s.small and r[0]=='ok': s.title.config(text='%s: damage %+.0f%%, life %+.0f%%'%(h,d,l),fg=c)
+        if s.small and r[0]=='ok': s.title.config(text='%s: damage %+.0f%%, life %+.0f%%'%(h.split(':')[0],d,(l+b)/2),fg=c)
     def hide(s):
         """Down to the title bar and back. An item you check still shows up there."""
         s.small=not s.small; s.body.pack_forget() if s.small else s.body.pack(fill='x'); s.min.config(text='Show' if s.small else 'Hide'); s.title.config(text='PoE2 Respec',fg=DIM); s.later()
