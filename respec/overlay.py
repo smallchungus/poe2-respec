@@ -63,7 +63,7 @@ class Overlay(Map):
     # what is on screen
     def load(s,out):
         p=s.plan=connect.load(out+'/plan.json'); s.out=out; s.at=s.state.get('step',0) if out==s.state.get('out') else 0; s.steps=p.get('steps') or []; c=p.get('coach'); s.coach=c if isinstance(c,dict) and 'gems' in c else {}
-        q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); g=(p.get('ask') or {}).get('gem'); s.state['gem']=max(g,s.state['gem']) if g and s.state.get('gem') else s.state.get('gem',g); s.note=p.get('note') or s.note; s.gifts=p.get('quests') or s.gifts
+        q=p.get('press') or {}; s.press=dict(boss=q.get('boss') or s.state.get('combo',''),pack=q.get('pack') or s.state.get('clear','')); s.state.setdefault('want',p.get('want') or []); s.note=p.get('note') or s.note; s.gifts=p.get('quests') or s.gifts
         f=out+'/input.json'; name=json.load(open(f,encoding='utf8')).get('name') if os.path.isfile(f) else None
         if s.log is None or s.log.name!=name: s.log=Q.Log(name); s.log.read()
         s.spare=s.free()
@@ -136,10 +136,9 @@ class Overlay(Map):
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
         if want or rest: s.head('Built around','Done' if s.all else 'Change',lambda:(setattr(s,'all',not s.all),s.show())); s.flow([(n+(', level %d'%wait[n] if n in wait else ''),GOLD,CARD,(lambda n=n:flip(n)) if s.all else lambda n=n:browse(wiki(n))) for n in want]+[(n,DIM,CARD,lambda n=n:flip(n)) for n in rest if s.all])
         for d in s.coach.get('wish') or []: s.say(s.view,wished(d),9,DIM)
-        def gem(d): s.state['gem']=max(1,min(20,(s.state['gem'] or 20)+d)); s.save(); s.show()
         def spare(d): s.spare=max(0,s.spare+d); s.show()
-        for t,v,f in(('Best uncut skill gem',s.state['gem'] or 'any',gem),('Free passive points',s.spare,spare)) if s.all else ():
-            r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(4,0)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
+        if s.all:
+            t,v,f='Free passive points',s.spare,spare; r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(4,0)); s.chip(r,'+',FG,CARD,lambda f=f:f(1)).pack(side='right'); s.chip(r,str(v),FG,BG).pack(side='right'); s.chip(r,'\u2212',FG,CARD,lambda f=f:f(-1)).pack(side='right'); s.say(r,t,10,side='left')
         if os.path.isfile(s.out+'/plan.html'): s.link(s.view,'Open the full plan in your browser',lambda:page(s.out+'/plan.html'),DIM,pady=(8,0))
     def tree(s):
         s.steptree(); asc=[] if s.list else [x for x in rises(s.coach.get('asc')) if not x[0].startswith('All')][:3] # what is far away is in the full plan
@@ -179,8 +178,6 @@ class Overlay(Map):
         s.head('Supports to end up with')
         for d in g['list']: s.line(d['skill'],', '.join(n for n,why in d['sup'] if why!='idle') or 'any',link=d['skill'],pady=(0,2),size=9)
         if g['unused']: s.say(s.view,'Not needed: '+', '.join(g['unused']),9,DIM,pady=(6,0))
-        if s.coach.get('buy'): s.head('Worth getting')
-        for d in s.coach.get('buy') or []: s.line(d['skill'],url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
     def swap(s,d):
         """What to buy, and which of the things you wear it is for."""
         on={i.get('inventoryId'):i for i in s.worn or []}; old=on.pop(WORN.get(d['slot'],d['slot']),None); two=any(i.get('name')==d['name'] for i in on.values())
@@ -260,7 +257,7 @@ class Overlay(Map):
         src=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),None); q=s.plan.get('ask') or {}; new=os.path.join(os.path.dirname(s.out),time.strftime('%Y%m%d-%H%M%S'))
         if not src: s.note='The character file of this plan is gone. Make a new plan in the app.'; return s.show()
         os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); json.dump(c,open(f,'w',encoding='utf8')) if c else shutil.copy2(src,f); s.note=''; fresh=not c and f.endswith('.json') and connect.client(); quest=q.get('quest')
-        k=dict(out=new,weight=s.state.get('lean',WEIGHT),points=s.spare,quest=s.log.points if (fresh or c) and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('limit'),want=', '.join(s.state['want']),gem=s.state['gem'])
+        k=dict(out=new,weight=s.state.get('lean',WEIGHT),points=s.spare,quest=s.log.points if (fresh or c) and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('limit'),want=', '.join(s.state['want']))
         s.job=dict(out=new,old=s.out,auto=c,seen=0,t=time.time(),say='Updating your plan' if c else 'Allow it in your browser' if fresh and not connect.saved() else 'Trying every set of skills',log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto','--last='+s.out]+['--fresh']*bool(fresh)+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW|(subprocess.BELOW_NORMAL_PRIORITY_CLASS if c else 0))); s.show()
     def watch(s):
         j=s.job; end=j['p'].poll() is not None; f=j['out']+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0

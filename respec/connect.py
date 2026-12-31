@@ -60,9 +60,6 @@ def key(new=False,ask_you=True):
 def gist(c):
     """What a plan depends on. Experience and the charges in your flasks change all the time and do not count."""
     return {**{k:v for k,v in c.items() if k not in('experience','metadata')},'equipment':[{k:v for k,v in i.items() if k!='properties' or i.get('inventoryId')!='Flask'} for i in c.get('equipment',[])]}
-def gemlevel(c):
-    """The highest gem you cut or raised yourself. What a weapon brings along goes up by itself and says nothing about that."""
-    return max([int(re.match(r'\d+',str(p['values'][0][0]))[0]) for g in c.get('skills',[]) if g.get('inventoryId') not in(None,'DefaultAttackSkills') for p in g.get('properties',[]) if p['name']=='Level' and p['values']],default=0)
 def character(name,ask_you=True):
     """Without ask_you it never opens your browser, and gives up instead."""
     u='https://api.pathofexile.com/character/poe2/'+up.quote(name,safe='')
