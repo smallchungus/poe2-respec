@@ -1,13 +1,23 @@
 -- Item check for the overlay. env: IN build, W damage weight, COMBO, CLEAR and GEAR as in core.lua and opt.lua. One line in = item text with "\1" for line breaks, or WEAR, or TREE key|what is different from this tree|the same after a change, like "+12,-34". One line out = "ITEM ..."
-dofile((LIB:gsub('lib.lua','core.lua')))
+dofile((LIB:gsub('lib.lua','core.lua'))) dofile(HERE.."/climb.lua")
 local W,IT=tonumber(os.getenv("W") or "") or .5,build.itemsTab
 local function say(...) io.stdout:write("ITEM ",table.concat({...},"|"),"\n") io.stdout:flush() end
 local RES={{"FireResist","fire"},{"ColdResist","cold"},{"LightningResist","lightning"}}
-local function measure(ov) local r={d={}}
-  for i,s in ipairs(SKILLS) do local d,o=skilldmg(s,function(g,a,skip) pickskill(g,a) return CF(ov,false,nil,skip) end,i>1,ov) r.d[i]=d if i==1 then r.o=o end end
-  local o=r.o r.ehp,r.hit=safe(o,SKILLS[1]) return r end
+-- What you could press in each fight: what the plan says, and orders that find() saw do more with something you wear or could wear. The best one counts, since more mana or a faster weapon asks for another order
+local PLAY={} for i,s in ipairs(SKILLS) do PLAY[i]={s.parts and os.getenv(s.kind=="pack" and "CLEAR" or "COMBO") or s} end
+local function measure(ov) local r={d={},by={},plan={}}
+  for i,L in ipairs(PLAY) do for n,x in ipairs(L) do local s=type(x)=="string" and setcombo(x,SKILLS[i].kind) or x local d,o=skilldmg(s,function(g,a,skip) pickskill(g,a) return CF(ov,false,nil,skip) end,i>1,ov) if n==1 then r.plan[i]=d if i==1 then r.o=o end end -- r.o is always from the same order: the calculator adds what the skill you chose asks for
+    if not r.d[i] or d>r.d[i] then r.d[i],r.by[i]=d,x if i==1 then r.ehp,r.hit=safe(o,s) end end end end return r end
+-- The best order of the same skills for what is worn now. r: what measure() says about it
+local function find(r)
+  for i,x in ipairs(r.by) do if type(x)=="string" then refresh() local C=climber(x,SKILLS[i].kind) local on={} for _,p in ipairs(C.base.parts) do on[p.name]=not p.dart or nil end local y=C.climb(on)
+    MEMO,CARE=nil,nil KNOWN={} if y.b and y.d>C.now*1.001 then local t=C.show(y.b) for _,z in ipairs(PLAY[i]) do t=z~=t and t end PLAY[i][#PLAY[i]+1]=t or nil end end end end
+-- Only to look for the presses: puts an item on, and with nothing said, everything back as it was
+local function wear(slot,item) local was={} for n,s in pairs(IT.slots) do was[n]=s.selItemId end local function now() IT:PopulateSlots() out() wipeGlobalCache() KNOWN={} CF=build.calcsTab:GetMiscCalculator() end
+  IT:AddItem(item,true) slot:SetSelItemId(item.id) now() return function() for n,s in pairs(IT.slots) do s:SetSelItemId(was[n] or 0) end IT:DeleteItem(item,true) item.id=nil now() end end
 local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
-local B=measure({}) local last
+local B=measure({}) local last,fitted,from
+local function rate(ov) local r,d=measure(ov),0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.d[i],B.d[i]) end local e,h=ln(r.ehp,B.ehp),ln(r.hit,B.hit) return {v=W*d+(1-W)*(e+h)/2,d=d,e=e,h=h,o=r.o,r=r} end
 local function check(raw)
   local item=new("Item"):Item(raw) if not item.base then return say("none","That is not gear I can check.") end
   if raw:find("\nUnidentified") then return say("none","Identify it first.") end
@@ -16,10 +26,9 @@ local function check(raw)
   local ws=build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or IT.activeItemSet.weaponSet
   for name,slot in pairs(IT.slots) do
     if IT:IsItemValidForSlot(item,name) and not slot.inactive and (not slot.weaponSet or slot.weaponSet==ws) and (slot.weaponSet or slot.shown()) then
-      local r=measure({repSlotName=name,repItem=item}) local d=0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.d[i],B.d[i]) end
-      local e,h=ln(r.ehp,B.ehp),ln(r.hit,B.hit) local v=W*d+(1-W)*(e+h)/2
-      if not best or v>best.v or (v==best.v and name<best.name) then best={v=v,d=d,e=e,h=h,o=r.o,name=name,slot=slot} end end end
+      local b=rate({repSlotName=name,repItem=item}) b.name,b.slot=name,slot if not best or b.v>best.v or (b.v==best.v and name<best.name) then best=b end end end
   if not best then return say("none","Your build has no slot for this.") end
+  do local ov,name,slot={repSlotName=best.name,repItem=item},best.name,best.slot if not fitted then find(B) fitted=true end local off=wear(slot,item) find(best.r) off() B,from=measure({}),nil best=rate(ov) best.name,best.slot=name,slot end
   local w,o,b={},best.o,B.o
   for _,x in ipairs(RES) do local now,was=num(o[x[1]]),num(b[x[1]]) if now<was and now<75 then w[#w+1]=string.format("%s res %d to %d",x[2],was,now) end end
   local lv=num(item.requirements and item.requirements.level) if lv>build.characterLevel then w[#w+1]="needs level "..lv end
@@ -27,15 +36,16 @@ local function check(raw)
   local c=num(b.CharmLimit)-num(o.CharmLimit) if c>0 then w[#w+1]=string.format("%d charm slot%s less",c,c>1 and "s" or "") end
   local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do local c=counted(l.line) if c==false or c==nil and l.extra then skip=skip+1 end end end
   if skip>0 then w[#w+1]=skip.." line"..(skip>1 and "s" or "").." not counted" end
+  for i,d in ipairs(best.r.d) do if d>best.r.plan[i]*1.03 and best.r.by[i]~=B.by[i] then w[#w+1]="the best presses change, so Optimize after you put it on" break end end
   local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}
-  local t={} for _,x in ipairs{{"EvadeChance","Dodge","%"},{"Armour","Armour",""},{"EnergyShield","Energy shield",""}} do local was,now=num(b[x[1]]),num(o[x[1]]) if math.floor(was+.5)~=math.floor(now+.5) then t[#t+1]=string.format("%s %.0f to %.0f%s",x[2],was,now,x[3]) end end
+  local t={} for _,x in ipairs{{"EvadeChance","Dodge","%"},{"Armour","Armour",""},{"EnergyShield","Energy shield",""},{"FireResist","Fire res","%",1},{"ColdResist","Cold res","%",1},{"LightningResist","Lightning res","%",1},{"ChaosResist","Chaos res","%",1}} do local was,now=num(b[x[1]]),num(o[x[1]]) if math.floor(was+.5)~=math.floor(now+.5) and (now>was or not x[4]) then t[#t+1]=string.format("%s %.0f to %.0f%s",x[2],was,now,x[3]) end end
   say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", "),table.concat(t,", ")) end
 -- ponytail: a "+5 to any Attribute" passive on the way counts as nothing here, since nobody chose one yet
-local from,A local function tree(key,a,b) local function with(l) local o={addNodes={},removeNodes={}} for sign,id in l:gmatch("([+-])(%d+)") do local n=sp.nodes[tonumber(id)] if n then o[sign=="+" and "addNodes" or "removeNodes"][n]=true end end return measure(o) end
+local A local function tree(key,a,b) local function with(l) local o={addNodes={},removeNodes={}} for sign,id in l:gmatch("([+-])(%d+)") do local n=sp.nodes[tonumber(id)] if n then o[sign=="+" and "addNodes" or "removeNodes"][n]=true end end return measure(o) end
   if a~=from then from,A=a,a=="" and B or with(a) end local r,t=with(b),{} for i,s in ipairs(SKILLS) do t[i]=string.format("%s %+.1f%%",s.kind=="pack" and "Packs" or "Boss",(r.d[i]/math.max(A.d[i],1)-1)*100) end say("tree",key,table.concat(t,"|"),string.format("Life %+.1f%%",(r.ehp/math.max(A.ehp,1)-1)*100)) end
 say("ready",SKILLS[1].name..(SKILLS[2] and SKILLS[2].kind=="pack" and ", and packs: "..SKILLS[2].name or ""),build.characterLevel)
 for line in io.stdin:lines() do local ok,e=true
   local key,a,b=line:match("^TREE ([%d:]+)|([%d,+-]*)|([%d,+-]*)") if key then ok,e=pcall(tree,key,a,b) if not ok then io.stdout:write("LUA "..tostring(e).."\n") say("tree",key,"Could not work it out") ok=true end
-  elseif line=="WEAR" then if last then ok,e=pcall(function() IT:AddItem(last.item,true) last.slot:SetSelItemId(last.item.id) IT:PopulateSlots() out() CF=build.calcsTab:GetMiscCalculator() B=measure({}) last,from=nil,nil say("worn") end) end
+  elseif line=="WEAR" then if last then ok,e=pcall(function() IT:AddItem(last.item,true) last.slot:SetSelItemId(last.item.id) IT:PopulateSlots() out() CF=build.calcsTab:GetMiscCalculator() B=measure({}) last,from,fitted=nil,nil,nil say("worn") end) end
   else ok,e=pcall(check,(line:gsub("\r",""):gsub("\1","\n"))) end
   if not ok then io.stdout:write("LUA "..tostring(e).."\n") say("none","Could not check that item.") end end
