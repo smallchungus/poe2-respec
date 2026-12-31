@@ -12,6 +12,7 @@ from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LEAST,LINE,WIDE,doing
 from paint import Paint
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
 MIX=GOLD
+WORN={'Main hand':'Weapon','Off hand':'Offhand','Second weapon set':'Weapon2','Ring 1':'Ring','Ring 2':'Ring2','Body Armour':'BodyArmour','Helmet':'Helm'} # what the game calls these places
 KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
 WIKI,TRADE='https://www.poe2wiki.net/index.php?search=','https://www.pathofexile.com/'
 def wiki(n): return WIKI+urllib.parse.quote_plus(n) # the wiki's search goes straight to a page with that name, and lists others if there is none
@@ -22,8 +23,10 @@ def page(f):
     os.startfile(f) if bad or not os.path.isfile(b.value) else subprocess.Popen([b.value,pathlib.Path(f).absolute().as_uri()])
 def verdict(d,life,hit,warn):
     """Percent changes -> (headline, colour). Defence is the mean of effective life and biggest hit survived."""
-    s=(life+hit)/2
+    s=(life+hit)/2; less=re.search(r'\d charm slots? less',warn)
     if 'needs level' in warn or 'short ' in warn: return "Can't wear it yet",MIX
+    if less and max(d,s)<5: return 'Not worth it: '+less[0],BAD # ponytail: nothing counts what your charms do, so a slot is taken as worth 5%
+    if abs(d)<.5 and min(life,hit)<-.5 and max(life,hit)>.5: return 'Better for %s hits, worse for %s ones'%(('big','small') if hit>life else ('small','big')),MIX
     if abs(d)<.5 and abs(s)<.5: return 'No real change',DIM
     if d>-.5 and s>-.5: return 'Better',GOOD
     if d<.5 and s<.5: return 'Worse',BAD
@@ -175,14 +178,17 @@ class Overlay(Map):
         if g['unused']: s.say(s.view,'Not needed: '+', '.join(g['unused']),9,DIM,pady=(6,0))
         if s.coach.get('buy'): s.head('Worth getting')
         for d in s.coach.get('buy') or []: s.line(d['skill'],url=d['url'],link=d['skill'],pady=0); s.say(s.view,d['why'],9,DIM)
+    def swap(s,d):
+        """What to buy, and which of the things you wear it is for."""
+        on={i.get('inventoryId'):i for i in s.worn or []}; old=on.pop(WORN.get(d['slot'],d['slot']),None); two=any(i.get('name')==d['name'] for i in on.values())
+        return 'Second '*two+d['name'],'Instead of your %s.'%(old['name'] if old.get('rarity')=='Unique' else old.get('baseType') or old['typeLine']) if old else d['slot']+'.'
     def gear(s):
         g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
         if V: s.head('Vendor search: click, then Ctrl+V in the shop'); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V])
         if B or g['uniques']: s.head('Buy')
         for d in B[:2]:
-            s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=(0,0 if d.get('play') else 4))
-            for t,x in d.get('play') or []: s.say(s.view,'Then on %s: %s'%(t,x),9,DIM,pady=(0,4))
-        for d in g['uniques'][:3]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
+            n,old=s.swap(d); s.line(n,d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,' '.join([old]+['Then on %s: %s.'%(t,x) for t,x in d.get('play') or []]),9,DIM,pady=(0,5))
+        for d in g['uniques'][:3]: n,old=s.swap(d); s.line(n,d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=0); s.say(s.view,old,9,DIM,pady=(0,5))
         A=[d for d in g.get('armour') or [] if d['gain']][:2]
         if g['lines'] or A: s.head('Look for')
         for d in A: s.line('%s: %s'%(d['slot'],d['kind'].lower()),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=(0,3))
@@ -297,7 +303,7 @@ class Overlay(Map):
         if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',DIM,''
         elif r[0]=='worn': h,c,m='Hover an item, press Ctrl+C',DIM,'Compared with what you wear now.'
         elif r[0]=='ok':
-            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life %+.0f%%    Biggest hit %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
+            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6]); m='Damage %+.0f%%    Life: small hits %+.0f%%, big hits %+.0f%%\n%s, instead of %s'%(d,l,b,r[1],r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
         else: h,c,m=r[1],DIM,''
         s.item.config(text=h,fg=c,font=('Segoe UI Semibold',12) if r[0]=='ok' else ('Segoe UI',10)); s.more.config(text=m)
         if s.small and r[0]=='ok': s.title.config(text='%s: damage %+.0f%%, life %+.0f%%'%(h,d,l),fg=c)

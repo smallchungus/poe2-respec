@@ -4,7 +4,7 @@ import copy as cp,ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test
 src=os.path.abspath(sys.argv[1]); D=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
-r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1)); seen=[]; browse=overlay.browse; overlay.browse=seen.append
+r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1),'no game'); seen=[]; browse=overlay.browse; overlay.browse=seen.append
 def words(w): return [x.cget('text') for x in w.winfo_children() if isinstance(x,tk.Label)]+[t for x in w.winfo_children() for t in words(x)]
 def run(n,done):
     t=time.time()
@@ -14,7 +14,8 @@ for t in('Combo','Tree','Gems','Gear','Quests'): o.open(t); r.update(); size.app
 assert len({w for w,_ in size})==1,size # it does not change width when you switch
 V=p['coach'].get('gear',{}).get('search') or []; got=[]; copy,o.copy=o.copy,got.append; o.open('Gear'); r.update() # not the real clipboard, somebody may be using it
 for w,t in V: next(x for f in o.view.winfo_children() for x in f.winfo_children() if x.cget('text')==w).event_generate('<Button-1>'); r.update(); assert got[-1]==t and w+': copied' in words(o.view),(w,got)
-o.copy=copy
+o.copy=copy; was,o.worn=o.worn,[dict(inventoryId='Ring',name='Icefang Orbit',baseType='Iron Ring',rarity='Unique'),dict(inventoryId='Ring2',name='',baseType='Sapphire Ring',rarity='Magic')]; q=dict(name='Icefang Orbit',slot='Ring 2')
+assert o.swap(q)==('Second Icefang Orbit','Instead of your Sapphire Ring.') and o.swap(dict(q,slot='Ring 1'))==('Icefang Orbit','Instead of your Icefang Orbit.') and o.swap(dict(q,name='Beetlebite',slot='Boots'))==('Beetlebite','Boots.'); o.worn=was
 # every button and link there is, one at a time
 def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
 def buttons(): return [x for x in every(o.body) if str(x.cget('cursor'))=='hand2' and x.winfo_manager()]
@@ -45,7 +46,7 @@ for wide in(324,372,540,744):
 o.resize(372,None); o.open('Tree'); [r.update() for _ in range(3)]; w,h=dims(); m=o.high; pull(w-5,h-5,120,90); assert dims()==(w+120,h+90) and o.high>m+60 and (st['wide'],st['tall'])==(492,h+90),(dims(),w,h,o.high,m,st)
 right=o.w.winfo_x()+dims()[0]; pull(4,200,-48,0); assert dims()[0]==w+168 and o.w.winfo_x()+dims()[0]==right,(dims(),right)
 o.open('Gems'); r.update(); pull(200,dims()[1]-4,0,-900); assert dims()[1]<300 and o.port.yview()[1]<1,(dims(),o.port.yview()); o.view.event_generate('<MouseWheel>',delta=-120); r.update(); assert o.port.yview()[0]>0; o.open('Combo'); r.update(); assert o.port.yview()[0]==0
-x=dict(st); two=overlay.Overlay(r,O,x,lambda:None,lambda:None); [r.update() for _ in range(3)]; assert two.w.winfo_width()==dims()[0] and two.w.winfo_height()<300,'it forgot its size'; two.live=False; two.p.kill(); two.w.destroy()
+x=dict(st); two=overlay.Overlay(r,O,x,lambda:None,lambda:None,'no game'); [r.update() for _ in range(3)]; assert two.w.winfo_width()==dims()[0] and two.w.winfo_height()<300,'it forgot its size'; two.live=False; two.p.kill(); two.w.destroy()
 o.hide(); [r.update() for _ in range(2)]; assert dims()[1]<60; o.hide(); [r.update() for _ in range(2)]; assert 100<dims()[1]<300; o.resize(372,None); [r.update() for _ in range(3)]; assert dims()[0]==w and st['tall'] is None
 # the log: a new area, a level and a quest book show up while you play
 import quests

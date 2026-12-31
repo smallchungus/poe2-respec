@@ -21,7 +21,7 @@ assert later('-1,3,4,5','-1,-2,3')=={2,4,5}
 import connect,tempfile,threading
 d=tempfile.mkdtemp(); [open(d+'/'+f,'w').write(t) for f,t in(('a','[1]'),('b','[2]'))]; f=open(d+'/a'); threading.Timer(.3,f.close).start(); connect.swap(d+'/b',d+'/a'); assert connect.load(d+'/a')==[2]
 from overlay import verdict
-for v,w in(((5,2,2,''),'Better'),((-3,-1,-1,''),'Worse'),((0,.1,0,''),'No real change'),((5,-4,-6,''),'More damage, less defence'),((9,9,9,'short 5 Str'),"Can't wear it yet")): assert verdict(*v)[0]==w,(v,w)
+for v,w in(((5,2,2,''),'Better'),((-3,-1,-1,''),'Worse'),((0,.1,0,''),'No real change'),((5,-4,-6,''),'More damage, less defence'),((9,9,9,'short 5 Str'),"Can't wear it yet"),((0,-1.4,3.7,''),'Better for big hits, worse for small ones'),((0,-1.4,3.7,'1 charm slot less'),'Not worth it: 1 charm slot less'),((9,2,2,'1 charm slot less'),'Better')): assert verdict(*v)[0]==w,(v,w)
 from trees import layout,tree,where
 T=dict(nodes={'1':dict(isNotable=True,name='Big'),'2':{},'3':dict(isNotable=True,name='Mine')}); P={1:(0,0),2:(100,10),3:(100,300)}
 assert where(2,{3},T,P)=='right of Big' and where(2,{1},T,P)=='right of Big, which you have' and where(9,{1},T,P)=='',where(2,{3},T,P)

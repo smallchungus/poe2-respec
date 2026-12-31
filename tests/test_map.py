@@ -3,7 +3,7 @@ import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
 import ctypes,json,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test
-O=os.path.abspath(sys.argv[1]); p=json.load(open(O+'/plan.json',encoding='utf8')); n=len(p['steps']); r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:None); o.open('Tree'); assert n,'this plan has no steps'
+O=os.path.abspath(sys.argv[1]); p=json.load(open(O+'/plan.json',encoding='utf8')); n=len(p['steps']); r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:None,'no game'); o.open('Tree'); assert n,'this plan has no steps'
 def run(n,done):
     t=time.time()
     while not done(): assert time.time()-t<n and not broken,('nothing happened for %d seconds'%n,broken); r.update(); time.sleep(.02)
