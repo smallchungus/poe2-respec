@@ -6,6 +6,7 @@
 -- 2. With ASC, every ascendancy of your class, with every set of big passives that you can pay for: with the points you have used, with two more, and with all 8. PART n of OF.
 --    OWN|ascendancy|points used|big passives, then SET|points|ascendancy|points it needs|big passives|score|boss gain|pack gain|life gain|lines that are not in the math. Gains are seen from what you have now.
 -- 3. With ORDER, which gem to get first. FINAL is the supports you should end up with, like SUP. UP levels, like "Skill=8|Skill=7". ADD new buffs, and OFF the ones that go when those come. Prints STEP|skill|sup, up or on|what|boss gain|pack gain|life gain, best next one first.
+-- 4. With LEVELS, which of these higher levels, like "Skill=7|Skill=8" with the level you have, cost more mana than they are worth. Prints HOLD|skill.
 dofile((LIB:gsub('lib.lua','core.lua')))
 local W,LV,GEM=tonumber(os.getenv("W") or "") or .5,build.characterLevel,tonumber(os.getenv("GEM") or "") or 20 local part,of=tonumber(os.getenv("PART") or 0),tonumber(os.getenv("OF") or 1)
 local function measure(ov,extra) local r={} for i,x in ipairs{{os.getenv("COMBO"),"boss"},{os.getenv("CLEAR"),"pack"}} do local c=setcombo(extra and extra(x[1]) or x[1],x[2]) local d,o=skilldmg(c,function(g,a,skip) pickskill(g,a) return CF(ov or {},false,nil,skip) end,i>1,ov or {}) r[i]=math.max(d,1e-9) if i==1 then r[3]=math.max(1,(safe(o,c))) end end return r end
@@ -51,6 +52,7 @@ if os.getenv("ORDER") then local todo,S,room,off={},{},{},{} local function list
   local done,now={},try({}) for i,s in ipairs(S) do todo[i]=s s.i=i s.v=1e9 end while #todo>0 do for _,s in ipairs(todo) do if math.abs(s.v)>.002 then done[s]=true s.r=try(done) done[s]=nil s.v=gain(s.r,now) end end
     table.sort(todo,function(a,b) if a.v~=b.v then return a.v>b.v end return a.i<b.i end) local s=table.remove(todo,1) done[s]=true local r=math.abs(s.v)>.002 and s.r or try(done) print(string.format("STEP|%s|%s|%s|%.4f|%.4f|%.4f",s.n,s.kind,s.what,r[1]/now[1]-1,r[2]/now[2]-1,r[3]/now[3]-1)) now=r end
   return end
+if os.getenv("LEVELS") then local B=measure() for n,v in os.getenv("LEVELS"):gmatch("([^=|]+)=(%d+)") do local g=mine[n] if g then local x=g.gemList[1] local to=x.level x.level=tonumber(v) build.skillsTab:ProcessSocketGroup(g) with() KNOWN={} local r=measure() if B[1]/r[1]+B[2]/r[2]+B[3]/r[3]-3<-.002 then print("HOLD|"..n) end x.level=to build.skillsTab:ProcessSocketGroup(g) end end return end
 local own={} for n,g in pairs(mine) do if not g.source and always(g.gemList[1].gemData.grantedEffect) then own[n]=g g.enabled=false end end local FREE=with() print("FREE|"..FREE) local B=measure()
 local list={} for id,d in pairs(data.gems) do if (d.Tier or 0)>=1 and always(d.grantedEffect) and not d.grantedEffect.skillTypes[SkillType.Meta] then list[#list+1]={d.name,id,d} end end table.sort(list,function(a,b) return a[1]<b[1] end)
 for n,x in ipairs(list) do if n%of==part then local d,g=x[3],own[x[1]] local was=g and num(g.gemList[1].was or g.gemList[1].level) or 0 local lv=math.max(was,gemtop(d,GEM,LV)) if d.Tier<=lv then

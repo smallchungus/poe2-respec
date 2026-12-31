@@ -83,6 +83,8 @@ if ISJSON then I.enemyLevel=build.characterLevel I.enemyIsBoss="Boss" I.conditio
 if (look().CritChance or 0)>=10 then I.conditionCritRecently=true end -- stops "no recent crit" bonuses counting as always on
 build.configTab:BuildModList()
 sp=build.spec G=build.skillsTab.socketGroupList
+-- TREE: the build with this tree instead, written like opt.lua writes a plan
+if env("TREE") then for sign,id in env("TREE"):gmatch("(%-?)(%d+)") do local n=sp.nodes[tonumber(id)] if n then n.alloc=sign=="" if n.alloc then n.allocMode=0 end sp.allocNodes[n.id]=n.alloc and n or nil end end sp:BuildAllDependsAndPaths() end
 -- the best level you can get a skill gem to now: with your best uncut one, your level and your attributes. "later" leaves out the attributes, since those grow
 function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local function ok(l) for _,k in ipairs{"Str","Dex","Int"} do if calcLib.getGemStatRequirement(l,d["req"..k] or 0,false)>num(o[k]) then return false end end return true end
   for l=1,math.min(20,math.max(1,max)) do local x=d.grantedEffect.levels[l] if x and num(x.levelRequirement)<=L and (later or ok(num(x.levelRequirement))) then b=l end end return b end
@@ -467,8 +469,9 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   s.aids={} for i,g in ipairs(G) do for j,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do local e=k.activeEffect local id=e.grantedEffect.id if TRAPS and id=="ReleaseToxinsPlayer" then s.tox={g=i,a=j+PACK} CLOUDY=true elseif AIDS[id] then s.aids[AIDS[id]]={g=i,a=j,e=e.grantedEffect,lv=e.level} end end end return s end
 dofile(HERE.."/packs.lua")
 -- the combos you typed become the scored entries. audit.lua calls it again after it changed a gem.
-function entries() KNOWN={} SKILLS={} local was={} local function add(k,kind) if env(k) then local s=setcombo(env(k),kind) SKILLS[#SKILLS+1]=s s.w=env("COMBO") and env("CLEAR") and .5 or 1 for _,n in ipairs{"IMPALE","STEALTH","FREEZE","TRAPS","POISON"} do was[n]=was[n] or _G[n] _G[n]=was[n] end end end add("COMBO","boss") add("CLEAR","pack") PACKS=env("CLEAR")~=nil CUR=nil use(SKILLS[1].kind) CF=build.calcsTab:GetMiscCalculator() end
+-- ALSO: other combos that may turn out better, like "boss:Skill A x3|pack:Skill B". Only opt.lua reads those.
+function entries() KNOWN={} SKILLS={} local was={} local function add(text,kind) if text then local s=setcombo(text,kind) SKILLS[#SKILLS+1]=s s.w=env("COMBO") and env("CLEAR") and .5 or 1 for _,n in ipairs{"IMPALE","STEALTH","FREEZE","TRAPS","POISON"} do was[n]=was[n] or _G[n] _G[n]=was[n] end end end add(env("COMBO"),"boss") add(env("CLEAR"),"pack") for kind,text in (env("ALSO") or ""):gmatch("(%a+):([^|]+)") do add(text,kind) SET[#SKILLS]=SKILLS[#SKILLS] end for i=2,1,-1 do if SKILLS[i] then SET[SKILLS[i].kind]=SKILLS[i] end end PACKS=env("CLEAR")~=nil CUR=nil use(SKILLS[1].kind) CF=build.calcsTab:GetMiscCalculator() end
 if env("COMBO") or env("CLEAR") then entries() end
 -- damage of one scored entry, and the main skill's full output. calc(g,a,skipEHP) runs the calculator.
-function skilldmg(s,calc,skip,ov) if s.parts then return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) return calc(g,a,skip or not main) end,ov) end
+function skilldmg(s,calc,skip,ov) if s.parts then if SET[s.kind]~=s then SET[s.kind]=s CUR=nil end return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) return calc(g,a,skip or not main) end,ov) end
   local rate if s.thr then rate=num(calc(s.g,s.thr,true).Speed) end local o=calc(s.g,s.a,skip) return sustained(o,rate),o end

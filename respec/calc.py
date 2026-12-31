@@ -25,18 +25,22 @@ def read(src,out):
 def free():
     """Memory that no program is using, in GB."""
     m=(ctypes.c_uint64*8)(); m[0]=64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return m[2]/2**30
-CALCS=max(2,min(8,max(3,(os.cpu_count() or 4)//2),int(free()/.7))) # how many calculators work together. Each takes up to 0.7 GB, and the game needs its memory too
-IDLE=[]; ALL=set(); BUSY=threading.Semaphore(CALCS+2)
-def start(): p=subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=0x4000); ALL.add(p); return p
+CORES=min(32,max(1,(os.cpu_count() or 4)//2)); CALCS=max(2,min(8,max(3,CORES-2),int(free()/.7))) # how many calculators work together, each on a core of its own. Each takes up to 0.7 GB, and the game needs its memory and two cores too
+IDLE=[]; ALL=set(); BUSY=threading.Semaphore(CALCS+2); ON={}; TURN=threading.Lock()
+def pin(p):
+    """Gives a calculator the core with the fewest others. Windows likes to put two on one core while others do nothing, and then each works at 60% of its speed."""
+    with TURN: ON.pop(p,None); used=[*ON.values()]; c=ON[p]=min(range(CORES-1,-1,-1),key=used.count)
+    ctypes.windll.kernel32.SetProcessAffinityMask(ctypes.c_void_p(int(p._handle)),ctypes.c_uint64(3<<2*c)); return p # ponytail: takes two threads for one core. Where a core has only one, this is two cores, which is fine too
+def start(): p=subprocess.Popen([sys.executable,'-I',H+'/pob.py',ROOT+'/pob','-'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=0x4000); ALL.add(p); return pin(p)
 def warm(n):
     """Starts calculators ahead of time. Loading Path of Building takes one about two seconds, and it can do that while others work."""
     while len(IDLE)<min(n,CALCS+1): IDLE.append(start())
 def take():
     """A calculator, one that already did some work if there is one: those are faster."""
-    try: return IDLE.pop(0)
+    try: return pin(IDLE.pop(0))
     except IndexError: return start()
-def back(p): IDLE.insert(0,p) if len(IDLE)<=CALCS else drop(p)
-def drop(p): p.kill(); ALL.discard(p)
+def back(p): ON.pop(p,None); IDLE.insert(0,p) if len(IDLE)<=CALCS+1 else drop(p)
+def drop(p): p.kill(); ALL.discard(p); ON.pop(p,None)
 def tell(p,script,env): p.stdin.write(json.dumps([os.path.join(H,'lua',script),{k:str(v) for k,v in env.items() if v is not None}]).encode()+b'\n'); p.stdin.flush()
 def hear(p,end):
     """What a calculator says up to a line that starts with end, and that line. None instead of the line if it stopped."""
@@ -48,11 +52,28 @@ def hear(p,end):
     return '\n'.join(t),None
 def wrong(t): m=re.search(r'USERMSG (.*)',t); raise SystemExit(m[1].strip() if m else 'calculator failed: '+t[-600:])
 atexit.register(lambda:[p.kill() for p in ALL])
-def lua(script,**env):
-    with BUSY: return ask(script,env)
-def ask(script,env):
-    p=take(); late=threading.Timer(600,p.kill); late.start()
-    try: tell(p,script,env); t,end=hear(p,'END')
+def meet(n):
+    """n scripts that share one job wait here for each other. Each says ASK|k|score=what|score=what, and hears the k-th best score of all of them, and its share of the k best."""
+    said=[]; best=[]
+    def count(): k=int(said[0].split('|')[0]); best[:]=sorted({w:(v,w) for v,w in sorted((float(v),w) for s in said for v,_,w in (x.partition('=') for x in s.split('|')[1:] if x))}.values(),reverse=True)[:k]; said.clear()
+    B=threading.Barrier(n,count)
+    def turn(x): said.append(x); i=B.wait(300); return '%r|%s'%(best[-1][0] if best else -1e99,'|'.join(w for _,w in best[i::n]))
+    turn.stop=B.abort; return turn
+def lua(script,turn=None,**env):
+    """The answer of a script. turn: for scripts that talk with each other while they work, see meet()."""
+    with BUSY: return ask(script,env,turn)
+def ask(script,env,turn=None):
+    p=take(); late=threading.Timer(600,p.kill); late.start(); t=''
+    try:
+        tell(p,script,env)
+        while 1:
+            x,end=hear(p,('END','ASK|')); t+=x+'\n'
+            if not end or end[0]=='E': break
+            BUSY.release() # waiting is no work
+            try: x=turn(end[4:])
+            finally: BUSY.acquire()
+            p.stdin.write(b'%s\n'%x.encode()); p.stdin.flush()
+    except BaseException: drop(p); raise
     finally: late.cancel()
     if not end: drop(p); wrong(t)
     back(p); return t
