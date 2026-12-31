@@ -51,7 +51,7 @@ gem Intimidate | counted | The plan tries it. You press it when it is ready, and
 gem Sniper's Mark | counted | The plan tries it. The next Critical Hit takes the Mark
 gem Contingency Plan | counted | The plan tries it from gem level 11. You press it once in a fight, since the cooldown is 50 seconds
 gem Voltaic Mark | missing | 30% of damage as extra Lightning for 10 seconds once the enemy is Electrocuted, like Freezing Mark does for Cold. Needs Electrocution Trap
-gem Detonate | missing | Sets off all your Traps at once. Out of Stealth every one of them counts as an Ambush and gets the Darkness bonus
+gem Detonate | counted | The plan tries it. Out of Stealth every Trap that waits counts as an Ambush and gets the Darkness bonus
 gem Weaver's Trap | missing | Throws all Traps in it at once
 gem Electrocution Trap | missing | Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
 gem Blade of Night | missing | Plays as a normal stab. The Darkness from enemies Engulfed in Darkness is not read
@@ -74,9 +74,9 @@ gem Unearth | out | Minions
 gem Bone Offering | out | Minions
 gem Pain Offering | out | Minions
 gem Soul Offering | out | Minions
-gem Despair | missing | -41% Chaos Resistance, so stronger Poison. Only on enemies up to the level on the gem. Curses count when you type them, but the plan does not try them
-gem Vulnerability | missing | Takes away Armour, so stronger stabs. Curses count when you type them, but the plan does not try them
-gem Elemental Weakness | missing | Curses count when you type them, but the plan does not try them
+gem Despair | counted | The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs
+gem Vulnerability | counted | The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs
+gem Elemental Weakness | counted | The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs
 gem Enfeeble | out | A Curse for defence
 gem Temporal Chains | out | A Curse that slows
 gem Contagion | missing | Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps

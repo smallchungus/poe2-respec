@@ -4,7 +4,7 @@ All that come out of an uncut gem and work with a dagger, a Trap or no weapon. A
 
 ## Nobody has looked (0)
 
-## Missing (19)
+## Missing (15)
 
 ### Blade Vortex
 
@@ -65,26 +65,6 @@ A Totem that shoots Poisoned enemies. Totems are not in the math. Gem level 9.
 - [x] Deals 17 to 32 Chaos Damage
 - [x] Impact radius is 1.2 metres
 
-### Despair
-
--41% Chaos Resistance, so stronger Poison. Only on enemies up to the level on the gem. Curses count when you type them, but the plan does not try them. Gem level 9.
-
-- Curse all targets in an area after a short delay, lowering their Chaos Resistance.
-- [x] Curse applies after 1.5 seconds delay
-- Curse does not apply to enemies above level 52
-- [x] Curse inflicts -41% to Chaos Resistance
-- [x] Curse radius is 2.3 metres
-- [x] Curse duration is 8.4 seconds
-
-### Detonate
-
-Sets off all your Traps at once. Out of Stealth every one of them counts as an Ambush and gets the Darkness bonus. Gem level 9.
-
-- Trigger your placed Traps within a large area, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and this Skill spends your Darkness to grant its damage bonus to the Traps.
-- [ ] Has no Sockets (left out: About the gem itself)
-- [ ] Traps Triggered have 10% more area of effect (left out: Traps reach a little further than the math says)
-- [x] Trigger radius is 5.5 metres
-
 ### Duplicity
 
 Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness. Gem level 9.
@@ -117,17 +97,6 @@ Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning 
 - [x] 150% more Electrocution buildup
 - [x] Cannot Shock
 - [x] Blast radius is 2.4 metres
-
-### Elemental Weakness
-
-Curses count when you type them, but the plan does not try them. Gem level 7.
-
-- Curse all targets in an area after a short delay, lowering their Elemental Resistances.
-- [x] Curse applies after 1.5 seconds delay
-- Curse does not apply to enemies above level 52
-- [x] Curse radius is 2.3 metres
-- [x] Curse inflicts -49% to Elemental Resistances
-- [x] Curse duration is 8.4 seconds
 
 ### Frost Bomb
 
@@ -204,17 +173,6 @@ Totems are not in the math. Gem level 3.
 - [x] Buff grants 30% of damage Gained as Lightning damage
 - [x] Hits against Marked enemy cause 30% increased Electrocute buildup
 
-### Vulnerability
-
-Takes away Armour, so stronger stabs. Curses count when you type them, but the plan does not try them. Gem level 7.
-
-- Curse all targets in an area after a short delay, making Hits against them ignore a portion of their Armour.
-- [x] Curse applies after 1.5 seconds delay
-- Curse does not apply to enemies above level 52
-- [x] Curse radius is 2.3 metres
-- [x] Curse inflicts -1136 to Total Armour
-- [x] Curse duration is 8.4 seconds
-
 ### Weaver's Trap
 
 Throws all Traps in it at once. Gem level 13.
@@ -222,7 +180,7 @@ Throws all Traps in it at once. Gem level 13.
 - Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
 - This Skill's base cost is equal to 70% of the base / costs of Socketed Skills
 
-## Counted (18)
+## Counted (22)
 
 ### Cluster Trap
 
@@ -275,6 +233,37 @@ The plan tries it from gem level 11. You press it once in a fight, since the coo
 - [x] Buff duration is 6 seconds
 - [x] Trap Skills throw 2 additional Traps during Buff effect
 - [x] +4 to Trap Limit during Buff effect (The Trap Limit is 7, and 11 while this is up)
+
+### Despair
+
+The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs. Gem level 9.
+
+- Curse all targets in an area after a short delay, lowering their Chaos Resistance.
+- [x] Curse applies after 1.5 seconds delay
+- [x] Curse does not apply to enemies above level 52
+- [x] Curse inflicts -41% to Chaos Resistance
+- [x] Curse radius is 2.3 metres
+- [x] Curse duration is 8.4 seconds
+
+### Detonate
+
+The plan tries it. Out of Stealth every Trap that waits counts as an Ambush and gets the Darkness bonus. Gem level 9.
+
+- Trigger your placed Traps within a large area, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and this Skill spends your Darkness to grant its damage bonus to the Traps.
+- [ ] Has no Sockets (left out: About the gem itself)
+- [ ] Traps Triggered have 10% more area of effect (left out: Traps reach a little further than the math says)
+- [x] Trigger radius is 5.5 metres
+
+### Elemental Weakness
+
+The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs. Gem level 7.
+
+- Curse all targets in an area after a short delay, lowering their Elemental Resistances.
+- [x] Curse applies after 1.5 seconds delay
+- [x] Curse does not apply to enemies above level 52
+- [x] Curse radius is 2.3 metres
+- [x] Curse inflicts -49% to Elemental Resistances
+- [x] Curse duration is 8.4 seconds
 
 ### Ethereal Knives
 
@@ -426,6 +415,17 @@ The plan tries it. Gem level 9.
 - [x] 50% more Magnitude of Poison inflicted
 - [x] Bite radius is 1.8 metres
 - [ ] Serpent gains 5% more area of effect for each / enemy it has killed in this area, up to 50% (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Vulnerability
+
+The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs. Gem level 7.
+
+- Curse all targets in an area after a short delay, making Hits against them ignore a portion of their Armour.
+- [x] Curse applies after 1.5 seconds delay
+- [x] Curse does not apply to enemies above level 52
+- [x] Curse radius is 2.3 metres
+- [x] Curse inflicts -1136 to Total Armour
+- [x] Curse duration is 8.4 seconds
 
 ### Whirling Blades
 
@@ -581,7 +581,7 @@ A Curse for defence. Gem level 3.
 
 - Curse all targets in an area after a short delay, making them deal less damage.
 - [x] Curse applies after 1.5 seconds delay
-- Curse does not apply to enemies above level 52
+- [x] Curse does not apply to enemies above level 52
 - [x] Curse radius is 2.3 metres
 - [x] Curse makes targets deal 24% less Damage
 - [x] Curse duration is 8.4 seconds
@@ -922,7 +922,7 @@ A Curse that slows. Gem level 7.
 
 - Curse all enemies in an area, Slowing them and making other effects on them expire more slowly.
 - [x] Curse applies after 1.5 seconds delay
-- Curse does not apply to enemies above level 52
+- [x] Curse does not apply to enemies above level 52
 - [x] Curse radius is 2.3 metres
 - [x] Curse Slows targets by 49%
 - [x] Curse duration is 8.4 seconds

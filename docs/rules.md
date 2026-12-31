@@ -8,7 +8,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 | | In the math | Missing | Left out |
 | --- | --- | --- | --- |
 | [Spirit gems](rules/spirit.md) | 12 | 5 | 45 |
-| [Skills you press](rules/skills.md) | 18 | 19 | 44 |
+| [Skills you press](rules/skills.md) | 22 | 15 | 44 |
 | [Support gems](rules/supports.md) | 268 | 41 | |
 | [Lines on passives](rules/passives.md) | 2101 | | 417 |
 <!-- end -->
@@ -34,7 +34,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Killing an enemy gives you Shroud back.
 - [x] A stab out of Stealth fails 4 times in 10. This is a guess.
 - [ ] Enemies Engulfed in Darkness give Darkness when you Impale them (Blade of Night, Null Trap).
-- [ ] Detonate out of Stealth makes every Trap an Ambush.
+- [x] Detonate out of Stealth makes every Trap that waits an Ambush.
 
 ## Impale
 
@@ -116,12 +116,9 @@ Skills:
 - [ ] **Blade of Night**: Plays as a normal stab. The Darkness from enemies Engulfed in Darkness is not read
 - [ ] **Contagion**: Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps
 - [ ] **Dark Effigy**: A Totem that shoots Poisoned enemies. Totems are not in the math
-- [ ] **Despair**: -41% Chaos Resistance, so stronger Poison. Only on enemies up to the level on the gem. Curses count when you type them, but the plan does not try them
-- [ ] **Detonate**: Sets off all your Traps at once. Out of Stealth every one of them counts as an Ambush and gets the Darkness bonus
 - [ ] **Duplicity**: Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
 - [ ] **Eclipse**: Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
 - [ ] **Electrocution Trap**: Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
-- [ ] **Elemental Weakness**: Curses count when you type them, but the plan does not try them
 - [ ] **Frost Bomb**: Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
 - [ ] **Nightmare**: Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
 - [ ] **Null Trap**: Plays as a normal Trap. The Darkness from enemies Engulfed in Darkness is not read
@@ -129,7 +126,6 @@ Skills:
 - [ ] **Shadow Extraction**: Plays as a normal attack. The extra Shade on enemies Engulfed in Darkness is not read
 - [ ] **Shockwave Totem**: Totems are not in the math
 - [ ] **Voltaic Mark**: 30% of damage as extra Lightning for 10 seconds once the enemy is Electrocuted, like Freezing Mark does for Cold. Needs Electrocution Trap
-- [ ] **Vulnerability**: Takes away Armour, so stronger stabs. Curses count when you type them, but the plan does not try them
 - [ ] **Weaver's Trap**: Throws all Traps in it at once
 
 Support gems:
