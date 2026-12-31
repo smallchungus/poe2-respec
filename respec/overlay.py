@@ -140,10 +140,14 @@ class Overlay(Map):
         g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
         if V: s.head('Vendor search: click, then Ctrl+V in the shop'); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V])
         if B or g['uniques']: s.head('Buy')
-        for d in B[:1]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=(0,4))
+        for d in B[:2]:
+            s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=(0,0 if d.get('play') else 4))
+            for t,x in d.get('play') or []: s.say(s.view,'Then on %s: %s'%(t,x),9,DIM,pady=(0,4))
         for d in g['uniques'][:3]: s.line('%s, %s'%(d['name'],d['slot'].lower()),d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=(0,4))
-        if g['lines']: s.head('Look for')
-        for d in g['lines'][:4]:
+        A=[d for d in g.get('armour') or [] if d['gain']][:2]
+        if g['lines'] or A: s.head('Look for')
+        for d in A: s.line('%s: %s'%(d['slot'],d['kind'].lower()),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=(0,3))
+        for d in g['lines'][:4-bool(A)]:
             s.say(s.view,d['slot'],10,pady=(0,1))
             for t,v in d['want']: s.line(t,v,DIM,GOOD,size=9,pady=(0,1))
             tk.Frame(s.view,bg=BG,height=5).pack()

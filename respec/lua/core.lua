@@ -111,9 +111,10 @@ do local make=build.calcsTab.GetMiscCalculator build.calcsTab.GetMiscCalculator=
       local _,fast,skip=... if fast then skip=fast.skipEHP and not fast.whole end if skip then return few(f,ov,...) end return f(ov,...) end,base end end
 local AG=not ISJSON and build.mainSocketGroup or nil local AS=AG and G[AG] and G[AG].mainActiveSkill -- the skill the build's author picked
 -- Traps can only be thrown with a trap weapon. Path of Building does not know, and would throw them with the other weapon set.
-do local has={} for _,s in pairs(build.itemsTab.slots) do local it=s.weaponSet and build.itemsTab.items[s.selItemId] if it and it.type=="Trap" then has[s.weaponSet]=true end end
+function traps() local has={} for _,s in pairs(build.itemsTab.slots) do local it=s.weaponSet and build.itemsTab.items[s.selItemId] if it and it.type=="Trap" then has[s.weaponSet]=true end end
   for _,g in ipairs(G) do local trap,ok for _,x in ipairs(g.gemList) do if x.gemData and x.gemData.tags and x.gemData.tags.trap then trap=true end end
     for n=1,3 do ok=ok or has[n] and g["set"..n]~=false end if trap and ok then for n=1,3 do if not has[n] then g["set"..n]=false end end end end look() end
+traps()
 CF=build.calcsTab:GetMiscCalculator()
 -- Some skills have separate parts, such as the blast from popping a Freeze. "a" + 100 x part picks one of those.
 POP={ConcussiveTrapPlayer={freeze=2,ignite=3}}
@@ -140,7 +141,8 @@ function sustained(o,rate)
   return math.max(num(o.TotalDPS)+dot,num(o.WithImpaleDPS))
 end
 SKILLS={}
-do local found,all={},{}
+-- every skill you have, and the strongest ones. Again after you put on something that brings skills along.
+function inventory() local found,all={},{} SKILLS={}
   wipeGlobalCache() look() -- fills in every group's list of skills
   for _,g in ipairs(G) do if g.source and g.enabled~=false and #(g.displaySkillList or {})==0 then out() break end end -- a skill that the weapon of the other set brings along is still empty the first time
   for i,g in ipairs(G) do if g.enabled~=false and g.slotEnabled~=false and g.gemList[1] then
@@ -162,6 +164,7 @@ do local found,all={},{}
     local t=0 for _,f in ipairs(SKILLS) do t=t+f.d end for _,f in ipairs(SKILLS) do f.w=f.d/t end end end
   FOUND=found ALL=all
 end
+inventory()
 -- Impale: Path of Building has no PoE 2 version yet, so the combo score adds it from the game's own text.
 -- A hit stores a share of its physical damage before armour, times magnitude. An attack that cannot Impale takes one out and adds it to its hit.
 local PAT={{"(%d+)%% increased impale magnitude$","mag"},{"^impaling hits with this weapon impale %+(%d+) time","puts"},{"(%d+)%% increased magnitude of impales inflicted with spells$","spell"},{"(%d+)%% surpassing chance to extract an additional impale$","more"},{"(%d+) to maximum darkness$","dark"},{"impales inflicted are (spectral)$","ghost"},{"enemies are intimidated for (%d+) seconds when you immobilise them$","intim"},{"traps have (%d+)%% surpassing chance to rearm$","rearm"},{"hazards have (%d+)%% surpassing chance to rearm$","rearm"},
@@ -236,7 +239,7 @@ SHOT=tonumber(env("SHOT"))
 -- How likely the boss is still alive after t seconds, and how many of those seconds count
 function still(t) if SHOT then return 1 end return math.max(0,math.min(1,.5+(1-t/RULE.fight)/2/RULE.fade)) end
 function span(t) local a,e=RULE.fight*(1-RULE.fade),RULE.fight*(1+RULE.fade) if SHOT or t<=a then return t end t=math.min(t,e) return t-(t-a)^2/2/(e-a) end
-local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,slunk,dark,lit,hidden=s.parts,{},0,-1,0,false,false,0,0,0 local cap=RULE.darkmax+(B.dark or 0) if B.darkregen and not B.slowdark then dark=cap end local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0 local H=mood(true,0) local E,late=RULE.fight*(1+RULE.fade),0 -- late: how long until this press does something
+local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,til,on,hid,slunk,dark,lit,hidden=s.parts,{},0,-1,0,false,false,0,0,0 local cap=RULE.darkmax+(B.dark or 0) if B.darkregen and not B.slowdark then dark=cap end local tox=s.tox and s.tox.x local tc,tg=1e9,-1 s.toxes=0 local beam,bc=s.beam and s.beam.x,1e9 local H=mood(true,0) local E,late=RULE.fight*(1+RULE.fade),0 -- late: how long until this press does something
   local banner,swarm=s.banner,s.swarm local glory,gloried,flag=banner and banner.need*RULE.glory or 0,-9,-1 -- how full the Banner is, when it last got something, until when it stands
   local planned,placed,scraps=-1,0,0 -- Contingency Plan runs until then, Traps that wait in Stealth, Ordnance from Scrap Collector
   local deep=RULE.darkness*(1+(B.darkeff or 0)/100) -- what one Darkness adds to an Ambush
@@ -245,7 +248,7 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
   local wet={} -- Withered on the enemy
   local boil,land -- a volcano that still throws Ice Fragments
   local function flow(dt) local g=dt>0 and (span(now+dt)-span(now))/dt or 0 local more=wilt(wet,now,dt,B) W.rotten=W.rotten+(more-1)/RULE.wither*dt*g more=more*shocked(H,now,dt) lit=lit+on*pow*math.max(0,math.min(now+dt,til)-now)*more*g if hid then hidden=hidden+dt*g end local d=bane(v,now,dt)*more*numbed(H,B,now,dt) W.venom=W.venom+d*g dark=math.min(cap,dark+(B.darkregen or 0)*dt) now=now+dt if til<=now then on=0 pow=0 end
-    if not hid then tc=tc+dt for i,p in ipairs(P) do if p.cool>0 then c[i]=math.min(p.max,c[i]+dt/p.cool) end end end end
+    if not hid then tc=tc+dt bc=bc+dt for i,p in ipairs(P) do if p.cool>0 then c[i]=math.min(p.max,c[i]+dt/p.cool) end end end end
   local function pass(dt) local till=now+dt while boil and boil.at<=till do flow(math.max(0,boil.at-now)) local p=boil.p local q=p.boil boil.at=boil.at+RULE.vent land(p,q,q.h*(s.paid or 1),1,1) p.novad=p.novad+q.d*shocked(H,now)*still(now) if boil.at>boil.till+1e-9 then boil=nil end end
     while not SHOT and till-now>1 and till>RULE.fight*(1-RULE.fade) do flow(1) end flow(till-now) end -- in steps while the fight may end, since what counts then changes
   v.one,v.re,v.sick=B.onepoison,B.relapse and B.relapse/100,swarm and 1 or nil
@@ -281,6 +284,8 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
       if p.empby==3 then waves,wave=p.emp,p.wave elseif p.emp then emp[p.empby]=p.emp end if p.scare then H.cow,H.cowed=now+p.scare,RULE.intimidate*(1+(B.intimmag or 0)/100) end if p.snipe then H.snipe=1 end if p.plan then planned=now+p.planfor end if p.totem then H.totem,H.pulse=now+p.lasts,p.pulse/(1+(p.cdinc+(B.cdr or 0))/100) end
       -- Release Toxins, a skill some Trap weapons come with: a gas cloud just before a Trap goes off, so a Fire Trap sets off its own
       if tox and p.trap and tc>=tox.cool-1e-9 then tc=0 tg=now+tox.time infect(v,s.most,tox.vk,tox.vd,now,tox.vt,"gas") end if tox and p.boom and now<=tg then s.toxes=s.toxes+g tg=-1 end
+      -- Conduit, another one of those: a beam of Lightning when a Trap goes off
+      if beam and p.trap and bc>=beam.cool-1e-9 then bc=0 land(p,beam,beam.h,1,1) p.novad=p.novad+beam.d*shocked(H,now)*g jolt(H,beam.zap,beam.zapd,1,now) end
       local held=(p.trap or p.darts) and pulses(H,now) or 0
       -- p.multi: how many Traps one throw brings. In Stealth they pile up, up to your Trap Limit
       if p.trap then local m=p.multi+(now<planned and p.extratraps or 0) if hid then local room=RULE.traps+(now<planned and 4 or 0)-placed m=math.max(0,math.min(m,room)) placed=placed+m end many=m W.haz=W.haz+p.again*(1+held)*m*g scraps=math.min(3,scraps+(s.scrap or 0)*p.again*m)
@@ -354,6 +359,7 @@ local function loop(s,get,ov) local B=tiers(s.B or impbonus(ov),false,s) local g
     if p.nova then local y=get(p.g,p.nova,false) local q={h=1,takes=p.takes,d=one(y)} s.most=math.max(s.most,venom(q,y)) p.burst=q end
     if SNAKE[p.id] then local y=get(p.g,p.a+100*SNAKE[p.id],false) local q={h=2*p.hands,takes=p.takes,d=2*one(y)} s.most=math.max(s.most,venom(q,y)<100 and venom(q,y) or 1) q.kind="necrotic" p.snake=q end end
   if s.tox then local x,o={},get(s.tox.g,s.tox.a,false) venom(x,o) x.cool,x.time,x.blast=num(o.Cooldown),num(o.Duration)>0 and o.Duration or 4,one(get(s.tox.g,s.tox.a+100*CLOUD.ReleaseToxinsPlayer,false)) s.tox.x=x end
+  if s.beam then local y=get(s.beam.g,s.beam.a,false) local q={h=num(y.HitChance or 100)/100,takes=1,d=one(y),cool=num(y.Cooldown),zap=num(y.ShockChance)/100,zapd=num(y.ShockEffectMod or 1)} s.most=math.max(s.most,venom(q,y)) s.beam.x=q end
   local T,lit,hidden,W=walk(s,B)
   if s.stealth and RULE.slip>0 then local K,was={"amb","ambx","pops","got","sum","snakes","novad"},{} for i,p in ipairs(s.parts) do was[i]={} for _,k in ipairs(K) do was[i][k]=p[k] end end local a,b,t,l,h,w=s.booms,s.toxes,T,lit,hidden,W
     local function mix(x,y) return x*(1-RULE.slip)+y*RULE.slip end T,lit,hidden,W=walk(s,B,true) T,lit,hidden,s.booms,s.toxes=mix(t,T),mix(l,lit),mix(h,hidden),mix(a,s.booms),mix(b,s.toxes) for i,p in ipairs(s.parts) do for _,k in ipairs(K) do p[k]=mix(was[i][k],p[k]) end end for k in pairs(W) do W[k]=mix(w[k],W[k]) end end
@@ -435,6 +441,8 @@ function cares() look() local c,e={},build.calcsTab.mainEnv local function see(m
 -- The tree and the items stay as they are then too, so each skill has a calculator that keeps those
 local SAMETREE,quick={nodeAlloc=true,requirementsItems=true,skipEHP=true},{}
 function again(g,a) local k=(G[g].usingSkillSet or 0)+(a>=1e6 and 10 or 0) if not quick[k] then local C=build.calcsTab local was=C.miscCalculator C.miscCalculator={C.calcs.getMiscCalculator(build)} quick[k]=C:GetMiscCalculator() C.miscCalculator=was end return quick[k]({},false,SAMETREE) end
+-- from here on for the build as it is now, with other passives than before
+function refresh() MEMO,quick={},{} end
 -- Each shard of Jagged Edge adds the same damage, so what lies between none and all of them needs no calculator
 local function blend(a,b,t) local r={} for k,y in pairs(b) do local x=a[k] r[k]=type(y)=="number" and type(x)=="number" and x+(y-x)*t or (k=="MainHand" or k=="OffHand") and type(x)=="table" and type(y)=="table" and blend(x,y,t) or y end return r end
 function ask(g,a) pickskill(g,a) if not MEMO then return CF({},false,nil,true) end if SHARDS>0 and SHARDS<JAG then local n=SHARDS SHARDS=0 local lo=ask(g,a) SHARDS=JAG local hi=ask(g,a) SHARDS=n return lo==hi and lo or blend(lo,hi,n/JAG) end
@@ -516,7 +524,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   ON.DodgeRolledRecently=gap>0 or nil ON.Extracted=IMPALE or nil ON.Ailment=ail or nil ON.StealthBrokenRecently=STEALTH or nil ON.Alert=STEALTH or nil ON.KillsPoisoned=PACK>0 and POISON or nil for i=1,4 do ON["Cast"..i]=casts>=i or nil ON["Stab"..i]=stabs>=i or nil end for _,x in ipairs(RULE.streaks) do ON["Streak"..x[1]]=streak(PACK>0)>=x[1] or nil end EMPOWERS=nova and STEALTH or emp~=nil ON.Ailing=ail and PACK==0 or nil ON.BoostKills=PACK>0 and own.boost and best[2].strike or nil ON.Lit=burns and PACK>0 or nil ON.Burns=burns and PACK==0 or nil ON.KilledRecently=PACK>0 or nil for _,p in ipairs(parts) do if p.attack and p.hits0 and not(p.stealth and PACK>0) then if p.melee then ON.HitMeleeRecently=true elseif p.proj then ON.HitProjectileRecently=true end end end if redo then fresh() end
   local s={name=table.concat(t," + "),g=best[2].g,a=best[2].a,w=1,parts=parts,seq=seq,gap=gap,stealth=STEALTH,emp=emp,emps=emps,waved=waved,snipe=snipe,plan=plan,nova=nova,after=after,kind=kind,flags=flags(),on=ON} SET[kind]=s
   -- skills that work without a press. s.aids: the spirit gems among them, see packs.lua
-  s.aids={} for i,g in ipairs(G) do for j,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do local e=k.activeEffect local id=e.grantedEffect.id if TRAPS and id=="ReleaseToxinsPlayer" then s.tox={g=i,a=j+PACK} CLOUDY=true elseif AIDS[id] then s.aids[AIDS[id]]={g=i,a=j,e=e.grantedEffect,lv=e.level} end end end
+  s.aids={} for i,g in ipairs(G) do for j,k in ipairs(g.enabled~=false and g.displaySkillList or {}) do local e=k.activeEffect local id=e.grantedEffect.id if TRAPS and id=="ReleaseToxinsPlayer" then s.tox={g=i,a=j+PACK} CLOUDY=true elseif TRAPS and id=="TrapConduitBeamPlayer" then s.beam={g=i,a=j+PACK} elseif AIDS[id] then s.aids[AIDS[id]]={g=i,a=j,e=e.grantedEffect,lv=e.level} end end end
   local x=PACK==0 and s.aids.banner if x then buff("Banner",gemstat(x,"base_skill_buff_attack_damage_+%_final_to_apply").."% more Attack Damage",gemstat(x,"base_skill_buff_banner_attack_speed_+%_to_apply").."% increased Attack Speed",gemstat(x,"base_skill_buff_banner_accuracy_+%_to_apply").."% increased Accuracy Rating")
     s.banner={need=gemstat(x,"active_skill_requires_X_glory"),gain=RULE.power*gemstat(x,"active_skill_generates_mp_%_glory_per_attack_hit")/100*(1+gemstat(x,"glory_generated_from_unique_monsters_+%_final")/100),t=x.e.castTime,lasts=gemstat(x,"base_skill_effect_duration")/1000} end
   x=s.aids.scrap if x then s.scrap=gemstat(x,"surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation")/100/gemstat(x,"x_scrap_parts_become_1_ordnance") end

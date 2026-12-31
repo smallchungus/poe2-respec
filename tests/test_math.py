@@ -2,7 +2,7 @@
 import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
 import json,os,re,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
-from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports
+from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports,wearable
 import calc
 from calc import CALCS,lua
 from quests import ROWS
@@ -25,6 +25,11 @@ def points(i):
     y=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="%d" ascendancyInternalId="Shadow%d" classId="4" classInternalId="4" nodes="%s" treeVersion="1_0"><Overrides>%s</Overrides></Spec></Tree>\n<Skills '%(k,k,','.join([['5162','45406'][k-1]]+[a.split(':')[0] for a in L]),''.join('<VariantOverride effectId="%s" nodeId="%s"/>'%tuple(a.split(':')[::-1]) for a in L if ':' in a)),1); assert x!=y; open(f,'w',encoding='utf8').write(y)
     w=float(re.search(r'WORST ([\d.]+)%',lua(ROOT+'/tests/combos.lua',IN=f,SEED=i+1,N=14))[1]); assert w<12,'formula and replay differ by %.1f%% (ascendancy set %d)'%(w,i); return '14 random combos with ascendancy set %d, within %.1f%%'%(i+1,w)
 def gas(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Release Toxins',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',GAS=1); return 'gas from a trap weapon holds'
+def beam(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Conduit',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',BEAM=1); return 'beam from a trap weapon holds'
+def weapons(_): # every weapon you can use, really put on and taken off again. So one after the other in one part has to say the same as three parts side by side
+    x=open(ROOT+'/tests/build.xml',encoding='utf8').read().replace('<Input name="enemyIsBoss"','<Input name="customMods" string="+200 to all Attributes"/><Input name="enemyIsBoss"'); IN=tempfile.mkdtemp()+'/x.xml'; open(IN,'w',encoding='utf8').write(x)
+    with ThreadPoolExecutor(2) as ex: a,b=ex.map(lambda n:wearable(IN,'Fire Trap x2, Dagger Stab x4','Fire Trap',.5,n,EVERY=1),(1,3))
+    by={d['name']:d for d in a['bases']}; c,u=by['Conduit Trap'],by['Urn Trap']; assert a==b and any(c['press']) and c['boss']>.1>u['boss'] and 'Conduit' in c['why'] and 'Release Toxins' in u['why'] and abs(c['life'])<.05,(c,u,a==b); return '%d weapons, each with its own combo'%len(a['bases'])
 def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml',NEW="Infernal Cry|Intimidate|Sniper's Mark"); return 'spirit gems that need more than a number hold'
 def hurt(_): lua(ROOT+'/tests/hurt.lua',IN=ROOT+'/tests/build.xml'); return 'bonuses for after a hit count for defences only'
 def worn(_): # the item check: it knows what you wear from an import, and says what changes
@@ -51,6 +56,7 @@ def extras(_): # a buff that fits, ascendancy points in order, and runes, each w
     assert b and all(max(x['boss'],x['pack'],x['life'])>0 for x in b) and a['plan'] and all(x['points']<=8 and x['v']>0 for x in a['plan']) and r and all(max(x['dmg'],x['life'])>0 for x in r),(b,a,r)
     assert not [x for x in r if ' of ' in x['name'] or x['name'].startswith('Greater')],r # the practice build is too low for those to drop
     assert more is None or more['skill'] not in n,more
+    d=a['plan'][-1]; p=[u or v for u,v in zip(d['press'],(k['COMBO'],k['CLEAR']))]; g=pick(T,*p,parts=2,SAME=1,ASCEND=d['set']); assert [x[0] for x in g]==p,('a set was judged with a combo that is not its best',d,g)
     return 'buffs %s, then %s, ascendancy %s, %d runes'%([x['skill'] for x in b],more and more['skill'],['%d: %s'%(x['for'],x['take']) for x in a['plan']],len(r))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
     b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
@@ -82,7 +88,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(beam,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)
