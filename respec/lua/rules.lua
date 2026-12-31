@@ -39,6 +39,7 @@ RULE={
   -- bonuses that come and go, see moods.lua
   blind=read("Blind","lasts for (%d+) seconds"), alert=data.gameConstants.HighAlertOnStealthBrokenDuration, weaks=read("CriticalWeakness","stack up to (%d+) times"), weaktime=read("CriticalWeakness","each stack lasts for (%d+) seconds"),
   tox=read("Neurotoxin","1%% for every (%d+)%% of the target")/100, toxmost=data.gameConstants.MaxNeurotoxinPercentAppliedPerHitVsUnique, toxgone=read("Neurotoxin","do not gain any for (%d+) seconds"), numb=read("Neurotoxin","Immobilises the target for (%d+) seconds"), numbed=read("Neurotoxin","takes (%d+)%% increased Chaos damage")/100, numbrest=read("Neurotoxin","immune to Neurotoxin for (%d+) seconds"),
+  grown=1.5^.5, -- the serpent of Viper's Bite: 5% more area for each enemy it killed in this area, up to 50%. ponytail: it always has all of that on packs, which is true after the first 10 kills
   vamp=read("VampiricBoost","deal (%d+)%% more Physical"), splash=read("MeleeSplash","radius of Splash damage is ([%d.]+) metres"), deflect=read("Deflect","preventing (%d+)%%")/100,
   held=1+constant("IzarosPrototypePulsePlayer","izaros_prototype_triggered_hazards_damage_+%_final")/100, -- Izaro's Prototype: what a held Trap still deals when a pulse sets it off
   vent=constant("FragmentsOfThePastPlayer","ice_volcano_fires_projectiles_every_x_ms")/1000, ventfor=constant("FragmentsOfThePastPlayer","base_skill_effect_duration")/1000, -- Fragments of the Past: the volcano throws Ice Fragments this often, for this long
@@ -56,6 +57,7 @@ RULE={
   reaps=1, -- a guess: Reaper's Touch you have for each pack. A rare monster gives 5, and there is one in about five packs
   glory=.6, -- a guess: how full a Banner is when a boss fight starts. Packs fill it, and after 15 seconds without a hit it loses 2% a second
   stand=.5, -- a guess: how much of the time you can fight on a Leyline while there is one
+  arc=.5, -- a guess: how many of the extra Traps of one throw reach the same boss. Since patch 1.0.1 they land far apart, so that they do not all hit one enemy
   knives=4, clouds=1, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife)
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less
   fight=10, -- seconds a usual boss fight takes. The damage is the average of it. 30 is a long one, 60 a really hard one

@@ -240,10 +240,10 @@ local TURN,TO={},{} if os.getenv("TURN") and #ref==0 and #take>1 then local cur,
 local function real() out() CF=build.calcsTab:GetMiscCalculator() local keep=ORIG ORIG=best local q=score(best) ORIG=keep return q end
 for _,n in ipairs(ref) do n.alloc=false sp.allocNodes[n.id]=nil end
 local flex={} for _,n in ipairs(take) do n.alloc=true n.allocMode=0 sp.allocNodes[n.id]=n if n.isAttribute then flex[#flex+1]=n.id end end
-local attr,same={},nil for _,id in ipairs(flex) do local bi,bo,bn=same for i=1,same and 0 or 3 do sp:SwitchAttributeNode(id,i) sp:BuildAllDependsAndPaths() best={} for _,n in pairs(sp.allocNodes) do if n~=START and not n.ascendancyName and #n.linked>0 and reach then best[n]=true end end
+local attr,same={},nil for _,id in ipairs(flex) do local bi,bo,bn=same for i=1,same and 0 or 3 do sp:SwitchAttributeNode(id,i) rebuild() best={} for _,n in pairs(sp.allocNodes) do if n~=START and not n.ascendancyName and #n.linked>0 and reach then best[n]=true end end
     local q=real() local v=val0(q)-(math.max(0,q.need-B.need-5*(#flex-#(function() local t={} for k in pairs(attr) do t[#t+1]=k end return t end)()-1)))*.1 if not bo or v>bo then bi,bo,bn=i,v,q.need end end if bn and bn<=B.need then same=bi end -- once nothing is short of an attribute, the next one gets the same answer
   sp:SwitchAttributeNode(id,bi) attr[id]=({"Strength","Dexterity","Intelligence"})[bi] end
-sp:BuildAllDependsAndPaths() best={} for _,n in pairs(sp.allocNodes) do if n~=START and not n.ascendancyName and #n.linked>0 then best[n]=true end end
+rebuild() best={} for _,n in pairs(sp.allocNodes) do if n~=START and not n.ascendancyName and #n.linked>0 then best[n]=true end end
 local q=real() local d,s=parts(q)
 -- the finished plan played press by press: the pack fight to read along, the boss fight as a second opinion on the formula
 local A,PK,TWO for i,x in ipairs(SKILLS) do local get=function(g,a) return calc(g,a,{},true) end if x.kind=="pack" then PK={name=x.name,before=B.dmg[i],after=q.dmg[i],log={}} packs(x,get,{},function(t,m) PK.log[#PK.log+1]=string.format("%.1f s: %s",t,m) end) PK.kill=x.pack.kill elseif x.info then A=x TWO=replay(x,get,{})/math.max(q.dmg[i],1) end end

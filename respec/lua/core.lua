@@ -93,6 +93,8 @@ if env("TREE") then for sign,id in env("TREE"):gmatch("(%-?)(%d+)") do local n=s
 function gemtop(d,max,L,later) local o,b=build.calcsTab.mainOutput,1 local function ok(l) for _,k in ipairs{"Str","Dex","Int"} do if calcLib.getGemStatRequirement(l,d["req"..k] or 0,false)>num(o[k]) then return false end end return true end
   for l=1,math.min(20,math.max(1,max)) do local x=d.grantedEffect.levels[l] if x and num(x.levelRequirement)<=L and (later or ok(num(x.levelRequirement))) then b=l end end return b end
 if env("NEW") or env("SUP") or env("LEVEL") or env("RAISE") or env("ORDER") then dofile(HERE.."/dress.lua") end
+-- Your own gems first, and what passives and items bring along after them. Those come and go with every tree that is tried, and a skill is remembered by its place in this list
+do local main,t,given=G[build.mainSocketGroup or 0],{},{} for _,g in ipairs(G) do local l=g.source and given or t l[#l+1]=g end for _,g in ipairs(given) do t[#t+1]=g end for i,g in ipairs(t) do G[i]=g if g==main then build.mainSocketGroup=i end end end
 -- The Grand Heist can give you Maligaro's Perfection, an arm to wear. The tree only has its name, the item has the line. ponytail: its own skill, Maligaro's Extraction, is not in the math
 for _,n in pairs(sp.tree.nodes) do for _,o in ipairs(n.options or {}) do if o.name=="Maligaro's Perfection" then o.sd={"Extract an additional Impale on Hit"} end end end for _,n in pairs(sp.nodes) do if n.dn=="Maligaro's Perfection" then n.sd={"Extract an additional Impale on Hit"} end end
 -- adds a bonus to a list that belongs to the tree. The next question may be about another build, so again.lua cuts the lists back to how long they were
@@ -103,6 +105,8 @@ local TOLD={} local function tell(n) if TOLD[n.modList] then return end TOLD[n.m
 -- a passive that lets you pick one of several: takes the i-th. Its list of effects is the same one every time, so what this adds to it is only added once
 function choose(n,i) sp:SwitchVariantNode(n.id,n.options[i].effectId) tell(sp.nodes[n.id]) end
 for _,n in pairs(sp.nodes) do tell(n) end
+-- after passives came or went. That makes a new list for every passive with a choice in it, without what tell() added
+function rebuild() sp:BuildAllDependsAndPaths() for _,n in pairs(sp.allocNodes) do tell(n) end end
 -- the passives of one ascendancy of your class, nearest first, how many points away each is, and the one before it. Also makes that the ascendancy of the build
 function ascendancy(id) if id~=sp.curAscendClassId then sp:SelectAscendClass(id) end local c=sp.curClass.classes[id] local root=sp.nodes[c.startNodeId] local d,p,q,h={[root]=0},{},{root},1
   while q[h] do local n=q[h] h=h+1 for _,m in ipairs(n.linked) do if d[m]==nil and m.ascendancyName==c.name then d[m]=d[n]+1 p[m]=n q[#q+1]=m end end end return q,d,p,root end
@@ -126,8 +130,8 @@ EXTRA={FreezingTrapPlayer={part=2,n=6,stat="freezing_trap_number_of_secondary_ex
 CLOUD={PestilentVolleyPlayer=3,ReleaseToxinsPlayer=2} -- they leave a gas cloud, and a Detonator skill sets it off. The number is the explosion's part of the skill
 FAN={PestilentVolleyPlayer="knives",WhirlingBladesPlayer="whirl",EtherealKnivesPlayer="fan",ShadowExtractionPlayer="spin"} -- several knives of one use, or two turns, hit the same enemy
 COPY={ShadowAssaultPlayer="Shade Dash",ShadowExtractionPlayer="Backstab"} -- what the Shade does that they make
-TURNS={VipersBitePlayer="same",CobraLashPlayer="own"} ORBIT={BladeVortexPlayer=2} -- blades that circle around you. The number is their part of the skill
-SNAKE={VipersBitePlayer=2} -- make regular Poison Necrotic: Viper's Bite keeps its strength, Cobra Lash uses its own. A strong Poison also calls a serpent
+TURNS={VipersBitePlayer=true} SPREADS={CobraLashPlayer=true} ORBIT={BladeVortexPlayer=2} -- blades that circle around you. The number is their part of the skill
+SNAKE={VipersBitePlayer=2} -- Viper's Bite makes regular Poison Necrotic, and a strong one also calls a serpent. Cobra Lash leaves it as it is and copies it to everyone it hits after that (since patch 1.0.1)
 local SPLIT={} function split() for _,l in pairs(SPLIT) do for _,x in ipairs(l) do if x.gem.statSet then x.gem.statSet[x.id]=x.was end end end SPLIT={} for i,g in ipairs(G) do for _,x in ipairs(g.gemList) do for _,ge in ipairs(x.gemData and x.gemData.grantedEffectList or {}) do if POP[ge.id] or EXTRA[ge.id] or CLOUD[ge.id] or SNAKE[ge.id] or ORBIT[ge.id] then SPLIT[i]=SPLIT[i] or {} table.insert(SPLIT[i],{gem=x,id=ge.id,was=x.statSet and x.statSet[ge.id]}) end end end end end split()
 -- A combo for a boss and one for packs can be scored side by side. Each has its own enemy, conditions and switched-off buffs. "a" + 1000000 means packs.
 SET={} CUR,FOES="boss",{} local SOFT=setmetatable({},{__mode="k"}) local function flags() local t={} for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do t[x]={x.enableGlobal1,x.enableGlobal2} end end return t end
@@ -154,7 +158,7 @@ function inventory() local found,all={},{} SKILLS={}
   for i,g in ipairs(G) do if g.enabled~=false and g.slotEnabled~=false and g.gemList[1] then
         local n=g.displaySkillList and #g.displaySkillList or 0 local best,thr
     for a=1,n do local s=g.displaySkillList[a] pickskill(i,a) local ok,o=pcall(CF,{},false,nil,true)
-      all[#all+1]={g=i,a=a,d=ok and sustained(o) or 0,name=s.activeEffect.grantedEffect.name}
+      all[#all+1]={g=i,a=a,d=ok and sustained(o) or 0,name=s.activeEffect.grantedEffect.name,given=g.source~=nil}
       if ok then local e=s.activeEffect.grantedEffect
         if num(o.AverageDamage)==0 and num(o.Cooldown)>0 and num(o.Speed)>0 then thr=a end
         local d=sustained(o) if d>0 and (not best or d>best.d) then best={g=i,a=a,d=d,name=e.name} end end end
@@ -232,8 +236,8 @@ function ill(v,now) if v.sick and now>=v.sick then return 1 end local q=1 for _,
 function bane(v,now,dt,look) local d,back=0,{} for i=#v,1,-1 do local x=v[i] d=d+x[1]*x[2]*math.max(0,math.min(dt,x[3]-now)) if x[3]<=now+dt then
     if v.re and not x[5] then local y={x[1]*v.re,x[2],x[3]+RULE.relapse,RULE.relapse,"necrotic"} d=d+y[1]*y[2]*(math.min(now+dt,y[3])-math.max(now,x[3])) if y[3]>now+dt then back[#back+1]=y end end
     if not look then table.remove(v,i) end end end if not look then for _,y in ipairs(back) do v[#v+1]=y end end return d end -- its damage in the next dt seconds
--- regular Poison becomes Necrotic with chance k and starts again, as strong as before or with a new strength. Returns the damage still to come from it.
-function turn(v,now,k,d,dur) local sum,t=0,{} for i=#v,1,-1 do local x=v[i] if not x[5] and x[3]>now then t[#t+1]={x[1]*k,d or x[2],now+(dur or x[4]),dur or x[4],"necrotic"} sum=sum+x[1]*k*(d or x[2])*(dur or x[4]) x[1]=x[1]*(1-k) if x[1]<=1e-9 then table.remove(v,i) end end end for _,x in ipairs(t) do v[#v+1]=x end return sum end
+-- regular Poison becomes Necrotic with chance k and starts again. Returns the damage still to come from it.
+function turn(v,now,k) local sum,t=0,{} for i=#v,1,-1 do local x=v[i] if not x[5] and x[3]>now then t[#t+1]={x[1]*k,x[2],now+x[4],x[4],"necrotic"} sum=sum+x[1]*k*x[2]*x[4] x[1]=x[1]*(1-k) if x[1]<=1e-9 then table.remove(v,i) end end end for _,x in ipairs(t) do v[#v+1]=x end return sum end
 -- Withered on one enemy: a list of {how many, until}. wither() adds what h hits leave, wilt() says how much stronger damage over time is in the next dt seconds.
 -- ponytail: other "increased damage taken" on the enemy adds up with this in the game, here it multiplies. Only matters with a curse or Intimidate.
 -- own: the chance a skill has by itself (Withering Touch), which can be more than 100%.
@@ -274,21 +278,21 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
   function land(p,x,h,up,k,amb,imp) local g=still(now+late) wither(wet,v,now,h,B,amb,p.wilts*(x.sour or 0)*up) local shade=(B.haunted or B.mercy) and ghosts(H,now) or 0 local rot=(1+(p.rot or 0)*((B.fester or 0)*(A[1]+Z[1])+(B.mercy or 0)*shade))*(B.haunted and shade>0 and 1+RULE.haunted or 1) local n=imp and 0 or h*(x.takes>0 and x.takes+(B.more or 0)/100+(B.extra or 0) or 0) local a=math.min(Z[1],n) local b=math.min(A[1],n-a) local extra=0
     if a+b>0 then local q=ill(v,now) extra=(a*Z[2]+b*A[2])/h Z[1],A[1]=Z[1]-a,A[1]-b pulls[#pulls+1]={now,a+b} p.got=p.got+(a+b)*g W.got=W.got+(a+b)*g W.pop=W.pop+(a+b)*q*g fester(sore,now,(a+b)*q) W.imp=W.imp+g*(a*Z[2]*(1+RULE.spectral)*(B.numb and now<H.numb and 1+RULE.numbed or 1)+b*A[2]*(1+q*RULE.burst+(A[3] or 0)*RULE.electric))*x.keep*cracked((1+RULE.broken)/x.keep)*(amb and 1+(B.blood or 0)/100 or 1)*shocked(H,now)
       if B.numb then sting(H,Z[2]*RULE.spectral*x.keep,a,s.tough,now) end end
-    if x.turns then local d=turn(v,now,math.min(1,h),p.turns=="own" and x.vd*rot*(up+extra/x.pre) or nil,p.turns=="own" and x.vt or nil) if p.snake and d>=p.lure*s.tough then p.snakes=p.snakes+g p.novad=p.novad+p.snake.d*k*shocked(H,now)*g land(p,p.snake,p.snake.h,k,k) end if p.turns=="own" then return end end
+    if x.turns then local d=turn(v,now,math.min(1,h)) if p.snake and d>=p.lure*s.tough then p.snakes=p.snakes+g p.novad=p.novad+p.snake.d*k*shocked(H,now)*g land(p,p.snake,p.snake.h,k,k) end end
     if x.vk>0 then W.sick=W.sick+x.vk*h*g if late>0 then W.venom=W.venom-late*g*(1-ill(v,now))*math.min(1,h)*x.vk*x.vd*up*rot*(1+fester(sore,now)*RULE.wound) end for i=1,math.ceil(h-1e-9) do infect(v,s.most,x.vk*math.min(1,h-i+1),x.vd*(up+extra/x.pre)*rot,now+late,x.vt,x.kind) end end end
   -- Traps wait while you are hidden. If Detonate is what ends that, all of them count as Ambushing and get the bonus of your Darkness
-  local function sprung(at) for k=1,#s.seq-1 do local q=P[s.seq[(at+k-1)%#s.seq+1]] if q and not (q.trap or q.ismark or q.quiet or q.stealth) then return q.deto end end end
-  local laps,rounds=0,0 while rounds==0 or not SHOT and now<E and rounds<500 do rounds=rounds+1 for at,i in ipairs(s.seq) do if not SHOT and now>=E then break end local was=still(now) if i<0 then pass(-i) else local p,skip=P[i],false
+  local function sprung(at) for k=1,#s.seq-1 do local q=P[s.seq[(at+k-1)%#s.seq+1]] if q and not (q.calm or q.quiet or q.stealth) then return q.deto end end end
+  local laps,rounds,threw=0,0 while rounds==0 or not SHOT and now<E and rounds<500 do rounds=rounds+1 for at,i in ipairs(s.seq) do if not SHOT and now>=E then break end local was=still(now) if i<0 then pass(-i) else local p,skip=P[i],false
       if banner and glory>=banner.need and now>=flag and not hid then pass(banner.t) glory,flag=0,now+banner.lasts end local up2,quick=1,1 if now<flag then up2,quick=p.band or 1,p.bant or 1 end
       if struck(H,B,now,hid) then hide() end -- hidden because you were hit: you need no Shroud, and what is not ready then would never be
       if hid and slunk then if p.stealth then skip=true pass(.1) elseif p.cool>0 and c[i]<1-1e-9 then hid,H.broke=false,now end end
-      if not skip then if p.cool>0 then local need=1 if p.stealth and not hid then for k=at+1,#s.seq do local q=P[s.seq[k]] if q and q.stealth then need=need+1 elseif q and not q.trap and not q.ismark and not q.quiet then break end end end
+      if not skip then if p.cool>0 then local need=1 if p.stealth and not hid then for k=at+1,#s.seq do local q=P[s.seq[k]] if q and q.stealth then need=need+1 elseif q and not q.calm and not q.quiet then break end end end
         -- cooldowns stand still while hidden, so what is missing then never comes back
         if p.trap and scraps>=1 and c[i]<need-1e-9 then scraps=scraps-1 c[i]=c[i]+1 end
         if c[i]<need-1e-9 then if not p.choice and (need>p.max or hid) then return 1e6,0,0,W end local rest=(need-c[i])*p.cool if p.choice then skip=true elseif not SHOT and now+rest>=E then pass(E-now) skip=true else pass(rest) end end if not skip then c[i]=c[i]-1 end end end
-      if not skip then
+      if p.darts then skip=not threw else threw=p.trap and not skip end if not skip then
       if p.eclipse and SHOT then eclipse,dark=now+p.t+RULE.eclipse,cap end local dim=now+p.t/p.n<=eclipse -- during Eclipse every attack counts as used from Stealth, and keeps Darkness
-      local up,hits,quiet,amb=1,p.h,(hid or dim) and p.quiet,false local out=(hid or dim) and not (p.stealth or p.trap or p.ismark or p.quiet) if out then hid=false end
+      local up,hits,quiet,amb=1,p.h,(hid or dim) and p.quiet,false local out=(hid or dim) and not (p.stealth or p.calm or p.quiet) if out then hid=false end
       if past[i].rest and past[i].rest>now then pass(math.min(past[i].rest-now,SHOT and 99 or math.max(0,E-now))) end pass(p.t/p.n*quick*brisk(p,past[i],now)*rush(p,out and not slip,before==i)) local own=not out and p.torture and dark>=p.torture-1e-9 local much=own and p.torture or dark -- own: Dark Torture spends Darkness, and it counts as an attack out of Stealth -- Stealth ends when you start the skill
       late=p.delay local g,many=still(now+late),1 -- many: how many Traps this throw brings
       -- Viper Strike out of Stealth: the next melee attacks are Empowered and also set off a Virulent Burst
@@ -302,9 +306,10 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
       -- Conduit, another one of those: a beam of Lightning when a Trap goes off
       if beam and p.trap and bc>=beam.cool-1e-9 then bc=0 land(p,beam,beam.h,1,1) p.novad=p.novad+beam.d*shocked(H,now)*g jolt(H,beam.zap,beam.zapd,1,now) end
       local held=(p.trap or p.darts) and pulses(H,now) or 0
-      -- p.multi: how many Traps one throw brings. In Stealth they pile up, up to your Trap Limit
-      if p.trap then local m=p.multi+(now<planned and p.extratraps or 0) if hid then local room=RULE.traps+(now<planned and 4 or 0)-placed m=math.max(0,math.min(m,room)) placed=placed+m end many=m W.haz=W.haz+p.again*(1+held)*m*g scraps=math.min(3,scraps+(s.scrap or 0)*p.again*m)
-        if hid then local sum=0 for _=1,m do nth=nth+1 if nth==2 then W.icy=W.icy+p.chill/p.multi*(B.fr2 or 0)/100*g end sum=sum+(1+(B["re"..nth] or 0)/100/p.again)*(nth==1 and p.first or 1)*(1+(B["lk"..nth] or 0)/100*(p.luck-1))*(1+p.chainup*(nth-1)) end hits=hits/p.multi*sum up=up*(1+(p.win.primed or 0)) else hits=hits*m/p.multi end W.icy=W.icy+p.chill*(m/p.multi-1)*g end if held>0 then hits=hits*(1+held*(p.trap and RULE.held or 1)) end
+      -- p.multi: how many Traps one throw brings. In Stealth they pile up, up to your Trap Limit. far: how many of them reach the boss, as a share of p.multi
+      local far=1
+      if p.trap then local m=p.multi+(now<planned and p.extratraps or 0) if hid then local room=RULE.traps+(now<planned and 4 or 0)-placed m=math.max(0,math.min(m,room)) placed=placed+m end many=m>0 and 1+(m-1)*RULE.arc or 0 far=many/p.multi W.haz=W.haz+p.again*(1+held)*m*g scraps=math.min(3,scraps+(s.scrap or 0)*p.again*m)
+        if hid then local sum=0 for j=1,m do local w=j==1 and 1 or RULE.arc nth=nth+1 if nth==2 then W.icy=W.icy+w*p.chill/p.multi*(B.fr2 or 0)/100*g end sum=sum+w*(1+(B["re"..nth] or 0)/100/p.again)*(nth==1 and p.first or 1)*(1+(B["lk"..nth] or 0)/100*(p.luck-1))*(1+p.chainup*(nth-1)) end hits=hits/p.multi*sum up=up*(1+(p.win.primed or 0)) else hits=hits*far end W.icy=W.icy+p.chill*(far-1)*g end if held>0 then hits=hits*(1+held*(p.trap and RULE.held or 1)) end
       local spring=1 if p.trap and hid and s.deto and not slip and sprung(at) then spring,amb=(p.ambr or 1)*(1+dark*deep),true end
       -- a Trap that goes off again does so RULE.rearm seconds later, which may be after the fight. re: how much of all it does comes from that
       local re=p.trap and not SHOT and 1-1/p.again or 0
@@ -312,7 +317,7 @@ local function walk(s,B,slip) local pow,gas,gone=0,0,0 s.booms=0 local P,c,now,t
       p.sum=p.sum+(quiet and 0 or (g*(1-re)*spring+(re>0 and re*still(now+late+RULE.rearm) or 0))*up*hits/math.max(p.h,1e-9)*(amb and 1+(B.blood or 0)/100 or 1)*shocked(H,now)*cracked(p.brk)) if banner and p.attack and hits>0 and now>=gloried+RULE.glorytime-1e-9 then glory,gloried=math.min(banner.need,glory+banner.gain),now end
       if quiet and p.puts>0 then put(Z,p.h/p.fan*RULE.fanhidden*p.put,p.store/p.more*swell(p,B,v,now,pulls)) elseif p.h>0 then local was,ghost,sick=A[1]+Z[1],Z[1],p.blade and ill(v,now) local imp=strong and B.empputs and p.attack and p.takes>0 land(p,p,hits*(1-re),up*spring,k,amb,imp) if p.elec then A[3]=1-(1-(A[3] or 0))*math.max(0,1-hits) end
         if p.blade then local b=p.blade p.novad=p.novad+b.arms*RULE.turns*p.t/p.n*b.d*shocked(H,now)*g local n,x=forge(b,hits,was-A[1]-Z[1],ghost-Z[1]+(was-ghost-A[1])*(A[3] or 0),sick) for j=1,n>0 and b.last or 0 do due[#due+1]={now+j/RULE.turns,function() land(p,x,n,1,1) p.novad=p.novad+n*x.d*shocked(H,now)*still(now) end,true} end end
-        local to,e,n,x=B.ghost and Z or A,B.electric and not p.trap and 1 or 0,imp and p.h or p.h*p.put,imp and p.estore*up or p.store*swell(p,B,v,now,pulls) if p.delay>0 then due[#due+1]={now+p.delay,function() put(to,n*(1-re),x,e) end} else put(to,n,x,e) end -- the Impales of a Trap are there when it goes off, not when you throw it
+        local to,e,n,x=B.ghost and Z or A,B.electric and not p.trap and 1 or 0,(imp and p.h or p.h*p.put)*far,imp and p.estore*up or p.store*swell(p,B,v,now,pulls) if p.delay>0 then due[#due+1]={now+p.delay,function() put(to,n*(1-re),x,e) end} else put(to,n,x,e) end -- the Impales of a Trap are there when it goes off, not when you throw it
         if re>0 then due[#due+1]={now+p.delay+RULE.rearm,function() land(p,p,hits*re,up,k) put(to,n*re,x) if p.fire*p.ign>0 and not p.pop then on,pow,til=kindle(on,pow,til,now,math.min(1,p.again-1)*(1-(1-p.fire)^many),p.ign*up,p.burn) end end} end
         if p.finds and hits>0 and not W.found then W.found=0 weaken(H,p.finds,now) end if waves>0 and p.melee and p.attack then waves=waves-1 land(p,wave,wave.h,k,k) p.novad=p.novad+wave.d*k*shocked(H,now)*g end
         if p.lava and hits>0 and now>=hot and til>now then hot=now+p.lava.cool local n=on*math.min(1,hits) land(p,p.lava,p.lava.h*n,k,k) p.novad=p.novad+p.lava.d*n*k*shocked(H,now)*g end
@@ -374,7 +379,7 @@ local function loop(s,get,ov) local B=tiers(s.B or impbonus(ov),false,s) local g
     local again=p.trap and 1+((B.rearm or 0)+p.rearm)/100 or 1
     local t=usetime(o,p,main) p.again,p.delay=again,delay(o,p)
     local hit,chill=one(o),num(o.FreezeBuildupAvg) if p.extra then local x=get(p.g,p.a+100*p.extra.part,false) hit=hit+one(x)*p.extra.n chill=chill+num(x.FreezeBuildupAvg)*p.extra.n end
-    if p.cloud then s.blast=one(get(p.g,p.a+100*p.cloud,false)) end s.most=math.max(s.most,venom(p,o)) if p.turns=="own" then venom(p,get(p.g,p.a+4e4,false)) p.vk=0 end s.tough=num(o.EnemyAilmentThreshold)>0 and o.EnemyAilmentThreshold or s.tough or 1
+    if p.cloud then s.blast=one(get(p.g,p.a+100*p.cloud,false)) end s.most=math.max(s.most,venom(p,o)) if p.spreads then p.vk=0 end s.tough=num(o.EnemyAilmentThreshold)>0 and o.EnemyAilmentThreshold or s.tough or 1
     local fan=p.fan*p.multi p.hit=hit*p.strikes*again*fan p.use=p.hit*p.n p.t=t*p.strikes*p.n time=time+p.t p.chill=chill*p.strikes*again*p.multi cold=cold+p.chill*p.n p.zap,p.zapd=num(o.ShockChance)/100,num(o.ShockEffectMod or 1) mark=p.mark or mark
     p.ign=math.min(num(o.IgniteDPS),num(o.TotalDotDPS)) p.burn=num(o.IgniteDuration) p.fire=math.min(1,num(o.IgniteChance)/100)*num(o.HitChance or 100)/100 if p.pop then local y=get(p.g,p.a+100*p.pop.ignite,false) p.refire,p.reign,p.burn2=math.min(1,num(y.IgniteChance)/100),num(y.IgniteDPS),num(y.IgniteDuration) end dot=math.max(dot,num(o.TotalDotDPS)-p.ign-num(o.PoisonDPS))
     p.h=p.strikes*again*fan*p.hands*num(o.HitChance or 100)/100 p.hits=p.h*p.n p.ext,p.store,p.snake,p.burst,p.empr,p.ambr=0,0,nil,nil,nil,nil if p.mark or p.ismark or p.emp or p.plan or p.totem or p.stealth and not p.attack then p.h=0 end p.extratraps=s.plan or 0
@@ -498,9 +503,9 @@ EMPS={"Whispers","Infernal"} -- what makes the next attacks stronger
 READ={["cannot_extract_impale"]=true,["active_skill_impale_magnitude_+%_final"]=true} -- gem stats this file reads itself, for audit.lua
 ENGULF={BladeOfNightPlayer=true,NullTrapPlayer=true} -- they leave enemies Engulfed in Darkness
 KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) few(look) local env=build.calcsTab.mainEnv local k=env.player.mainSkill local e=k.activeEffect local id=e.grantedEffect.id local function is(t) return k.skillTypes[SkillType[t]] and true or false end
-  p.id=id p.dual=num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 p.strikes=k.skillData.averageBurstHits or 1 p.fan=FAN[id] and RULE[FAN[id]] or 1 p.turns=TURNS[id] p.quiet=is"DoesNotBreakStealth" p.hands=k.skillData.doubleHitsWhenDualWielding and num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 and 2 or 1 p.time=num(e.grantedEffect.castTime) p.puts,p.inc,p.more,p.takes,p.spell=0,0,1,is"Attack" and 1 or 0,not is"Attack"
+  p.id=id p.dual=num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 p.strikes=k.skillData.averageBurstHits or 1 p.fan=FAN[id] and RULE[FAN[id]] or 1 p.turns,p.spreads=TURNS[id],SPREADS[id] p.quiet=is"DoesNotBreakStealth" p.hands=k.skillData.doubleHitsWhenDualWielding and num(env.player.output.OffHand and env.player.output.OffHand.AverageDamage)>0 and 2 or 1 p.time=num(e.grantedEffect.castTime) p.puts,p.inc,p.more,p.takes,p.spell=0,0,1,is"Attack" and 1 or 0,not is"Attack"
   p.attack,p.melee,p.trap,p.ismark,p.stealth,p.dark,p.less=is"Attack",is"Melee",is"Trapped" or is"ThrowsTrap",is"Mark",is"GrantsStealth",0,1 p.still=not(p.trap or p.ismark or p.stealth or is"UsableWhileMoving" or is"Travel")
-  p.eclipse=id=="EclipsePlayer" p.cloud=CLOUD[id] p.deton=is"Detonator" p.firearea=is"Area" and is"Fire" and not is"Persistent" p.strike=is"Strike" p.dagger=e.grantedEffect.weaponTypes and e.grantedEffect.weaponTypes.Dagger or false p.blinds=id=="ShroudPlayer" p.prey=id=="BloodstalkerPlayer" p.darts=id=="ReleaseDartsPlayer" p.isspell=is"Spell" p.instant=is"Instant"
+  p.eclipse=id=="EclipsePlayer" p.cloud=CLOUD[id] p.deton=is"Detonator" p.firearea=is"Area" and is"Fire" and not is"Persistent" p.strike=is"Strike" p.dagger=e.grantedEffect.weaponTypes and e.grantedEffect.weaponTypes.Dagger or false p.blinds=id=="ShroudPlayer" p.prey=id=="BloodstalkerPlayer" p.darts=id=="ReleaseDartsPlayer" p.calm=p.trap or p.ismark or p.darts p.isspell=is"Spell" p.instant=is"Instant"
   if id=="IzarosPrototypePlayer" then p.totem,p.lasts,p.pulse=true,constant(id,"base_totem_duration")/1000,constant("IzarosPrototypePulsePlayer","base_cooldown_modifiable_repeat_interval_ms")/1000 end
   p.pop=POP[id] p.extra=EXTRA[id] if p.extra and p.extra.stat then local x=e.grantedEffect.statSets[1] for i,n in ipairs(x.stats) do if n==p.extra.stat then p.extra={part=p.extra.part,n=x.levels[e.level][i]} end end end p.after={} if id=="FragmentsOfThePastPlayer" then for _,f in ipairs(ALL) do if f.g==g and f.name=="Ice Fragments" then p.vent=f.a+(a>=1e6 and 1e6 or 0) end end end if id=="FreezingTrapPlayer" then for _,f in ipairs(ALL) do if f.g==g and f.name=="Ice Fragments" then p.frag=f.a+(a>=1e6 and 1e6 or 0) end end end
   if id=="ViperStrikePlayer" then for _,f in ipairs(ALL) do if f.g==g and f.name=="Virulent Burst" then p.nova=f.a+(a>=1e6 and 1e6 or 0) end end end
@@ -525,7 +530,6 @@ KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) few(look) lo
   p.lure=stat"viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent"/100
   p.engulf=ENGULF[id] v=stat"support_dark_torture_darkness_cost" if v>0 and p.attack and p.melee then p.torture=v end p.dull=1+stat"skill_count_as_consuming_darkness_amount_+%_final"/100
   p.novas=stat"viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova"
-  if p.turns=="own" then buff("Venom","100% chance to Poison on Hit") end
   v=stat"dark_whispers_cry_gain_all_damage_%_as_chaos" if v~=0 then buff("Whispers","Gain "..v.."% of Damage as Extra Chaos Damage") p.empby=1 end
   v=stat"infernal_cry_exerted_attack_all_damage_%_to_gain_as_fire_%" if v~=0 then buff("Infernal","Gain "..v.."% of Damage as Extra Fire Damage") p.empby=2 end
   v=stat"warcry_intimidate_for_ms" if v~=0 then p.scare,p.empby=v/1000,3 for _,f in ipairs(ALL) do if f.g==g and f.name=="Shockwave" then p.waved=f.a+(a>=1e6 and 1e6 or 0) end end end
@@ -548,7 +552,7 @@ KNOWN={} local function facts(g,a) local p={g=g,a=a} pickskill(g,a) few(look) lo
   if p.orbit then p.move=RULE.vortexwalk p.cost=num(o.ManaPerSecondCost)*p.strikes/math.max(.1,num(o.Speed)) end
   if p.cloud then p.move=0 end return p end -- you jump back, so it does not get you further
 function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind) setflags(FIRST) ON={} local PACK=kind=="pack" and 1e6 or 0 local parts,names,seq,gap={},{},{},0 for _,f in ipairs(ALL) do if not names[f.name] then names[f.name]=true names[#names+1]=f.name end end
-  -- Target: The Lord's Labyrinth: every Trap lets a Dart Trap go off. You do not press that, so it is not in the text of a combo. ponytail: one dart of the cross is taken to hit
+  -- Target: The Lord's Labyrinth: every Trap lets a Dart Trap go off. You do not press that, so it is not in the text of a combo, it does not end Stealth, and without a Trap there is none (threw). ponytail: one dart of the cross is taken to hit
   local dart for _,f in ipairs(ALL) do if f.name=="Dart Traps" then dart=f end end
   local function add(f,n) for i,p in ipairs(parts) do if p.g==f.g and p.a==f.a+PACK then p.n=p.n+n return i end end parts[#parts+1]={g=f.g,a=f.a+PACK,n=n,name=f.name,dart=f==dart} return #parts end
   local function stop(m) error("USERMSG "..m.." Skills in this build: "..table.concat(names,", ")..".",0) end

@@ -1,6 +1,6 @@
 # The rule list
 
-What the optimizer believes about the game, so you can check it. A tick means it is in the math. No tick means it is missing. The words come from the game's own popup texts, which you can also read in the game with Alt.
+What the optimizer believes about the game, so you can check it. A tick means it is in the math. No tick means it is missing. The words come from the game's own popup texts, which you can also read in the game with Alt. On 2026-12-31 they were held against [poe2k.com](https://poe2k.com/db) (data under CC BY 4.0) for patch 1.0.1.
 
 If something here is wrong, [open an issue](https://github.com/smallchungus/poe2-respec/issues) with the name of the line.
 
@@ -54,8 +54,9 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Poison is 20% of the Physical and Chaos damage of the hit each second, for 4 seconds.
 - [x] Only the strongest regular Poison counts, or two with Viper Strike and two weapons. Necrotic Poison has no limit.
 - [x] Viper's Bite needs a Poisoned enemy. It turns all regular Poison Necrotic, starts it again, and calls the serpent if that is enough damage. So you need new Poison before every bite.
+- [x] The serpent's explosion gets 5% bigger for each enemy that dies in it, up to 50%. In a pack it is taken as fully grown.
 - [x] Viper Strike out of Stealth gives your next 4 melee Attacks a Virulent Burst.
-- [x] Cobra Lash jumps to 5 more enemies from a Poisoned one, and copies its Poison to them.
+- [x] Cobra Lash jumps from a Poisoned enemy to 4 to 6 more, depending on its level, and copies the regular Poison of the first one to all of them. The first one keeps it, so Viper's Bite works right after.
 - [x] Pestilent Volley leaves a gas cloud on a Poisoned enemy, and Fire Trap blows it up.
 - [x] Herald of Plague: when a Poisoned enemy dies, its Poison goes to 4 enemies next to it. Nothing on a boss without other enemies.
 - [x] Plague Bearer saves up 6% of your Poison damage and lets it go on the next pack.
@@ -80,7 +81,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] War Banner: 25% more Attack damage and 25% increased Attack Speed for 10 seconds. It needs 100 Glory, and a hit on a boss gives 10, at most every half second.
 - [x] Fully Broken Armour: 25% increased Physical damage from Hits for 15 seconds, and no Armour. Only from Ravenous Swarm so far.
 - [x] Second Wind: twice as many uses of a cooldown, which comes back half as fast.
-- [x] Multitrap: 3 Traps for each throw, 20% less damage, one use less.
+- [x] Multitrap: 3 Traps for each throw, 20% less damage, one use less. They land far apart, so a boss is only hit by some of them.
 - [x] Chain Reaction: each Trap that goes off when you leave Stealth is 10% stronger than the one before.
 - [x] Scrap Collector: a free Trap after about 6 Traps.
 - [x] Grim Bargain: 12% more from every Darkness, and 3 Darkness a second.
@@ -95,6 +96,7 @@ The game's files do not say these. Only a recording of a fight can prove them. A
 - [x] 4 knives of Whirling Blades or Ethereal Knives hit the same boss, 8 out of Stealth.
 - [x] 4 of the 6 knives of Pestilent Volley hit a boss, and leave one cloud.
 - [x] One Dart Trap hits for each Trap.
+- [x] Of 3 Traps in one throw, the first one and half of the others hit the same boss.
 - [x] You are on full life half of the time.
 - [x] A boss empties your life 3 times in a long fight.
 
