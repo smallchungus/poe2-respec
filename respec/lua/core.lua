@@ -468,8 +468,9 @@ function loopdmg(s,get,ov) local d,m=whole(s,get,ov) local h=s.hex if h then loc
 -- What the combo leaves you of it in a boss fight has to last for RULE.bars full bars of life.
 -- The Spirit you have left. A buff can be on with only one of your weapon sets, and each set has to pay for what is on with it, so the one with the least counts.
 -- Also returns all the Spirit you have, and a skill of the set that has it.
+-- A skill that is off is not the one to ask with: the calculator counts the chosen skill as on, and a buff would take its Spirit
 -- ponytail: when one set has more Spirit, from its weapon, only that one counts, since you would have the buffs on with that one
-function spare() local v,most,had,with=0,-1,{} for _,x in ipairs(ALL) do local n=G[x.g] and build.skillsTab:GetSocketGroupWeaponSet(G[x.g]) if n and not had[n] then had[n]=true pickskill(x.g,x.a)
+function spare() local v,most,had,with=0,-1,{} for _,x in ipairs(ALL) do local n=G[x.g] and build.skillsTab:GetSocketGroupWeaponSet(G[x.g]) if n and not had[n] and G[x.g].enabled~=false then had[n]=true pickskill(x.g,x.a)
   local o=CF({},false,nil,true) local all,left=num(o.Spirit),num(o.SpiritUnreserved) if all>most then v,most,with=left,all,x elseif all==most then v=math.min(v,left) end end end return v,most,with end
 function safe(o,s) local ehp,hit=num(o.TotalEHP),math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken)) local i,by=s and s.info,num(o.sharedMoMHitPool)-num(o.LifeHitPool or o.Life)
   if i and i.cost and by>0 then local k=1-math.max(0,by-math.max(0,num(o.ManaUnreserved)-(i.cost-i.back)/i.time*RULE.long)/RULE.bars)/math.max(1,num(o.PhysicalTotalHitPool)) ehp,hit=ehp*k,hit*k end if not i or not i.B then return ehp,hit end

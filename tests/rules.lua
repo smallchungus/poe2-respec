@@ -3,6 +3,9 @@ dofile((LIB:gsub('lib.lua','core.lua')))
 do local ffi=require("ffi") ffi.cdef"void Sleep(uint32_t);" local t=os.clock() ffi.C.Sleep(300) assert(os.clock()-t<.1,"waiting counts as work, so a busy computer gets worse answers") end
 local s=SKILLS[1] local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
 local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3000,true,0 RULE.plays=3 -- first the rules, on a fight so long that how it starts does not matter. Three of those roll 15 times the dice of 60 usual fights
+-- a buff that is off takes no Spirit, also when it is the first gem of all
+do local d,id for k,x in pairs(data.gems) do if x.name=="Jagged Edge" then d,id=x,k end end local was,all=spare() local g={label="",enabled=false,gemList={{nameSpec=d.name,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1,gemId=id,skillId=d.grantedEffectId,variantId=d.variantId}}} G[#G+1]=g build.skillsTab:ProcessSocketGroup(g) table.insert(ALL,1,{name=d.name,g=#G,a=1,d=1,w=1})
+  out() CF=build.calcsTab:GetMiscCalculator() local left=spare() assert(left==was,"a buff that is off takes "..(was-left).." of "..all.." Spirit") table.remove(ALL,1) G[#G]=nil out() CF=build.calcsTab:GetMiscCalculator() KNOWN={} end
 local d=skilldmg(s,get,true,{}) local P={} for _,p in ipairs(s.parts) do P[p.name]=p end local function near(a,b,w) assert(math.abs(a-b)<=math.abs(b)*.002+.01,w..": "..a.." is not "..b) end
 local function hit(n,part) local o=get(P[n].g,P[n].a+100*(part or 0)) return num(o.AverageDamage),o end
 for n,p in pairs(P) do if n:find("Trap") then pickskill(p.g,p.a) out() assert(build.calcsTab.mainEnv.weaponSet==2,n.." must use the trap weapon") end end
