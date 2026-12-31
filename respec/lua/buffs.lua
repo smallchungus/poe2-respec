@@ -69,7 +69,7 @@ if os.getenv("ASC") then dofile(HERE.."/skips.lua") dofile(HERE.."/climb.lua") e
   return end
 local KEEP={} for i,g in ipairs(G) do KEEP[i]=g end
 -- the build with one more gem or without. Some skills bring a second one along, so everything that was not there before has to go again
-local function with(g) for i=#G,1,-1 do G[i]=nil end for i,x in ipairs(KEEP) do G[i]=x end if g then G[#G+1]=g build.skillsTab:ProcessSocketGroup(g) end local o=out() local left=num(o.SpiritUnreserved) edge() CF=build.calcsTab:GetMiscCalculator() return left end
+local function with(g) for i=#G,1,-1 do G[i]=nil end for i,x in ipairs(KEEP) do G[i]=x end if g then G[#G+1]=g build.skillsTab:ProcessSocketGroup(g) end out() edge() CF=build.calcsTab:GetMiscCalculator() return spare() end
 local function gem(d,id,lv) return {nameSpec=d.name,level=lv,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1,gemId=id,skillId=d.grantedEffectId,variantId=d.variantId} end
 local function always(e) return e and not e.support and (e.skillTypes[SkillType.HasReservation] or e.skillTypes[SkillType.Persistent]) end
 local mine={} for _,g in ipairs(G) do local x=g.gemList[1] if x and x.gemData and g.enabled~=false and not x.gemData.grantedEffect.support and (not mine[x.nameSpec] or num(x.level)>num(mine[x.nameSpec].gemList[1].level)) then mine[x.nameSpec]=g end end

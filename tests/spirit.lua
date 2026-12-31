@@ -26,4 +26,6 @@ for _,x in ipairs{{"War Banner",T,1.15,1.6},{nil,"Infernal Cry, "..T,.9,1.4},{ni
 plain=both(nil,"Fire Trap") for _,x in ipairs{{"Second Wind I",.9,1.5},{"Multitrap",.9,2.5}} do local k=both(nil,"Fire Trap",{"Fire Trap",x[1]})/plain print("RES",x[1],k) assert(k>x[2] and k<x[3],x[1]..": "..k) end
 do local ten=RULE.fight RULE.fight=60 plain=both(nil,"Fire Trap",nil,20) local k=both("Scrap Collector","Fire Trap",nil,20)/plain RULE.fight=ten print("RES Scrap Collector",k) assert(k>1.02 and k<1.6,"free Traps: "..k) end
 plain=both(nil,"Shroud, Viper Strike") do local k=both("Grim Bargain","Shroud, Viper Strike")/plain print("RES Grim Bargain",k) assert(k>1.005 and k<1.3,"more Darkness: "..k) end
+-- A buff that is on with the daggers only takes its Spirit, also when the skill that was chosen last is a Trap and so of the other weapon set
+with() local free=spare() with("Jagged Edge") G[N+1].set2=false build.skillsTab:ProcessSocketGroup(G[N+1]) out() for i,g in ipairs(G) do if g.gemList[1] and g.gemList[1].nameSpec=="Fire Trap" then pickskill(i,1) end end look() assert(spare()<=free-30,"a buff on one weapon set is free: "..free.." and "..spare())
 print("RES ok")
