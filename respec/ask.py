@@ -55,6 +55,9 @@ def buffs(IN,n=3,**k):
 def priority(IN,**k):
     """Which gem to get first: every support, level and buff that is still missing, the best next one on top of the others first."""
     return [dict(skill=m[1],kind=m[2],what=m[3],boss=float(m[4]),pack=float(m[5]),life=float(m[6])) for m in (x.strip().split('|') for x in lua('buffs.lua',IN=IN,ORDER=1,**k).splitlines() if x.startswith('STEP|'))]
+def settle(IN,**k):
+    """The skills that are as good with the supports they have now. Asked at the very end, with the final combos."""
+    return re.findall(r'^KEEP\|(.*?)\s*$',lua('buffs.lua',IN=IN,ORDER=1,CHECK=1,**k),re.M)
 def toohigh(IN,up,**k):
     """The skills whose higher level costs more mana than it is worth. up: {skill: (your level, the higher one)}"""
     return re.findall(r'^HOLD\|(.*?)\s*$',lua('buffs.lua',IN=IN,LEVELS='|'.join('%s=%d'%(n,v) for n,(v,_) in up.items()),**k),re.M) if up else []

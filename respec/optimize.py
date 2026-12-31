@@ -8,7 +8,7 @@ from concurrent.futures import Future,ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gearlist,gemlist,joined,keys,trade
-from ask import ascend,better,buffs,deeper,grow,missing,names,packed,pick,priority,rewards,shopping,sockets,supports,toohigh,wearable,worth
+from ask import ascend,better,buffs,deeper,grow,missing,names,packed,pick,priority,rewards,shopping,settle,sockets,supports,toohigh,wearable,worth
 from calc import CALCS,ROOT,WEIGHT,lua,read,rush,warm
 from report import report,scores
 from search import Search,columns,ids,moved
@@ -48,6 +48,7 @@ def apart(IN,a,O):
 def combos(IN,a,A,want,alone,near,found,was=None,fixed=(None,None),**k):
     """The best combos out of every skill that this character could make now, each with its own best supports."""
     return pick(IN,*fixed,None,[n for n in want if n in A['new'] or n in A['have']],was=was,near=near,found=found,EXTRA='|'.join(A['new']),SUP=packed(alone),NEW='any',GEM=a.gem,RAISE=1,**k)
+def ordered(k,sup,up,add,off): return dict(NEW=k['NEW'],FINAL=packed(sup),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in up.items()),ADD='|'.join(add),OFF='|'.join(off))
 def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
     """What to press and which gems to put in: the best combos out of every skill this character could make now. Each skill gets its best supports first, so a good one is not missed for coming without. Q: the same for the last plan. The supports it found for a skill are good enough to compare that skill with others. fixed: the combos to start from, instead of a look at all of them."""
     want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; warm(8); k=dict(NEW='any',GEM=a.gem,RAISE=1)
@@ -88,9 +89,11 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
         shown=dict(level=A['level'],press=dict(boss=boss[0],pack=pack[0]),worth=[boss[1],pack[1]],want=want,wait={n:v for n,(v,_) in wait.items()},could=could,ask=dict(points=a.points,limit=a.refund,gem=a.gem,quest=A['used']+a.points-A['level']+1),keys=keys(names(pack[0],boss[0]),A['kind']),steps=[],mana=[boss[3],pack[3]],busy='Next: support gems'); show(**shown)
         got=early and early.result()
         if not got or not {*names(boss[0],pack[0])}<={*names(Q['boss'],Q['pack'])}: got=inside(boss,pack)
-    k,boss,pack,up,hold,new,sup,idle,on,off,soon,add=got; use=names(boss[0],pack[0]); k.update(SUP=packed(sup),HOLD='|'.join(hold) or None); B=grow(IN,O+'/next.xml',**k)
+    k,boss,pack,up,hold,new,sup,idle,on,off,soon,add=got; use=names(boss[0],pack[0]); up={n:v for n,v in up.items() if n not in hold}
+    if sup: sup={n:x for n,x in sup.items() if n not in settle(IN,W=a.weight,COMBO=boss[0],CLEAR=pack[0],GEM=a.gem,**ordered(k,sup,up,add,off))}
+    k.update(SUP=packed(sup),HOLD='|'.join(hold) or None); B=grow(IN,O+'/next.xml',**k); on=[dict(d,to=B['at'].get(d['skill'],d['to'])) for d in on]
     close_,close=close,sorted(((v/max(x for (q,_),x in L.items() if q==kind),kind,c) for L in(near,first) for (kind,c),v in L.items()),reverse=True) # combos that come close to the best one, in the finished setup and in the first look
-    return dict(math=MATH,k=k,close=close,shown=shown,used=A['used'],xml=open(O+'/next.xml',encoding='utf8').read(),boss=boss[0],pack=pack[0],first=worth_,alone=alone,near=close_,skills=skills,sets=found,turn=turn,due=due,add=add,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,idle=idle,buffs=on,off=off,more=soon,steps=[],drop=[(s,n) for n,(ss,_) in A['have'].items() if n in use for s in ss if s.startswith('Ambrosia')],mana=[boss[3],pack[3]],raised={n:v for n,v in up.items() if n not in hold},have=B['have'],could=could,want=want,wait=wait,level=A['level'])
+    return dict(math=MATH,k=k,close=close,shown=shown,used=A['used'],xml=open(O+'/next.xml',encoding='utf8').read(),boss=boss[0],pack=pack[0],first=worth_,alone=alone,near=close_,skills=skills,sets=found,turn=turn,due=due,add=add,who=A['who'],score=[boss[1],pack[1]],new=new,sup=sup,idle=idle,buffs=on,off=off,more=soon,steps=[],drop=[(s,n) for n,(ss,_) in A['have'].items() if n in use for s in ss if s.startswith('Ambrosia')],mana=[boss[3],pack[3]],raised=up,have=B['have'],could=could,want=want,wait=wait,level=A['level'])
 def upgrade(IN,a,R,league):
     """Skills your level allows but your uncut gems do not, when one of them would make a clearly better combo."""
     if not a.gem: return []
@@ -248,7 +251,7 @@ def main():
         put(**{**R['shown'],'level':R['level'],'ask':dict(points=a.points,limit=a.refund,gem=a.gem,quest=R['used']+a.points-R['level']+1),'press':dict(boss=a.combo,pack=a.clear),'worth':R['score'],'mana':R['mana'],'steps':shown.get('steps') or [],'busy':'Next: your passive tree'})
         if not R.get('tested'): k['wide'],k['also']=rivals(src,a,O,R)
         def gems(boss,pack): # which gem to get first. The list does not depend on it, so it comes from one calculator while the others look for the tree
-            if not R['steps']: R['steps']=priority(src,front=True,W=a.weight,COMBO=boss,CLEAR=pack,GEM=a.gem,NEW=R['k']['NEW'],FINAL=packed(R['sup']),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in R['raised'].items()),ADD='|'.join(R['add']),OFF='|'.join(R['off']))
+            if not R['steps']: R['steps']=priority(src,front=True,W=a.weight,COMBO=boss,CLEAR=pack,GEM=a.gem,**ordered(R['k'],R['sup'],R['raised'],R['add'],R['off']))
             note(C,gems=gemlist(R,R['level'],league))
         rush(CREW+1); IN=O+'/next.xml'; was,mid=(a.combo,a.clear),Future() # the search gets its places first. mid: the press orders can still change for the new tree, and items and the like depend on them, so those wait until that is settled
         with ThreadPoolExecutor(3) as ex:
