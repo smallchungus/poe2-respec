@@ -73,7 +73,7 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
             add=[d['skill'] for d in on[0] if not d['has']]; up={**{n:v for n,v in A['raised'].items() if n in use},**{d['skill']:(d['has'],d['to']) for d in on[0] if 0<d['has']<d['to']}}; k.update(NEW='|'.join([*new,*add]),OFF='|'.join(on[1]))
             warm(8); grow(IN,O+'/next.xml',SUP=packed(sup),**k); near.clear(); use=names(boss[0],pack[0]); at=dict(COMBO=boss[0],CLEAR=pack[0]); same=True
             with ThreadPoolExecutor(3) as ex:
-                P=ex.submit(pick,IN,boss[0],pack[0],None,have,2,near=near,SUP=packed(sup),**k); H=ex.submit(toohigh,O+'/next.xml',up,W=a.weight,**at); F=was and ex.submit(spirit,sup)
+                P=ex.submit(pick,IN,boss[0],pack[0],None,have,2,near=near,SUP=packed(sup),**k,**({'SAME':1} if was else {})); H=ex.submit(toohigh,O+'/next.xml',up,W=a.weight,**at); F=was and ex.submit(spirit,sup)
                 more,_,none=supports(O+'/next.xml',a.weight,5,use,ONLY=packed({n:x for n,x in close.items() if n in use}),GEM=a.gem,**at); boss,pack=P.result(); hold=H.result()
             if F: same=sign(on)==sign(F.result()); on=F.result(); idle=[(n,x) for n,x in none if x in mine(n)]; was=None
             for n,(every_,_,b,p) in more.items():
@@ -82,7 +82,8 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
         return k,boss,pack,up,hold,new,sup,idle,*on,add
     with ThreadPoolExecutor(1) as ex: # the combos of the last plan often stay, so their gems are worked out while every other combo gets its look
         same=old and {*names(Q['boss'],Q['pack'])}<={*skills} and not any(fixed); early=ex.submit(inside,(Q['boss'],),(Q['pack'],),Q) if same else None
-        boss,pack=combos(IN,a,A,want,alone,first,found,Q and (Q['boss'],Q['pack']),fixed,**(dict(sets=good,parts=2,ROUND=turn,FRESH='|'.join(n for n in skills if n not in Q['skills'])) if good else {})); worth_=[boss[1],pack[1]]
+        boss,pack=combos(IN,a,A,want,{**{n:x for n,x in alone.items() if not same or n not in names(Q['boss'],Q['pack'])},**(Q['sup'] if same else {})},first,found, # its skills keep the gems that go well together. With the ones that are best for each alone, Viper Strike does not Poison and Cobra Lash has nothing to spread
+            Q and (Q['boss'],Q['pack']),fixed,**(dict(sets=good,parts=2,ROUND=turn,FRESH='|'.join(n for n in skills if n not in Q['skills'])) if good else {})); worth_=[boss[1],pack[1]]
         could=sorted(set(A['new'])|{n for n,(_,on) in A['have'].items() if not on}); wait={n:v for n,v in A['want'].items() if n not in have}
         shown=dict(level=A['level'],press=dict(boss=boss[0],pack=pack[0]),worth=[boss[1],pack[1]],want=want,wait={n:v for n,(v,_) in wait.items()},could=could,ask=dict(points=a.points,limit=a.refund,gem=a.gem,quest=A['used']+a.points-A['level']+1),keys=keys(names(pack[0],boss[0]),A['kind']),steps=[],mana=[boss[3],pack[3]],busy='Next: support gems'); show(**shown)
         got=early and early.result()
@@ -119,8 +120,8 @@ def seek(IN,a,O,free,first=(),also=None,wide=None):
     mine={*names(a.combo,a.clear)}; S=Search(CREW,also or (),IN=wide or IN,POINTS=a.points,W=a.weight,SKILL=a.skill,COMBO=a.combo,CLEAR=a.clear,FREE=1 if free else None,FLOOR=None if also is None else .3); rush(1); [x.result() for x in S.up]
     get=lambda plans:(S.real(plans,a.points,a.refund) or (0,''))[1]; start=get(list(first))
     if also is not None: # How often to press what is worked out for the tree you have, and the tree for those presses, so each can keep the other from a much better one. So first comes a tree that may cost one of the two fights a lot, then the best presses on that tree, and then the tree for those
-        _,loose=S.best(a.points,a.refund,10,start=start,rough=True); fresh=S.ex.submit(S.values,loose); two=S.pair(loose); tops=S.top(12,a.points,a.refund); win=dict(S.combos[i] for i in two)
-        new=dict(zip(('boss','pack'),pick(wide or IN,win.get('boss'),win.get('pack'),SAME=1,TREE=loose or None))); fresh.result(); rush(0); S.play({*two}|S.near(.03),.03) # from here on the list only needs the helpers of the search, until the very end
+        _,loose=S.best(a.points,a.refund,10,start=start,rough=True); two=S.pair(loose); tops=S.top(12,a.points,a.refund); win=dict(S.combos[i] for i in two); S.play({*two}|S.near(.03),.03); fresh=S.ex.submit(S.values,loose) # what each passive does is only worked out for combos that still can win, since that takes the longest
+        new=dict(zip(('boss','pack'),pick(wide or IN,win.get('boss'),win.get('pack'),SAME=1,TREE=loose or None))); fresh.result(); rush(0) # from here on the list only needs the helpers of the search, until the very end
         for j in two:
             kind,c=S.combos[j]
             if new[kind][0]!=c: S.swap(next((i for i,(k,_) in enumerate(S.combos) if k==kind and i not in S.live),j),new[kind][0],j)
