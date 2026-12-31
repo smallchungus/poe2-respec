@@ -18,22 +18,25 @@ def order(p):
             for b in [b for b in wait if all(x in v for x in need.get(b,()))]: wait.discard(b); v.add(b); q.append(b)
         return v-S
     assert seen(cur)==cur,'start tree not connected'
-    def way(early):
-        """early: refunds first. Without it a refund only comes when a point is needed, which sometimes gets by with fewer borrowed points."""
+    # some refunds hold up a branch that stays. These are the few passives to take before all refunds can go
+    gone={n['id'] for n in p['refund']}; first={n['id'] for n in p['take']}; whole=lambda t:seen((cur|t)-gone)==(cur|t)-gone and seen(cur|t)==cur|t
+    for n in sorted(p['take'],key=lambda n:n['val']): first-={n['id']} if whole(first-{n['id']}) else set()
+    def way(early,first=()):
+        """early: refunds first. Without it a refund only comes when a point is needed, which sometimes gets by with fewer borrowed points. first: take these before the others, and then the rest of the refunds."""
         cur={n['id'] for n in p['orig']}; take={n['id']:n for n in p['take']}; ref={n['id']:n for n in p['refund']}; pts,steps,lent,last=p['points'],[],{},None
         kept={n['id']:n for n in p['orig'] if n['id'] not in ref and not mode.get(n['id'])}
         while take or ref or lent:
             if not take and not ref: take,lent=lent,{}
             can=[i for i in take if i in seen(cur|{i})] if pts>0 else []; off=[i for i in ref if seen(cur-{i})==cur-{i}]; near=lambda i:i in adj.get(last,()) # the neighbour of the last one next, so nobody has to jump around the tree
-            if off and (not can or early and (not steps or steps[-1][0]=='refund')): last=min(off,key=lambda i:(not near(i),ref[i]['val'])); steps.append(('refund',ref.pop(last)))
-            elif can: last=max(can,key=lambda i:(near(i),take[i]['val'])); steps.append(('take',take.pop(last))); cur.add(last); pts-=1; continue
+            if off and (not can or early and (first or not steps or steps[-1][0]=='refund')): last=min(off,key=lambda i:(not near(i),ref[i]['val'])); steps.append(('refund',ref.pop(last)))
+            elif can: last=max(can,key=lambda i:(i in first,near(i),take[i]['val'])); steps.append(('take',take.pop(last))); cur.add(last); pts-=1; continue
             else: # swaps that depend on each other: borrow a point from a kept branch tip, retake it at the end
                 c=[i for i in kept if i in cur and seen(cur-{i})==cur-{i} and not any(i in L[t] or t in L[i] for t in take)]
                 assert c,'no legal click order'
                 last=min(c,key=lambda i:kept[i]['val']); lent[last]=kept[last]; steps.append(('refund',{**kept[last],'name':kept[last]['name']+' (borrowed, you retake it at the end)'}))
             cur.discard(last); pts+=1
         want={f['id'] for f in p['final']}; assert seen(cur)==cur and cur<=want and all(n['id'] in cur for n in p['take']) and not any(n['id'] in cur for n in p['refund']),'plan does not reach its target'; return steps
-    return min(way(True),way(False),key=len)
+    return min(way(True,first or {0}),way(True),way(False),key=len)
 def tree(*who):
     """The passive tree as one character sees it. Classes that share a start have other passives in the same spots, so name the class and ascendancy."""
     T=json.load(open(ROOT+'/pob/src/TreeData/1_0/tree.json',encoding='utf8'))

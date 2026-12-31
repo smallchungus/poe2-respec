@@ -85,11 +85,13 @@ local ADDS={"need","mana","ms","rec","spirit","manafree","stun","ail"}
 local SPARE=spare() -- the numbers are for the weapon set of the first skill, and that is not always the one that is short of Spirit
 local LOW={-B.need,B.mana*.9,B.ms-.001,B.rec-math.abs(B.rec)*.1,B.spirit-math.max(0,SPARE),math.min(B.manafree,B.manafree*.85),B.stun*.9,B.ail*.9,[-1]=50,[-5]=50,[-6]=B.mana}
 -- Floors: things the score ignores must not quietly get worse. FLOOR is how much one of the two combos may lose.
+-- LEAN: how many times more damage counts than life. The more it does, the more life may go, and the more it costs to go lower still. Else the best tree is one that is not allowed.
+local LEAN=math.max(1,math.min(4,W/math.max(1-W,.01))) local LIFE,STEEP=.03*LEAN,3*LEAN
 local FLOOR=E("FLOOR",.03) local function short(r) local d,s=parts(r) local t=0 if #SKILLS>1 and SKILLS[1].parts then for k,x in ipairs(tops(r.dmg)) do x=ln(x,BT[k]) if x<-FLOOR then t=t-FLOOR-x end end end local function need(v,floor,scale) if v<floor-1e-9 then t=t+(floor-v)/math.max(math.abs(scale or floor),1) end end
-  if d<-.03 then t=t-.03-d end if s<-.03 then t=t-.03-s end for i,k in ipairs(ADDS) do need(k=="need" and -r.need or r[k],LOW[i],LOW[-i]) end return t end
+  if d<-.03 then t=t-.03-d end if s<-LIFE then t=t-LIFE-s end for i,k in ipairs(ADDS) do need(k=="need" and -r.need or r[k],LOW[i],LOW[-i]) end return t end
 local function legal(r) return short(r)==0 end
 local function val0(r) local d,s=parts(r) return W*d+(1-W)*s end
-local function obj(r) return val0(r)-3*short(r) end -- the search may pass through a plan that breaks a floor, but never keeps one
+local function obj(r) return val0(r)-STEEP*short(r) end -- the search may pass through a plan that breaks a floor, but never keeps one
 local function unread(n) for _,l in ipairs(n.sd or {}) do local c,m,e=counted(l) if c==nil then m,e=modLib.parseMod(l) c=m and not e end if not c then return true end end end
 local function extra(n) return (n.extra or n.unknown) and (not SKILLS[1].parts or unread(n)) end -- text Path of Building could not read
 -- it sometimes drops a line without saying so: such a node is worth more than its score, so never refund it
@@ -144,8 +146,8 @@ local C,ZERO,SUM,stamp,NX,NB=ffi.new("double[?]",(NN+2)*NUM),ffi.new("double[?]"
 -- the same as obj(unflat(t)), without making tables
 local SW,LB,PAIR={},{},{} local function base() for i,x in ipairs(SKILLS) do SW[i],LB[i]=x.w,math.log(max(BT[TEAM[i]],1)) end end base() for i in ipairs(SKILLS) do if TEAM[i]==i then PAIR[i]=i end end LB[ND-1],LB[ND]=math.log(max(B.ehp,1)),math.log(max(B.hit,1)) local TWO=#SKILLS>1 and SKILLS[1].parts and true or false for i=1,#ADDS do LOW[-i]=max(math.abs(LOW[-i] or LOW[i]),1) end
 local function worth(t) local d,miss=0,0 for k=1,#PAIR do local i=PAIR[k] local x=max(t[i-1],0)-LB[i] d=d+SW[i]*x if TWO and x<-FLOOR then miss=miss-FLOOR-x end end
-  local s=.5*(max(t[ND-2],0)-LB[ND-1])+.5*(max(t[ND-1],0)-LB[ND]) if d<-.03 then miss=miss-.03-d end if s<-.03 then miss=miss-.03-s end
-  for i=1,#ADDS do local v=t[ND+i-1] if i==1 then v=-max(0,v) end if v<LOW[i]-1e-9 then miss=miss+(LOW[i]-v)/LOW[-i] end end return W*d+(1-W)*s-3*miss end
+  local s=.5*(max(t[ND-2],0)-LB[ND-1])+.5*(max(t[ND-1],0)-LB[ND]) if d<-.03 then miss=miss-.03-d end if s<-LIFE then miss=miss-LIFE-s end
+  for i=1,#ADDS do local v=t[ND+i-1] if i==1 then v=-max(0,v) end if v<LOW[i]-1e-9 then miss=miss+(LOW[i]-v)/LOW[-i] end end return W*d+(1-W)*s-STEEP*miss end
 -- Walks through tree s from the start: ORD is the order, PAR where each came from. The order is a bit different each time. Returns how many passives it reaches.
 local function walk(s) stamp=stamp+1 local q,h=0,0 for i=1,#RT do local r=RT[i] SEEN[r]=stamp PAR[r]=0 ORD[q]=r q=q+1 end
   while h<q do local i=ORD[h] h=h+1 local a=ADJ[i] local k=#a local o=k>1 and rand(k) or 0 for x=1,k do local j=a[(x+o)%k+1] if s[j]==1 and SEEN[j]~=stamp then SEEN[j]=stamp PAR[j]=i ORD[q]=j q=q+1 end end end return q-#RT end

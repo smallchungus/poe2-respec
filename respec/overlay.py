@@ -2,7 +2,7 @@
 It sends nothing to the game. It reads the area, your level and your quest points from the game's log file (see quests.py), and reads the clipboard once per copy, only while the game is the front window."""
 import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from advice import changes,fits,lines,rises
+from advice import changes,fits,lines,rises,wished
 from ask import names
 from calc import H,ROOT,WEIGHT
 from trees import landmark
@@ -92,6 +92,7 @@ class Overlay(Map):
         # which skills to build around
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
         if want or rest: s.head('Built around','Done' if s.all else 'Change',lambda:(setattr(s,'all',not s.all),s.show())); s.flow([(n+(', level %d'%wait[n] if n in wait else ''),GOLD,CARD,(lambda n=n:flip(n)) if s.all else lambda n=n:browse(wiki(n))) for n in want]+[(n,DIM,CARD,lambda n=n:flip(n)) for n in rest if s.all])
+        for d in s.coach.get('wish') or []: s.say(s.view,wished(d),9,DIM)
         def gem(d): s.state['gem']=max(1,min(20,(s.state['gem'] or 20)+d)); s.save(); s.show()
         def spare(d): s.spare=max(0,s.spare+d); s.show()
         for t,v,f in(('Best uncut skill gem',s.state['gem'] or 'any',gem),('Free passive points',s.spare,spare)) if s.all else ():

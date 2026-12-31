@@ -2,7 +2,7 @@
 
 A ticked line is in the math. A line without a tick is not, and says why. Made by `python tools/rules.py`, so do not change it by hand.
 
-## Something is missing (39)
+## Something is missing (23)
 
 ### Armour Explosion
 
@@ -46,21 +46,6 @@ Uncut support gem level 3.
 - Supports Skills which can put you into Stealth, causing them to sacrifice your nearest Shade when you are about to be detected to avoid detection for a short time. This can occur multiple times.
 - [ ] Sacrificing a Shade avoids detection for 1 second (MISSING: Shades that explode)
 
-### Blade Eruption
-
-Uncut support gem level 1.
-
-- Supports Melee Attacks you use yourself that Hit, causing them to Trigger Buried Blade on Hit. Does not support Skills which Trigger Buried Blades.
-- [ ] Supported Skills have 5% chance to Trigger Buried Blade on Hit, no more than once every 0.15 seconds (MISSING: Blade Eruption: a blade in the ground that hits now and then)
-- [x] Eruption radius is 1 metre
-- [x] Blade duration is 8 seconds
-- [ ] Limit 12 active Blades (MISSING: Blade Eruption: a blade in the ground that hits now and then)
-- [x] Blades charge for 4 seconds when Hit by Lightning beams
-- [x] Converts 100% of Physical damage to Lightning damage
-- [x] Zaps every 0.8 seconds
-- [x] Zaps targets within 3.5 metre radius
-- [ ] Zaps 3 targets (MISSING: Blade Eruption: a blade in the ground that hits now and then)
-
 ### Bone Shrapnel
 
 Uncut support gem level 2.
@@ -85,18 +70,6 @@ Uncut support gem level 3.
 - Supports any Skill that Hits. Freezing a target with Supported Skills causes Physical damage against them to Break Armour. Fully Breaking Armour with Supported Skills also increases Cold damage taken from Hits.
 - [ ] Hits against targets Frozen by Supported Skills Break Armour equal to 100% of Physical damage dealt (MISSING: Fully Broken Armour is 25% more Physical damage from Hits, and takes the Armour away. Only Ravenous Swarm plays it so far)
 - [ ] Fully Broken Armour you inflict with Supported Skill also increases Cold Damage Taken from Hits (MISSING: Fully Broken Armour is 25% more Physical damage from Hits, and takes the Armour away. Only Ravenous Swarm plays it so far)
-
-### Bursting Plague
-
-Uncut support gem level 2.
-
-- Supports any Skill that Hits, causing enemies it Poisons to gain Plague over time and explode in a Plague Burst on death. Cannot Support Skills used by Minions.
-- [ ] Poison from Supported Skills also adds 100% of Damage per Second to Enemy as Plague, up to a maximum of 20% of Enemy's maximum Life (MISSING: Bursting Plague: Poisoned enemies explode when they die. For packs)
-- [x] +5% to Critical Hit Chance
-- [ ] Deals Physical Damage equal to 100% of Plague on Triggering Enemy (MISSING: Bursting Plague: Poisoned enemies explode when they die. For packs)
-- [ ] Has up to 100% more Area of Effect at maximum Plague (MISSING: Bursting Plague: Poisoned enemies explode when they die. For packs)
-- [ ] This Skill is Triggered when an Enemy Dies with Plague on it (MISSING: Bursting Plague: Poisoned enemies explode when they die. For packs)
-- [x] Burst radius is 1.8 metres
 
 ### Charged Mark
 
@@ -147,32 +120,6 @@ Uncut support gem level 5.
 - [x] Inflicts 13 Corrupted Blood
 - [x] Inflict 50% less Corrupted Blood on Unique enemies
 
-### Coursing Current
-
-Uncut support gem level 1.
-
-- Supports Skills which Hit. Shocking or Electrocuting a target with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched targets.
-- [ ] Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes (MISSING: Nothing plays Electrocution yet)
-- [x] Deals 1 to 11 Lightning Damage
-- [x] Chains 6 times
-- [ ] Projectiles can only collide with Drenched targets (left out: Needs Shock, which is rare with these skills)
-- [x] Converts 100% of Physical damage to Lightning damage
-
-### Crescendo I
-
-Uncut support gem level 1.
-
-- Supports Strikes that perform a Final Strike at the end of a combination of attacks, allowing you to use the Final Strike twice in succession.
-- [ ] Final Strike of Supported Skills can / be performed twice in succession (MISSING: Crescendo: Shadow Assault ends twice)
-
-### Crescendo II
-
-Uncut support gem level 4.
-
-- Supports Strikes that perform a Final Strike at the end of a combination of attacks, allowing you to use the Final Strike twice in succession, and causing Non-Final Strike Attacks to be faster.
-- [ ] Final Strike of Supported Skills can / be performed twice in succession (MISSING: Crescendo: Shadow Assault ends twice)
-- [x] Attacks with Supported Skills that are not Final Strikes have 25% increased Attack Speed
-
 ### Delayed Gratification
 
 Uncut support gem level 2.
@@ -192,25 +139,6 @@ Uncut support gem level 4.
 - [ ] Supported Skills count enemies as having 50% less Power (MISSING: Supports for Whispers of the Damned)
 - [ ] Supported Skills Echo 2 times, with a 1.3 second delay (MISSING: Supports for Whispers of the Damned)
 - [ ] Supported Skills have 100% more area of effect per time they have Echoed (MISSING: Supports for Whispers of the Damned)
-
-### Electromagnetism
-
-Uncut support gem level 3.
-
-- Supports Skills that Hit. When Supported Skills Hit a target that is near Shocked or Electrocuted targets, trigger Shocking Rift, sucking in nearby targets, Hindering them, and dealing Lightning damage at an interval.
-- [ ] On Hitting an enemy where there are at least 3 / Shocked or Electrocuted enemies within 4 metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within 4 metres to Trigger the Matching Shocking Rift skill (MISSING: Nothing plays Electrocution yet)
-- [x] Deals 1 to 6 Lightning Damage
-- [ ] Cannot Contribute to Electrocution Buildup (MISSING: Nothing plays Electrocution yet)
-- [x] Cannot Shock
-- [x] Shocking Rift radius is 2 metres
-- [x] Shocking Rift pull radius is 2.5 metres
-- [ ] Limit 3 Shocking Rifts (left out: Needs Shock, which is rare with these skills)
-- [ ] 20% more Damage per pulse performed (left out: Needs Shock, which is rare with these skills)
-- [ ] Pulses apply Hinder for 0.9 seconds (left out: Slows or marks the ground, which this score does not count)
-- [ ] Shocking Rift pulses every 0.85 seconds, up to 5 times (left out: Needs Shock, which is rare with these skills)
-- [ ] 25% increased pulse speed for each Shock Consumed by the rift (left out: Needs Shock, which is rare with these skills)
-- [x] Deals 2 to 17 Lightning Damage
-- [x] Converts 100% of Physical damage to Lightning damage
 
 ### Elemental Confluence
 
@@ -238,15 +166,6 @@ Uncut support gem level 1.
 - Supports Skills which can require Glory, causing them to generate Glory when you kill a target.
 - [ ] Supported Skills generate 1 Glory when you kill an enemy (MISSING: Glorious Carnage: a Banner that is full before the boss)
 
-### Grounding Rod
-
-Uncut support gem level 3.
-
-- Supports Attacks which Hit, applying the Grounding Rod Debuff to enemies you Electrocute with Supported Skills. Hitting an enemy afflicted by Grounding Rod with a Chaining Lightning beam Triggers Lightning Burst. Grounding Rod is removed when the enemy is no longer Electrocuted.
-- [ ] Supported Skills apply Grounding Rod when Electrocuting an enemy (MISSING: Nothing plays Electrocution yet)
-- [x] Explosion radius is 2 metres
-- [x] Converts 100% of Physical damage to Lightning damage
-
 ### Inferno
 
 Uncut support gem level 4.
@@ -254,27 +173,12 @@ Uncut support gem level 4.
 - Supports any Skill that Hits, causing it to refresh Ignites on Critical Hit.
 - [ ] Supported Skills have 20% chance to refresh Ignite duration on Critical Hit (MISSING: Inferno: burns last longer with Critical Hits)
 
-### Neural Overload
-
-Uncut support gem level 3.
-
-- Supports any Skill that Hits. Nearby targets are marked when they are Primed for Electrocution, and hitting a marked target with a Supported Skill will Electrocute them.
-- [ ] Supported Skills Electrocute Primed enemies on Hit (MISSING: Nothing plays Electrocution yet)
-
 ### Pinned
 
 Uncut support gem level 2.
 
 - Supports any Skill that Hits, causing any Pin it inflicts to last longer.
 - [ ] Pin caused by Supported Skills has 50% more duration (MISSING: Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet)
-
-### Prolonged Electrocution
-
-Uncut support gem level 3.
-
-- Supports any Skill that Hits, causing Electrocution it inflicts to last longer and apply Jolt stacks on targets, increasing the Lightning Damage they take.
-- [ ] Supported Skills have 25% more Electrocution Duration (MISSING: Nothing plays Electrocution yet)
-- [ ] Targets Electrocuted by Supported Skills gain 1 Jolt each second, up to a maximum of 6 / After Electrocution ends on the target, Jolts persist for a duration equal to the Electrocution's duration (MISSING: Nothing plays Electrocution yet)
 
 ### Salvo
 
@@ -293,46 +197,6 @@ Uncut support gem level 3.
 - Supports any Skill that Hits, causing targets Pinned by Supported Skills to also take increased Physical damage while Pinned.
 - [ ] Enemies Pinned by Supported Skills take 20% increased Physical damage while Pinned (MISSING: Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet)
 
-### Static Shocks
-
-Uncut support gem level 3.
-
-- Supports Skills which Hit. Shocking or Electrocuting a target with Hits from Supported Skills Triggers Static Shocks, causing that target to become a source of Lightning damage sending pulses towards nearby targets.
-- [ ] Supported Skills Trigger the Matching Static Shocks skill when Shocking or Electrocuting an enemy (MISSING: Nothing plays Electrocution yet)
-- [x] Deals 1 to 4 Lightning Damage
-- [ ] Cannot Contribute to Electrocution Buildup (MISSING: Nothing plays Electrocution yet)
-- [x] Cannot Shock
-- [x] Static Shocks target enemies within 3 metres of affected target
-- [x] Static Shocks duration is 4 seconds
-- [ ] Static Shocks pulses towards up to 6 enemies (left out: Needs Shock, which is rare with these skills)
-- [ ] Static Shocks pulse every 0.65 seconds (left out: Needs Shock, which is rare with these skills)
-- [ ] Maximum 5 attached Static Shocks (left out: Needs Shock, which is rare with these skills)
-- [x] 1 to 4 base Lightning Damage
-
-### Thrill of the Kill I
-
-Uncut support gem level 1.
-
-- Supports any Skill you use yourself that Hits. Culling a Shocked or Electrocuted target with Supported Skills grants you Lightning damage for a short time.
-- [ ] Gain Thrill of the Kill Buff for 8 seconds on Culling a Shocked or Electrocuted target with Supported Skills (MISSING: Nothing plays Electrocution yet)
-- [ ] Thrill of the Kill Buff grants 25% of Damage Gained as extra Lightning Damage (left out: Only when something dies, and too small or too rare for the pack score)
-
-### Thrill of the Kill II
-
-Uncut support gem level 3.
-
-- Supports any Skill you use yourself that Hits. Culling a Shocked or Electrocuted target with Supported Skills grants you Lightning damage and increased chance to Shock for a short time.
-- [ ] Gain Thrill of the Kill Buff for 8 seconds on Culling a Shocked or Electrocuted target with Supported Skills (MISSING: Nothing plays Electrocution yet)
-- [ ] Thrill of the Kill Buff grants 25% of Damage Gained as extra Lightning Damage (left out: Only when something dies, and too small or too rare for the pack score)
-- [ ] Thrill of the Kill Buff grants 40% increased Shock chance (left out: Needs Shock, which is rare with these skills)
-
-### Vampirism
-
-Uncut support gem level 1.
-
-- Supports Strikes you use yourself, providing a powerful Vampiric Boost every few seconds. Cannot Support Skills used by Minions.
-- [ ] Supported Skills are Vampirically Boosted / once every 6 seconds (MISSING: One Boosted strike every few seconds. Counts from the passive, not from the gem)
-
 ### Volatile Shades
 
 Uncut support gem level 1.
@@ -340,16 +204,6 @@ Uncut support gem level 1.
 - Supports Skills which create Shades, causing them to Trigger an explosion on death.
 - [x] Explosion radius is 1.6 metres
 - [ ] Modifiers to Shade damage apply to explosion damage (MISSING: Shades that explode)
-
-### Volcanic Eruption
-
-Uncut support gem level 2.
-
-- Supports Strikes you use yourself, causing them to trigger Volcanic Eruption on Hit against Ignited targets.
-- [ ] Supported Strikes trigger Volcanic Eruption on Hitting Ignited Enemies (MISSING: Volcanic Eruption: strikes on a burning enemy set off an extra blast)
-- [x] Converts 80% of Physical damage to Fire damage
-- [x] Impact radius is 1 metre
-- [x] Fires 4 Molten Projectiles
 
 ### Volt
 
@@ -361,23 +215,7 @@ Uncut support gem level 2.
 - [ ] Supported Skills Chain 1 time per 40 Voltaic Charge consumed (MISSING: Volt: extra Lightning damage after walking. Good for one big hit)
 - [ ] Supported Skills gain 1% of Damage as extra Lightning Damage per Voltaic Charge consumed (MISSING: Volt: extra Lightning damage after walking. Good for one big hit)
 
-### Wildfire
-
-Uncut support gem level 2.
-
-- Supports any Skill that Hits, Spreading Ignites it inflicts to nearby targets after a delay.
-- [ ] Ignites inflicted by Supported Skills Spread to other / enemies that stay within 1.5 metres for 0.5 seconds (MISSING: Wildfire: burns that spread in packs. Counts from the passive, not from the gem)
-
-### Withering Touch
-
-Uncut support gem level 1.
-
-- Supports any Skill that Hits, giving it a chance to Wither targets on Hit.
-- [ ] Withered lasts 4 seconds (MISSING: Withering Touch: enemies take more damage over time. Needs Chaos damage from Hits)
-- [x] Chance to inflict Withered on Hit with Supported / Skills can Surpass 100%
-- [x] Supported Skills have 1% chance to inflict / Withered on Hit for every 0.57% of enemy / Ailment Threshold dealt as Chaos damage
-
-## Nothing is missing (270)
+## Nothing is missing (294)
 
 ### Abundant Remnants I
 
@@ -516,6 +354,21 @@ Uncut support gem level 5.
 - [x] Supported Skills Consume Freeze on enemies to deal 40% more Damage
 - [ ] Freezes Consumed by Supported Skills Chill the target (left out: Only when something dies, and too small or too rare for the pack score)
 
+### Blade Eruption
+
+Uncut support gem level 1.
+
+- Supports Melee Attacks you use yourself that Hit, causing them to Trigger Buried Blade on Hit. Does not support Skills which Trigger Buried Blades.
+- [ ] Supported Skills have 5% chance to Trigger Buried Blade on Hit, no more than once every 0.15 seconds (left out: Blade Eruption: 5% of your hits bring a blade that hits once for about half as much, so 2 or 3% more damage)
+- [x] Eruption radius is 1 metre
+- [x] Blade duration is 8 seconds
+- [ ] Limit 12 active Blades (left out: Blade Eruption: 5% of your hits bring a blade that hits once for about half as much, so 2 or 3% more damage)
+- [x] Blades charge for 4 seconds when Hit by Lightning beams
+- [x] Converts 100% of Physical damage to Lightning damage
+- [x] Zaps every 0.8 seconds
+- [x] Zaps targets within 3.5 metre radius
+- [ ] Zaps 3 targets (left out: Blade Eruption: 5% of your hits bring a blade that hits once for about half as much, so 2 or 3% more damage)
+
 ### Blazing Critical
 
 Uncut support gem level 4.
@@ -593,6 +446,20 @@ Uncut support gem level 2.
 - [x] Supported Skills Gain 30% of Damage as Extra Physical Damage
 - [x] Supported Skills deal 50% less Elemental Damage
 
+### Burgeon I
+
+Uncut support gem level 1.
+
+- Supports Channelling Skills you use yourself, causing them to deal more damage the longer they have been Channelled.
+- [x] Supported Skills deal 10% more Damage per second spent Channelling, up to 40%
+
+### Burgeon II
+
+Uncut support gem level 4.
+
+- Supports Channelling Skills you use yourself, causing them to deal more damage the longer they have been Channelled.
+- [x] Supported Skills deal 20% more Damage per second spent Channelling, up to 40%
+
 ### Burst Nova
 
 Uncut support gem level 4.
@@ -601,6 +468,18 @@ Uncut support gem level 4.
 - [x] Supported Skills fire 6 additional Projectiles
 - [ ] Supported Skills fire Projectiles in a circle (left out: Only when something dies, and too small or too rare for the pack score)
 - [x] Supported Skills deal 50% less Damage
+
+### Bursting Plague
+
+Uncut support gem level 2.
+
+- Supports any Skill that Hits, causing enemies it Poisons to gain Plague over time and explode in a Plague Burst on death. Cannot Support Skills used by Minions.
+- [x] Poison from Supported Skills also adds 100% of Damage per Second to Enemy as Plague, up to a maximum of 20% of Enemy's maximum Life
+- [x] +5% to Critical Hit Chance
+- [x] Deals Physical Damage equal to 100% of Plague on Triggering Enemy (Bursting Plague: what its Poison did, up to 20% of their life, comes out when they die. For packs)
+- [x] Has up to 100% more Area of Effect at maximum Plague (Bursting Plague: what its Poison did, up to 20% of their life, comes out when they die. For packs)
+- [x] This Skill is Triggered when an Enemy Dies with Plague on it (Bursting Plague: what its Poison did, up to 20% of their life, comes out when they die. For packs)
+- [x] Burst radius is 1.8 metres
 
 ### Cadence
 
@@ -844,6 +723,32 @@ Uncut support gem level 4.
 - Supports Skills with Cooldowns, increasing the rate at which those Cooldowns Recover. Cannot Support the Skills of Minions.
 - [x] Supported Skills have 40% increased cooldown recovery rate
 
+### Coursing Current
+
+Uncut support gem level 1.
+
+- Supports Skills which Hit. Shocking or Electrocuting a target with Supported Skills Triggers Coursing Current, which sends Chaining Lightning Projectiles to nearby Drenched targets.
+- [ ] Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [x] Deals 1 to 11 Lightning Damage
+- [x] Chains 6 times
+- [ ] Projectiles can only collide with Drenched targets (left out: Needs Shock, which is rare with these skills)
+- [x] Converts 100% of Physical damage to Lightning damage
+
+### Crescendo I
+
+Uncut support gem level 1.
+
+- Supports Strikes that perform a Final Strike at the end of a combination of attacks, allowing you to use the Final Strike twice in succession.
+- [x] Final Strike of Supported Skills can / be performed twice in succession
+
+### Crescendo II
+
+Uncut support gem level 4.
+
+- Supports Strikes that perform a Final Strike at the end of a combination of attacks, allowing you to use the Final Strike twice in succession, and causing Non-Final Strike Attacks to be faster.
+- [x] Final Strike of Supported Skills can / be performed twice in succession
+- [x] Attacks with Supported Skills that are not Final Strikes have 25% increased Attack Speed
+
 ### Culling Strike I
 
 Uncut support gem level 4.
@@ -898,6 +803,18 @@ Uncut support gem level 4.
 - Supports any Skill that Hits, causing it to deal less damage but inflict more potent Poison.
 - [x] Supported Skills deal 30% less Damage with Hits
 - [x] 100% more Magnitude of Poison inflicted with Supported Skills
+
+### Deadly Resolve
+
+Uncut support gem level 3.
+
+- Supports Channelling Skills you use yourself. While Channelling Supported Skills, periodically gain stages of Deadly Resolve. Expend a stage of Deadly Resolve when a target Hits you to Trigger a deadly slash towards that target.
+- [ ] Can Trigger Deadly Resolve once every 0.3 seconds (left out: Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds)
+- [ ] Stage duration is 10 seconds (left out: Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds)
+- [x] Gain a stage every 1 second (As many stages as you have on average between two hits on you)
+- [ ] 3 maximum stages (left out: Deadly Resolve: only strikes back when you are hit while Channelling, about once every 5 seconds)
+- [x] 7 to 11 base Physical Damage
+- [x] Slash radius is 3 metres
 
 ### Deatheater
 
@@ -989,6 +906,20 @@ Uncut support gem level 3.
 - [x] Detonation Time is 1.5 seconds
 - [x] Explosion radius is 1.5 metres
 
+### Durability I
+
+Uncut support gem level 2.
+
+- Supports Skills which create objects that are destroyed after a set number of Hits, allowing for them to last for additional Hits. Cannot Support Skills used by Minions.
+- [ ] Objects created by Supported Skills can be Hit +2 times (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Durability II
+
+Uncut support gem level 4.
+
+- Supports Skills which create objects that are destroyed after a set number of Hits, allowing for them to last for additional Hits. Cannot Support Skills used by Minions.
+- [ ] Objects created by Supported Skills can be Hit +3 times (left out: Only when something dies, and too small or too rare for the pack score)
+
 ### Efficiency I
 
 Uncut support gem level 1.
@@ -1009,6 +940,25 @@ Uncut support gem level 2.
 
 - Supports any Skill that Hits, causing its Lightning damage to Electrocute targets.
 - [x] Lightning Damage from Supported Skills Contributes to Electrocution Buildup
+
+### Electromagnetism
+
+Uncut support gem level 3.
+
+- Supports Skills that Hit. When Supported Skills Hit a target that is near Shocked or Electrocuted targets, trigger Shocking Rift, sucking in nearby targets, Hindering them, and dealing Lightning damage at an interval.
+- [ ] On Hitting an enemy where there are at least 3 / Shocked or Electrocuted enemies within 4 metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within 4 metres to Trigger the Matching Shocking Rift skill (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [x] Deals 1 to 6 Lightning Damage
+- [ ] Cannot Contribute to Electrocution Buildup (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [x] Cannot Shock
+- [x] Shocking Rift radius is 2 metres
+- [x] Shocking Rift pull radius is 2.5 metres
+- [ ] Limit 3 Shocking Rifts (left out: Needs Shock, which is rare with these skills)
+- [ ] 20% more Damage per pulse performed (left out: Needs Shock, which is rare with these skills)
+- [ ] Pulses apply Hinder for 0.9 seconds (left out: Slows or marks the ground, which this score does not count)
+- [ ] Shocking Rift pulses every 0.85 seconds, up to 5 times (left out: Needs Shock, which is rare with these skills)
+- [ ] 25% increased pulse speed for each Shock Consumed by the rift (left out: Needs Shock, which is rare with these skills)
+- [x] Deals 2 to 17 Lightning Damage
+- [x] Converts 100% of Physical damage to Lightning damage
 
 ### Elemental Armament I
 
@@ -1299,6 +1249,15 @@ Uncut support gem level 2.
 - [ ] Supported Skills Trigger Flesh Chunks when / they inflict Bleeding (left out: Needs Bleeding, and nothing here makes enemies Bleed)
 - [x] Detonation Time is 1.5 seconds
 - [x] Explosion radius is 1.5 metres
+
+### Grounding Rod
+
+Uncut support gem level 3.
+
+- Supports Attacks which Hit, applying the Grounding Rod Debuff to enemies you Electrocute with Supported Skills. Hitting an enemy afflicted by Grounding Rod with a Chaining Lightning beam Triggers Lightning Burst. Grounding Rod is removed when the enemy is no longer Electrocuted.
+- [ ] Supported Skills apply Grounding Rod when Electrocuting an enemy (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [x] Explosion radius is 2 metres
+- [x] Converts 100% of Physical damage to Lightning damage
 
 ### Haemocrystals
 
@@ -1770,6 +1729,13 @@ Uncut support gem level 4.
 - [x] Supported Skills have -1 Cooldown use
 - [x] Supported Skills throw 2 additional Traps
 
+### Neural Overload
+
+Uncut support gem level 3.
+
+- Supports any Skill that Hits. Nearby targets are marked when they are Primed for Electrocution, and hitting a marked target with a Supported Skill will Electrocute them.
+- [ ] Supported Skills Electrocute Primed enemies on Hit (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+
 ### Nova Projectiles
 
 Uncut support gem level 2.
@@ -1822,6 +1788,14 @@ Uncut support gem level 4.
 - Supports any Skill that Hits, making its Shocks more effective but reflecting them back to you as well.
 - [x] 50% increased Magnitude of Shocks inflicted with Supported Skills
 - [ ] Shocks caused by Supported Skills are reflected back to you (left out: Needs Shock, which is rare with these skills)
+
+### Overchannel
+
+Uncut support gem level 2.
+
+- Supports Channelling Skills. Channelling a Supported Skill for long enough causes it to deal more damage. Using a non-Channelling Skill immediately after you finish Channelling Empowers that Skill with the same bonus.
+- [ ] Gain Overchannel after Channelling Supported / Skills for 1.5 seconds (left out: Only when something dies, and too small or too rare for the pack score)
+- [ ] Overchannel grants Skills 15% more damage (left out: Only when something dies, and too small or too rare for the pack score)
 
 ### Overpowering Fury
 
@@ -1967,6 +1941,14 @@ Uncut support gem level 3.
 
 - Supports any Skill with a duration, making that duration longer.
 - [x] Supported Skills have 35% more Skill Effect Duration
+
+### Prolonged Electrocution
+
+Uncut support gem level 3.
+
+- Supports any Skill that Hits, causing Electrocution it inflicts to last longer and apply Jolt stacks on targets, increasing the Lightning Damage they take.
+- [ ] Supported Skills have 25% more Electrocution Duration (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [ ] Targets Electrocuted by Supported Skills gain 1 Jolt each second, up to a maximum of 6 / After Electrocution ends on the target, Jolts persist for a duration equal to the Electrocution's duration (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
 
 ### Punch Through
 
@@ -2350,6 +2332,37 @@ Uncut support gem level 3.
 - Supports any Skill that Hits, causing you to recover Mana when it Culls a target.
 - [ ] Recover 12% of maximum Mana over four seconds when Supported Skills Cull an Enemy (left out: Only when something dies, and too small or too rare for the pack score)
 
+### Static Shocks
+
+Uncut support gem level 3.
+
+- Supports Skills which Hit. Shocking or Electrocuting a target with Hits from Supported Skills Triggers Static Shocks, causing that target to become a source of Lightning damage sending pulses towards nearby targets.
+- [ ] Supported Skills Trigger the Matching Static Shocks skill when Shocking or Electrocuting an enemy (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [x] Deals 1 to 4 Lightning Damage
+- [ ] Cannot Contribute to Electrocution Buildup (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [x] Cannot Shock
+- [x] Static Shocks target enemies within 3 metres of affected target
+- [x] Static Shocks duration is 4 seconds
+- [ ] Static Shocks pulses towards up to 6 enemies (left out: Needs Shock, which is rare with these skills)
+- [ ] Static Shocks pulse every 0.65 seconds (left out: Needs Shock, which is rare with these skills)
+- [ ] Maximum 5 attached Static Shocks (left out: Needs Shock, which is rare with these skills)
+- [x] 1 to 4 base Lightning Damage
+
+### Steadfast I
+
+Uncut support gem level 1.
+
+- Supports Channelling Skills you use yourself, granting you higher Stun Threshold while Channelling them.
+- [ ] You have 50% more Stun Threshold while Channelling Supported Skills (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Steadfast II
+
+Uncut support gem level 3.
+
+- Supports Channelling Skills you use yourself, granting you higher Stun Threshold and Ailment Threshold while Channelling them.
+- [ ] You have 100% more Ailment Threshold while Channelling Supported Skills (left out: Only when something dies, and too small or too rare for the pack score)
+- [ ] You have 50% more Stun Threshold while Channelling Supported Skills (left out: Only when something dies, and too small or too rare for the pack score)
+
 ### Stoicism I
 
 Uncut support gem level 3.
@@ -2443,12 +2456,36 @@ Uncut support gem level 3.
 - Supports Melee Attacks you use or Trigger yourself that Hit. On-Kill effects caused by Killing Blows with Supported Skills on Bleeding targets have a chance to occur twice.
 - [ ] 50% Chance for On-Kill Effects caused by killing blows on Bleeding Enemies with Supported Skills to occur twice (left out: Needs Bleeding, and nothing here makes enemies Bleed)
 
+### Thrill of the Kill I
+
+Uncut support gem level 1.
+
+- Supports any Skill you use yourself that Hits. Culling a Shocked or Electrocuted target with Supported Skills grants you Lightning damage for a short time.
+- [ ] Gain Thrill of the Kill Buff for 8 seconds on Culling a Shocked or Electrocuted target with Supported Skills (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [ ] Thrill of the Kill Buff grants 25% of Damage Gained as extra Lightning Damage (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Thrill of the Kill II
+
+Uncut support gem level 3.
+
+- Supports any Skill you use yourself that Hits. Culling a Shocked or Electrocuted target with Supported Skills grants you Lightning damage and increased chance to Shock for a short time.
+- [ ] Gain Thrill of the Kill Buff for 8 seconds on Culling a Shocked or Electrocuted target with Supported Skills (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
+- [ ] Thrill of the Kill Buff grants 25% of Damage Gained as extra Lightning Damage (left out: Only when something dies, and too small or too rare for the pack score)
+- [ ] Thrill of the Kill Buff grants 40% increased Shock chance (left out: Needs Shock, which is rare with these skills)
+
 ### Tireless
 
 Uncut support gem level 1.
 
 - Supports Skills that can Empower a specific number of other Skills. Attacks Empowered by Supported Skills have a chance not to lower the Empowerment count of Supported Skills when they are used.
 - [x] Supported Skills have 25% chance to not count Attacks they Empower
+
+### Vampirism
+
+Uncut support gem level 1.
+
+- Supports Strikes you use yourself, providing a powerful Vampiric Boost every few seconds. Cannot Support Skills used by Minions.
+- [x] Supported Skills are Vampirically Boosted / once every 6 seconds
 
 ### Verglas
 
@@ -2457,9 +2494,35 @@ Uncut support gem level 3.
 - Supports Skills you use yourself which can Hit targets. Supported Skills Gain a percentage of their damage as Cold damage when you destroy Ice Crystals.
 - [ ] Destroying an Ice Crystal grants Supported Skills 1% of Damage Gained as extra Cold for 6 seconds, per two thousand maximum Life of the destroyed Ice Crystal (left out: Only when something dies, and too small or too rare for the pack score)
 
+### Volcanic Eruption
+
+Uncut support gem level 2.
+
+- Supports Strikes you use yourself, causing them to trigger Volcanic Eruption on Hit against Ignited targets.
+- [x] Supported Strikes trigger Volcanic Eruption on Hitting Ignited Enemies
+- [x] Converts 80% of Physical damage to Fire damage
+- [x] Impact radius is 1 metre
+- [x] Fires 4 Molten Projectiles
+
+### Wildfire
+
+Uncut support gem level 2.
+
+- Supports any Skill that Hits, Spreading Ignites it inflicts to nearby targets after a delay.
+- [x] Ignites inflicted by Supported Skills Spread to other / enemies that stay within 1.5 metres for 0.5 seconds
+
 ### Wind Blades
 
 Uncut support gem level 5.
 
 - Supports Melee Attacks that Hit and are made with Bladed weapons, causing them to inflict Wind Blades on Hit.
 - [ ] Hits from Supported Skills inflict 1 Wind Blade (left out: Only when something dies, and too small or too rare for the pack score)
+
+### Withering Touch
+
+Uncut support gem level 1.
+
+- Supports any Skill that Hits, giving it a chance to Wither targets on Hit.
+- [x] Withered lasts 4 seconds (Withering Touch: 1.75% chance for each 1% of the Ailment Threshold that a hit does as Chaos damage. Nothing on hits without Chaos damage)
+- [x] Chance to inflict Withered on Hit with Supported / Skills can Surpass 100%
+- [x] Supported Skills have 1% chance to inflict / Withered on Hit for every 0.57% of enemy / Ailment Threshold dealt as Chaos damage
