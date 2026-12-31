@@ -1,13 +1,13 @@
 """PoE2 Respec window: your last plan, and a box for a new build. All the work happens in optimize.py."""
 import ctypes,json,os,re,shutil,subprocess,sys,time,tkinter as tk
-H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,page; from paint import icon,pill; from trees import placed,tree
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import connect; from calc import WEIGHT; from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,WIDE,Look,doing; from overlay import Overlay,page; from paint import icon,pill; from trees import placed,tree
 DATA=os.path.join(os.environ['LOCALAPPDATA'],'PoE2Respec'); PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); HINT='Paste a build link or code'
 def documents(): b=ctypes.create_unicode_buffer(260); ctypes.windll.shell32.SHGetFolderPathW(None,5,None,0,b); return b.value
 class App(Look):
     def __init__(s,r):
         s.r,s.proc,s.out,s.plan=r,None,None,None; r.title('PoE2 Respec'); r.config(bg=BG); r.resizable(False,False); r.protocol('WM_DELETE_WINDOW',s.close); s.fonts(r); s.note=('',DIM); s.open=False
         s.icon=[tk.PhotoImage(data=icon(n).png()) for n in(64,32,16)]; r.iconphoto(True,*s.icon)
-        s.w,s.points,s.refund,s.gem,s.auto,s.free=.5,None,None,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.f=tk.Frame(r,bg=BG,padx=24,pady=20); s.f.pack()
+        s.w,s.points,s.refund,s.gem,s.auto,s.free=WEIGHT,None,None,None,True,False; s.src,s.want,s.combo,s.clear=(tk.StringVar() for _ in range(4)); s.f=tk.Frame(r,bg=BG,padx=24,pady=20); s.f.pack()
         try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.last()
         except (OSError,ValueError,KeyError): s.state={}
         s.show(); s.src.trace_add('write',lambda *_:s.buttons()); r.bind('<Return>',lambda e:s.start()); r.update_idletasks(); ctypes.windll.dwmapi.DwmSetWindowAttribute(ctypes.c_void_p(int(r.frame(),16)),20,ctypes.byref(ctypes.c_int(1)),4) # a dark title bar
@@ -51,7 +51,7 @@ class App(Look):
         def count(t,k,low,high,none=None):
             r=row(t); v=getattr(s,k); up=lambda d:s.set(k,low if v is None and d>0 else None if none and v is not None and v+d<low else v if v is None else max(low,min(high,v+d)))
             s.chip(r,'+',FG,CARD,lambda:up(1),wide=30).pack(side='right'); s.say(r,none if v is None else str(v),10,wrap=0,side='right',padx=10); s.chip(r,'\u2212',FG,CARD,lambda:up(-1),wide=30).pack(side='right')
-        pick('What matters more','w',(('Defence',.25),('Both',.5),('Damage',.75))); count('Refund at most','refund',0,60,'No limit'); count('Free passive points','points',0,130,'Auto' if s.plan and not s.src.get().strip() else 'None'); pick('Your combo','auto',(('Find it for me',True),('I type it',False)))
+        pick('What matters more','w',(('Life',.2),('Both',.5),('Damage',WEIGHT))); count('Refund at most','refund',0,60,'No limit'); count('Free passive points','points',0,130,'Auto' if s.plan and not s.src.get().strip() else 'None'); pick('Your combo','auto',(('Find it for me',True),('I type it',False)))
         if s.auto: count('Best uncut skill gem','gem',1,20,'Any'); s.say(s.f,'Skills you want to play with',10,DIM,pady=(12,0)); s.field(s.f,s.want,hint='Like: Shroud, Blade Vortex')
         else:
             for t,v,h in(('On a boss',s.combo,'Like: Shroud, Dagger Stab x4, Dodge 2s'),('On packs',s.clear,'Like: Fire Trap x2, Cobra Lash')): s.say(s.f,t,10,DIM,pady=(12,0)); s.field(s.f,v,hint=h)
@@ -60,7 +60,7 @@ class App(Look):
     def flip(s): s.open=not s.open; s.show()
     def tell(s,t,c=DIM): s.note=(t,c); s.show()
     # what the buttons do
-    def wishes(s): return dict(w=s.w,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=s.gem)
+    def wishes(s): return dict(lean=s.w,want=[x.strip() for x in s.want.get().split(',') if x.strip()],gem=s.gem)
     def save(s): json.dump(s.state,open(DATA+'/state.json','w',encoding='utf8'))
     def play(s):
         f=s.out+'/plan.json'; p=connect.load(f)
@@ -68,7 +68,7 @@ class App(Look):
         s.r.withdraw(); s.proc and s.state.update(s.wishes()); o=Overlay(s.r,s.out,s.state,s.save,s.back)
         if s.proc: o.job=dict(out=s.out,old=s.old,auto=None,seen=0,t=s.t,say='Working on it',log=s.out+'/log.txt',p=s.proc); s.proc=None # still working on the rest: the overlay shows it as it comes in
     def last(s):
-        s.out=s.state['out']; s.w=s.state.get('w',.5); s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.want.set(', '.join(s.state.get('want') or [])); s.gem=s.state.get('gem') or None; s.ready()
+        s.out=s.state['out']; s.w=s.state.get('lean',WEIGHT); s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.want.set(', '.join(s.state.get('want') or [])); s.gem=s.state.get('gem') or None; s.ready()
     def back(s): s.last(); s.show(); s.r.deiconify()
     def paste(s):
         try: s.src.set(s.r.clipboard_get().strip())

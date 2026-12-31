@@ -161,7 +161,7 @@ Input can be a pobb.in or poe.ninja/poe2/pob link, a Path of Building code, or a
 |---|---|---|
 | `--points N` | unspent points | 0 |
 | `--refund N` | most points to refund | no limit |
-| `--weight 0..1` | 0 = all defence, 1 = all damage | 0.5 |
+| `--weight 0..1` | 0 = all life, 1 = all damage | 0.8 |
 | `--skill "Name"` | skill to optimize | the one selected in the build |
 | `--combo "A, B x4"` | what you press on a boss, see Combos | off |
 | `--clear "A, B"` | what you press on packs, see Packs while you walk | off |
