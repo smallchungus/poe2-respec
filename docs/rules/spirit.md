@@ -36,7 +36,7 @@ Needs Shocked enemies. Matters only with Electrocution or Lightning damage. Gem 
 
 ### Trail of Caltrops
 
-3 caltrops with each dodge. They Hit with their own damage, not the weapon's. Gem level 8, 30 Spirit.
+3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's. The plan does not know how often you dodge on packs. Gem level 8, 30 Spirit.
 
 - While active, scatters caltrops in your wake when you dodge or use a Travel Skill.
 - Scatters 3 caltrops when you dodge or use a Travel Skill
@@ -46,7 +46,7 @@ Needs Shocked enemies. Matters only with Electrocution or Lightning damage. Gem 
 - [x] Caltrop radius is 0.5 metres
 - [x] Caltrop duration is 8 seconds
 
-## Counted (13)
+## Counted (14)
 
 ### Attrition
 
@@ -55,6 +55,16 @@ The plan tries it with your Spirit. Gem level 4, 30 Spirit.
 - While active, causes you to deal more Hit damage to Rare and Unique enemies the longer you've been fighting them, and gain Culling Strike against them once you've been fighting them for long enough.
 - [x] You have Culling Strike against Rare and Unique enemies that have been in your Presence for a total of at least 36 seconds
 - [x] You deal 1% more Hit damage to Rare and Unique enemies for every 2 seconds they have ever been in your Presence, up to 49%
+
+### Blasphemy
+
+The plan tries it with your Spirit, once with each of Despair, Vulnerability and Elemental Weakness in it, and only if that gem reaches the enemy's level. Enfeeble and Temporal Chains are left out, since they are for defence. Gem level 8.
+
+- Turn socketed Curse skills into vile Auras, applying their effects to all nearby enemies.
+- [x] Reserves 60 Spirit per socketed Curse
+- [ ] Socketed Curse Skills apply in an Aura around you (left out: Only when something dies, and too small or too rare for the pack score)
+- [x] Supported Curses have 46% less Magnitudes
+- [x] Socketed Skills have +1 metre to base radius
 
 ### Grim Bargain
 
@@ -176,7 +186,7 @@ The plan tries it with your Spirit. Gem level 4, 30 Spirit.
 - [x] Withered duration is 6 seconds
 - [x] Withers enemies in your Presence every 1.62 seconds
 
-## Left out (45)
+## Left out (44)
 
 ### Alchemist's Boon
 
@@ -243,16 +253,6 @@ Needs Rage. Rage and Darkness push each other out. Gem level 14, 30 Spirit.
 - While active, strengthens your Rage, but causes you to lose Life while not losing Rage.
 - [x] Lose 0.1% of maximum Life per Rage per second while not losing Rage
 - [x] Grants 49% increased Rage effect
-
-### Blasphemy
-
-Turns a Curse into an aura for 60 Spirit. With Despair it gave less than Jagged Edge for 30. Gem level 8.
-
-- Turn socketed Curse skills into vile Auras, applying their effects to all nearby enemies.
-- [x] Reserves 60 Spirit per socketed Curse
-- Socketed Curse Skills apply in an Aura around you
-- [x] Supported Curses have 46% less Magnitudes
-- [x] Socketed Skills have +1 metre to base radius
 
 ### Blink
 
@@ -411,7 +411,7 @@ Needs Minions. Gem level 4, 30 Spirit.
 
 ### Herald of Blood
 
-Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed. Gem level 4, 30 Spirit.
+Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed. Poison is Chaos damage, and the game counts Corrupted Blood of an Ambush as a debuff of its own. Gem level 4, 30 Spirit.
 
 - While active, Bleeding deals increased damage and killing an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies. This damage is not based on your Weapon, but is partially based on their accumulated Blood Loss.
 - Buff grants 16% increased Magnitude of Bleeding you inflict
@@ -520,43 +520,43 @@ Infusions, which only Spells use up. Gem level 8, 30 Spirit.
 
 ### Skeletal Arsonist
 
-Minions. The score is only about your own hits. Gem level 3, 42 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 3, 42 Spirit.
 
 - Activate to summon bomb-throwing, Reviving Skeletal Arsonists that can detonate other Minions on Command.
 
 ### Skeletal Brute
 
-Minions. The score is only about your own hits. Gem level 13, 54 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 13, 54 Spirit.
 
 - Activate to summon hard-hitting, Reviving Skeletal Brutes that can Stun Primed enemies and Warcry on Command. This Warcry Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an Area around them.
 
 ### Skeletal Cleric
 
-Minions. The score is only about your own hits. Gem level 13, 22 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 13, 22 Spirit.
 
 - Activate to summon Reviving Skeletal Clerics that heal other minions and revive fallen Skeletons.
 
 ### Skeletal Frost Mage
 
-Minions. The score is only about your own hits. Gem level 5, 43 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 5, 43 Spirit.
 
 - Activate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.
 
 ### Skeletal Reaver
 
-Minions. The score is only about your own hits. Gem level 9, 33 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 9, 33 Spirit.
 
 - Activate to summon aggressive, Reviving Skeletal Reavers that can enrage on Command. Skeletal Reavers do more Attack Damage and gain increased Attack speed based on their Rage
 
 ### Skeletal Sniper
 
-Minions. The score is only about your own hits. Gem level 1, 33 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 1, 33 Spirit.
 
 - Activate to summon long-ranged, Reviving Skeletal Snipers that can fire a gas arrow on Command.
 
 ### Skeletal Storm Mage
 
-Minions. The score is only about your own hits. Gem level 11, 42 Spirit.
+Minions. Your passives and dagger do not make them stronger. Measured at gem level 11: one deals 14 to 66 damage a second. Gem level 11, 42 Spirit.
 
 - Activate to summon Reviving Skeletal Storm Mages that can call down a lightning strike on dead Skeletons on Command.
 

@@ -17,6 +17,7 @@ def trade(league,level,dps=0,**what):
     """A link to the official trade site for things you can use at this level, and weapons with at least so much damage per second. The last part of such a link is the search itself, zipped."""
     q={'status':{'option':'securable'},**what,'filters':{'req_filters':{'filters':{'lvl':{'max':level}}},**({'equipment_filters':{'filters':{'dps':{'min':dps}}}} if dps else {})}}
     return 'https://www.pathofexile.com/trade2/search/poe2/%s/%s'%(urllib.parse.quote(league),base64.urlsafe_b64encode(b'\x1f\x8b\x08'+bytes(6)+b'\3'+gzip.compress(json.dumps(q,separators=(',',':')).encode())[10:]).decode().rstrip('='))
+def inside(n): a,_,b=n.partition(' ('); return a,b.rstrip(')') # "Blasphemy (Despair)" is one gem with a Curse in it
 def keys(use,kind):
     """Which key for which skill: the stab you use most under your left hand's rest, on the mouse, and what you press once in a while around WASD."""
     free=['Left mouse','Right mouse','Q','E','R','T','F','Middle mouse']; out={}
@@ -36,7 +37,7 @@ def gemlist(R,level,league):
         src=kind.get((d['skill'],d['what']),''); g=gains(d) or 'small'
         if d['kind']=='sup': todo.append(dict(text='%s in %s'%(d['what'],d['skill']),gain=g,note='. '.join(x for x in('Move it '+src if src.startswith('from ') else '','%s then costs life, not mana'%d['skill'] if d['what']=='Lifetap' else '') if x),url=None))
         elif d['kind']=='up': todo.append(dict(text='Raise %s from %d to %s'%(d['skill'],R['raised'][d['skill']][0],d['what']),gain=g,note='Uncut spirit gem' if d['skill'] in [b['skill'] for b in R['buffs']] else 'Uncut skill gem',url=None))
-        else: todo.append(dict(text='Cut %s and turn it on'%d['skill'],gain=g,note='Uncut spirit gem, level %s'%d['what']+('. Turn off '+', '.join(R['off']) if R['off'] else ''),url=trade(league,level,type=d['skill']) if league else None))
+        else: n,c=inside(d['skill']); todo.append(dict(text='Cut %s%s and turn it on'%(n,c and ', put %s in it'%c),gain=g,note='Uncut spirit gem, level %s'%d['what']+(c and ', and an uncut skill gem for %s'%c)+('. Turn off '+', '.join(R['off']) if R['off'] else ''),url=trade(league,level,type=n) if league else None))
         if d['boss']+d['pack']<-.005 and d is not R['steps'][-1]: todo[-1]['note']='. '.join(filter(None,[todo[-1]['note'],'Pays off with the next one']))
     return dict(list=out,todo=todo,buffs=[dict(d,gain=gains(d['now'] or d)) for d in R['buffs']],more=R.get('more') and dict(R['more'],gain=gains(R['more'])),unused=[n for n,(_,on) in R['have'].items() if n not in use and not on])
 def joined(shop,fit):

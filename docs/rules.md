@@ -7,9 +7,9 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 <!-- numbers -->
 | | In the math | Missing | Left out |
 | --- | --- | --- | --- |
-| [Spirit gems](rules/spirit.md) | 13 | 4 | 45 |
+| [Spirit gems](rules/spirit.md) | 14 | 4 | 44 |
 | [Skills you press](rules/skills.md) | 28 | 8 | 45 |
-| [Support gems](rules/supports.md) | 294 | 23 | |
+| [Support gems](rules/supports.md) | 307 | 25 | |
 | [Lines on passives](rules/passives.md) | 2101 | | 417 |
 <!-- end -->
 
@@ -112,7 +112,7 @@ Spirit gems:
 - [ ] **Cloak of Darkness** (60 Spirit): 8 Guard for each Darkness an Ambush spends. Defence only
 - [ ] **Ghost Dance** (30 Spirit): Energy Shield back after a Hit. Defence only
 - [ ] **Herald of Thunder** (30 Spirit): Needs Shocked enemies. Matters only with Electrocution or Lightning damage
-- [ ] **Trail of Caltrops** (30 Spirit): 3 caltrops with each dodge. They Hit with their own damage, not the weapon's
+- [ ] **Trail of Caltrops** (30 Spirit): 3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's. The plan does not know how often you dodge on packs
 
 Skills:
 

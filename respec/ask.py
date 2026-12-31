@@ -50,7 +50,7 @@ def buffs(IN,n=3,**k):
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('buffs.lua',IN=IN,PART=i,OF=n,**k),range(n)))
     rows=[x.strip().split('|') for x in t.splitlines()]; now={x[1]:dict(zip(('boss','pack','life'),map(float,x[3:]))) for x in rows if x[0]=='OWN'}; left=free=float(re.search(r'^FREE\|(.*?)\s*$',t,re.M)[1]); got,late=[],[]
     for m in sorted((x for x in rows if x[0]=='BUFF'),key=lambda x:-float(x[4])):
-        fit=float(m[3])<=left; left-=float(m[3])*fit; (got if fit else late).append(dict(skill=m[1],level=int(m[2]),spirit=int(m[3]),free=int(free),boss=float(m[5]),pack=float(m[6]),life=float(m[7]),has=int(m[8]),to=int(m[9]),now=now.get(m[1])))
+        fit=float(m[3])<=left and not('(' in m[1] and any('(' in d['skill'] for d in got)); left-=float(m[3])*fit; (got if fit else late).append(dict(skill=m[1],level=int(m[2]),spirit=int(m[3]),free=int(free),boss=float(m[5]),pack=float(m[6]),life=float(m[7]),has=int(m[8]),to=int(m[9]),now=now.get(m[1])))
     return got,[n for n in now if n not in [d['skill'] for d in got]],next((d for d in late if d['spirit']<=left+30),None)
 def priority(IN,**k):
     """Which gem to get first: every support, level and buff that is still missing, the best next one on top of the others first."""
