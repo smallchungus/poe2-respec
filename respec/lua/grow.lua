@@ -14,8 +14,14 @@ if later then local function flat(l) return (l:gsub("%b{}",""):gsub("%b()","#"):
     if s.weaponSet and it.base.weapon then for _,l in ipairs{"Adds 1 to 2 Physical Damage","1% increased Physical Damage"} do local has for _,m in ipairs(it.explicitModLines) do has=has or flat(m.line)==flat(l) end if not has then for _,x in pairs(data.itemMods.Item) do if #x==1 and flat(x[1])==flat(l) and it:GetModSpawnWeight(x)>0 then it.explicitModLines[#it.explicitModLines+1]={line=l,modTags={}} break end end end end end
     for _,m in ipairs(it.explicitModLines) do local bl,bt=0 for _,x in pairs(data.itemMods.Item) do if #x==1 and num(x.level)<=L and num(x.level)>bl and flat(x[1])==flat(m.line) and it:GetModSpawnWeight(x)>0 then bl,bt=x.level,x[1] end end
       if bt then m.line=bt:gsub("%((%-?[%d.]+)%-(%-?[%d.]+)%)",function(a,b) local v=(tonumber(a)+tonumber(b))/2 return tostring(v>=2 and math.floor(v+.5) or v) end) m.range=nil end end
+    if it.type=="Boots" and L>=65 then local has for _,m in ipairs(it.explicitModLines) do local v=num(tonumber(m.line:match("^([%d.]+)%% increased Movement Speed"))) if v>0 then has=true if v<30 then m.line="30% increased Movement Speed" end end end
+      if not has then it.explicitModLines[#it.explicitModLines+1]={line="30% increased Movement Speed",modTags={}} end end
     local raw=it:BuildRaw() local y=make("Item"):Item(raw) y.id=it.id IT.items[it.id]=y y:BuildModList() print("ITEM|"..y.name.."|"..tostring(y.baseName)) end end end
 build.configTab:BuildModList() IT:PopulateSlots() out()
+-- What players call ready for maps: 75% fire, cold and lightning resistance after the penalty of 60% that starts at level 65, ten more than that, so that giving back a passive with some costs nothing, and 40% chaos
+if later and L>=65 then local I,t=build.configTab.input,{} I.resistancePenalty=-60 build.configTab:BuildModList() out() local o=build.calcsTab.mainOutput
+  for _,x in ipairs{{"Fire",75,10},{"Cold",75,10},{"Lightning",75,10},{"Chaos",40,0}} do local miss=math.ceil(x[2]-num(o[x[1].."ResistTotal"])) print("NEED|"..x[1]:lower().."|"..math.max(0,miss)) if miss+x[3]>0 then t[#t+1]=string.format("+%d%% to %s Resistance",miss+x[3],x[1]) end end
+  I.customMods=(I.customMods or "").."\n"..table.concat(t,"\n") build.configTab:BuildModList() out() end
 local used=0 for _,n in pairs(sp.allocNodes) do if n.type~="ClassStart" and not n.ascendancyName and #n.linked>0 and (n.allocMode or 0)==0 then used=used+1 end end
 local o=build.calcsTab.mainOutput print(string.format("GROWN|%d|%d|%d|need %d/%d/%d have %d/%d/%d",L,used,num(o.Life),num(o.ReqStr),num(o.ReqDex),num(o.ReqInt),num(o.Str),num(o.Dex),num(o.Int)))
 local f=assert(io.open(os.getenv("OUT"),"wb")) f:write((build:SaveDB("b"))) f:close()

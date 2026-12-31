@@ -59,6 +59,8 @@ def gems(_): # nothing you cannot get yet, and supports that really help
     t=tempfile.mkdtemp(); assert set(grow(ROOT+'/tests/build.xml',t+'/weak.xml',NEW='any')['new'])<set(grow(fit('+200 to all Attributes',t+'/in.xml'),t+'/fit.xml',NEW='any')['new']),'a gem you lack the attributes for is not one you can get'
     IN=t+'/in.xml'; a,b=(grow(IN,t+'/%s.xml'%g,NEW='any',GEM=g) for g in(None,5)); assert a['new'] and all(v<=a['level'] for _,v in a['new'].values()) and all(n<=5 for n,_ in b['new'].values()) and set(b['new'])<set(a['new']),(a['new'],b['new'])
     s,*_=supports(IN,.5,1,GEMS='Pestilent Volley',NEW='Pestilent Volley'); assert max(s['Pestilent Volley'][2:])>.05 and len(s['Pestilent Volley'][0].split(','))==2,s; return '%d new skills at level %d, %d with a level 5 gem'%(len(a['new']),a['level'],len(b['new']))
+def ready(_): # the look at level 80 is at a character with capped resistances, and says how much of that is still missing
+    t=tempfile.mkdtemp(); a=grow(ROOT+'/tests/build.xml',t+'/a.xml',LEVEL=80)['need']; b=grow(t+'/a.xml',t+'/b.xml',LEVEL=85)['need']; assert a=={'fire':135,'cold':135,'lightning':135,'chaos':40} and not any(b.values()) and not grow(ROOT+'/tests/build.xml',t+'/c.xml')['need'],(a,b); return 'level 80 has 75%% of each resistance: the practice build lacks %d%% fire'%a['fire']
 def shadow(): # the practice build as an Infiltrator who has not spent a point there
     T=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read().replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="45406" treeVersion="1_0"/></Tree>\n<Skills ',1); open(T,'w',encoding='utf8').write(x); return T
 def extras(_): # a buff that fits, ascendancy points in order, and runes, each with what it adds
@@ -119,7 +121,7 @@ C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(extras,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
+        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,extras,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
         if any(f is tree for f,_ in JOBS): best=ex.submit(pick,IN,None,None)
         def timed(f,x): t=time.time(); r=f(x); return '%s  (%s, %.0f s)'%(r,f.__name__,time.time()-t)
         for f,j in [(f,ex.submit(timed,f,x)) for f,x in JOBS]:
