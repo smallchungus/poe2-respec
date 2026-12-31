@@ -1,0 +1,153 @@
+# Answers for what the tool does not read by itself. tools/rules.py puts them in docs/rules/ and fails when a gem or a line has no answer.
+# gem NAME | missing or out | why      for a skill or a buff that the plan never tries, or only half plays
+# line PATTERN | missing or out | why  for a line of a gem that nothing reads (a regular expression, the first one that fits counts)
+# missing: it can change the damage or the plan, so it should be in the math. out: left out on purpose.
+
+# --- buffs for Spirit
+gem War Banner | counted | The plan tries it with your Spirit. A boss gives 10 Glory for a hit, at most every half second, and it fills again while it stands. It starts 60% full, which is a guess. Nothing on packs
+gem Ravenous Swarm | counted | The plan tries it with your Spirit. Enemies within 4 metres are always Poisoned after 1 second, and once all Armour is broken they take 25% more Physical damage from Hits for 15 seconds. The damage of the swarms is left out
+gem Grim Bargain | counted | The plan tries it with your Spirit. You are taken to land a Critical Hit every 4 seconds
+gem Scrap Collector | counted | The plan tries it with your Spirit. You are taken to pick up every scrap
+gem Herald of Ash | counted | The plan tries it with your Spirit. Only on packs
+gem Overwhelming Presence | missing | Enemies have 19% less Elemental Ailment Threshold, so they Freeze and get Electrocuted sooner
+gem Trail of Caltrops | missing | 3 caltrops with each dodge. They Hit with their own damage, not the weapon's
+gem Herald of Thunder | missing | Needs Shocked enemies. Matters only with Electrocution or Lightning damage
+gem Herald of Blood | out | Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed
+gem Cloak of Darkness | missing | 8 Guard for each Darkness an Ambush spends. Defence only
+gem Ghost Dance | missing | Energy Shield back after a Hit. Defence only
+gem Barkskin | out | Armour from lost Energy Shield. The life score is about the first big hit
+gem Charge Regulation | out | Needs Power, Endurance or Frenzy Charges, which these combos do not make
+gem Combat Frenzy | out | Frenzy Charges do nothing by themselves, and no skill here spends them
+gem Alchemist's Boon | out | Flask charges, and the score plays without flasks
+gem Arcane Parry | out | Needs a Buckler to Parry
+gem Defiance Banner | out | Evasion and movement speed for 10 seconds, after 100 Glory. Same rules as War Banner, but defence
+gem Dread Banner | out | Resistances for 10 seconds, after 100 Glory
+gem Savage Fury | out | You turn into an animal, so no dagger skill works
+gem Mana Remnants | out | Mana for picking up what Elemental Ailments drop. The combo already has to last on your own mana
+gem Siphon Elements | out | Infusions, which only Spells use up
+gem Lingering Illusion | out | Power Charges, which no skill here spends
+gem Convalescence | out | A button for Energy Shield. Life you get back is not in the score
+gem Time of Need | out | Life you get back is not in the score
+gem Iron Ward | out | Works on Armour
+gem Scavenged Plating | out | Works on Armour
+gem Briarpatch | out | Needs Spells
+gem Raging Spirits | out | Needs Fire Spells
+gem Spirits of Solerai | out | Needs Fire Spells
+gem Archmage | out | Needs Spells
+gem Blink | out | Replaces the dodge roll. No damage
+gem Berserk | out | Needs Rage. Rage and Darkness push each other out
+gem Eternal Rage | out | Rage and Darkness push each other out
+gem Trinity | out | Needs Fire, Cold and Lightning damage
+gem Elemental Conflux | out | Needs one main element
+gem Rhoa Mount | out | Needs a Bow or a Spear
+gem Grim Feast | out | Needs Minions
+gem Sacrifice | out | Needs Minions
+gem Wolf Pack | out | Minions. The score is only about your own hits
+gem Blasphemy | out | Turns a Curse into an aura for 60 Spirit. With Despair it gave less than Jagged Edge for 30
+gem Arctic Armour | out | Only hurts enemies that hit you
+# --- skills to press
+gem Infernal Cry | counted | The plan tries it. You press it when it is ready, and it ends Stealth. The burst on corpses is left out
+gem Intimidate | counted | The plan tries it. You press it when it is ready, and it ends Stealth
+gem Sniper's Mark | counted | The plan tries it. The next Critical Hit takes the Mark
+gem Contingency Plan | counted | The plan tries it from gem level 11. You press it once in a fight, since the cooldown is 50 seconds
+gem Voltaic Mark | missing | 30% of damage as extra Lightning for 10 seconds once the enemy is Electrocuted, like Freezing Mark does for Cold. Needs Electrocution Trap
+gem Detonate | missing | Sets off all your Traps at once. Out of Stealth every one of them counts as an Ambush and gets the Darkness bonus
+gem Weaver's Trap | missing | Throws all Traps in it at once
+gem Electrocution Trap | missing | Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
+gem Blade of Night | missing | Plays as a normal stab. The Darkness from enemies Engulfed in Darkness is not read
+gem Null Trap | missing | Plays as a normal Trap. The Darkness from enemies Engulfed in Darkness is not read
+gem Shadow Extraction | missing | Plays as a normal attack. The extra Shade on enemies Engulfed in Darkness is not read
+gem Shadow Assault | missing | Plays as a normal attack. The dash of the other Shades is not read
+gem Duplicity | missing | Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
+gem Nightmare | missing | Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
+gem Blade Vortex | missing | Blades made out of Impales, for walking around. Needs a level 11 gem. Not in the math yet
+gem Eclipse | missing | Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
+gem Dark Effigy | missing | A Totem that shoots Poisoned enemies. Totems are not in the math
+gem Shockwave Totem | missing | Totems are not in the math
+gem Ancestral Cry | out | Needs 100 Glory from burning enemies
+gem Seismic Cry | out | Empowers Slams, and a dagger has none
+gem Blood Rage | out | Needs Rage
+gem Bloodhound's Mark | out | Needs Blood Loss
+gem Tame Beast | out | Minions
+gem Raise Zombie | out | Minions
+gem Unearth | out | Minions
+gem Bone Offering | out | Minions
+gem Pain Offering | out | Minions
+gem Soul Offering | out | Minions
+gem Despair | missing | -41% Chaos Resistance, so stronger Poison. Only on enemies up to the level on the gem. Curses count when you type them, but the plan does not try them
+gem Vulnerability | missing | Takes away Armour, so stronger stabs. Curses count when you type them, but the plan does not try them
+gem Elemental Weakness | missing | Curses count when you type them, but the plan does not try them
+gem Enfeeble | out | A Curse for defence
+gem Temporal Chains | out | A Curse that slows
+gem Contagion | missing | Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps
+gem Frost Bomb | missing | Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
+# every other skill a Shadow could use is a Spell with its own damage, which a dagger does not make stronger
+type Meta | out | Casts Spells for you, and these combos have none
+type Spell | out | A Spell with its own damage. A dagger and attack passives do not make it stronger, so the plan does not look at it
+type Minion | out | Minions. The score is only about your own hits
+type SummonsTotem | missing | Totems are not in the math
+
+# --- lines of gems the plan does try
+line Poison inflicted is Necrotic | counted | Necrotic Poison has no limit
+line Gain a stage every | counted | As many stages as you have on average between two hits on you
+line ^Explosion radius | out | Goes off when something hits you, and that damage is left out
+line to Trap Limit during Buff | counted | The Trap Limit is 7, and 11 while this is up
+line Modifiers to Cooldown Recovery Rate also apply | out | How fast the swarms come back. The math starts with all of them
+line Has no Sockets | out | About the gem itself
+line Attacks count as being used from Stealth and|less Darkness gained while active | counted | Only in the look at level 80, where Eclipse counts once
+line First and third Attack Hit separately | missing | Shadow Assault: the calculator only shows the first of its three attacks
+line additional main hand Hit while Dual Wielding | counted | One more hit with the main hand on a boss
+line Limit 1 Marked target | counted | One Mark on one boss. On packs Marks are left out
+line Cannot otherwise inflict Poison | counted | Cobra Lash only copies Poison that is there
+line Gas clouds in area gain | out | The cloud reaches a little further than the math says
+line Traps Triggered have \d+% more area | out | Traps reach a little further than the math says
+line Impales inflicted are Spectral | counted | Spectral Impales explode for 60%
+line cause \d+% more Freeze buildup | counted | On a marked boss
+line more Radius per second | counted | Clouds of Pestilent Volley grow until a Trap sets them off. Poison Trap grows too, but one enemy gets hit the same way
+line Damage per pulse performed | out | Needs Shock, which is rare with these skills
+line trigger Volcanic Eruption | missing | Volcanic Eruption: strikes on a burning enemy set off an extra blast
+line spend \d+ Darkness if possible | missing | Dark Torture: every stab can be an Ambush while you have Darkness
+line less effect of Darkness | missing | Part of Dark Torture
+line not Consumed the ?;? ?first time | missing | Eternal Mark: Freezing Mark would work twice
+line Vampirically Boosted | missing | One Boosted strike every few seconds. Counts from the passive, not from the gem
+line Breaks? Armour|Fully Break|Broken Armour | missing | Fully Broken Armour is 25% more Physical damage from Hits, and takes the Armour away. Only Ravenous Swarm plays it so far
+line Pinned|Pin | missing | Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet
+line Electrocut|Jolt | missing | Nothing plays Electrocution yet
+line Corrupted Cry|Echo \d+ times|per time they have Echoed|less Power|less Area of Effect$ | missing | Supports for Whispers of the Damned
+line Plague | missing | Bursting Plague: Poisoned enemies explode when they die. For packs
+line Buried Blade|active Blades|Zaps | missing | Blade Eruption: a blade in the ground that hits now and then
+line Vipers? | missing | Cloud of Vipers: extra bites in a gas cloud
+line for each time they've been used Recently|unusable for \d+ seconds after being used | missing | Cadence: faster each time, then a break of 10 seconds. Good for a short fight
+line each Elemental Ailment on Enemies | missing | Elemental Confluence: a few percent on burning or frozen enemies
+line refresh Ignite duration | missing | Inferno: burns last longer with Critical Hits
+line Voltaic Charge | missing | Volt: extra Lightning damage after walking. Good for one big hit
+line per Seal broken|gain a Seal|random directions | missing | Salvo: saves up projectiles between uses
+line Final Strike | missing | Crescendo: Shadow Assault ends twice
+line consumptions of Freeze|per Freeze consumption | missing | Frostfire: a stronger burn for what is left of a Freeze
+line used an additional time|harder to meet | missing | Delayed Gratification: Eclipse or a Banner twice
+line generate \d+ Glory when you kill | missing | Glorious Carnage: a Banner that is full before the boss
+line explosion damage|avoids detection | missing | Shades that explode
+line Ignites inflicted by Supported Skills Spread | missing | Wildfire: burns that spread in packs. Counts from the passive, not from the gem
+line Triggered by Enemies|Detonated by Detonator|triggered immediately on creation|base duration of|cannot be triggered for | out | When a Trap goes off. The combo already times its Traps, and waiting only makes them later
+line less Trigger range|run at enemies | out | Traps that walk. The combo takes every Trap to hit
+line Charged Mark | missing | A burst of Lightning when a Mark goes off
+line Volatility | missing | Extra Chaos damage after Critical Hits, but it hurts you too
+line Wither | missing | Withering Touch: enemies take more damage over time. Needs Chaos damage from Hits
+line Daze|Heavy Stun|Stun buildup|Stun Bar|Stun Buildup|Forged in Flame|Light Stun | out | Needs a Heavy Stun, which this score does not count
+line Bleed|Blood | out | Needs Bleeding, and nothing here makes enemies Bleed
+line Shock|Lightning beam|Static|Coursing|Living Lightning|Drenched | out | Needs Shock, which is rare with these skills
+line Combo | out | No dagger skill here builds Combo
+line Corpse | out | Needs corpses
+line Rage | out | Rage and Darkness push each other out
+line Remnant | out | Things to pick up after a kill
+line Thorns|Retaliate|Parried|Guard | out | Needs hits that you take or block
+line Minion|Companion|Totem | out | No Minions or Totems in these combos
+line Flask|Charm | out | The score plays without flasks
+line Charge | out | No skill in these combos spends Charges
+line Cull|Killing Blow|Kill|kill|dying|on death|Dies | out | Only when something dies, and too small or too rare for the pack score
+line Ground|ground|Chill|Slow|Hinder|Maim|Blind | out | Slows or marks the ground, which this score does not count
+line Life|Mana|life|mana|cost | out | Life or mana you get back
+line Projectiles? | out | Where projectiles fly. One enemy gets hit the same way
+line usable after you have moved | missing | Hit and Run, Echoing Cry: the tool counts the bonus but not the walk you need before each use
+line Cooldown of \d+ seconds | out | In the math already: the calculator has this wait in another place
+line Dismember|Wind Blade|Honed Edge|Ice Crystal|Flesh Chunks|Sand|Combust|Overwhelm|Spell damage|targeted location|step while|Fluke|Triggered by Supported Skills deal|Supported Skills deal \d+% more Damage$|Detonations|Aftershock|Elemental Resistances|Deathsworn|Fires | out | Belongs to a weapon or a skill that these combos do not use

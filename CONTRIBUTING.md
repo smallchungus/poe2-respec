@@ -34,10 +34,11 @@ The map shows plain dots. The pictures of the passives belong to Grinding Gear G
 | `tests/` | The checks for the math, the plan and the buttons. |
 | `tools/` | Building the app, reading the game's files, and reading damage numbers from a recording. |
 
-[How it works](docs/how-it-works.md) explains the math and every guess in it.
+[How it works](docs/how-it-works.md) explains the math and every guess in it. The [rule list](docs/rules.md) shows every skill, support gem and passive with what counts and what does not. `python tools/rules.py` writes it again after a change.
 
 ## Good places to start
 
+- Anything without a tick in the [rule list](docs/rules.md).
 - A line of the tree that is not counted yet: pick one from `respec/lua/skips.lua`.
 - A guess that a recording can prove or fix: search for "guess" in `respec/lua/rules.lua`.
 - Anything under [Limits](docs/how-it-works.md#limits).

@@ -1,4 +1,4 @@
--- Spirit gems that the calculator does not play by itself. IN=<full path>/tests/build.xml python -I respec/pob.py pob tests/spirit.lua
+-- Spirit gems that the calculator does not play by itself. IN=<full path>/tests/build.xml python -I respec/pob.py pob tests/spirit.lua, with NEW="Infernal Cry|Intimidate|Sniper's Mark"
 dofile((LIB:gsub('lib.lua','core.lua')))
 local N=#G local function with(name,lv) for i=#G,N+1,-1 do G[i]=nil end if name then for id,d in pairs(data.gems) do if d.name==name then G[N+1]={label="",enabled=true,gemList={{nameSpec=d.name,level=lv or 9,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1,gemId=id,skillId=d.grantedEffectId}}} build.skillsTab:ProcessSocketGroup(G[N+1]) end end end out() edge() CF=build.calcsTab:GetMiscCalculator() end
 local function clear(text) local s=setcombo(text,"pack") return (packs(s,function(g,a) pickskill(g,a) return CF({},false,nil,true) end,{})) end
@@ -16,4 +16,14 @@ setcombo("Dagger Stab") build.configTab.input.customMods="+1000 to Evasion Ratin
 -- Attrition grows with the fight
 local function boss() local s=setcombo("Dagger Stab x4") return (skilldmg(s,function(g,a) pickskill(g,a) return CF({},false,nil,true) end,true,{})) end
 local fight=RULE.fight with() local a=boss() with("Attrition") local b=boss() assert(math.abs(b/a-(1+.01*math.floor(fight/4+.5)))<.02,"half of a usual fight: "..b/a)
+-- What changes a boss fight in steps: each effect on its own, by formula and with dice, and the gain has to be about right. sup: a support on the skill it belongs to
+local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
+local function both(gem,text,sup,lv) with(gem,lv) local x,y for on,_ in pairs(sup and {[sup[1]]=1} or {}) do for _,g in ipairs(G) do if g.gemList[1] and g.gemList[1].nameSpec==on then x,y=g,g.gemList local t={} for i,k in ipairs(y) do t[i]=k end for id,d in pairs(data.gems) do if d.name==sup[2] then t[#t+1]={nameSpec=d.name,level=1,quality=0,enabled=true,enableGlobal1=true,enableGlobal2=true,count=1,gemId=id,skillId=d.grantedEffectId} end end g.gemList=t build.skillsTab:ProcessSocketGroup(g) end end end
+  if sup then assert(x,sup[1].." is not in this build") out() CF=build.calcsTab:GetMiscCalculator() end KNOWN={} FREEMANA=true local s=setcombo(text) local v=loopdmg(s,get,{}) local r=replay(s,get,{}) FREEMANA=nil assert(math.abs(r/v-1)<.1,(gem or sup and sup[2] or "nothing").." with "..text..": formula "..v.." and dice "..r)
+  if x then x.gemList=y build.skillsTab:ProcessSocketGroup(x) end return v end
+local T="Viper Strike x3" local plain=both(nil,T)
+for _,x in ipairs{{"War Banner",T,1.15,1.6},{nil,"Infernal Cry, "..T,.9,1.4},{nil,"Intimidate, "..T,.85,1.3},{nil,"Sniper's Mark, "..T,.85,1.2},{"Ravenous Swarm",T,1.05,3.5,20}} do local k=both(x[1],x[2],nil,x[5])/plain print("RES",x[1] or x[2],k) assert(k>x[3] and k<x[4],(x[1] or x[2])..": "..k) end
+plain=both(nil,"Fire Trap") for _,x in ipairs{{"Second Wind I",.9,1.5},{"Multitrap",.9,2.5}} do local k=both(nil,"Fire Trap",{"Fire Trap",x[1]})/plain print("RES",x[1],k) assert(k>x[2] and k<x[3],x[1]..": "..k) end
+do local k=both("Scrap Collector","Fire Trap",nil,20)/plain print("RES Scrap Collector",k) assert(k>1.02 and k<1.6,"free Traps: "..k) end
+plain=both(nil,"Shroud, Viper Strike") do local k=both("Grim Bargain","Shroud, Viper Strike")/plain print("RES Grim Bargain",k) assert(k>1.005 and k<1.3,"more Darkness: "..k) end
 print("RES ok")
