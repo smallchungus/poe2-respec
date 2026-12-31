@@ -52,8 +52,10 @@ def hear(p,end):
     return '\n'.join(t),None
 def wrong(t): m=re.search(r'USERMSG (.*)',t); raise SystemExit(m[1].strip() if m else 'calculator failed: '+t[-600:])
 atexit.register(lambda:[p.kill() for p in ALL])
+GROUP=threading.Lock()
 def meet(n):
-    """n scripts that share one job wait here for each other. Each says ASK|k|score=what|score=what, and hears the k-th best score of all of them, and its share of the k best."""
+    """n scripts that share one job wait here for each other. Each says ASK|k|score=what|score=what, and hears the k-th best score of all of them, and its share of the k best. They all get their places first, so none waits for one that cannot start."""
+    with GROUP: [BUSY.acquire() for _ in range(n)]
     said=[]; best=[]
     def count(): k=int(said[0].split('|')[0]); best[:]=sorted({w:(v,w) for v,w in sorted((float(v),w) for s in said for v,_,w in (x.partition('=') for x in s.split('|')[1:] if x))}.values(),reverse=True)[:k]; said.clear()
     B=threading.Barrier(n,count)
@@ -61,7 +63,9 @@ def meet(n):
     turn.stop=B.abort; return turn
 def lua(script,turn=None,**env):
     """The answer of a script. turn: for scripts that talk with each other while they work, see meet()."""
-    with BUSY: return ask(script,env,turn)
+    if not turn: BUSY.acquire() # those that talk got their places together
+    try: return ask(script,env,turn)
+    finally: BUSY.release()
 def ask(script,env,turn=None):
     p=take(); late=threading.Timer(600,p.kill); late.start(); t=''
     try:
@@ -69,10 +73,7 @@ def ask(script,env,turn=None):
         while 1:
             x,end=hear(p,('END','ASK|')); t+=x+'\n'
             if not end or end[0]=='E': break
-            BUSY.release() # waiting is no work
-            try: x=turn(end[4:])
-            finally: BUSY.acquire()
-            p.stdin.write(b'%s\n'%x.encode()); p.stdin.flush()
+            p.stdin.write(b'%s\n'%turn(end[4:]).encode()); p.stdin.flush()
     except BaseException: drop(p); raise
     finally: late.cancel()
     if not end: drop(p); wrong(t)
