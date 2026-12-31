@@ -10,7 +10,7 @@ class Search:
     def __init__(s,n,also=(),**env):
         """also: other combos to do it for at the same time, as (kind, combo). A tree is worth what the best combo of each kind does with it."""
         s.combos=[(k,env[n]) for k,n in(('boss','COMBO'),('pack','CLEAR')) if env.get(n)]; s.main=[*range(len(s.combos))]; s.combos+=also; s.live=[*range(len(s.combos))]; env['ALSO']='|'.join('%s:%s'%x for x in also) or None
-        calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rough=set(); s.rounds=0; s.seen=s.part=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
+        calc.sit(n,True); calc.warm(n); s.env=env; s.P=[calc.take() for _ in range(n)]; s.ex=ThreadPoolExecutor(n+4); s.tried={}; s.rough=set(); s.rounds=0; s.seen=s.part=None; s.calm=2; s.sure=False; s.strict=env.get('FREE') is None
         def start(i): calc.tell(s.P[i],'opt.lua',dict(env,SERVE=1)); return s.answer(i)
         s.up=[s.ex.submit(start,i) for i in range(n)]
     def answer(s,i):
@@ -104,7 +104,7 @@ class Search:
             if q:
                 q.stdin.write(('DONE|%s|%s\n'%(plan,out)).encode()); q.stdin.flush(); t,end=calc.hear(q,'END')
                 if not end: calc.drop(q); calc.wrong(t)
-                calc.back(q)
+                calc.back(q); calc.leave()
             else: calc.lua('opt.lua',**{**s.env,'TAKE':plan,'OUT':out})
             return json.load(open(out+'.json',encoding='utf8'))
         return s.ex.submit(work)
@@ -112,7 +112,7 @@ class Search:
         for q in s.P:
             try: q.stdin.write(b'QUIT\n'); q.stdin.flush(); calc.back(q) if calc.hear(q,'END')[1] else calc.drop(q)
             except OSError: calc.drop(q) # it stopped by itself
-        s.P=[]
+        calc.leave(len(s.P)); s.P=[]
 def moved(rows):
     """The passives in what values() found. The last ten numbers of each are the defences and the like, the ones before are damage."""
     return ['-'*(not any(float(v) for v in x.split(',')[:-10]))+k[1:] for k,x in (r.split(':') for r in rows.split(';') if r)]

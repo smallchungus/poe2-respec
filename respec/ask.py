@@ -1,7 +1,7 @@
 """One function for each question to the calculator: which combo, which gems, what a passive or an item adds."""
 import re,subprocess
 from concurrent.futures import ThreadPoolExecutor
-from calc import lua,meet
+from calc import CALCS,lua,meet
 def better(IN,text,kind='boss'):
     """A stronger combo from skills the build already has, or None. Both ways of playing it must agree that it is stronger. The plan does not depend on it."""
     try: t=lua('combos.lua',IN=IN,KIND=kind,**{'CLEAR' if kind=='pack' else 'COMBO':text})
@@ -12,7 +12,7 @@ def better(IN,text,kind='boss'):
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
 def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,sets=None,found=None,**k):
-    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close. found: one that gets the sets of skills that did well in the first look, for each kind. sets: those of the last time, and then only they get a look."""
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close. found: one that gets the sets of skills that did well in the first look, for each kind. sets: those of the last time, and then only they get a look, and a part of all others that is another one each time."""
     def one(x):
         text,kind,i,n=x
         try: t=lua('combos.lua',turn[kind],IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),**{'SHARE' if text else 'PART':i},OF=n,LAST=None if text else dict(zip(('boss','pack'),was or ())).get(kind),SETS='|'.join(sets[kind]) if sets and not text else None,CAP=60 if not text else 20 if not k else 5,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
@@ -27,7 +27,7 @@ def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,sets=None,f
     last={}; good={}; turn={}; jobs=[]
     with ThreadPoolExecutor(parts*2) as ex:
         for t,kind,n in((combo,'boss',parts+1),(clear,'pack',max(1,parts-1))):
-            n=1 if k.get('SAME') else n; turn[kind]=meet(n); jobs+=[(kind,ex.submit(one,(t,kind,i,n))) for i in range(n)]
+            n=1 if k.get('SAME') else n; turn[kind]=meet(n,bool(k.get('SAME'))); jobs+=[(kind,ex.submit(one,(t,kind,i,n))) for i in range(n)]
         got=[(kind,j.result()) for kind,j in jobs]
     for kind,L in good.items(): found[kind]=[w for _,w in sorted(L,reverse=True)[:150]]
     return tuple(max([g for q,g in got if q==kind]+[last[kind] for _ in 'x' if kind in last],key=lambda g:g[2]*(1.02 if g is last.get(kind) else 1)) for kind in('boss','pack'))
@@ -53,14 +53,19 @@ def priority(IN,**k):
 def toohigh(IN,up,**k):
     """The skills whose higher level costs more mana than it is worth. up: {skill: (your level, the higher one)}"""
     return re.findall(r'^HOLD\|(.*?)\s*$',lua('buffs.lua',IN=IN,LEVELS='|'.join('%s=%d'%(n,v) for n,(v,_) in up.items()),**k),re.M) if up else []
-def ascend(IN,n=6,**k):
+def ascend(IN,n=CALCS,prior='',**k):
     """Where the ascendancy points belong, out of every set of big passives of every ascendancy of the class: your points now if they should move, the next two, and all 8.
-    "others" is the best that each other ascendancy could do, and "for" how many points a line is about."""
-    with ThreadPoolExecutor(n) as ex: rows=[x.strip('\r\n').split('|') for t in ex.map(lambda i:lua('buffs.lua',IN=IN,ASC=1,PART=i,OF=n,**k),range(n)) for x in t.splitlines()]
+    "others" is the best that each other ascendancy could do, and "for" how many points a line is about. "prior" is what it learned, which makes the next look with the same combos quicker."""
+    turn=meet(n)
+    def one(i):
+        try: return lua('buffs.lua',turn,IN=IN,ASC=1,PART=i,OF=n,PRIOR=prior,**k)
+        except BaseException: turn.stop(); raise
+    with ThreadPoolExecutor(n) as ex: rows=[x.strip('\r\n').split('|') for t in ex.map(one,range(n)) for x in t.splitlines()]
     _,mine,used,own=next(x for x in rows if x[0]=='OWN'); used=int(used); own=[x for x in own.split(';') if x]; best={}
     for x in rows:
         if x[0]=='SET': d=dict(name=x[2],points=int(x[3]),big=x[4].split(';'),v=float(x[5]),boss=float(x[6]),pack=float(x[7]),life=float(x[8]),miss=x[9]); d['for']=int(x[1]); o=best.get((d['for'],x[2])); best[d['for'],x[2]]=max(o,d,key=lambda d:(d['v'],d['big'])) if o else d
-    if not best: return dict(used=used,plan=[],others=[])
+    prior='|'.join(next(x for x in rows if x[0]=='LEARNED')[1:])
+    if not best: return dict(used=used,plan=[],others=[],prior=prior)
     last=max(s for s,_ in best); mine=mine if any(a==mine for _,a in best) else max((d for (s,_),d in best.items() if s==last),key=lambda d:d['v'])['name']; plan=[]; has=own
     for s in sorted({s for s,_ in best}):
         d=best[s,mine]; plain=[x.split(' (')[0] for x in d['big']]
@@ -68,16 +73,16 @@ def ascend(IN,n=6,**k):
         d['take']=', '.join(x for x,p in zip(d['big'],plain) if s==last or p not in has and x not in has); gone=[x for x in has if x not in plain and x.split(' (')[0] not in plain]
         if s!=last and gone: d['take']+=', instead of '+', '.join(gone)
         if d['take']: plan.append(d); has=d['big']
-    return dict(used=used,plan=plan,others=[dict(d,gap=d['v']-(best[s,mine]['v'] if s!=used or best[s,mine]['v']>=.02 else 0)) for (s,a),d in sorted(best.items(),key=lambda x:x[0]) if a!=mine])
+    return dict(used=used,plan=plan,prior=prior,others=[dict(d,gap=d['v']-(best[s,mine]['v'] if s!=used or best[s,mine]['v']>=.02 else 0)) for (s,a),d in sorted(best.items(),key=lambda x:x[0]) if a!=mine])
 def packed(d,i=0): return '|'.join('%s=%s'%(n,x[i] if isinstance(x,(tuple,list)) else x) for n,x in d.items())
-def shopping(IN,combo,clear,w,n=4):
-    """Lines and uniques to look for, best first, per piece of gear."""
-    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n),range(n)))
-    L=[x.strip().split('|') for x in t.splitlines()]; return dict(kinds=sorted({x[1] for x in L if x[0]=='KIND'}),bases=[dict(slot=x[1],name=x[2],level=int(x[3]),v=float(x[4]),life=float(x[6]),why=x[7],boss=float(x[8]) if combo else 0,pack=float(x[9]) if clear else 0) for x in L if x[0]=='BASE'],runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
+def shopping(IN,combo,clear,w,n=4,dull=()):
+    """Lines and uniques to look for, best first, per piece of gear. "dull" are the lines that change nothing, which makes the next look with the same combos quicker."""
+    with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('items.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,SHARD=i,OF=n,DULL='|'.join(dull)),range(n)))
+    L=[x.strip().split('|') for x in t.splitlines()]; return dict(dull=[x[1] for x in L if x[0]=='DULL'],kinds=sorted({x[1] for x in L if x[0]=='KIND'}),bases=[dict(slot=x[1],name=x[2],level=int(x[3]),v=float(x[4]),life=float(x[6]),why=x[7],boss=float(x[8]) if combo else 0,pack=float(x[9]) if clear else 0) for x in L if x[0]=='BASE'],runes=[dict(slot=x[1],name=x[2],text=x[3],v=float(x[4]),dmg=float(x[5]),life=float(x[6]),empty=int(x[7])) for x in L if x[0]=='RUNE'],lines=sorted((dict(slot=x[1],text=x[2],v=float(x[3]),dmg=float(x[4]),life=float(x[5])) for x in L if x[0]=='LINE'),key=lambda d:-d['v']),uniques=sorted((dict(slot=x[1],name=x[2],base=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),line=x[8],many=int(x[9])) for x in {x[2]:x for x in L if x[0]=='UNIQUE'}.values()),key=lambda d:-d['v']))
 def worth(IN,steps,combo,clear):
     """What each step does for this character, on top of the ones before it."""
     q=','.join(('+' if k=='take' else '-')+str(i)+(':'+n if n in('Strength','Dexterity','Intelligence') else '') for k,n,_,i,*_ in steps)
-    try: rows=[x.strip('\r\n').split('|') for x in lua('steps.lua',IN=IN,STEPS=q,COMBO=combo,CLEAR=clear).splitlines() if x.startswith('STEP|')] if q else []
+    try: rows=[x.strip('\r\n').split('|') for x in lua('steps.lua',front=True,IN=IN,STEPS=q,COMBO=combo,CLEAR=clear).splitlines() if x.startswith('STEP|')] if q else []
     except (SystemExit,subprocess.TimeoutExpired): return []
     return [moved(x[1:],combo,clear) for x in rows]
 def moved(x,combo,clear): return dict(boss=[float(x[0]),float(x[1])] if combo or not clear else None,pack=[float(x[2]),float(x[3])] if clear else None,life=[float(x[4]),float(x[5])],stats=[s.split('=') for s in x[6].split(';') if s],dead=x[7].split(' / ') if x[7] else [])
@@ -86,7 +91,7 @@ def rewards(IN,combo,clear):
     try: t=[x.strip('\r\n').split('|') for x in lua('steps.lua',IN=IN,QUESTS=1,COMBO=combo,CLEAR=clear).splitlines()]
     except (SystemExit,subprocess.TimeoutExpired): return None
     return dict(asc=next(int(x[1]) for x in t if x[0]=='ASC'),list=[dict(moved(x[5:],combo,clear),id=int(x[1]),have=bool(x[2]),name=x[3],text=x[4]) for x in t if x[0]=='QUEST'])
-def missing(IN,combo,clear):
-    """What this character has that the score leaves out: [where, line, why]."""
-    try: return [m.split('|') for m in re.findall(r'^MISS\|(.*?)\s*$',lua('audit.lua',IN=IN,COMBO=combo,CLEAR=clear),re.M)]
-    except (SystemExit,subprocess.TimeoutExpired): return None
+def missing(IN,combo,clear,sure=()):
+    """What this character has that the score leaves out: [where, line, why]. And what the score knows, which can go in sure the next time for the same combos."""
+    try: t=lua('audit.lua',IN=IN,COMBO=combo,CLEAR=clear,SURE='\n'.join(sure)); return [m.split('|') for m in re.findall(r'^MISS\|(.*?)\s*$',t,re.M)],re.findall(r'^KNOWN\|(.*?)\s*$',t,re.M)
+    except (SystemExit,subprocess.TimeoutExpired): return None,[]
