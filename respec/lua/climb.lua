@@ -4,6 +4,9 @@
 function pressable(kind) local PACK=kind=="pack" local can,seen,stands={},{},{} for _,f in ipairs(ALL) do if not seen[f.name] then local k=G[f.g].displaySkillList[f.a] local t=k and k.skillTypes or {}
   local e=k and k.activeEffect local gd=e and e.srcInstance and e.srcInstance.gemData local half=gd and gd.grantedEffectId and gd.grantedEffectId~=e.grantedEffect.id and not t[SkillType.Trapped]
   if k and not half and not (PACK and t[SkillType.AppliesCurse] and not t[SkillType.Mark]) and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then seen[f.name]=true can[#can+1]=f.name stands[f.name]=PACK and setcombo(f.name,kind).parts[1].still or nil end end end return can,seen,stands end
+-- A rough score of a boss fight takes two paces. That is half the work, and enough to tell which changes deserve a full one.
+-- A quick look at packs gives up on each after 10 seconds, since most sets of skills never kill one, and those took most of the time
+local PACES,MOST=RULE.pace,PACK.most local function rough(on,hasty) RULE.pace,PACK.most=on and {1.01,1.05} or PACES,hasty and 10 or MOST end
 -- C: what it gives back, see its end
 function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra or {} local base=setcombo(text,kind) C.base=base local function size(s) local n=0 for _,p in ipairs(s.parts) do n=n+(p.dart and 0 or 1) end return n end
   -- a combo is a list of blocks {skill, times}. Skill 0 is half a second of dodging.
@@ -20,7 +23,7 @@ function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra
   local limits,rate,key,getter,memo=C.limits,C.rate,C.key,C.getter,C.memo
   -- best order and counts for one set of skills. quick: only score a few obvious orders, these ones included
   function C.climb(set,from,quick,full) local cost=1 for n in pairs(set) do if EXTRA[n] then cost=cost-.05 end end local k=key(set) local r=memo[k] if r and not from and (r.full or not full) then return r end r=r or {d=0,o=-1e9,set=set} r.full=r.full or not from and not quick if not quick then memo[k]=r end local ok,s=pcall(setcombo,k,kind) if not ok then return r end s.B=impbonus({}) local get=getter() local at={} local dart for i,p in ipairs(s.parts) do at[p.name]=i dart=p.dart and i or dart end
-    local TRIED={} local try local function test(b) local k={} for i,x in ipairs(b) do k[i]=x[1]..x[2] end k=table.concat(k,",") local r=TRIED[k] if not r then r={try(b)} TRIED[k]=r end return r[1],r[2],r[3] end -- many changes lead to the same presses
+    local FULL,ROUGH={},{} local try local function test(b,quickly) quickly=quickly and not PACK local TRIED=quickly and ROUGH or FULL local k={} for i,x in ipairs(b) do k[i]=x[1]..x[2] end k=table.concat(k,",") local r=TRIED[k] if not r then rough(quickly,quick) r={try(b)} rough() TRIED[k]=r end return r[1],r[2],r[3],k end -- many changes lead to the same presses
     function try(b) C.evals=C.evals+1 if USES then s.tally=nil end for _,p in ipairs(s.parts) do p.n=0 end s.seq={} s.gap=0 local uses=0
       for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 if dart and x[1]:find("Trap$") then s.seq[#s.seq+1]=dart s.parts[dart].n=s.parts[dart].n+1 end end end
       for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
@@ -34,15 +37,16 @@ function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra
     if DODGE then kinds[#kinds+1]=0 end local flat={} for i,n in ipairs(kinds) do flat[i]={n,1} end
     local more={} for i,n in ipairs(kinds) do more[i]={n,2} end local starts={tidy(first),flat,more} if from then local t={} for _,x in ipairs(from) do if x[1]==0 or set[x[1]] then t[#t+1]={x[1],x[2]} end end starts={tidy(t)} end for _,x in ipairs(quick or {}) do starts[#starts+1]=tidy(x) end
     -- every order of the skills, each pressed once and twice, gets a score, and the best ones are the starts. On a boss the combo goes round and round, so there the first one stays first
-    if not quick and not from and #flat<6 then starts={starts[1]} local L={} local function order(i) if i>#flat then for n=1,2 do local b={} for j,x in ipairs(flat) do b[j]={x[1],n} end L[#L+1]={test(b),b} end return end for j=i,#flat do flat[i],flat[j]=flat[j],flat[i] order(i+1) flat[i],flat[j]=flat[j],flat[i] end end
+    if not quick and not from and #flat<6 then starts={starts[1]} local L={} local function order(i) if i>#flat then for n=1,2 do local b={} for j,x in ipairs(flat) do b[j]={x[1],n} end L[#L+1]={(test(b,true)),b} end return end for j=i,#flat do flat[i],flat[j]=flat[j],flat[i] order(i+1) flat[i],flat[j]=flat[j],flat[i] end end
       order(PACK and 1 or 2) for i,x in ipairs(L) do x[3]=i end table.sort(L,function(a,b) if a[1]~=b[1] then return a[1]>b[1] end return a[3]<b[3] end) for i=1,math.min(#L,full and not PACK and 8 or 4) do starts[#starts+1]=L[i][2] end end
     for _,b in ipairs(starts) do local o,d,good=test(b)
-      while not quick do local bb,bo,bd,bg=nil,o+1e-6 local function see(c) c=tidy(c) local o,d,g=test(c) if o>bo then bb,bo,bd,bg=c,o,d,g end end
+      while not quick do local bb,bo,bd,bg=nil,o+1e-6 local L,had={},{} local function see(c) c=tidy(c) local o,_,_,k=test(c,true) if not had[k] then had[k]=true L[#L+1]={o,c,#L} end end
         local function with(f) local c={} for i,x in ipairs(b) do c[i]=x end f(c) see(c) end
         for i,x in ipairs(b) do for _,n in ipairs{-2,-1,1,2} do with(function(c) c[i]={x[1],x[2]+n} end) end
           for j=1,#b do if j~=i then with(function(c) table.remove(c,i) table.insert(c,j,x) end) with(function(c) c[i]={x[1],x[2]-1} c[j]={b[j][1],b[j][2]+1} end) end end end
         for j=1,#b+1 do for _,n in ipairs(kinds) do with(function(c) table.insert(c,j,{n,1}) end) end end
         for i,x in ipairs(b) do for m=1,x[2]-1 do for _,n in ipairs(kinds) do if n~=x[1] then with(function(c) c[i]={x[1],m} table.insert(c,i+1,{n,1}) table.insert(c,i+2,{x[1],x[2]-m}) end) end end end end
+        table.sort(L,function(a,b) if a[1]~=b[1] then return a[1]>b[1] end return a[3]<b[3] end) for i=1,math.min(#L,PACK and 1 or 6) do local o,d,g=test(L[i][2]) if o>bo then bb,bo,bd,bg=L[i][2],o,d,g end end
         if not bb then break end b,o,d,good=bb,bo,bd,bg end
       if good and o>r.o then r.o,r.d,r.b=o,d,b end end return r end
   function C.show(b) local t={} for _,x in ipairs(b) do if x[1]==0 then t[#t+1]=string.format("Dodge %gs",x[2]/2) else t[#t+1]=x[1]..(x[2]>1 and " x"..x[2] or "") end end return table.concat(t,", ") end
