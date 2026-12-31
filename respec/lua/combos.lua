@@ -1,8 +1,8 @@
 -- Looks for a stronger combo made of skills this build already has. env: IN build, COMBO what you press now (may be empty)
 -- With KIND=pack it looks for the one that clears packs fastest instead, with at most one skill that you have to stop walking for. CLEAR is what you press now.
 -- It never asks for more standing still, longer runs of it, or less dodging than the combo you typed. With nothing typed the limit is 4 hits in a row before you can move.
--- It also stays playable: no more different skills than you typed, or 4 on a boss and 3 on packs if that is more.
--- To go faster, several of these run side by side: PART n of OF gives its share of all sets of two and three skills a quick score, and works on from the best ones. CAP is when to stop, in seconds.
+-- It also stays playable: no more different skills than you typed, or 4 on a boss and 3 on packs if that is more. Skills in WITH leave room for others: 3 on a boss and 2 on packs.
+-- To go faster, several of these run side by side: PART n of OF gives its share of all pairs of skills, and of the best pairs with a third one, a quick score, and works on from the best ones. CAP is when to stop, in seconds.
 -- After the quick scores and after the longer look, the parts tell each other their best scores, so that only the best of all of them get more time.
 -- Skills that change other skills, like Freezing Mark, make every answer different, so sets with the same ones of those go to the same process.
 -- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each.
@@ -23,7 +23,7 @@ local TAX,D,aided=.92 local function climb(...) return (aided and D or C).climb(
 do local d for _,x in pairs(data.gems) do if x.name=="Ravenous Swarm" then d=x end end if d and PART and not base.aids.swarm then local _,all,x=spare() if x and all>=30 then pickskill(x.g,x.a) look() local lv=gemtop(d,tonumber(os.getenv("GEM") or "") or 20,build.characterLevel) if lv>=d.Tier then WISH={e=d.grantedEffect,lv=lv} end end end end
 local names={} for _,p in ipairs(base.parts) do names[p.name]=not p.dart or nil if not p.dart and not seen[p.name] then can[#can+1]=p.name seen[p.name]=true end end
 -- add, drop or swap one skill at a time until nothing helps. ponytail: a trio that only pays off together can be missed
-local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] and not stands[n] then t[#t+1]=n end end WITH=t end for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end
+local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] and not stands[n] then t[#t+1]=n end end WITH=t end MANY=math.max(MANY,#WITH+(PACK and 2 or 3)) for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end
 if not typed and #WITH>0 then names={} for _,n in ipairs(WITH) do names[n]=true end end
 local best=climb(names)
 -- The k best sets of skills out of what all parts found. t: the best ones of this part. Says what the last of those k scores, and which ones this part should work on.
@@ -31,12 +31,16 @@ local function val(r) return r.o*(r.aid and TAX or 1) end
 local function heard(k,t) local m={} for i=1,math.min(k,#t) do m[i]=t[i].o>-1e8 and string.format("%.17g=%s",val(t[i]),key(t[i].set)) or nil end if OF<2 then local L={} for i=1,#m do L[i]=t[i].set end return -1e99,L end
   io.stdout:write("\nASK|",k,"|",table.concat(m,"|"),"\n") io.stdout:flush() local least,sets=io.read("*l"):match("^(.-)|(.*)$") local L={} for x in sets:gmatch("[^|]+") do local set={} for n in (x..", "):gmatch("(.-), ") do set[n]=true end L[#L+1]=set end return tonumber(least),L end
 local todo,top={},{0,{o=-1e9,set={}}} if PART then local list,i,mine,every,round={},0,nil,0,tonumber(os.getenv("ROUND") or "") table.sort(can) local room=MANY-#WITH local good=os.getenv("SETS") if good then local t={} for x in good:gmatch("[^|]+") do t[x]=true end good=t end local fresh={} for x in (os.getenv("FRESH") or ""):gmatch("[^|]+") do fresh[x]=true end
-  local function seed(...) local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end if stops(set) then return end every=every+1 if good and not good[key(set)] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
-    if i%OF==PART and os.clock()-T0<CAP*.6 then list[#list+1]=climb(set,nil,{}) end end
-  if room>1 then for x=1,#can do for y=x+1,#can do seed(can[x],can[y]) if room>2 then for z=y+1,#can do seed(can[x],can[y],can[z]) end end end end elseif room>0 then for _,n in ipairs(can) do seed(n) end end
+  local had={} local function seed(add,to,all) local set={} for _,n in ipairs(WITH) do set[n]=true end for n in pairs(to or {}) do set[n]=true end for _,n in ipairs(add) do set[n]=true end local k=key(set) if had[k] or stops(set) then return end had[k]=true every=every+1 if good and not good[k] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
+    if (all or i%OF==PART) and os.clock()-T0<CAP*.6 then list[#list+1]=climb(set,nil,{}) end end
+  local function sorted() table.sort(list,function(a,b) return a.o>b.o end) return list end
+  if room>1 then for x=1,#can do for y=x+1,#can do seed{can[x],can[y]} end end elseif room>0 then for _,n in ipairs(can) do seed{n} end end
+  -- three together are only tried on top of the best pairs, and of the threes that were good last time. All of them would take five times as long
+  if room>2 then local t={} for k in pairs(good or {}) do t[#t+1]=k end table.sort(t) for _,k in ipairs(t) do local s={} for n in (k..", "):gmatch("(.-), ") do s[#s+1]=n end if #s==#WITH+3 then seed(s) end end
+    local _,L=heard(24,sorted()) for _,set in ipairs(L) do for _,n in ipairs(can) do if not set[n] then seed({n},set,true) end end end end
   local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do if not p.dart then set[p.name]=true fit=fit and seen[p.name] end end
     local r=fit and whole(set) and climb(set,b,{}) if r and r.b then mine=climb(set,b) s.B=impbonus({}) rate(s,getter()) print(string.format("LAST|%.6g|%.6g|%s",r.o,r.d,PACK and s.pack.wait or not PACK and s.info.lasts or "")) list[#list+1]=mine end end
-  table.sort(list,function(a,b) return a.o>b.o end) do local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end
+  sorted() do local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end
   local too={} if WISH then with(true) for i=1,math.min(#list,24) do local r=climb(list[i].set,nil,{}) if r.b then too[#too+1]={o=r.o,set=r.set} end end with() table.sort(too,function(a,b) return a.o>b.o end) end
   if PART>0 or not typed then best={o=-1e9,set={}} end if mine and mine.o>best.o then best=mine end top[1]=best
   for k=1,WISH and 2 or 1 do with(k>1) local _,sets=heard((PACK and 10 or 16)/k,k>1 and too or list) for _,set in ipairs(sets) do if os.clock()-T0>CAP*.8 then break end local r=climb(set) r.aid=aided if val(r)>val(top[k]) then top[k]=r end end end

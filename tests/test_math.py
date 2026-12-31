@@ -123,7 +123,9 @@ def applied(_): # a tree is worth the same when it is only looked at and when it
 def recalls(_): # with the key presses of the last time, half the work finds the same ascendancy sets. What you have now may get a slightly better order in the second look, which makes all gains a bit smaller
     T=shadow(); k=dict(W=.8,COMBO="Viper Strike, Viper's Bite, Shrapnel Trap, Shroud",CLEAR='Fire Trap, Dagger Stab x4'); a=ascend(T,4,**k); b=ascend(T,4,a['prior'],a['orders'],ROUND=2,**k); A,B=({(d['for'],d['name']):d['v'] for d in x['plan']+x['others']} for x in(a,b)); assert A.keys()==B.keys() and min(B[i]-A[i] for i in A)>-.03,(A,B); return 'the same %d ascendancy sets, at worst %.1f%% lower'%(len(A),-100*min(B[i]-A[i] for i in A))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
-    b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p); return 'with Shroud: %s / %s'%(b,p)
+    b,p=pick(ROOT+'/tests/build.xml',None,None,None,['Shroud'],1); assert 'Shroud' in names(b[0]) and 'Shroud' in names(p[0]),(b,p)
+    # they take no room away from the others: next to two of them three more still get a look on a boss, and two on packs
+    n={k:max(len(names(x.split('=')[1])) for x in re.search(r'^SETS\|(.*)',lua('combos.lua',IN=ROOT+'/tests/build.xml',KIND=k,PART=0,OF=1,CAP=20,LOOSE=1,WITH="Shroud|Viper's Bite" if k=='boss' else 'Shroud'),re.M)[1].strip().split('|')) for k in('boss','pack')}; assert n==dict(boss=5,pack=3),n; return 'with Shroud: %s / %s'%(b,p)
 def twice(_): # a look at the sets of skills that did well last time finds what a look at all of them finds
     F={}; k=dict(NEW='any',GEM=9,RAISE=1); a=pick(IN,None,None,found=F,**k); b=pick(IN,None,None,parts=2,sets=F,was=(a[0][0],a[1][0]),**k); assert [x[0] for x in a]==[x[0] for x in b],(a,b); return '%d good sets are enough to find %s again'%(sum(map(len,F.values())),a[0][0])
 def finds(_): # the search for a tree: what it says a plan is worth is what it is worth once applied, it keeps to the limits, and one that must be kept is kept
