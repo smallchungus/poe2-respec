@@ -2,7 +2,7 @@
 dofile((LIB:gsub('lib.lua','core.lua')))
 do local ffi=require("ffi") ffi.cdef"void Sleep(uint32_t);" local t=os.clock() ffi.C.Sleep(300) assert(os.clock()-t<.1,"waiting counts as work, so a busy computer gets worse answers") end
 local s=SKILLS[1] local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
-local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3600,true,0 -- first the rules, on a fight so long that how it starts does not matter
+local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3000,true,0 -- first the rules, on a fight so long that how it starts does not matter
 local d=skilldmg(s,get,true,{}) local P={} for _,p in ipairs(s.parts) do P[p.name]=p end local function near(a,b,w) assert(math.abs(a-b)<=math.abs(b)*.002+.01,w..": "..a.." is not "..b) end
 local function hit(n,part) local o=get(P[n].g,P[n].a+100*(part or 0)) return num(o.AverageDamage),o end
 for n,p in pairs(P) do if n:find("Trap") then pickskill(p.g,p.a) out() assert(build.calcsTab.mainEnv.weaponSet==2,n.." must use the trap weapon") end end
@@ -72,7 +72,7 @@ if os.getenv("GAS") then local function play(text) local c=setcombo(text) local 
   local v,c=play("Fire Trap x3") assert(c.tox and c.tox.x and c.toxes>0,"the gas must blow up") local n,b=play("Dagger Stab x4") assert(not b.tox or (b.toxes or 0)==0,"no trap, no gas") end
 -- openers that fail: strike and bite in turn must hold up better than one strike and many bites, and only fresh Poison calls a serpent
 if P["Viper Strike"] then local I,C=build.configTab.input,build.configTab local function strong(m) I.customMods=m C:BuildModList() for k in pairs(FOES) do FOES[k]=nil end CUR=nil out() CF=build.calcsTab:GetMiscCalculator() end strong("2000% increased Magnitude of Poison you inflict")
-  local function play(text) local c=setcombo(text) local v=skilldmg(c,get,true,{}) local n=0 for _,p in ipairs(c.parts) do n=n+(p.snakes or 0) end return v,n end local _,n=play("Viper Strike, Viper's Bite x4") near(n,1,"one strike, one serpent") _,n=play("Viper Strike, Viper's Bite, Viper Strike, Viper's Bite") near(n,2,"two strikes, two serpents") strong(nil) end
+  local function play(text) local c=setcombo(text) local v=skilldmg(c,get,true,{}) local n=0 for _,p in ipairs(c.parts) do n=n+(p.snakes or 0) end return v,n end RULE.fight=1500 local _,n=play("Viper Strike, Viper's Bite x4") near(n,1,"one strike, one serpent") _,n=play("Viper Strike, Viper's Bite, Viper Strike, Viper's Bite") near(n,2,"two strikes, two serpents") RULE.fight=fight strong(nil) end
 -- Mana: what you cannot pay for does not count
 do FREEMANA=true local free=skilldmg(s,get,true,{}) FREEMANA=nil local paid=skilldmg(s,get,true,{}) local i=s.info local own=math.min(1,(i.back+num(CF({},false,nil,true).ManaUnreserved)*i.time/RULE.long)/math.max(i.cost,1e-9)) near(paid,free*own,"damage you can pay for") local was=RULE.long RULE.long=1e5 local long=skilldmg(s,get,true,{}) local j=s.info FREEMANA=true local rich=skilldmg(s,get,true,{}) FREEMANA=nil RULE.long=was assert(long/rich<=own+1e-6 and (j.lasts~=nil)==(long<rich-1e-6),"a longer fight needs more mana") skilldmg(s,get,true,{}) end
 -- the formula and the play with real dice must agree

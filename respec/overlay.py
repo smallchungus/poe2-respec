@@ -87,6 +87,7 @@ class Overlay(Map):
             s.head(t,u%(format(round(n),',') if k=='boss' else '%.1f'%n) if n else ''); c=[]
             for q in x.split(','): q=q.strip(); n=(names(q) or [None])[0]; c.append((q.replace(' x',' \u00d7') if q.rsplit(' x',1)[-1].isdigit() else q,GOOD if n in need else FG,CARD,n and (lambda n=n:browse(wiki(n))),keys.get(n)))
             s.flow(c); tip=mana[k] or ("Each Viper's Bite needs a Viper Strike before it." if "Viper's Bite" in x and 'Viper Strike' in x else 'Traps you throw in Shroud wait for your next hit.' if 'Shroud' in x and 'Trap' in x else ''); tip and s.say(s.view,tip,9,DIM)
+            if k=='boss' and any(d['skill']=='War Banner' for d in g.get('buffs') or []): s.say(s.view,'Plant War Banner as soon as it is full. Your hits fill it.',9,DIM)
         if need&set(names(*s.press.values())): s.say(s.view,'Green: get this gem first.',9,GOOD)
         # which skills to build around
         want=s.state['want']; wait=p.get('wait') or {}; rest=[n for n in p.get('could') or [] if n not in want]; flip=lambda n:(want.remove(n) if n in want else want.append(n),s.save(),s.show())
@@ -127,7 +128,7 @@ class Overlay(Map):
         if len(todo)>5: s.say(s.view,'%d more after these.'%(len(todo)-5),9,DIM)
         if g.get('buffs'):
             s.head('Keep on')
-            for d in g['buffs']: s.line(d['skill'],d['gain'],rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'%d Spirit. Leave its support socket empty.'%d['spirit'],9,DIM)
+            for d in g['buffs']: s.line(d['skill'],d['gain'],rfg=GOOD,link=d['skill'],pady=0); s.say(s.view,'%d Spirit. %s'%(d['spirit'],'Plant it at a boss when it is full, and stay next to it.' if 'Banner' in d['skill'] else 'Leave its support socket empty.'),9,DIM)
             m=g.get('more'); r=m and next((r for r in s.rows() if 'Spirit' in s.prize(r)),None)
             if m: s.line('Next: '+m['skill'],m['gain'],rfg=GOOD,link=m['skill'],pady=(5,0)); s.say(s.view,'Uncut spirit gem, level %d or higher, and 30 more Spirit%s.'%(m['level'],' from %s, Act %d'%(r.where,r.act) if r else ''),9,DIM)
         s.head('Supports to end up with')

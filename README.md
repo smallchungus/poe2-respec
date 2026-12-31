@@ -2,7 +2,7 @@
 
 **Paste your Path of Exile 2 build. See which passives to refund, which ones to take, and what to press.**
 
-[**Download for Windows**](https://github.com/smallchungus/poe2-respec/releases/latest/download/PoE2-Respec-Setup.exe) · [How it works](docs/how-it-works.md) · [Contribute](CONTRIBUTING.md) · Free, MIT license
+[**Download for Windows**](https://github.com/smallchungus/poe2-respec/releases/latest/download/PoE2-Respec-Setup.exe) · [How it works](docs/how-it-works.md) · [Rule list](docs/rules.md) · [Contribute](CONTRIBUTING.md) · Free, MIT license
 
 ![The overlay: the combo to press, the next passive to take on a map of the tree, and the gear to look for](docs/pictures/overlay.png)
 

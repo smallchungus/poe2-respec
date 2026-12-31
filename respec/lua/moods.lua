@@ -18,7 +18,9 @@ function spend(H,dark,now) if dark>0 then H.spent,H.hush=math.min(30,dark),now+8
 function struck(H,B,now,hid) local out=false while H.hit<=now do local t=H.hit H.hit=t+RULE.hurt if not hid and not out then if B.goat and t-H.goat>=RULE.goat then H.goat=t conjure(H,B,t) end
     if B.slink and t>=H.slink then H.slink=t+RULE.slink/(1+(B.cdr or 0)/100) out=true conjure(H,B,t) end end end return out end
 -- How much stronger the next hits of a skill are. w: what the conditions are worth to it, from perks(). emp: the hit is Empowered
-function lift(H,B,w,now,hits,emp) local k=1 if w.sees and now<H.blind then k=1+w.sees end if w.weak and #H.weak>0 then k=k*(1+w.weak*math.min(RULE.weaks,count(H.weak,now))/RULE.weaks) end if w.hush and now<H.hush then k=k*(1+w.hush*H.spent/30) end
+function lift(H,B,w,now,hits,emp) local k=1 if w.sees and now<H.blind then k=1+w.sees end if w.weak and #H.weak>0 then k=k*(1+w.weak*math.min(RULE.weaks,count(H.weak,now))/RULE.weaks) end if w.hush and now<H.hush then k=k*(1+w.hush*H.spent/30) end if H.cow and now<H.cow then k=k*(1+H.cowed) end
+  -- Sniper's Mark: the next critical hit takes it. H.snipe is how likely it is still there
+  if w.snipe and (H.snipe or 0)>0 and w.crit>0 and hits>0 then local left=(1-w.crit)^hits k=k*(1+w.snipe*H.snipe*(1-left)/(w.crit*hits)) H.snipe=H.snipe*left end
   if w.boost and now>=H.boost then H.boost,emp=now+6,true k=k*(1+w.boost) end if emp and w.emp then k=k*(1+w.emp) end
   if w.omen then H.inc=math.min(40,H.inc+B.omen*(now-H.at)) k=k*(1+w.omen*H.inc/40) H.inc,H.at=H.inc*(1-w.crit)^hits,now end return k,emp end
 -- Shock on Z, which is H or one enemy of a pack: zap is the chance that it has it, zapd how strong, zapt until when. jolt: n hits that Shock with chance c each. shocked: how much more damage it takes in the next dt seconds

@@ -20,6 +20,8 @@ RULE={
   echo=1-read("Echo","deals (%d+)%% less damage")/100, -- a Shade repeats a melee Ambush
   marked=read("PrimedFreeze","and Unique at (%d+)%%"), -- Freezing Mark: freeze buildup a boss needs
   sight=read("StolenSight","(%d+)%% increased Critical Hit Chance"),
+  traps=read("Trap","Your Trap Limit is (%d+)"), broken=read("ArmourBreak","take (%d+)%% increased Physical damage from Hits")/100, brokentime=read("ArmourBreak","Fully Broken for (%d+) seconds"),
+  glorytime=read("Glory","once every ([%d.]+) seconds per monster"), -- a skill gets Glory for a hit, as much as the Power of the enemy
   arm=read("Trap","arm ([%d.]+) seconds after landing"), chain=read("Chain","chaining distance of (%d+) metres"),
   -- rules without a number: the sentence has to be there
   read("Stealth","(Cooldowns do not recover while in Stealth)"), read("Stealth","(regain one cooldown use upon entering Stealth)"), read("Stealth","(exceptions which do not break Stealth)"), read("Stealth","(will not be Triggered by enemies while you are in Stealth)"),
@@ -45,10 +47,12 @@ RULE={
   streak={300,700}, -- a guess: Killstreak at the end of an area in the campaign, and of a map from level 65. Packs get half, since they come before that
   vents=.5, -- a guess: how many of those throws hit the boss
   reaps=1, -- a guess: Reaper's Touch you have for each pack. A rare monster gives 5, and there is one in about five packs
+  glory=.6, -- a guess: how full a Banner is when a boss fight starts. Packs fill it, and after 15 seconds without a hit it loses 2% a second
   stand=.5, -- a guess: how much of the time you can fight on a Leyline while there is one
   knives=4, clouds=1, -- Pestilent Volley on a boss: knives of the 6 that hit it, clouds they leave (the text does not say if it is one per knife)
   whirl=4, fan=4, fanhidden=8, -- knives of one use that hit the same boss: Whirling Blades, Ethereal Knives, and Ethereal Knives out of Stealth, which spread less
-  fight=30, -- seconds a usual boss fight takes. The damage is the average of it
+  fight=10, -- seconds a usual boss fight takes. The damage is the average of it. 30 is a long one, 60 a really hard one
+  fade=.2, -- a guess: a boss dies up to this much sooner or later, so what you do then counts for less and less. Else a combo looks better for one last hit that just fits in
   long=60, -- seconds a long one takes. Your mana and your life have to last that long, without a flask
   slip=.4, -- a guess: how often a stab out of Stealth does not count as one, because the enemy moved or you were already seen. A combo that only works with it is worth less
   full=.5, -- a guess: how much of the time you are on full life

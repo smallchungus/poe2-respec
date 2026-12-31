@@ -16,6 +16,7 @@ def audit(_):
     t=lua('audit.lua',IN=IN,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap'); n,m=re.search(r'AUDIT\|(\d+)\|(\d+)',t).groups(); return '%s lines taken off, %s not in the math'%(n,m)
 def tree(part): # every line of every passive, one at a time
     t=lua(ROOT+'/tests/tree.lua',IN=IN,COMBO=best.result()[0][0],CLEAR=best.result()[1][0],PART=part,OF=6); n,m,o,bad=map(int,re.search(r'TREE\|(\d+)\|(\d+)\|(\d+)\|(\d+)',t).groups()); assert n>300 and not bad,t[-600:]; return '%d passive lines, %d move the score, %d are not in the math'%(n,m,o)
+def rulebook(_): r=subprocess.run([sys.executable,ROOT+'/tools/rules.py','--check'],capture_output=True,text=True,encoding='utf8'); assert not r.returncode,(r.stdout+r.stderr)[-600:]; return 'every gem and passive has an answer in docs/rules.md'
 def lines(_): t=lua(ROOT+'/tests/lines.lua',IN=ROOT+'/tests/build.xml'); return re.search(r'RES ok (.*)',t)[1]
 # ascendancy points that change a fight, both ways of counting on each set. node:choice for a passive with a choice
 SETS=[(1,'49159,12799,36460,29307,25344,11312:7897,43404,1053'),(1,'42596,22050,10414,19530,30998,63282,33215,20159'),(2,'36668,58418,4991,29322,37563,42151:15108,13317,15622:53928'),(2,'1894,27091,60377,1226,56451,38263,43555,42151:42117'),(2,'13317,15622:9043,30803,52001')]
@@ -24,7 +25,7 @@ def points(i):
     y=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="%d" ascendancyInternalId="Shadow%d" classId="4" classInternalId="4" nodes="%s" treeVersion="1_0"><Overrides>%s</Overrides></Spec></Tree>\n<Skills '%(k,k,','.join([['5162','45406'][k-1]]+[a.split(':')[0] for a in L]),''.join('<VariantOverride effectId="%s" nodeId="%s"/>'%tuple(a.split(':')[::-1]) for a in L if ':' in a)),1); assert x!=y; open(f,'w',encoding='utf8').write(y)
     w=float(re.search(r'WORST ([\d.]+)%',lua(ROOT+'/tests/combos.lua',IN=f,SEED=i+1,N=14))[1]); assert w<12,'formula and replay differ by %.1f%% (ascendancy set %d)'%(w,i); return '14 random combos with ascendancy set %d, within %.1f%%'%(i+1,w)
 def gas(_): lua(ROOT+'/tests/rules.lua',IN=fit('Grants Skill: Level 9 Release Toxins',tempfile.mkdtemp()+'/x.xml'),COMBO='Fire Trap, Dagger Stab x4',GAS=1); return 'gas from a trap weapon holds'
-def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml'); return 'spirit gems that need more than a number hold'
+def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml',NEW="Infernal Cry|Intimidate|Sniper's Mark"); return 'spirit gems that need more than a number hold'
 def hurt(_): lua(ROOT+'/tests/hurt.lua',IN=ROOT+'/tests/build.xml'); return 'bonuses for after a hit count for defences only'
 def worn(_): # the item check: it knows what you wear from an import, and says what changes
     ring=dict(id='a',inventoryId='Ring',frameType=2,name='Test Loop',typeLine='Iron Ring',baseType='Iron Ring',ilvl=30,explicitMods=['+40 to maximum Life']); f=tempfile.mkdtemp()+'/worn.json'; text='Item Class: Rings\1Rarity: Rare\1Other Loop\1Iron Ring\1--------\1Item Level: 30\1--------\1+%d to maximum Life'
@@ -81,7 +82,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(audit,0),(gas,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)
