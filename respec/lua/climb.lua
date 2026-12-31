@@ -14,7 +14,8 @@ function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra
     for _=1,2 do for _,i in ipairs(s.seq) do if i>0 and s.parts[i].still then run=run+1 most=math.max(most,math.min(run,#s.seq)) elseif i<0 or not s.parts[i].dart then run=0 end end end if not typed and run>=2*#s.seq then most=99 end return still/s.info.time,most,s.gap/s.info.time end
   function C.rate(s,get) if PACK then if not s.X then packread(s,get) end return (packs(s,get,{})) end return (loopdmg(s,get,{})) end
   CARE=cares() base.B=impbonus({}) C.now=C.rate(base,C.getter()) local now=C.now local STILL,RUN,GAP=1,4,0 if typed and not PACK then STILL,RUN,GAP=C.limits(base) end
-  local MANY=math.max(PACK and 3 or 4,size(base)) local WIDE,LONG=math.max(PACK and 4 or 6,#START+2),PACK and 10 or 24 C.many,C.evals,C.memo=MANY,0,{}
+  local MANY=math.max(PACK and 3 or 4,size(base)) local WIDE,LONG=math.max(PACK and 4 or 6,#START,math.min(8,#START+2)),PACK and 10 or 24 -- WIDE: how often you may switch to another skill. More than 8 times in one round is too much to remember
+  C.many,C.evals,C.memo=MANY,0,{}
   function C.key(set) local t={} for n in pairs(set) do t[#t+1]=n end table.sort(t) return table.concat(t,", ") end
   local limits,rate,key,getter,memo=C.limits,C.rate,C.key,C.getter,C.memo
   -- best order and counts for one set of skills. quick: only score a few obvious orders, these ones included
