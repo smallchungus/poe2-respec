@@ -2,7 +2,7 @@
 dofile((LIB:gsub('lib.lua','core.lua')))
 do local ffi=require("ffi") ffi.cdef"void Sleep(uint32_t);" local t=os.clock() ffi.C.Sleep(300) assert(os.clock()-t<.1,"waiting counts as work, so a busy computer gets worse answers") end
 local s=SKILLS[1] local function get(g,a) pickskill(g,a) return CF({},false,nil,true) end
-local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3000,true,0 -- first the rules, on a fight so long that how it starts does not matter
+local fight,slip=RULE.fight,RULE.slip RULE.fight,FREEMANA,RULE.slip=3000,true,0 RULE.plays=3 -- first the rules, on a fight so long that how it starts does not matter. Three of those roll 15 times the dice of 60 usual fights
 local d=skilldmg(s,get,true,{}) local P={} for _,p in ipairs(s.parts) do P[p.name]=p end local function near(a,b,w) assert(math.abs(a-b)<=math.abs(b)*.002+.01,w..": "..a.." is not "..b) end
 local function hit(n,part) local o=get(P[n].g,P[n].a+100*(part or 0)) return num(o.AverageDamage),o end
 for n,p in pairs(P) do if n:find("Trap") then pickskill(p.g,p.a) out() assert(build.calcsTab.mainEnv.weaponSet==2,n.." must use the trap weapon") end end
@@ -62,7 +62,7 @@ do local H=mood(true,0) dazzle(H,{},0) assert(H.blind==RULE.blind) H.broke=1 daz
   H=mood(true,0) assert(not struck(H,{goat=1},RULE.hurt-.1,false) and H.made==0) struck(H,{goat=1},RULE.hurt,false) assert(H.made==1,"a hit leaves a Shade") assert(struck(H,{slink=1},2*RULE.hurt,false),"a hit hides you") assert(not struck(H,{slink=1},3*RULE.hurt,false),"but not again within 8 seconds")
   H=mood(true,0) H.totem,H.pulse=10,2.5 assert(pulses(H,0)==4 and pulses(H,6)==1 and pulses(H,11)==0,"a pulse every 2.5 seconds") assert(mostpops({},true)==3 and mostpops({sapper=1,rhythm=5},true)==5 and mostpops({rhythm=5},false)==1.05,"how often a Freeze pops")
   assert(RULE.blind==4 and RULE.alert==8 and RULE.weaks==10 and RULE.weaktime==8 and RULE.tox==.05 and RULE.toxmost==20 and RULE.numb==5 and RULE.numbed==.2 and RULE.numbrest==12 and RULE.vamp==30 and RULE.splash==1.5 and RULE.deflect==.4 and RULE.held==.7 and RULE.goat==3 and RULE.slink==8 and RULE.streaks[3][2]==30 and RULE.streakcrit[2]==5,"a rule was read wrong") end
-RULE.fight,FREEMANA,RULE.slip=fight,nil,slip d=skilldmg(s,get,true,{}) -- from here on a real fight, and mana counts
+RULE.fight,FREEMANA,RULE.slip,RULE.plays=fight,nil,slip,60 d=skilldmg(s,get,true,{}) -- from here on a real fight, and mana counts
 -- a whole fight: attacking faster never lowers the damage, and the play with dice says the same
 do local I,C=build.configTab.input,build.configTab local function with(m) I.customMods=m C:BuildModList() for k in pairs(FOES) do FOES[k]=nil end CUR=nil out() CF=build.calcsTab:GetMiscCalculator() local c=setcombo(os.getenv("COMBO")) return skilldmg(c,get,true,{}),c end FREEMANA=true local rich=skilldmg(s,get,true,{}) FREEMANA=nil
   for _,m in ipairs{"15% increased Attack Speed","40% increased Attack Speed","20% increased Cooldown Recovery Rate"} do local v,c=with(m) assert(v>=d*.96,m.." lowers the damage from "..d.." to "..v) -- with too little mana you would press slower, so there it may be a bit lower
