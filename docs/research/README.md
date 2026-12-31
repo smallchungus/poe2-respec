@@ -8,7 +8,7 @@
 
 ## In short
 
-Better guesses beat more searching. The tree search already finds the best tree its guess can see, so moves that search harder brought nothing. What helped was asking cheap questions first, never letting a calculator wait, and learning which things work in pairs. What comes next is one guess for everything at once: tree, ascendancy, combo, gems, buffs, weapons and armour.
+Better guesses beat more searching. The tree search already finds the best tree its guess can see, so moves that search harder brought nothing. What helped was asking cheap questions first, never letting a calculator wait, and learning which things work in pairs. One guess for everything at once (tree, ascendancy, combo, gems, buffs, weapons and armour) was measured too: judging the parts in turns gives up 0 to 4%, and the next Optimize gets that back. What comes next is spending the seconds where they bring the most.
 
 No paper has a proof that would work here. A score comes out of a simulated fight, and nothing in the 600 gives a safe upper limit for that.
 

@@ -434,6 +434,10 @@ local function whole(s,get,ov) return counting(s,function() return sharded(s,get
 function loopdmg(s,get,ov) local d,m=whole(s,get,ov) local h=s.hex if h then local on=math.min(1,h.p.n*h.p.hex[1]/s.info.time)*(1-math.min(1,h.p.hex[2]/(SHOT or RULE.fight))) d=d*(on+(1-on)*h.off) end return d,m end
 -- What keeps you alive: effective life, and the biggest hit you survive. Some passives let mana take a part of each hit, but the calculator thinks all your mana is there for that.
 -- What the combo leaves you of it in a boss fight has to last for RULE.bars full bars of life.
+-- The Spirit you have left. A buff can be on with only one of your weapon sets, and each set has to pay for what is on with it, so the one with the least counts.
+-- ponytail: when one set has more Spirit, from its weapon, only that one counts, since you would have the buffs on with that one
+function spare() local v,most,had=0,-1,{} for _,x in ipairs(ALL) do local n=G[x.g] and build.skillsTab:GetSocketGroupWeaponSet(G[x.g]) if n and not had[n] then had[n]=true pickskill(x.g,x.a)
+  local o=CF({},false,nil,true) local all,left=num(o.Spirit),num(o.SpiritUnreserved) if all>most then v,most=left,all elseif all==most then v=math.min(v,left) end end end return v end
 function safe(o,s) local ehp,hit=num(o.TotalEHP),math.min(num(o.PhysicalMaximumHitTaken),num(o.FireMaximumHitTaken),num(o.ColdMaximumHitTaken),num(o.LightningMaximumHitTaken)) local i,by=s and s.info,num(o.sharedMoMHitPool)-num(o.LifeHitPool or o.Life)
   if i and i.cost and by>0 then local k=1-math.max(0,by-math.max(0,num(o.ManaUnreserved)-(i.cost-i.back)/i.time*RULE.long)/RULE.bars)/math.max(1,num(o.PhysicalTotalHitPool)) ehp,hit=ehp*k,hit*k end if not i or not i.B then return ehp,hit end
   -- Shades that take a part of each hit for you, for as long as their life lasts. The biggest hit only meets one if one stands there.
