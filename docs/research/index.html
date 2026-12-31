@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Search research</title>
+<meta name="claude:search" content="A searchable library of 600 research papers on finding the best build in a skill tree, each explained in one plain sentence. Shows which ideas a Path of Exile 2 build optimizer uses, which brought nothing and which come next. Type a word, tap a topic or a dot to filter. Sky blue top, a field of dots with one dot per paper. Also: literature review, reading list, paper finder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--dim:light-dark(#4c5f75,#a3b6c8);--line:light-dark(#d3dee8,#22364c);--sky:light-dark(#4fb3e8,#12507a);--on:light-dark(#10223a,#fff);--field:light-dark(#fff,#0b1726);--best:#ff7a1a;--useful:light-dark(#1a6ba6,#5db4ea);--background:light-dark(#9ccbe8,#2f6890);--no:light-dark(#d9e1e8,#293c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section>*,header>*{max-width:1160px;margin-inline:auto}
+h1,h2,h3,b.n{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px);max-width:19ch;margin-inline:0}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:68ch}
+header{background:var(--sky);color:var(--on)}header p{margin:14px 0 0;font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.nav a,button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
+header .nav a{background:#10223a;color:#fff}
+:focus-visible{outline:3px solid var(--best);outline-offset:2px}
+.map{background:var(--field);color:var(--ink);border-radius:10px;padding:18px}
+.map div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start;padding:5px 0}
+.map .t{background:none;color:var(--ink);padding:0;min-height:0;font-weight:400;font-size:14px;line-height:1.3;text-align:left;justify-content:flex-start;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.map .t:hover{text-decoration-color:currentColor}
+.dots{display:flex;flex-wrap:wrap;gap:2px}
+.dots i{width:9px;height:9px;border-radius:50%;cursor:pointer}
+.w3{background:var(--best)}.w2{background:var(--useful)}.w1{background:var(--background)}.w0{background:var(--no)}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.ideas>div>h2{padding-bottom:12px;border-bottom:4px solid var(--c)}
+.ideas article{padding:14px 0;border-bottom:1px solid var(--line)}
+.ideas p{font-size:15px;margin-top:5px}.ideas p+p{color:var(--dim)}
+a{color:inherit;text-underline-offset:3px}
+.tap{background:none;color:var(--useful);padding:0;font-size:14px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
+input,select{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:0 14px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px auto 6px}
+.pick button{background:none;color:var(--ink);border:1.5px solid var(--line);font-weight:400}.pick button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.pick i{width:11px;height:11px;border-radius:50%}
+#count{margin:14px auto;color:var(--dim)}
+#list article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px clamp(16px,3vw,40px);padding:16px 0;border-top:1px solid var(--line)}
+#list h3{font-size:18px}#list small,#list .title{color:var(--dim);font-size:14px}#list small{display:flex;gap:7px;align-items:center;margin-top:8px}#list small i{width:10px;height:10px;border-radius:50%;flex:none}
+#list .use{font-size:15px}mark{background:color-mix(in srgb,var(--best) 38%,transparent);color:inherit;border-radius:2px}
+#tip{position:fixed;z-index:9;max-width:290px;padding:9px 12px;border-radius:6px;background:#10223a;color:#fff;font-size:14px;line-height:1.4;pointer-events:none;border:1px solid #4c5f75}
+footer{padding:28px max(5vw,16px) 48px;color:var(--dim);font-size:15px}footer p{max-width:1160px;margin:auto}
+@media(max-width:820px){.top,.ideas,#list article,.find{grid-template-columns:minmax(0,1fr)}.map div{grid-template-columns:104px minmax(0,1fr)}.map{padding:14px 12px}.dots i{width:8px;height:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="top"><div>
+<h1>600 papers on finding the best build</h1>
+<p>Better guesses beat more searching. Our tree search already finds the best tree its guess can see, so the next step is one guess for everything at once: tree, ascendancy, combo, gems and gear.</p>
+<p>One dot is one paper. Tap a dot or a topic to read it.</p>
+<div class="nav"><a href="#ideas">What we took from it</a><a href="#papers">Search the papers</a></div>
+</div><div class="map" id="map">Loading the papers</div></div></header>
+<section id="ideas"><div class="ideas" id="cols"></div></section>
+<section id="papers"><h2>Search the papers</h2>
+<div class="find"><input id="q" type="search" placeholder="Try: pairs, waiting, random" aria-label="Search the papers"><select id="topic" aria-label="Topic"><option value="">All topics</option></select><button id="clear">Clear</button></div>
+<div class="pick" id="pick"></div><p id="count" aria-live="polite"></p><div id="list"></div><p style="padding-top:18px"><button id="more">Show more</button></p></section>
+<footer><p>How this was read: 1,344 papers were collected and 600 picked. For nearly all of them only the short summary that the authors publish was read, for eight the paper itself. "Best" means the idea fits this optimizer, not that the paper is better than others. The sentences here are our own.</p></footer>
+<div id="tip" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),W=['no use for us','background','useful','best'],C=['no','background','useful','best'];
+const csv=t=>{const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+=c;i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);R.push(r)}const h=R.shift();return R.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])))};
+let P=[],only=null,want=null,n=25;
+const level=p=>W.indexOf(p.worth),link=u=>/^https:\/\//.test(u)?u:'#';
+const hit=(s,w)=>{let h=esc(s);for(const x of w)if(x.length>1)h=h.replace(new RegExp('('+esc(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)(?![^&]*;)','gi'),'<mark>$1</mark>');return h};
+function show(){
+  const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),t=$('topic').value;
+  const L=P.filter(p=>(!only||only.includes(p.id))&&(want===null||level(p)===want)&&(!t||p.topic===t)&&w.every(x=>p.all.includes(x)));
+  $('count').textContent=L.length?L.length+(L.length===1?' paper':' papers'):'Nothing found. Try a shorter word, or clear the filters.';
+  $('list').innerHTML=L.slice(0,n).map(p=>`<article><div><h3>${hit(p.in_plain_words,w)}</h3><small><i class="w${level(p)}"></i>${esc(p.worth)}, ${esc(p.topic.toLowerCase())}, ${esc(p.year)}</small></div><div>${p.what_we_could_do?`<p class="use">For us: ${hit(p.what_we_could_do,w)}</p>`:''}<p class="title"><a href="${esc(link(p.link))}">${hit(p.title,w)}</a></p></div></article>`).join('');
+  $('more').hidden=L.length<=n;
+  $('pick').innerHTML=[3,2,1,0].map(k=>`<button data-w="${k}" aria-pressed="${want===k}"><i class="w${k}"></i>${W[k]}</button>`).join('');
+}
+const go=f=>{only=null;want=null;$('q').value='';$('topic').value='';n=25;f();show();$('papers').scrollIntoView()};
+Promise.all(['papers.csv','ideas.csv'].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(csv))).then(([p,I])=>{
+  P=p;P.forEach(p=>p.all=(p.title+' '+p.in_plain_words+' '+p.what_we_could_do+' '+p.topic).toLowerCase());
+  const T=[...new Set(P.map(p=>p.topic))].sort((a,b)=>P.filter(p=>p.topic===b).length-P.filter(p=>p.topic===a).length);
+  $('topic').innerHTML+=T.map(t=>`<option>${esc(t)}</option>`).join('');
+  $('map').innerHTML=T.map(t=>`<div><button class="t" data-t="${esc(t)}">${esc(t)}</button><span class="dots">${P.filter(p=>p.topic===t).map(p=>`<i class="w${level(p)}" data-p="${esc(p.id)}"></i>`).join('')}</span></div>`).join('')+`<p style="font-size:14px;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px">${[3,2,1,0].map(k=>`<span><i class="w${k}" style="display:inline-block;width:10px;height:10px;border-radius:50%"></i> ${P.filter(p=>level(p)===k).length} ${W[k]}</span>`).join('')}</p>`;
+  $('cols').innerHTML=[['in use','In the optimizer now','useful'],['next','Comes next','best'],['no gain','No gain','no']].map(([s,h,c])=>`<div style="--c:var(--${c})"><h2>${h}</h2>${I.filter(x=>x.status===s).map(x=>`<article><h3>${esc(x.idea)}</h3><p>${esc(x.for_us)}</p>${x.result?`<p>${esc(x.result)}</p>`:''}<button class="tap" data-i="${esc(x.papers)}">Read the ${x.papers.split(' ').length>1?'papers':'paper'}</button></article>`).join('')}</div>`).join('');
+  show();
+}).catch(()=>{$('map').textContent='The papers did not load. Reload the page to try again.'});
+$('q').oninput=$('topic').onchange=()=>{n=25;only=null;show()};
+$('clear').onclick=()=>go(()=>{});$('more').onclick=()=>{n+=50;show()};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){const k=+b.dataset.w;want=want===k?null:k;n=25;show()}};
+$('map').onclick=e=>{const d=e.target.dataset;if(d.t)go(()=>{$('topic').value=d.t});else if(d.p)go(()=>{only=[d.p]})};
+$('cols').onclick=e=>{const d=e.target.dataset;if(d.i)go(()=>{only=d.i.split(' ')})};
+$('map').onpointermove=e=>{const p=P.find(p=>p.id===e.target.dataset.p),t=$('tip');t.hidden=!p||e.pointerType==='touch';if(p){t.textContent=p.in_plain_words;t.style.left=Math.max(8,Math.min(innerWidth-300,e.clientX+12))+'px';t.style.top=(e.clientY>innerHeight-120?e.clientY-90:e.clientY+16)+'px'}};
+$('map').onpointerleave=()=>{$('tip').hidden=true};
+}
+</script></body></html>

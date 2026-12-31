@@ -1,0 +1,13 @@
+status,idea,for_us,result,papers
+in use,Nobody waits,"When a calculator is free it gets the next job at once, even while the plan is still being checked.","Together with the two ideas below, a full run went from 47.5 to 40 seconds.","421 416"
+in use,Cheap question first,"Ask for one number first. Only what moves it, or could, gets the two whole fights.","The step that finds lines doing nothing went from 14.3 to 9.9 seconds, with the same 158 answers.","159 168"
+in use,Trust the guess as far as it was right,"Short looks while the guess is still rough, longer ones once it hits.","Part of the same 7.5 seconds.","526"
+in use,Guess pairs from pairs,"Every set of ascendancy passives gets a guess from what single passives and pairs did. Only the best guesses are played out.","All sets of all ascendancies are looked at, each of the best with its own combo.","460 490"
+in use,Keep what did not change,"Answers are kept with everything they depend on, so a second click only works out what is new.","A second click on the same character skips the combos, gems and gear steps.","321 328 331"
+no gain,Bigger moves in the tree,"Rip out a whole region and grow it back, or shrink the tree first with safe rules.","The five helpers already find the best tree the guess can see within a quarter of a second. Better guesses help, more moves do not.","3 26 39 66 316"
+no gain,Check several plans side by side,"Let three plans be checked at once and take the best.","Slower whenever the first one holds, since the other two only took calculators away.","413 430"
+no gain,More helpers,"Twelve calculators in place of eight.","Nearly nothing. The processor has eight real cores, so each one just gets slower.","286"
+no gain,Proof that nothing is better,"A safe upper limit would let the search skip whole parts and prove the plan.","None of these papers has a limit that is safe for a score that comes out of a simulated fight. The walk over every small tree in the tests stays the only proof.","342 354 364"
+next,Everything in one guess,"One guess over tree, ascendancy, combo, gems, buffs, weapons and armour, with the pairs that matter. Score what looks best, learn, repeat.","","460 219 258 468"
+next,Put the time where it pays,"Count what each kind of change brought for its seconds, and give the next seconds to the best payer.","","240 238 274"
+next,Learn from passives that need each other,"Correct the guess with pairs of passives, learned from every real score so far.","","490 471"
