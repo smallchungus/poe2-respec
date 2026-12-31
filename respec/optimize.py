@@ -3,19 +3,18 @@ python respec/optimize.py BUILD [--points N] [--refund N] [--weight 0..1] [--ski
 BUILD: pobb.in or poe.ninja/poe2/pob link, a PoB code, or a PoB .xml. weight 1 = all damage, 0 = all life, and without it damage counts for 80%.
 --combo is what you press on a boss, --clear what you press on packs while you walk. --auto works those out, with the skills in --want in them, and the gems, buffs, items, ascendancy and later levels too.
 --fresh gets the character from pathofexile.com first (see connect.py). --quest is how many passive points came from quests, so that the free ones follow from your level."""
-import argparse,glob,hashlib,json,os,sys,threading
+import argparse,hashlib,json,os,sys,threading
 from concurrent.futures import Future,ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gearlist,gemlist,joined,keys,trade
 from ask import ascend,better,buffs,deeper,grow,missing,names,packed,pick,priority,rewards,shopping,settle,sockets,supports,toohigh,wearable,worth
-from calc import CALCS,ROOT,WEIGHT,lua,read,rush,warm
+from calc import CALCS,MATH,ROOT,WEIGHT,lua,read,rush,warm
 from report import report,scores
 from search import Search,columns,ids,moved
 from trees import buildfile,picture,placed,tree
 CREW=max(2,min(5,CALCS-1)) # how many look for the tree
 LATE,BURST=80,4 # the later level to plan for, and the seconds a one-shot may take
-MATH=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lua','*.lua'))))).hexdigest() # an answer from other math is worth nothing, so an update forgets them all
 def keep(O,name,key): return os.path.join(os.path.dirname(O),'%s-%s.json'%(name,hashlib.sha1(json.dumps([MATH,key]).encode()).hexdigest()[:12]))
 def kept(O,name,key,make):
     """An answer that is still right for the next plan, so that the next click is quicker. Kept next to the plans."""

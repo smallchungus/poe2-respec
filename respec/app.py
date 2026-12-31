@@ -12,6 +12,10 @@ class App(Look):
         try: s.state=json.load(open(DATA+'/state.json',encoding='utf8')); s.last()
         except (OSError,ValueError,KeyError): s.state={}
         s.show(); s.state.get('win') and r.geometry(s.state['win']); s.src.trace_add('write',lambda *_:s.buttons()); r.bind('<Return>',lambda e:s.start()); r.update_idletasks(); ctypes.windll.dwmapi.DwmSetWindowAttribute(ctypes.c_void_p(int(r.frame(),16)),20,ctypes.byref(ctypes.c_int(1)),4) # a dark title bar
+        r.after(50,s.again)
+    def again(s):
+        """Back to the overlay if that is what you had open the last time, also after an update. Only the overlay saves x."""
+        if s.plan and s.state.get('over','x' in s.state): s.play()
     def grown(s):
         s.r.update_idletasks(); w=s.f.winfo_reqwidth()-48
         if w>s.width: s.least=s.width=-(-w//12)*12; s.r.minsize(s.least+48,260); return s.show() # big letters need more room
@@ -77,11 +81,11 @@ class App(Look):
     def play(s):
         f=s.out+'/plan.json'; p=connect.load(f)
         if p['steps'] and len(p['steps'][0])<4: p['steps']=placed(p,tree(p['class'],p['ascendancy']))[1]; json.dump(p,open(f,'w',encoding='utf8')) # a plan from before the map
-        s.shape(); s.r.withdraw(); s.proc and s.state.update(s.wishes()); o=Overlay(s.r,s.out,s.state,s.save,s.back)
+        s.shape(); s.state['over']=True; s.save(); s.r.withdraw(); s.proc and s.state.update(s.wishes()); o=Overlay(s.r,s.out,s.state,s.save,s.back)
         if s.proc: o.job=dict(out=s.out,old=s.old,auto=None,seen=0,t=s.t,say='Working on it',log=s.out+'/log.txt',p=s.proc); s.proc=None # still working on the rest: the overlay shows it as it comes in
     def last(s):
         s.out=s.state['out']; s.w=s.state.get('lean',WEIGHT); s.combo.set(s.state.get('combo','')); s.clear.set(s.state.get('clear','')); s.want.set(', '.join(s.state.get('want') or [])); s.gem=s.state.get('gem') or None; s.ready()
-    def back(s): s.last(); s.show(); s.r.deiconify()
+    def back(s): s.state['over']=False; s.save(); s.last(); s.show(); s.r.deiconify()
     def paste(s):
         try: s.src.set(s.r.clipboard_get().strip())
         except tk.TclError: pass

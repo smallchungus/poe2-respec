@@ -47,6 +47,8 @@ def wide(): r.update(); return next(x for x in every(r) if isinstance(x,tk.Label
 a.open=True; a.show(); [r.update() for _ in range(3)]; assert a.port.yview()==(0,1) or r.winfo_height()>=r.winfo_screenheight()-121,(a.port.yview(),r.winfo_height())
 for w,h,b in((800,400,744),(420,300,372),(1500,900,744),(480,640,432)): r.geometry('%dx%d'%(w,h)); [r.update() for _ in range(4)]; assert wide()==b and (r.winfo_width(),r.winfo_height())==(w,h) and (h>600 or a.port.yview()[1]<1),(w,h,wide(),a.port.yview())
 a.shape(); assert json.load(open(D+'/state.json'))['win']=='480x640'; assert not broken,broken
+# it goes back to the overlay by itself if that is what was open the last time
+for st,n in((dict(over=True),1),(dict(x=9),1),(dict(over=False,x=9),0),({},0)): over[:]=[]; a.state=dict(first,**st); a.last(); a.again(); assert len(over)==n,(st,over); n and (a.back(),) and json.load(open(D+'/state.json'))['over'] is False or n==0 or sys.exit('it would open again')
 # a first start, without any plan
 a.plan=None; a.open=False; a.note=('',''); a.src.set(''); a.show(); r.update(); assert words()==['Your build','From pobb.in, poe.ninja, or Path of Building.','','Paste a build link or code','Paste','Make a plan','Options'],words(); click('Make a plan'); assert a.note[0]=='Paste a build first.'; click('Paste'); assert a.src.get()=='https://pobb.in/abc'
 app.subprocess.Popen=real; app.connect.client,app.connect.saved=connect

@@ -4,7 +4,7 @@ import copy as cp,ctypes,json,os,shutil,sys,tempfile,time,tkinter as tk
 import connect,overlay
 connect.client=lambda:None # no login and no download in a test
 src=os.path.abspath(sys.argv[1]); D=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
-r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1),'no game'); seen=[]; browse=overlay.browse; overlay.browse=seen.append
+r=tk.Tk(); r.withdraw(); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); back=[]; G=ctypes.windll.user32.GetSystemMetrics; st=dict(x=G(76)+G(78)+200,y=40,out=O,step=0); road=O+'/road.json'; overlay.MATH=json.load(open(road,encoding='utf8')).get('math') if os.path.isfile(road) else ''; o=overlay.Overlay(r,O,st,lambda:None,lambda:back.append(1),'no game'); seen=[]; browse=overlay.browse; overlay.browse=seen.append
 def words(w): return [x.cget('text') for x in w.winfo_children() if isinstance(x,tk.Label)]+[t for x in w.winfo_children() for t in words(x)]
 def run(n,done):
     t=time.time()
@@ -66,6 +66,8 @@ if o.log.name:
     # new gear, seen in any area: the item check knows it without a button, and nothing is planned again before the next town
     ring='Item Class: Rings\nRarity: Rare\nTest Loop\nIron Ring\n--------\nItem Level: 30\n--------\n+60 to maximum Life'; o.last=ring; reply=dict(c,equipment=[x for x in c['equipment'] if not x['inventoryId'].startswith('Ring')]); o.asked=0; town('G3_3'); run(30,lambda:'instead of empty slot' in o.more.cget('text')); assert len(asked)==2 and not ran and 'instead of empty slot' in o.more.cget('text'),(asked,ran,o.more.cget('text'))
     reply=more; o.asked=0; town('HideoutX'); run(9,lambda:ran); k,x=ran[0]; assert json.load(open(k[3],encoding='utf8'))['level']==more['level'] and '--fresh' not in k and x['creationflags']&overlay.subprocess.BELOW_NORMAL_PRIORITY_CLASS and o.out==O,k
+    # after an update the plan is made again by itself, once
+    o.job=None; ran.clear(); o.renew(); assert not ran; now,overlay.MATH=overlay.MATH,'other'; o.renew(); o.renew(); overlay.MATH=now; assert len(ran)==1 and '--fresh' not in ran[0][0] and '--last='+O in ran[0][0] and json.load(open(ran[0][0][3],encoding='utf8'))==c,ran
     o.job=None; overlay.subprocess.Popen,connect.client,connect.saved,connect.character=real
 if '--press' in sys.argv:
     t=time.time(); o.optimize(); assert o.job; run(60,lambda:o.out!=O); print('combos after %.0f s: %s | %s'%(time.time()-t,o.press['boss'],o.press['pack'])); run(400,lambda:not o.job); assert not o.note and st['out']==o.out!=O and o.steps and o.coach.get('gear'),o.note; print('all after %.0f s'%(time.time()-t))
