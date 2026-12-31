@@ -3,7 +3,7 @@
 -- skills you press: not the ones that are always on, that packs() lets go by itself, that go off by themselves, or that are the second half of another skill. A Trap's hit counts as pressing the Trap.
 function pressable(kind) local PACK=kind=="pack" local can,seen={},{} for _,f in ipairs(ALL) do if not seen[f.name] then local k=G[f.g].displaySkillList[f.a] local t=k and k.skillTypes or {}
   local e=k and k.activeEffect local gd=e and e.srcInstance and e.srcInstance.gemData local half=gd and gd.grantedEffectId and gd.grantedEffectId~=e.grantedEffect.id and not t[SkillType.Trapped]
-  if k and not half and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then local s=PACK and setcombo(f.name,kind) if not PACK or not s.parts[1].still then seen[f.name]=true can[#can+1]=f.name end end end end return can,seen end
+  if k and not half and not (PACK and t[SkillType.AppliesCurse] and not t[SkillType.Mark]) and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then local s=PACK and setcombo(f.name,kind) if not PACK or not s.parts[1].still then seen[f.name]=true can[#can+1]=f.name end end end end return can,seen end
 -- C: what it gives back, see its end
 function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra or {} local base=setcombo(text,kind) C.base=base
   -- a combo is a list of blocks {skill, times}. Skill 0 is half a second of dodging.
@@ -24,7 +24,7 @@ function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra
       for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 end end
       for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
       if PACK then local d=rate(s,get) return d*cost-now*(.004*uses+.01*#b+.03*#s.parts),d,true end -- a pack is over in seconds: simple wins
-      local top,main=-1 for _,p in ipairs(s.parts) do p.main=nil local x=p.mark and 0 or p.n*p.strikes*one(get(p.g,p.a)) if x>top then top,main=x,p end end main.main=true -- the same choice setcombo makes
+      local top,main=-1 for _,p in ipairs(s.parts) do p.main=nil local x=(p.mark or p.bare) and 0 or p.n*p.strikes*one(get(p.g,p.a)) if x>top then top,main=x,p end end main.main=true -- the same choice setcombo makes
       local d=loopdmg(s,get,{}) local still,run,gap=limits(s) local bad=math.max(0,still-STILL-1e-6)+math.max(0,GAP-gap-1e-6)+math.max(0,run-RUN)*.2
       -- every extra press and skill has to earn its place: nobody wants a longer combo for nothing
       return d*cost*(1-5*bad)-now*(.001*uses+.003*#b+.02*#s.parts)-(bad>0 and now*.02 or 0),d,bad==0 end

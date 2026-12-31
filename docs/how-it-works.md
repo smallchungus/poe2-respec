@@ -44,9 +44,12 @@ To use your own, type what you press on a boss, like `Shrapnel Trap, Dagger Stab
 - Trap weapons that grant Release Toxins count. When a trap goes off it leaves a gas cloud that poisons, and a Detonator such as Fire Trap blows it up.
 - Trap weapons that grant Conduit count too: a beam of lightning with a trap that goes off, once a second at most, which chains from enemy to enemy.
 - Whispers of the Damned makes your next attacks stronger, one attack per 10 monster power. A boss is worth two.
-- Buffs, curses and exposure only count from skills you type, and from ones that are always on, like Heralds.
+- Buffs and exposure only count from skills you type, and from ones that are always on, like Heralds.
+- Curses (Despair, Vulnerability, Elemental Weakness) are tried on bosses. One counts for as long as it lasts, starts after its delay, and does nothing to enemies above the level on the gem. That level goes up with the gem level, so a curse gem that is too low is not suggested.
+- Traps thrown out of Stealth wait until you come out. If Detonate is what brings you out, every one of them counts as an Ambush and gets the bonus of your Darkness.
 - Traps are always thrown with a trap weapon, as in the game.
-- Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance.
+- Cooldown uses count: a skill with 3 uses can be pressed 3 times in a row, then you wait. Traps that may rearm go off again for that chance, 4 seconds later. The chance is rolled once per Trap.
+- What takes time counts when it happens: the Impales of a Trap are there when it goes off, not when you throw it, and the wounds that make Poison stronger build up during the fight and last 8 seconds each. In a fight of 10 seconds that matters a lot.
 - Mana counts, without a flask. A boss combo has to last a fight of 60 seconds on your mana and what you regenerate or leech, and one that costs more loses damage for the share you cannot pay. On packs you wait until you can pay for the next one. Ambrosia is never suggested, since it empties the mana flask you need.
 - Withered counts on bosses and packs when a passive gives your hits a chance for it, up to 10 times. Haunted, from standing Shades, counts on bosses. For Withering Touch, which needs Chaos damage, nothing is added.
 - Lethal Venom (Assassin): one regular Poison at a time, and half of those that run out come back as Necrotic Poison for 16 seconds, taken to be as strong as before. Darkness that comes back every second and Darkness that counts for more are in the math too. Stolen Sight (Infiltrator) counts all the time once Shroud is in the combo, because Shroud Blinds a boss from far away. A boss on High Alert cannot be Blinded, so the 8 seconds after an attack out of Stealth do not count.
