@@ -72,7 +72,7 @@ The monsters stand still, and curses and exposure you press are left out. Use th
 
 ## How the tree is found
 
-A tree is a set of passives that hang together, with a limit on points. Finding the best one is known in research as the maximum weight connected subgraph problem with a budget, a cousin of the Steiner tree problem. Nobody can walk every tree, just as no chess program walks every game. So the search borrows from both:
+A tree is a set of passives that hang together, with a limit on points. Finding the best one is known in research as the maximum weight connected subgraph problem with a budget, a cousin of the Steiner tree problem. Nobody can walk every tree, just as no chess program walks every game. So the search borrows from both. What 600 papers say about it, in plain words, is in [Search research](research/README.md):
 
 - **Guess first, then check.** One real score takes Path of Building about 30 milliseconds. So the calculators first work out what each passive changes, seen from the best tree so far. Adding those changes up is thousands of times as fast. Only the best 100 or so different trees of each round get a real score, and the plan you see always has one.
 - **Many starts, shaken values, and merging.** Thousands of times a second, the search changes the last tree, grows one from nothing with values that are shaken a bit, or merges two good ones. This follows [Pajor, Uchoa and Werneck](https://arxiv.org/abs/1412.2787). It walks through jewel sockets that are empty.
