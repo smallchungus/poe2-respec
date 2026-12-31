@@ -104,7 +104,7 @@ There are many ways skills work together, so nothing here relies on one person r
 - **No line without a reason.** `tests/lines.lua` goes through every line of the tree, both Shadow ascendancies and all coins. Each one has to be read, or be in `respec/lua/skips.lua` with a reason, so a new line after a patch cannot go unnoticed.
 - **Every passive of the tree.** `tests/tree.lua` puts each of the about 2,460 different passive lines on the build, one at a time. None may break the score, and more damage or attack speed may never lower the damage.
 
-After a change, run `python tests/test_math.py`. It runs all of this side by side, in about two minutes. Give it a build of your own as well, like `python tests/test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game. There are two ways:
+After a change, run `python tests/test_math.py`. It runs all of this side by side, in about two minutes. GitHub splits it over six computers. Give it a build of your own as well, like `python tests/test_math.py myplan/next.xml`. What none of it can find is a rule that was read wrong, because every part shares that reading. For that, compare with the game. There are two ways:
 
 ```
 python tools/check_game.py
