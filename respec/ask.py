@@ -98,7 +98,7 @@ def wearable(IN,combo,clear,w,n=4,**k):
     """Which kinds of weapons and armour suit the build, each weapon with the combo that is best for it, and uniques that bring a skill along."""
     with ThreadPoolExecutor(n) as ex: L=[x.strip('\r\n').split('|') for t in ex.map(lambda i:lua('gear.lua',IN=IN,COMBO=combo,CLEAR=clear,W=w,PART=i,OF=n,**k),range(n)) for x in t.splitlines()]
     num=lambda x:dict(v=float(x[0]),boss=float(x[1]) if combo else 0,pack=float(x[2]) if clear else 0,life=float(x[3])); best=lambda l:sorted(l,key=lambda d:(-d['v'],d['name'],d['slot']))
-    return dict(bases=best(dict(num(x[4:]),slot=x[1],name=x[2],level=int(x[3]),why=x[8],press=x[9:11]) for x in L if x[0]=='BASE'),
+    return dict(bases=best(dict(num(x[4:]),slot=x[1],name=x[2],level=int(x[3]),why=x[8],press=x[9:11],dps=float(x[11]),own=float(x[12])) for x in L if x[0]=='BASE'),
         uniques=best(dict(num(x[5:]),slot=x[1],name=x[2],base=x[3],level=int(x[4]),dmg=(float(x[6])+float(x[7]))/2,line=x[9],many=1,press=x[10:12]) for x in L if x[0]=='UNIQUE'),
         armour=best(dict(slot=x[1],kind=x[2],name=x[3],level=int(x[4]),v=float(x[5]),dmg=float(x[6]),life=float(x[7]),own=x[8]=='1') for x in L if x[0]=='ARMOUR'))
 def worth(IN,steps,combo,clear):
