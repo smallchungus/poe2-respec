@@ -5,13 +5,13 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from advice import changes,fits,lines,rises
 from ask import names
 from calc import H,ROOT
-from trees import landmark,layout,tree
+from trees import landmark
+from treemap import Map
 import connect,quests as Q
-from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,Look,doing
-from paint import Paint,roads
+from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LINE,WIDE,doing
+from paint import Paint
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
 MIX=GOLD
-MW,MH,ZOOM=WIDE,270,.21 # map size, and pixels per tree unit. A click on the map doubles it
 KEYS={'Left mouse':'LMB','Right mouse':'RMB','Middle mouse':'MMB'}
 WIKI,TRADE='https://www.poe2wiki.net/index.php?search=','https://www.pathofexile.com/'
 def wiki(n): return WIKI+urllib.parse.quote_plus(n) # the wiki's search goes straight to a page with that name, and lists others if there is none
@@ -30,9 +30,9 @@ def verdict(d,life,hit,warn):
     return ('More damage, less defence' if d>0 else 'More defence, less damage'),MIX
 def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
-class Overlay(Look):
+class Overlay(Map):
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.map=s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0
         w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.fonts(root)
         f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); tk.Frame(f,bg=BG,width=WIDE).pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
         s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
@@ -47,9 +47,9 @@ class Overlay(Look):
             n=s.size(k[0],k[4] if len(k)>4 else None)[1]+6
             if n>left: row=tk.Frame(s.view,bg=BG); row.pack(fill='x',pady=(0,6)); left=WIDE
             s.chip(row,*k).pack(side='left',padx=(0,6)); left-=n
-    def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10,cmd=None):
+    def line(s,left,right='',fg=FG,rfg=DIM,bold=False,url=None,link=None,pady=(0,3),size=10,cmd=None,at=None):
         """Something on the left, a short word on the right, and maybe a place to buy it."""
-        r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=pady)
+        r=tk.Frame(at or s.view,bg=BG); r.pack(fill='x',pady=pady)
         if url: s.link(r,'Buy',lambda:browse(url),side='right',padx=(10,0))
         if right: s.link(r,right,cmd,rfg,side='right',padx=(10,0)) if cmd else s.say(r,right,9,rfg,side='right',padx=(10,0))
         l=s.say(r,left,size,fg,bold,wrap=WIDE-(s.font.measure(right)+14 if right else 0)-(40 if url else 0),side='left')
@@ -62,7 +62,8 @@ class Overlay(Look):
         f=out+'/input.json'; name=json.load(open(f,encoding='utf8')).get('name') if os.path.isfile(f) else None
         if s.log is None or s.log.name!=name: s.log=Q.Log(name); s.log.read()
         s.spare=s.free()
-        if s.steps: s.T=tree(p['class'],p.get('ascendancy')); s.P,s.E=layout(s.T); s.roads=roads(s.T,s.P)
+        if s.steps:
+            s.grow(p); every=[tk.Frame(s.root,bg=BG) for _ in s.steps]; [s.about(f,i,len(s.steps)) for i,f in enumerate(every)]; s.root.update_idletasks(); s.tall=max(f.winfo_reqheight() for f in every); [f.destroy() for f in every] # room for the longest text, so that nothing moves from step to step
         s.show()
     def show(s):
         have=['Combo','Tree']+[t for t,k in(('Gems','gems'),('Gear','gear')) if s.coach.get(k)]+['Quests']*bool(s.gifts); s.tab=s.tab if s.tab in have else 'Combo'
@@ -100,19 +101,20 @@ class Overlay(Look):
         if asc: s.head('Ascendancy')
         for t,take,g in asc: s.line('%s: %s'%(t,take),max(g.split(', '),key=lambda t:float((re.findall(r'[\d.]+',t) or [0])[-1])),rfg=GOOD,size=9)
     def steptree(s):
+        """Back and Next first, then the map, then the text: what changes its length comes last, so the buttons stay under your mouse."""
         n=len(s.steps)
         if not n: return s.say(s.view,s.plan.get('busy') and 'Still working on your tree.' or 'Your tree is already good. Nothing to change.',10,DIM)
         i=s.at=max(0,min(s.at,n)); now=sum(len(x)<6 for x in s.steps); now=min(n,now+max(0,s.spare-(s.plan.get('ask') or {}).get('points',s.spare)))
-        if s.list: s.listed(now)
-        elif i==n: s.say(s.view,'All done.',13,GOOD,True,(0,10))
-        else:
-            a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=WIDE-60); s.say(r,name,13,FG,True,wrap=WIDE-60)
-            for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1))
-            if d and a=='take': r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
-            s.map=tk.Canvas(s.view,bg=BG,highlightthickness=0,cursor='hand2'); s.map.pack(pady=(10,0)); s.map.bind('<Button-1>',lambda e:(s.state.update(big=not s.state.get('big')),s.save(),s.show())); s.draw(i)
-            if w and w[0]: s.say(s.view,w[0][:1].upper()+w[0][1:],9,DIM,pady=(8,0))
-        r=tk.Frame(s.view,bg=BG); r.pack(fill='x',pady=(8,0)); s.chip(r,'Back',FG if i else DIM,CARD,lambda:s.go(-1)).pack(side='left'); s.chip(r,'%d of %d'%(i+1,now) if i<now else 'Next levels' if i<n else 'List',DIM,BG,lambda:(setattr(s,'list',not s.list),s.show())).pack(side='left')
-        if i<n: s.chip(r,'Next',BG,GOLD,lambda:s.go(1)).pack(side='left'); s.chip(r,'Copy name',FG,CARD,s.copy).pack(side='right')
+        r=tk.Frame(s.view,bg=BG); r.pack(fill='x'); wide=max(s.size(t)[1] for t in('%d of %d'%(n,n),'Next levels')); s.chip(r,'Back',FG if i else DIM,CARD,lambda:s.go(-1)).pack(side='left'); s.chip(r,'%d of %d'%(i+1,now) if i<now else 'Next levels' if i<n else 'List',DIM,BG,lambda:(setattr(s,'list',not s.list),s.show()),wide=wide).pack(side='left'); s.chip(r,'Next',BG if i<n else DIM,GOLD if i<n else CARD,lambda:s.go(1)).pack(side='left')
+        if i<n: s.chip(r,'Copy name',FG,CARD,s.copy).pack(side='right')
+        if s.list: return s.listed(now)
+        s.chart(i,now); f=tk.Frame(s.view,bg=BG,height=s.tall); f.pack_propagate(False); f.pack(fill='x',pady=(10,0)); s.about(f,i,now) if i<n else s.say(f,'All done.',13,GOOD,True)
+    def about(s,f,i,now):
+        """What a step is, and what it does for you."""
+        a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=WIDE-60); s.say(r,name,13,FG,True,wrap=WIDE-60)
+        for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1),at=f)
+        if d and a=='take': r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
+        if w and w[0]: s.say(f,w[0][:1].upper()+w[0][1:],9,DIM,pady=(6,0))
     def listed(s,now):
         """Every step on one page. A click opens it on the map."""
         for k,(a,name,*_) in enumerate(s.steps):
@@ -214,7 +216,7 @@ class Overlay(Look):
         b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget(); s.last=None; s.new=s.new or not gear # next.xml has the gems the plan told you to get
         f=gear or s.out+'/input.json'; s.worn=connect.gist(json.load(open(f,encoding='utf8')))['equipment'] if os.path.isfile(f) else None
         if s.p: s.p.kill()
-        s.p=subprocess.Popen([PY,'-I',H+'/pob.py',ROOT+'/pob',H+'/lua/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':b,'W':str(s.state.get('w',.5)),'COMBO':s.press['boss'],'CLEAR':s.press['pack'],'GEAR':gear},creationflags=subprocess.CREATE_NO_WINDOW)
+        s.known={}; s.p=subprocess.Popen([PY,'-I',H+'/pob.py',ROOT+'/pob',H+'/lua/item.lua'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={**os.environ,'IN':b,'W':str(s.state.get('w',.5)),'COMBO':s.press['boss'],'CLEAR':s.press['pack'],'GEAR':gear},creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=s.listen,args=(s.p,),daemon=True).start()
     def listen(s,p):
         for l in p.stdout:
@@ -246,6 +248,7 @@ class Overlay(Look):
             s.visit()
         s.w.after(150,s.tick)
     def result(s,r):
+        if r[0]=='tree': s.known[r[1]]=r[2:]; return s.card()
         s.wear.pack_forget()
         if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',DIM,''
         elif r[0]=='worn': h,c,m='Hover an item, press Ctrl+C',DIM,'Compared with what you wear now.'
@@ -257,40 +260,11 @@ class Overlay(Look):
     def hide(s):
         """Down to the title bar and back. An item you check still shows up there."""
         s.small=not s.small; s.body.pack_forget() if s.small else s.body.pack(fill='x'); s.min.config(text='Show' if s.small else 'Hide'); s.title.config(text='PoE2 Respec',fg=DIM)
-    def draw(s,i):
-        """The tree around this step, with the game's own pictures and turned the same way, and the whole tree small in the corner."""
-        c=s.map; MW,MH=(2*x if s.state.get('big') else x for x in(globals()['MW'],globals()['MH'])); c.config(width=MW,height=MH)
-        if s.steps[i][3] not in s.P: return c.pack_forget()
-        P,N=s.P,s.T['nodes']; t=s.steps[i][3]; ring=GOOD if s.steps[i][0]=='take' else BAD; own=s.own(i); mark=landmark(t,own,s.T,P); dark='#0c0e13'
-        p=Paint(MW,MH,BG); p.pill(0,0,MW-1,MH-1,10,dark); k=ZOOM; far=[P[mark][j]-P[t][j] if mark else 0 for j in(0,1)]; mid=[P[t][j]+max(-m,min(m,far[j]/2)) for j,m in((0,(MW/2-70)/k),(1,(MH/2-60)/k))]; x0,y0=MW/2-mid[0]*k,MH/2-mid[1]*k; X=lambda q:(q[0]*k+x0,q[1]*k+y0); near=lambda n,m=40:-m<P[n][0]*k+x0<MW+m and -m<P[n][1]*k+y0<MH+m; R=[e for e in s.roads if near(e[0],200) and near(e[1],200)]; see={n for a,b,_ in R for n in(a,b) if near(n)}|{t}
-        def road(e,c,w): a,b,q=e; p.arc(X(q[0]),q[3]*k,q[1],q[2],c,w) if q else p.line(X(P[a]),X(P[b]),c,w)
-        for on in(0,1):
-            for e in R:
-                if (e[0] in own and e[1] in own)==on: road(e,'#caa557' if on else '#3a4152',3 if on else 1.5)
-        for n in sorted(see,key=lambda n:(n==t,n in own)):
-            x,y=X(P[n]); q=N[str(n)]; r=18 if q.get('isKeystone') else 15 if q.get('isNotable') else 10; r+=4*(n==t); have=n in own; p.disc(x,y,r,CARD); p.pic(x,y,r,q.get('icon')); have or n==t or p.disc(x,y,r,dark,140); p.ring(x,y,r,ring if n==t else GOLD if have else '#4a5266',3 if n==t else 2 if have else 1.5)
-            if n==mark: p.ring(x,y,r+4,FG,1.5)
-        p.ring(*X(P[t]),(24 if N[str(t)].get('isNotable') else 19),ring,2,110)
-        # the corner: your whole tree, and a dot for where this is
-        m=[P[n] for n in own if n in P]+[P[t]]; a,b=min(x for x,_ in m),min(y for _,y in m); W=84; z=(W-16)/max(max(x for x,_ in m)-a,max(y for _,y in m)-b,1); o=MW-W-6; p.pill(o,6,W,W,8,BG); S=lambda n:(o+8+(P[n][0]-a)*z,14+(P[n][1]-b)*z)
-        for e in s.roads:
-            if e[0] in own and e[1] in own: p.line(S(e[0]),S(e[1]),'#caa557',1.2)
-        p.disc(*S(t),4,ring); tag=[]
-        for n,q,col in((t,s.steps[i][1],ring),(mark,mark and N[str(mark)]['name'],FG)):
-            if n is None or not near(n,0): continue
-            f=s.bold; w=f.measure(q)+14; x,y=X(P[n]); up=(n==mark)==(far[1]<0) and y>50 or y>MH-50; x=max(4+w/2,min(MW-4-w/2,x)); y+=-36 if up else 36; p.pill(x-w/2,y-10,w,20,6,dark); tag.append((x,y,q,col))
-        p.pill(6,MH-24,54,18,6,dark); s.pic=p.photo(); c.create_image(0,0,image=s.pic,anchor='nw')
-        for x,y,q,col in tag: c.create_text(x,y,text=q,fill=col,font=s.bold)
-        c.create_text(12,MH-15,anchor='w',text='Smaller' if s.state.get('big') else 'Bigger',fill=DIM,font=('Segoe UI',8))
-    def own(s,i):
-        own={n['id'] for n in s.plan['orig']}|set(s.plan['starts'])
-        for a,_,_,n,*_ in s.steps[:i]: own.add(n) if a=='take' else own.discard(n)
-        return own
     def word(s,i):
         """What to search for in the game's tree. Small passives share their names, so then it is the big one next to it."""
         n=s.steps[i][3]; return s.steps[i][1].split(' (borrowed')[0] if n not in s.P or s.T['nodes'][str(n)].get('isNotable') else s.T['nodes'][str(landmark(n,s.own(i),s.T,s.P))]['name']
     def go(s,d):
-        s.at=max(0,min(s.at+d,len(s.steps))); s.show()
+        s.at=max(0,min(s.at+d,len(s.steps))); s.mid=s.pick=s.over=None; s.show()
         if s.out==s.state.get('out'): s.state['step']=s.at; s.save()
     def copy(s,t=None): s.root.clipboard_clear(); s.root.clipboard_append(t or s.word(s.at)); s.root.update(); s.seq=U.GetClipboardSequenceNumber()
     def keep(s): s.state.update(x=s.w.winfo_x(),y=s.w.winfo_y()); s.save()
