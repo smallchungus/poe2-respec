@@ -32,7 +32,7 @@ class App(Look):
             if n:
                 row=tk.Frame(s.f,bg=BG); row.pack(fill='x',pady=(8,0))
                 for t,v in(('damage',p['dmg']*100),('life',(a/b-1)*100 if b else 0)): s.say(row,'%+.0f%%'%v,13,GOOD if v>=0 else BAD,True,side='left'); s.say(row,t,10,DIM,side='left',padx=(6,18))
-            s.say(s.f,'%d passives to take, %d to refund'%(n,len(p['refund'])) if n else 'Nothing beats the tree you have.',10,DIM,pady=(4,14)); s.main=tk.Frame(s.f,bg=BG); s.main.pack(fill='x')
+            s.say(s.f,'%d passives to take, %d to refund'%(n,len(p['refund']))+(', %d to change'%len(p['change']) if p.get('change') else '') if n or p.get('change') else 'Nothing beats the tree you have.',10,DIM,pady=(4,14)); s.main=tk.Frame(s.f,bg=BG); s.main.pack(fill='x')
             row=tk.Frame(s.f,bg=BG); row.pack(fill='x',pady=(12,0))
             for t,c in os.path.isfile(s.out+'/plan.html') and(('Full plan',lambda:page(s.out+'/plan.html')),('Add to Build Planner',s.planner),('Folder',lambda:os.startfile(s.out))) or(): s.link(row,t,c,DIM,side='left',padx=(0,18))
             for v,f,t in s.better: s.say(s.f,'%s%s, from skills you have:'%(t,' (%+.0f%%)'%((f['best']/f['now']-1)*100) if f['now'] else ''),9,DIM,pady=(14,2)); s.say(s.f,f['text'])

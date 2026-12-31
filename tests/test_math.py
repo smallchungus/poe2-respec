@@ -3,12 +3,12 @@ PART=2/6 in the environment runs the second of six parts, one for each computer 
 import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
 import json,os,re,subprocess,sys,tempfile,time
 from concurrent.futures import ThreadPoolExecutor
-from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports,wearable
+from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports,wearable,worth
 import calc
 from calc import CALCS,lua
 from quests import ROWS
 from search import Search,ids
-from trees import tree as map_
+from trees import placed,tree as map_
 IN=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else ROOT+'/tests/build.xml'
 def rules(combo): lua(ROOT+'/tests/rules.lua',IN=ROOT+'/tests/build.xml',COMBO=combo); return 'rules hold for '+combo
 def agree(seed): # the formula against the same fight played with dice, once more with Jagged Edge on
@@ -63,6 +63,13 @@ def ready(_): # the look at level 80 is at a character with capped resistances, 
     t=tempfile.mkdtemp(); a=grow(ROOT+'/tests/build.xml',t+'/a.xml',LEVEL=80)['need']; b=grow(t+'/a.xml',t+'/b.xml',LEVEL=85)['need']; assert a=={'fire':135,'cold':135,'lightning':135,'chaos':40} and not any(b.values()) and not grow(ROOT+'/tests/build.xml',t+'/c.xml')['need'],(a,b); return 'level 80 has 75%% of each resistance: the practice build lacks %d%% fire'%a['fire']
 def shadow(): # the practice build as an Infiltrator who has not spent a point there
     T=fit('+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read().replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="45406" treeVersion="1_0"/></Tree>\n<Skills ',1); open(T,'w',encoding='utf8').write(x); return T
+def switch(_): # Blade Vortex asks for 41 Intelligence at level 11. An attribute passive you have can change, so with three of those 34 is enough to get it, and the plan changes two of them. With 24 it is not
+    t=tempfile.mkdtemp(); x=open(shadow(),encoding='utf8').read(); r=[]
+    for n in(34,24):
+        f=t+'/%d.xml'%n; y=x.replace('+200 to all Attributes','+200 to Strength\n+200 to Dexterity\n+%d to Intelligence'%(n-11)).replace('level="40" target','level="44" target').replace('nodes="45406" treeVersion="1_0"/>','nodes="45406,10364,55342,17248,53960" treeVersion="1_0"><Overrides><AttributeOverride strNodes="" dexNodes="55342,17248,53960" intNodes=""/></Overrides></Spec>'); assert y.count('AttributeOverride')==1; open(f,'w',encoding='utf8').write(y)
+        r.append('Blade Vortex' in grow(f,t+'/any.xml',GEM=11,NEW='any')['new'])
+    grow(t+'/34.xml',t+'/with.xml',GEM=11,NEW='Blade Vortex'); lua('opt.lua',IN=t+'/with.xml',OUT=t+'/p',TAKE='',POINTS=0,W=.8,COMBO='Viper Strike, Blade Vortex',CLEAR='Blade Vortex'); p=json.load(open(t+'/p.json')); c=[x['name'].split(' to ') for x in p['change']]; assert r==[True,False] and c==[['Dexterity','Intelligence']]*2 and not p['take'] and p['legal'],(r,c,p['legal'])
+    s=placed(p,map_('Shadow','Infiltrator'))[1]; w=worth(t+'/with.xml',s,'Viper Strike, Blade Vortex','Blade Vortex'); assert [x[0] for x in s]==['change']*len(c) and ['Intelligence','34','39'] in w[0]['stats'],(s,w); return '34 Intelligence and three attribute passives: %s for Blade Vortex'%', '.join(' to '.join(x) for x in c)
 def extras(_): # a buff that fits, ascendancy points in order, and runes, each with what it adds
     k=dict(COMBO="Whirling Blades, Viper Strike, Viper's Bite, Dagger Stab x2",CLEAR='Fire Trap, Dagger Stab x4',W=.5); T=fit('+500 to Spirit\n+200 to all Attributes',tempfile.mkdtemp()+'/x.xml'); x=open(T,encoding='utf8').read()
     x=x.replace('<Skills ','<Tree activeSpec="1"><Spec ascendClassId="2" ascendancyInternalId="Shadow2" classId="4" classInternalId="4" nodes="" treeVersion="1_0"/></Tree>\n<Skills ',1).replace('<ItemSet ','<Item id="4">Rarity: RARE\nTest Gloves\nGauze Wraps\nImplicits: 0\n+10 to maximum Life</Item>\n<ItemSet ',1).replace('</ItemSet>','<Slot name="Gloves" itemId="4"/></ItemSet>',1); open(T,'w',encoding='utf8').write(x); b,_,more=buffs(T,2,GEM=8,**k); n=[y['skill'] for y in b]; assert 'Jagged Edge' in n and 'Withering Presence' in n,n # one before and one after the buffs that bring a second skill along
@@ -121,7 +128,7 @@ C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,extras,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
+        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(f,0) for f in(ready,switch,extras,used,recalls,orders,twice,finder,wish,audit,gems)]+[(tree,i) for i in range(6)]+[(rules,c) for c in C[::-1]]+[(f,0) for f in(weapons,worn,late,hexes,beam,gas,dusk,every,few,finds)]+[(shades,i) for i in(0,1,2,4)]+[(f,0) for f in(darts,lashes,marks,applied,once,spirit,hurt,lines,rulebook,quests)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]; JOBS=JOBS[n-1::of] # the slowest ones first, so that parts take the same time
         if any(f is tree for f,_ in JOBS): best=ex.submit(pick,IN,None,None)
         def timed(f,x): t=time.time(); r=f(x); return '%s  (%s, %.0f s)'%(r,f.__name__,time.time()-t)
         for f,j in [(f,ex.submit(timed,f,x)) for f,x in JOBS]:

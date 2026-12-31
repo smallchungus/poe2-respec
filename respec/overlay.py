@@ -8,7 +8,7 @@ from calc import H,ROOT,WEIGHT
 from trees import landmark
 from treemap import Map
 import connect,quests as Q
-from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,LEAST,LINE,WIDE,doing
+from look import BAD,BG,CARD,DIM,FG,GOLD,GOOD,INK,LEAST,LINE,WIDE,doing
 from paint import Paint
 PY=os.path.join(os.path.dirname(sys.executable),'python.exe'); U=ctypes.windll.user32
 MIX=GOLD
@@ -154,16 +154,17 @@ class Overlay(Map):
         s.chart(i,now); f=tk.Frame(s.view,bg=BG); f.pack(fill='x',pady=(10,0)); s.about(f,i,now) if i<n else s.say(f,'All done.',13,GOOD,True)
     def about(s,f,i,now):
         """What a step is, and what it does for you."""
-        a,name,text,t,*w=s.steps[i]; c=GOOD if a=='take' else BAD; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=s.width-60); s.say(r,name,13,FG,True,wrap=s.width-60)
+        a,name,text,t,*w=s.steps[i]; c=INK[a]; d=(s.plan.get('each') or [None]*(i+1))[i]; r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(0,6)); p=Paint(46,46,BG); p.pic(23,23,20,s.T['nodes'].get(str(t),{}).get('icon')); p.ring(23,23,21,c,2.5); l=tk.Label(r,bg=BG,bd=0); l.image=p.photo(); l.config(image=l.image); l.pack(side='left',padx=(0,12)); r=tk.Frame(r,bg=BG); r.pack(side='left',fill='x'); s.say(r,a.title()+(' %d of %d'%tuple(sum(x[0]==a for x in s.steps[:k]) for k in(i+1,now)) if i<now else ''),9,c,True,wrap=s.width-60); s.say(r,name,13,FG,True,wrap=s.width-60)
         for l,v in lines(text,d): s.line(l,v,DIM,DIM if v=='not counted' else FG,size=9,pady=(0,1),at=f)
-        if d and a=='take': r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
+        if d and a!='refund': r=tk.Frame(f,bg=BG); r.pack(fill='x',pady=(3,0)); [s.say(r,'%s %+.1f%%'%(t.split()[0].replace('Effective','Life'),k),10,GOOD if k>0 else BAD,True,side='left',padx=(0,16)) for t,_,k in changes(d)] or s.say(r,'On the way to %s'%d['to'] if d.get('to') else 'No change by itself',9,DIM)
+        if a=='change': s.say(f,'Change it in the refund window. Everything behind it stays.',9,DIM,pady=(6,0))
         if w and w[0]: s.say(f,w[0][:1].upper()+w[0][1:],9,DIM,pady=(6,0))
     def listed(s,now):
         """Every step on one page. A click opens it on the map."""
         for k,(a,name,*_) in enumerate(s.steps):
             if k==now: s.head('Next levels')
-            elif k<now and (not k or a!=s.steps[k-1][0]): s.head('Refund' if a=='refund' else 'Take')
-            r=tk.Frame(s.view,bg=CARD if k==s.at else BG); r.pack(fill='x'); [(l.config(cursor='hand2'),l.bind('<Button-1>',lambda e,k=k:(setattr(s,'list',False),s.go(k-s.at)))) for l in(s.say(r,a.title(),9,GOOD if a=='take' else BAD,side='left',padx=(6,0)),s.say(r,name,9,FG if k>=s.at else DIM,side='left',padx=(10,0)))]; r.winfo_children()[0].config(width=7)
+            elif k<now and (not k or a!=s.steps[k-1][0]): s.head(a.title())
+            r=tk.Frame(s.view,bg=CARD if k==s.at else BG); r.pack(fill='x'); [(l.config(cursor='hand2'),l.bind('<Button-1>',lambda e,k=k:(setattr(s,'list',False),s.go(k-s.at)))) for l in(s.say(r,a.title(),9,INK[a],side='left',padx=(6,0)),s.say(r,name,9,FG if k>=s.at else DIM,side='left',padx=(10,0)))]; r.winfo_children()[0].config(width=7)
     def gems(s):
         g=s.coach['gems']; todo=[d for d in g.get('todo') or [] if d['gain']!='small']; s.head('Do next' if todo else 'All good. Nothing to change.')
         for k,d in enumerate(todo[:5],1): s.line('%d.  %s'%(k,d['text']),d['gain'],bold=k==1,rfg=GOOD,url=d['url'],pady=(0,0 if d['note'] else 4)); d['note'] and s.say(s.view,'      '+d['note'],9,DIM,pady=(0,4))

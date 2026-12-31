@@ -2,7 +2,7 @@
 import time,tkinter as tk
 from tkinter import font as fonts
 from paint import pill
-BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95a5','#ecc56c','#5fdc92','#ff8080'
+BG,CARD,LINE,FG,DIM,GOLD,GOOD,BAD='#14161c','#242936','#343b4b','#f4f2ed','#8f95a5','#ecc56c','#5fdc92','#ff8080'; INK=dict(take=GOOD,refund=BAD,change=GOLD) # the colour of each kind of step
 WIDE,LEAST=372,324; VERSION='0.6.0'
 def doing(q,say,since):
     """What to show while a plan is being made, and its color. Nobody has to wait for what comes after the final list, so that is without the seconds."""

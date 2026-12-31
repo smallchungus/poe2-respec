@@ -1,4 +1,4 @@
--- What each step of a plan does for this character, every one on top of the ones before it. env: IN build, COMBO, CLEAR, STEPS like "+123,-456,+789:Strength"
+-- What each step of a plan does for this character, every one on top of the ones before it. env: IN build, COMBO, CLEAR, STEPS like "+123,-456,+789:Strength,=12:Strength", with = for an attribute passive you have and change
 -- With QUESTS=1 it first prints what every quest reward does, option by option: QUEST|passive|1 if you have it|name|lines|..., then the same as after STEP, and ASC|ascendancy points spent.
 -- STEP|boss before|after|packs before|after|effective life before|after|name=before=after;... of what moved most|lines that are not in the math
 dofile((LIB:gsub('lib.lua','core.lua')))
@@ -15,6 +15,6 @@ if os.getenv("QUESTS") then local asc,like=0,nil for _,n in pairs(sp.nodes) do i
   for _,q in pairs(sp.nodes) do if q.isQuestReward then for i,o in ipairs(q.options and q.options[1] and q.options or {{name=q.dn,stats=q.sd}}) do local ml=new("ModList") for _,l in ipairs(o.stats) do local t,rest=modLib.parseMod(l) for _,m in ipairs(not rest and t or {}) do ml:AddMod(m) end end
     local n=setmetatable({modList=ml,finalModList=ml,id=900000+i,sd=o.stats,dn=o.name,alloc=false},{__index=like}) print(string.format("QUEST|%d|%s|%s|%s|%s",q.id,q.alloc and "1" or "",o.name,table.concat(o.stats," / "),row(score(q.alloc and {} or {addNodes={[n]=true}}),o.stats))) end end end end
 local add,rem={},{}
-for sign,id,attr in (os.getenv("STEPS") or ""):gmatch("([+-])(%d+):?(%a*)") do local n=assert(sp.nodes[tonumber(id)],"no such passive") for i,a in ipairs{"Strength","Dexterity","Intelligence"} do if a==attr and n.isAttribute then sp:SwitchAttributeNode(n.id,i) n=sp.nodes[n.id] end end
-  if sign=="+" then if rem[n] then rem[n]=nil else add[n]=true end else if add[n] then add[n]=nil else rem[n]=true end end
+for sign,id,attr in (os.getenv("STEPS") or ""):gmatch("([+=-])(%d+):?(%a*)") do local n=assert(sp.nodes[tonumber(id)],"no such passive") for i,a in ipairs{"Strength","Dexterity","Intelligence"} do if a==attr and n.isAttribute then sp:SwitchAttributeNode(n.id,i) n=sp.nodes[n.id] end end
+  if sign=="=" then rebuild() out() CF=build.calcsTab:GetMiscCalculator() elseif sign=="+" then if rem[n] then rem[n]=nil else add[n]=true end else if add[n] then add[n]=nil else rem[n]=true end end
   local r=score({addNodes=add,removeNodes=rem}) print("STEP|"..row(r,n.sd)) now=r end

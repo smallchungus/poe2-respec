@@ -34,7 +34,7 @@ local WORDS,use={"Impal","Poison","Trap","Hazard","Shade","Darkness","Ambush","S
 local now,every=measure({}),{} for _,list in pairs(data.uniques) do for _,raw in pairs(type(list)=="table" and list or {}) do if type(raw)=="string" then every[#every+1]=raw end end end table.sort(every) -- every share has to see the same order, or some are left out
 for n,raw in ipairs(every) do if n%of==sh then pcall(function() local x=new("Item"):Item("Rarity: UNIQUE\n"..raw) if not x.base then return end x:BuildModList() local lv=num(x.requirements and x.requirements.level) local best
   for _,name in ipairs(names) do if IT:IsItemValidForSlot(x,name) and (not name:find("Weapon") or x.type==IT.items[IT.slots[name].selItemId].type) then local v,d,e=0,0,0 if lv<=LV then local r=measure({repSlotName=name,repItem=x}) for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.d[i],now.d[i]) end e=.5*(ln(r.ehp,now.ehp)+ln(r.hit,now.hit)) v=W*d+(1-W)*e
-      for _,a in ipairs{"Str","Dex","Int"} do local m=num(r.o["Req"..a])-num(r.o[a]) if m>0 and m>num(now.o["Req"..a])-num(now.o[a]) then v=nil end end end -- not enough of an attribute to wear it
+      if lacks(r.o)>lacks(now.o) then v=nil end end -- not enough of an attribute to wear it
     if v and (not best or v>best[1]) then best={v,name,d,e} end end end
   if not best or lv>LV then return end local line,many=nil,0 for _,m in ipairs(x.explicitModLines or {}) do for w in pairs(use) do if m.line:find(w) and not m.line:find(" on [Yy]ou") and not m.line:find("^Cannot be") and not m.line:find("^Immun") then line=line or m.line many=many+1 end end end
   for _,m in ipairs(x.explicitModLines or {}) do if m.line:find("^You have no ") or m.line:find("^Your .* zero") then line=m.line end end -- the price comes first
