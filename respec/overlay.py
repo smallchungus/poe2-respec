@@ -192,7 +192,7 @@ class Overlay(Map):
         for d in (g.get('cheap') or [])[:3]: s.line('%s: %s'%(d['on'],d['name']),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=0); s.say(s.view,d['why'],9,DIM,pady=(0,4))
         if B or g['uniques']: s.head('Buy')
         for d in B[:2]:
-            n,old=s.swap(d); s.line(n,d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,' '.join([old]+['Then on %s: %s.'%(t,x) for t,x in d.get('play') or []]),9,DIM,pady=(0,5))
+            n,old=s.swap(d); s.line(n,d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,' '.join([old,*filter(None,[d.get('beat')])]+['Then on %s: %s.'%(t,x) for t,x in d.get('play') or []]),9,DIM,pady=(0,5))
         for d in g['uniques'][:3]: n,old=s.swap(d); s.line(n,d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=0); s.say(s.view,old,9,DIM,pady=(0,5))
         A=[d for d in g.get('armour') or [] if d['gain']][:2]
         if g['lines'] or A: s.head('Look for')

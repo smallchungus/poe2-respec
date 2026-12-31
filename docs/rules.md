@@ -60,7 +60,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Cobra Lash jumps from a Poisoned enemy to 4 to 6 more, depending on its level, and copies the regular Poison of the first one to all of them. The first one keeps it, so Viper's Bite works right after. If the Poisoned one dies first or its Poison runs out, there is nothing to copy, and you Poison the next one with Viper Strike.
 - [x] Pestilent Volley leaves a gas cloud on a Poisoned enemy, and Fire Trap blows it up.
 - [x] Herald of Plague: when a Poisoned enemy dies, its Poison goes to 4 enemies next to it. Nothing on a boss without other enemies.
-- [x] Plague Bearer saves up 6% of your Poison damage and lets it go on the next pack.
+- [x] Plague Bearer saves up 6% of your Poison damage. You let it go on the next pack or on the boss, but only where that is worth the second it takes. Its own Poison does not fill it again.
 - [x] Ravenous Swarm keeps enemies within 4 metres Poisoned for you.
 - [ ] Contagion copies Poison when its target dies.
 
