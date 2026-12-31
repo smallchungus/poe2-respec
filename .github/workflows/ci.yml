@@ -14,8 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:   # test_overlay.py, test_map.py and test_app.py are not here: they need the finished plan of a real character
-          - name: math
-            run: python tests/test_math.py
+          - {name: math 1, part: 1/6, run: python tests/test_math.py}
+          - {name: math 2, part: 2/6, run: python tests/test_math.py}
+          - {name: math 3, part: 3/6, run: python tests/test_math.py}
+          - {name: math 4, part: 4/6, run: python tests/test_math.py}
+          - {name: math 5, part: 5/6, run: python tests/test_math.py}
+          - {name: math 6, part: 6/6, run: python tests/test_math.py}
           - name: quick
             run: |
               choco install ffmpeg -y --no-progress | tail -1
@@ -43,6 +47,7 @@ jobs:
         shell: bash
         env:
           PYTHONUTF8: "1"
+          PART: ${{ matrix.part || '1/1' }}
           TEMP: ${{ runner.temp }}   # the usual one has a short name, RUNNER~1, and then setup does not find the open app
           TMP: ${{ runner.temp }}
 

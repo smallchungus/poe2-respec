@@ -1,6 +1,7 @@
-"""python tests/test_math.py [BUILD.xml] : every check of the combo math, side by side. About two minutes. Run it after any change to rules.lua, core.lua or packs.lua, and after a new Path of Building."""
+"""python tests/test_math.py [BUILD.xml] : every check of the combo math, side by side. About two minutes. Run it after any change to rules.lua, core.lua or packs.lua, and after a new Path of Building.
+PART=2/6 in the environment runs the second of six parts, one for each computer on GitHub."""
 import os,sys; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[ROOT+'/respec',ROOT+'/tools']
-import json,os,re,subprocess,sys,tempfile
+import json,os,re,subprocess,sys,tempfile,time
 from concurrent.futures import ThreadPoolExecutor
 from ask import ascend,buffs,grow,names,pick,priority,rewards,shopping,supports,wearable
 import calc
@@ -116,8 +117,10 @@ C=['Fire Trap, Concussive Trap x2, Dagger Stab x4','Freezing Mark, Freezing Trap
 if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
-        best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(lashes,0),(marks,0),(applied,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
-            try: print('ok  ',j.result())
-            except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
+        n,of=map(int,os.environ.get('PART','1/1').split('/')); JOBS=[(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(lashes,0),(marks,0),(applied,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]; JOBS=JOBS[n-1::of]
+        if any(f is tree for f,_ in JOBS): best=ex.submit(pick,IN,None,None)
+        def timed(f,x): t=time.time(); r=f(x); return '%s  (%s, %.0f s)'%(r,f.__name__,time.time()-t)
+        for f,j in [(f,ex.submit(timed,f,x)) for f,x in JOBS]:
+            try: print('ok  ',j.result(),flush=True)
+            except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:],flush=True)
     raise SystemExit(bad and '%d checks failed'%bad)
