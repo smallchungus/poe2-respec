@@ -1,5 +1,5 @@
 -- Looks for a stronger combo made of skills this build already has. env: IN build, COMBO what you press now (may be empty)
--- With KIND=pack it looks for the one that clears packs fastest instead, out of skills you can use while walking. CLEAR is what you press now.
+-- With KIND=pack it looks for the one that clears packs fastest instead, with at most one skill that you have to stop walking for. CLEAR is what you press now.
 -- It never asks for more standing still, longer runs of it, or less dodging than the combo you typed. With nothing typed the limit is 4 hits in a row before you can move.
 -- It also stays playable: no more different skills than you typed, or 4 on a boss and 3 on packs if that is more.
 -- To go faster, several of these run side by side: PART n of OF gives its share of all sets of two and three skills a quick score, and works on from the best ones. CAP is when to stop, in seconds.
@@ -13,20 +13,20 @@
 dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
 local SHARE=tonumber(os.getenv("SHARE") or "") local PART,OF,CAP=tonumber(os.getenv("PART") or ""),tonumber(os.getenv("OF") or 1),tonumber(os.getenv("CAP") or 45) local WITH,EXTRA={},{} for n in (os.getenv("WITH") or ""):gmatch("[^|]+") do WITH[#WITH+1]=n end for n in (os.getenv("EXTRA") or ""):gmatch("[^|]+") do EXTRA[n]=true end
 MEMO={} local T0=os.clock()-1 local kind=os.getenv("KIND")=="pack" and "pack" or "boss" local PACK=kind=="pack" local text=os.getenv(PACK and "CLEAR" or "COMBO") if text=="" then text=nil end local typed=text~=nil
-dofile(HERE.."/climb.lua") local can,seen=pressable(kind)
+dofile(HERE.."/climb.lua") local can,seen,stands=pressable(kind) local function stops(set) local n=0 for k in pairs(set) do n=n+(stands[k] and 1 or 0) end return n>1 end
 if #can==0 and not typed then print("RES none") return end
 local strong for _,f in ipairs(ALL) do if seen[f.name] and (not strong or f.d>strong.d) then strong=f end end
 local C=climber(text or PACK and can[1] or strong.name.." x4",kind,typed and not os.getenv("LOOSE"),EXTRA) local base,now,memo,MANY=C.base,C.now,C.memo,C.many local blocks,limits,rate,key,getter,climb,show=C.blocks,C.limits,C.rate,C.key,C.getter,C.climb,C.show
 local names={} for _,p in ipairs(base.parts) do names[p.name]=not p.dart or nil if not p.dart and not seen[p.name] then can[#can+1]=p.name seen[p.name]=true end end
 -- add, drop or swap one skill at a time until nothing helps. ponytail: a trio that only pays off together can be missed
-local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] then t[#t+1]=n end end WITH=t end for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end
+local function whole(set) for _,n in ipairs(WITH) do if not set[n] then return false end end return true end if PACK then local t={} for _,n in ipairs(WITH) do if seen[n] and not stands[n] then t[#t+1]=n end end WITH=t end for _,n in ipairs(WITH) do assert(seen[n],"USERMSG There is no skill called \""..n:sub(1,40).."\" that you can press.") names[n]=true end
 if not typed and #WITH>0 then names={} for _,n in ipairs(WITH) do names[n]=true end end
 local best=climb(names)
 -- The k best sets of skills out of what all parts found. t: the best ones of this part. Says what the last of those k scores, and which ones this part should work on.
 local function heard(k,t) local m={} for i=1,math.min(k,#t) do m[i]=t[i].o>-1e8 and string.format("%.17g=%s",t[i].o,key(t[i].set)) or nil end if OF<2 then local L={} for i=1,#m do L[i]=t[i].set end return -1e99,L end
   io.stdout:write("\nASK|",k,"|",table.concat(m,"|"),"\n") io.stdout:flush() local least,sets=io.read("*l"):match("^(.-)|(.*)$") local L={} for x in sets:gmatch("[^|]+") do local set={} for n in (x..", "):gmatch("(.-), ") do set[n]=true end L[#L+1]=set end return tonumber(least),L end
 if PART then local list,i,mine,every,round={},0,nil,0,tonumber(os.getenv("ROUND") or "") table.sort(can) local room=MANY-#WITH local good=os.getenv("SETS") if good then local t={} for x in good:gmatch("[^|]+") do t[x]=true end good=t end local fresh={} for x in (os.getenv("FRESH") or ""):gmatch("[^|]+") do fresh[x]=true end
-  local function seed(...) local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end every=every+1 if good and not good[key(set)] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
+  local function seed(...) local set={} for _,n in ipairs(WITH) do set[n]=true end for _,n in ipairs{...} do set[n]=true end if stops(set) then return end every=every+1 if good and not good[key(set)] then local new=round and every%5==round%5 for n in pairs(set) do new=new or fresh[n] end if not new then return end end i=i+1
     if i%OF==PART and os.clock()-T0<CAP*.6 then list[#list+1]=climb(set,nil,{}) end end
   if room>1 then for x=1,#can do for y=x+1,#can do seed(can[x],can[y]) if room>2 then for z=y+1,#can do seed(can[x],can[y],can[z]) end end end end elseif room>0 then for _,n in ipairs(can) do seed(n) end end
   local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do if not p.dart then set[p.name]=true fit=fit and seen[p.name] end end
@@ -35,7 +35,7 @@ if PART then local list,i,mine,every,round={},0,nil,0,tonumber(os.getenv("ROUND"
   if PART>0 or not typed then best={o=-1e9,set={}} end if mine and mine.o>best.o then best=mine end local _,sets=heard(PACK and 10 or 16,list)
   for _,set in ipairs(sets) do if os.clock()-T0>CAP*.8 then break end local r=climb(set) if r.o>best.o then best=r end end SAME=best.o<heard(1,{best}) if os.getenv("TIMES") then print(string.format("TIMES|%d|%d|%.1f",i,#list,os.clock()-T0-1)) end end
 -- like a chess program: a quick look at every change, a longer one at the best few and at every added skill, since those need the counts to shift, and then every start for the best three
-local turn=0 while not SAME do local list,top={},best local function but(add,rem) if SHARE then turn=turn+1 if turn%OF~=SHARE then return end end local t,n={},0 for k in pairs(best.set) do if k~=rem then t[k]=true n=n+1 end end if add then t[add]=true n=n+1 end if os.clock()-T0>CAP or n<1 or n>MANY or not whole(t) then return end
+local turn=0 while not SAME do local list,top={},best local function but(add,rem) if SHARE then turn=turn+1 if turn%OF~=SHARE then return end end local t,n={},0 for k in pairs(best.set) do if k~=rem then t[k]=true n=n+1 end end if add then t[add]=true n=n+1 end if os.clock()-T0>CAP or n<1 or n>MANY or not whole(t) or stops(t) then return end
     local more={} if rem then local b={} for _,x in ipairs(best.b or {}) do if x[1]~=rem then b[#b+1]=x elseif add then b[#b+1]={add,x[2]} end end more[1]=b else for j=1,#(best.b or {})+1 do local b={unpack(best.b or {})} table.insert(b,j,{add,1}) more[j]=b end end
     local r=climb(t,nil,more) if r.b then r.first=add and not rem list[#list+1]=r end end
   for _,n in ipairs(can) do if best.set[n] then but(nil,n) else but(n) for m in pairs(best.set) do but(n,m) end end end table.sort(list,function(a,b) return a.o>b.o end)

@@ -76,6 +76,12 @@ def orders(_): # the best ascendancy does not depend on the order in which you p
 def darts(_): # Target: The Lord's Labyrinth: a Dart Trap goes off with every Trap, wherever a combo is played, and you never have to press it
     T=shadow(); a,b=(re.search(r'^SCORE ([^|]*)\|([\d.]+)\|',lua('rescore.lua',IN=T,COMBO='Fire Trap x2',ASCEND='Infiltrator '+s),re.M).groups() for s in('56451:1','38263:1')); more=float(b[1])/float(a[1])-1
     assert b[0]=='Fire Trap x2' and .05<more<.3,(a,b); return 'a dart with every Fire Trap adds %.0f%%'%(100*more)
+def lashes(_): # Cobra Lash copies regular Poison to the pack and takes none away, so Viper's Bite still has it (patch 1.0.1)
+    T=fit('+200 to all Attributes\n400% increased Magnitude of Poison you inflict',tempfile.mkdtemp()+'/x.xml'); k=dict(IN=T,LEVEL=45,NEW="Viper Strike|Viper's Bite|Cobra Lash"); r=lambda **c:float(re.search(r'^SCORE [^|]*\|([\d.]+)\|',lua('rescore.lua',**k,**c),re.M)[1])
+    a,b=r(COMBO="Viper Strike, Cobra Lash, Viper's Bite"),r(COMBO="Viper Strike, Viper's Bite, Cobra Lash"); c,d=r(CLEAR='Viper Strike, Cobra Lash'),r(CLEAR='Cobra Lash x2'); assert abs(a/b-1)<.1 and c>d*1.15,(a,b,c,d); return 'Cobra Lash before or after the bite: %.0f and %.0f. With Poison to copy, packs go %.1f times as fast'%(a,b,c/d)
+def applied(_): # a tree is worth the same when it is only looked at and when it is really taken. The Leylines, one of several choices of a passive, give Runic Ward for your body armour
+    T=shadow(); x=open(T,encoding='utf8').read(); y=x.replace('<ItemSet ','<Item id="4">Rarity: RARE\nTest Vest\nLeather Vest\nImplicits: 0\n100% increased Evasion Rating</Item>\n<ItemSet ',1).replace('<Slot name="Weapon 1" ','<Slot name="Body Armour" itemId="4"/><Slot name="Weapon 1" ',1); assert y.count('itemId="4"')==1; open(T,'w',encoding='utf8').write(y); o=tempfile.mkdtemp()+'/o'
+    t=lua('opt.lua',IN=T,OUT=o,ASCEND='Infiltrator 15622:1',TAKE='10364',POINTS=1,COMBO='Fire Trap, Dagger Stab x4',CLEAR='Fire Trap x2'); a,b=map(float,re.search(r'search=(\S+) real=(\S+)',t).groups()); w=lua('rescore.lua',IN=o+'.xml',COMBO='Fire Trap'); assert abs(a-b)<.001 and b>.001,(a,b); return 'a tree that is taken is worth what the search said: %.4f and %.4f'%(a,b)
 def recalls(_): # with the key presses of the last time, half the work finds the same ascendancy sets
     T=shadow(); k=dict(W=.8,COMBO="Viper Strike, Viper's Bite, Shrapnel Trap, Shroud",CLEAR='Fire Trap, Dagger Stab x4'); a=ascend(T,4,**k); b=ascend(T,4,a['prior'],a['orders'],ROUND=2,**k); A,B=({(d['for'],d['name']):d['v'] for d in x['plan']+x['others']} for x in(a,b)); assert A.keys()==B.keys() and min(B[i]-A[i] for i in A)>-.02,(A,B); return 'the same %d ascendancy sets, at worst %.1f%% lower'%(len(A),-100*min(B[i]-A[i] for i in A))
 def wish(_): # skills you ask for are in the answer, and one only stays new if it earns its place
@@ -108,7 +114,7 @@ if __name__=='__main__':
     bad=0; os.chdir(tempfile.gettempdir()) # it has to work from any folder
     with ThreadPoolExecutor(max(2,min(8,(os.cpu_count() or 4)//2))) as ex:
         best=ex.submit(pick,IN,None,None)
-        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
+        for f,j in [(f,ex.submit(f,x)) for f,x in [(finder,0),(wish,0),(twice,0),(gems,0),(extras,0),(orders,0),(darts,0),(lashes,0),(applied,0),(recalls,0),(audit,0),(gas,0),(beam,0),(hexes,0),(late,0),(dusk,0),(shades,0),(shades,1),(shades,2),(shades,4),(once,0),(weapons,0),(spirit,0),(hurt,0),(worn,0),(lines,0),(rulebook,0),(quests,0),(finds,0),(used,0),(few,0),(every,0)]+[(points,i) for i in range(len(SETS))]+[(agree,i) for i in(1,2,3,4,5)]+[(rules,c) for c in C]+[(tree,i) for i in range(6)]]:
             try: print('ok  ',j.result())
             except (Exception,SystemExit) as e: bad+=1; print('FAIL',f.__name__,str(e)[-300:])
     raise SystemExit(bad and '%d checks failed'%bad)

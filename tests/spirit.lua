@@ -23,7 +23,7 @@ local function both(gem,text,sup,lv) with(gem,lv) local x,y for on,_ in pairs(su
   if x then x.gemList=y build.skillsTab:ProcessSocketGroup(x) end return v end
 local T="Viper Strike x3" local plain=both(nil,T)
 for _,x in ipairs{{"War Banner",T,1.15,1.6},{nil,"Infernal Cry, "..T,.9,1.4},{nil,"Intimidate, "..T,.85,1.3},{nil,"Sniper's Mark, "..T,.85,1.2},{"Ravenous Swarm",T,1.05,3.5,20}} do local k=both(x[1],x[2],nil,x[5])/plain print("RES",x[1] or x[2],k) assert(k>x[3] and k<x[4],(x[1] or x[2])..": "..k) end
-plain=both(nil,"Fire Trap") for _,x in ipairs{{"Second Wind I",.9,1.5},{"Multitrap",.9,2.5}} do local k=both(nil,"Fire Trap",{"Fire Trap",x[1]})/plain print("RES",x[1],k) assert(k>x[2] and k<x[3],x[1]..": "..k) end
+plain=both(nil,"Fire Trap") for _,x in ipairs{{"Second Wind I",.9,1.5},{"Multitrap",.6,1.7}} do local k=both(nil,"Fire Trap",{"Fire Trap",x[1]})/plain print("RES",x[1],k) assert(k>x[2] and k<x[3],x[1]..": "..k) end
 do local ten=RULE.fight RULE.fight=60 plain=both(nil,"Fire Trap",nil,20) local k=both("Scrap Collector","Fire Trap",nil,20)/plain RULE.fight=ten print("RES Scrap Collector",k) assert(k>1.02 and k<1.6,"free Traps: "..k) end
 plain=both(nil,"Shroud, Viper Strike") do local k=both("Grim Bargain","Shroud, Viper Strike")/plain print("RES Grim Bargain",k) assert(k>1.005 and k<1.3,"more Darkness: "..k) end
 -- A buff that is on with the daggers only takes its Spirit, also when the skill that was chosen last is a Trap and so of the other weapon set

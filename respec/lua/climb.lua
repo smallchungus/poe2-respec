@@ -1,9 +1,9 @@
 -- Looks for the best order and the best counts of a set of skills. For combos.lua, and for buffs.lua, where every ascendancy gets the order that is best for it.
 -- text: the combo to start from. typed: you gave it, so another one may not make you stand still longer or dodge less. extra: skills that you do not have yet.
--- skills you press: not the ones that are always on, that packs() lets go by itself, that go off by themselves, or that are the second half of another skill. A Trap's hit counts as pressing the Trap.
-function pressable(kind) local PACK=kind=="pack" local can,seen={},{} for _,f in ipairs(ALL) do if not seen[f.name] then local k=G[f.g].displaySkillList[f.a] local t=k and k.skillTypes or {}
+-- stands: the ones you have to stop for, of which a pack is worth one at most. skills you press: not the ones that are always on, that packs() lets go by itself, that go off by themselves, or that are the second half of another skill. A Trap's hit counts as pressing the Trap.
+function pressable(kind) local PACK=kind=="pack" local can,seen,stands={},{},{} for _,f in ipairs(ALL) do if not seen[f.name] then local k=G[f.g].displaySkillList[f.a] local t=k and k.skillTypes or {}
   local e=k and k.activeEffect local gd=e and e.srcInstance and e.srcInstance.gemData local half=gd and gd.grantedEffectId and gd.grantedEffectId~=e.grantedEffect.id and not t[SkillType.Trapped]
-  if k and not half and not (PACK and t[SkillType.AppliesCurse] and not t[SkillType.Mark]) and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then local s=PACK and setcombo(f.name,kind) if not PACK or not s.parts[1].still then seen[f.name]=true can[#can+1]=f.name end end end end return can,seen end
+  if k and not half and not (PACK and t[SkillType.AppliesCurse] and not t[SkillType.Mark]) and not AIDS[e.grantedEffect.id] and not t[SkillType.Persistent] and not t[SkillType.HasReservation] and (not t[SkillType.Triggered] or t[SkillType.Trapped]) then seen[f.name]=true can[#can+1]=f.name stands[f.name]=PACK and setcombo(f.name,kind).parts[1].still or nil end end end return can,seen,stands end
 -- C: what it gives back, see its end
 function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra or {} local base=setcombo(text,kind) C.base=base local function size(s) local n=0 for _,p in ipairs(s.parts) do n=n+(p.dart and 0 or 1) end return n end
   -- a combo is a list of blocks {skill, times}. Skill 0 is half a second of dodging.
