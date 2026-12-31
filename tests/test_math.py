@@ -41,7 +41,7 @@ def weapons(_): # every weapon you can use, really put on and taken off again. S
     x=open(ROOT+'/tests/build.xml',encoding='utf8').read().replace('<Input name="enemyIsBoss"','<Input name="customMods" string="+200 to all Attributes"/><Input name="enemyIsBoss"'); IN=tempfile.mkdtemp()+'/x.xml'; open(IN,'w',encoding='utf8').write(x)
     with ThreadPoolExecutor(2) as ex: a,b=ex.map(lambda n:wearable(IN,'Fire Trap x2, Dagger Stab x4','Fire Trap',.5,n,EVERY=1),(1,3))
     by={d['name']:d for d in a['bases']}; c,u=by['Conduit Trap'],by['Urn Trap']; assert a==b and any(c['press']+u['press']) and c['boss']>.1>u['boss'] and 'Conduit' in c['why'] and 'Release Toxins' in u['why'] and abs(c['life'])<.05,(c,u,a==b); return '%d weapons, each with its own combo'%len(a['bases'])
-def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml',NEW="Infernal Cry|Intimidate|Sniper's Mark"); return 'spirit gems that need more than a number hold'
+def spirit(_): lua(ROOT+'/tests/spirit.lua',IN=ROOT+'/tests/build.xml',NEW="Infernal Cry|Intimidate|Sniper's Mark|Blade Vortex"); return 'spirit gems that need more than a number hold'
 def hurt(_): lua(ROOT+'/tests/hurt.lua',IN=ROOT+'/tests/build.xml'); return 'bonuses for after a hit count for defences only'
 def worn(_): # the item check: it knows what you wear from an import, and says what changes
     ring=dict(id='a',inventoryId='Ring',frameType=2,name='Test Loop',typeLine='Iron Ring',baseType='Iron Ring',ilvl=30,explicitMods=['+40 to maximum Life']); f=tempfile.mkdtemp()+'/worn.json'; text='Item Class: Rings\1Rarity: Rare\1Other Loop\1Iron Ring\1--------\1Item Level: 30\1--------\1+%d to maximum Life'
