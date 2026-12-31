@@ -8,7 +8,7 @@ from concurrent.futures import Future,ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
 from advice import gearlist,gemlist,joined,keys,trade
-from ask import ascend,better,buffs,grow,missing,names,packed,pick,priority,rewards,shopping,supports,toohigh,wearable,worth
+from ask import ascend,better,buffs,deeper,grow,missing,names,packed,pick,priority,rewards,shopping,sockets,supports,toohigh,wearable,worth
 from calc import CALCS,ROOT,WEIGHT,lua,read,rush,warm
 from report import report,scores
 from search import Search,columns,ids,moved
@@ -180,7 +180,7 @@ def main():
         try: c=connect.character(json.load(open(a.build,encoding='utf8'))['name']); a.build=O+'/input.json'; json.dump(c,open(a.build+'.tmp','w',encoding='utf8')); connect.swap(a.build+'.tmp',a.build)
         except SystemExit as e: note=str(e)+' This plan uses the character from last time.'
     if a.gem and a.build.endswith('.json'): a.gem=max(a.gem,connect.gemlevel(json.load(open(a.build,encoding='utf8'))))
-    IN=read(a.build,O)
+    IN=read(a.build,O); sockets(IN)
     shown=dict(note=note)
     one=threading.Lock()
     def put(**k):
@@ -232,8 +232,8 @@ def main():
             if R:
                 asc=ex.submit(rises); due=R['due'] and ex.submit(supports,src,a.weight,3,R['due'],NEW='any',GEM=a.gem,RAISE=1); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
             if R:
-                shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); cost=ex.submit(lambda:ready() and wish(O+'/plan.xml',a.combo,a.clear,R['want'])); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
-                for k,v in(('gear',lambda:gearlist(joined(shop.result(),kinds.result()),R['level'],league)),('buy',up.result),('wish',cost.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
+                shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); more=ex.submit(deeper,IN,boss,pack,a.weight,R['level'],R['near']); cost=ex.submit(lambda:ready() and wish(O+'/plan.xml',a.combo,a.clear,R['want'])); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also))
+                for k,v in(('gear',lambda:gearlist(joined(dict(shop.result(),deeper=more.result()),kinds.result()),R['level'],league)),('buy',up.result),('wish',cost.result),('asc',asc.result)): v=v(); still() and note(C,**{k:v})
                 now.update(dull=shop.result()['dull'],asc=(asc.result() or {}).get('prior',''),orders=(asc.result() or {}).get('orders') or old)
                 if due: x,y,_=due.result(); R.update(alone={**R['alone'],**x},near={**R['near'],**y},due=[])
             gaps,now['sure']=gaps.result(); json.dump(now,open(O+'/seen.json','w',encoding='utf8')); gifts=gifts.result(); still() and put(missing=gaps,quests=gifts); return gaps
