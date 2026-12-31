@@ -7,7 +7,7 @@ local function read(id,pattern) local v=text(id):match(pattern) return v and (to
 RULE={
   impale=read("Impale","stores (%d+)%% of the Pre%-mitigation Physical")/100, -- share of the hit an Impale stores
   impales=read("Impale","maximum of (%d+) Impale"), -- most on one enemy
-  burst=read("Impale","equal to (%d+)%% of the stored damage")/100, spectral=read("SpectralImpale","equal to (%d+)%% of the stored damage")/100, burstradius=read("Impale","within ([%d.]+) metres"), -- taking one out of a Poisoned enemy
+  burst=read("Impale","equal to (%d+)%% of the stored damage")/100, spectral=read("SpectralImpale","equal to (%d+)%% of the stored damage")/100, burstradius=read("Impale","within ([%d.]+) metres"), electric=read("ElectrifiedImpale","equal to (%d+)%% of the stored damage")/100, beam=read("ElectrifiedImpale","enemy within ([%d.]+) metres"), -- taking one out of a Poisoned enemy
   wound=read("FesteringWounds","(%d+)%% more")/100, wounds=read("FesteringWounds","up to (%d+)"), woundtime=read("FesteringWounds","lasts for (%d+) seconds"),
   darkness=read("Darkness","deal (%d+)%% more damage per")/100, darkmax=read("Darkness","have (%d+) maximum Darkness"),
   recent=read("Recently","past (%d+) seconds"), engulf=constant("EngulfedInDarknessPlayer","base_skill_effect_duration")/1000, gulps=1+read("EngulfedInDarkness","or (%d+) additional times from Unique"), -- how often it can be used up on a boss
@@ -28,7 +28,7 @@ RULE={
   -- Blade Vortex. hold: Impales it takes out before you can let go, and that is one press. spinup: how long it takes to start and stop, in uses. turns: how often a blade comes round in a second. tough: how much of a hit a blade spends on an enemy of a pack
   hold=constant("BladeVortexPlayer","channel_start_lock_cancelling_of_attack_time_%")/100, spinup=(constant("BladeVortexPlayer","channel_start_duration_as_%_of_use_time")+constant("BladeVortexPlayer","channel_end_duration_as_%_of_use_time"))/100, turns=constant("BladeVortexPlayer","blade_vortex_blade_rotation_degrees_per_second")/360, orbit=constant("BladeVortexPlayer","active_skill_base_secondary_area_of_effect_radius")/10,
   vortexdual=1+constant("BladeVortexPlayer","active_skill_attack_speed_+%_final_while_dual_wielding")/100, vortexmore=constant("BladeVortexPlayer","blade_vortex_damage_+%_final_per_additional_impale_extracted")/100, vortexghost=constant("BladeVortexPlayer","blade_vortex_spectral_blades_gain_damage_%_as_chaos")/100, vortexrot=1+constant("BladeVortexPlayer","blade_vortex_poisoned_blades_have_poison_effect_+%_final")/100,
-  vortexmost=constant("BladeVortexPlayer","blade_vortex_number_of_segments"), vortexwalk=1+constant("BladeVortexPlayer","movement_speed_+%_final_while_performing_action")/100, tough=1+constant("BladeVortexPlayer","blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability")/100,
+  vortexmost=constant("BladeVortexPlayer","blade_vortex_number_of_segments"), vortexwalk=1+constant("BladeVortexPlayer","movement_speed_+%_final_while_performing_action")/100, plague=constant("PlagueBurstPlayer","active_skill_base_area_of_effect_radius")/10, plagued=constant("SupportBurstingPlaguePlayer","support_bursting_plague_max_value_%_of_max_life")/100, tough=1+constant("BladeVortexPlayer","blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability")/100,
   -- rules without a number: the sentence has to be there
   read("Stealth","(Cooldowns do not recover while in Stealth)"), read("Stealth","(regain one cooldown use upon entering Stealth)"), read("Stealth","(exceptions which do not break Stealth)"), read("Stealth","(will not be Triggered by enemies while you are in Stealth)"),
   read("Ambushing","(causes you to break Stealth)"), read("Impale","(Each Extracting Hit Extracts a single Impale)"), read("Impale","(that can inflict Impale cannot Extract Impale)"), read("Shatter","(Shatter when killed)"),
@@ -52,6 +52,7 @@ RULE={
   hurt=5, -- a guess: seconds between two hits you take, for what happens when you are hit
   streak={300,700}, -- a guess: Killstreak at the end of an area in the campaign, and of a map from level 65. Packs get half, since they come before that
   vents=.5, -- a guess: how many of those throws hit the boss
+  lava=.5, -- a guess: how many of the projectiles of Volcanic Eruption hit the one they come from. They land .5 to 1.5 metres away and reach 1 metre
   reaps=1, -- a guess: Reaper's Touch you have for each pack. A rare monster gives 5, and there is one in about five packs
   glory=.6, -- a guess: how full a Banner is when a boss fight starts. Packs fill it, and after 15 seconds without a hit it loses 2% a second
   stand=.5, -- a guess: how much of the time you can fight on a Leyline while there is one

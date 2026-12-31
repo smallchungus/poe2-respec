@@ -8,8 +8,8 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 | | In the math | Missing | Left out |
 | --- | --- | --- | --- |
 | [Spirit gems](rules/spirit.md) | 13 | 4 | 45 |
-| [Skills you press](rules/skills.md) | 27 | 10 | 44 |
-| [Support gems](rules/supports.md) | 278 | 39 | |
+| [Skills you press](rules/skills.md) | 28 | 8 | 45 |
+| [Support gems](rules/supports.md) | 294 | 23 | |
 | [Lines on passives](rules/passives.md) | 2101 | | 417 |
 <!-- end -->
 
@@ -116,34 +116,24 @@ Skills:
 - [ ] **Dark Effigy**: A Totem that shoots Poisoned enemies. Totems are not in the math
 - [ ] **Duplicity**: Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
 - [ ] **Eclipse**: Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
-- [ ] **Electrocution Trap**: Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
 - [ ] **Frost Bomb**: Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
 - [ ] **Nightmare**: Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
 - [ ] **Shockwave Totem**: Totems are not in the math
-- [ ] **Voltaic Mark**: 30% of damage as extra Lightning for 10 seconds once the enemy is Electrocuted, like Freezing Mark does for Cold. Needs Electrocution Trap
 - [ ] **Weaver's Trap**: Throws all Traps in it at once
 
 Support gems:
 
 - [ ] A burst of Lightning when a Mark goes off
-- [ ] Blade Eruption: a blade in the ground that hits now and then
-- [ ] Bursting Plague: Poisoned enemies explode when they die. For packs
 - [ ] Cloud of Vipers: extra bites in a gas cloud
-- [ ] Crescendo: Shadow Assault ends twice
 - [ ] Delayed Gratification: Eclipse or a Banner twice
 - [ ] Elemental Confluence: a few percent on burning or frozen enemies
 - [ ] Frostfire: a stronger burn for what is left of a Freeze
 - [ ] Fully Broken Armour is 25% more Physical damage from Hits, and takes the Armour away. Only Ravenous Swarm plays it so far
 - [ ] Glorious Carnage: a Banner that is full before the boss
 - [ ] Inferno: burns last longer with Critical Hits
-- [ ] Nothing plays Electrocution yet
-- [ ] One Boosted strike every few seconds. Counts from the passive, not from the gem
 - [ ] Salvo: saves up projectiles between uses
 - [ ] Shades that explode
 - [ ] Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet
 - [ ] Supports for Whispers of the Damned
-- [ ] Volcanic Eruption: strikes on a burning enemy set off an extra blast
 - [ ] Volt: extra Lightning damage after walking. Good for one big hit
-- [ ] Wildfire: burns that spread in packs. Counts from the passive, not from the gem
-- [ ] Withering Touch: enemies take more damage over time. Needs Chaos damage from Hits
 <!-- end -->

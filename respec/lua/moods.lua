@@ -18,7 +18,9 @@ function engulf(H,Z,now) Z.gloom,Z.gulps=now+RULE.engulf,H.boss and RULE.gulps o
 -- Shadow Assault: three strikes, and the third makes a Shade that dashes, and all your other Shades dash along. Out of Stealth the third comes at once. With two weapons the first and third hit with both.
 -- Shadow Extraction: a hit on an enemy that is Engulfed in Darkness uses that up and makes a Shade that stabs. combo() says if this press can make one, and how many hits it has.
 -- ponytail: another skill in between starts the three strikes over, Shadow Extraction uses up one per press, and what a Shade does by itself gets nothing from your Darkness
-function combo(p,amb,again) if not p.three then return true,1 end p.step=amb and 3 or (again and p.step or 0)%3+1 return p.step==3,p.dual and p.step~=2 and 2 or 1 end
+function combo(p,amb,again) if not p.three then return true,1 end p.step=amb and 3 or (again and p.step or 0)%(p.encore and 4 or 3)+1 return p.step>=3,p.dual and p.step~=2 and 2 or 1 end
+-- Crescendo: the last strike comes twice, and the others are faster. The calculator gives every strike that speed, so the last ones take a bit longer than it says.
+function rush(p,amb,again) return p.rush and (amb or (again and p.step or 0)%4>=2) and p.rush or 1 end
 -- Z: H or one enemy of a pack. Gives how many Shades hit now.
 function copies(H,B,p,Z,now) if p.three then conjure(H,B,now) return ghosts(H,now) end if now>=Z.gloom or Z.gulps<1 then return 0 end Z.gulps=Z.gulps-1 if Z.gulps<1 then Z.gloom=now end conjure(H,B,now) return 1 end
 -- Cadence: every use in the past 4 seconds makes the next one faster, and too many of them make the skill rest. past: when it was used, past.rest: until when it rests. Gives the share of the time a use still takes

@@ -50,10 +50,10 @@ gem Infernal Cry | counted | The plan tries it. You press it when it is ready, a
 gem Intimidate | counted | The plan tries it. You press it when it is ready, and it ends Stealth
 gem Sniper's Mark | counted | The plan tries it. The next Critical Hit takes the Mark
 gem Contingency Plan | counted | The plan tries it from gem level 11. You press it once in a fight, since the cooldown is 50 seconds
-gem Voltaic Mark | missing | 30% of damage as extra Lightning for 10 seconds once the enemy is Electrocuted, like Freezing Mark does for Cold. Needs Electrocution Trap
+gem Voltaic Mark | out | Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss, and this Mark needs 70%. A fight of 10 seconds is over long before that
 gem Detonate | counted | The plan tries it. Out of Stealth every Trap that waits counts as an Ambush and gets the Darkness bonus
 gem Weaver's Trap | missing | Throws all Traps in it at once
-gem Electrocution Trap | missing | Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read
+gem Electrocution Trap | counted | The plan tries it. Impales on who it hits become Electrified: taking one out explodes for 40% of it, and on packs a beam hits one more. The beam is left out on a boss that stands alone. Electrocuting a boss is left out: one Trap fills about 2% of what that takes
 gem Blade of Night | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
 gem Null Trap | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
 gem Shadow Extraction | counted | The plan tries it. Two turns hit twice, and once more with two daggers. On an enemy that is Engulfed in Darkness it makes a Shade that backstabs, up to three times on a boss
@@ -107,34 +107,34 @@ line Impales inflicted are Spectral | counted | Spectral Impales explode for 60%
 line cause \d+% more Freeze buildup | counted | On a marked boss
 line more Radius per second | counted | Clouds of Pestilent Volley grow until a Trap sets them off. Poison Trap grows too, but one enemy gets hit the same way
 line Damage per pulse performed | out | Needs Shock, which is rare with these skills
-line trigger Volcanic Eruption | missing | Volcanic Eruption: strikes on a burning enemy set off an extra blast
+line trigger Volcanic Eruption|Molten Projectiles | counted | Volcanic Eruption: at most every 0.4 seconds, on a burning enemy. A guess: half of its projectiles hit the enemy they come from
 line spend \d+ Darkness if possible | counted | Dark Torture: a stab that spends 30 Darkness counts as an Ambush, without Stealth
 line less effect of Darkness | counted | Part of Dark Torture
-line not Consumed the ?;? ?first time | missing | Eternal Mark: Freezing Mark would work twice
-line Vampirically Boosted | missing | One Boosted strike every few seconds. Counts from the passive, not from the gem
+line not Consumed the ?;? ?first time | out | Eternal Mark: Freezing Mark would work twice, but a boss freezes only once in 10 seconds
+line Vampirically Boosted|Corrupted Blood equal to 10% of your maximum Life | counted | 30% more Physical damage for one strike every 6 seconds. With Silas' Hunger for every strike is not read: a Lineage gem
 line Breaks? Armour|Fully Break|Broken Armour | missing | Fully Broken Armour is 25% more Physical damage from Hits, and takes the Armour away. Only Ravenous Swarm plays it so far
 line Pinned|Pin | missing | Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet
-line Electrocut|Jolt | missing | Nothing plays Electrocution yet
+line Electrocut|Jolt | out | Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted
 line Corrupted Cry|Echo \d+ times|per time they have Echoed|less Power|less Area of Effect$ | missing | Supports for Whispers of the Damned
-line Plague | missing | Bursting Plague: Poisoned enemies explode when they die. For packs
-line Buried Blade|active Blades|Zaps | missing | Blade Eruption: a blade in the ground that hits now and then
+line Plague | counted | Bursting Plague: what its Poison did, up to 20% of their life, comes out when they die. For packs
+line Buried Blade|active Blades|Zaps | out | Blade Eruption: 5% of your hits bring a blade that hits once for about half as much, so 2 or 3% more damage
 line Vipers? | missing | Cloud of Vipers: extra bites in a gas cloud
 line for each time they've been used Recently|unusable for \d+ seconds after being used | counted | Cadence: faster for each use in the past 4 seconds, and a break of 10 seconds after 6 of them
 line each Elemental Ailment on Enemies | missing | Elemental Confluence: a few percent on burning or frozen enemies
 line refresh Ignite duration | missing | Inferno: burns last longer with Critical Hits
 line Voltaic Charge | missing | Volt: extra Lightning damage after walking. Good for one big hit
 line per Seal broken|gain a Seal|random directions | missing | Salvo: saves up projectiles between uses
-line Final Strike | missing | Crescendo: Shadow Assault ends twice
+line Final Strike | counted | Crescendo: Shadow Assault ends twice, so its Shades dash twice too. Ancestral Crescendo is not read
 line consumptions of Freeze|per Freeze consumption | missing | Frostfire: a stronger burn for what is left of a Freeze
 line used an additional time|harder to meet | missing | Delayed Gratification: Eclipse or a Banner twice
 line generate \d+ Glory when you kill | missing | Glorious Carnage: a Banner that is full before the boss
 line explosion damage|avoids detection | missing | Shades that explode
-line Ignites inflicted by Supported Skills Spread | missing | Wildfire: burns that spread in packs. Counts from the passive, not from the gem
+line Ignites inflicted by Supported Skills Spread | counted | Wildfire: burns spread to who stands within 1.5 metres, at once instead of after half a second. For packs
 line Triggered by Enemies|Detonated by Detonator|triggered immediately on creation|base duration of|cannot be triggered for | out | When a Trap goes off. The combo already times its Traps, and waiting only makes them later
 line less Trigger range|run at enemies | out | Traps that walk. The combo takes every Trap to hit
 line Charged Mark | missing | A burst of Lightning when a Mark goes off
 line Volatility | missing | Extra Chaos damage after Critical Hits, but it hurts you too
-line Wither | missing | Withering Touch: enemies take more damage over time. Needs Chaos damage from Hits
+line Wither | counted | Withering Touch: 1.75% chance for each 1% of the Ailment Threshold that a hit does as Chaos damage. Nothing on hits without Chaos damage
 line less Stun Threshold|Daze|Heavy Stun|Stun buildup|Stun Bar|Stun Buildup|Forged in Flame|Light Stun | out | Needs a Heavy Stun, which this score does not count
 line Bleed|Blood | out | Needs Bleeding, and nothing here makes enemies Bleed
 line Shock|Lightning beam|Static|Coursing|Living Lightning|Drenched | out | Needs Shock, which is rare with these skills

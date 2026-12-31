@@ -4,7 +4,7 @@ All that come out of an uncut gem and work with a dagger, a Trap or no weapon. A
 
 ## Nobody has looked (0)
 
-## Missing (10)
+## Missing (8)
 
 ### Contagion
 
@@ -51,17 +51,6 @@ Counts once, in the look at level 80. Its Glory is not worked out for a normal f
 - [x] Attacks count as being used from Stealth and / expending maximum Darkness / Shades' durations are paused / After the first 3 seconds, drains 8.3 Darkness per / second, increasing by 100% each second (Only in the look at level 80, where Eclipse counts once)
 - [x] 80% less Darkness gained while active (Only in the look at level 80, where Eclipse counts once)
 
-### Electrocution Trap
-
-Plays as a normal Trap. Electrified Impales, which explode for 40% as Lightning damage, are not read. Gem level 9.
-
-- Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hit is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted.
-- [x] Converts 100% of Physical damage to Lightning damage
-- [x] Lightning damage from this skill Contributes to / Electrocution Buildup
-- [x] 150% more Electrocution buildup
-- [x] Cannot Shock
-- [x] Blast radius is 2.4 metres
-
 ### Frost Bomb
 
 Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps. Gem level 1.
@@ -96,18 +85,6 @@ Totems are not in the math. Gem level 3.
 - [x] Limit 1 Totem
 - [x] Shockwave radius is 3 metres
 
-### Voltaic Mark
-
-30% of damage as extra Lightning for 10 seconds once the enemy is Electrocuted, like Freezing Mark does for Cold. Needs Electrocution Trap. Gem level 7.
-
-- Mark a target, making them more susceptible to being Electrocuted. When the Marked target is Electrocuted, the Mark Activates, granting a Buff which gives extra Lightning damage and Consuming the Mark. Marking another target while you have the Buff will remove the Buff.
-- Limit 1 Marked target
-- Marked enemy becomes Electrocuted when / Hit while Primed for Electrocution
-- [x] Buff duration is 10 seconds
-- [x] Mark duration is 8 seconds
-- [x] Buff grants 30% of damage Gained as Lightning damage
-- [x] Hits against Marked enemy cause 30% increased Electrocute buildup
-
 ### Weaver's Trap
 
 Throws all Traps in it at once. Gem level 13.
@@ -115,7 +92,7 @@ Throws all Traps in it at once. Gem level 13.
 - Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
 - This Skill's base cost is equal to 70% of the base / costs of Socketed Skills
 
-## Counted (27)
+## Counted (28)
 
 ### Blade Vortex
 
@@ -137,7 +114,7 @@ The plan tries it from gem level 11. Impales it takes out become blades that hit
 - [x] Blades vanish if you create no blades for 30 seconds (Blade Vortex: the blades stay between packs, and it needs another skill that leaves Impales)
 - [x] Blades Extracted from Poisoned targets Poison on / Hit, with 500% more Magnitude
 - [x] Spectral blades Gain 50% of damage as Chaos damage
-- [ ] Electrified blades Gain 50% of damage as / Lightning damage, and their Lightning / damage Contributes to Electrocution Buildup (MISSING: Nothing plays Electrocution yet)
+- [ ] Electrified blades Gain 50% of damage as / Lightning damage, and their Lightning / damage Contributes to Electrocution Buildup (left out: Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss. The rest of what it does is counted)
 - [x] Blades deal 100% more damage for each additional / Impale Extracted to create them
 
 ### Blade of Night
@@ -224,6 +201,17 @@ The plan tries it. Out of Stealth every Trap that waits counts as an Ambush and 
 - [ ] Has no Sockets (left out: About the gem itself)
 - [ ] Traps Triggered have 10% more area of effect (left out: Traps reach a little further than the math says)
 - [x] Trigger radius is 5.5 metres
+
+### Electrocution Trap
+
+The plan tries it. Impales on who it hits become Electrified: taking one out explodes for 40% of it, and on packs a beam hits one more. The beam is left out on a boss that stands alone. Electrocuting a boss is left out: one Trap fills about 2% of what that takes. Gem level 9.
+
+- Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hit is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted.
+- [x] Converts 100% of Physical damage to Lightning damage
+- [x] Lightning damage from this skill Contributes to / Electrocution Buildup
+- [x] 150% more Electrocution buildup
+- [x] Cannot Shock
+- [x] Blast radius is 2.4 metres
 
 ### Elemental Weakness
 
@@ -450,7 +438,7 @@ The plan tries it. Gem level 5.
 - [x] Empowers one Attack per 10 enemy Power in / range, counting up to 50 Power
 - [x] Empowered Attacks Gain 39% of damage as extra Chaos damage
 
-## Left out (44)
+## Left out (45)
 
 ### Ancestral Cry
 
@@ -1001,3 +989,15 @@ A Spell with its own damage. A dagger and attack passives do not make it stronge
 - [x] Fires Projectiles every 0.5 seconds, or when Slammed
 - Initial eruption fires 4 additional / Projectiles per additional Stage
 - Volcano is destroyed after 10 Slams
+
+### Voltaic Mark
+
+Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss, and this Mark needs 70%. A fight of 10 seconds is over long before that. Gem level 7.
+
+- Mark a target, making them more susceptible to being Electrocuted. When the Marked target is Electrocuted, the Mark Activates, granting a Buff which gives extra Lightning damage and Consuming the Mark. Marking another target while you have the Buff will remove the Buff.
+- Limit 1 Marked target
+- Marked enemy becomes Electrocuted when / Hit while Primed for Electrocution
+- [x] Buff duration is 10 seconds
+- [x] Mark duration is 8 seconds
+- [x] Buff grants 30% of damage Gained as Lightning damage
+- [x] Hits against Marked enemy cause 30% increased Electrocute buildup
