@@ -124,6 +124,12 @@ The best records come out whole, the rest by name. After a patch, `python tools/
 
 `python tools/check_game.py --ask "necrotic poison"` also says who reads each number: Path of Building, this tool, or nobody.
 
+**Testing one rule.** Press "Optimize" first, so that what you wear is saved. Then fight the same boss twice while you record, and leave one skill out the second time. Press nothing else. `--pressed`, once for each fight, puts the math for those presses next to what the game showed:
+
+```
+python tools/damage.py recording.mp4 --pressed "Viper Strike, Viper's Bite" --pressed "Shrapnel Trap x2, Viper Strike, Viper's Bite"
+```
+
 The game shows a damage number above the right end of a boss's life bar, yellow after a critical hit. This finds the boss fights in a recording, reads that number 30 times a second and lists the damage a second, the share of burns and poison and the biggest hits, next to what the plan from that day says. It also reads the icons below the life bar five times a second: how many Poisons, Necrotic Poisons, Impales and Festering Wounds the boss has, and how Withered it is. From that it works out what one Poison does in a second. That tests one rule at a time, while the damage of a whole fight only says that something is off. `--out hits.json` writes every single hit and every count. It needs ffmpeg, and it has been tried on recordings of 1920 by 1080 and 3840 by 2160. It cannot tell which skill a hit came from. `python tests/test_damage.py` checks it.
 
 ## Overlay for playing

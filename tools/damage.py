@@ -1,9 +1,9 @@
 """Reads the damage number that the game shows above a boss's life bar out of a recording: every hit, critical or not. And the numbers on the icons below the bar: how many Poisons and Impales the boss has.
 
-  python tools/damage.py recording.mp4 [--from 1:43:20 --to 1:46:20] [--out hits.json]
+  python tools/damage.py recording.mp4 [--from 1:43:20 --to 1:46:20] [--out hits.json] [--pressed "Viper Strike, Viper's Bite" --pressed ...]
 
-Without times it looks for the boss fights itself. Needs ffmpeg. This is the only check of the combo math that does not come from the same reading of the game's texts."""
-import argparse,ctypes,glob,json,os,subprocess
+Without times it looks for the boss fights itself. With --pressed, once for each fight and in the same order, it says what the math gives for those presses, with the character from the last plan before the recording. Needs ffmpeg. This is the only check of the combo math that does not come from the same reading of the game's texts."""
+import argparse,ctypes,glob,json,os,re,subprocess,sys
 from datetime import datetime
 from multiprocessing import Pool
 from operator import mul
@@ -136,7 +136,7 @@ def each(s,on):
     return round(sorted(out)[len(out)//2]) if len(out)>9 else None
 def report(r,bar,on=()):
     s=steps(r); a,b=s[0][0],s[-1][0]; total=sum(x[1] for x in s); quiet=sum(max(0,y[0]-x[0]-3) for x,y in zip(s,s[1:])); hits=[x for x in s if x[1]>x[3]]
-    best=max(sum(x[1] for x in s if t<=x[0]<t+10) for t in {int(x[0]) for x in s})/10; seen=[v for _,v in bar if v]
+    best=max(sum(x[1] for x in s if t<=x[0]<t+10) for t in {int(x[0]) for x in s})/min(10,max(b-a,1)); seen=[v for _,v in bar if v]
     return dict(start=a,end=b,damage=total,persec=round(total/max(b-a,1)),hitting=round(total/max(b-a-quiet,1)),best10=round(best),dots=round(sum(x[3] for x in s)/total,2),life=round(total/(seen[0]-seen[-1])) if seen and seen[0]-seen[-1]>.2 else None,
         most={n:max(c.get(n,0) for _,c in on) for n in ICONS if any(n in c for _,c in on)},poison=each(s,on),icons=on,
         hits=[dict(at=round(x[0],2),damage=round(x[1]-x[3]),crit=x[2]) for x in hits])
@@ -151,29 +151,35 @@ def fights(video):
             else: out.append([2*i,2*i,v])
     return [(max(0,a-6),min(b+6,(out[i+1:] or [[9e9]])[0][0]-2)) for i,(a,b,_) in enumerate(out) if b-a>=8]
 def plan(video):
-    """What the newest plan made before this recording says you deal to a boss, or None."""
+    """The newest plan made before this recording: its folder, and what it says you deal to a boss. None, None without one."""
     t=subprocess.run(["ffprobe","-v","error","-show_entries","format_tags=creation_time","-of","csv=p=0",video],capture_output=True,text=True).stdout.strip()
     try: day=datetime.fromisoformat(t[:19]+"+00:00").astimezone().strftime("%Y%m%d-%H%M%S")
-    except ValueError: return None
+    except ValueError: return None,None
     for f in sorted((f for f in glob.glob(os.environ.get("LOCALAPPDATA","")+"/PoE2Respec/2*/plan.json") if os.path.basename(os.path.dirname(f))<day),reverse=True):
-        w=json.load(open(f,encoding="utf8")).get("worth"); return w and w[0]
+        w=json.load(open(f,encoding="utf8")).get("worth"); return os.path.dirname(f),w and w[0]
+    return None,None
+def expected(folder,combo):
+    """Damage a second on a boss by the math, for the character as it was: these presses, over and over, for a fight of 10 seconds."""
+    sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/respec"); from calc import lua
+    f=next(f for f in(folder+"/"+n for n in("input.json","input.xml")) if os.path.isfile(f)); return float(re.search(r"SCORE [^|]*\|([^|]*)",lua("rescore.lua",IN=f,COMBO=combo))[1])
 def clock(t): return "%d:%02d:%02d"%(t//3600,t//60%60,t%60)
 def seconds(t):
     n=0
     for x in t.split(":"): n=n*60+float(x)
     return n
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("video"); p.add_argument("--from",dest="start",type=seconds); p.add_argument("--to",dest="end",type=seconds); p.add_argument("--out"); q=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("video"); p.add_argument("--from",dest="start",type=seconds); p.add_argument("--to",dest="end",type=seconds); p.add_argument("--out"); p.add_argument("--pressed",action="append",default=[]); q=p.parse_args()
     if (q.start is None)!=(q.end is None): p.error("give both --from and --to, or neither")
     ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1),0x40) # you may be playing meanwhile, so every other program goes first
-    todo=[(q.start,q.end)] if q.end else fights(q.video); print("%d boss fights"%len(todo)); say=plan(q.video); done=[]
+    todo=[(q.start,q.end)] if q.end else fights(q.video); print("%d boss fights"%len(todo)); folder,say=plan(q.video); done=[]
     with Pool(max(1,min(6,(os.cpu_count() or 2)//2))) as pool:
-        for a,b in todo:
+        for i,(a,b) in enumerate(todo):
             r,bar,on=read(q.video,a,b,pool)
             if len(r)<FPS: print("\n%s: no damage number to read"%clock(a)); continue
             x=report(r,bar,on); done.append(x); top=sorted(x["hits"],key=lambda h:-h["damage"])[:5]
             print("\n%s to %s: %s damage"%(clock(x["start"]),clock(x["end"]),format(x["damage"],",")))
             print("  %s a second, %s while you were hitting, %s in your best 10 seconds"%tuple(format(x[k],",") for k in ("persec","hitting","best10"))+(". The plan from that day says %s"%format(round(say),",") if say else ""))
+            if folder and i<len(q.pressed): m=expected(folder,q.pressed[i]); print("  the math says %s a second for %s. Your best 10 seconds were %d%% of that"%(format(round(m),","),q.pressed[i],100*x["best10"]/m))
             print("  burns and poison: %d%%"%(100*x["dots"])+(", about %s a second for each Poison"%format(x["poison"],",") if x["poison"] else ""))
             if x["most"]: print("  most at once: "+", ".join("%s %d%s"%(n,v,"%" if n=="Withered" else "") for n,v in x["most"].items()))
             print("  biggest hits: "+", ".join("%s%s at %s"%(format(h["damage"],",")," critical" if h["crit"] else "",clock(h["at"])) for h in top),flush=True)
