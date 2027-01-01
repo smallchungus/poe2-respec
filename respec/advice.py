@@ -1,6 +1,7 @@
 """Turns the answers into lists a player can follow: gems, gear, keys, searches for the trade site and for vendors."""
 import base64,gzip,json,math,re,urllib.parse
 from ask import ROOM,names
+CALLED={'Weapon 1':'Main hand','Weapon 2':'Off hand','Weapon 1 Swap':'Second weapon set'} # the places where weapons go, in words
 def gains(d):
     """More than twice as much means that the combo is built on it. Without it you would press something else, so that number would say too much."""
     return 'your combo needs it' if max(d.get('boss',0),d.get('pack',0))>1 else ', '.join('%s %+.0f%%'%(n,d[k]*100) for k,n in(('boss','boss'),('pack','packs'),('life','life')) if abs(d.get(k,0))>=.005)
@@ -55,7 +56,7 @@ def rates(shop):
     return out
 def gearlist(shop,level,league):
     """What to look for on each piece of gear, runes for its sockets, and uniques you can wear now. Each with what it adds."""
-    pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called={'Weapon 1':'Main hand','Weapon 2':'Off hand','Weapon 1 Swap':'Second weapon set'}
+    pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called=CALLED
     same={} # boots, helmet and body armour often want the same lines
     for s in dict.fromkeys(d['slot'] for d in shop['lines']): same.setdefault(tuple((d['text'],pct(d)) for d in [d for d in shop['lines'] if d['slot']==s and max(d['dmg'],d['life'])>=.03][:2]),[]).append(called.get(s,s))
     q=[]; runes={}

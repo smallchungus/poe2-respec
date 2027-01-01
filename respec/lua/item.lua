@@ -27,8 +27,8 @@ local function check(raw)
   if item.rarity=="RARE" then for _,s in pairs(IT.slots) do local c=IT.items[s.selItemId] if c and c.name==item.name then return say("none","You are already wearing this.") end end end
   item:BuildModList() IT:UpdateSockets() local best
   local ws=build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or IT.activeItemSet.weaponSet
-  for name,slot in pairs(IT.slots) do
-    if IT:IsItemValidForSlot(item,name) and not slot.inactive and (not slot.weaponSet or slot.weaponSet==ws) and (slot.weaponSet or slot.shown()) then
+  for name,slot in pairs(IT.slots) do local other=IT.items[slot.selItemId] -- a weapon also fits your second set, in place of one of the same kind
+    if IT:IsItemValidForSlot(item,name) and not slot.inactive and (not slot.weaponSet or slot.weaponSet==ws or other and other.type==item.type) and (slot.weaponSet or slot.shown()) then
       local b=rate({repSlotName=name,repItem=item}) b.name,b.slot=name,slot if not best or b.v>best.v or (b.v==best.v and name<best.name) then best=b end end end
   if not best then return say("none","Your build has no slot for this.") end
   do local ov,name,slot={repSlotName=best.name,repItem=item},best.name,best.slot if not fitted then find(B) fitted=true end local off=wear(slot,item) find(best.r) off() B,from=measure({}),nil best=rate(ov) best.name,best.slot=name,slot end
