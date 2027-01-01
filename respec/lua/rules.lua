@@ -24,6 +24,8 @@ RULE={
   sight=read("StolenSight","(%d+)%% increased Critical Hit Chance"),
   traps=read("Trap","Your Trap Limit is (%d+)"), broken=read("ArmourBreak","take (%d+)%% increased Physical damage from Hits")/100, brokentime=read("ArmourBreak","Fully Broken for (%d+) seconds"),
   glorytime=read("Glory","once every ([%d.]+) seconds per monster"), -- a skill gets Glory for a hit, as much as the Power of the enemy
+  -- Nightmare, see moods.lua
+  dread=constant("NightmarePlayer","active_skill_requires_X_glory"), dreadgain=constant("NightmarePlayer","gain_X_glory_when_a_shade_is_created"), dreadloss=read("Glory","lose (%d+) Glory per second"), dreadrest=read("Glory","gained Glory in the past (%d+) seconds"), read("Glory","(cannot gain Glory for a Skill while any instance of that Skill is active)"), fed=constant("NightmarePlayer","demon_shade_buff_damage_+%_per_darkness_consumed"), fedtime=constant("NightmarePlayer","demon_shade_infusion_duration_ms")/1000,
   arm=read("Trap","arm ([%d.]+) seconds after landing"), chain=read("Chain","chaining distance of (%d+) metres"),
   -- Blade Vortex. hold: Impales it takes out before you can let go, and that is one press. spinup: how long it takes to start and stop, in uses. turns: how often a blade comes round in a second. tough: how much of a hit a blade spends on an enemy of a pack
   hold=constant("BladeVortexPlayer","channel_start_lock_cancelling_of_attack_time_%")/100, spinup=(constant("BladeVortexPlayer","channel_start_duration_as_%_of_use_time")+constant("BladeVortexPlayer","channel_end_duration_as_%_of_use_time"))/100, turns=constant("BladeVortexPlayer","blade_vortex_blade_rotation_degrees_per_second")/360, orbit=constant("BladeVortexPlayer","active_skill_base_secondary_area_of_effect_radius")/10,
@@ -55,6 +57,7 @@ RULE={
   vents=.5, -- a guess: how many of those throws hit the boss
   lava=.5, -- a guess: how many of the projectiles of Volcanic Eruption hit the one they come from. They land .5 to 1.5 metres away and reach 1 metre
   reaps=1, -- a guess: Reaper's Touch you have for each pack. A rare monster gives 5, and there is one in about five packs
+  prowl=.7, -- a guess: how much of the time a demon of Nightmare has someone in reach. They run to the next enemy by themselves
   glory=.6, -- a guess: how full a Banner is when a boss fight starts. Packs fill it, and after 15 seconds without a hit it loses 2% a second
   stand=.5, -- a guess: how much of the time you can fight on a Leyline while there is one
   arc=.5, -- a guess: how many of the extra Traps of one throw reach the same boss. Since patch 1.0.1 they land far apart, so that they do not all hit one enemy

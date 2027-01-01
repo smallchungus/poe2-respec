@@ -3,13 +3,20 @@
 -- H.shade: until when each Shade lasts. H.blind, H.hush: until when the enemy is Blinded, and Darkness you spent counts. H.weak: Critical Weakness as {how many, until}.
 -- H.inc: critical hit chance that grows until you crit. H.tox: Neurotoxin in percent. H.numbt: seconds of the fight that it cannot act. H.hit: when the enemy hits you next.
 -- What each condition gives while it holds. perks() in core.lua measures them for every skill.
-MOODS={Omen="40% increased Critical Hit Chance",Hush="30% increased Chaos Damage",Boost=RULE.vamp.."% more Physical Damage",Rot="10% increased Magnitude of Poison you inflict",Primed="25% increased Critical Damage Bonus"}
-function mood(boss,now) return {boss=boss,shade={},weak={},blind=-1,blinded=0,broke=-99,hush=-1,spent=0,inc=0,at=now,tox=0,toxat=-99,numb=-1,rest=-1,numbs=0,numbt=0,gloom=-1,gulps=0,boost=now,hit=now+RULE.hurt,goat=-99,slink=now,made=0,totem=-1,zap=0,zapd=0,zapt=-1} end
+MOODS={Omen="40% increased Critical Hit Chance",Hush="30% increased Chaos Damage",Boost=RULE.vamp.."% more Physical Damage",Rot="10% increased Magnitude of Poison you inflict",Primed="25% increased Critical Damage Bonus",Fed="30% increased Damage"}
+function mood(boss,now) return {boss=boss,shade={},weak={},blind=-1,blinded=0,broke=-99,hush=-1,spent=0,inc=0,at=now,tox=0,toxat=-99,numb=-1,rest=-1,numbs=0,numbt=0,gloom=-1,gulps=0,boost=now,hit=now+RULE.hurt,goat=-99,slink=now,made=0,totem=-1,zap=0,zapd=0,zapt=-1,dread=boss and RULE.dread or 0,dreadat=now,reign=-1,fed=0,fedtill=-1} end
 local function count(t,now) local n=0 for i=#t,1,-1 do if t[i][2]>now then n=n+t[i][1] else table.remove(t,i) end end return n end
 function ghosts(H,now) return count(H.shade,now) end
 function weaken(H,n,now) H.weak[#H.weak+1]={n,now+RULE.weaktime} end
 -- You make a Shade. ponytail: it stands within 3 metres of the enemy
-function conjure(H,B,now) count(H.shade,now) local t=H.shade H.made=H.made+1 t[#t+1]={1,now+RULE.shadetime*(1+(B.shadetime or 0)/100)} if #t>RULE.shades+(B.shades or 0) then table.remove(t,1) end if B.weakshade then weaken(H,B.weakshade,now) end end
+function conjure(H,B,now) count(H.shade,now) local t=H.shade H.made=H.made+1 t[#t+1]={1,now+RULE.shadetime*(1+(B.shadetime or 0)/100)} if #t>RULE.shades+(B.shades or 0) then table.remove(t,1) end if B.weakshade then weaken(H,B.weakshade,now) end if now>=H.reign then H.dread,H.dreadat=math.min(RULE.dread,dread(H,now)+RULE.dreadgain),now end end
+-- Nightmare: every Shade you make fills its Glory, which goes down again after a while without one, and there is none while its demons are out. H.reign: until when they are. dread(): how much there is now.
+-- ponytail: a boss fight starts with all of it. A Shade needs no enemy, so you can fill it at the door
+function dread(H,now) return math.max(0,H.dread-RULE.dreadloss*math.max(0,now-H.dreadat-RULE.dreadrest)) end
+-- It makes one more Shade and turns all of them into demons, which do not copy you any more. Gives how many. ponytail: they are taken to leave the Shade Limit to new Shades, since the text does not say
+function unleash(H,B,p,now) conjure(H,B,now) local n=ghosts(H,now) H.shade,H.dread,H.reign={},0,now+p.whip.lasts return n end
+-- how much stronger the demons are from Darkness you spent in the past 5 seconds. y.fed: what 30% more damage, from 10 Darkness, is worth to them
+function fed(H,y,now) return now<H.fedtill and 1+y.fed*H.fed*RULE.fed/30 or 1 end
 -- Shroud Blinds a boss, but not one on High Alert, so not within 8 seconds after you came out of Stealth. Other enemies it always Blinds.
 function dazzle(H,B,now) if H.boss and now-H.broke<RULE.alert then return end local till=now+RULE.blind*(1+(B.blindtime or 0)/100) H.blinded=H.blinded+till-math.max(now,H.blind) H.blind=till end
 -- Engulfed in Darkness: Z, which is H or one enemy of a pack, is Blinded for as long, and every Impale you leave in it gives 1 Darkness
@@ -26,7 +33,7 @@ function copies(H,B,p,Z,now) if p.three then conjure(H,B,now) return ghosts(H,no
 -- Cadence: every use in the past 4 seconds makes the next one faster, and too many of them make the skill rest. past: when it was used, past.rest: until when it rests. Gives the share of the time a use still takes
 function brisk(p,past,now) if not p.beat then return 1 end for k=#past,1,-1 do if past[k]<=now-RULE.recent then table.remove(past,k) end end local n=#past past[n+1]=now if n+1>=p.beat[2] and not FREEMANA then past.rest=now+p.beat[3] end return 1/(1+p.beat[1]*math.min(n,p.beat[2])) end
 -- Darkness that an Ambush spends, for passives that count it for 8 seconds
-function spend(H,dark,now) if dark>0 then H.spent,H.hush=math.min(30,dark),now+8 end end
+function spend(H,dark,now) if dark>0 then H.spent,H.hush=math.min(30,dark),now+8 if now<H.reign then H.fed,H.fedtill=dark,now+RULE.fedtime end end end
 -- The enemy hits you every RULE.hurt seconds. That can leave a Shade next to you (Scapegoat), or hide you (Into the Shadows): then it returns true.
 function struck(H,B,now,hid) local out=false while H.hit<=now do local t=H.hit H.hit=t+RULE.hurt if not hid and not out then if B.goat and t-H.goat>=RULE.goat then H.goat=t conjure(H,B,t) end
     if B.slink and t>=H.slink then H.slink=t+RULE.slink/(1+(B.cdr or 0)/100) out=true conjure(H,B,t) end end end return out end

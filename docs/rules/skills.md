@@ -4,7 +4,7 @@ All that come out of an uncut gem and work with a dagger, a Trap or no weapon. A
 
 ## Nobody has looked (0)
 
-## Missing (8)
+## Missing (7)
 
 ### Contagion
 
@@ -66,16 +66,6 @@ Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skil
 - [x] Exposure duration is 8 seconds
 - Cannot apply Exposure to enemies of level higher than 52
 
-### Nightmare
-
-Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade. Gem level 13.
-
-- Build Glory by creating Shades. When you have maximum Glory, invoke unspeakable powers to create a new Shade, then transform all of your Shades into invulnerable creatures of nightmare. These demonic shades act on their own and no longer copy your Skills or deal your damage, but can move and Attack freely until the energy animating them expires.
-- Generate 10 Glory for each Shade you create
-- [x] Requires 100 Glory to use
-- [x] Demon Shade duration is 15 seconds
-- [x] 30% more attack speed while Dual Wielding
-
 ### Shockwave Totem
 
 Totems are not in the math. Gem level 3.
@@ -92,7 +82,7 @@ Throws all Traps in it at once. Gem level 13.
 - Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
 - This Skill's base cost is equal to 70% of the base / costs of Socketed Skills
 
-## Counted (28)
+## Counted (29)
 
 ### Blade Vortex
 
@@ -298,6 +288,16 @@ The plan tries it. You press it when it is ready, and it ends Stealth. Gem level
 - [ ] Empowered Attacks Trigger a Shockwave on up to the first 6 enemies Hit (left out: Needs Shock, which is rare with these skills)
 - [x] 100% more Stun buildup
 - [x] Explosion radius is 1.4 metres
+
+### Nightmare
+
+The plan tries it from gem level 13. Every Shade gives 10 of the 100 Glory it needs, and a boss fight starts with all of it. It turns all your Shades and one more into demons that fight for 15 seconds, and they have someone in reach 70% of the time, which is a guess. They take out Impales, and get stronger from Darkness you spend. Gem level 13.
+
+- Build Glory by creating Shades. When you have maximum Glory, invoke unspeakable powers to create a new Shade, then transform all of your Shades into invulnerable creatures of nightmare. These demonic shades act on their own and no longer copy your Skills or deal your damage, but can move and Attack freely until the energy animating them expires.
+- [x] Generate 10 Glory for each Shade you create
+- [x] Requires 100 Glory to use
+- [x] Demon Shade duration is 15 seconds
+- [x] 30% more attack speed while Dual Wielding
 
 ### Null Trap
 

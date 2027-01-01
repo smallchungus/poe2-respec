@@ -59,7 +59,7 @@ gem Null Trap | counted | The plan tries it. Impales in the Engulfed enemy give 
 gem Shadow Extraction | counted | The plan tries it. Two turns hit twice, and once more with two daggers. On an enemy that is Engulfed in Darkness it makes a Shade that backstabs, up to three times on a boss
 gem Shadow Assault | counted | The plan tries it. Three strikes, and the third makes a Shade that dashes, with all your other Shades. Out of Stealth the third comes at once. Another skill in between starts over. The dash gets nothing from your Darkness
 gem Duplicity | missing | Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
-gem Nightmare | missing | Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
+gem Nightmare | counted | The plan tries it from gem level 13. Every Shade gives 10 of the 100 Glory it needs, and a boss fight starts with all of it. It turns all your Shades and one more into demons that fight for 15 seconds, and they have someone in reach 70% of the time, which is a guess. They take out Impales, and get stronger from Darkness you spend
 gem Blade Vortex | counted | The plan tries it from gem level 11. Impales it takes out become blades that hit everyone next to you 1.5 times a second, 7 times or more on a boss, and stay for the next pack. A boss is taken to stand inside the circle
 gem Eclipse | missing | Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
 gem Dark Effigy | missing | A Totem that shoots Poisoned enemies. Totems are not in the math
