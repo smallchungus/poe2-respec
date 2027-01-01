@@ -64,7 +64,7 @@ The whole tree and both ascendancies of the Shadow: 2518 different lines. Path o
 
 - [ ] Enemies near Enemies you Mark are Blinded (Unsight)
 
-## Left out: Needs Bleeding, and nothing here makes enemies Bleed (13)
+## Left out: Needs Bleeding, and no skill here makes enemies Bleed by itself (13)
 
 - [ ] 10% chance for Attacks to Maim on Hit against Bleeding Enemies (Non Lethal)
 - [ ] 20% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground (Perforation)

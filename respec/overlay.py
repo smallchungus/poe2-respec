@@ -187,19 +187,25 @@ class Overlay(Map):
         """What to buy, and which of the things you wear it is for."""
         on={i.get('inventoryId'):i for i in s.worn or []}; old=on.pop(WORN.get(d['slot'],d['slot']),None); two=any(i.get('name')==d['name'] for i in on.values())
         return 'Second '*two+d['name'],'Instead of your %s.'%(old['name'] if old.get('rarity')=='Unique' else old.get('baseType') or old['typeLine']) if old else d['slot']+'.'
+    rates=False # whether the Gear tab shows what each stat is worth
     def gear(s):
         g=s.coach['gear']; B=g.get('bases') or []; V=g.get('search') or []
-        if V: s.head('Vendor search: click, then Ctrl+V in the shop'); s.flow([(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V])
+        b=[(w+(': copied' if s.got==w else ''),BG if s.got==w else FG,GOOD if s.got==w else CARD,lambda w=w,t=t:(setattr(s,'got',w),s.copy(t),s.show())) for w,t in V]; worth=g.get('worth') and [('Stat values',BG if s.rates else FG,GOOD if s.rates else CARD,lambda:(setattr(s,'rates',not s.rates),s.show()))]
+        if V: s.head('Vendor search: click, then Ctrl+V in the shop')
+        if b or worth: s.flow(b+(worth or []))
+        for w in g.get('worth') or [] if s.rates else []: s.say(s.view,w+'.',9,pady=(0,4))
         if g.get('cheap'): s.head('Upgrade what you have')
         for d in (g.get('cheap') or [])[:3]: s.line('%s: %s'%(d['on'],d['name']),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=0); s.say(s.view,d['why'],9,DIM,pady=(0,4))
         if B or g['uniques']: s.head('Buy')
         for d in B[:2]:
             n,old=s.swap(d); s.line(n,d['gain'].split(', ')[0],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,' '.join([old,*filter(None,[d.get('beat')])]+['Then on %s: %s.'%(t,x) for t,x in d.get('play') or []]),9,DIM,pady=(0,5))
-        for d in g['uniques'][:3]: n,old=s.swap(d); s.line(n,d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=0); s.say(s.view,old,9,DIM,pady=(0,5))
+        for d in list({d['slot']:d for d in g['uniques'][::-1]}.values())[::-1][:3-len(B[:2])]: n,old=s.swap(d); s.line(n,d['gain'],'#e89a63',rfg=GOOD if d['gain'] else DIM,url=d['url'],link=d['name'],pady=0); s.say(s.view,old,9,DIM,pady=(0,5))
         A=[d for d in g.get('armour') or [] if d['gain']][:2]
         if g['lines'] or A: s.head('Look for')
         for d in A: s.line('%s: %s'%(d['slot'],d['kind'].lower()),d['gain'],rfg=GOOD,link=d['name'],size=9,pady=(0,3))
-        for d in g['lines'][:4-bool(A)]:
+        L=g['lines'][:4-bool(A)]
+        for d in L:
+            if len(L)>2: s.line('%s: %s'%(d['slot'],d['want'][0][0]),d['want'][0][1],rfg=GOOD,size=9,pady=(0,3)); continue # short here, the whole list is on the page of the plan
             s.say(s.view,d['slot'],10,pady=(0,1))
             for t,v in d['want']: s.line(t,v,DIM,GOOD,size=9,pady=(0,1))
             tk.Frame(s.view,bg=BG,height=5).pack()

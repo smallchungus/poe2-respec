@@ -2,7 +2,7 @@
 -- so nothing is left out without somebody having looked at it. The patterns are for the line in small letters.
 -- A reason is about the combos this tool makes: attacks with daggers, traps, Marks and Shroud. With another weapon or class, read this list again.
 local SKIP={
- {"Needs Bleeding, and nothing here makes enemies Bleed",{"bleed","blood loss"}},
+ {"Needs Bleeding, and no skill here makes enemies Bleed by itself",{"bleed","blood loss"}},
  {"Needs a flask or a charm, and the score plays without them",{"flask","charm","cost efficiency of attacks if you've$","from mana before life if you've$","^increases and reductions to mana regeneration rate also$"}},
  {"Needs a Heavy Stun, which this score does not count",{"heavy stun","stun buildup","light stun","stun threshold during","knock back","knockback"}},
  {"Slows the enemy, which this score does not count",{"slow magnitude","chill magnitude","hinder","maim","non%-damaging ailments"}},

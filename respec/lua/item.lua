@@ -18,6 +18,9 @@ local function wear(slot,item) local was={} for n,s in pairs(IT.slots) do was[n]
 local function ln(a,b) return math.log(math.max(a,1)/math.max(b,1)) end
 local B=measure({}) local last,fitted,from
 local function rate(ov) local r,d=measure(ov),0 for i,s in ipairs(SKILLS) do d=d+s.w*ln(r.d[i],B.d[i]) end local e,h=ln(r.ehp,B.ehp),ln(r.hit,B.hit) return {v=W*d+(1-W)*(e+h)/2,d=d,e=e,h=h,o=r.o,r=r} end
+-- What the item says about itself against what the math makes of it: a line that is read wrong, or a base that a patch changed, shows here
+local function differs(raw,x) local a,w,t=x.armourData or {},x.weaponData and x.weaponData[1] or {},{} local function see(name,is,at) local said=raw:match("\n"..name..": "..(at or "").."([%d.]+)") said=tonumber(said) if said and math.abs(said-num(is))>math.max(name:find("Chance") and .06 or said<10 and .02 or 1,said*.01) then t[name]=true end end
+  see("Armour",a.Armour) see("Evasion Rating",a.Evasion) see("Energy Shield",a.EnergyShield) see("Physical Damage",w.PhysicalMin) see("Physical Damage",w.PhysicalMax,"%d+%-") see("Attacks per Second",w.AttackRate) see("Critical Hit Chance",w.CritChance) local l={} for k in pairs(t) do l[#l+1]=k:lower() end table.sort(l) return l end
 local function check(raw)
   local item=new("Item"):Item(raw) if not item.base then return say("none","That is not gear I can check.") end
   if raw:find("\nUnidentified") then return say("none","Identify it first.") end
@@ -35,6 +38,7 @@ local function check(raw)
   local miss,to=lacks(o) local was,had=lacks(b) for _,a in ipairs(ATTR) do local k,n=a:sub(1,3),(to[a] or 0)-(had[a] or 0) if n>0 then w[#w+1]=miss>was and string.format("short %d %s",math.ceil(num(o["Req"..k])-num(o[k])),k) or string.format("change %d attribute passive%s to %s",n,n>1 and "s" or "",a) end end
   local c=num(b.CharmLimit)-num(o.CharmLimit) if c>0 then w[#w+1]=string.format("%d charm slot%s less",c,c>1 and "s" or "") end
   local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do local c=counted(l.line) if c==false or c==nil and l.extra then skip=skip+1 end end end
+  local odd=differs(raw,item) if odd[1] then w[#w+1]="its "..table.concat(odd," and ").." is read wrong, so do not trust this" end
   if skip>0 then w[#w+1]=skip.." line"..(skip>1 and "s" or "").." not counted" end
   for i,d in ipairs(best.r.d) do if d>best.r.plan[i]*1.03 and best.r.by[i]~=B.by[i] then w[#w+1]="the best presses change, so Optimize after you put it on" break end end
   local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}

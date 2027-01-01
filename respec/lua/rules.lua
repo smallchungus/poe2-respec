@@ -51,6 +51,8 @@ RULE={
   streakcrit={600,read("Killstreak","600: Gain (%d+)%% increased Critical Hit chance per second up to 40%%")}, streakscare=350, read("Killstreak","350: (Intimidate enemies in your Presence on kill)"),
   -- counted in the game's files (gamedata/monsters.txt): how many of the 231 bosses are of a kind
   demons=19/231, undead=39/231, beasts=44/231, constructs=37/231, vary=.2, -- vary: hits of nearly every monster differ by 20% up or down
+  -- what bosses throw at you, counted by tools/bosses.py: how much of their damage is of each type, how hard they hit next to a plain monster, and how much of it comes with a red flash. Every attack of a boss counts the same, since nothing says how often it uses which
+  throws={{"Physical",.734},{"Fire",.106},{"Cold",.075},{"Lightning",.065},{"Chaos",.02}}, throw=3.77, flash=.154,
   -- typed by hand, because the game's files do not say. Only a recording of a fight can prove these
   hurt=5, -- a guess: seconds between two hits you take, for what happens when you are hit
   streak={300,700}, -- a guess: Killstreak at the end of an area in the campaign, and of a map from level 65. Packs get half, since they come before that
