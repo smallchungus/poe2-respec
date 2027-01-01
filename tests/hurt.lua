@@ -12,4 +12,7 @@ do local IT=build.itemsTab get() local s=setcombo("Viper Strike x3") local funct
 -- A long line comes in two halves. They count as one, also after the item was saved, and each of two weapons only does it for its own Hits
 do local IT=build.itemsTab local raw=IT.items[IT.slots["Weapon 1"].selItemId]:BuildRaw().."\nAmbushing Hits with this Weapon inflict Corrupted Blood on\nHit equal to 30% of Damage dealt" local function blood(r) local it=new("Item"):Item(r) return impbonus({repSlotName="Weapon 1",repItem=it}).blood,it:BuildRaw() end
   local once,saved=blood(raw) local again=blood(saved) assert(once==15 and again==15 and saved:find("Corrupted Blood on Hit equal"),"Corrupted Blood of one of two weapons: "..tostring(once).." and "..tostring(again)) end
+-- A boss hits as hard after packs were scored as before. Armour looked three times as good against it once
+do for k in pairs(FOES) do FOES[k]=nil end CUR=nil get() local p=setcombo("Dagger Stab x4").parts[1] local function by(pack) pickskill(p.g,p.a%1e6+(pack and 1e6 or 0)) return CF({}).PhysicalEnemyDamage end
+  local before,pack,after=by(),by(true),by() assert(pack<before*.5 and same(before,after),"a hit of the boss: "..before..", of a monster in a pack "..pack..", of the boss after that "..after) end
 print("RES ok")

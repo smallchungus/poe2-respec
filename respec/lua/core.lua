@@ -149,9 +149,11 @@ local SPLIT={} function split() for _,l in pairs(SPLIT) do for _,x in ipairs(l) 
 -- A combo for a boss and one for packs can be scored side by side. Each has its own enemy, conditions and switched-off buffs. "a" + 1000000 means packs.
 SET={} CUR,FOES="boss",{} local SOFT=setmetatable({},{__mode="k"}) local function flags() local t={} for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do t[x]={x.enableGlobal1,x.enableGlobal2} end end return t end
 local function setflags(t) for x,f in pairs(t) do x.enableGlobal1=f[1] x.enableGlobal2=f[2] end end
-local function foe(kind) local C=build.configTab if not FOES.boss then FOES.boss={C.input,C.modList,C.enemyModList} end
-  if not FOES[kind] then local was=C.input.enemyIsBoss C.input.enemyIsBoss="None" C:BuildModList() local copy={} for k,v in pairs(C.input) do copy[k]=v end FOES[kind]={copy,C.modList,C.enemyModList} C.input.enemyIsBoss=was end
-  C.input,C.modList,C.enemyModList=unpack(FOES[kind]) local L=C.enemyModList if not SOFT[L] then SOFT[L]=true L:AddMod(modLib.createMod("SelfCritChance","BASE",RULE.weaks,"Combo",{type="ActorCondition",actor="enemy",var="Weak"})) end end
+-- The calculator keeps how hard an enemy hits apart from the rest, in one table for all enemies, so that one is put back too
+local function copy(t) local c={} for k,v in pairs(t) do c[k]=v end return c end
+local function foe(kind) local C=build.configTab local P=C.placeholder if not FOES.boss then FOES.boss={C.input,C.modList,C.enemyModList,copy(P)} end
+  if not FOES[kind] then local was=C.input.enemyIsBoss C.input.enemyIsBoss="None" C:BuildModList() FOES[kind]={copy(C.input),C.modList,C.enemyModList,copy(P)} C.input.enemyIsBoss=was end
+  C.input,C.modList,C.enemyModList=unpack(FOES[kind],1,3) for k in pairs(P) do P[k]=nil end for k,v in pairs(FOES[kind][4]) do P[k]=v end local L=C.enemyModList if not SOFT[L] then SOFT[L]=true L:AddMod(modLib.createMod("SelfCritChance","BASE",RULE.weaks,"Combo",{type="ActorCondition",actor="enemy",var="Weak"})) end end
 local function use(kind) if CUR==kind then return end CUR=kind foe(kind) local s=SET[kind] if s then setflags(s.flags) ON=s.on end end
 function pickskill(g,a) if a then use(a>=1e6 and "pack" or "boss") a=a%1e6 end NOW=a and CONDS[math.floor(a/1e4)] a=a and a%1e4 local part=a and math.floor(a/100) or 0 a=a and a%100
   for _,x in ipairs(SPLIT[g] or {}) do x.gem.statSet=x.gem.statSet or {} x.gem.statSet[x.id]=part>0 and part or x.was end
