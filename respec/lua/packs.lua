@@ -2,7 +2,7 @@
 -- packs(): how many packs per minute you clear while you walk. Each pack: press the combo once, then repeat its last skill without a cooldown until they are dead.
 -- replay(): the boss combo again, one enemy that never dies, with real dice for every chance. It is a second opinion on loopdmg, which gets the same answer with a formula.
 -- These are guesses about a normal area. The score is for comparing combos and passives, the real number depends on the map.
-PACK={n={6,10,16},spread={1.5,2.5,4},gap=15,reach=8,leave=2,packs=11,most=30} -- monsters and metres from the middle (every mix is played once), metres between packs, metres you walk while fighting before you have passed them, seconds of burning you leave them to, packs played (the first 2 only warm up), seconds after which you give up on a pack: then only what you took off them counts
+PACK={n={6,10,16},spread={1.5,2.5,4},gap=15,reach=8,leave=2,lives={1,.87,1.13},packs=29,most=30} -- monsters and metres from the middle (every mix is played once), metres between packs, metres you walk while fighting before you have passed them, seconds of burning you leave them to, how tough they are compared with their level (every mix is played with each, or a combo could win by killing something just in time), packs played (the first 2 only warm up), seconds after which you give up on a pack: then only what you took off them counts
 local WALK=3.7 -- metres per second without boots
 -- what one use of each skill does, from the calculator
 local function read(s,get,B) local X,main,jab={},nil B=tiers(B,s.kind=="pack",s) for _,p in ipairs(s.parts) do jab=jab or p.melee and p.attack and p.hits0 end
@@ -169,7 +169,7 @@ local function play(s,X,B,boss,log) B=tiers(B,not boss,s) local H,lifted,slunk,r
   local venom for _,i in ipairs(s.seq) do local x=X[i] if x and x.cool==0 and not x.p.spreads and x.vk>0 and (not venom or x.vk*x.vd>X[venom].vk*X[venom].vd) then venom=i end end
   local function spread() for _,m in ipairs(mob) do if m.life>0 then for _,v in ipairs(m.v) do if v[3]>now and not v[5] then return true end end end end end
   local LIFE=data.monsterLifeTable[math.min(100,build.characterLevel)]
-  for k=1,PACK.packs do fought=false fresh(LIFE,k) wait,gas={},{} if turning then wait[1]={now+1/RULE.turns,spin,1,true,nil,true} end H.hit,prey,reap=now+1.5,nil,(B.reap or 0)*RULE.reaps local start,had,walked,step,seen=now,spent,0,0,k==PACK.packs-1 and log local keep=log log=seen begin=now
+  for k=1,PACK.packs do fought=false fresh(LIFE*PACK.lives[math.max(0,math.floor((k-3)/9))+1],k) wait,gas={},{} if turning then wait[1]={now+1/RULE.turns,spin,1,true,nil,true} end H.hit,prey,reap=now+1.5,nil,(B.reap or 0)*RULE.reaps local start,had,walked,step,seen=now,spent,0,0,k==10 and log local keep=log log=seen begin=now
     local function over() for _,m in ipairs(mob) do if m.life>0 and bane(m.v,now,PACK.leave,true)+m.ig*m.igd*math.min(PACK.leave,math.max(0,m.igt-now))<m.life then return false end end return true end
     -- You let Plague Bearer go when you reach a pack and it is full enough, see packs()
     local x=X.bearer if x and stored>=x.most*x.at then local part=stored/x.most stored=0 pass(x.t) walked=walked+x.t*speed*.3 lifted=X.ley local r=x.r*math.sqrt((1+6*part)/7) local c=middle(r) for _,y in ipairs(c and near(c,r) or {}) do strike(y,x,1,part,{}) end say("Plague Bearer, %d%% full: %d of %d dead",part*100,fallen(),#mob) end

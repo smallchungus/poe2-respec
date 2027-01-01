@@ -89,6 +89,8 @@ if F then local a=hit("Fire Trap") build.configTab.input.customMods="50% increas
   local p=setcombo("Fire Trap, Dagger Stab","pack") local n=packs(p,get,{}) local k=p.pack.kill assert(n>0 and n==packs(p,get,{}),"packs must not roll dice") local L=data.monsterLifeTable local i=math.min(100,build.characterLevel) local was=L[i] L[i]=was/20 local easy=packs(p,get,{}) assert(easy>n and p.pack.kill<k,"weaker packs must be faster") L[i]=was
   -- one projectile, one pierce at 20% less, then chains at half: full, pierced, both
   local x={shots=1,pierce=1,p={pierced=.8,chained=.5}} assert(share(1,x)==.8 and share(2,x)==.4 and share(1,{shots=2,pierce=0,p=x.p})==1 and share(2,{shots=2,pierce=0,p=x.p})==.5,"pierced and chained hits lose damage")
+  -- packs that are 2.5% tougher take about that much longer. With packs of one toughness this combo once lost 10% to that, since a Trap came a moment too late for all of them
+  if os.getenv("STEADY") then p=setcombo("Fire Trap x2, Shroud, Fire Trap x2","pack") local last for x=.9,1.101,.025 do L[i]=was*x local v=packs(p,get,{}) assert(not last or math.abs(v/last-1)<.07,"the pack score must not jump: "..tostring(last).." and "..v) last=v end L[i]=was p=setcombo("Fire Trap, Dagger Stab","pack") end
   PACK.gap=PACK.gap*2 assert(packs(p,get,{})<n,"more walking must take longer") PACK.gap=PACK.gap/2 end
 unmute() for _,g in ipairs(G) do for _,x in ipairs(g.gemList) do assert(x.enableGlobal1~=false,"left a buff switched off") end end
 print("RES ok "..s.name.." "..math.floor(d))

@@ -72,7 +72,7 @@ The plan also looks for a stronger combo by itself. It tries the skills in your 
 
 Type what you press on packs in the second box, like `Fire Trap, Cobra Lash`. Passives are then picked for the boss combo and for packs, half and half, and neither may get more than 3% worse. The score is packs per minute, walking included.
 
-It is played press by press: 6, 10 or 16 monsters of your level, tight or spread out, 15 metres to the next pack. You press the combo once, then repeat its last skill without a cooldown until they are dead. Skills that let you walk keep you moving. Area, chains, burns, poison, freezes, Herald of Ice, Shroud's dash and charges all count, and the plan shows one fight as a list. It also suggests a faster combo, with at most one skill that you have to stop walking for.
+It is played press by press: 6, 10 or 16 monsters of your level, tight or spread out, 15 metres to the next pack. All of them are played with monsters as tough as their level says, 13% weaker and 13% tougher. With one toughness alone, a combo could win or lose 10% because a Trap went off a moment too early or too late. You press the combo once, then repeat its last skill without a cooldown until they are dead. Skills that let you walk keep you moving. Area, chains, burns, poison, freezes, Herald of Ice, Shroud's dash and charges all count, and the plan shows one fight as a list. It also suggests a faster combo, with at most one skill that you have to stop walking for.
 
 The monsters stand still, and curses and exposure you press are left out. Use the number to compare combos, not as a promise. The presses stay the same when a passive makes you faster, so a few percent up or down on packs means little.
 

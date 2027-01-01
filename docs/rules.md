@@ -21,7 +21,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Your best combo starts with every cooldown ready, full Darkness and full mana, and then repeats.
 - [x] All damage is divided by all time, so waiting costs you.
 - [x] Your mana has to last 60 seconds, without a flask.
-- [x] Packs are 6, 10 or 16 monsters, 15 metres apart, and you walk between them.
+- [x] Packs are 6, 10 or 16 monsters, 15 metres apart, and you walk between them. Each is played as tough as its level says, 13% weaker and 13% tougher.
 
 ## Stealth and Darkness
 
