@@ -53,6 +53,9 @@ def combos(IN,a,A,want,alone,near,was=None,fixed=(None,None)):
     """The best combos out of every skill that this character could make now, each with its own best supports."""
     return pick(IN,*fixed,None,[n for n in want if n in A['new'] or n in A['have']],was=was,near=near,EXTRA='|'.join(A['new']),SUP=packed(alone),NEW='any',GEM=a.gem,RAISE=1)
 def ordered(k,sup,up,add,off): return dict(NEW=k['NEW'],FINAL=packed(sup),UP='|'.join('%s=%d'%(n,t) for n,(_,t) in up.items()),ADD='|'.join(add),OFF='|'.join(off))
+def meant(alone,sup,use,every):
+    """The supports for every skill while a buff is judged. A skill in use that is not in sup keeps what it has now. It once got the ones that are best alone, and Plague Bearer looked 59% better on packs than it was."""
+    return {**{n:x for n,x in alone.items() if n in every and n not in use},**{n:x for n,x in sup.items() if n in use}}
 def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
     """What to press and which gems to put in: the best combos out of every skill this character could make now. Each skill gets its best supports first, so a good one is not missed for coming without. Q: the same for the last plan. The supports it found for a skill are good enough to compare that skill with others. fixed: the combos to start from, instead of a look at all of them."""
     want=[x.strip() for x in (a.want or '').split(',') if x.strip()]; warm(8); k=dict(NEW='any',GEM=a.gem,RAISE=1)
@@ -71,7 +74,7 @@ def road(IN,a,O,show=lambda **k:None,Q=None,fixed=(None,None)):
         use=names(boss[0],pack[0]); new={n:v for n,v in A['new'].items() if n in use}; k=dict(GEM=a.gem,RAISE=1); warm(8); mine=lambda n:A['have'].get(n,([],0))[0]; missing_=lambda n,every_:','.join(x for x in every_.split(',') if x not in mine(n))
         def spirit(sup,L,**k): # a combo made for one buff makes all others look bad, so each buff may choose among the combos that come close, which are in L
             rest=[(q,c) for q in('boss','pack') for c in [c for _,kind,c in sorted(L,reverse=True) if kind==q][:4]]; every={*names(boss[0],pack[0],*(c for _,c in rest))}
-            return buffs(IN,ALSO='|'.join('%s:%s'%x for x in rest),COMBO=boss[0],CLEAR=pack[0],W=a.weight,GEM=a.gem,RAISE=1,NEW='|'.join(n for n in A['new'] if n in every),SUP=packed({**{n:x for n,x in alone.items() if n in every},**{n:x for n,x in sup.items() if n in use}}),**k)
+            return buffs(IN,ALSO='|'.join('%s:%s'%x for x in rest),COMBO=boss[0],CLEAR=pack[0],W=a.weight,GEM=a.gem,RAISE=1,NEW='|'.join(n for n in A['new'] if n in every),SUP=packed(meant(alone,sup,use,every)),**k)
         sign=lambda on:([(d['skill'],d['to'],d['has']>0) for d in on[0]],sorted(on[1])); by=lambda L:[(v,q,c) for (q,c),v in L.items()]; fresh=again=not was
         if was: sup={n:(x[0],missing_(n,x[0]),*x[2:]) for n,x in was['sup'].items() if n in use}; idle=[]; on=[dict(d,has=A['at'].get(d['skill'],0)) for d in was['buffs']],was['off'],was['more']
         else: # the same sockets again, now inside the combos: a support that is good alone may add nothing there
