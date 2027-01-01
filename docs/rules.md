@@ -8,7 +8,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 | | In the math | Missing | Left out |
 | --- | --- | --- | --- |
 | [Spirit gems](rules/spirit.md) | 14 | 4 | 44 |
-| [Skills you press](rules/skills.md) | 28 | 8 | 45 |
+| [Skills you press](rules/skills.md) | 29 | 7 | 45 |
 | [Support gems](rules/supports.md) | 307 | 25 | |
 | [Lines on passives](rules/passives.md) | 2101 | | 417 |
 <!-- end -->
@@ -81,6 +81,8 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Sniper's Mark: the next Critical Hit has 47% increased Critical Damage Bonus.
 - [x] A Mark is on one enemy, so on packs it only takes time.
 - [x] War Banner: 25% more Attack damage and 25% increased Attack Speed for 10 seconds. It needs 100 Glory, and a hit on a boss gives 10, at most every half second.
+- [x] Nightmare: every Shade you make gives 10 of the 100 Glory it needs. It turns all your Shades and one more into demons that hit by themselves for 15 seconds. They no longer copy your stabs, and they take out Impales.
+- [x] Nightmare gets no Glory while its demons are out, and loses 2 a second after 15 seconds without a new Shade.
 - [x] Fully Broken Armour: 25% increased Physical damage from Hits for 15 seconds, and no Armour. Only from Ravenous Swarm so far.
 - [x] Second Wind: twice as many uses of a cooldown, which comes back half as fast.
 - [x] Multitrap: 3 Traps for each throw, 20% less damage, one use less. They land far apart, so a boss is only hit by some of them.
@@ -109,6 +111,7 @@ The game's files do not say these. Only a recording of a fight can prove them. A
 
 - [x] A boss dies up to 2 seconds sooner or later than after 10.
 - [x] War Banner is 60% full when a boss fight starts.
+- [x] Nightmare is full when a boss fight starts, since a Shade needs no enemy. Its demons have someone in reach 70% of the time, and leave your Shade Limit to new Shades.
 - [x] Something hits you every 5 seconds.
 - [x] 4 knives of Whirling Blades or Ethereal Knives hit the same boss, 8 out of Stealth.
 - [x] 4 of the 6 knives of Pestilent Volley hit a boss, and leave one cloud.
@@ -136,7 +139,6 @@ Skills:
 - [ ] **Duplicity**: Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
 - [ ] **Eclipse**: Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
 - [ ] **Frost Bomb**: Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
-- [ ] **Nightmare**: Turns Shades into demons that fight for 15 seconds. Needs 100 Glory, 10 for a Shade
 - [ ] **Shockwave Totem**: Totems are not in the math
 - [ ] **Weaver's Trap**: Throws all Traps in it at once
 
