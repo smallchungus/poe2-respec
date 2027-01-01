@@ -72,6 +72,35 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] The strongest burn counts until it runs out or is popped. A stronger hit leaves a stronger burn.
 - [ ] Voltaic Mark and Electrocution, the same thing for Lightning.
 
+## Bleeding
+
+- [x] Bleeding is 30% of the Physical damage of the hit each second, for 8 seconds. Armour and your other damage do not change it.
+- [x] Only the strongest one counts, and the next hit starts it again. So more chance helps little once every few hits make one.
+- [x] An enemy that walks takes twice as much. The math does not count that, since nobody knows how much a boss walks.
+
+Over its whole time, 1 point of damage in a hit leaves this much more, before any bonus:
+
+| | Each second | Lasts | In total | From | How many count |
+| --- | --- | --- | --- | --- | --- |
+| Poison | 20% | 4 seconds | 0.8 | Physical and Chaos | 1, or 2 with Viper Strike and two weapons. Necrotic has no limit |
+| Bleeding | 30% | 8 seconds | 2.4 | Physical | 1 |
+| Ignite | 20% | 5 seconds | 1.0 | Fire | 1 |
+| Impale | | until an Attack takes it out | 0.3 | Physical | 20 |
+
+## Culling Strike
+
+- [x] A hit kills a boss with 5% of its life or less left. A Rare dies at 10%, a Magic one at 20% and a Normal one at 35%.
+- [x] The damage type does not matter, but it has to be a hit. Poison, Bleeding and burns never cull.
+- [x] So on a boss it is worth 5% more damage. Packs in the math have no Rares, so Culling Strike I and II give nothing there.
+
+## What hits you
+
+- [x] A boss's damage is 73% Physical, 11% Fire, 8% Cold, 7% Lightning and 2% Chaos. That is the average of all 229 bosses in the game's files (`tools/bosses.py`).
+- [x] An attack of a boss hits 3.8 times as hard as a plain monster of its level.
+- [x] Armour takes away A / (A + 10 x the whole hit) of the Physical part. So it does little against big hits.
+- [x] You evade 0.95 x evasion / (evasion + 4 x accuracy) of the hits, as in the notes of patch 0.3.1. A red flash cannot be evaded, and 15% of a boss's damage has one.
+- [x] How good your defences are is the middle of two things: how long you last, and the biggest hit you live through. Evasion only helps with the first one.
+
 ## Things that make the next hit bigger
 
 - [x] Whispers of the Damned: the next 2 Attacks on a boss gain 39% as extra Chaos damage.
@@ -119,6 +148,8 @@ The game's files do not say these. Only a recording of a fight can prove them. A
 - [x] Of 3 Traps in one throw, the first one and half of the others hit the same boss.
 - [x] You are on full life half of the time.
 - [x] A boss empties your life 3 times in a long fight.
+- [x] A boss uses each of its attacks as often as the others. The files do not say how often.
+- [x] An attack without a mark in the files can be evaded. 81 of the 229 bosses have none marked, so more than 15% may have a red flash.
 
 ## Missing, the full list
 

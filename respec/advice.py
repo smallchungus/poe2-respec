@@ -43,6 +43,16 @@ def gemlist(R,level,league):
 def joined(shop,fit):
     """The lines and runes, with the weapons, armour and uniques that were judged with a combo of their own."""
     mine={d['name'] for d in fit['uniques']}; return {**shop,**fit,'uniques':fit['uniques']+[d for d in shop['uniques'] if d['name'] not in mine]}
+def rates(shop):
+    """What a stat is worth on this build, a line each: how much of the others is as good as 1 physical damage or 50 life, what 10% more gives, and what gives nothing."""
+    W=shop.get('worth') or []; f=lambda v:'%.1f'%v if v<9.95 else '%d'%round(v,-1 if v>=100 else 0); out=[]
+    for kind,by,base,n,named in(('hit','dmg','Physical',1,'1 physical damage on attacks'),('life','life','Life',50,'50 life')):
+        L=[(d[by]/d['n'],d['what']) for d in W if d['kind']==kind]; one=dict((b,a) for a,b in L).get(base,0)
+        if one>1e-6: out.append(' = '.join([named]+[f(n*one/a)+'%'*('resistance' in b)+' '+b.lower() for a,b in sorted(L,reverse=True) if b!=base and a*n*200>one]))
+    more=sorted((d for d in W if d['kind']=='more'),key=lambda d:-d['dmg']); good=['%s %+.1f%%'%(d['what'].lower(),(math.exp(d['dmg'])-1)*100) for d in more if d['dmg']>.0005]; bad=[d['what'].lower() for d in more if d['dmg']<=.0005]
+    if good: out.append('Damage from 10% more: '+', '.join(good))
+    if good and bad: out.append('Nothing for you: '+', '.join(bad))
+    return out
 def gearlist(shop,level,league):
     """What to look for on each piece of gear, runes for its sockets, and uniques you can wear now. Each with what it adds."""
     pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called={'Weapon 1':'Main hand','Weapon 2':'Off hand','Weapon 1 Swap':'Second weapon set'}
@@ -59,7 +69,7 @@ def gearlist(shop,level,league):
     cheap=[dict(name=d['orb'],on=d['on'],gain=pct(d),why='One more socket, for '+' and '.join(d['sup']),v=d['v']) for d in shop.get('deeper',[])]+[dict(name="Gemcutter's Prism" if d['kind']=='gem' else "Blacksmith's Whetstone",on=called.get(d['on'],d['on']),gain=pct(d),why='Up to 20% quality',v=d['v']) for d in shop.get('finer',[]) if level>=(12 if d['kind']=='gem' else 5)]
     fit={} # the best kind of armour for each piece, if it is not the one you wear
     for d in shop.get('armour',[]): fit.setdefault(d['slot'],d)
-    return dict(cheap=[d for d in sorted(cheap,key=lambda d:-d['v']) if d['v']>.01][:4],bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],play=played(d),beat='Only from %d damage per second up. Yours has %d.'%(math.ceil(d['dps']),d['own']),url=trade(league,level,math.ceil(d['dps']),type=d['name']) if league else None) for d in kind.values()],armour=[dict(slot=d['slot'],kind=' and '.join(d['kind'].split('/')),name=d['name'],gain='' if d['own'] or d['v']<.01 else pct(d)) for d in fit.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+    return dict(worth=rates(shop),cheap=[d for d in sorted(cheap,key=lambda d:-d['v']) if d['v']>.01][:4],bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],play=played(d),beat='Only from %d damage per second up. Yours has %d.'%(math.ceil(d['dps']),d['own']),url=trade(league,level,math.ceil(d['dps']),type=d['name']) if league else None) for d in kind.values()],armour=[dict(slot=d['slot'],kind=' and '.join(d['kind'].split('/')),name=d['name'],gain='' if d['own'] or d['v']<.01 else pct(d)) for d in fit.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
 def atleast(n):
     """A search pattern for numbers from about n up. Rounded down to the first digit of n, to keep it short. A longer number is found by its last digits."""
     n=str(max(1,int(n))); k=len(n); return r'\d'*k if n[0]=='1' else '(%s|%s)'%(('9' if n[0]=='9' else '[%s-9]'%n[0])+r'\d'*(k-1),r'\d'*(k+1))

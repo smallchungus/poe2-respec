@@ -33,6 +33,9 @@ for f in glob.glob(H+'/pob/src/Data/Skills/*.lua'):
             else: bad.append((m[1],k,v,got[:2]))
 print('gem numbers that are the same: %d, other: %d'%(good,len(bad)))
 for o in bad[:12]: print('  ',o)
+# what bosses throw at you, as the math has it
+import bosses; n,types,red,size=bosses.count(); rule=open(H+'/respec/lua/rules.lua',encoding='utf8').read(); got={k:float(v) for k,v in re.findall(r'\{"(\w+)",([.\d]+)\}',re.search(r'throws=\{(.*?)\}\}',rule)[0])}; one=lambda k:float(re.search(r'\b%s=([.\d]+)'%k,rule)[1])
+print('%d bosses: %s'%(n,got)); assert n>200 and abs(sum(got.values())-1)<1e-9 and all(abs(got[k]-v)<.001 for k,v in types.items()) and abs(one('flash')-red)<.001 and abs(one('throw')-size)<.01,(types,red,size,'python tools/bosses.py shows what rules.lua should say')
 said=[]; hits=gamedata.search(['neurotoxin'],out=said.append); assert {'rules','numbers','ascendancies'}<={h[3] for h in hits} and any('takes 20% increased chaos damage' in x.lower() for x in said)
 assert not gamedata.search(['no such word at all'],out=said.append)
 assert links>4000 and len(gone)<links*.02
