@@ -1,7 +1,7 @@
 """Reads a build, and runs the scripts in lua/ inside Path of Building, several at a time."""
 import atexit,base64,ctypes,glob,hashlib,json,os,re,subprocess,sys,threading,urllib.error,urllib.request,zlib
 H=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(H)
-MATH=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(H+'/lua/*.lua')) if not f.endswith('item.lua'))).hexdigest() # an answer from other math is worth nothing, so an update forgets them all. No plan uses the item check
+MATH=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(H+'/lua/*.lua'))+[H+'/ask.py',H+'/optimize.py'] if not f.endswith('item.lua'))).hexdigest() # an answer from other math, or to another question, is worth nothing, so an update forgets them all. No plan uses the item check
 def load(src,out):
     if os.path.isfile(src):
         if src.endswith('.json'): return os.path.abspath(src)

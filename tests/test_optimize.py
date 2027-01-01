@@ -23,6 +23,9 @@ c=dict(equipment=[dict(id=1)],jewels=[],passives=dict(hashes=[4])); f=tempfile.m
 def mark(c,boss='Viper Strike, Shroud'): json.dump(c,open(f,'w')); return marks(f,boss,'Fire Trap x2',.8)
 m=mark(c); d=copy.deepcopy(c); d['passives']['hashes']+=[4083]; assert mark(d)==m==mark(c,'Shroud, Viper Strike x3'); d['equipment'][0]['id']=2; assert mark(d)['gear']!=m['gear'] and mark(d)['asc']==m['asc'] and mark(c,'Shroud')['asc']!=m['asc'] # another tree or press order leaves the advice as it was, other gear or skills do not
 assert later('-1,3,4,5','-1,-2,3')=={2,4,5}
+# Cobra Lash keeps its own supports, so a buff is not judged with the ones that are best for it alone. Fire Trap is only in a combo that comes close
+from optimize import meant
+assert meant(dict(a=1,b=2,c=3,d=4),dict(a=9,x=5),['a','b'],{'a','b','c'})==dict(a=9,c=3) and meant(dict(a=1,b=2,c=3),dict(a=1,b=2,c=3),['a','b'],{'a','b','c'})==dict(a=1,b=2,c=3)
 # a plan can be replaced while a window is reading it
 import connect,tempfile,threading
 d=tempfile.mkdtemp(); [open(d+'/'+f,'w').write(t) for f,t in(('a','[1]'),('b','[2]'))]; f=open(d+'/a'); threading.Timer(.3,f.close).start(); connect.swap(d+'/b',d+'/a'); assert connect.load(d+'/a')==[2]
