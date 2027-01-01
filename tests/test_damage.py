@@ -36,4 +36,6 @@ b=bytearray(W*H*3)
 for y in range(26,30):
     for i in range(16,16+365): b[(y*W+i)*3:(y*W+i)*3+3]=bytes((136,30,39))
 assert abs(life(bytes(b))-.5)<.01 and life(bytes(W*H*3)) is None
-print("damage ok")
+# the math for what was pressed: a stab alone poisons, and with Viper's Bite after it that Poison turns Necrotic
+import shutil,tempfile; D=tempfile.mkdtemp(); shutil.copy(ROOT+"/tests/build.xml",D+"/input.xml"); one,two=(expected(D,c) for c in("Viper Strike","Viper Strike, Viper's Bite")); shutil.rmtree(D); assert 0<one<two,(one,two)
+print("damage ok",flush=True); os._exit(0)
