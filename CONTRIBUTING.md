@@ -71,4 +71,4 @@ python tools/gamedata.py viper poison
 
 A new rule needs a source: the game's own text, or a recording. If it is a guess, mark it as one in `rules.lua`.
 
-For a release, build with `python tools/build_app.py --no-pictures`, because the pictures of the tree belong to Grinding Gear Games.
+For a release, build with `python tools/build_app.py --no-pictures`, because the pictures of the tree belong to Grinding Gear Games. If the app looks different now, `python tools/pictures.py PLANFOLDER ITEM.txt` makes the pictures of the README again.
