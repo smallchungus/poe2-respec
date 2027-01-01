@@ -31,9 +31,13 @@ def verdict(d,life,hit,warn,lean=WEIGHT):
     return ('Keep yours: the new one has '+', but '.join(filter(None,(worse,more))),BAD) if v<-.5 else ('About the same',DIM)
 def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
+def end(j):
+    """Stops a run of Optimize, with all its calculators."""
+    if j and j['p'].poll() is None: subprocess.run(['taskkill','/T','/F','/PID',str(j['p'].pid)],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+def why(log): e=open(log,encoding='utf8',errors='replace').read().strip().splitlines(); return e[-1][:200] if e else ''
 class Overlay(Map):
     def __init__(s,root,out,state,save,done,game='Path of Exile 2'):
-        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.map=s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0; s.due=s.held=None; s.cut=0; s.fixed=state.get('tall')
+        s.root,s.state,s.save,s.done,s.game=root,state,save,done,game; s.q=queue.Queue(); s.seq=U.GetClipboardSequenceNumber(); s.live=True; s.miss=0; s.p=s.job=s.tail=None; s.note=''; s.tab='Combo'; s.all=s.small=s.list=False; s.map=s.gifts=s.log=s.got=s.found=s.place=s.new=s.worn=s.last=None; s.ticks=s.asked=0; s.due=s.held=None; s.cut=0; s.fixed=state.get('tall')
         w=s.w=tk.Toplevel(root,bg=BG); w.overrideredirect(True); w.attributes('-topmost',True); w.geometry('+%d+%d'%(state.get('x',20),state.get('y',160))); s.fonts(root)
         f=tk.Frame(w,bg=BG,padx=16,pady=12); f.pack(); s.base=tk.Frame(f,bg=BG); s.base.pack(); bar=tk.Frame(f,bg=BG); bar.pack(fill='x')
         s.chip(bar,'\u2715',DIM,BG,s.close).pack(side='right'); s.min=s.chip(bar,'Hide',DIM,BG,s.hide); s.min.pack(side='right'); s.go_=s.chip(bar,'Optimize',BG,GOLD,s.optimize); s.go_.pack(side='right',padx=(0,6)); s.self_=s.chip(bar,'Auto',DIM,BG,s.auto); connect.client() and (s.self_.pack(side='right'),s.auto(0)); t=s.title=s.say(bar,'PoE2 Respec',9,DIM); t.config(cursor='fleur'); t.pack_configure(side='left',expand=True)
@@ -83,6 +87,7 @@ class Overlay(Map):
         else: s.go_.pack(side='right',padx=(0,6))
         if not s.small and not s.job: s.title.config(text='PoE2 Respec',fg=DIM)
         if s.note and not s.job: s.say(s.view,s.note,9,BAD,pady=(10,0))
+        if s.plan.get('more') and not s.job: s.say(s.view,s.plan['more'],9,GOOD,pady=(10,0))
         s.later()
     def open(s,t): s.tab=t; s.port.yview_moveto(0); s.show()
     # its size
@@ -254,22 +259,30 @@ class Overlay(Map):
     def optimize(s,c=None):
         """With c, a character that was just imported, it works in the background: at low priority, so that the game goes first, and your plan stays on screen until the new one is done."""
         if s.job: return
+        end(s.tail); s.tail=None
         src=next((f for f in(s.out+'/'+n for n in('input.json','input.xml','build.txt')) if os.path.isfile(f)),None); q=s.plan.get('ask') or {}; new=os.path.join(os.path.dirname(s.out),time.strftime('%Y%m%d-%H%M%S'))
         if not src: s.note='The character file of this plan is gone. Make a new plan in the app.'; return s.show()
         os.makedirs(new,exist_ok=True); f=new+'/'+os.path.basename(src); json.dump(c,open(f,'w',encoding='utf8')) if c else shutil.copy2(src,f); s.note=''; fresh=not c and f.endswith('.json') and connect.client(); quest=q.get('quest')
         k=dict(out=new,weight=s.state.get('lean',WEIGHT),points=s.spare,quest=s.log.points if (fresh or c) and s.log.points is not None else None if quest is None else quest+s.spare-q.get('points',0),refund=q.get('limit'),want=', '.join(s.state['want']))
         s.job=dict(out=new,old=s.out,auto=c,seen=0,t=time.time(),say='Updating your plan' if c else 'Allow it in your browser' if fresh and not connect.saved() else 'Trying every set of skills',log=new+'/log.txt',p=subprocess.Popen([PY,'-I',H+'/optimize.py',f,'--auto','--last='+s.out]+['--fresh']*bool(fresh)+['--%s=%s'%x for x in k.items() if x[1] not in(None,'')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=open(new+'/log.txt','wb'),creationflags=subprocess.CREATE_NO_WINDOW|(subprocess.BELOW_NORMAL_PRIORITY_CLASS if c else 0))); s.show()
     def watch(s):
-        j=s.job; end=j['p'].poll() is not None; f=j['out']+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0
-        if t!=j['seen'] and (end or not j['auto']): j['seen']=t; s.load(j['out'])
-        if end:
-            s.job=None
-            if j['p'].returncode or not t:
-                e=open(j['log'],encoding='utf8',errors='replace').read().strip().splitlines(); why=e[-1][:200] if e else ''; q=connect.load(f) if t else {}
-                if not(q.get('sure') and q.get('steps')): s.note='That did not work. '+why; return s.load(j['old'])
-                s.note='Your plan is ready. Something after it did not work: '+why # it was on the screen already, so it stays
+        j=s.job; over=j['p'].poll() is not None; f=j['out']+'/plan.json'; t=os.stat(f).st_mtime_ns if os.path.isfile(f) else 0; fresh=t!=j.get('at',0); j['at']=t; done=fresh and connect.load(f).get('done')
+        if t!=j['seen'] and (over or done or not j['auto']): j['seen']=t; s.load(j['out'])
+        if over or done:
+            s.job=None; s.tail=None if over else j # it goes on with what is for later, see trail()
+            if over and (j['p'].returncode or not t):
+                q=connect.load(f) if t else {}
+                if not(q.get('sure') and q.get('steps')): s.note='That did not work. '+why(j['log']); return s.load(j['old'])
+                s.note='Your plan is ready. Something after it did not work: '+why(j['log']) # it was on the screen already, so it stays
             s.state.update(out=j['out'],step=s.at,combo=s.press['boss'],clear=s.press['pack']); s.save(); s.check(); s.show()
         else: t,c=doing(s.plan if j['seen'] else {},j['say'],j['t']); s.title.config(text=t,fg=c)
+    def trail(s):
+        """The rest of a run whose plan is finished: the look at a later level comes in when it is there."""
+        j=s.tail; over=j['p'].poll() is not None; t=os.stat(j['out']+'/plan.json').st_mtime_ns
+        if t!=j['seen'] and s.out==j['out']: j['seen']=t; s.load(s.out)
+        if over:
+            s.tail=None
+            if j['p'].returncode: s.note='Your plan is ready. The look at a later level did not work: '+why(j['log']); s.show()
     # the item check
     def check(s,gear=''): # gear: a newer import than the plan, for what you wear
         b=next((f for f in(s.out+'/'+n for n in('next.xml','input.xml','input.json')) if os.path.isfile(f)),''); s.item.config(text='Loading the item check...',fg=DIM); s.more.config(text=''); s.wear.pack_forget(); s.last=None; s.new=s.new or not gear # next.xml has the gems the plan told you to get
@@ -298,6 +311,7 @@ class Overlay(Map):
             p,r=s.q.get()
             if p is s.p: s.result(r)
         if s.job: s.watch()
+        elif s.tail: s.trail()
         s.ticks+=1
         if s.ticks%10==0:
             was=s.free()
@@ -329,5 +343,5 @@ class Overlay(Map):
     def keep(s): s.state.update(x=s.w.winfo_x(),y=s.w.winfo_y(),wide=s.width,tall=s.fixed); s.save(); s.later()
     def close(s):
         s.live=False; s.p.kill()
-        if s.job and s.job['p'].poll() is None: subprocess.run(['taskkill','/T','/F','/PID',str(s.job['p'].pid)],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW)
+        end(s.job); end(s.tail)
         s.w.destroy(); s.done()
