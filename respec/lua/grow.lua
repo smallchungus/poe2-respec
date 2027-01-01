@@ -3,7 +3,7 @@ local make=new dofile((LIB:gsub('lib.lua','core.lua')))
 local L=tonumber(os.getenv("LEVEL") or "") or build.characterLevel local later,IT=L>build.characterLevel,build.itemsTab
 for n in (os.getenv("WANT") or ""):gmatch("[^|]+") do for _,d in pairs(data.gems) do local e=d.grantedEffect if d.name==n and e and not e.support then local t=(e.description or ""):match("^.-%.%s") or e.description or "" print("WANT|"..n.."|"..(d.Tier or 1).."|"..num((e.levels[math.max(1,d.Tier or 1)] or {}).levelRequirement).."|"..t) break end end end
 do local t={} for _,s in pairs(IT.slots) do local it=s.weaponSet and IT.items[s.selItemId] if it then t[#t+1]=it.type end end table.sort(t) print("WHO|"..tostring(sp.curClassName).."|"..tostring(sp.curAscendClassName).."|"..table.concat(t,",")) end
-for n in pairs(PLAIN) do print("PLAIN|"..n) end
+local plain={} for n in pairs(PLAIN) do plain[#plain+1]=n end table.sort(plain) for _,n in ipairs(plain) do print("PLAIN|"..n) end
 for _,g in ipairs(G) do local x=g.gemList[1] if x and x.gemData and g.enabled~=false and not x.gemData.grantedEffect.support then local t={} for i=2,#g.gemList do t[#t+1]=g.gemList[i].nameSpec end print(string.format("HAVE|%s|%d|%s|%s",gemname(g),num(x.level),table.concat(t,","),x.gemData.grantedEffect.skillTypes[SkillType.Persistent] and "on" or "press"))
   local t=x.gemData.grantedEffect.skillTypes print("KIND|"..x.nameSpec.."|"..(t[SkillType.ThrowsTrap] and "trap" or t[SkillType.GrantsStealth] and "stealth" or t[SkillType.Melee] and "melee" or "other")) end end
 if later then local function flat(l) return (l:gsub("%b{}",""):gsub("%b()","#"):gsub("[%d.]+","#")) end
