@@ -88,6 +88,21 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Scrap Collector: a free Trap after about 6 Traps.
 - [x] Grim Bargain: 12% more from every Darkness, and 3 Darkness a second.
 
+## Seen in the game
+
+A tick above means that a rule is in the math. These were also seen in a recording: one boss fight on 2026-12-31, patch 1.0.1, level 44, read with `tools/damage.py`.
+
+- [x] At most 20 Impales on a boss.
+- [x] With two daggers, 2 regular Poisons count at once.
+- [x] Viper's Bite turns all regular Poison Necrotic, also what waits behind those two: 2 showed, and 6 more Necrotic ones came out.
+- [x] Necrotic Poison has no limit at 20: there were 24.
+- [x] Poison that turns Necrotic starts again. It was gone after 6.8 seconds, and the math says 6.76.
+- [x] Each Impale taken out of a Poisoned boss leaves one Festering Wound. There are 20 at most, and each is gone after 8 seconds.
+- [x] Withered stops at 50%.
+- [x] What one Poison does: 370 a second with 50% Withered and no wounds, a burn included. The math says about 310, or 400 with War Banner.
+
+Not seen yet: how much an Impale adds to a hit, how much Darkness and Stealth add, the serpent, and a Trap that rearms.
+
 ## Guesses
 
 The game's files do not say these. Only a recording of a fight can prove them. All of them are in [rules.lua](../respec/lua/rules.lua), marked as a guess.
