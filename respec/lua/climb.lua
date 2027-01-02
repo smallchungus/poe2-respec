@@ -28,7 +28,7 @@ function climber(text,kind,typed,extra) local C,PACK,EXTRA={},kind=="pack",extra
       for _,x in ipairs(b) do if x[1]==0 then s.seq[#s.seq+1]=-x[2]/2 s.gap=s.gap+x[2]/2 else uses=uses+x[2] end for _=1,x[1]==0 and 0 or x[2] do local i=at[x[1]] s.seq[#s.seq+1]=i s.parts[i].n=s.parts[i].n+1 if dart and x[1]:find("Trap$") then s.seq[#s.seq+1]=dart s.parts[dart].n=s.parts[dart].n+1 end end end
       for _,p in ipairs(s.parts) do if p.n==0 then return -1e9 end end if uses>LONG or #b>WIDE then return -1e9 end
       if PACK then local d=rate(s,get) return d*cost-now*(.004*uses+.01*#b+.03*size(s)),d,true end -- a pack is over in seconds: simple wins
-      local top,main=-1 for _,p in ipairs(s.parts) do p.main=nil local x=(p.mark or p.bare) and 0 or p.n*p.strikes*one(get(p.g,p.a)) if x>top then top,main=x,p end end main.main=true -- the same choice setcombo makes
+      local top,main=-1 for _,p in ipairs(s.parts) do p.main=nil local x=p.n*p.big if x>top then top,main=x,p end end main.main=true -- the same choice setcombo makes, from the same numbers. With newer ones a close race could end the other way, and then the combo did not score the same when typed
       local d=loopdmg(s,get,{}) local still,run,gap=limits(s) local bad=math.max(0,still-STILL-1e-6)+math.max(0,GAP-gap-1e-6)+math.max(0,run-RUN)*.2
       -- every extra press and skill has to earn its place: nobody wants a longer combo for nothing
       return d*cost*(1-5*bad)-now*(.001*uses+.003*#b+.02*size(s))-(bad>0 and now*.02 or 0),d,bad==0 end
