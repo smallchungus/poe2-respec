@@ -59,9 +59,9 @@ b=lambda s,n,v:dict(slot=s,name=n,level=33,v=v,dmg=v,life=0,dps=78.2,own=67.2,wh
 f=lambda s,k,v,own:dict(slot=s,kind=k,name='N',level=1,v=v,dmg=0,life=v,own=own); u=lambda n,v:dict(slot='Belt',name=n,base='B',level=1,v=v,dmg=v,life=0,line='',many=1)
 k=gearlist(joined(dict(shop,uniques=[u('Same',.1),u('Other',.3)]),dict(bases=[dict(shop['bases'][0],press=['Shroud, Fire Trap',''])],armour=[f('Boots','Evasion/Energy Shield',.1,False),f('Boots','Evasion',0,True),f('Helmet','Evasion',0,True)],uniques=[u('Same',.2)])),34,None)
 assert k['bases'][0]['play']==[['a boss','Shroud, Fire Trap']] and [(x['kind'],x['gain']) for x in k['armour']]==[('Evasion and Energy Shield','+10% life'),('Evasion','')] and sorted(x['gain'] for x in k['uniques'])==['+20% damage','+30% damage'],k
-# what a stat is worth: how much of each is as good as 1 physical damage or 50 life
-w=lambda k,n,a,d,l=0:dict(kind=k,what=n,n=a,dmg=d,life=l); k=gearlist(dict(shop,worth=[w('hit','Physical',20,.3),w('hit','Cold',20,.1),w('hit','Fire',20,0),w('life','Life',50,0,.04),w('life','Armour',100,0,.01),w('life','Cold resistance',10,0,.01),w('more','Attack speed',10,.05),w('more','Chaos damage',10,0)]),34,None)['worth']
-assert k==['1 physical damage on attacks = 3.0 cold','50 life = 40% cold resistance = 400 armour','Damage from 10% more: attack speed +5.1%','Nothing for you: chaos damage'] and gearlist(shop,34,None)['worth']==[],k
+# what a stat is worth: movement speed next to damage and life, and how much of each is as good as 1 physical damage or 50 life
+w=lambda k,n,a,d,l=0:dict(kind=k,what=n,n=a,dmg=d,life=l,v=.8*d+.2*l); k=gearlist(dict(shop,worth=[w('hit','Physical',20,.3),w('hit','Cold',20,.1),w('hit','Fire',20,0),w('life','Life',50,0,.04),w('life','Armour',100,0,.01),w('life','Cold resistance',10,0,.01),w('more','Attack speed',10,.05),w('more','Chaos damage',10,0),w('walk','Movement speed',10,.02)]),34,None)['worth']
+assert k==['10% movement speed = 1.3 physical damage = 100 life, on packs only','1 physical damage on attacks = 3.0 cold','50 life = 40% cold resistance = 400 armour','Damage from 10% more: attack speed +5.1%','Nothing for you: chaos damage'] and gearlist(shop,34,None)['worth']==[],k
 # what lights up at a vendor: good rolls of lines you want, on the kind of weapon you use
 import re
 from advice import atleast,vendor
