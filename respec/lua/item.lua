@@ -37,13 +37,14 @@ local function check(raw)
   local lv=num(item.requirements and item.requirements.level) if lv>build.characterLevel then w[#w+1]="needs level "..lv end
   local miss,to=lacks(o) local was,had=lacks(b) for _,a in ipairs(ATTR) do local k,n=a:sub(1,3),(to[a] or 0)-(had[a] or 0) if n>0 then w[#w+1]=miss>was and string.format("short %d %s",math.ceil(num(o["Req"..k])-num(o[k])),k) or string.format("change %d attribute passive%s to %s",n,n>1 and "s" or "",a) end end
   local c=num(b.CharmLimit)-num(o.CharmLimit) if c>0 then w[#w+1]=string.format("%d charm slot%s less",c,c>1 and "s" or "") end
-  local skip=0 for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(item[k] or {}) do local c=counted(l.line) if c==false or c==nil and l.extra then skip=skip+1 end end end
+  -- every line of the new one with a +, of the old one with a -, and a ? for what the math does not read: advice.py says what those without a score do
+  local cur,own=IT.items[best.slot.selItemId],{} for sign,x in pairs{["+"]=item,["-"]=cur} do for _,k in ipairs{"enchantModLines","runeModLines","implicitModLines","explicitModLines"} do for _,l in ipairs(x[k] or {}) do local c=counted(l.line)
+    own[#own+1]=sign..((c==false or c==nil and l.extra) and "?" or "")..(l.range and itemLib.applyRange(l.line,l.range,l.valueScalar,l.corruptedRange) or l.line):gsub("[|\n]"," ") end end end table.sort(own)
   local odd=differs(raw,item) if odd[1] then w[#w+1]="its "..table.concat(odd," and ").." is read wrong, so do not trust this" end
-  if skip>0 then w[#w+1]=skip.." line"..(skip>1 and "s" or "").." not counted" end
   for i,d in ipairs(best.r.d) do if d>best.r.plan[i]*1.03 and best.r.by[i]~=B.by[i] then w[#w+1]="the best presses change, so Optimize after you put it on" break end end
-  local cur=IT.items[best.slot.selItemId] last={item=item,slot=best.slot}
+  last={item=item,slot=best.slot}
   local t={} for _,x in ipairs{{"EvadeChance","Dodge","%"},{"Armour","Armour",""},{"EnergyShield","Energy shield",""},{"FireResist","Fire res","%",1},{"ColdResist","Cold res","%",1},{"LightningResist","Lightning res","%",1},{"ChaosResist","Chaos res","%",1}} do local was,now=num(b[x[1]]),num(o[x[1]]) if math.floor(was+.5)~=math.floor(now+.5) and (now>was or not x[4]) then t[#t+1]=string.format("%s %.0f to %.0f%s",x[2],was,now,x[3]) end end
-  say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", "),table.concat(t,", ")) end
+  say("ok",best.name,cur and cur.name or "empty slot",string.format("%.2f|%.2f|%.2f",(math.exp(best.d)-1)*100,(math.exp(best.e)-1)*100,(math.exp(best.h)-1)*100),table.concat(w,", "),table.concat(t,", "),table.concat(own,"\2"),yardsticks(SKILLS[2] and SKILLS[2].kind=="pack" and B.d[2] or SKILLS[1].kind=="pack" and B.d[1])) end
 -- ponytail: a "+5 to any Attribute" passive on the way counts as nothing here, since nobody chose one yet
 local A local function tree(key,a,b) local function with(l) local o={addNodes={},removeNodes={}} for sign,id in l:gmatch("([+-])(%d+)") do local n=sp.nodes[tonumber(id)] if n then o[sign=="+" and "addNodes" or "removeNodes"][n]=true end end return measure(o) end
   if a~=from then from,A=a,a=="" and B or with(a) end local r,t=with(b),{} for i,s in ipairs(SKILLS) do t[i]=string.format("%s %+.1f%%",s.kind=="pack" and "Packs" or "Boss",(r.d[i]/math.max(A.d[i],1)-1)*100) end say("tree",key,table.concat(t,"|"),string.format("Life %+.1f%%",(r.ehp/math.max(A.ehp,1)-1)*100)) end

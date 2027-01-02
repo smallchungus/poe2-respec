@@ -60,18 +60,72 @@ def rates(shop,buff=None):
         if one>1e-6: out.append(' = '.join([named]+[f(n*one/a)+'%'*('resistance' in b)+' '+b.lower() for a,b in sorted(L,reverse=True) if b!=base and a*n*200>one]))
     v={d['what']:d.get('v',0)/d['n'] for d in W}; m=v.get('Movement speed',0)
     if m>1e-6 and min(v.get(k,0) for k in('Physical','Life'))>1e-6: out.insert(0,'10%% movement speed = %s physical damage = %s life, on packs only'%(f(10*m/v['Physical']),f(10*m/v['Life'])))
+    p={d['what']:d.get('pack',0)/d['n'] for d in W}; R=known(shop.get('facts','')).get('rarity',0); loot=math.log1p(10/(100+R))
+    if p.get('Movement speed',0)>1e-6: out.append('10%% rarity = up to %.0f%% more rare loot = clearing as much faster, like %s%% movement speed%s'%(1000/(100+R),f(loot/p['Movement speed']),' or %s physical damage'%f(loot/p['Physical']) if p.get('Physical',0)>1e-6 else ''))
     more=sorted((d for d in W if d['kind']=='more'),key=lambda d:-d['dmg']); good=['%s %+.1f%%'%(d['what'].lower(),(math.exp(d['dmg'])-1)*100) for d in more if d['dmg']>.0005]; bad=[d['what'].lower() for d in more if d['dmg']<=.0005]
     if good: out.append('Damage from 10% more: '+', '.join(good))
     if buff: out.append('%d more Spirit = %s (%s)'%(buff['spirit'],buff['skill'],buff['gain']))
     if good and bad: out.append('Nothing for you: '+', '.join(bad))
     return out
+N=r'([\d.]+)'; way=lambda n,more,less:'%.0f%% %s'%(abs(n),more if n>0 else less); more=lambda n,inc:n/(100+inc)*100 # what n% more brings on top of what you have
+spare=lambda n:math.copysign(1e4/(100-min(abs(n),90))-100,n) # n% fewer charges for each drink
+# What a line does that is in no score: (the line, what n of it is worth next to something you know). F: yardsticks() in core.lua, n below 0: that much less of it. Loot is "up to", since the game does not say how fast more Rarity wears off
+BESIDE=[(re.compile(p,re.I),f) for p,f in(
+    (N+'% increased Rarity of Items',lambda n,F,w:'%+g%% rarity: up to %s rare loot, like clearing that much %s'%(n,way(more(n,F.get('rarity',0)),'more','less'),'faster' if n>0 else 'slower')),
+    (N+'% increased Quantity of Gold',lambda n,F,w:'%+g%% gold'%n),
+    (N+'% increased Experience',lambda n,F,w:'%+g%% experience: like clearing that much %s'%(n,'faster' if n>0 else 'slower')),
+    (r'\+'+N+' to Stun (?:and Ailment )?Threshold',lambda n,F,w:('%+g Stun and Ailment Threshold: like %+g life against Stuns, and twice that against Freeze, Shock and Ignite' if 'Ailment' in w else '%+g Stun Threshold: like %+g life, against Stuns only')%(n,n)),
+    ('Add '+N+'% of maximum Energy Shield to your (?:Stun|Ailment) Threshold',lambda n,F,w:'Like %+.0f life, against %s only'%(F.get('es',0)*n/100*(1+('Ailment' in w)),'Freeze, Shock and Ignite' if 'Ailment' in w else 'Stuns')),
+    (N+'% increased Stun Threshold(?: if you haven\'t been Stunned Recently)?$',lambda n,F,w:'%+g%% Stun Threshold: like %+.0f life, against Stuns only'%(n,F.get('stun',0)*more(n,F.get('stuninc',0))/100)),
+    (N+'% increased (?:Elemental Ailment|Freeze) Threshold$',lambda n,F,w:'%+g%% %s Threshold: like %+.0f life, against %s only'%(n,'Freeze' if 'Freeze' in w else 'Ailment',2*F.get('ail',0)*more(n,F.get('ailinc',0))/100,'Freeze' if 'Freeze' in w else 'Freeze, Shock and Ignite')),
+    (N+r'% reduced (?:Duration of )?(?:Poison|Bleeding|Ignite)(?: Duration)? on you',lambda n,F,w:'%s damage from %s on you'%(way(n,'less','more'),re.search('Poison|Bleeding|Ignite',w)[0])),
+    (N+'% reduced (?:Chill|Freeze|Shock) Duration on you',lambda n,F,w:'%s %s on you'%(way(n,'shorter','longer'),re.search('Chill|Freeze|Shock',w)[0])),
+    (N+'% reduced Slowing Potency of Debuffs on You$',lambda n,F,w:'Slows on you %s'%way(n,'weaker','stronger')),
+    (N+'% reduced effect of (?:Curses|Shock|Non-Damaging Ailments) on you',lambda n,F,w:'%s on you %s'%('Shock' if 'Shock' in w else 'Curses' if 'Curses' in w else 'Chill, Shock and Freeze',way(n,'weaker','stronger'))),
+    (N+'% increased (?:Life (?:and Mana )?Recovery from Flasks|Flask Life Recovery)(?! rate)',lambda n,F,w:'%+.0f life with each life flask drink'%(F.get('lifedrink',0)*n/100)),
+    (N+'% increased Mana Recovery from Flasks',lambda n,F,w:'%+.0f mana with each mana flask drink'%(F.get('manadrink',0)*n/100)),
+    (N+'% increased Flask (?:Life|Mana) Recovery rate',lambda n,F,w:'%s flasks fill you %s'%('Life' if 'Life' in w else 'Mana',way(n,'faster','slower'))),
+    (N+'% increased (?:Life Flask|Mana Flask|Flask|Charm) Charges gained',lambda n,F,w:'%s uses of your %ss'%(way(n,'more','fewer'),re.search('(?:Life |Mana )?Flask|Charm',w,re.I)[0].lower())),
+    (N+'% (?:reduced (?:Flask|Charm) Charges used|chance for (?:Flasks|Charms) you use to not consume Charges)',lambda n,F,w:'%s uses of your %ss'%(way(spare(n),'more','fewer'),re.search('Flask|Charm',w)[0].lower())),
+    (r'(?:Life |Mana )?(?:Flasks|Charms) gain '+N+' charges? per Second',lambda n,F,w:'One %s %s use every %.0f seconds'%('more' if n>0 else 'less',re.search('(?:Life |Mana )?Flask|Charm',w)[0].lower(),(F.get('manacost' if 'Mana' in w else 'lifecost',0) or 20)/abs(n))),
+    (N+'% increased (?:Charm Effect|Flask Effect) Duration',lambda n,F,w:'%ss last %s'%(re.search('Charm|Flask',w)[0],way(n,'longer','shorter'))),
+    (r'\+'+N+' Charm Slot',lambda n,F,w:'%+g charm slot'%n),
+    (N+'% increased Damage while you have an active Charm',lambda n,F,w:'%+g%% damage, only while a charm works'%n),
+    (N+'% increased Energy Shield Recharge Rate$',lambda n,F,w:'%+.1f Energy Shield a second, 4 seconds after the last hit'%(F.get('shield',0)*n/100)),
+    (N+'% faster start of Energy Shield Recharge',lambda n,F,w:'Energy Shield starts to recharge %.1f seconds %s'%(abs(4-4/(1+n/100)),'sooner' if n>0 else 'later')),
+    ('Gain '+N+' Life per enemy killed',lambda n,F,w:'%+g life for a kill: like %+.0f life a second while you clear packs'%(n,n*F.get('kills',0))),
+    ('Recover '+N+'% of maximum Life on Kill',lambda n,F,w:'%+g%% life for a kill: like %+.0f life a second while you clear packs'%(n,n/100*F.get('life',0)*F.get('kills',0))),
+    (N+'% increased Movement Speed while Sprinting',lambda n,F,w:'Sprint %s'%way(n,'faster','slower')),
+    (N+'% increased Life Regeneration Rate while moving',lambda n,F,w:'%+g%% life regeneration while you move'%n),
+    (r'\+'+N+' metres? to Dodge Roll distance',lambda n,F,w:'Dodge roll %g metres %s'%(abs(n),'farther' if n>0 else 'less far')),
+    (N+'% increased Attack Damage while on Low Life',lambda n,F,w:'%+g%% attack damage, only while your life is low'%n),
+    (r'\d+ to '+N+r' \w+ Thorns damage',lambda n,F,w:'%+g Thorns damage at most, each time you get hit'%n),
+    ('Debuffs on you expire '+N+'% faster',lambda n,F,w:'%+g%% faster end of Poison, Chill, Curses and the like on you'%n),
+    (N+'% increased Light Radius',lambda n,F,w:'You see %s in the dark'%way(n,'farther','less far')),
+    (N+'% reduced Attribute Requirements',lambda n,F,w:'It needs %s Strength, Dexterity and Intelligence'%way(n,'less','more')))]
+LINKED=re.compile(r'\bper (?!enemy|second)|also grants?\b',re.I) # how much of these you get depends on something else
+def known(facts): return {k:float(v) for k,v in(x.split('=') for x in facts.split(';') if '=' in x)}
+def beside(lines,F):
+    """What lines do that no score has, each with something to compare it with, and the lines that nobody reads. lines: with a + for what you get, a - for what you lose, then a ? if the math does not read it."""
+    D,odd={},[]
+    for l in lines:
+        sign,t=(-1 if l[:1]=='-' else 1),l[1:].lstrip('?')
+        for k,(p,f) in enumerate(BESIDE):
+            m=not LINKED.search(t) and p.search(t)
+            if m: w=p.search(t)[0].replace(m[1],'#'); D[k,w.lower()]=(D.get((k,w.lower()),(0,))[0]+sign*float(m[1]),w); break
+        else:
+            if l[1:2]=='?': odd.append((sign,t))
+    for x in [x for x in odd if (-x[0],x[1]) in odd]: x in odd and (odd.remove(x),odd.remove((-x[0],x[1]))) # on both, so nothing changes
+    return [BESIDE[k][1](round(n,2),F,w) for (k,_),(n,w) in sorted(D.items()) if abs(n)>=.01],[('' if s>0 else 'you lose ')+t for s,t in odd]
+SLOT=r'(Weapon \d|Body|Gloves|Boots|Helmet|Ring|Amulet|Belt|Jewel)[\w ]* // '
 def every(shop):
     """Every line that gear can have at your level with what its best roll gives you, on the piece where it gives most, then every rune the same way, and the lines that change nothing."""
     gain=lambda d:', '.join('%+.1f%% %s'%(d[k]*100,k.replace('dmg','damage')) for k in('dmg','life') if abs(d[k])>=.0005) or 'less than 0.1%'; L,R={},{}
     for d in sorted([*shop['lines'],*shop.get('small',[])],key=lambda d:-d['v']): L.setdefault(re.sub(r'[\d.]+','#',d['text']),d)
     for d in sorted(shop['runes'],key=lambda d:-d['v']): R.setdefault(d['name'],d)
-    none=dict.fromkeys(re.sub(r'(# to )?#','#',re.sub(r'[\d.]+','#',x.split(' // ',1)[1] if re.match(r'(Weapon \d|Body|Gloves|Boots|Helmet|Ring|Amulet|Belt|Jewel)[\w ]* // ',x) else x)) for x in shop.get('dull',[]))
-    return dict(every=['%s (%s): %s'%(d['text'],CALLED.get(d['slot'],d['slot']).lower(),gain(d)) for d in L.values()],everyrune=['%s (%s), %s: %s'%(d['name'],CALLED.get(d['slot'],d['slot']).lower(),d['text'],gain(d)) for d in R.values()],none=[x for x in none if x not in L])
+    none=dict.fromkeys(re.sub(r'(# to )?#','#',re.sub(r'[\d.]+','#',x.split(' // ',1)[1] if re.match(SLOT,x) else x)) for x in shop.get('dull',[]))
+    F=known(shop.get('facts','')); own={x:beside(['+'+x],F)[0] for x in (d.split(' // ',1)[1] if re.match(SLOT,d) else d for d in shop.get('dull',[]))}; other={re.sub(r'[\d.]+','#',x):(next(k for k,(p,_) in enumerate(BESIDE) if p.search(x)),'%s: %s'%(x,y[0].split(': ',1)[-1])) for x,y in own.items() if y and '+0 life' not in y[0]} # no score, but something to compare it with
+    return dict(other=[y for _,y in sorted(other.values())],every=['%s (%s): %s'%(d['text'],CALLED.get(d['slot'],d['slot']).lower(),gain(d)) for d in L.values()],everyrune=['%s (%s), %s: %s'%(d['name'],CALLED.get(d['slot'],d['slot']).lower(),d['text'],gain(d)) for d in R.values()],none=[x for x in none if x not in L and not any(x==re.sub(r'(# to )?#','#',y) for y in other)])
 def gearlist(shop,level,league,more=None):
     """What to look for on each piece of gear, runes for its sockets, a jewel, and uniques you can wear now. Each with what it adds. "more" is the next buff, for when you find more Spirit."""
     pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called=CALLED
@@ -120,7 +174,7 @@ def told(C):
     if C.get('wish'): L['What your wish costs']=[wished(d) for d in C['wish']]
     if i: L['Items to look for']=['Better kind of weapon: %s, %s: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '.join(['',*filter(None,[d.get('beat','With the same lines as yours')[:-1],d['why']]),*('Then press on %s: %s'%tuple(x) for x in d.get('play') or [])])) for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'look for %s, like %s (%s)'%(d['kind'],d['name'],d['gain']) if d['gain'] else 'the kind you wear is right') for d in i.get('armour') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['From the Currency Exchange: %s, %s: %s. %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('special') or []]+['Jewel: %s with %s. %s'%(d['name'],' and '.join('%s (%s)'%tuple(x) for x in d['want']),d['why']) for d in [i.get('jewel')] if d]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
     if i and i.get('search'): L['Paste this in the search box of a vendor']=['%s: %s'%tuple(x) for x in i['search']]
-    if i and i.get('every'): L['What every stat on gear gives you']=i['every']; L['What every rune gives you']=i['everyrune']; L['What changes nothing in your score']=['; '.join(i['none']),'Most of that does not fit this build. What the math does not read at all is listed on https://github.com/smallchungus/poe2-respec/blob/main/docs/rules/gear.md']
+    if i and i.get('every'): L['What every stat on gear gives you']=i['every']; L['What every rune gives you']=i['everyrune']; L['Stats that no score has, and what the best roll does']=i.get('other') or ['None at your level.']; L['What changes nothing in your score']=['; '.join(i['none']),'Most of that does not fit this build. What the math does not read at all is listed on https://github.com/smallchungus/poe2-respec/blob/main/docs/rules/gear.md']
     if C.get('later'): L['Late game']=['%s: %s'%tuple(x) for x in C['later']]
     return L
 SAYS=(('Magnitude of Poison','Poison a second'),('Poison Duration','Poison lasts'),('Impale Magnitude','Each Impale'),('Critical Damage','Crit damage'),('Critical Hit Chance','Crit chance'),('Evasion','Evasion'),('Energy Shield','Energy Shield'),('Armour','Armour'),('taken from Mana','Hit taken by mana'),('Mana Regeneration','Mana back a second'),('maximum Life','Life'),('maximum Mana','Mana'),('Movement Speed','Movement speed'),('Stun Threshold','Stun threshold'),('Ailment Threshold','Ailment threshold'),('Spirit','Spirit'),*[(x+' Resistance',x+' resistance') for x in('Fire','Cold','Lightning','Chaos')],*[(x,x) for x in('Strength','Dexterity','Intelligence')],('Damage','One '))
