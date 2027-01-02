@@ -4,25 +4,7 @@ What each one says in the game, and what the plan does with it. A ticked line is
 
 ## Nobody has looked (0)
 
-## Missing (4)
-
-### Cloak of Darkness
-
-8 Guard for each Darkness an Ambush spends. Defence only. Gem level 14, 60 Spirit.
-
-- Coalesce the shadows around you to protect you from harm. While active, any Darkness that you consume will be converted into Guard.
-- Gain 8 Guard per Darkness consumed
-- Guard duration is 4 seconds
-
-### Ghost Dance
-
-Energy Shield back after a Hit. Defence only. Gem level 4, 30 Spirit.
-
-- While active, causes you to periodically gain Ghost Shrouds. If you are Hit while you have a Ghost Shroud, it is immediately consumed to recover Energy Shield based on your Evasion.
-- [x] Gain a Ghost Shroud every 11.1 seconds
-- Modifiers to Cooldown Recovery Rate also apply to / Ghost Shroud gain frequency
-- Maximum 3 Ghost Shrouds
-- When Hit, lose a Ghost Shroud / Regenerate Energy Shield equal to 2% of your Evasion Rating per second if you have lost a Ghost Shroud Recently
+## Missing (1)
 
 ### Herald of Thunder
 
@@ -34,19 +16,7 @@ Needs Shocked enemies. Matters only with Electrocution or Lightning damage. Gem 
 - [x] Bolt impact radius is 1 metre
 - [x] 100% of Bolt Physical Damage / Converted to Lightning Damage
 
-### Trail of Caltrops
-
-3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's. The plan does not know how often you dodge on packs. Gem level 8, 30 Spirit.
-
-- While active, scatters caltrops in your wake when you dodge or use a Travel Skill.
-- Scatters 3 caltrops when you dodge or use a Travel Skill
-- [x] 62 to 92 base Physical Damage
-- [x] Increases and reductions to Thorns Damage apply to Hit Damage with this skill
-- Maim on Hit
-- [x] Caltrop radius is 0.5 metres
-- [x] Caltrop duration is 8 seconds
-
-## Counted (14)
+## Counted (15)
 
 ### Attrition
 
@@ -65,6 +35,14 @@ The plan tries it with your Spirit, once with each of Despair, Vulnerability and
 - [ ] Socketed Curse Skills apply in an Aura around you (left out: Only when something dies, and too small or too rare for the pack score)
 - [x] Supported Curses have 46% less Magnitudes
 - [x] Socketed Skills have +1 metre to base radius
+
+### Cloak of Darkness
+
+The plan tries it from gem level 14. The Darkness that an Ambush spends on a boss becomes Guard, which takes damage in place of your life. All of it is taken to be used up before it runs out. Gem level 14, 60 Spirit.
+
+- Coalesce the shadows around you to protect you from harm. While active, any Darkness that you consume will be converted into Guard.
+- [x] Gain 8 Guard per Darkness consumed
+- [x] Guard duration is 4 seconds
 
 ### Grim Bargain
 
@@ -186,7 +164,7 @@ The plan tries it with your Spirit. Gem level 4, 30 Spirit.
 - [x] Withered duration is 6 seconds
 - [x] Withers enemies in your Presence every 1.62 seconds
 
-## Left out (44)
+## Left out (46)
 
 ### Alchemist's Boon
 
@@ -400,6 +378,16 @@ Rage and Darkness push each other out. Gem level 14, 100 Spirit.
 - [x] Must be active in both Weapon Sets
 - [x] Regenerate 2.5 Rage per second
 
+### Ghost Dance
+
+Measured with 1,150 Evasion: 23 Energy Shield a second, for 4 seconds out of every 11. That is worth as much as about 10 more life. Gem level 4, 30 Spirit.
+
+- While active, causes you to periodically gain Ghost Shrouds. If you are Hit while you have a Ghost Shroud, it is immediately consumed to recover Energy Shield based on your Evasion.
+- [x] Gain a Ghost Shroud every 11.1 seconds
+- Modifiers to Cooldown Recovery Rate also apply to / Ghost Shroud gain frequency
+- Maximum 3 Ghost Shrouds
+- When Hit, lose a Ghost Shroud / Regenerate Energy Shield equal to 2% of your Evasion Rating per second if you have lost a Ghost Shroud Recently
+
 ### Grim Feast
 
 Needs Minions. Gem level 4, 30 Spirit.
@@ -580,6 +568,18 @@ Life you get back is not in the score. Gem level 8, 30 Spirit.
 - [x] 9.1 seconds between Blessings
 - Modifiers to Cooldown Recovery Rate also apply to / Blessing frequency
 - Blessing recovers 166 Life and removes Curses and Elemental Ailments
+
+### Trail of Caltrops
+
+3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's, so all three together do about a sixth of the life of one normal enemy of that level. Gem level 8, 30 Spirit.
+
+- While active, scatters caltrops in your wake when you dodge or use a Travel Skill.
+- Scatters 3 caltrops when you dodge or use a Travel Skill
+- [x] 62 to 92 base Physical Damage
+- [x] Increases and reductions to Thorns Damage apply to Hit Damage with this skill
+- Maim on Hit
+- [x] Caltrop radius is 0.5 metres
+- [x] Caltrop duration is 8 seconds
 
 ### Trinity
 

@@ -36,9 +36,10 @@ def build(rows,A,wear):
     def answer(l,who):
         for p,v,why in A['line']:
             if p.search(l): return v,why
+        if (who,'skill') in arms: return 'missing','not read, since this tool was made for daggers'
         open_.append('%s: %s'%(who,l)); return 'open','nobody has looked at this yet'
     mine=lambda r:float(r[3])>=1 and (not r[5] or {'Dagger','None'}&set(r[5].split(',')))
-    skills=sorted(k for k,r in gems.items() if k[1]=='skill' and mine(r)); spirit=[k for k in skills if {'HasReservation','Persistent'}&set(gems[k][6].split(','))]
+    skills=sorted(k for k,r in gems.items() if k[1]=='skill' and mine(r)); arms=sorted(k for k,r in gems.items() if k[1]=='skill' and float(r[3])>=1 and not mine(r)); spirit=[k for k in skills if {'HasReservation','Persistent'}&set(gems[k][6].split(','))]
     def verdict(k): # of a whole gem
         n,r=k[0],gems[k]; t=r[6].split(',')
         if n in A['gem']: return A['gem'][n]
@@ -46,6 +47,7 @@ def build(rows,A,wear):
         for x,v in A['type'].items():
             if x in t: return v
         if k in spirit: return 'counted','The plan tries it with your Spirit'
+        if k in arms: return 'counted','The plan tries it when you wear one of these'
         open_.append(n); return 'open','nobody has looked at this yet'
     def text(k,plain=False):
         out=['- '+gems[k][8]]
@@ -58,11 +60,12 @@ def build(rows,A,wear):
         P=['# '+title,'',intro,'']
         for v,head in(('open','Nobody has looked'),('missing','Missing'),('counted','Counted'),('out','Left out')):
             L=[k for k in ks if verdict(k)[0]==v]; P+=['## %s (%d)'%(head,len(L)),'']
-            for k in L: P+=['### '+k[0],'','%s Gem level %d%s.'%(verdict(k)[1].rstrip('.')+'.',float(gems[k][3]),', %d Spirit'%float(gems[k][4]) if float(gems[k][4]) else ''),'',*text(k,v!='counted' and k[0] not in tried),'']
+            for k in L: P+=['### '+k[0],'','%s Gem level %d%s.'%(verdict(k)[1].rstrip('.')+'.'+(' '+gems[k][5].replace(',',', ')+'.' if k in arms else ''),float(gems[k][3]),', %d Spirit'%float(gems[k][4]) if float(gems[k][4]) else ''),'',*text(k,v!='counted' and k[0] not in tried),'']
         return '\n'.join(P)
     marks='A ticked line is in the math. A line without a tick is not, and says why. Made by `python tools/rules.py`, so do not change it by hand.'
     F['spirit.md']=page('Every Spirit gem a dagger Shadow can use','What each one says in the game, and what the plan does with it. '+marks,spirit)
     F['skills.md']=page('Every skill a dagger Shadow can press','All that come out of an uncut gem and work with a dagger, a Trap or no weapon. '+marks,[k for k in skills if k not in spirit])
+    F['weapons.md']=page('Every skill that needs another weapon','A Shadow can hold any weapon. These are the skills that come out of an uncut gem and do not work with a dagger. Counted means that the plan tries the skill with the damage, speed, supports and ailments that Path of Building gives it. What is special about a skill, like its stages, is mostly not read: those are the lines without a tick. [What the other weapons can do](../how-it-works.md#other-weapons) has the numbers. '+marks,arms)
     fit=sorted(k for k,r in gems.items() if k[1]=='support' and r[7]=='yes' and float(r[3])>=1); P=['# Every support gem that fits one of those skills','',marks,'']; miss=[]; rest=[]
     for k in fit:
         t=text(k); (miss if any('(MISSING: ' in x for x in t) else rest).append(['### '+k[0],'','Uncut support gem level %d.'%float(gems[k][3]),'',*t,''])
@@ -91,10 +94,10 @@ def build(rows,A,wear):
     P=['# Every line on gear','','Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, jewels and runes can have, also from corruption and from desecrated items: %d different lines. Each was put on at ten times its strength in three example combos. Flasks and charms are left out, since the score plays without them. A unique is tried on as a whole, and the lines only it has are not listed here. '%sum(x[1]!='Tree' for x in wear.values())+marks,'']
     for (v,why),L in sorted(G.items(),key=lambda x:(('open','missing','out','counted').index(x[0][0]),-len(x[1]),x[0][1])): P+=['## %s%s (%d)'%(dict(open='Nobody has looked',missing='Missing',out='Left out',counted='Counted')[v],': '+why if why and v!='open' else '',len(L)),'',*L,'']
     F['gear.md']='\n'.join(P)
-    c=collections.Counter(verdict(k)[0] for k in spirit),collections.Counter(verdict(k)[0] for k in skills if k not in spirit)
+    c=[collections.Counter(verdict(k)[0] for k in q) for q in(spirit,[k for k in skills if k not in spirit],arms)]
     row=lambda k:'- [ ] **%s**%s: %s'%(k[0],' (%d Spirit)'%float(gems[k][4]) if float(gems[k][4]) else '',verdict(k)[1])
     N=['| | In the math | Missing | Left out |','| --- | --- | --- | --- |']
-    N+=['| [Spirit gems](rules/spirit.md) | %d | %d | %d |'%tuple(c[0][x] for x in('counted','missing','out')),'| [Skills you press](rules/skills.md) | %d | %d | %d |'%tuple(c[1][x] for x in('counted','missing','out')),'| [Support gems](rules/supports.md) | %d | %d | |'%(len(rest),len(miss)),'| [Lines on passives](rules/passives.md) | %d | %d | %d |'%(n['pob']+n['tool'],n['missing'],n['open']),'| [Lines on gear](rules/gear.md) | %d | %d | %d |'%tuple(g[x] for x in('counted','missing','out'))]
+    N+=['| [Spirit gems](rules/spirit.md) | %d | %d | %d |'%tuple(c[0][x] for x in('counted','missing','out')),'| [Skills you press](rules/skills.md) | %d | %d | %d |'%tuple(c[1][x] for x in('counted','missing','out')),'| [Skills for other weapons](rules/weapons.md) | %d | %d | %d |'%tuple(c[2][x] for x in('counted','missing','out')),'| [Support gems](rules/supports.md) | %d | %d | |'%(len(rest),len(miss)),'| [Lines on passives](rules/passives.md) | %d | %d | %d |'%(n['pob']+n['tool'],n['missing'],n['open']),'| [Lines on gear](rules/gear.md) | %d | %d | %d |'%tuple(g[x] for x in('counted','missing','out'))]
     F['numbers']='\n'.join(N); F['missing']='\n'.join(['Spirit gems:','',*[row(k) for k in spirit if verdict(k)[0]=='missing'],'','Skills:','',*[row(k) for k in skills if k not in spirit and verdict(k)[0]=='missing'],'','Support gems:','',*sorted({'- [ ] '+w for _,v,w in A['line'] if v=='missing' and any('(MISSING: %s)'%w in y for x in miss for y in x)}),'','Lines on gear and passives:','',*['- [ ] %s'%w for w in dict.fromkeys(w for _,v,w in A['gear'] if v=='missing')]])
     return F,list(dict.fromkeys(open_))
 def main():

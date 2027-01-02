@@ -10,11 +10,11 @@ gem Grim Bargain | counted | The plan tries it with your Spirit. You are taken t
 gem Scrap Collector | counted | The plan tries it with your Spirit. You are taken to pick up every scrap
 gem Herald of Ash | counted | The plan tries it with your Spirit. Only on packs
 gem Overwhelming Presence | counted | The plan tries it with your Spirit. Bosses Freeze, Shock and burn sooner. Being easier to Stun is left out
-gem Trail of Caltrops | missing | 3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's. The plan does not know how often you dodge on packs
+gem Trail of Caltrops | out | 3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's, so all three together do about a sixth of the life of one normal enemy of that level
 gem Herald of Thunder | missing | Needs Shocked enemies. Matters only with Electrocution or Lightning damage
 gem Herald of Blood | out | Needs Blood Loss, which is Physical damage over time. Nothing here makes enemies Bleed. Poison is Chaos damage, and the game counts Corrupted Blood of an Ambush as a debuff of its own
-gem Cloak of Darkness | missing | 8 Guard for each Darkness an Ambush spends. Defence only
-gem Ghost Dance | missing | Energy Shield back after a Hit. Defence only
+gem Cloak of Darkness | counted | The plan tries it from gem level 14. The Darkness that an Ambush spends on a boss becomes Guard, which takes damage in place of your life. All of it is taken to be used up before it runs out
+gem Ghost Dance | out | Measured with 1,150 Evasion: 23 Energy Shield a second, for 4 seconds out of every 11. That is worth as much as about 10 more life
 gem Barkskin | out | Armour from lost Energy Shield. The life score is about the first big hit
 gem Charge Regulation | out | Needs Power, Endurance or Frenzy Charges, which these combos do not make
 gem Combat Frenzy | out | Frenzy Charges do nothing by themselves, and no skill here spends them
@@ -52,18 +52,18 @@ gem Sniper's Mark | counted | The plan tries it. The next Critical Hit takes the
 gem Contingency Plan | counted | The plan tries it from gem level 11. You press it once in a fight, since the cooldown is 50 seconds
 gem Voltaic Mark | out | Measured: one Electrocution Trap fills about 2% of what it takes to Electrocute a boss, and this Mark needs 70%. A fight of 10 seconds is over long before that
 gem Detonate | counted | The plan tries it. Out of Stealth every Trap that waits counts as an Ambush and gets the Darkness bonus
-gem Weaver's Trap | missing | Throws all Traps in it at once
+gem Weaver's Trap | missing | Throws all Traps in it at once. The text does not say which supports they then have
 gem Electrocution Trap | counted | The plan tries it. Impales on who it hits become Electrified: taking one out explodes for 40% of it, and on packs a beam hits one more. The beam is left out on a boss that stands alone. Electrocuting a boss is left out: one Trap fills about 2% of what that takes
 gem Blade of Night | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
 gem Null Trap | counted | The plan tries it. Impales in the Engulfed enemy give Darkness and it is Blinded. The blast at the end is left out
 gem Shadow Extraction | counted | The plan tries it. Two turns hit twice, and once more with two daggers. On an enemy that is Engulfed in Darkness it makes a Shade that backstabs, up to three times on a boss
 gem Shadow Assault | counted | The plan tries it. Three strikes, and the third makes a Shade that dashes, with all your other Shades. Out of Stealth the third comes at once. Another skill in between starts over. The dash gets nothing from your Darkness
-gem Duplicity | missing | Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
+gem Duplicity | out | It only does something if an enemy hits you while you wait for it, so it cannot be a step of a combo. When it works, it leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
 gem Nightmare | counted | The plan tries it from gem level 13. Every Shade gives 10 of the 100 Glory it needs, and a boss fight starts with all of it. It turns all your Shades and one more into demons that fight for 15 seconds, and they have someone in reach 70% of the time, which is a guess. They take out Impales, and get stronger from Darkness you spend
 gem Blade Vortex | counted | The plan tries it from gem level 11. Impales it takes out become blades that hit everyone next to you 1.5 times a second, 7 times or more on a boss, and stay for the next pack. A boss is taken to stand inside the circle
 gem Eclipse | missing | Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
-gem Dark Effigy | missing | A Totem that shoots Poisoned enemies. Totems are not in the math
-gem Shockwave Totem | missing | Totems are not in the math
+gem Dark Effigy | out | A Totem that shoots Poisoned enemies. Measured at level 53: 70 damage a second, where a combo does 50,000
+gem Shockwave Totem | out | Measured at level 53: 370 damage a second, where a combo does 50,000
 gem Ancestral Cry | out | Needs 100 Glory from burning enemies
 gem Seismic Cry | out | Empowers Slams, and a dagger has none
 gem Blood Rage | out | Needs Rage
@@ -79,8 +79,37 @@ gem Vulnerability | counted | The plan tries it on bosses, for as long as it las
 gem Elemental Weakness | counted | The plan tries it on bosses, for as long as it lasts and only if the gem reaches the enemy's level. Left out on packs
 gem Enfeeble | out | A Curse for defence
 gem Temporal Chains | out | A Curse that slows
-gem Contagion | missing | Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps
-gem Frost Bomb | missing | Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
+gem Contagion | out | Copies Poison to 4 enemies when its target dies, as Herald of Plague does without a press. Measured on a level 53 Poison build: that herald clears packs 1% faster, and casting Contagion costs a second per pack, out of five
+gem Frost Bomb | missing | Exposure, which only helps Cold, Fire and Lightning damage
+# skills that need another weapon. Those without a line here are tried when you wear that weapon
+gem Echoing Strikes | out | Needs Frenzy Charges, which these combos do not make
+gem Eviscerate | out | Needs Frenzy Charges, which these combos do not make
+gem Slicing Winds | out | Needs Frenzy Charges, which these combos do not make
+gem Wind Serpent's Fury | out | Needs Frenzy Charges, which these combos do not make
+gem Charged Staff | out | Needs Power Charges, which these combos do not make
+gem Ancestral Warrior Totem | out | Needs Endurance Charges, which these combos do not make
+gem Hammer of the Gods | missing | The strongest single hit of all weapons, but it needs full Glory from Heavy Stunning enemies. How often a boss is Heavy Stunned is not in the math
+gem Rain of Steel | missing | Needs full Glory from Heavy Stunning enemies. How often a boss is Heavy Stunned is not in the math
+gem Sandblast | missing | Needs full Glory, from hits with Attacks
+gem Shock and Awe | missing | Needs full Glory, from Shocking enemies
+gem Spear of Solaris | missing | Needs full Glory, from Freezing, Shocking or Igniting enemies
+gem Walking Calamity | out | Needs Glory from Rage, in the shape of a bear
+gem Tempest Bell | missing | Needs Combo from other Strikes, and then the Bell sends out a wave for each hit on it
+gem Mantra of Destruction | missing | Needs Combo from other Strikes, and then makes the next Attack stronger
+gem Artillery Ballista | missing | Totems are not in the math
+gem Siege Ballista | missing | Totems are not in the math
+gem Mortar Cannon | missing | Totems are not in the math
+gem Ferocious Roar | out | Needs Rage, and attacks in the shape of a bear
+gem Lunar Blessing | out | Needs Rage, and attacks in the shape of a wolf
+gem Arctic Howl | out | Needs enemies that are nearly Frozen, and attacks in the shape of a wolf
+gem Fortifying Cry | out | Makes attacks with a shield stronger
+gem Hand of Chayula | missing | Carries a Mark or a Curse to who it hits
+gem Pounce | missing | Carries a Mark to who it hits
+gem Feral Invocation | out | Uses up mana you spent for attacks in the shape of an animal
+gem Projected Mirage | missing | A Mirage attacks when you dodge. How often you dodge is not in the math
+gem Shard Scavenger | missing | Reloads a Crossbow when you use up a Freeze, Shock, Ignite or Broken Armour
+gem Seething Metal | missing | Swords that stuck in the ground come along and fly at enemies
+gem Magma Barrier | out | Needs a raised shield
 # every other skill a Shadow could use is a Spell with its own damage, which a dagger does not make stronger
 type Meta | out | Casts Spells for you, and these combos have none
 type Spell | out | A Spell with its own damage. A dagger and attack passives do not make it stronger, so the plan does not look at it
@@ -158,9 +187,21 @@ line Dismember|Wind Blade|Honed Edge|Ice Crystal|Flesh Chunks|Sand|Combust|Overw
 
 # --- lines on gear: gear PATTERN | counted, missing or out | why. Only for a line that moved nothing in the three example combos of tools/rules.py. # stands for a number
 gear Passive Skills in Radius|^Upgrades Radius | missing | Time-Lost Jewels change the passives around their socket, so what they give depends on where you put them. One that you wear counts, but none is suggested
-gear Fully Broken Armour$ | missing | Ravenous Swarm breaks all Armour, and this line does not know about it yet
-gear Mark Skills|^Enemies you Mark|when your Marks Activate|Companions gain Onslaught | missing | Stronger, longer and quicker Marks
-gear ^Gain Onslaught|^On Hitting an enemy, gains|^the enemy's Power|missing Mana$|random Element per$|^Treat Cold Damage|^Rolls only|^Drop Blood Ground|^maximum Life per second as|Overkill|^Poisons you inflict deal|^Attacks spend|^Enemies have no Critical|^Off-hand Hits|^Strength Requirements of|^Rune Socketed in|^Increases and Reductions to Movement Speed also|^Deflected no Hits|^Prevent .* if you've$|^Gain Maximum Energy Shield equal|^Gain maximum Runic Ward equal|^Gain Guard equal|^Gain Armour equal|^Every # seconds, gain Guard|cannot Evade your Hits$|per # Spirit|for each Corrupted Item|^Runic Influx|^Raven-Touched|taken as Damage of a random Element$|also apply to Mana Regeneration Rate$ | missing | Runes that have a name of their own, with an effect that only they have
+gear Broken Armour$ | counted | With Ravenous Swarm, which breaks all Armour
+gear ^Companions gain Onslaught|when your Marks Activate | missing | What starts when a Mark goes off
+gear Mark Skills | counted | In combos with a Mark
+gear slower$|random Element per|Rune Socketed in Equipped Items|for each Corrupted Item|Strength Requirements of Equipped Armour|to Armour per # Spirit|equal to #% of total | counted | On gear that has what it asks for, like a Corrupted piece or a rune
+gear per # Spirit, up to | out | It takes away all other movement speed, and that is worth more
+gear ^Gain Onslaught | missing | What starts when a Mark goes off
+gear ^Attacks spend|maximum Runic Ward|maximum damage$ | missing | Runic Ward from a rune, and attacks that spend it
+gear missing Mana$|apply to Mana Regeneration Rate$ | missing | How much mana you have at each moment is not known to this line
+gear Overkill|^Drop Blood Ground|^maximum Life per second as | missing | Damage to the ones next to your target, or where you walked
+gear ^Treat Cold Damage | missing | Impales that Cold damage makes stronger
+gear ^Rolls only|^On Hitting an enemy, gains|^the enemy's Power | out | Only for maces, staves, bows and spears
+gear cannot Evade your Hits$|^Off-hand Hits inflict | out | You always hit from close by
+gear have no Critical Damage Bonus|Life Lost from Hits|Savage Hit|Deflected Hits if|Deflected no Hits|taken as Damage of a random | missing | What you take in a few moments of a fight: a critical hit, a big hit, or the first one you deflect
+gear Raven-Touched|Runic Influx | missing | Runes whose text does not say what they do
+gear also$ | out | Half of a line, the other half has the answer
 gear to Spirit$|to Spirit per|Spirit Reservation Efficiency$|[de] Spirit$ | counted | Under Stat values, as what the next buff is worth. By itself it changes no number
 gear Maximum (Cold|Fire|Lightning|Chaos) Resistance$|Maximum Elemental Resistances$|all maximum Resistances$ | counted | Once that resistance is as high as it can be
 gear Maximum Darkness$|Shade Limit$|Trap Limit$|Maximum Impales|^Shades have #% increased maximum Life$|have \+# Cooldown use$ | counted | In combos that run into that limit, or that have something which uses it
@@ -194,9 +235,9 @@ gear modifiers$|Modifier allowed$|Crafted Modifier|Augment Sockets|^Corrupting|M
 gear ^apply to |# Mana, no more | counted | The second half of a longer line
 
 # --- lines of passives that Path of Building reads, but that moved nothing either. The ones above are asked first
-gear while Surrounded$|per Enemy within | missing | Needs 5 enemies within 3 metres. The packs here are big enough, but the math does not know how close they stand
-gear against Blinded Enemies$ | missing | Shroud Blinds, but this line does not know for how long
-gear Movement Speed while |Mana Regeneration rate while in Stealth$ | missing | Only while you are hidden or your Energy Shield is up, and the walk between packs does not know that
+gear while Surrounded$ | out | The life score is about a boss, and that one comes alone
+gear against Blinded Enemies$ | counted | While the enemy is Blind, from Shroud or from Darkness
+gear Movement Speed while |Mana Regeneration rate while in Stealth$ | counted | In combos with Stealth, for a quarter of the way
 gear while Leeching|Mana #% faster$ | out | Leech lasts a second, and the life score does not need it faster
 gear Two Handed|Axes|Sword Skills|Flails|Ballista|Bolt Speed|Channelling|Quarterstaff|holding a Shield|Shield Skills|Equipped Shield$|Ancestrally|Ice Crystal|Jagged Ground|Decay|Orb Skills|Lightning Skills to Chain|Trigger skills | out | For weapons and skills that these combos do not use
 gear Support Gems | out | Needs at least 5 support gems of each colour

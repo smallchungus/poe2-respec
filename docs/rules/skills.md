@@ -4,43 +4,7 @@ All that come out of an uncut gem and work with a dagger, a Trap or no weapon. A
 
 ## Nobody has looked (0)
 
-## Missing (7)
-
-### Contagion
-
-Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps. Gem level 1.
-
-- Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is Spread to a fixed number of targets in range, whereas other Debuffs are Spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to apply Contagion on Hit.
-- [x] Deals 19.7 Chaos damage per second
-- [x] Inflicts 9.8 Decay per second
-- [x] Modifiers to Spell Damage apply to Debuff's Damage over Time
-- Debuff deals 100% more Damage for each / time it has spread, up to 300%
-- [x] Spread radius is 1.7 metres
-- [x] Debuff duration is 5 seconds
-- [x] Spreads Poison to 4 enemies
-
-### Dark Effigy
-
-A Totem that shoots Poisoned enemies. Totems are not in the math. Gem level 9.
-
-- Raise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs.
-- [x] Totem duration is 8 seconds
-- [x] Limit 1 Totem
-- [x] Deals 17 to 32 Chaos Damage
-- [x] Impact radius is 1.2 metres
-
-### Duplicity
-
-Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness. Gem level 9.
-
-- Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, Engulf them and all nearby enemies in Darkness, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you.
-- [x] Can Block Damage from enemies within 2 metres
-- [x] Can Block Projectile Damage from enemies within 3 metres
-- [x] Shades have 393 maximum Life
-- [x] Triggers Grasp of Darkness on enemies within 2.5 metre radius
-- Remnants last for 12 seconds
-- [x] Explosion radius is 1.8 metres
-- [x] Engulfed in Darkness duration is 6 seconds
+## Missing (3)
 
 ### Eclipse
 
@@ -53,7 +17,7 @@ Counts once, in the look at level 80. Its Glory is not worked out for a normal f
 
 ### Frost Bomb
 
-Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps. Gem level 1.
+Exposure, which only helps Cold, Fire and Lightning damage. Gem level 1.
 
 - Create a pulsing Orb of frost. Each pulse inflicts Elemental Exposure on nearby enemies. When the Orb's duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion.
 - [x] Deals 57 to 86 Cold Damage
@@ -66,18 +30,9 @@ Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skil
 - [x] Exposure duration is 8 seconds
 - Cannot apply Exposure to enemies of level higher than 52
 
-### Shockwave Totem
-
-Totems are not in the math. Gem level 3.
-
-- Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
-- [x] Totem duration is 12 seconds
-- [x] Limit 1 Totem
-- [x] Shockwave radius is 3 metres
-
 ### Weaver's Trap
 
-Throws all Traps in it at once. Gem level 13.
+Throws all Traps in it at once. The text does not say which supports they then have. Gem level 13.
 
 - Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
 - This Skill's base cost is equal to 70% of the base / costs of Socketed Skills
@@ -438,7 +393,7 @@ The plan tries it. Gem level 5.
 - [x] Empowers one Attack per 10 enemy Power in / range, counting up to 50 Power
 - [x] Empowered Attacks Gain 39% of damage as extra Chaos damage
 
-## Left out (45)
+## Left out (49)
 
 ### Ancestral Cry
 
@@ -554,6 +509,29 @@ A Spell with its own damage. A dagger and attack passives do not make it stronge
 - [x] Deals 180 to 271 Fire Damage
 - [x] Impact radius is 3.4 metres
 
+### Contagion
+
+Copies Poison to 4 enemies when its target dies, as Herald of Plague does without a press. Measured on a level 53 Poison build: that herald clears packs 1% faster, and casting Contagion costs a second per pack, out of five. Gem level 1.
+
+- Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is Spread to a fixed number of targets in range, whereas other Debuffs are Spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to apply Contagion on Hit.
+- [x] Deals 19.7 Chaos damage per second
+- [x] Inflicts 9.8 Decay per second
+- [x] Modifiers to Spell Damage apply to Debuff's Damage over Time
+- Debuff deals 100% more Damage for each / time it has spread, up to 300%
+- [x] Spread radius is 1.7 metres
+- [x] Debuff duration is 5 seconds
+- [x] Spreads Poison to 4 enemies
+
+### Dark Effigy
+
+A Totem that shoots Poisoned enemies. Measured at level 53: 70 damage a second, where a combo does 50,000. Gem level 9.
+
+- Raise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs.
+- [x] Totem duration is 8 seconds
+- [x] Limit 1 Totem
+- [x] Deals 17 to 32 Chaos Damage
+- [x] Impact radius is 1.2 metres
+
 ### Detonate Dead
 
 A Spell with its own damage. A dagger and attack passives do not make it stronger, so the plan does not look at it. Gem level 7.
@@ -562,6 +540,19 @@ A Spell with its own damage. A dagger and attack passives do not make it stronge
 - [x] Deals 57 to 86 Fire Damage
 - [x] Deals Physical damage equal to 7.7% of / Corpse's maximum Life
 - Explosion radius is 2.6 metres
+
+### Duplicity
+
+It only does something if an enemy hits you while you wait for it, so it cannot be a step of a combo. When it works, it leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness. Gem level 9.
+
+- Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, Engulf them and all nearby enemies in Darkness, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you.
+- [x] Can Block Damage from enemies within 2 metres
+- [x] Can Block Projectile Damage from enemies within 3 metres
+- [x] Shades have 393 maximum Life
+- [x] Triggers Grasp of Darkness on enemies within 2.5 metre radius
+- Remnants last for 12 seconds
+- [x] Explosion radius is 1.8 metres
+- [x] Engulfed in Darkness duration is 6 seconds
 
 ### Enfeeble
 
@@ -851,6 +842,15 @@ Empowers Slams, and a dagger has none. Gem level 11.
 - [x] Knocks Back Enemies
 - [x] Warcry radius is 4 metres
 - [x] Empowers one Slam per 10 enemy Power in / range, counting up to 50 Power
+
+### Shockwave Totem
+
+Measured at level 53: 370 damage a second, where a combo does 50,000. Gem level 3.
+
+- Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+- [x] Totem duration is 12 seconds
+- [x] Limit 1 Totem
+- [x] Shockwave radius is 3 metres
 
 ### Snap
 

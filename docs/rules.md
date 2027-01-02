@@ -7,11 +7,12 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 <!-- numbers -->
 | | In the math | Missing | Left out |
 | --- | --- | --- | --- |
-| [Spirit gems](rules/spirit.md) | 14 | 4 | 44 |
-| [Skills you press](rules/skills.md) | 29 | 7 | 45 |
+| [Spirit gems](rules/spirit.md) | 15 | 1 | 46 |
+| [Skills you press](rules/skills.md) | 29 | 3 | 49 |
+| [Skills for other weapons](rules/weapons.md) | 115 | 15 | 15 |
 | [Support gems](rules/supports.md) | 307 | 25 | |
-| [Lines on passives](rules/passives.md) | 948 | 33 | 1537 |
-| [Lines on gear](rules/gear.md) | 223 | 204 | 345 |
+| [Lines on passives](rules/passives.md) | 988 | 0 | 1530 |
+| [Lines on gear](rules/gear.md) | 239 | 184 | 349 |
 <!-- end -->
 
 ## What it aims for
@@ -64,7 +65,6 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Herald of Plague: when a Poisoned enemy dies, its Poison goes to 4 enemies next to it. Nothing on a boss without other enemies.
 - [x] Plague Bearer saves up 6% of your Poison damage. You let it go on the next pack or on the boss, but only where that is worth the second it takes. Its own Poison does not fill it again.
 - [x] Ravenous Swarm keeps enemies within 4 metres Poisoned for you.
-- [ ] Contagion copies Poison when its target dies.
 
 ## Freeze, fire and Lightning
 
@@ -160,20 +160,13 @@ These can change your damage or your plan, and are not in the math yet.
 <!-- missing -->
 Spirit gems:
 
-- [ ] **Cloak of Darkness** (60 Spirit): 8 Guard for each Darkness an Ambush spends. Defence only
-- [ ] **Ghost Dance** (30 Spirit): Energy Shield back after a Hit. Defence only
 - [ ] **Herald of Thunder** (30 Spirit): Needs Shocked enemies. Matters only with Electrocution or Lightning damage
-- [ ] **Trail of Caltrops** (30 Spirit): 3 caltrops with each dodge. They Hit with their own damage, 62 to 92 each at gem level 11, not the weapon's. The plan does not know how often you dodge on packs
 
 Skills:
 
-- [ ] **Contagion**: Copies Poison to 4 enemies when its target dies, like Herald of Plague without Spirit. The plan only looks at dagger skills and Traps
-- [ ] **Dark Effigy**: A Totem that shoots Poisoned enemies. Totems are not in the math
-- [ ] **Duplicity**: Waits for a hit, then leaves a Shade, puts you in Stealth and Engulfs enemies in Darkness
 - [ ] **Eclipse**: Counts once, in the look at level 80. Its Glory is not worked out for a normal fight
-- [ ] **Frost Bomb**: Exposure for Cold, Fire and Lightning damage. The plan only looks at dagger skills and Traps
-- [ ] **Shockwave Totem**: Totems are not in the math
-- [ ] **Weaver's Trap**: Throws all Traps in it at once
+- [ ] **Frost Bomb**: Exposure, which only helps Cold, Fire and Lightning damage
+- [ ] **Weaver's Trap**: Throws all Traps in it at once. The text does not say which supports they then have
 
 Support gems:
 
@@ -194,10 +187,11 @@ Support gems:
 Lines on gear and passives:
 
 - [ ] Time-Lost Jewels change the passives around their socket, so what they give depends on where you put them. One that you wear counts, but none is suggested
-- [ ] Ravenous Swarm breaks all Armour, and this line does not know about it yet
-- [ ] Stronger, longer and quicker Marks
-- [ ] Runes that have a name of their own, with an effect that only they have
-- [ ] Needs 5 enemies within 3 metres. The packs here are big enough, but the math does not know how close they stand
-- [ ] Shroud Blinds, but this line does not know for how long
-- [ ] Only while you are hidden or your Energy Shield is up, and the walk between packs does not know that
+- [ ] What starts when a Mark goes off
+- [ ] Runic Ward from a rune, and attacks that spend it
+- [ ] How much mana you have at each moment is not known to this line
+- [ ] Damage to the ones next to your target, or where you walked
+- [ ] Impales that Cold damage makes stronger
+- [ ] What you take in a few moments of a fight: a critical hit, a big hit, or the first one you deflect
+- [ ] Runes whose text does not say what they do
 <!-- end -->

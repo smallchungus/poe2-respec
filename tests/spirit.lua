@@ -36,4 +36,7 @@ do local ten=RULE.fight RULE.fight=60 plain=both(nil,"Fire Trap",nil,20) local k
 plain=both(nil,"Shroud, Viper Strike") do local k=both("Grim Bargain","Shroud, Viper Strike")/plain print("RES Grim Bargain",k) assert(k>1.005 and k<1.3,"more Darkness: "..k) end
 -- A buff that is on with the daggers only takes its Spirit, also when the skill that was chosen last is a Trap and so of the other weapon set
 with() local free=spare() with("Jagged Edge") G[N+1].set2=false build.skillsTab:ProcessSocketGroup(G[N+1]) out() for i,g in ipairs(G) do if g.gemList[1] and g.gemList[1].nameSpec=="Fire Trap" then pickskill(i,1) end end look() assert(spare()<=free-30,"a buff on one weapon set is free: "..free.." and "..spare())
+-- Cloak of Darkness: the Darkness of an Ambush on a boss becomes Guard. Without an Ambush there is none
+local function lives(name,text) with(name,14) local s=setcombo(text,"boss") s.B=impbonus({}) loopdmg(s,get,{}) pickskill(1,1) local e,h=safe(CF({},false,nil,false),s) return e*h end
+do local a,b=lives("Cloak of Darkness","Shroud, Viper Strike")/lives(nil,"Shroud, Viper Strike"),lives("Cloak of Darkness","Fire Trap")/lives(nil,"Fire Trap") print("RES Cloak of Darkness",a,b) assert(a>1.02 and a<3 and math.abs(b-1)<1e-9,"Guard: "..a.." and "..b) end
 print("RES ok")
