@@ -11,24 +11,27 @@ def better(IN,text,kind='boss'):
     c,now,best,time,still,mine,two,twonow=m[1].split('|'); now,best=float(now),float(best)
     if best<now*1.02 or now and float(two)<float(twonow)*1.02 or not now and ',' not in c: return None
     return dict(text=c,now=now,best=best,time=float(time),still=float(still),mine=float(mine),fill=(re.search(r'^FILL\|(.*?)\s*$',t,re.M) or ['',''])[1],adds=sorted(((n,float(v)) for n,v in re.findall(r'^ADDS\|(.*)\|(.*?)\s*$',t,re.M)),key=lambda x:-x[1]))
-def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,**k):
-    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close."""
+def pick(IN,combo,clear,shot=None,want=(),parts=3,was=None,near=None,sets=None,**k):
+    """The combo for a boss and the one for packs that this build should press, each with its score. A typed one is only replaced by a stronger one. Without one, every set of skills gets a look. was: the combos of the last plan, which stay unless something is 2% better. near: a dictionary that gets every combo that comes close, and how close. sets: one that gets every set of skills that got a quick score. SUP can be one for each kind of fight. '' instead of a combo: nothing for that fight."""
     def one(x):
         text,kind,i,n=x
-        try: t=lua('combos.lua',turn[kind],IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),**{'SHARE' if text else 'PART':i},OF=n,LAST=None if text else dict(zip(('boss','pack'),was or ())).get(kind),CAP=60 if not text else 20 if not k else 5,LOOSE=1,**{'CLEAR' if kind=='pack' else 'COMBO':text},**k)
+        q=dict(k,SUP=k['SUP'][kind]) if isinstance(k.get('SUP'),dict) else k
+        try: t=lua('combos.lua',turn[kind],IN=IN,KIND=kind,SHOT=shot if kind=='boss' else None,WITH='|'.join(want),**{'SHARE' if text else 'PART':i},OF=n,LAST=None if text else dict(zip(('boss','pack'),was or ())).get(kind),LOOSE=1,**{'CLEAR' if kind=='pack' else 'COMBO':text,'CAP':60 if not text else 20 if not k else 5,**q})
         except BaseException: turn[kind].stop(); raise
         m=re.search(r'^COMBO\|(.*?)\|(.*?)\|(.*?)\|',t,re.M); o=re.search(r'^RANK\|(.*?)\s*$',t,re.M); low=[float(x) if x else None for x in re.search(r'^MANA\|(.*?)\|(.*?)\s*$',t,re.M).groups()] if m else [None]
         L=[(float(v),c) for v,c in re.findall(r'^LIST\|(.*?)\|.*?\|(.*?)\s*$',t,re.M)] if near is not None and m else []
         for v,c in L: near[kind,c]=max(v,near.get((kind,c),0))
+        for x in re.findall(r'^SETS\|(.*?)\s*$',t,re.M) if sets is not None else (): sets.update({(kind,frozenset(c.split(', '))):float(v) for v,_,c in (y.partition('=') for y in x.split('|') if y)})
         old=re.search(r'^LAST\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)
         if old: last[kind]=(dict(zip(('boss','pack'),was))[kind],float(old[2]),float(old[1]),float(old[3]) if old[3] else None)
         return (text or '',0,0,None) if not m else (text,float(m[2]),float(o[1])*float(m[2])/max(float(m[3]),1e-9),low[0]) if text and float(m[3])<float(m[2])*1.02 else (m[1],float(m[3]),float(o[1]),low[1])
     last={}; turn={}; jobs=[]
     with ThreadPoolExecutor(parts*2) as ex:
         for t,kind,n in((combo,'boss',parts+1),(clear,'pack',max(1,parts-1))):
+            if t=='': continue
             n=1 if k.get('SAME') else n; turn[kind]=meet(n,k.get('front') or bool(k.get('SAME'))); jobs+=[(kind,ex.submit(one,(t,kind,i,n))) for i in range(n)]
         got=[(kind,j.result()) for kind,j in jobs]
-    return tuple(max([g for q,g in got if q==kind]+[last[kind] for _ in 'x' if kind in last],key=lambda g:g[2]*(1.02 if g is last.get(kind) else 1)) for kind in('boss','pack'))
+    return tuple(max([g for q,g in got if q==kind]+[last[kind] for _ in 'x' if kind in last],key=lambda g:g[2]*(1.02 if g is last.get(kind) else 1),default=('',0,0,None)) for kind in('boss','pack'))
 def grow(IN,OUT,**k):
     """Saves the build with other gems, or as it could be at a later level. Says what it has then."""
     t=lua('grow.lua',IN=IN,OUT=OUT,**k); level,used=map(int,re.search(r'^GROWN\|(\d+)\|(\d+)\|',t,re.M).groups())
@@ -39,9 +42,10 @@ def sockets(IN):
     """Counts the support sockets of the gems in a character file into ROOM. A build from anywhere else does not say."""
     for s in json.load(open(IN,encoding='utf8')).get('skills') or [] if IN.endswith('.json') else ():
         n=len(s.get('gemSockets') or ()); n>ROOM.get(s['typeLine'],2) and ROOM.update({s['typeLine']:n})
-def supports(IN,w,n=7,only=None,**k):
-    """The best support gems: {skill: (all of them, the new ones, gain on a boss, gain on packs)}, which ones came close, and which of yours do nothing. For the skills in only, or for all."""
+def supports(IN,w,n=7,only=None,suited=None,**k):
+    """The best support gems: {skill: (all of them, the new ones, gain on a boss, gain on packs)}, which ones came close, and which of yours do nothing. For the skills in only, or for all. suited: a dictionary that gets the best ones of every skill for a boss alone and for packs alone, when there is no combo."""
     with ThreadPoolExecutor(n) as ex: t='\n'.join(ex.map(lambda i:lua('gems.lua',IN=IN,W=w,**{'ROOM':'|'.join('%s=%d'%x for x in sorted(ROOM.items())),'PART':i,'OF':n,'GEMS':'all',**({'GEMS':i} if only else {}),**k}),only or range(n)))
+    for n,kind,l in re.findall(r'^FOR\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M) if suited is not None else (): suited.setdefault(kind,{})[n]=[l]
     return {m[0]:(m[1],m[2],float(m[3]),float(m[4])) for m in re.findall(r'^SUP\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\s*$',t,re.M)},dict(re.findall(r'^TOP\|(.*?)\|(.*?)\s*$',t,re.M)),re.findall(r'^IDLE\|(.*?)\|(.*?)\s*$',t,re.M)
 def buffs(IN,n=3,**k):
     """The buffs worth your Spirit, best first, as many as fit, whether you have them or not. "has" and "now" are your own level and what it gives. Then the ones to turn off, and the best one for the next 30 Spirit."""

@@ -16,8 +16,11 @@ x=[{**x,'text':''} for x in o]; c={**x[2],'name':'Dexterity to Intelligence'}; s
 o=[n(1,[0,3]),n(2,[0,3]),{**n(3,[1,2]),'needs':[1,2]}]
 try: order(dict(starts=[0],points=0,orig=o,take=[],refund=[o[0]],final=[{'id':2,'mode':0},{'id':3,'mode':0}])); raise SystemExit('should have refused')
 except AssertionError: pass
+# the sets that get supports of their own: the best ones that differ, and skills you asked for do not count as the same
+from optimize import later,marks,unlike
+F=lambda *x:frozenset(x); G={F('Fire','Null'):10,F('Fire','Null','Shrapnel'):9.9,F('Fire','Poison'):9.5,F('Shroud','Viper','Cobra'):9,F('Shroud','Viper'):8,F('Viper','Bite'):7}
+assert unlike(G)==[F('Fire','Null'),F('Fire','Poison'),F('Shroud','Viper','Cobra'),F('Viper','Bite')] and unlike(G,n=1)==[F('Fire','Null')] and F('Shroud','Viper') in unlike({k:v for k,v in G.items() if 'Shroud' in k},('Shroud',)),unlike(G)
 # a next level may take a passive again that the plan refunds now
-from optimize import later,marks
 import copy,json,tempfile
 c=dict(equipment=[dict(id=1)],jewels=[],passives=dict(hashes=[4])); f=tempfile.mkdtemp()+'/c.json'
 def mark(c,boss='Viper Strike, Shroud'): json.dump(c,open(f,'w')); return marks(f,boss,'Fire Trap x2',.8)
