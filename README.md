@@ -47,7 +47,7 @@ Gear, gems and combo are the same on both sides, so this is the tree alone. The 
 
 | What is each stat worth on your build? | Rewards you missed |
 |---|---|
-| ![The Gear tab with stat values: one physical damage is as good as 2.2 lightning damage on this build](docs/pictures/worth.png) | ![The Quests tab: missed campaign rewards, with the area and what to do](docs/pictures/quests.png) |
+| ![The Gear tab with stat values: one physical damage is as good as 2.9 lightning damage on this build](docs/pictures/worth.png) | ![The Quests tab: missed campaign rewards, with the area and what to do](docs/pictures/quests.png) |
 
 </details>
 

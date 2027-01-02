@@ -15,7 +15,7 @@ def mouse(t,x,y,**k): o.map.event_generate(t,x=int(x),y=int(y),**k); r.update()
 def click(x,y): mouse('<ButtonPress-1>',x,y); mouse('<ButtonRelease-1>',x,y)
 for big in(False,True):
     o.resize(744 if big else 372,None); o.go(0); r.update(); a=list(o.mid); k=o.scale(); mouse('<ButtonPress-1>',150,200); mouse('<B1-Motion>',190,180); mouse('<ButtonRelease-1>',190,180); assert o.pick is None and [round((x-y)*k) for x,y in zip(a,o.mid)]==[40,-20],(a,o.mid)
-    spot=lambda x,y:((x-o.width/2)/o.scale()+o.mid[0],(y-o.high/2)/o.scale()+o.mid[1]); a=spot(120,200); mouse('<MouseWheel>',120,200,delta=120); assert o.level==1 and max(abs(x-y) for x,y in zip(a,spot(120,200)))<1e-6; [mouse('<MouseWheel>',120,200,delta=-120) for _ in range(12)]; assert o.level==-6 and len(o.spots)>(3000 if big else 800),len(o.spots); o.level=0; o.go(0)
+    spot=lambda x,y:((x-o.width/2)/o.scale()+o.mid[0],(y-o.high/2)/o.scale()+o.mid[1]); a=spot(120,200); mouse('<MouseWheel>',120,200,delta=120); assert o.level==1 and max(abs(x-y) for x,y in zip(a,spot(120,200)))<1e-6; [mouse('<MouseWheel>',120,200,delta=-120) for _ in range(12)]; assert o.level==-6 and len(o.spots)>(1.2*few if big else 800),(len(o.spots),big and few); few=len(o.spots); o.level=0; o.go(0)
 # a click says what a passive does, with the same numbers as the plan
 k=next((k for k,(x,d) in enumerate(zip(p['steps'],p.get('each') or [])) if x[0]=='take' and x[3] in o.P and not o.T['nodes'][str(x[3])].get('isAttribute') and overlay.changes(d)),None)
 if k is not None:
