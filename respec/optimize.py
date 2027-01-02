@@ -7,7 +7,7 @@ import argparse,copy,hashlib,json,math,os,sys,threading
 from concurrent.futures import Future,ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import connect
-from advice import gearlist,gemlist,joined,keys,trade
+from advice import gains,gearlist,gemlist,joined,keys,trade
 from ask import ascend,better,buffs,deeper,grow,missing,names,packed,pick,priority,rewards,shopping,settle,sockets,supports,toohigh,wearable,worth
 from calc import CALCS,MATH,ROOT,WEIGHT,lua,quiet,read,rush,warm
 from report import report,scores
@@ -293,7 +293,7 @@ def main():
                 asc=None if 'asc' in stands else ex.submit(rises); gaps,gifts=ex.submit(missing,IN,boss,pack,seen.get('sure',())),ex.submit(rewards,IN,boss,pack)
             if R:
                 cost=ex.submit(lambda:ready() and wish(O+'/plan.xml',a.combo,a.clear,R['want'])); now.update({k:seen[k] for k in('dull','asc','orders') if k in seen})
-                if 'gear' not in stands: shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); more=ex.submit(deeper,IN,boss,pack,a.weight,R['level'],R['near']); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also)); v=gearlist(joined(dict(shop.result(),deeper=more.result()),kinds.result()),R['level'],league); still() and note(C,gear=v); now.update(dull=shop.result()['dull'])
+                if 'gear' not in stands: shop=ex.submit(shopping,IN,boss,pack,a.weight,dull=seen.get('dull',())); more=ex.submit(deeper,IN,boss,pack,a.weight,R['level'],R['near']); kinds=ex.submit(kept,O,'gear',[open(wide or IN,encoding='utf8').read(),boss,pack,a.weight,also,1],lambda:wearable(wide or IN,boss,pack,a.weight,ALSO=also)); v=gearlist(joined(dict(shop.result(),deeper=more.result()),kinds.result()),R['level'],league,R.get('more') and dict(R['more'],gain=gains(R['more']))); still() and note(C,gear=v); now.update(dull=shop.result()['dull'])
                 v=cost.result(); still() and note(C,wish=v)
                 if asc: v=asc.result(); still() and note(C,asc=v); now.update(asc=(v or {}).get('prior',''),orders=(v or {}).get('orders') or old)
                 if stands and still(): note(C,**{k:said[k] for k in stands}); a.stands=True

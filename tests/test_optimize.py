@@ -62,6 +62,9 @@ assert k['bases'][0]['play']==[['a boss','Shroud, Fire Trap']] and [(x['kind'],x
 # what a stat is worth: movement speed next to damage and life, and how much of each is as good as 1 physical damage or 50 life
 w=lambda k,n,a,d,l=0:dict(kind=k,what=n,n=a,dmg=d,life=l,v=.8*d+.2*l); k=gearlist(dict(shop,worth=[w('hit','Physical',20,.3),w('hit','Cold',20,.1),w('hit','Fire',20,0),w('life','Life',50,0,.04),w('life','Armour',100,0,.01),w('life','Cold resistance',10,0,.01),w('more','Attack speed',10,.05),w('more','Chaos damage',10,0),w('walk','Movement speed',10,.02)]),34,None)['worth']
 assert k==['10% movement speed = 1.3 physical damage = 100 life, on packs only','1 physical damage on attacks = 3.0 cold','50 life = 40% cold resistance = 400 armour','Damage from 10% more: attack speed +5.1%','Nothing for you: chaos damage'] and gearlist(shop,34,None)['worth']==[],k
+# the jewel: the colour whose two best lines bring the most, and the way to the socket. Spirit is worth what the next buff brings
+j=lambda c,t,d:dict(slot=c,text=t,v=.8*d,dmg=d,life=0); k=gearlist(dict(shop,jewels=[j('Ruby','A',.05),j('Emerald','B',.04),j('Emerald','C',.03),j('Emerald','D',.02)],socket=[2,'Deep Trance']),34,None,dict(spirit=30,skill='Swarm',gain='boss +5%'))
+assert (k['jewel']['name'],[t for t,_ in k['jewel']['want']],k['jewel']['gain'],k['jewel']['why'])==('Emerald',['B','C'],'+7% damage','It goes in the empty socket next to Deep Trance, 2 points away.') and k['worth'][-1]=='30 more Spirit = Swarm (boss +5%)' and gearlist(shop,34,None)['jewel'] is None,k
 # what lights up at a vendor: good rolls of lines you want, on the kind of weapon you use
 import re
 from advice import atleast,vendor

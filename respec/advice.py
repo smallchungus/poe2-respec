@@ -44,7 +44,15 @@ def gemlist(R,level,league):
 def joined(shop,fit):
     """The lines and runes, with the weapons, armour and uniques that were judged with a combo of their own."""
     mine={d['name'] for d in fit['uniques']}; return {**shop,**fit,'uniques':fit['uniques']+[d for d in shop['uniques'] if d['name'] not in mine]}
-def rates(shop):
+def socketed(shop,level,league,pct):
+    """The jewel to look for: the colour whose two best lines bring the most, and how far the nearest empty socket is from your tree."""
+    J={}
+    for d in shop.get('jewels') or []: J.setdefault(d['slot'],[]).append(d)
+    if not J or not shop.get('socket'): return None
+    name,L=max(((n,l[:2]) for n,l in J.items()),key=lambda x:sum(d['v'] for d in x[1])); far,near=shop['socket']
+    return dict(name=name,want=[[d['text'],pct(d)] for d in L],gain=pct(dict(dmg=math.prod(1+d['dmg'] for d in L)-1,life=math.prod(1+d['life'] for d in L)-1)),far=far,near=near,url=trade(league,level,type=name) if league else None,
+        why='It goes in the empty socket %s.'%('you have' if far<1 else 'next to %s, %d point%s away'%(near,far,'s'*(far>1))))
+def rates(shop,buff=None):
     """What a stat is worth on this build, a line each: movement speed next to damage and life, how much of the others is as good as 1 physical damage or 50 life, what 10% more gives, and what gives nothing."""
     W=shop.get('worth') or []; f=lambda v:'%.1f'%v if v<9.95 else '%d'%round(v,-1 if v>=100 else 0); out=[]
     for kind,by,base,n,named in(('hit','dmg','Physical',1,'1 physical damage on attacks'),('life','life','Life',50,'50 life')):
@@ -54,10 +62,11 @@ def rates(shop):
     if m>1e-6 and min(v.get(k,0) for k in('Physical','Life'))>1e-6: out.insert(0,'10%% movement speed = %s physical damage = %s life, on packs only'%(f(10*m/v['Physical']),f(10*m/v['Life'])))
     more=sorted((d for d in W if d['kind']=='more'),key=lambda d:-d['dmg']); good=['%s %+.1f%%'%(d['what'].lower(),(math.exp(d['dmg'])-1)*100) for d in more if d['dmg']>.0005]; bad=[d['what'].lower() for d in more if d['dmg']<=.0005]
     if good: out.append('Damage from 10% more: '+', '.join(good))
+    if buff: out.append('%d more Spirit = %s (%s)'%(buff['spirit'],buff['skill'],buff['gain']))
     if good and bad: out.append('Nothing for you: '+', '.join(bad))
     return out
-def gearlist(shop,level,league):
-    """What to look for on each piece of gear, runes for its sockets, and uniques you can wear now. Each with what it adds."""
+def gearlist(shop,level,league,more=None):
+    """What to look for on each piece of gear, runes for its sockets, a jewel, and uniques you can wear now. Each with what it adds. "more" is the next buff, for when you find more Spirit."""
     pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called=CALLED
     same={} # boots, helmet and body armour often want the same lines
     for s in dict.fromkeys(d['slot'] for d in shop['lines']): same.setdefault(tuple((d['text'],pct(d)) for d in [d for d in shop['lines'] if d['slot']==s and max(d['dmg'],d['life'])>=.03][:2]),[]).append(called.get(s,s))
@@ -72,7 +81,7 @@ def gearlist(shop,level,league):
     cheap=[dict(name=d['orb'],on=d['on'],gain=pct(d),why='One more socket, for '+' and '.join(d['sup']),v=d['v']) for d in shop.get('deeper',[])]+[dict(name="Gemcutter's Prism" if d['kind']=='gem' else "Blacksmith's Whetstone",on=called.get(d['on'],d['on']),gain=pct(d),why='Up to 20% quality',v=d['v']) for d in shop.get('finer',[]) if level>=(12 if d['kind']=='gem' else 5)]
     fit={} # the best kind of armour for each piece, if it is not the one you wear
     for d in shop.get('armour',[]): fit.setdefault(d['slot'],d)
-    return dict(worth=rates(shop),cheap=[d for d in sorted(cheap,key=lambda d:-d['v']) if d['v']>.01][:4],bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],play=played(d),beat='Only from %d damage per second up. Yours has %d.'%(math.ceil(d['dps']),d['own']),url=trade(league,level,math.ceil(d['dps']),type=d['name']) if league else None) for d in kind.values()],armour=[dict(slot=d['slot'],kind=' and '.join(d['kind'].split('/')),name=d['name'],gain='' if d['own'] or d['v']<.01 else pct(d)) for d in fit.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+    return dict(worth=rates(shop,more),jewel=socketed(shop,level,league,pct),cheap=[d for d in sorted(cheap,key=lambda d:-d['v']) if d['v']>.01][:4],bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],play=played(d),beat='Only from %d damage per second up. Yours has %d.'%(math.ceil(d['dps']),d['own']),url=trade(league,level,math.ceil(d['dps']),type=d['name']) if league else None) for d in kind.values()],armour=[dict(slot=d['slot'],kind=' and '.join(d['kind'].split('/')),name=d['name'],gain='' if d['own'] or d['v']<.01 else pct(d)) for d in fit.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
 def atleast(n):
     """A search pattern for numbers from about n up. Rounded down to the first digit of n, to keep it short. A longer number is found by its last digits."""
     n=str(max(1,int(n))); k=len(n); return r'\d'*k if n[0]=='1' else '(%s|%s)'%(('9' if n[0]=='9' else '[%s-9]'%n[0])+r'\d'*(k-1),r'\d'*(k+1))
@@ -98,7 +107,7 @@ def told(C):
     if g and g.get('buffs'): L['Buffs to keep on']=['%s (%d of your %d Spirit): %s'%(d['skill'],d['spirit'],d['free'],d['gain']) for d in g['buffs']]
     if C.get('asc'): L['Ascendancy points']=['%s: %s. %s'%(t,x,g or 'nothing the math can see') for t,x,g in rises(C['asc'])]+['Every set of %s was tried too. Its best with %d points is %s: %s'%(d['name'],d['for'],', '.join(d['big']),gains(d) or 'no change') for d in C['asc']['others'] if d['gap']<=.03]+['With all of %s, press on %s: %s'%(d['name'],*x) for d in C['asc']['plan'][-1:] for x in played(d)]+['Not in the math: '+m for m in dict.fromkeys(d['miss'] for d in C['asc']['plan']+C['asc']['others'] if d['miss'])]
     if C.get('wish'): L['What your wish costs']=[wished(d) for d in C['wish']]
-    if i: L['Items to look for']=['Better kind of weapon: %s, %s: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '.join(['',*filter(None,[d.get('beat','With the same lines as yours')[:-1],d['why']]),*('Then press on %s: %s'%tuple(x) for x in d.get('play') or [])])) for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'look for %s, like %s (%s)'%(d['kind'],d['name'],d['gain']) if d['gain'] else 'the kind you wear is right') for d in i.get('armour') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
+    if i: L['Items to look for']=['Better kind of weapon: %s, %s: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '.join(['',*filter(None,[d.get('beat','With the same lines as yours')[:-1],d['why']]),*('Then press on %s: %s'%tuple(x) for x in d.get('play') or [])])) for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'look for %s, like %s (%s)'%(d['kind'],d['name'],d['gain']) if d['gain'] else 'the kind you wear is right') for d in i.get('armour') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['Jewel: %s with %s. %s'%(d['name'],' and '.join('%s (%s)'%tuple(x) for x in d['want']),d['why']) for d in [i.get('jewel')] if d]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
     if i and i.get('search'): L['Paste this in the search box of a vendor']=['%s: %s'%tuple(x) for x in i['search']]
     if C.get('later'): L['Late game']=['%s: %s'%tuple(x) for x in C['later']]
     return L

@@ -10,7 +10,8 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 | [Spirit gems](rules/spirit.md) | 14 | 4 | 44 |
 | [Skills you press](rules/skills.md) | 29 | 7 | 45 |
 | [Support gems](rules/supports.md) | 307 | 25 | |
-| [Lines on passives](rules/passives.md) | 2101 | | 417 |
+| [Lines on passives](rules/passives.md) | 948 | 33 | 1537 |
+| [Lines on gear](rules/gear.md) | 223 | 204 | 345 |
 <!-- end -->
 
 ## What it aims for
@@ -21,6 +22,7 @@ If something here is wrong, [open an issue](https://github.com/smallchungus/poe2
 - [x] Your best combo starts with every cooldown ready, full Darkness and full mana, and then repeats.
 - [x] All damage is divided by all time, so waiting costs you.
 - [x] Your mana has to last 60 seconds, without a flask.
+- [x] Life that you get back, by regeneration, Leech, Recoup or for each hit, counts for as long as a boss that keeps hitting needs to kill you. Against the biggest hit it does nothing.
 - [x] Packs are 6, 10 or 16 monsters, 15 metres apart, and you walk between them. Each is played as tough as its level says, 13% weaker and 13% tougher.
 
 ## Stealth and Darkness
@@ -188,4 +190,14 @@ Support gems:
 - [ ] Sitting Duck: 20% more Physical damage while Pinned. Nothing plays Pin yet
 - [ ] Supports for Whispers of the Damned
 - [ ] Volt: extra Lightning damage after walking. Good for one big hit
+
+Lines on gear and passives:
+
+- [ ] Time-Lost Jewels change the passives around their socket, so what they give depends on where you put them. One that you wear counts, but none is suggested
+- [ ] Ravenous Swarm breaks all Armour, and this line does not know about it yet
+- [ ] Stronger, longer and quicker Marks
+- [ ] Runes that have a name of their own, with an effect that only they have
+- [ ] Needs 5 enemies within 3 metres. The packs here are big enough, but the math does not know how close they stand
+- [ ] Shroud Blinds, but this line does not know for how long
+- [ ] Only while you are hidden or your Energy Shield is up, and the walk between packs does not know that
 <!-- end -->

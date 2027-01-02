@@ -155,3 +155,58 @@ line Projectiles? | out | Where projectiles fly. One enemy gets hit the same way
 line usable after you have moved | missing | Hit and Run, Echoing Cry: the tool counts the bonus but not the walk you need before each use
 line Cooldown of \d+ seconds | out | In the math already: the calculator has this wait in another place
 line Dismember|Wind Blade|Honed Edge|Ice Crystal|Flesh Chunks|Sand|Combust|Overwhelm|Spell damage|targeted location|step while|Fluke|Triggered by Supported Skills deal|Supported Skills deal \d+% more Damage$|Detonations|Aftershock|Elemental Resistances|Deathsworn|Fires | out | Belongs to a weapon or a skill that these combos do not use
+
+# --- lines on gear: gear PATTERN | counted, missing or out | why. Only for a line that moved nothing in the three example combos of tools/rules.py. # stands for a number
+gear Passive Skills in Radius|^Upgrades Radius | missing | Time-Lost Jewels change the passives around their socket, so what they give depends on where you put them. One that you wear counts, but none is suggested
+gear Fully Broken Armour$ | missing | Ravenous Swarm breaks all Armour, and this line does not know about it yet
+gear Mark Skills|^Enemies you Mark|when your Marks Activate|Companions gain Onslaught | missing | Stronger, longer and quicker Marks
+gear ^Gain Onslaught|^On Hitting an enemy, gains|^the enemy's Power|missing Mana$|random Element per$|^Treat Cold Damage|^Rolls only|^Drop Blood Ground|^maximum Life per second as|Overkill|^Poisons you inflict deal|^Attacks spend|^Enemies have no Critical|^Off-hand Hits|^Strength Requirements of|^Rune Socketed in|^Increases and Reductions to Movement Speed also|^Deflected no Hits|^Prevent .* if you've$|^Gain Maximum Energy Shield equal|^Gain maximum Runic Ward equal|^Gain Guard equal|^Gain Armour equal|^Every # seconds, gain Guard|cannot Evade your Hits$|per # Spirit|for each Corrupted Item|^Runic Influx|^Raven-Touched|taken as Damage of a random Element$|also apply to Mana Regeneration Rate$ | missing | Runes that have a name of their own, with an effect that only they have
+gear to Spirit$|to Spirit per|Spirit Reservation Efficiency$|[de] Spirit$ | counted | Under Stat values, as what the next buff is worth. By itself it changes no number
+gear Maximum (Cold|Fire|Lightning|Chaos) Resistance$|Maximum Elemental Resistances$|all maximum Resistances$ | counted | Once that resistance is as high as it can be
+gear Maximum Darkness$|Shade Limit$|Trap Limit$|Maximum Impales|^Shades have #% increased maximum Life$|have \+# Cooldown use$ | counted | In combos that run into that limit, or that have something which uses it
+gear Equipped Body Armour$|Armour and Energy Shield$|Evasion and Energy Shield$|on Equipped Helmet$|from Equipped (Shield|Focus)$ | counted | On a piece of armour, and the example wears none
+gear with this Weapon Penetrate|Withered Magnitude$|Critical Hit chance with Ambushing Skills$|^Damage Penetrates | counted | In combos that have that kind of damage, or something that uses it
+gear Arcane Surge|of Mana Leeched$ | counted | In combos that have it. More mana only helps those that run out
+gear Stun Threshold|Ailment Threshold|Stun Recovery|Freeze Threshold|^Unwavering Stance | out | How soon you are Stunned or Frozen is not in the life score. A new tree may not lose more than 10% of it
+gear Energy Shield Recharge | out | It starts 4 seconds after the last hit, and the life score is about a boss that keeps hitting
+gear [Oo]n [Yy]ou$|on you if|on you expire|^Cannot be |inflicted on you$|^Remove a Damaging|^Debuffs|against you have no|by Slows | out | Ailments, curses and slows on you, which the life score does not play
+gear [Ff]lask|[Cc]harm | out | The score plays without flasks and charms
+gear [Mm]inion|[Cc]ompanion|Command Skill|[Tt]otem|Offering|Allies|Presence | out | No Minions, Companions, Totems or allies in these combos
+gear Block|Parr[iy]|Thorns|reflected|Guard | out | Needs hits that you block, parry or take
+gear [Ss]pell|Cast Speed|Nova|Storm|Wind Skill|Meta Skills|Energy$|Archon|Aura Skills|Herald|Plant|Curse Duration|Curse Activation|of Curses$|Curse Skills$ | out | No spells in these combos, apart from a curse on a boss, and that one lasts long enough
+gear Bows?|Arrow|Quiver|Crossbow|Maces|Spears|Swords|Quarterstaves|Unarmed|Grenade|Slam|Fissure|Warcr|Sand Disk|Shapeshift|Combo|Fragment|Druidic | out | For weapons and skills that these combos do not use
+gear Charge | out | No skill in these combos spends Charges
+gear Rage|Remnant|Corpse|Volatility | out | Nothing in these combos makes or uses it
+gear Glory|Banner | out | War Banner fills at its normal speed in the math
+gear Stun|Daze|Knockback|Pin |Pinning|Electrocution buildup|Crushed|[Bb]uildup | out | Needs a Heavy Stun or a Pin, which this score does not count. Freezing sooner counts in combos that come close to a Freeze
+gear Bleed|Maim|Chill|Exposure|Flammability|Non-Damaging|Ignited|Shock | out | Slows, Bleeding, Exposure and the like, which these skills hardly bring
+gear Break|Broken | out | Nothing but the swarms of Ravenous Swarm breaks Armour here, and they break all of it
+gear Low Life$|Low Mana$|Full Life$|full life$|Low Runic Ward$|when on|while stationary$|while moving$|while on|Dodge Rolled Recently$|below half$|recovery|Recently$ | out | Only in some moments, and no score plays those
+gear killed$|on Kill$ | out | On packs nothing takes life off you in the math. Mana for a kill counts
+gear Recoup|Life Cost|Life Regeneration Rate for | out | Mana that hits give back, and skills that cost life, are not in these combos
+gear Runic Ward | out | Runic Ward only counts as life and as what some skills cost
+gear Effect Duration$ | out | Longer effects, which these combos do not wait for
+gear Strike Range|Projectile|Area of Effect$ | out | How far you reach and where projectiles fly. One enemy gets hit the same way
+gear Dodge Roll|Sprint|Readied | out | Running and rolling outside a fight
+gear Light Radius|Rarity|Gold|Experience | out | Loot and looks
+gear Attribute Requirements$|Intelligence Requirement$|of Requirements to | out | Whether you can wear and use your things is checked apart
+gear modifiers$|Modifier allowed$|Crafted Modifier|Augment Sockets|^Corrupting|Maximum Quality|[Ss]ocketed R|[Ss]ocketed into|^Transforms|^When socketed|Idol | out | Changes the item, not you
+gear ^apply to |# Mana, no more | counted | The second half of a longer line
+
+# --- lines of passives that Path of Building reads, but that moved nothing either. The ones above are asked first
+gear while Surrounded$|per Enemy within | missing | Needs 5 enemies within 3 metres. The packs here are big enough, but the math does not know how close they stand
+gear against Blinded Enemies$ | missing | Shroud Blinds, but this line does not know for how long
+gear Movement Speed while |Mana Regeneration rate while in Stealth$ | missing | Only while you are hidden or your Energy Shield is up, and the walk between packs does not know that
+gear while Leeching|Mana #% faster$ | out | Leech lasts a second, and the life score does not need it faster
+gear Two Handed|Axes|Sword Skills|Flails|Ballista|Bolt Speed|Channelling|Quarterstaff|holding a Shield|Shield Skills|Equipped Shield$|Ancestrally|Ice Crystal|Jagged Ground|Decay|Orb Skills|Lightning Skills to Chain|Trigger skills | out | For weapons and skills that these combos do not use
+gear Support Gems | out | Needs at least 5 support gems of each colour
+gear Immobilised|Frozen|Electrocute|Pinned|Hindered|Slowed|Freeze Duration|Knock|Poisoned enemies$ | out | Needs a Freeze, a Pin or a Heavy Stun that holds, and bosses are hardly ever held
+gear Culling Strike Threshold | counted | In combos with Culling Strike
+gear Accuracy Rating | counted | When you miss. You always hit from close by
+gear per # (Strength|Dexterity|Intelligence)|on Equipped (Boots|Gloves)$|from Equipped Helmet$|Penalties from Armour$|to any Attribute$ | counted | On gear or with attributes that the example does not have
+gear ^Grants |You can equip up to | counted | The skill, the slot or the coin it brings is tried as a whole
+gear when you Kill an Enemy$|you kill with | out | On packs nothing takes life off you in the math
+gear Immune|immunity|^Red: |Damaging Ailment$|[Cc]ursed? by you|you Curse | out | Ailments and curses, which the life score does not play
+gear Hazard Duration$|Detonation Time$ | out | The combo already times its Traps
+gear Efficiency of Marks$ | counted | In combos with a Mark that run out of mana
+gear while you have Energy Shield$ | out | Only in some moments, and no score plays those
