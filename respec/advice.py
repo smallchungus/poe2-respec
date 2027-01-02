@@ -45,11 +45,13 @@ def joined(shop,fit):
     """The lines and runes, with the weapons, armour and uniques that were judged with a combo of their own."""
     mine={d['name'] for d in fit['uniques']}; return {**shop,**fit,'uniques':fit['uniques']+[d for d in shop['uniques'] if d['name'] not in mine]}
 def rates(shop):
-    """What a stat is worth on this build, a line each: how much of the others is as good as 1 physical damage or 50 life, what 10% more gives, and what gives nothing."""
+    """What a stat is worth on this build, a line each: movement speed next to damage and life, how much of the others is as good as 1 physical damage or 50 life, what 10% more gives, and what gives nothing."""
     W=shop.get('worth') or []; f=lambda v:'%.1f'%v if v<9.95 else '%d'%round(v,-1 if v>=100 else 0); out=[]
     for kind,by,base,n,named in(('hit','dmg','Physical',1,'1 physical damage on attacks'),('life','life','Life',50,'50 life')):
         L=[(d[by]/d['n'],d['what']) for d in W if d['kind']==kind]; one=dict((b,a) for a,b in L).get(base,0)
         if one>1e-6: out.append(' = '.join([named]+[f(n*one/a)+'%'*('resistance' in b)+' '+b.lower() for a,b in sorted(L,reverse=True) if b!=base and a*n*200>one]))
+    v={d['what']:d.get('v',0)/d['n'] for d in W}; m=v.get('Movement speed',0)
+    if m>1e-6 and min(v.get(k,0) for k in('Physical','Life'))>1e-6: out.insert(0,'10%% movement speed = %s physical damage = %s life, on packs only'%(f(10*m/v['Physical']),f(10*m/v['Life'])))
     more=sorted((d for d in W if d['kind']=='more'),key=lambda d:-d['dmg']); good=['%s %+.1f%%'%(d['what'].lower(),(math.exp(d['dmg'])-1)*100) for d in more if d['dmg']>.0005]; bad=[d['what'].lower() for d in more if d['dmg']<=.0005]
     if good: out.append('Damage from 10% more: '+', '.join(good))
     if good and bad: out.append('Nothing for you: '+', '.join(bad))
