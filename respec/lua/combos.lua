@@ -7,7 +7,7 @@
 -- Skills that change other skills, like Freezing Mark, make every answer different, so sets with the same ones of those go to the same process.
 -- WITH: skills that have to be in it, split by "|" (for packs only the ones you can use while walking). EXTRA: skills the character does not have yet, which have to be worth 5% each. A plain attack takes a key and its own supports too, and has to be worth 10%.
 -- LAST: with PART, the combo of the last plan. It gets a score of its own, and the look starts from it too. SHARE n of OF: with a typed combo, this process only tries its share of the first changes to it.
--- SETS|score=set|... says which sets were good.
+-- SETS|score=set|... says which sets were good. PAIRS: how many of the best pairs get a third skill.
 -- LOOSE: nobody typed the combo, so it sets no limits.
 -- SAME: only look for a better order and better counts of the skills in the typed combo.
 dofile((LIB:gsub('lib.lua','core.lua'))) local SAME=os.getenv("SAME")
@@ -36,7 +36,7 @@ local todo,top={},{0,{o=-1e9,set={}}} if PART then local list,i,mine={},0,nil ta
   local function sorted() table.sort(list,function(a,b) return a.o>b.o end) return list end
   if room>1 then for x=1,#can do for y=x+1,#can do seed{can[x],can[y]} end end elseif room>0 then for _,n in ipairs(can) do seed{n} end end
   -- three together are only tried on top of the best pairs. All of them would take five times as long
-  if room>2 then local _,L=heard(24,sorted()) for _,set in ipairs(L) do for _,n in ipairs(can) do if not set[n] then seed({n},set,true) end end end end
+  if room>2 then local _,L=heard(tonumber(os.getenv("PAIRS") or 24),sorted()) for _,set in ipairs(L) do for _,n in ipairs(can) do if not set[n] then seed({n},set,true) end end end end
   local old=os.getenv("LAST") or "" local ok,s=pcall(setcombo,old,kind) if PART==0 and old~="" and ok then local b,set,fit=blocks(s),{},true for _,p in ipairs(s.parts) do if not p.dart then set[p.name]=true fit=fit and seen[p.name] end end
     local r=fit and whole(set) and climb(set,b,{}) if r and r.b then mine=climb(set,b) s.B=impbonus({}) rate(s,getter()) print(string.format("LAST|%.6g|%.6g|%s",r.o,r.d,PACK and s.pack.wait or not PACK and s.info.lasts or "")) list[#list+1]=mine end end
   sorted() do local t={} for _,x in ipairs(list) do if x~=mine and x.o>0 then t[#t+1]=string.format("%.4g=%s",x.o,key(x.set)) end end print("SETS|"..table.concat(t,"|")) end
