@@ -209,6 +209,8 @@ class Overlay(Map):
             s.say(s.view,d['slot'],10,pady=(0,1))
             for t,v in d['want']: s.line(t,v,DIM,GOOD,size=9,pady=(0,1))
             tk.Frame(s.view,bg=BG,height=5).pack()
+        d=g.get('jewel')
+        if d: s.head('Jewel'); s.line(d['name'],d['gain'],rfg=GOOD,url=d['url'],link=d['name'],pady=0); s.say(s.view,'%s. %s'%(', '.join(t for t,_ in d['want']),d['why']),9,DIM,pady=(0,4))
         if g.get('runes'): s.head('Runes')
         for d in (g.get('runes') or [])[:3]: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
     # what the campaign gives for good
