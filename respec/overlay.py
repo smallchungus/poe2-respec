@@ -2,7 +2,7 @@
 It sends nothing to the game. It reads the area, your level and your quest points from the game's log file (see quests.py), and reads the clipboard once per copy, only while the game is the front window."""
 import ctypes,json,os,pathlib,queue,re,shutil,subprocess,sys,threading,time,tkinter as tk,urllib.parse
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from advice import CALLED,changes,fits,lines,rises,wished
+from advice import CALLED,beside,changes,known,fits,lines,rises,wished
 from ask import names
 from calc import H,MATH,ROOT,WEIGHT
 from trees import landmark
@@ -21,14 +21,14 @@ def page(f):
     """Opens a page in the web browser. Windows may have another program for .html files, like a video player."""
     b=ctypes.create_unicode_buffer(999); bad=ctypes.windll.shlwapi.AssocQueryStringW(0,2,'https',None,b,ctypes.byref(ctypes.c_ulong(999)))
     os.startfile(f) if bad or not os.path.isfile(b.value) else subprocess.Popen([b.value,pathlib.Path(f).absolute().as_uri()])
-def verdict(d,life,hit,warn,lean=WEIGHT):
-    """Percent changes -> (what to do and why, colour). Life is the mean of effective life and biggest hit survived. When both sides weigh the same, clearly more life decides, since you feel that and not 1% of damage."""
+def verdict(d,life,hit,warn,lean=WEIGHT,rare=0):
+    """Percent changes -> (what to do and why, colour). Life is the mean of effective life and biggest hit survived. When both sides weigh the same, clearly more life decides, since you feel that and not 1% of damage. Between two that are as strong, the one with more Rarity wins."""
     s=(life+hit)/2; v=lean*d+(1-lean)*s; less=re.search(r'\d charm slots? less',warn)
     if 'needs level' in warn or 'short ' in warn: return "Can't wear it yet",MIX
     if less and max(d,s)<5: return 'Keep yours: the new one has '+less[0],BAD # ponytail: nothing counts what your charms do, so a slot is taken as worth 5%
     more,worse=(' and '.join('%s%s %s'%('a bit '*(abs(x)<3),w,n) for x,n in((d,'damage'),(s,'life')) if x*k>.5) for w,k in(('more',1),('less',-1)))
     if v>.5 or v>-.5 and s>3: return 'Put it on: '+', but '.join(filter(None,(more,worse))),GOOD
-    return ('Keep yours: the new one has '+', but '.join(filter(None,(worse,more))),BAD) if v<-.5 else ('About the same',DIM)
+    return ('Keep yours: the new one has '+', but '.join(filter(None,(worse,more))),BAD) if v<-.5 else ('Put it on: as strong, and more rarity',GOOD) if rare>0 else ('Keep yours: as strong, and more rarity',BAD) if rare<0 else ('About the same',DIM)
 def front():
     b=ctypes.create_unicode_buffer(200); U.GetWindowTextW(ctypes.c_void_p(U.GetForegroundWindow()),b,200); return b.value
 def end(j):
@@ -334,7 +334,7 @@ class Overlay(Map):
         if r[0]=='ready': h,c,m='Hover an item, press Ctrl+C',DIM,''
         elif r[0]=='worn': h,c,m='Hover an item, press Ctrl+C',DIM,'Compared with what you wear now.'
         elif r[0]=='ok':
-            d,l,b=map(float,r[3:6]); h,c=verdict(d,l,b,r[6],s.state.get('lean',WEIGHT)); m='Damage %+.0f%%    Life: small hits %+.0f%%, big hits %+.0f%%\n%s, instead of %s'%(d,l,b,CALLED.get(r[1],r[1]),r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
+            d,l,b=map(float,r[3:6]); own,odd=beside(r[8].split('\2'),known(r[9])); rare=next((-1 if x[0]=='-' else 1 for x in own if '% rarity' in x),0); h,c=verdict(d,l,b,r[6],s.state.get('lean',WEIGHT),rare); m='Damage %+.0f%%    Life: small hits %+.0f%%, big hits %+.0f%%\n%s, instead of %s'%(d,l,b,CALLED.get(r[1],r[1]),r[2])+('\n'+r[7] if r[7:] and r[7] else '')+('\nNot in the score: '+'. '.join(own[:4])+(', and %d more'%(len(own)-4) if own[4:] else '') if own else '')+('\nNot in the math: '+'. '.join(odd[:2]) if odd else '')+('\nWatch out: '+r[6] if r[6] else ''); s.alone() or s.wear.pack(anchor='w',pady=(6,0))
         else: h,c,m=r[1],DIM,''
         s.item.config(text=h,fg=c,font=('Segoe UI Semibold',12) if r[0]=='ok' else ('Segoe UI',10)); s.more.config(text=m)
         if s.small and r[0]=='ok': s.title.config(text='%s: damage %+.0f%%, life %+.0f%%'%(h.split(':')[0],d,(l+b)/2),fg=c)

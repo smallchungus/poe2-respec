@@ -4,7 +4,7 @@ python tools/rules.py --check  only looks: fails when a gem or a line has no ans
 tools/rules.lua and tools/gear.lua ask the calculator, tools/verdicts.txt has the answers for what nothing reads."""
 import collections,os,re,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
-H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/'); D=H+'/docs/rules/'
+H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/'); D=H+'/docs/rules/'; sys.path.insert(0,H+'/respec'); from advice import beside
 def ask(script='rules.lua',**k):
     r=subprocess.run([sys.executable,'-I',H+'/respec/pob.py',H+'/pob',H+'/tools/'+script],env=dict(os.environ,**dict(dict(IN=H+'/tests/build.xml',NEW='any',LEVEL='100',GEM='20'),**k)),capture_output=True,text=True,encoding='utf8')
     if 'RES ok' not in r.stdout: raise SystemExit(r.stdout[-2000:]+r.stderr[-2000:])
@@ -90,7 +90,7 @@ def build(rows,A,wear):
     for l,(yes,where) in sorted(wear.items()):
         where=', '.join(w for w in where.split(', ') if w!='Tree')
         if not where: continue
-        v,why=moves(l); g[v]+=1; G[v,why].append('- [%s] %s (%s)'%('x' if v=='counted' else ' ',l,where))
+        v,why=moves(l); why='Not in the score. The plan and the item check say what it is worth by itself' if v=='out' and beside(['+'+l.replace('#','1')],{})[0] else why; g[v]+=1; G[v,why].append('- [%s] %s (%s)'%('x' if v=='counted' else ' ',l,where))
     P=['# Every line on gear','','Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, jewels and runes can have, also from corruption and from desecrated items: %d different lines. Each was put on at ten times its strength in three example combos. Flasks and charms are left out, since the score plays without them. A unique is tried on as a whole, and the lines only it has are not listed here. '%sum(x[1]!='Tree' for x in wear.values())+marks,'']
     for (v,why),L in sorted(G.items(),key=lambda x:(('open','missing','out','counted').index(x[0][0]),-len(x[1]),x[0][1])): P+=['## %s%s (%d)'%(dict(open='Nobody has looked',missing='Missing',out='Left out',counted='Counted')[v],': '+why if why and v!='open' else '',len(L)),'',*L,'']
     F['gear.md']='\n'.join(P)

@@ -696,3 +696,8 @@ if env("COMBO") or env("CLEAR") then entries() end
 function skilldmg(s,calc,skip,ov) if s.parts then if SET[s.kind]~=s then SET[s.kind]=s CUR=nil end local had={}
     return (s.kind=="pack" and packs or loopdmg)(s,function(g,a,main) local light=skip or not main local k=table.concat({g,a,SHARDS,TALLY[1],TALLY[2]}," ") local h=had[k] if not h or h.light and not light then h={calc(g,a,light)} h.light=light had[k]=h end return h[1],h[2] end,ov) end
   local rate if s.thr then rate=num(calc(s.g,s.thr,true).Speed) end local o=calc(s.g,s.a,skip) return sustained(o,rate),o end
+-- What stats that are in no score are measured against, as "name=number": for beside() in advice.py. minute: packs you clear in one
+function yardsticks(minute) local p=build.calcsTab.mainEnv.player local m,o,T=p.modDB,p.output,build.itemsTab local f={life=num(o.Life),es=num(o.EnergyShield),rarity=m:Sum("INC",nil,"LootRarity"),stun=num(o.Life)+m:Sum("BASE",nil,"StunThreshold"),stuninc=m:Sum("INC",nil,"StunThreshold"),ail=m:Sum("BASE",nil,"AilmentThreshold"),ailinc=m:Sum("INC",nil,"AilmentThreshold"),
+    shield=num(o.EnergyShieldRecharge)/(1+m:Sum("INC",nil,"EnergyShieldRecharge")/100),kills=num(minute)/60*(PACK.n[1]+PACK.n[2]+PACK.n[3])/3}
+  for _,s in pairs(T.slots) do local d=(T.items[s.selItemId] or {}).flaskData if d and not s.inactive then local k=d.lifeTotal and "life" or "mana" f[k.."drink"]=d.lifeTotal or d.manaTotal f[k.."cost"]=d.chargesUsed end end
+  local t={} for k,v in pairs(f) do t[#t+1]=string.format("%s=%.3f",k,num(v)) end table.sort(t) return table.concat(t,";") end
