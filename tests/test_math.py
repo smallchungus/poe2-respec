@@ -65,7 +65,7 @@ def finder(_): b,p=pick(ROOT+'/tests/build.xml',None,None); assert b and p; retu
 def suited(_): # each skill gets supports for a boss and for packs, and the best combos get the ones that are best inside them. Shroud, Viper Strike and Cobra Lash once looked worse than traps, and were better
     IN=fit('+100 to all Attributes',tempfile.mkdtemp()+'/x.xml'); a=argparse.Namespace(weight=.8,gem=None); new=dict.fromkeys(('Cobra Lash','Shrapnel Trap'),(13,1)); K=dict(NEW='|'.join(new),RAISE=1); suit={}; alone,close,_=supports(IN,.8,suited=suit,**K); was={**alone}; sets={}; near={}; assert any(suit['boss'][n]!=x for n,x in suit['pack'].items() if n in suit['boss']) and 'Viper Strike' in suit['pack'],suit
     with ThreadPoolExecutor(2) as ex: (old,first)=ex.map(lambda x:pick(IN,None,None,parts=2,sets=x[1],SUP=x[0],**K),((optimize.packed(alone),None),(optimize.each(alone,suit),sets)))
-    two=optimize.fitted(IN,a,dict(new=new),[],alone,suit,close,near,{s:v for s,v in sets.items() if len(s[1])>1},*first)
+    two=optimize.fitted(IN,a,dict(new=new),[],alone,suit,close,near,{s:v for q in('boss','pack') for s,v in sorted((x for x in sets.items() if x[0][0]==q),key=lambda x:-x[1])[:4]},*first)
     assert all(z[1]>=y[1]*.999 for y,z in zip(first,two)) and any(y[1]>x[1]*1.02 for x,y in zip(old,two)),(old,first,two); assert {k for k,_ in near}=={'boss','pack'} and alone!=was and all(x in close[n].split(',') for n,y in alone.items() for x in y[0].split(',') if n in names(two[0][0],two[1][0])),(near,alone,close)
     return 'supports for each fight: boss %.0f to %.0f, packs %.1f to %.1f'%(old[0][1],two[0][1],old[1][1],two[1][1])
 def fit(more,out): # the made-up build with something extra on its weapon
