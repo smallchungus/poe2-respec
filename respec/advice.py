@@ -65,23 +65,33 @@ def rates(shop,buff=None):
     if buff: out.append('%d more Spirit = %s (%s)'%(buff['spirit'],buff['skill'],buff['gain']))
     if good and bad: out.append('Nothing for you: '+', '.join(bad))
     return out
+def every(shop):
+    """Every line that gear can have at your level with what its best roll gives you, on the piece where it gives most, then every rune the same way, and the lines that change nothing."""
+    gain=lambda d:', '.join('%+.1f%% %s'%(d[k]*100,k.replace('dmg','damage')) for k in('dmg','life') if abs(d[k])>=.0005) or 'less than 0.1%'; L,R={},{}
+    for d in sorted([*shop['lines'],*shop.get('small',[])],key=lambda d:-d['v']): L.setdefault(re.sub(r'[\d.]+','#',d['text']),d)
+    for d in sorted(shop['runes'],key=lambda d:-d['v']): R.setdefault(d['name'],d)
+    none=dict.fromkeys(re.sub(r'(# to )?#','#',re.sub(r'[\d.]+','#',x.split(' // ',1)[1] if re.match(r'(Weapon \d|Body|Gloves|Boots|Helmet|Ring|Amulet|Belt|Jewel)[\w ]* // ',x) else x)) for x in shop.get('dull',[]))
+    return dict(every=['%s (%s): %s'%(d['text'],CALLED.get(d['slot'],d['slot']).lower(),gain(d)) for d in L.values()],everyrune=['%s (%s), %s: %s'%(d['name'],CALLED.get(d['slot'],d['slot']).lower(),d['text'],gain(d)) for d in R.values()],none=[x for x in none if x not in L])
 def gearlist(shop,level,league,more=None):
     """What to look for on each piece of gear, runes for its sockets, a jewel, and uniques you can wear now. Each with what it adds. "more" is the next buff, for when you find more Spirit."""
     pct=lambda d:' '.join(f for v,f in((d['dmg'],'%+.0f%% damage'%(d['dmg']*100)),(d['life'],'%+.0f%% life'%(d['life']*100))) if abs(v)>=.005); called=CALLED
     same={} # boots, helmet and body armour often want the same lines
     for s in dict.fromkeys(d['slot'] for d in shop['lines']): same.setdefault(tuple((d['text'],pct(d)) for d in [d for d in shop['lines'] if d['slot']==s and max(d['dmg'],d['life'])>=.03][:2]),[]).append(called.get(s,s))
-    q=[]; runes={}
+    q=[]; runes={}; now={(d['slot'],d['name']):d for d in shop['runes']}; free=[] # a rune that takes the place of another one is worth what it gives more than that one
+    for d in shop['runes']: o=now.get((d['slot'],d.get('was'))); free.append(dict(d,**{k:d[k]-o[k] for k in('v','dmg','life')}) if o else d)
     for d in sorted(shop['uniques'],key=lambda d:-d['v']-d['dmg']/2): len(q)<5 and sum(x['slot']==d['slot'] for x in q)<2 and q.append(d) # damage counts a bit more here, since that is what people look for in a unique
-    for s in dict.fromkeys(d['slot'] for d in shop['runes']): # the best rune for damage and the best one for life, for each piece
-        mine=[d for d in shop['runes'] if d['slot']==s]
-        for d in {d['name']:d for k in('dmg','life') for d in sorted(mine,key=lambda d:-d[k])[:1] if d[k]>.035}.values(): runes.setdefault((d['name'],d['text']),[]).append((d['empty']<1,called.get(s,s),pct(d)))
+    for s in dict.fromkeys(d['slot'] for d in free): # the best rune for damage and the best one for life, for each piece
+        mine=[d for d in free if d['slot']==s and not d.get('bought')]
+        for d in {d['name']:d for k in('dmg','life') for d in sorted(mine,key=lambda d:-d[k])[:1] if d[k]>.035}.values(): runes.setdefault((d['name'],d['text']),[]).append((d['empty']<1,called.get(s,s),pct(d),d.get('was') or ''))
+    special=[] # the best one for each piece. One of each, since that is all you can wear
+    for d in sorted(free,key=lambda d:-d['v']): d.get('bought') and d['v']>.02 and not any(d['name']==x['name'] or d['slot']==x['slot'] for x in special) and special.append(d)
     kind={}
     for d in sorted(shop.get('bases',[]),key=lambda d:-d['v']): d['v']>.02 and kind.setdefault(d['slot'],d) # less than that is lost with the first line that is worse than yours
     # what makes a thing you have better. Common currency only, the most for it first
     cheap=[dict(name=d['orb'],on=d['on'],gain=pct(d),why='One more socket, for '+' and '.join(d['sup']),v=d['v']) for d in shop.get('deeper',[])]+[dict(name="Gemcutter's Prism" if d['kind']=='gem' else "Blacksmith's Whetstone",on=called.get(d['on'],d['on']),gain=pct(d),why='Up to 20% quality',v=d['v']) for d in shop.get('finer',[]) if level>=(12 if d['kind']=='gem' else 5)]
     fit={} # the best kind of armour for each piece, if it is not the one you wear
     for d in shop.get('armour',[]): fit.setdefault(d['slot'],d)
-    return dict(worth=rates(shop,more),jewel=socketed(shop,level,league,pct),cheap=[d for d in sorted(cheap,key=lambda d:-d['v']) if d['v']>.01][:4],bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],play=played(d),beat='Only from %d damage per second up. Yours has %d.'%(math.ceil(d['dps']),d['own']),url=trade(league,level,math.ceil(d['dps']),type=d['name']) if league else None) for d in kind.values()],armour=[dict(slot=d['slot'],kind=' and '.join(d['kind'].split('/')),name=d['name'],gain='' if d['own'] or d['v']<.01 else pct(d)) for d in fit.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],empty=[s for no,s,_ in sorted(v) if not no],slots=[s for no,s,_ in sorted(v) if no]) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
+    return dict(**every(shop),worth=rates(shop,more),special=[dict(name=d['name'],text=d['text'],gain=pct(d),**spots([(d['empty']<1,called.get(d['slot'],d['slot']),'',d.get('was') or '')])) for d in special],jewel=socketed(shop,level,league,pct),cheap=[d for d in sorted(cheap,key=lambda d:-d['v']) if d['v']>.01][:4],bases=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=gains(d),why=d['why'],play=played(d),beat='Only from %d damage per second up. Yours has %d.'%(math.ceil(d['dps']),d['own']),url=trade(league,level,math.ceil(d['dps']),type=d['name']) if league else None) for d in kind.values()],armour=[dict(slot=d['slot'],kind=' and '.join(d['kind'].split('/')),name=d['name'],gain='' if d['own'] or d['v']<.01 else pct(d)) for d in fit.values()],search=vendor(shop),lines=[dict(slot=', '.join(v),want=k) for k,v in same.items() if k],runes=[dict(name=n,text=t,gain=sorted(v)[0][2],**spots(sorted(v))) for (n,t),v in sorted(runes.items(),key=lambda x:sorted(x[1]))],uniques=[dict(name=d['name'],slot=called.get(d['slot'],d['slot']),gain=pct(d),why=d['line'],url=trade(league,level,name=d['name'],type=d['base']) if league else None) for d in q])
 def atleast(n):
     """A search pattern for numbers from about n up. Rounded down to the first digit of n, to keep it short. A longer number is found by its last digits."""
     n=str(max(1,int(n))); k=len(n); return r'\d'*k if n[0]=='1' else '(%s|%s)'%(('9' if n[0]=='9' else '[%s-9]'%n[0])+r'\d'*(k-1),r'\d'*(k+1))
@@ -97,7 +107,8 @@ def vendor(shop):
             if rest not in every and len(top)+len(s)+2<=250: every[rest]=rest%atleast(float(n[-1][0])*.6)
         if every: out.append([what,top+'"'+'|'.join(every.values())+'"'])
     return out
-def fits(d): return '. '.join(t+', '.join(x) for t,x in(('Empty socket: ',d['empty']),('Needs a socket first: ',d['slots'])) if x)
+def spots(v): return dict(empty=[s for no,s,_,was in v if not no],slots=[s for no,s,_,was in v if no and not was],swap=[[s,was] for no,s,_,was in v if no and was])
+def fits(d): return '. '.join([t+', '.join(x) for t,x in(('Empty socket: ',d['empty']),('Needs a socket first: ',d['slots'])) if x]+['%s: in place of %s'%tuple(x) for x in d.get('swap') or []])
 def wished(d): return 'Without %s on %s: %s. Damage %+.0f%%'%(d['skill'],d['on'],d['combo'],d['gain']*100)
 def told(C):
     """The same lists as text, for the written plan."""
@@ -107,8 +118,9 @@ def told(C):
     if g and g.get('buffs'): L['Buffs to keep on']=['%s (%d of your %d Spirit): %s'%(d['skill'],d['spirit'],d['free'],d['gain']) for d in g['buffs']]
     if C.get('asc'): L['Ascendancy points']=['%s: %s. %s'%(t,x,g or 'nothing the math can see') for t,x,g in rises(C['asc'])]+['Every set of %s was tried too. Its best with %d points is %s: %s'%(d['name'],d['for'],', '.join(d['big']),gains(d) or 'no change') for d in C['asc']['others'] if d['gap']<=.03]+['With all of %s, press on %s: %s'%(d['name'],*x) for d in C['asc']['plan'][-1:] for x in played(d)]+['Not in the math: '+m for m in dict.fromkeys(d['miss'] for d in C['asc']['plan']+C['asc']['others'] if d['miss'])]
     if C.get('wish'): L['What your wish costs']=[wished(d) for d in C['wish']]
-    if i: L['Items to look for']=['Better kind of weapon: %s, %s: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '.join(['',*filter(None,[d.get('beat','With the same lines as yours')[:-1],d['why']]),*('Then press on %s: %s'%tuple(x) for x in d.get('play') or [])])) for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'look for %s, like %s (%s)'%(d['kind'],d['name'],d['gain']) if d['gain'] else 'the kind you wear is right') for d in i.get('armour') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['Jewel: %s with %s. %s'%(d['name'],' and '.join('%s (%s)'%tuple(x) for x in d['want']),d['why']) for d in [i.get('jewel')] if d]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
+    if i: L['Items to look for']=['Better kind of weapon: %s, %s: %s%s'%(d['name'],d['slot'].lower(),d['gain'],'. '.join(['',*filter(None,[d.get('beat','With the same lines as yours')[:-1],d['why']]),*('Then press on %s: %s'%tuple(x) for x in d.get('play') or [])])) for d in i.get('bases') or []]+['%s: %s'%(d['slot'],'look for %s, like %s (%s)'%(d['kind'],d['name'],d['gain']) if d['gain'] else 'the kind you wear is right') for d in i.get('armour') or []]+['%s: %s'%(d['slot'],'; '.join('%s (%s)'%tuple(x) for x in d['want'])) for d in i['lines']]+['%s: %s (%s each). %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('runes') or []]+['From the Currency Exchange: %s, %s: %s. %s'%(d['name'],d['text'],d['gain'],fits(d)) for d in i.get('special') or []]+['Jewel: %s with %s. %s'%(d['name'],' and '.join('%s (%s)'%tuple(x) for x in d['want']),d['why']) for d in [i.get('jewel')] if d]+['Unique: %s, %s. %s'%(d['name'],d['slot'],d['gain']) for d in i['uniques']]
     if i and i.get('search'): L['Paste this in the search box of a vendor']=['%s: %s'%tuple(x) for x in i['search']]
+    if i and i.get('every'): L['What every stat on gear gives you']=i['every']; L['What every rune gives you']=i['everyrune']; L['What changes nothing in your score']=['; '.join(i['none']),'Most of that does not fit this build. What the math does not read at all is listed on https://github.com/smallchungus/poe2-respec/blob/main/docs/rules/gear.md']
     if C.get('later'): L['Late game']=['%s: %s'%tuple(x) for x in C['later']]
     return L
 SAYS=(('Magnitude of Poison','Poison a second'),('Poison Duration','Poison lasts'),('Impale Magnitude','Each Impale'),('Critical Damage','Crit damage'),('Critical Hit Chance','Crit chance'),('Evasion','Evasion'),('Energy Shield','Energy Shield'),('Armour','Armour'),('taken from Mana','Hit taken by mana'),('Mana Regeneration','Mana back a second'),('maximum Life','Life'),('maximum Mana','Mana'),('Movement Speed','Movement speed'),('Stun Threshold','Stun threshold'),('Ailment Threshold','Ailment threshold'),('Spirit','Spirit'),*[(x+' Resistance',x+' resistance') for x in('Fire','Cold','Lightning','Chaos')],*[(x,x) for x in('Strength','Dexterity','Intelligence')],('Damage','One '))

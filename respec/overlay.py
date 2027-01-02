@@ -210,8 +210,9 @@ class Overlay(Map):
             for t,v in d['want']: s.line(t,v,DIM,GOOD,size=9,pady=(0,1))
             tk.Frame(s.view,bg=BG,height=5).pack()
         if J: s.line('Jewel: '+J['name'],J['gain'],rfg=GOOD,url=J['url'],link=J['name'],size=9,pady=0); s.say(s.view,'%s. %s'%(', '.join(t for t,_ in J['want']),J['why']),9,DIM,pady=(0,4))
-        if g.get('runes'): s.head('Runes')
-        for d in (g.get('runes') or [])[:3-bool(J)]: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
+        X=(g.get('special') or [])[:2]; R=X+(g.get('runes') or [])[:3-bool(J)-len(X)] # the special ones are for sale on the Currency Exchange
+        if R: s.head('Runes'+', some from the Currency Exchange'*bool(X))
+        for d in R: s.line(d['name'],d['gain'],rfg=GOOD,link=d['name'],pady=0); s.say(s.view,fits(d),9,DIM,pady=(0,4))
     # what the campaign gives for good
     def free(s):
         """Passive points you have not used in this plan's tree. The game's log knows the levels and quests since then."""

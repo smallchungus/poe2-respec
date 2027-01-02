@@ -33,7 +33,7 @@ function copies(H,B,p,Z,now) if p.three then conjure(H,B,now) return ghosts(H,no
 -- Cadence: every use in the past 4 seconds makes the next one faster, and too many of them make the skill rest. past: when it was used, past.rest: until when it rests. Gives the share of the time a use still takes
 function brisk(p,past,now) if not p.beat then return 1 end for k=#past,1,-1 do if past[k]<=now-RULE.recent then table.remove(past,k) end end local n=#past past[n+1]=now if n+1>=p.beat[2] and not FREEMANA then past.rest=now+p.beat[3] end return 1/(1+p.beat[1]*math.min(n,p.beat[2])) end
 -- Darkness that an Ambush spends, for passives that count it for 8 seconds
-function spend(H,dark,now) if dark>0 then H.spent,H.hush=math.min(30,dark),now+8 if now<H.reign then H.fed,H.fedtill=dark,now+RULE.fedtime end end end
+function spend(H,dark,now) if dark>0 then H.gone=(H.gone or 0)+dark H.spent,H.hush=math.min(30,dark),now+8 if now<H.reign then H.fed,H.fedtill=dark,now+RULE.fedtime end end end
 -- The enemy hits you every RULE.hurt seconds. That can leave a Shade next to you (Scapegoat), or hide you (Into the Shadows): then it returns true.
 function struck(H,B,now,hid) local out=false while H.hit<=now do local t=H.hit H.hit=t+RULE.hurt if not hid and not out then if B.goat and t-H.goat>=RULE.goat then H.goat=t conjure(H,B,t) end
     if B.slink and t>=H.slink then H.slink=t+RULE.slink/(1+(B.cdr or 0)/100) out=true conjure(H,B,t) end end end return out end

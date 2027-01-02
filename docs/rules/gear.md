@@ -164,61 +164,53 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Upgrades Radius to Large (Jewel)
 - [ ] Upgrades Radius to Medium (Jewel)
 
-## Missing: Runes that have a name of their own, with an effect that only they have (36)
+## Missing: Runic Ward from a rune, and attacks that spend it (7)
 
-- [ ] #% increased Maximum Life for each Corrupted Item Equipped (Rune)
-- [ ] #% increased Movement Speed per # Spirit, up to a maximum of #% (Rune)
-- [ ] #% increased Skill Speed for each Corrupted Item Equipped (Rune)
-- [ ] #% increased Spirit for each Corrupted Item Equipped (Rune)
-- [ ] #% of Chaos Damage from Hits taken as Damage of a random Element (Rune)
-- [ ] +# to Armour per # Spirit (Rune)
-- [ ] +#% to Chaos Resistance for each Corrupted Item Equipped (Rune)
+- [ ] #% increased Energy Shield Recharge Rate per # maximum Runic Ward (Rune)
+- [ ] +# to Stun Threshold per # maximum Runic Ward (Rune)
+- [ ] Attacks Break Armour equal to #% of maximum Runic Ward (Rune)
 - [ ] Attacks spend #% of your maximum Runic Ward if possible to gain that much added Physical damage (Rune)
-- [ ] Deal #% of Overkill damage to enemies within # metres of the enemy killed (Rune)
-- [ ] Deflected no Hits Recently (Rune)
-- [ ] Drop Blood Ground while moving, dealing #% of your (Rune)
-- [ ] Enemies have no Critical Damage Bonus for # seconds after you Blind them (Rune)
-- [ ] Enemies which are on Full Life cannot Evade your Hits (Rune)
 - [ ] Every # seconds, gain Guard equal to #% of maximum Runic Ward for # seconds (Rune)
-- [ ] Gain #% of Damage as Extra Damage of a random Element per (Rune)
-- [ ] Gain #% of Damage as Extra Physical Damage per ten percent missing Mana (Rune)
+- [ ] Gain maximum Runic Ward equal to #% of this Weapon's maximum damage (Rune)
+- [ ] Recover #% of maximum Runic Ward when one of your Reviving Minions is Killed (Rune)
+
+## Missing: What you take in a few moments of a fight: a critical hit, a big hit, or the first one you deflect (7)
+
+- [ ] #% of Chaos Damage from Hits taken as Damage of a random Element (Rune)
+- [ ] Deflected no Hits Recently (Rune)
+- [ ] Enemies have no Critical Damage Bonus for # seconds after you Blind them (Rune)
 - [ ] Gain Armour equal to #% of Life Lost from Hits in the past # seconds (Rune)
 - [ ] Gain Guard equal to #% of maximum Life for # seconds on taking Savage Hit (Rune)
-- [ ] Gain Maximum Energy Shield equal to #% of total (Rune)
-- [ ] Gain maximum Runic Ward equal to #% of this Weapon's maximum damage (Rune)
-- [ ] Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate (Rune)
-- [ ] Increases and Reductions to Movement Speed also (Rune)
-- [ ] Off-hand Hits inflict Runefather's Challenge (Rune)
-- [ ] On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for # seconds, up to a total of # (Rune)
-- [ ] On Hitting an enemy, gains maximum added Lightning damage equal to (Rune)
-- [ ] Poisons you inflict deal Damage #% slower (Rune)
+- [ ] Hits against you have no Critical Damage Bonus while on Consecrated Ground (Rune)
 - [ ] Prevent +#% of Damage from Deflected Hits if you've (Rune)
-- [ ] Raven-Touched (Rune)
-- [ ] Rolls only the minimum or maximum Damage value for Physical Damage (Rune)
-- [ ] Rune Socketed in Equipped Items (Rune)
-- [ ] Runic Influx (Rune)
-- [ ] Strength Requirements of Equipped Armour Items (Rune)
-- [ ] Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits (Rune)
-- [ ] Treat Cold Damage as though it was Physical for determining Impale Magnitude (Rune)
+
+## Missing: Damage to the ones next to your target, or where you walked (3)
+
+- [ ] Deal #% of Overkill damage to enemies within # metres of the enemy killed (Rune)
+- [ ] Drop Blood Ground while moving, dealing #% of your (Rune)
 - [ ] maximum Life per second as Physical Damage (Rune)
-- [ ] the enemy's Power for # seconds, up to a total of # (Rune)
 
-## Missing: Stronger, longer and quicker Marks (6)
+## Missing: What starts when a Mark goes off (3)
 
-- [ ] #% increased Effect of your Mark Skills (Jewel)
 - [ ] A random Skill that requires Glory generates #% of its maximum Glory when your Marks Activate (Rune)
 - [ ] Companions gain Onslaught for # seconds on Hitting your Marked targets (Rune)
 - [ ] Gain Onslaught for # seconds when your Marks Activate (Rune)
-- [ ] Mark Skills have #% increased Skill Effect Duration (Jewel)
-- [ ] Mark Skills have #% increased Use Speed (Jewel)
 
-## Missing: Ravenous Swarm breaks all Armour, and this line does not know about it yet (3)
+## Missing: How much mana you have at each moment is not known to this line (2)
 
-- [ ] #% increased Damage against Enemies with Fully Broken Armour (Jewel)
-- [ ] #% increased effect of Fully Broken Armour (Rune)
-- [ ] Thorns Damage is Lucky against targets with Fully Broken Armour (Rune)
+- [ ] Gain #% of Damage as Extra Physical Damage per ten percent missing Mana (Rune)
+- [ ] Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate (Rune)
 
-## Left out: No Minions, Companions, Totems or allies in these combos (69)
+## Missing: Runes whose text does not say what they do (2)
+
+- [ ] Raven-Touched (Rune)
+- [ ] Runic Influx (Rune)
+
+## Missing: Impales that Cold damage makes stronger (1)
+
+- [ ] Treat Cold Damage as though it was Physical for determining Impale Magnitude (Rune)
+
+## Left out: No Minions, Companions, Totems or allies in these combos (68)
 
 - [ ] #% increased Armour, Evasion and Energy Shield while your Companion is in your Presence (Rune)
 - [ ] #% increased Block chance while your Companion is in your Presence (Rune)
@@ -286,7 +278,6 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Offerings have #% increased Maximum Life (Jewel)
 - [ ] One of your Persistent Minions revives when an Offering expires (Rune)
 - [ ] Plants have a #% chance to immediately Overgrow when they enter your Presence for the first time (Rune)
-- [ ] Recover #% of maximum Runic Ward when one of your Reviving Minions is Killed (Rune)
 - [ ] Regenerate #% of maximum Life per Second if you have used a Command Skill Recently (Rune)
 - [ ] You Recoup #% of Damage taken by your Offerings as Life (Rune)
 
@@ -433,7 +424,7 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power (Rune)
 - [ ] When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers (Rune)
 
-## Left out: Ailments, curses and slows on you, which the life score does not play (17)
+## Left out: Ailments, curses and slows on you, which the life score does not play (16)
 
 - [ ] #% reduced Chill Duration on you (Boots)
 - [ ] #% reduced Duration of Bleeding on You (Belt, Body Armour, Boots)
@@ -449,11 +440,10 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Cannot be Ignited (Rune)
 - [ ] Corrupted Blood cannot be inflicted on you (Boots)
 - [ ] Debuffs on you expire #% faster (Jewel, Rune)
-- [ ] Hits against you have no Critical Damage Bonus while on Consecrated Ground (Rune)
 - [ ] Remove a Damaging Ailment when you use a Command Skill (Rune)
 - [ ] Your speed is unaffected by Slows while Sprinting (Rune)
 
-## Left out: How soon you are Stunned or Frozen is not in the life score. A new tree may not lose more than 10% of it (15)
+## Left out: How soon you are Stunned or Frozen is not in the life score. A new tree may not lose more than 10% of it (14)
 
 - [ ] #% increased Elemental Ailment Threshold (Jewel)
 - [ ] #% increased Freeze Threshold (Boots, Jewel)
@@ -463,7 +453,6 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] #% increased Stun Threshold if you've been Stunned Recently (Rune)
 - [ ] #% increased Stun Threshold while Parrying (Jewel)
 - [ ] +# to Stun Threshold (Belt, Body Armour, Boots, Buckler)
-- [ ] +# to Stun Threshold per # maximum Runic Ward (Rune)
 - [ ] +# to Stun and Ailment Threshold (Rune)
 - [ ] Add #% of maximum Energy Shield to your Ailment Threshold (Jewel)
 - [ ] Add #% of maximum Energy Shield to your Stun Threshold (Jewel, Rune)
@@ -562,15 +551,6 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Projectiles have #% chance to Chain an additional time from terrain (Jewel, Rune)
 - [ ] Projectiles have #% chance to Fork (Rune)
 
-## Left out: It starts 4 seconds after the last hit, and the life score is about a boss that keeps hitting (6)
-
-- [ ]  apply to Energy Shield Recharge Rate (Rune)
-- [ ] #% faster start of Energy Shield Recharge (Jewel)
-- [ ] #% increased Energy Shield Recharge Rate (Body Armour, Boots, Gloves, Helmet, Rune)
-- [ ] #% increased Energy Shield Recharge Rate per # maximum Runic Ward (Rune)
-- [ ] Energy Shield Recharge starts after spending a total of (Rune)
-- [ ] Your Energy Shield Recharge starts when your Minions are Revived by the timer (Rune)
-
 ## Left out: Mana that hits give back, and skills that cost life, are not in these combos (6)
 
 - [ ] #% increased Life Cost Efficiency (Helmet, Rune)
@@ -598,6 +578,14 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Convert #% of Requirements to Strength (Rune)
 - [ ] Equipment and Skill Gems have #% reduced Attribute Requirements (Amulet)
 
+## Left out: It starts 4 seconds after the last hit, and the life score is about a boss that keeps hitting (5)
+
+- [ ]  apply to Energy Shield Recharge Rate (Rune)
+- [ ] #% faster start of Energy Shield Recharge (Jewel)
+- [ ] #% increased Energy Shield Recharge Rate (Body Armour, Boots, Gloves, Helmet, Rune)
+- [ ] Energy Shield Recharge starts after spending a total of (Rune)
+- [ ] Your Energy Shield Recharge starts when your Minions are Revived by the timer (Rune)
+
 ## Left out: Running and rolling outside a fight (5)
 
 - [ ] #% increased Movement Speed while Sprinting (Rune)
@@ -613,6 +601,13 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] #% increased Quantity of Gold Dropped by Slain Enemies (Gloves, Rune)
 - [ ] #% increased Rarity of Items found (Amulet, Body Armour, Boots, Gloves, Helmet, Ring, Rune)
 
+## Left out: Only for maces, staves, bows and spears (4)
+
+- [ ] On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for # seconds, up to a total of # (Rune)
+- [ ] On Hitting an enemy, gains maximum added Lightning damage equal to (Rune)
+- [ ] Rolls only the minimum or maximum Damage value for Physical Damage (Rune)
+- [ ] the enemy's Power for # seconds, up to a total of # (Rune)
+
 ## Left out: Runic Ward only counts as life and as what some skills cost (4)
 
 - [ ] #% increased Runic Ward Regeneration Rate (Rune)
@@ -620,10 +615,15 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Mana Recovery from Regeneration is also applied to Runic Ward (Rune)
 - [ ] Runic Ward Regeneration Rate is doubled (Rune)
 
-## Left out: Nothing but the swarms of Ravenous Swarm breaks Armour here, and they break all of it (3)
+## Left out: You always hit from close by (3)
+
+- [ ] Enemies which are on Full Life cannot Evade your Hits (Rune)
+- [ ] Off-hand Hits inflict Runefather's Challenge (Rune)
+- [ ] Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits (Rune)
+
+## Left out: Nothing but the swarms of Ravenous Swarm breaks Armour here, and they break all of it (2)
 
 - [ ] #% increased Armour Break Duration (Jewel)
-- [ ] Attacks Break Armour equal to #% of maximum Runic Ward (Rune)
 - [ ] Break #% increased Armour (Gloves, Jewel)
 
 ## Left out: On packs nothing takes life off you in the math. Mana for a kill counts (2)
@@ -631,11 +631,19 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [ ] Gain # Life per enemy killed (Body Armour, Dagger, Gloves, Ring, Rune, Trap)
 - [ ] Recover #% of maximum Life on Kill (Amulet, Body Armour, Jewel, Ring, Rune)
 
+## Left out: Half of a line, the other half has the answer (1)
+
+- [ ] Increases and Reductions to Movement Speed also (Rune)
+
+## Left out: It takes away all other movement speed, and that is worth more (1)
+
+- [ ] #% increased Movement Speed per # Spirit, up to a maximum of #% (Rune)
+
 ## Left out: Longer effects, which these combos do not wait for (1)
 
 - [ ] #% increased Skill Effect Duration (Amulet, Body Armour, Jewel, Ring, Rune)
 
-## Counted (188)
+## Counted (191)
 
 - [x] # Life Regeneration per second (Amulet, Belt, Body Armour, Boots, Helmet, Ring, Rune)
 - [x] #% Surpassing chance to extract an additional Impale (Jewel, Rune, Trap)
@@ -667,6 +675,7 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [x] #% increased Deflection Rating (Amulet, Rune)
 - [x] #% increased Duration of Damaging Ailments on Enemies (Jewel)
 - [x] #% increased Duration of Ignite, Shock and Chill on Enemies (Jewel)
+- [x] #% increased Effect of your Mark Skills (Jewel)
 - [x] #% increased Elemental Damage (Jewel)
 - [x] #% increased Elemental Damage with Attacks (Dagger, Rune, Trap)
 - [x] #% increased Energy Shield (Body Armour, Boots, Gloves, Helmet)
@@ -815,8 +824,10 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [x] Leech #% of Physical Attack Damage as Mana (Amulet, Body Armour, Gloves, Ring)
 - [x] Leeches #% of Physical Damage as Life (Dagger, Rune, Trap)
 - [x] Leeches #% of Physical Damage as Mana (Dagger, Rune, Trap)
+- [x] Mark Skills have #% increased Use Speed (Jewel)
 - [x] Pain Attunement (Rune)
 - [x] Physical Damage from Hits also Contributes to Shock Chance (Rune)
+- [x] Poisons you inflict deal Damage #% slower (Rune)
 - [x] Prevent +#% of Damage from Deflected Hits (Body Armour, Rune)
 - [x] Recover #% of maximum Mana on Kill (Amulet, Body Armour, Jewel, Ring, Rune)
 - [x] Regenerate #% of maximum Life per second (Rune)
@@ -838,6 +849,18 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [x] +# to Accuracy Rating per # Item Evasion Rating on Equipped Helmet (Rune)
 - [x] +# to maximum Life per # Armour on Equipped Helmet (Rune)
 - [x] +# to maximum Mana per # Item Armour on Equipped Helmet (Rune)
+
+## Counted: On gear that has what it asks for, like a Corrupted piece or a rune (9)
+
+- [x] #% increased Maximum Life for each Corrupted Item Equipped (Rune)
+- [x] #% increased Skill Speed for each Corrupted Item Equipped (Rune)
+- [x] #% increased Spirit for each Corrupted Item Equipped (Rune)
+- [x] +# to Armour per # Spirit (Rune)
+- [x] +#% to Chaos Resistance for each Corrupted Item Equipped (Rune)
+- [x] Gain #% of Damage as Extra Damage of a random Element per (Rune)
+- [x] Gain Maximum Energy Shield equal to #% of total (Rune)
+- [x] Rune Socketed in Equipped Items (Rune)
+- [x] Strength Requirements of Equipped Armour Items (Rune)
 
 ## Counted: Once that resistance is as high as it can be (7)
 
@@ -873,10 +896,20 @@ Every line that rings, amulets, belts, armour, bucklers, daggers, trap weapons, 
 - [x] Hits with this Weapon Penetrate #% Cold Resistance (Dagger, Trap)
 - [x] Hits with this Weapon Penetrate #% Lightning Resistance (Dagger, Trap)
 
+## Counted: With Ravenous Swarm, which breaks all Armour (3)
+
+- [x] #% increased Damage against Enemies with Fully Broken Armour (Jewel)
+- [x] #% increased effect of Fully Broken Armour (Rune)
+- [x] Thorns Damage is Lucky against targets with Fully Broken Armour (Rune)
+
 ## Counted: In combos that have it. More mana only helps those that run out (2)
 
 - [x] #% increased amount of Mana Leeched (Body Armour, Jewel, Ring)
 - [x] #% increased effect of Arcane Surge on you (Body Armour, Helmet, Ring, Rune)
+
+## Counted: In combos with a Mark (1)
+
+- [x] Mark Skills have #% increased Skill Effect Duration (Jewel)
 
 ## Counted: The second half of a longer line (1)
 
