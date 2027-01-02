@@ -4,7 +4,7 @@ import json,shutil,tempfile,time,tkinter as tk
 import app
 src=os.path.abspath(sys.argv[1]); D=app.DATA=tempfile.mkdtemp(); O=D+'/20260101-000000'; shutil.copytree(src,O); [shutil.copy(os.path.join(os.path.dirname(src),f),D) for f in os.listdir(os.path.dirname(src)) if f.endswith('.json')]
 p=json.load(open(O+'/plan.json',encoding='utf8')); first=dict(out=O,want=['Shroud'],**{k:p['press'][n] for k,n in(('combo','boss'),('clear','pack'))}); json.dump(first,open(D+'/state.json','w'))
-r=tk.Tk(); OFF=app.ctypes.windll.user32.GetSystemMetrics(76)+app.ctypes.windll.user32.GetSystemMetrics(78)+200; r.geometry('+%d+40'%OFF); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); a=app.App(r); r.update()
+r=tk.Tk(); OFF=app.ctypes.windll.user32.GetSystemMetrics(76)+app.ctypes.windll.user32.GetSystemMetrics(78)+200; r.geometry('+%d+40'%OFF); broken=[]; r.report_callback_exception=lambda t,e,b:broken.append(e); a=app.App(r); time.sleep(.1); r.update()
 def every(w): return [y for x in w.winfo_children() for y in [x]+every(x)]
 def words(): return [x.cget('text') for x in every(r) if isinstance(x,tk.Label) and x.winfo_ismapped()]
 def click(t): r.update(); next(x for x in every(r) if isinstance(x,tk.Label) and x.cget('text')==t and str(x.cget('cursor'))=='hand2').event_generate('<Button-1>'); r.update(); assert not broken,(t,broken)
@@ -17,7 +17,7 @@ assert 'level %d'%p['level'] in words()[0] and 'Open the overlay' in words() and
 pages,opened,over,ran=[],[],[],[]; page,app.page=app.page,pages.append; Overlay=app.Overlay; app.os.startfile=opened.append; r.clipboard_get=lambda **k:'https://pobb.in/abc'; app.documents=lambda:D+'/docs'; app.Overlay=lambda *k:over.append(k); real=app.subprocess.Popen; connect=app.connect.client,app.connect.saved; app.connect.client=app.connect.saved=lambda:'x'
 class Fake:
     pid,code,why,part=0,0,b'',False
-    def __init__(s,k,stderr=None,**x): ran.append(k); s.t=time.time(); s.out=next(x[6:] for x in k if x.startswith('--out=')); s.err=stderr; Fake.code or shutil.copytree(src,s.out,dirs_exist_ok=True)
+    def __init__(s,k,stderr=None,**x): ran.append(k); s.t=time.time(); s.out=next(x[6:] for x in k if x.startswith('--out=')); s.err=stderr; Fake.code or shutil.copytree(src,s.out,dirs_exist_ok=True); f=s.out+'/plan.json'; Fake.code or json.dump(dict(p,done=False),open(f,'w',encoding='utf8')) # one that is done would count as finished before the program ends
     def poll(s):
         if Fake.part or time.time()-s.t<.3: return None
         s.err.write(Fake.why); s.err.close(); s.returncode=Fake.code; return Fake.code
