@@ -644,7 +644,7 @@ function setcombo(text,kind) kind=kind or "boss" SET[kind]=nil CUR=nil use(kind)
   for _,p in ipairs(parts) do local id=p.g.."/"..p.a if not KNOWN[id] then KNOWN[id]=facts(p.g,p.a) redo=true end for k,v in pairs(KNOWN[id]) do p[k]=v end for _,x in ipairs(p.after) do after[#after+1]=x end local o=ask(p.g,p.a) STEALTH=STEALTH or p.stealth or SHOT and p.eclipse if p.empby and p.empby<3 then emps=emps or {} emps[p.empby]=true end waved=waved or p.waved snipe=snipe or p.snipe plan=plan or p.plan deto=deto or p.deto dusk=dusk or p.torture~=nil emp=emp or p.emp nova=nova or p.nova TRAPS=TRAPS or p.trap CLOUDY=CLOUDY or p.cloud~=nil CLONES=CLONES or p.clone~=nil if not p.instant then casts,stabs=casts+(p.isspell and 1 or 0),stabs+(p.attack and 1 or 0) end
     ail=ail or math.min(100,num(o.IgniteChance))+math.min(100,num(o.PoisonChance))+math.min(100,num(o.BleedChance))>=40 -- ponytail: likely enough to always have been one in the past 8 seconds
     burns=burns or num(o.IgniteChance)>=40 POISON=POISON or num(o.PoisonChance)>0 FREEZE=FREEZE or num(o.FreezeBuildupAvg)>0 redo=redo or p.ismark
-    local d=(p.ismark or p.bare) and 0 or (PACK>0 and 1 or p.n)*p.strikes*one(o) if not best or d>best[1] then best={d,p} end end
+    p.big=(p.ismark or p.bare) and 0 or p.strikes*one(o) local d=(PACK>0 and 1 or p.n)*p.big if not best or d>best[1] then best={d,p} end end
   local own=impbonus({}) if own.slink then STEALTH=true end -- hits you take hide you, with or without Shroud
   -- ponytail: "Recently" is 4 seconds, and a Shroud loop takes 6 or more, so this is a bit too kind
   for _,p in ipairs(parts) do if p.mark or p.ismark and PACK>0 or p.hex and p.hex[3]<num(build.calcsTab.mainEnv.enemyLevel) then mute(G[p.g]) p.hex=nil end end
